@@ -598,7 +598,7 @@ floor(min(999, 80 + Thingies("OrbletMarketBonus", 8, 0)
         * RoyalG("ArmoryUpgBonus", 53, 0) / 100
     )
     * (1 + Thingies("ZenithMarketBonus", 10, 0) / 100)
-    * min(5, 1 + 10 * max(0, round(save.RoyalMaps[floor(t)][0] - 5)) / 100)
+    * min(5, 1 + 10 * max(0, round(save.RoyalMaps[floor(t)][0] - 6)) / 100)
 ```
 
 **Uses:** `ArcadeBonus`, `Companions`, `RoyalG`, `SushiStuff`, `Thingies`, `getbonus2`  
@@ -658,7 +658,7 @@ round(
 **Inputs:** `t`
 
 ```python
-min(9, min(6, 1 + save.RoyalMaps[floor(t)][0]))
+min(9, min(7, 1 + save.RoyalMaps[floor(t)][0]))
 ```
 
 **Reads:** `RoyalMaps`  

@@ -62,7 +62,7 @@
     ],
     "rewards": [
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 0,
         "monumentName": "Bravery",
         "position": 0,
@@ -70,7 +70,7 @@
         "value": 2
       },
       {
-        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 0,
         "monumentName": "Bravery",
         "position": 1,
@@ -78,7 +78,7 @@
         "value": 4
       },
       {
-        "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 0,
         "monumentName": "Bravery",
         "position": 2,
@@ -86,7 +86,7 @@
         "value": 10
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 0,
         "monumentName": "Bravery",
         "position": 3,
@@ -94,7 +94,7 @@
         "value": 1
       },
       {
-        "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 0,
         "monumentName": "Bravery",
         "position": 4,
@@ -102,7 +102,7 @@
         "value": 8
       },
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 0,
         "monumentName": "Bravery",
         "position": 5,
@@ -110,7 +110,7 @@
         "value": 2
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 0,
         "monumentName": "Bravery",
         "position": 6,
@@ -118,7 +118,7 @@
         "value": 1
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 0,
         "monumentName": "Bravery",
         "position": 7,
@@ -126,7 +126,16 @@
         "value": 1
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 0,
         "monumentName": "Bravery",
         "position": 8,
@@ -134,7 +143,16 @@
         "value": 50
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 250, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 250,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 0,
         "monumentName": "Bravery",
         "position": 9,
@@ -206,7 +224,7 @@
     ],
     "rewards": [
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 1,
         "monumentName": "Justice",
         "position": 0,
@@ -214,7 +232,7 @@
         "value": 2
       },
       {
-        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 1,
         "monumentName": "Justice",
         "position": 1,
@@ -222,7 +240,16 @@
         "value": 4
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 500, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 500,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 1,
         "monumentName": "Justice",
         "position": 2,
@@ -230,7 +257,7 @@
         "value": 500
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 1,
         "monumentName": "Justice",
         "position": 3,
@@ -238,7 +265,7 @@
         "value": 1
       },
       {
-        "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 1,
         "monumentName": "Justice",
         "position": 4,
@@ -246,7 +273,7 @@
         "value": 5
       },
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 1,
         "monumentName": "Justice",
         "position": 5,
@@ -254,7 +281,7 @@
         "value": 2
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 1,
         "monumentName": "Justice",
         "position": 6,
@@ -262,7 +289,16 @@
         "value": 1
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 300, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 300,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 1,
         "monumentName": "Justice",
         "position": 7,
@@ -270,7 +306,16 @@
         "value": 300
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 1,
         "monumentName": "Justice",
         "position": 8,
@@ -278,7 +323,16 @@
         "value": 50
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 250, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 250,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 1,
         "monumentName": "Justice",
         "position": 9,
@@ -350,7 +404,7 @@
     ],
     "rewards": [
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 0,
@@ -358,7 +412,7 @@
         "value": 2
       },
       {
-        "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 1,
@@ -366,7 +420,7 @@
         "value": 3
       },
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 2,
@@ -374,7 +428,7 @@
         "value": 2
       },
       {
-        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 3,
@@ -382,7 +436,7 @@
         "value": 1
       },
       {
-        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 4,
@@ -390,7 +444,7 @@
         "value": 4
       },
       {
-        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+        "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 5,
@@ -398,7 +452,16 @@
         "value": 2
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 100,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 6,
@@ -406,7 +469,16 @@
         "value": 100
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 35,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 7,
@@ -414,7 +486,16 @@
         "value": 35
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 8,
@@ -422,7 +503,16 @@
         "value": 50
       },
       {
-        "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 250, "x2": 250, "round": ""},
+        "bonusCurve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 250,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
         "monument": 2,
         "monumentName": "Wisdom",
         "position": 9,

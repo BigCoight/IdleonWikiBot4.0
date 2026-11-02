@@ -10,7 +10,7 @@ export const initSpelunkingChapterRepo = () => {
     return [    
         new SpelunkingChapterBase(0, <SpelunkingChapterModel>{
             "index": 0,
-            "name": "The fear within",
+            "name": "The Fear Within",
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -20,7 +20,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{_Base|Spelunking_Efficiency"),
                     "scaling": {
@@ -48,7 +49,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 1000,
                         "x2": 1000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%_Total|Spelunking_Efficiency"),
                     "scaling": {
@@ -76,7 +78,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 2000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%_Faster|Spelunking_Speed"),
                     "scaling": {
@@ -105,7 +108,7 @@ export const initSpelunkingChapterRepo = () => {
         }),
         new SpelunkingChapterBase(1, <SpelunkingChapterModel>{
             "index": 1,
-            "name": "Decay surrounds",
+            "name": "Decay Surrounds",
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -115,7 +118,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{_Base|Spelunking_Efficiency"),
                     "scaling": {
@@ -144,7 +148,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 30,
                         "x2": 500,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%|Spelunking_EXP_gain"),
                     "scaling": {
@@ -173,7 +178,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 4,
                         "x2": 1000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("}x_Total|Spelunking_POW"),
                     "scaling": {
@@ -202,7 +208,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 4,
                         "x2": 1000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("}x_Total|Amber_Found"),
                     "scaling": {
@@ -233,7 +240,7 @@ export const initSpelunkingChapterRepo = () => {
         }),
         new SpelunkingChapterBase(2, <SpelunkingChapterModel>{
             "index": 2,
-            "name": "This is gospel",
+            "name": "This is Gospel",
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -243,7 +250,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 25,
                         "x2": 500,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{_Max|Stamina_for_All_Players"),
                     "scaling": {
@@ -271,7 +279,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 600,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%_Faster|Stamina_Regeneration"),
                     "scaling": {
@@ -299,7 +308,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 250,
                         "x2": 1000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("{%_extra|Overstim_Fill_Rate"),
                     "scaling": {
@@ -328,7 +338,7 @@ export const initSpelunkingChapterRepo = () => {
         }),
         new SpelunkingChapterBase(3, <SpelunkingChapterModel>{
             "index": 3,
-            "name": "No escape",
+            "name": "No Escape",
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -338,7 +348,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 10,
                         "x2": 400,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%_Max|Stamina_for_All_Players"),
                     "scaling": {
@@ -367,7 +378,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 600,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%|Spelunking_EXP_gain"),
                     "scaling": {
@@ -396,7 +408,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 3,
                         "x2": 1000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%_chance_to|not_use_up_Elixir"),
                     "scaling": {
@@ -425,7 +438,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 2000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("{%_extra|Chapter_LVs_from_Pages"),
                     "scaling": {
@@ -466,7 +480,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 25,
                         "x2": 1000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%_Grand|Discovery_Chance"),
                     "scaling": {
@@ -494,7 +509,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 3,
                         "x2": 3500,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("}x_Total|Amber_Found"),
                     "scaling": {
@@ -522,7 +538,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 3,
                         "x2": 3500,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("}x_Total|Spelunking_POW"),
                     "scaling": {
@@ -561,7 +578,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 10,
                         "x2": 3500,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("}x_Total|Spelunking_POW"),
                     "scaling": {
@@ -589,7 +607,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 10,
                         "x2": 3500,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("}x_Total|Amber_Found"),
                     "scaling": {
@@ -617,7 +636,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 60,
                         "x2": 6000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%_Faster|Stamina_Regeneration"),
                     "scaling": {
@@ -656,7 +676,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 80,
                         "x2": 1000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("+{%|Spelunking_EXP_gain"),
                     "scaling": {
@@ -684,7 +705,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 2,
                         "x2": 3000,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("}x_Grand|Discovery_Chance"),
                     "scaling": {
@@ -712,7 +734,8 @@ export const initSpelunkingChapterRepo = () => {
                         "every": 0,
                         "x1": 12,
                         "x2": 3500,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "name": new GameText("}x_Total|Spelunking_POW"),
                     "scaling": {

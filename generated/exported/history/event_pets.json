@@ -2551,6 +2551,31 @@
      "pity": 60
     }
    }
+  },
+  {
+   "build": "1.25",
+   "sha256": "0e47e87bbe36198cbecc41943ea3cd8949f51e9350a4c125d67e3b7de9771ba4",
+   "manifest": null,
+   "published": null,
+   "gambles": {
+    "wish": {
+     "box": 501,
+     "cost": 275,
+     "base": 80.0,
+     "divide": 100.0,
+     "pity": 80
+    },
+    "pet": {
+     "box": 601,
+     "pet": 173,
+     "cost": 390,
+     "least": 3000,
+     "base": 100.0,
+     "cap": 99.0,
+     "divide": 2.0,
+     "pity": 60
+    }
+   }
   }
  ]
 }

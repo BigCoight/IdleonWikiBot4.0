@@ -16,7 +16,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("TRUE_ZEN"),
             "unlockCost": 1,
@@ -34,7 +35,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("KRUK_BUBBLES"),
             "unlockCost": 2,
@@ -52,7 +54,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("LAMP_BOOST"),
             "unlockCost": 5,
@@ -70,7 +73,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("DOUBLE_CLUSTER"),
             "unlockCost": 8,
@@ -88,7 +92,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("BUBBLE_BOOST"),
             "unlockCost": 15,
@@ -106,7 +111,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("SUPER_DUPERS"),
             "unlockCost": 50,
@@ -124,7 +130,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("MOST_GRANDIOSE"),
             "unlockCost": 250,
@@ -142,7 +149,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("GIGA_SYMBOLS"),
             "unlockCost": 1000,
@@ -160,7 +168,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("WOOZLE_WUZZLE"),
             "unlockCost": 5000,
@@ -178,7 +187,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("CLASSY_GOGO"),
             "unlockCost": 10000,
@@ -196,7 +206,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("KINGDOMERCIAL"),
             "unlockCost": 25000,
@@ -214,7 +225,8 @@ export const initZenithMarketUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("LUMILICIOUS"),
             "unlockCost": 10000000,

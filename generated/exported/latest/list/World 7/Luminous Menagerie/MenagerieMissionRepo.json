@@ -155,10 +155,10 @@
   },
   {
     "position": 22,
-    "text": "Reach Showdown { in the Emperors Castle",
+    "text": "Beat Showdown { in the Emperors Castle",
     "base": 100,
     "step": 25,
-    "unit": "Emperor Showdown"
+    "unit": "Emperor Showdown beaten"
   },
   {
     "position": 23,

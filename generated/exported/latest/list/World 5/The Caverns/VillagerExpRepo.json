@@ -1,0 +1,66 @@
+[
+  {
+    "fact": "villager_rules",
+    "rule": "VillagerExpREQ",
+    "arguments": [0],
+    "slotAttribute": "Holes",
+    "slotPath": [1],
+    "shown": "round"
+  },
+  {
+    "fact": "villager_rules",
+    "rule": "VillagerExpREQ",
+    "arguments": [1],
+    "slotAttribute": "Holes",
+    "slotPath": [1],
+    "shown": "round"
+  },
+  {
+    "fact": "villager_rules",
+    "rule": "VillagerExpREQ",
+    "arguments": [2],
+    "slotAttribute": "Holes",
+    "slotPath": [1],
+    "shown": "round"
+  },
+  {
+    "fact": "villager_rules",
+    "rule": "VillagerExpREQ",
+    "arguments": [3],
+    "slotAttribute": "Holes",
+    "slotPath": [1],
+    "shown": "round"
+  },
+  {
+    "fact": "villager_rules",
+    "rule": "VillagerExpREQ",
+    "arguments": [4],
+    "slotAttribute": "Holes",
+    "slotPath": [1],
+    "shown": "round"
+  },
+  {
+    "fact": "villager_rules",
+    "rule": "VillagerExpREQ",
+    "arguments": [5],
+    "slotAttribute": "Holes",
+    "slotPath": [1],
+    "shown": "round"
+  },
+  {
+    "fact": "villager_rules",
+    "rule": "VillagerExpREQ",
+    "arguments": [6],
+    "slotAttribute": "Holes",
+    "slotPath": [1],
+    "shown": "round"
+  },
+  {
+    "fact": "villager_rules",
+    "rule": "VillagerExpREQ",
+    "arguments": [7],
+    "slotAttribute": "Holes",
+    "slotPath": [1],
+    "shown": "round"
+  }
+]

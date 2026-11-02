@@ -22,7 +22,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -36,7 +37,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -50,7 +52,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -64,7 +67,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -78,7 +82,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": "Sushi Station Upgrade Doublers"
@@ -98,7 +103,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -112,7 +118,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -126,7 +133,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -140,7 +148,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -154,7 +163,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -168,7 +178,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -182,7 +193,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -196,7 +208,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": "Sushi Station Upgrade Doublers"
@@ -216,7 +229,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -230,7 +244,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": undefined
@@ -256,7 +271,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": "Sushi Station Upgrade Doublers"
@@ -270,7 +286,8 @@ export const initSushiUpgradeFillsRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined,
             "doubledBy": "Sushi Station Upgrade Doublers"

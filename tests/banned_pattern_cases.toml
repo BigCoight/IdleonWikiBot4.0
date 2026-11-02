@@ -570,7 +570,7 @@
 "core/diff/presentation/row_style.py" = 4
 "core/diff/stored_change.py" = 4
 "core/diff/subjects.py" = 3
-"core/export/cache.py" = 9
+"core/export/cache.py" = 8
 "core/export/find_index.py" = 4
 "core/export/images.py" = 2
 "core/export/json_export.py" = 4
@@ -786,7 +786,7 @@
 "repos/world_7/the_button/button_press_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 8
 "subjects/_core/boxes.py" = 8
-"subjects/_core/editions.py" = 15
+"subjects/_core/editions.py" = 14
 "subjects/_core/uses.py" = 5
 "subjects/account/character_slots/mechanics.py" = 8
 "subjects/account/friends/friend_bonuses.py" = 7
@@ -828,7 +828,6 @@
 "subjects/items/vendors/vendors.py" = 2
 "subjects/npcs/npc.py" = 5
 "subjects/npcs/npc_dialogue.py" = 5
-"subjects/npcs/quest.py" = 3
 "subjects/plumbing/text/glyphs.py" = 5
 "subjects/talents/classes/classes.py" = 9
 "subjects/talents/talent.py" = 20

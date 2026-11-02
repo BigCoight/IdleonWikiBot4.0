@@ -1,6 +1,6 @@
 {
   "Base Damage I": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Base Damage I",
     "maxLevel": 9999,
     "costExponent": 1.1,
@@ -11,7 +11,7 @@
     "dollarCurve": null
   },
   "Numbahs": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Numbahs",
     "maxLevel": 17,
     "costExponent": 6,
@@ -22,7 +22,7 @@
     "dollarCurve": null
   },
   "Grid Expansion": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Grid Expansion",
     "maxLevel": 16,
     "costExponent": 7.5,
@@ -33,7 +33,7 @@
     "dollarCurve": null
   },
   "Bettah Numbahs": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Bettah Numbahs",
     "maxLevel": 9999,
     "costExponent": 1.15,
@@ -44,7 +44,7 @@
     "dollarCurve": null
   },
   "Mega Damage I": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Mega Damage I",
     "maxLevel": 9999,
     "costExponent": 1.12,
@@ -55,7 +55,7 @@
     "dollarCurve": null
   },
   "Miney Farmey I": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Miney Farmey I",
     "maxLevel": 9999,
     "costExponent": 1.1,
@@ -66,7 +66,7 @@
     "dollarCurve": null
   },
   "Extra Lives": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Extra Lives",
     "maxLevel": 7,
     "costExponent": 250,
@@ -77,7 +77,7 @@
     "dollarCurve": null
   },
   "Base Damage II": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Base Damage II",
     "maxLevel": 9999,
     "costExponent": 1.1,
@@ -88,7 +88,7 @@
     "dollarCurve": null
   },
   "Golden Tiles": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Golden Tiles",
     "maxLevel": 16,
     "costExponent": 8,
@@ -99,7 +99,7 @@
     "dollarCurve": null
   },
   "Big Hit Combos": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Big Hit Combos",
     "maxLevel": 9999,
     "costExponent": 1.3,
@@ -110,7 +110,7 @@
     "dollarCurve": null
   },
   "Boom Blocker": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Boom Blocker",
     "maxLevel": 2,
     "costExponent": 1000000000,
@@ -121,7 +121,7 @@
     "dollarCurve": null
   },
   "Final Round Fury": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Final Round Fury",
     "maxLevel": 9999,
     "costExponent": 1.3,
@@ -132,7 +132,7 @@
     "dollarCurve": null
   },
   "Multiplier Madness": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Multiplier Madness",
     "maxLevel": 10,
     "costExponent": 35,
@@ -143,7 +143,7 @@
     "dollarCurve": null
   },
   "Moar Moar Multi's": {
-    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Moar Moar Multi's",
     "maxLevel": 9999,
     "costExponent": 1.15,
@@ -154,7 +154,7 @@
     "dollarCurve": null
   },
   "Triple Crown Hunter": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Triple Crown Hunter",
     "maxLevel": 250,
     "costExponent": 1.16,
@@ -162,10 +162,19 @@
     "costMultiplier": 0,
     "description": "Tiles can now have a Blue Crown background, reveal 3 to multiply current damage by $",
     "displayOrder": 0,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Crown Craze": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Crown Craze",
     "maxLevel": 100,
     "costExponent": 1.4,
@@ -176,7 +185,7 @@
     "dollarCurve": null
   },
   "Legal Cheating Button": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Legal Cheating Button",
     "maxLevel": 20,
     "costExponent": 6,
@@ -187,7 +196,7 @@
     "dollarCurve": null
   },
   "Awesome Additives": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Awesome Additives",
     "maxLevel": 10,
     "costExponent": 35,
@@ -198,7 +207,7 @@
     "dollarCurve": null
   },
   "Always Adding": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Always Adding",
     "maxLevel": 9999,
     "costExponent": 1.15,
@@ -209,7 +218,7 @@
     "dollarCurve": null
   },
   "Clutch Overtime Block": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Clutch Overtime Block",
     "maxLevel": 1,
     "costExponent": 100000,
@@ -220,7 +229,7 @@
     "dollarCurve": null
   },
   "Classic Flags": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Classic Flags",
     "maxLevel": 8,
     "costExponent": 500,
@@ -231,7 +240,7 @@
     "dollarCurve": null
   },
   "Mega Damage II": {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Mega Damage II",
     "maxLevel": 9999,
     "costExponent": 1.1,
@@ -242,7 +251,7 @@
     "dollarCurve": null
   },
   "Miney Farmey II": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Miney Farmey II",
     "maxLevel": 9999,
     "costExponent": 1.15,
@@ -253,7 +262,7 @@
     "dollarCurve": null
   },
   "Jackpot Time": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Jackpot Time",
     "maxLevel": 9999,
     "costExponent": 1.14,
@@ -264,7 +273,7 @@
     "dollarCurve": null
   },
   "Record Breaking Jackpots": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Record Breaking Jackpots",
     "maxLevel": 6,
     "costExponent": 1000,
@@ -272,10 +281,10 @@
     "costMultiplier": 0,
     "description": "Jackpot Tiles now reveal $ tiles when found!",
     "displayOrder": 0,
-    "dollarCurve": {"kind": "add", "per": 1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {"kind": "add", "per": 1, "base": 3, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Base Damage III": {
-    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Base Damage III",
     "maxLevel": 9999,
     "costExponent": 1.1,
@@ -286,7 +295,7 @@
     "dollarCurve": null
   },
   "El' Cheapo Upgrado": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "El' Cheapo Upgrado",
     "maxLevel": 9999,
     "costExponent": 1.15,
@@ -294,10 +303,19 @@
     "costMultiplier": 0,
     "description": "All upgrades are $% cheaper, now and forever!",
     "displayOrder": 0,
-    "dollarCurve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Mega Damage III": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Mega Damage III",
     "maxLevel": 9999,
     "costExponent": 1.12,
@@ -308,7 +326,7 @@
     "dollarCurve": null
   },
   "Miney Damagey Synergy": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Miney Damagey Synergy",
     "maxLevel": 9999,
     "costExponent": 1.25,
@@ -319,7 +337,7 @@
     "dollarCurve": null
   },
   "Rift Guy's Upgrade": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Rift Guy's Upgrade",
     "maxLevel": 0,
     "costExponent": 9999999,

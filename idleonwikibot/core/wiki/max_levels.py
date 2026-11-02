@@ -19,7 +19,7 @@ flow draws with no amount has no known top.
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import Any, Protocol, runtime_checkable
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.row import published
@@ -73,19 +73,27 @@ def _field(row: dict[str, Any], path: str) -> Any:
     return held
 
 
+@runtime_checkable
+class RaisesLevels(Protocol):
+    """A repository whose rows' most levels other things raise (`LegendTalentRepo`)."""
+
+    def raised_levels(self, key: str) -> int: ...
+
+
 def _most_levels(source: Source, repository: str, key: str) -> int | None:
     """The most levels the source's row can reach, or None where it names none."""
     by_name = {one.__name__: one for one in all_repositories()}
     if repository not in by_name:
         return None
-    row = source.repo(by_name[repository]).get(key)
+    held = source.repo(by_name[repository])
+    row = held.get(key)
     if row is None:
         return None
     dumped = row.model_dump(by_alias=True, mode="json")
     for path in MOST_FIELDS:
         value = _field(dumped, path)
         if isinstance(value, int | float) and not isinstance(value, bool) and value > 0:
-            return int(value)
+            return int(value) + (held.raised_levels(key) if isinstance(held, RaisesLevels) else 0)
     return None
 
 

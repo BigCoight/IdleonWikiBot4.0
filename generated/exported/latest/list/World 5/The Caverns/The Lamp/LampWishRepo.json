@@ -38,9 +38,9 @@
     "unreadColumn3": 1,
     "desc": "Uhh, sure, how about these bonuses: @ +{% Cooking Speed @ +}% Shiny Mob LV Up & Breedability Rate @ +~% Lab EXP gain",
     "markCurves": {
-      "{": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-      "}": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-      "~": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+      "{": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "}": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "~": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
     }
   },
   {
@@ -58,9 +58,9 @@
     "unreadColumn3": 1,
     "desc": "Wow very specific! How about: @ +{% Sailing Loot Value @ +}% Bits gain @ +~% Divinity Pts gain",
     "markCurves": {
-      "{": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-      "}": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-      "~": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+      "{": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "}": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "~": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
     }
   },
   {
@@ -70,8 +70,26 @@
     "unreadColumn3": 1,
     "desc": "Infinite is more of a concept... instead, I'll grant a #x bonus to Well and Harp resource gain! Oh, and $x for Jar Rupie gain and Fountain Currency value!",
     "markCurves": {
-      "#": {"kind": "add", "per": 0.25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-      "$": {"kind": "add", "per": 0.0625, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+      "#": {
+        "kind": "add",
+        "per": 0.25,
+        "base": 0,
+        "every": 0,
+        "x1": 0,
+        "x2": 0,
+        "round": "",
+        "formula": ""
+      },
+      "$": {
+        "kind": "add",
+        "per": 0.0625,
+        "base": 0,
+        "every": 0,
+        "x1": 0,
+        "x2": 0,
+        "round": "",
+        "formula": ""
+      }
     }
   },
   {
@@ -81,9 +99,9 @@
     "unreadColumn3": 1,
     "desc": "Yes yes majigers, how about things like: @ +{% Next Crop chance @ +}% Stealth for Ninja twins @ +~% All Essence gain",
     "markCurves": {
-      "{": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-      "}": {"kind": "add", "per": 35, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
-      "~": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+      "{": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "}": {"kind": "add", "per": 35, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "~": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
     }
   },
   {
@@ -101,7 +119,7 @@
     "unreadColumn3": 1,
     "desc": "Hmm... I suspect you're wanting things like +{% total Spelunking Amber, and maybe a little bit for the future skills...? Granted!",
     "markCurves": {
-      "{": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+      "{": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
     }
   },
   {

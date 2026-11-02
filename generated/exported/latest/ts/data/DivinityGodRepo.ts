@@ -35,7 +35,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -44,7 +45,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Bits",
             "blessingMaxLevel": 100,
@@ -78,7 +80,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -87,7 +90,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Treasure",
             "blessingMaxLevel": 100,
@@ -121,7 +125,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -130,7 +135,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Bits",
             "blessingMaxLevel": 100,
@@ -164,7 +170,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -173,7 +180,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Coins",
             "blessingMaxLevel": 100,
@@ -207,7 +215,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -216,7 +225,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Bits",
             "blessingMaxLevel": 100,
@@ -250,7 +260,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -259,7 +270,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Atoms",
             "blessingMaxLevel": 100,
@@ -293,7 +305,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -302,7 +315,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Coins",
             "blessingMaxLevel": 100,
@@ -336,7 +350,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -345,7 +360,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Atoms",
             "blessingMaxLevel": 100,
@@ -379,7 +395,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -388,7 +405,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Bits",
             "blessingMaxLevel": 100,
@@ -422,7 +440,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurve": {
                 "kind": "add",
@@ -431,7 +450,8 @@ export const initDivinityGodRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "blessingCurrency": "Atoms",
             "blessingMaxLevel": 100,

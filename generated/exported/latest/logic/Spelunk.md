@@ -1194,7 +1194,7 @@ if t == 0
     * (1 + 30 * RiftStuff("RiftSkillBonus,18", 1) / 100)
     * (1 + Spelunk("ShopUpgBonus", 56, 0) / 100)
     * (1 + Spelunk("ChapterBonus", 0, 1) / 100)
-    * max(1, Talent(1, 237 = PIT O' PAGES))
+    * max(1, getbonus2(1, 237, -1))
     * (
         1
         + (
@@ -1206,7 +1206,7 @@ if t == 0
     )
 ```
 
-**Uses:** `CardBonus`, `RiftStuff`, `SkillStats`, `Spelunk`, `StampBonus`, `Talent`  
+**Uses:** `CardBonus`, `RiftStuff`, `SkillStats`, `Spelunk`, `StampBonus`, `getbonus2`  
 **Reads:** `DNSM`  
 
 **Follows on to:** [AllEfficiencies](SkillStats.md#allefficiencies)
@@ -1298,13 +1298,13 @@ max(
             + round(MainframeBonus(112) / 20)
             + cache.DNSM.AlchVials["7spelunkspd"]
             + Spelunk("ChapterBonus", 0, 2)
-            + Talent(2, 237 = PIT O' PAGES)
+            + getbonus2(2, 237, -1)
         ) / 100
     )
 )
 ```
 
-**Uses:** `EtcBonus`, `MainframeBonus`, `Spelunk`, `Talent`  
+**Uses:** `EtcBonus`, `MainframeBonus`, `Spelunk`, `Talent`, `getbonus2`  
 **Reads:** `DNSM`  
 
 ### StaminaBarWidth

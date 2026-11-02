@@ -3402,6 +3402,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Bladed Rucksack",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentCape23", <DisplayNameModel>{
+            "key": "item:EquipmentCape23",
+            "namespace": "item",
+            "internalName": "EquipmentCape23",
+            "displayName": "Lovely Balloon",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:StampA1", <DisplayNameModel>{
             "key": "item:StampA1",
             "namespace": "item",
@@ -17225,6 +17232,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "monster",
             "internalName": "poppy",
             "displayName": "Poppy",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:cathie", <DisplayNameModel>{
+            "key": "monster:cathie",
+            "namespace": "monster",
+            "internalName": "cathie",
+            "displayName": "Catherine",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("monster:fm_frog", <DisplayNameModel>{

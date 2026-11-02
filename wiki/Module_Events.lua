@@ -111,7 +111,7 @@ local function formula(stat)
     local text = 'level<sup>' .. stat.power .. '</sup>'
     if stat.mul and stat.mul ~= 1 then text = stat.mul .. ' &times; ' .. text end
     if stat.add and stat.add ~= 0 then text = T.amount(stat.add) .. ' + ' .. text end
-    return '&lfloor;' .. text .. '&rfloor;'
+    return 'floor(' .. text .. ')'
 end
 
 --- The lines a box states beside its table: where it cannot be opened, a
@@ -339,6 +339,32 @@ function p.uses(frame)
             { id = 'amount', head = 'Amount' } },
         rows = rows,
     })
+end
+
+--- An NPC's quests as the edition's build offers them.
+function p.quests(frame)
+    local one = edition(frame)
+    local wanted = mw.text.trim(frame.args.npc or '')
+    local rows = {}
+    for _, quest in ipairs(one.quests) do
+        if quest.npc == wanted then
+            rows[#rows + 1] = { key = quest.order, cells = {
+                name = quest.name,
+                text = T.text(quest.text),
+                requirements = T.text(quest.requirements),
+                rewards = quest.rewards,
+            } }
+        end
+    end
+    if #rows > 0 then
+        return T.draw(frame, {
+            caption = (frame.args.caption or '') ~= '' and frame.args.caption or (wanted .. ' quests'),
+            columns = { { id = 'name', head = 'Quest' }, { id = 'text', head = 'Description' },
+                { id = 'requirements', head = 'Requirements' }, { id = 'rewards', head = 'Rewards' } },
+            rows = rows,
+        })
+    end
+    error('Module:Events: no quests for "' .. wanted .. '" in ' .. one.key)
 end
 
 return p

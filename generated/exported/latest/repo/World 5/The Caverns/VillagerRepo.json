@@ -1,0 +1,25 @@
+{
+  "0": {
+    "index": 0,
+    "text": "Explorer @   @ Each LV of this villager unlocks a new cavern! @   @ Invest opals to increase their XP/hr using that blue button!"
+  },
+  "1": {
+    "index": 1,
+    "text": "Engineer @   @ Each LV unlocks 3 new schematics to create! @ Every 5 LVs unlocks an additional schematic!  @"
+  },
+  "2": {
+    "index": 2,
+    "text": "Conjuror @   @ Each LV gives +1 Majik Point to put into permanent bonuses!"
+  },
+  "3": {
+    "index": 3,
+    "text": "Measurer @   @ Each LV gives a new bonus to upgrade! The multi goes up as you increase its IdleOn stat, shown in parenthesis!  @"
+  },
+  "4": {
+    "index": 4,
+    "text": "Librarian @   @ Send them to study specific caverns to discover powerful bonuses! Each LV boosts his study rate by +5%"
+  },
+  "5": {"index": 5, "text": "Elder"},
+  "6": {"index": 6, "text": "???"},
+  "7": {"index": 7, "text": "???"}
+}

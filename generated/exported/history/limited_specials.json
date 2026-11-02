@@ -18559,6 +18559,66 @@
      ]
     }
    ]
+  },
+  {
+   "build": "1.25",
+   "sha256": "0e47e87bbe36198cbecc41943ea3cd8949f51e9350a4c125d67e3b7de9771ba4",
+   "manifest": null,
+   "published": null,
+   "lineup": [
+    {
+     "slot": 1,
+     "row": [
+      "RibbonBig16",
+      "LEGEND_TIER_RIBBON",
+      "30%_OFF!!!_Gives_you_a_random_ribbon_for_your_Ribbon_Shelf_in_World_4!_35%_chance_for_Tier_13,_30%_for_Tier_14,_20%_for_Tier_15,_10%_for_Tier_16,_and_5%_for_Tier_17!",
+      "690",
+      "87",
+      "20",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 2,
+     "row": [
+      "EquipmentNametag12",
+      "MEGAFEATHER_NAMETAG",
+      "Equip_this_nametag_to_make_your_nameplate_under_your_character_look_cooler!_Also_comes_with_a_nifty_1.20x_Damage_Multi!",
+      "1900",
+      "88",
+      "1",
+      "1",
+      "0"
+     ]
+    },
+    {
+     "slot": 3,
+     "row": [
+      "GemQ19",
+      "6_STAR_CARDIFIER",
+      "FREEBIE!!_Use_this_on_a_5_star_card_to_upgrade_it_to_6_stars!_You_get_to_choose_which_card_gets_upgraded,_use_in_the_Codex.",
+      "1",
+      "89",
+      "1",
+      "0",
+      "0"
+     ]
+    },
+    {
+     "slot": 4,
+     "row": [
+      "GemQ19",
+      "6_STAR_CARDIFIER",
+      "Use_this_on_a_5_star_card_to_upgrade_it_to_6_stars!_You_get_to_choose_which_card_gets_upgraded,_no_randomness_involved!_Use_these_in_Codex.",
+      "880",
+      "90",
+      "5",
+      "0",
+      "0"
+     ]
+    }
+   ]
   }
  ]
 }

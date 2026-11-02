@@ -3,20 +3,29 @@
   {"row": 10, "curve": null, "shows": "the operation's EXP multiplier", "doubledBy": null},
   {
     "row": 15,
-    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shows": null,
     "doubledBy": "Jelly Operator Upgrade Doublers"
   },
   {
     "row": 17,
-    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shows": null,
     "doubledBy": "Jelly Operator Upgrade Doublers"
   },
   {"row": 23, "curve": null, "shows": "the operation's currency multiplier", "doubledBy": null},
   {
     "row": 29,
-    "curve": {"kind": "add", "per": 0.01, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": "Jelly Operator Upgrade Doublers"
   },
@@ -24,7 +33,16 @@
   {"row": 33, "curve": null, "shows": "the operation's cell levels added up", "doubledBy": null},
   {
     "row": 34,
-    "curve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": "Jelly Operator Upgrade Doublers"
   },

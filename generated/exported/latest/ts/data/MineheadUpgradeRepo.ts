@@ -16,7 +16,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Base_Damage_I"),
             "maxLevel": 9999,
@@ -35,7 +36,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Numbahs"),
             "maxLevel": 17,
@@ -54,7 +56,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Grid_Expansion"),
             "maxLevel": 16,
@@ -73,7 +76,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bettah_Numbahs"),
             "maxLevel": 9999,
@@ -92,7 +96,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mega_Damage_I"),
             "maxLevel": 9999,
@@ -111,7 +116,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Miney_Farmey_I"),
             "maxLevel": 9999,
@@ -130,7 +136,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Extra_Lives"),
             "maxLevel": 7,
@@ -149,7 +156,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Base_Damage_II"),
             "maxLevel": 9999,
@@ -168,7 +176,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Golden_Tiles"),
             "maxLevel": 16,
@@ -187,7 +196,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Big_Hit_Combos"),
             "maxLevel": 9999,
@@ -206,7 +216,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Boom_Blocker"),
             "maxLevel": 2,
@@ -225,7 +236,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Final_Round_Fury"),
             "maxLevel": 9999,
@@ -244,7 +256,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Multiplier_Madness"),
             "maxLevel": 10,
@@ -263,7 +276,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Moar_Moar_Multi's"),
             "maxLevel": 9999,
@@ -282,7 +296,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Triple_Crown_Hunter"),
             "maxLevel": 250,
@@ -298,7 +313,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(15, <SushiStationUpgradeModel>{
@@ -309,7 +325,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Crown_Craze"),
             "maxLevel": 100,
@@ -328,7 +345,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Legal_Cheating_Button"),
             "maxLevel": 20,
@@ -347,7 +365,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Awesome_Additives"),
             "maxLevel": 10,
@@ -366,7 +385,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Always_Adding"),
             "maxLevel": 9999,
@@ -385,7 +405,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Clutch_Overtime_Block"),
             "maxLevel": 1,
@@ -404,7 +425,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Classic_Flags"),
             "maxLevel": 8,
@@ -423,7 +445,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mega_Damage_II"),
             "maxLevel": 9999,
@@ -442,7 +465,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Miney_Farmey_II"),
             "maxLevel": 9999,
@@ -461,7 +485,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Jackpot_Time"),
             "maxLevel": 9999,
@@ -480,7 +505,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Record_Breaking_Jackpots"),
             "maxLevel": 6,
@@ -496,7 +522,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(25, <SushiStationUpgradeModel>{
@@ -507,7 +534,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Base_Damage_III"),
             "maxLevel": 9999,
@@ -526,7 +554,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("El'_Cheapo_Upgrado"),
             "maxLevel": 9999,
@@ -542,7 +571,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(27, <SushiStationUpgradeModel>{
@@ -553,7 +583,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mega_Damage_III"),
             "maxLevel": 9999,
@@ -572,7 +603,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Miney_Damagey_Synergy"),
             "maxLevel": 9999,
@@ -591,7 +623,8 @@ export const initMineheadUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rift_Guy's_Upgrade"),
             "maxLevel": 0,

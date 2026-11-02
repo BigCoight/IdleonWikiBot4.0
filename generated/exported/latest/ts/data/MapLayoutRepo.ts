@@ -18390,9 +18390,47 @@ export const initMapLayoutRepo = () => {
                     "maybeRemovedFromCode": "",
                     "tintedFromCode": undefined,
                     "besideFromCode": []
+                },
+                "Scenery3 22": {
+                    "instance": 22,
+                    "name": "Scenery3 22",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "Hatrack2"
+                    ],
+                    "x": 609,
+                    "y": 852,
+                    "layer": 4,
+                    "orderInLayer": 19,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [
+                        2,
+                        2
+                    ],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
                 }
             },
             "regions": {
+                "Region 16": {
+                    "id": 16,
+                    "name": "Region 16",
+                    "x": 605,
+                    "y": 795,
+                    "width": 112,
+                    "height": 145,
+                    "corners": 4
+                },
                 "Region 4": {
                     "id": 4,
                     "name": "Region 4",

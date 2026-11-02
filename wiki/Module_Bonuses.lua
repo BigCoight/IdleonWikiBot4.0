@@ -83,8 +83,12 @@ local STACKS = {
 
 -- A group's chip colour, by its letter: the same colour marks the bonuses
 -- added together before they multiply.
-local GROUP_COLOURS = { 'rgba(31,159,176,0.35)', 'rgba(230,140,40,0.35)', 'rgba(150,90,210,0.35)',
-    'rgba(70,170,80,0.35)', 'rgba(220,80,140,0.35)', 'rgba(60,110,220,0.35)' }
+-- A group's colour is a class, gt-chip-1 to gt-chip-6 (Template:GameTable/styles.css):
+-- written on every row, an inline style made a skill page's lists a third longer.
+local GROUP_COLOURS = 6
+local function groupClass(letter)
+    return 'gt-chip gt-chip-' .. ((letter:byte() - 64 - 1) % GROUP_COLOURS + 1)
+end
 
 -- A group's mark: % or × and its letter in this list (%A, ×B).
 local function groupMark(kind, letter)
@@ -93,9 +97,7 @@ end
 
 -- A group's mark as a coloured chip, without a tooltip (the line above a list).
 local function groupChip(kind, letter)
-    local colour = GROUP_COLOURS[(letter:byte() - 64 - 1) % #GROUP_COLOURS + 1]
-    return '<span style="white-space:nowrap;padding:0 4px;border-radius:8px;background-color:' .. colour .. '">' ..
-        groupMark(kind, letter) .. '</span>'
+    return '<span class="' .. groupClass(letter) .. '">' .. groupMark(kind, letter) .. '</span>'
 end
 
 -- One code as a chip with its tooltip. `letters` holds each group's letter in
@@ -109,13 +111,12 @@ local function chip(code, letters)
         local mark = groupMark(kind, letter)
         local said = 'Added together with the other ' .. mark .. ' bonuses, then ' ..
             (divides and 'divides' or 'multiplies') .. ' the stat' .. (kind == '%' and ' as one percentage' or '')
-        local colour = GROUP_COLOURS[(letter:byte() - 64 - 1) % #GROUP_COLOURS + 1]
-        return '<abbr title="' .. said .. '" style="cursor:help;white-space:nowrap;padding:0 4px;border-radius:8px;' ..
-            'background-color:' .. colour .. ';text-decoration:none">' .. (divides and '÷' or '') .. mark .. '</abbr>'
+        return '<abbr title="' .. said .. '" class="gt-help ' .. groupClass(letter) .. '">' ..
+            (divides and '÷' or '') .. mark .. '</abbr>'
     end
     local said = (STACKS[bare] or bare) .. (divides and ', but divides instead' or '')
     local shown = (divides and '÷' or '') .. (bare == 'x' and '×' or bare)
-    return '<abbr title="' .. said .. '" style="cursor:help;white-space:nowrap">' .. shown .. '</abbr>'
+    return '<abbr title="' .. said .. '" class="gt-help">' .. shown .. '</abbr>'
 end
 -- A notes page read once per page render: Module:Notes parses the page on
 -- every call, and a skill's tabs draw dozens of lists from one page.
@@ -771,11 +772,14 @@ end
 
 -- One tab's lists: the subpage's conditions (`{{#if:{{{noafk|}}}||...}}`)
 -- evaluated on the markers alone, then each kept marker drawn as its list.
-local function lists(frame, text, flags)
+-- `only`, when given, keeps the lists whose titles it holds and drops the rest.
+local function lists(frame, text, flags, only)
     local calls = {}
     text = frame:newChild({ title = frame:getTitle(), args = flags }):preprocess(marked(text, calls))
     return (text:gsub('@@BONUSLIST(%d+)@@', function(n)
         local a = calls[tonumber(n)]
+        if only and not only[a.title or ''] then return '' end
+        if only then only[a.title] = 'drawn' end
         -- p.list reads its parent's arguments: a stand-in frame gives it this
         -- call's, and passes everything else to the real frame.
         local stand = setmetatable({ args = a, getParent = function() return { args = a } end }, {
@@ -791,12 +795,35 @@ local function lists(frame, text, flags)
 end
 
 --- Template:Skillingbonus: `1` the skill (default the page), `stat` the stat
---- tab, `excludeall` the skill's own lists alone, `exponly` and `noeff`,
---- `noafk`, `nospd`, `noprow`, `nomini` the General tab's lists left out.
+--- whose page lists the bonuses to it (a line linking there, under the tabs),
+--- `excludeall` the skill's own lists alone, `exponly` and `noeff`, `noafk`,
+--- `nospd`, `noprow`, `nomini` the General tab's lists left out.
+--- `only`: the titles of the skill subpage's lists to draw (separated by `;`),
+--- alone and without tabs, for a section that shows one of a page's lists:
+---   {{#invoke:Bonuses|skilling|The Caverns|only=Daily Lamp Wishes}}
+--- A stat's own page draws its lists with `{{#invoke:Bonuses|skilling|Wisdom|excludeall=t}}`.
 function p.skilling(frame)
     local args = frame.args
     local page = mw.title.getCurrentTitle().text
     local skill = mw.text.trim(args[1] or '') ~= '' and mw.text.trim(args[1]) or page
+    if mw.text.trim(args.only or '') ~= '' then
+        local only = {}
+        for title in mw.text.gsplit(args.only, ';', true) do
+            title = mw.text.trim(title)
+            if title ~= '' then only[title] = true end
+        end
+        local drawn = lists(frame, subpage(skill), {}, only)
+        local missing = {}
+        for title, state in pairs(only) do
+            if state ~= 'drawn' then missing[#missing + 1] = mw.text.nowiki(title) end
+        end
+        if #missing > 0 then
+            table.sort(missing)
+            drawn = drawn .. '<span class="error">No list titled ' .. table.concat(missing, ', ') ..
+                ' on ' .. SUBPAGES .. mw.text.nowiki(skill) .. '</span>'
+        end
+        return drawn
+    end
     local specific = lists(frame, subpage(skill), {})
     if mw.text.trim(args.excludeall or '') ~= '' then return specific end
     local flags = {}
@@ -808,12 +835,14 @@ function p.skilling(frame)
     local function tab(name, text)
         if mw.text.trim(text) ~= '' then tabs[#tabs + 1] = { name = name, body = text } end
     end
-    tab(page .. ' Specific', specific)
+    tab(skill .. ' Specific', specific)
     tab('General Skill Boosts', lists(frame, subpage('General'), flags))
+    -- A stat's lists are long and the same on every skill page: drawn once, on the stat's page.
     local stat = STATS[mw.ustring.lower(mw.text.trim(args.stat or ''))]
-    if stat then tab(stat, lists(frame, subpage(stat), {})) end
-    if #tabs == 0 then return '' end
-    return T.tabs(frame, { tabs = tabs })
+    local seeStat = stat and ("\n''The bonuses to " .. stat .. ' are listed on [[' .. stat .. '#Bonuses|' ..
+        stat .. "]].''") or ''
+    if #tabs == 0 then return mw.text.trim(seeStat) end
+    return T.tabs(frame, { tabs = tabs }) .. seeStat
 end
 
 return p

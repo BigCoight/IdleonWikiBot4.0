@@ -1,6 +1,15 @@
 [
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 3,
+      "base": 9,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Woodular Shrine",
     "desc": "Boosts Total Damage of players on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 12,
@@ -8,7 +17,16 @@
     "misc": 0
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 3,
+      "base": 9,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Isaccian Shrine",
     "desc": "Boosts Max HP and DEF of players on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 12,
@@ -16,7 +34,16 @@
     "misc": 0
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 16, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 4,
+      "base": 16,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Crystal Shrine",
     "desc": "Boosts the Lv Up Rate of all Shrines on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 20,
@@ -24,7 +51,16 @@
     "misc": 0
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 8, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 2,
+      "base": 8,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Pantheon Shrine",
     "desc": "Boosts Carry Capacity of players on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 10,
@@ -32,7 +68,16 @@
     "misc": 0
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 12, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 3,
+      "base": 12,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Clover Shrine",
     "desc": "Boosts Drop Rate of players on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 15,
@@ -40,7 +85,16 @@
     "misc": 0
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 5, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 1,
+      "base": 5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Summereading Shrine",
     "desc": "Boosts ALL Exp Gain of players on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 6,
@@ -48,7 +102,16 @@
     "misc": 0
   },
   {
-    "bonusCurve": {"kind": "add", "per": 7.5, "base": 42.5, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 7.5,
+      "base": 42.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Crescent Shrine",
     "desc": "Boosts Crystal and Giant Spawn chance on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 50,
@@ -56,7 +119,16 @@
     "misc": 0
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 4, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 1,
+      "base": 4,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Undead Shrine",
     "desc": "Boosts Respawn Rate of monsters on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 5,
@@ -64,7 +136,16 @@
     "misc": 0
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0.9, "every": 0, "x1": 0, "x2": 0, "round": "down"},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 0.1,
+      "base": 0.9,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "down",
+      "formula": ""
+    },
     "name": "Primordial Shrine",
     "desc": "Boosts AFK Gain Rate on this map by +{%. @ AFK Time to next Lv: @ }",
     "baseBonus": 1,

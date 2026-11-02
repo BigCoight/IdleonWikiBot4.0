@@ -121,7 +121,7 @@ class Tournament(Subject):
         ],
     )
     changes = Table(
-        "change_rows", key="date", filters=("difficulty",), caption="{raid} Loot Changes", form="table",
+        "change_rows", key="date", filters=("difficulty",), caption="{difficulty} Loot Changes", form="table",
         skip_empty=True,
         columns=[
             col.plain("From", "date"),

@@ -54,8 +54,8 @@ def test_a_box_states_its_lines_and_draws_its_tables() -> None:
     assert [(one["name"], one["chance"]) for one in drops] == [("Coin", 0.25), ("Gem", 0.25)]
     assert [band["counts"] for band in drops[0]["bands"]] == ["1st&ndash;150th", "After the 150th"]
     assert subject.spawn_rows()[0]["spawn_line"] == (
-        "The monster has &lfloor;2 &times; level<sup>1.5</sup>&rfloor; HP and gives "
-        "&lfloor;{{Numdisplay|10}} + level<sup>1</sup>&rfloor; EXP, the level being the opening character's.")
+        "The monster has floor(2 &times; level<sup>1.5</sup>) HP and gives "
+        "floor({{Numdisplay|10}} + level<sup>1</sup>) EXP, the level being the opening character's.")
     # part=drops draws the lines, the rare chances and the drops, not the spawns.
     assert subject.call_for("box", "|edition=Summer Break 2021|box=Beach Oyster|part=drops") == (
         "box", "|edition=Summer Break 2021|box_id=Quest50|also=rare,drops")
@@ -67,7 +67,9 @@ def test_every_edition_names_its_evidence_and_is_listed_once() -> None:
     assert [f"{one['event']} {one['year']}" for one in found] == [
         "Summer Break 2021",
         "Giftmas 2021",
+        "Easter 2021",
         "Easter 2022",
+        "Spring Splendor 2023",
         "iOS Release 2022",
         "Summer Break 2023",
         "Falloween 2023",
@@ -85,6 +87,7 @@ def test_every_edition_names_its_evidence_and_is_listed_once() -> None:
         "Summer Break 2026",
         "Cropfall 2026",
         "Halloween 2026",
+        "Current Build 2026",
     ]
 
 
@@ -134,10 +137,10 @@ def test_an_old_series_edition_names_its_key_and_its_own_build() -> None:
     old = {
         f"{one['event']} {one['year']}": (one["key"], one["build"])
         for one in editions.editions()
-        if one["build"].startswith("O")
+        if one["build"].startswith("0.")
     }
-    assert old["Giftmas 2024"] == ("WintoOn", "O2.25")
-    assert old["Summer Break 2025"] == ("SummerFRlessgo", "O2.40a")
+    assert old["Giftmas 2024"] == ("WintoOn", "0.2.25")
+    assert old["Summer Break 2025"] == ("SummerFRlessgo", "0.2.40a")
     assert all(one.get("key") for one in editions.editions())
 
 

@@ -1,6 +1,6 @@
 # Stuff2
 
-18 rules, rewritten from the game bundle.
+19 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -11,6 +11,7 @@
 - [CardsCollected](#cardscollected)
 - [CoinDropMulti](#coindropmulti)
 - [GemRewardfromPetMart](#gemrewardfrompetmart)
+- [GoldCapeVinesOwned](#goldcapevinesowned)
 - [ManicDepthTOT](#manicdepthtot)
 - [PetBonusTokensLeft](#petbonustokensleft)
 - [PetBonusTokensOwned](#petbonustokensowned)
@@ -109,6 +110,19 @@ return round(cache.DNSM.Stf2_DN)
 ```
 
 **Reads:** `DNSM`  
+
+### GoldCapeVinesOwned
+
+```python
+round(
+    1
+    + save.OptionsListAccount[669]
+    + 3 * Thingies("Have_ban_o", 0, 0)
+)
+```
+
+**Uses:** `Thingies`  
+**Reads:** `OptionsListAccount`  
 
 ### ManicDepthTOT
 

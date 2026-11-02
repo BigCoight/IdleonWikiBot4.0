@@ -324,7 +324,11 @@ class CoralReef(Subject):
         parts = {name: f"({written(name, {**TRANSMUTE_READS, raised: f'({per} * {TRANSMUTE_LEVEL})'})})"
                  for name in ("CK_BaseValue", "CK_KillMulti", "CK_TimeMulti")}
         total = written("CK_TotalValue", {f'MenagerieStuff("{name}",0,0)': part for name, part in parts.items()})
-        return {"transmute": {"formula": check(folded(f"floor({total})")), "raisedBy": int(grant.key) - first + 1}}
+        # Each part as the box shows it beside the total: the base, the kills' and the hours' multipliers.
+        shown = {name: check(folded(part)) for name, part in parts.items()}
+        return {"transmute": {"formula": check(folded(f"floor({total})")), "raisedBy": int(grant.key) - first + 1,
+                              "base": shown["CK_BaseValue"], "killMulti": shown["CK_KillMulti"],
+                              "timeMulti": shown["CK_TimeMulti"]}}
 
     def _kid_rows(self) -> list[dict[str, Any]]:
         out = []

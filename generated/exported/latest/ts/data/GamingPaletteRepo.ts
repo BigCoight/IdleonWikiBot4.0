@@ -16,7 +16,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 128,
             "green": 150,
@@ -38,7 +39,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 147,
             "green": 200,
@@ -60,7 +62,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 145,
             "green": 255,
@@ -82,7 +85,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 46,
             "green": 255,
@@ -104,7 +108,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 0,
             "green": 227,
@@ -126,7 +131,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 0,
             "green": 248,
@@ -148,7 +154,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 29,
             "green": 189,
@@ -170,7 +177,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 190,
             "green": 190,
@@ -192,7 +200,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 213,
             "green": 227,
@@ -214,7 +223,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 203,
             "green": 255,
@@ -236,7 +246,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 177,
             "green": 255,
@@ -258,7 +269,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 153,
             "green": 255,
@@ -280,7 +292,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 127,
             "green": 246,
@@ -302,7 +315,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 102,
             "green": 203,
@@ -324,7 +338,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 65,
             "green": 108,
@@ -346,7 +361,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 202,
@@ -368,7 +384,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 232,
@@ -390,7 +407,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 252,
             "green": 255,
@@ -412,7 +430,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 234,
             "green": 234,
@@ -434,7 +453,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 212,
             "green": 245,
@@ -456,7 +476,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 167,
             "green": 184,
@@ -478,7 +499,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 155,
             "green": 132,
@@ -500,7 +522,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 227,
             "green": 140,
@@ -522,7 +545,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 202,
@@ -544,7 +568,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 210,
@@ -566,7 +591,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 219,
@@ -588,7 +614,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 236,
             "green": 220,
@@ -610,7 +637,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 217,
             "green": 178,
@@ -632,7 +660,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 214,
             "green": 122,
@@ -654,7 +683,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 210,
             "green": 71,
@@ -676,7 +706,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 232,
             "green": 93,
@@ -698,7 +729,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 118,
@@ -720,7 +752,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 156,
@@ -742,7 +775,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 117,
@@ -764,7 +798,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 32,
@@ -786,7 +821,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 255,
             "green": 32,
@@ -808,7 +844,8 @@ export const initGamingPaletteRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "red": 203,
             "green": 0,

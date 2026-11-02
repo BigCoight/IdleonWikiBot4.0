@@ -18470,6 +18470,44 @@ export const initItemSourceRepo = () => {
             ]
         }),
         new ItemSourcesBase(470, <ItemSourcesModel>{
+            "item": "EquipmentCape23",
+            "displayName": "Lovely Balloon",
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Code,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "ItemCodeGrantRepo",
+                    "namedBy": SourceNamedByEnum.Unnamed,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.GemShop,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "ItemCodeGrantRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ]
+        }),
+        new ItemSourcesBase(471, <ItemSourcesModel>{
             "item": "EquipmentCape3",
             "displayName": "Radiant Amarok Backstabber",
             "sources": [
@@ -18491,7 +18529,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(471, <ItemSourcesModel>{
+        new ItemSourcesBase(472, <ItemSourcesModel>{
             "item": "EquipmentCape4",
             "displayName": "Gilded Efaunt Dislodged Tusks",
             "sources": [
@@ -18513,7 +18551,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(472, <ItemSourcesModel>{
+        new ItemSourcesBase(473, <ItemSourcesModel>{
             "item": "EquipmentCape5",
             "displayName": "Blighted Chizoar Shard Cape",
             "sources": [
@@ -18535,7 +18573,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(473, <ItemSourcesModel>{
+        new ItemSourcesBase(474, <ItemSourcesModel>{
             "item": "EquipmentCape6",
             "displayName": "Cascading Scaled Cape of Krieg",
             "sources": [
@@ -18557,7 +18595,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(474, <ItemSourcesModel>{
+        new ItemSourcesBase(475, <ItemSourcesModel>{
             "item": "EquipmentCape7",
             "displayName": "Molten Cloak",
             "sources": [
@@ -18579,7 +18617,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(475, <ItemSourcesModel>{
+        new ItemSourcesBase(476, <ItemSourcesModel>{
             "item": "EquipmentCape8",
             "displayName": "Giant Rose",
             "sources": [
@@ -18637,7 +18675,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(476, <ItemSourcesModel>{
+        new ItemSourcesBase(477, <ItemSourcesModel>{
             "item": "EquipmentCape9",
             "displayName": "Giant Violet",
             "sources": [
@@ -18678,7 +18716,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(477, <ItemSourcesModel>{
+        new ItemSourcesBase(478, <ItemSourcesModel>{
             "item": "EquipmentGown1",
             "displayName": "Cobalt Robe",
             "sources": [
@@ -18700,7 +18738,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(478, <ItemSourcesModel>{
+        new ItemSourcesBase(479, <ItemSourcesModel>{
             "item": "EquipmentGown2",
             "displayName": "Abyssal Robe",
             "sources": [
@@ -18722,7 +18760,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(479, <ItemSourcesModel>{
+        new ItemSourcesBase(480, <ItemSourcesModel>{
             "item": "EquipmentGown3",
             "displayName": "Evergreen Robe",
             "sources": [
@@ -18744,7 +18782,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(480, <ItemSourcesModel>{
+        new ItemSourcesBase(481, <ItemSourcesModel>{
             "item": "EquipmentGown4",
             "displayName": "Silkshard Robe",
             "sources": [
@@ -18766,7 +18804,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(481, <ItemSourcesModel>{
+        new ItemSourcesBase(482, <ItemSourcesModel>{
             "item": "EquipmentGown5",
             "displayName": "Corsair Uniform",
             "sources": [
@@ -18804,7 +18842,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(482, <ItemSourcesModel>{
+        new ItemSourcesBase(483, <ItemSourcesModel>{
             "item": "EquipmentGown6",
             "displayName": "Bulwark Armor",
             "sources": [
@@ -18842,7 +18880,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(483, <ItemSourcesModel>{
+        new ItemSourcesBase(484, <ItemSourcesModel>{
             "item": "EquipmentGown7",
             "displayName": "Time Traveler Outfit",
             "sources": [
@@ -18880,7 +18918,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(484, <ItemSourcesModel>{
+        new ItemSourcesBase(485, <ItemSourcesModel>{
             "item": "EquipmentGown8",
             "displayName": "Arctic Furcoat",
             "sources": [
@@ -18918,7 +18956,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(485, <ItemSourcesModel>{
+        new ItemSourcesBase(486, <ItemSourcesModel>{
             "item": "EquipmentGown9",
             "displayName": "Celebration Gown",
             "sources": [
@@ -18956,7 +18994,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(486, <ItemSourcesModel>{
+        new ItemSourcesBase(487, <ItemSourcesModel>{
             "item": "EquipmentHats1",
             "displayName": "Farmer Brim",
             "sources": [
@@ -18994,7 +19032,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(487, <ItemSourcesModel>{
+        new ItemSourcesBase(488, <ItemSourcesModel>{
             "item": "EquipmentHats10",
             "displayName": "Pink Headband",
             "sources": [
@@ -19016,7 +19054,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(488, <ItemSourcesModel>{
+        new ItemSourcesBase(489, <ItemSourcesModel>{
             "item": "EquipmentHats100",
             "displayName": "Fiery Mane",
             "sources": [
@@ -19038,7 +19076,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(489, <ItemSourcesModel>{
+        new ItemSourcesBase(490, <ItemSourcesModel>{
             "item": "EquipmentHats101",
             "displayName": "Guardian Mane",
             "sources": [
@@ -19060,7 +19098,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(490, <ItemSourcesModel>{
+        new ItemSourcesBase(491, <ItemSourcesModel>{
             "item": "EquipmentHats102",
             "displayName": "Fanned Blossomage",
             "sources": [
@@ -19082,7 +19120,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(491, <ItemSourcesModel>{
+        new ItemSourcesBase(492, <ItemSourcesModel>{
             "item": "EquipmentHats103",
             "displayName": "Dainty Brim",
             "sources": [
@@ -19122,7 +19160,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(492, <ItemSourcesModel>{
+        new ItemSourcesBase(493, <ItemSourcesModel>{
             "item": "EquipmentHats104",
             "displayName": "Charcoal Hat",
             "sources": [
@@ -19144,7 +19182,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(493, <ItemSourcesModel>{
+        new ItemSourcesBase(494, <ItemSourcesModel>{
             "item": "EquipmentHats105",
             "displayName": "Marbiglass Headdress",
             "sources": [
@@ -19166,7 +19204,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(494, <ItemSourcesModel>{
+        new ItemSourcesBase(495, <ItemSourcesModel>{
             "item": "EquipmentHats106",
             "displayName": "Crown of the Gods",
             "sources": [
@@ -19188,7 +19226,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(495, <ItemSourcesModel>{
+        new ItemSourcesBase(496, <ItemSourcesModel>{
             "item": "EquipmentHats107",
             "displayName": "Shiny Bored Beanie",
             "sources": [
@@ -19210,7 +19248,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(496, <ItemSourcesModel>{
+        new ItemSourcesBase(497, <ItemSourcesModel>{
             "item": "EquipmentHats108",
             "displayName": "3rd Anniversary Ice Cream Topper",
             "sources": [
@@ -19251,7 +19289,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(497, <ItemSourcesModel>{
+        new ItemSourcesBase(498, <ItemSourcesModel>{
             "item": "EquipmentHats109",
             "displayName": "Husky Hat",
             "sources": [
@@ -19325,7 +19363,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(498, <ItemSourcesModel>{
+        new ItemSourcesBase(499, <ItemSourcesModel>{
             "item": "EquipmentHats11",
             "displayName": "Grey Beret",
             "sources": [
@@ -19347,7 +19385,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(499, <ItemSourcesModel>{
+        new ItemSourcesBase(500, <ItemSourcesModel>{
             "item": "EquipmentHats110",
             "displayName": "Yellow Beanie",
             "sources": [
@@ -19389,7 +19427,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(500, <ItemSourcesModel>{
+        new ItemSourcesBase(501, <ItemSourcesModel>{
             "item": "EquipmentHats111",
             "displayName": "Epic Santa Hat",
             "sources": [
@@ -19447,7 +19485,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(501, <ItemSourcesModel>{
+        new ItemSourcesBase(502, <ItemSourcesModel>{
             "item": "EquipmentHats112",
             "displayName": "Deathbringer Hood of Death",
             "sources": [
@@ -19473,7 +19511,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(502, <ItemSourcesModel>{
+        new ItemSourcesBase(503, <ItemSourcesModel>{
             "item": "EquipmentHats113",
             "displayName": "Pink Beanie",
             "sources": [
@@ -19497,7 +19535,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(503, <ItemSourcesModel>{
+        new ItemSourcesBase(504, <ItemSourcesModel>{
             "item": "EquipmentHats114",
             "displayName": "True Crown",
             "sources": [
@@ -19519,7 +19557,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(504, <ItemSourcesModel>{
+        new ItemSourcesBase(505, <ItemSourcesModel>{
             "item": "EquipmentHats115",
             "displayName": "Celebration Mane",
             "sources": [
@@ -19594,7 +19632,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(505, <ItemSourcesModel>{
+        new ItemSourcesBase(506, <ItemSourcesModel>{
             "item": "EquipmentHats116",
             "displayName": "Goldberry",
             "sources": [
@@ -19635,7 +19673,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(506, <ItemSourcesModel>{
+        new ItemSourcesBase(507, <ItemSourcesModel>{
             "item": "EquipmentHats117",
             "displayName": "Orange Beanie",
             "sources": [
@@ -19727,7 +19765,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(507, <ItemSourcesModel>{
+        new ItemSourcesBase(508, <ItemSourcesModel>{
             "item": "EquipmentHats118",
             "displayName": "Windwalker Hood",
             "sources": [
@@ -19754,7 +19792,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(508, <ItemSourcesModel>{
+        new ItemSourcesBase(509, <ItemSourcesModel>{
             "item": "EquipmentHats119",
             "displayName": "Emperor Kabuto",
             "sources": [
@@ -19776,7 +19814,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(509, <ItemSourcesModel>{
+        new ItemSourcesBase(510, <ItemSourcesModel>{
             "item": "EquipmentHats12",
             "displayName": "Traffic Cone",
             "sources": [
@@ -19798,7 +19836,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(510, <ItemSourcesModel>{
+        new ItemSourcesBase(511, <ItemSourcesModel>{
             "item": "EquipmentHats120",
             "displayName": "Umbrella Brim",
             "sources": [
@@ -19839,7 +19877,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(511, <ItemSourcesModel>{
+        new ItemSourcesBase(512, <ItemSourcesModel>{
             "item": "EquipmentHats121",
             "displayName": "Bloo Creamer",
             "sources": [
@@ -19880,7 +19918,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(512, <ItemSourcesModel>{
+        new ItemSourcesBase(513, <ItemSourcesModel>{
             "item": "EquipmentHats122",
             "displayName": "Arcanist Crown",
             "sources": [
@@ -19907,7 +19945,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(513, <ItemSourcesModel>{
+        new ItemSourcesBase(514, <ItemSourcesModel>{
             "item": "EquipmentHats123",
             "displayName": "Prehistoric Battlehair",
             "sources": [
@@ -19929,7 +19967,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(514, <ItemSourcesModel>{
+        new ItemSourcesBase(515, <ItemSourcesModel>{
             "item": "EquipmentHats124",
             "displayName": "Alpine Beanie",
             "sources": [
@@ -19953,7 +19991,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(515, <ItemSourcesModel>{
+        new ItemSourcesBase(516, <ItemSourcesModel>{
             "item": "EquipmentHats125",
             "displayName": "Rudolph Antlers",
             "sources": [
@@ -19993,7 +20031,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(516, <ItemSourcesModel>{
+        new ItemSourcesBase(517, <ItemSourcesModel>{
             "item": "EquipmentHats126",
             "displayName": "Helper Elf Hat",
             "sources": [
@@ -20033,7 +20071,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(517, <ItemSourcesModel>{
+        new ItemSourcesBase(518, <ItemSourcesModel>{
             "item": "EquipmentHats127",
             "displayName": "Seal Team Skipper Hat",
             "sources": [
@@ -20071,7 +20109,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(518, <ItemSourcesModel>{
+        new ItemSourcesBase(519, <ItemSourcesModel>{
             "item": "EquipmentHats128",
             "displayName": "Lovely Top Hat",
             "sources": [
@@ -20111,7 +20149,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(519, <ItemSourcesModel>{
+        new ItemSourcesBase(520, <ItemSourcesModel>{
             "item": "EquipmentHats129",
             "displayName": "Polkadot Beanie",
             "sources": [
@@ -20151,7 +20189,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(520, <ItemSourcesModel>{
+        new ItemSourcesBase(521, <ItemSourcesModel>{
             "item": "EquipmentHats13",
             "displayName": "Propeller Cap",
             "sources": [
@@ -20173,7 +20211,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(521, <ItemSourcesModel>{
+        new ItemSourcesBase(522, <ItemSourcesModel>{
             "item": "EquipmentHats130",
             "displayName": "Leprechaun Hat",
             "sources": [
@@ -20213,7 +20251,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(522, <ItemSourcesModel>{
+        new ItemSourcesBase(523, <ItemSourcesModel>{
             "item": "EquipmentHats131",
             "displayName": "Lucky Ducky Brim",
             "sources": [
@@ -20253,7 +20291,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(523, <ItemSourcesModel>{
+        new ItemSourcesBase(524, <ItemSourcesModel>{
             "item": "EquipmentHats132",
             "displayName": "Time Traveler Top Hat",
             "sources": [
@@ -20291,7 +20329,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(524, <ItemSourcesModel>{
+        new ItemSourcesBase(525, <ItemSourcesModel>{
             "item": "EquipmentHats133",
             "displayName": "Native Headdress",
             "sources": [
@@ -20331,7 +20369,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(525, <ItemSourcesModel>{
+        new ItemSourcesBase(526, <ItemSourcesModel>{
             "item": "EquipmentHats134",
             "displayName": "Starry Hairpins",
             "sources": [
@@ -20371,7 +20409,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(526, <ItemSourcesModel>{
+        new ItemSourcesBase(527, <ItemSourcesModel>{
             "item": "EquipmentHats135",
             "displayName": "Blonde Hairpiece",
             "sources": [
@@ -20411,7 +20449,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(527, <ItemSourcesModel>{
+        new ItemSourcesBase(528, <ItemSourcesModel>{
             "item": "EquipmentHats139",
             "displayName": "Sun Hat",
             "sources": [
@@ -20451,7 +20489,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(528, <ItemSourcesModel>{
+        new ItemSourcesBase(529, <ItemSourcesModel>{
             "item": "EquipmentHats14",
             "displayName": "Baseball Hat",
             "sources": [
@@ -20473,7 +20511,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(529, <ItemSourcesModel>{
+        new ItemSourcesBase(530, <ItemSourcesModel>{
             "item": "EquipmentHats140",
             "displayName": "Legion Commander Bicorne",
             "sources": [
@@ -20497,7 +20535,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(530, <ItemSourcesModel>{
+        new ItemSourcesBase(531, <ItemSourcesModel>{
             "item": "EquipmentHats141",
             "displayName": "Fudd Hat",
             "sources": [
@@ -20537,7 +20575,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(531, <ItemSourcesModel>{
+        new ItemSourcesBase(532, <ItemSourcesModel>{
             "item": "EquipmentHats145",
             "displayName": "Witch Hat",
             "sources": [
@@ -20577,7 +20615,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(532, <ItemSourcesModel>{
+        new ItemSourcesBase(533, <ItemSourcesModel>{
             "item": "EquipmentHats146",
             "displayName": "Stiltmole Mask",
             "sources": [
@@ -20617,7 +20655,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(533, <ItemSourcesModel>{
+        new ItemSourcesBase(534, <ItemSourcesModel>{
             "item": "EquipmentHats147",
             "displayName": "Warlock Hat",
             "sources": [
@@ -20655,7 +20693,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(534, <ItemSourcesModel>{
+        new ItemSourcesBase(535, <ItemSourcesModel>{
             "item": "EquipmentHats15",
             "displayName": "Leather Cap",
             "sources": [
@@ -20677,7 +20715,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(535, <ItemSourcesModel>{
+        new ItemSourcesBase(536, <ItemSourcesModel>{
             "item": "EquipmentHats16",
             "displayName": "Top Hat",
             "sources": [
@@ -20699,7 +20737,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(536, <ItemSourcesModel>{
+        new ItemSourcesBase(537, <ItemSourcesModel>{
             "item": "EquipmentHats17",
             "displayName": "Copper Helmet",
             "sources": [
@@ -20753,7 +20791,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(537, <ItemSourcesModel>{
+        new ItemSourcesBase(538, <ItemSourcesModel>{
             "item": "EquipmentHats18",
             "displayName": "Iron Helmet",
             "sources": [
@@ -20807,7 +20845,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(538, <ItemSourcesModel>{
+        new ItemSourcesBase(539, <ItemSourcesModel>{
             "item": "EquipmentHats19",
             "displayName": "Platinum Helmet",
             "sources": [
@@ -20829,7 +20867,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(539, <ItemSourcesModel>{
+        new ItemSourcesBase(540, <ItemSourcesModel>{
             "item": "EquipmentHats2",
             "displayName": "Royal Turban",
             "sources": [
@@ -20883,7 +20921,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(540, <ItemSourcesModel>{
+        new ItemSourcesBase(541, <ItemSourcesModel>{
             "item": "EquipmentHats20",
             "displayName": "Militia Helm",
             "sources": [
@@ -20905,7 +20943,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(541, <ItemSourcesModel>{
+        new ItemSourcesBase(542, <ItemSourcesModel>{
             "item": "EquipmentHats21",
             "displayName": "Birthday Hat",
             "sources": [
@@ -20943,7 +20981,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(542, <ItemSourcesModel>{
+        new ItemSourcesBase(543, <ItemSourcesModel>{
             "item": "EquipmentHats22",
             "displayName": "Amarok Helmet",
             "sources": [
@@ -20965,7 +21003,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(543, <ItemSourcesModel>{
+        new ItemSourcesBase(544, <ItemSourcesModel>{
             "item": "EquipmentHats24",
             "displayName": "Farmer Brimest",
             "sources": [
@@ -21005,7 +21043,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(544, <ItemSourcesModel>{
+        new ItemSourcesBase(545, <ItemSourcesModel>{
             "item": "EquipmentHats25",
             "displayName": "Bored Beanie",
             "sources": [
@@ -21027,7 +21065,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(545, <ItemSourcesModel>{
+        new ItemSourcesBase(546, <ItemSourcesModel>{
             "item": "EquipmentHats26",
             "displayName": "Witch Hat",
             "sources": [
@@ -21049,7 +21087,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(546, <ItemSourcesModel>{
+        new ItemSourcesBase(547, <ItemSourcesModel>{
             "item": "EquipmentHats27",
             "displayName": "Paper Boat",
             "sources": [
@@ -21359,7 +21397,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(547, <ItemSourcesModel>{
+        new ItemSourcesBase(548, <ItemSourcesModel>{
             "item": "EquipmentHats28",
             "displayName": "Gold Helmet",
             "sources": [
@@ -21413,7 +21451,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(548, <ItemSourcesModel>{
+        new ItemSourcesBase(549, <ItemSourcesModel>{
             "item": "EquipmentHats29",
             "displayName": "Alien Headband",
             "sources": [
@@ -21435,7 +21473,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(549, <ItemSourcesModel>{
+        new ItemSourcesBase(550, <ItemSourcesModel>{
             "item": "EquipmentHats3",
             "displayName": "Thief Hood",
             "sources": [
@@ -21457,7 +21495,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(550, <ItemSourcesModel>{
+        new ItemSourcesBase(551, <ItemSourcesModel>{
             "item": "EquipmentHats30",
             "displayName": "Cowbo Galloneer",
             "sources": [
@@ -21479,7 +21517,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(551, <ItemSourcesModel>{
+        new ItemSourcesBase(552, <ItemSourcesModel>{
             "item": "EquipmentHats31",
             "displayName": "Smitty's Bubble Blowing Hat",
             "sources": [
@@ -21519,7 +21557,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(552, <ItemSourcesModel>{
+        new ItemSourcesBase(553, <ItemSourcesModel>{
             "item": "EquipmentHats32",
             "displayName": "Bandit Bob Mask",
             "sources": [
@@ -21591,7 +21629,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(553, <ItemSourcesModel>{
+        new ItemSourcesBase(554, <ItemSourcesModel>{
             "item": "EquipmentHats33",
             "displayName": "Paper Bag",
             "sources": [
@@ -21634,7 +21672,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(554, <ItemSourcesModel>{
+        new ItemSourcesBase(555, <ItemSourcesModel>{
             "item": "EquipmentHats34",
             "displayName": "Parasite",
             "sources": [
@@ -21695,7 +21733,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(555, <ItemSourcesModel>{
+        new ItemSourcesBase(556, <ItemSourcesModel>{
             "item": "EquipmentHats35",
             "displayName": "Diamond Horns",
             "sources": [
@@ -21721,7 +21759,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(556, <ItemSourcesModel>{
+        new ItemSourcesBase(557, <ItemSourcesModel>{
             "item": "EquipmentHats36",
             "displayName": "Halloween Pumpkin",
             "sources": [
@@ -21761,7 +21799,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(557, <ItemSourcesModel>{
+        new ItemSourcesBase(558, <ItemSourcesModel>{
             "item": "EquipmentHats37",
             "displayName": "Hotdog Hero",
             "sources": [
@@ -21821,7 +21859,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(558, <ItemSourcesModel>{
+        new ItemSourcesBase(559, <ItemSourcesModel>{
             "item": "EquipmentHats38",
             "displayName": "Invisible Hat",
             "sources": [
@@ -21859,7 +21897,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(559, <ItemSourcesModel>{
+        new ItemSourcesBase(560, <ItemSourcesModel>{
             "item": "EquipmentHats39",
             "displayName": "Grandma Disguise",
             "sources": [
@@ -21929,7 +21967,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(560, <ItemSourcesModel>{
+        new ItemSourcesBase(561, <ItemSourcesModel>{
             "item": "EquipmentHats40",
             "displayName": "Pardoned Turkey",
             "sources": [
@@ -21953,7 +21991,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(561, <ItemSourcesModel>{
+        new ItemSourcesBase(562, <ItemSourcesModel>{
             "item": "EquipmentHats41",
             "displayName": "Sleek Coif",
             "sources": [
@@ -21975,7 +22013,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(562, <ItemSourcesModel>{
+        new ItemSourcesBase(563, <ItemSourcesModel>{
             "item": "EquipmentHats42",
             "displayName": "Santa Hat",
             "sources": [
@@ -22015,7 +22053,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(563, <ItemSourcesModel>{
+        new ItemSourcesBase(564, <ItemSourcesModel>{
             "item": "EquipmentHats44",
             "displayName": "Jar",
             "sources": [
@@ -22037,7 +22075,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(564, <ItemSourcesModel>{
+        new ItemSourcesBase(565, <ItemSourcesModel>{
             "item": "EquipmentHats45",
             "displayName": "Giftmas Tree",
             "sources": [
@@ -22059,7 +22097,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(565, <ItemSourcesModel>{
+        new ItemSourcesBase(566, <ItemSourcesModel>{
             "item": "EquipmentHats46",
             "displayName": "Strawbiggy",
             "sources": [
@@ -22170,7 +22208,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(566, <ItemSourcesModel>{
+        new ItemSourcesBase(567, <ItemSourcesModel>{
             "item": "EquipmentHats47",
             "displayName": "Pop Cat",
             "sources": [
@@ -22263,7 +22301,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(567, <ItemSourcesModel>{
+        new ItemSourcesBase(568, <ItemSourcesModel>{
             "item": "EquipmentHats48",
             "displayName": "Dairy Dunk",
             "sources": [
@@ -22321,7 +22359,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(568, <ItemSourcesModel>{
+        new ItemSourcesBase(569, <ItemSourcesModel>{
             "item": "EquipmentHats49",
             "displayName": "The Classic",
             "sources": [
@@ -22363,7 +22401,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(569, <ItemSourcesModel>{
+        new ItemSourcesBase(570, <ItemSourcesModel>{
             "item": "EquipmentHats4Choppin",
             "displayName": "Stump Prop",
             "sources": [
@@ -22385,7 +22423,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(570, <ItemSourcesModel>{
+        new ItemSourcesBase(571, <ItemSourcesModel>{
             "item": "EquipmentHats5",
             "displayName": "White Headband",
             "sources": [
@@ -22551,7 +22589,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(571, <ItemSourcesModel>{
+        new ItemSourcesBase(572, <ItemSourcesModel>{
             "item": "EquipmentHats50",
             "displayName": "Green Beanie",
             "sources": [
@@ -22591,7 +22629,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(572, <ItemSourcesModel>{
+        new ItemSourcesBase(573, <ItemSourcesModel>{
             "item": "EquipmentHats51",
             "displayName": "Big Pretty Bow",
             "sources": [
@@ -22650,7 +22688,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(573, <ItemSourcesModel>{
+        new ItemSourcesBase(574, <ItemSourcesModel>{
             "item": "EquipmentHats52",
             "displayName": "Efaunt Helmet",
             "sources": [
@@ -22672,7 +22710,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(574, <ItemSourcesModel>{
+        new ItemSourcesBase(575, <ItemSourcesModel>{
             "item": "EquipmentHats53",
             "displayName": "Dementia Helmet",
             "sources": [
@@ -22694,7 +22732,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(575, <ItemSourcesModel>{
+        new ItemSourcesBase(576, <ItemSourcesModel>{
             "item": "EquipmentHats54",
             "displayName": "Void Imperium Helmet",
             "sources": [
@@ -22716,7 +22754,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(576, <ItemSourcesModel>{
+        new ItemSourcesBase(577, <ItemSourcesModel>{
             "item": "EquipmentHats55",
             "displayName": "Steam Cap",
             "sources": [
@@ -22756,7 +22794,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(577, <ItemSourcesModel>{
+        new ItemSourcesBase(578, <ItemSourcesModel>{
             "item": "EquipmentHats56",
             "displayName": "Bunny Ears",
             "sources": [
@@ -22812,7 +22850,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(578, <ItemSourcesModel>{
+        new ItemSourcesBase(579, <ItemSourcesModel>{
             "item": "EquipmentHats57",
             "displayName": "Big Bunny",
             "sources": [
@@ -22834,7 +22872,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(579, <ItemSourcesModel>{
+        new ItemSourcesBase(580, <ItemSourcesModel>{
             "item": "EquipmentHats58",
             "displayName": "Murmillo Helm",
             "sources": [
@@ -22856,7 +22894,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(580, <ItemSourcesModel>{
+        new ItemSourcesBase(581, <ItemSourcesModel>{
             "item": "EquipmentHats59",
             "displayName": "Conquistador Plume",
             "sources": [
@@ -22878,7 +22916,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(581, <ItemSourcesModel>{
+        new ItemSourcesBase(582, <ItemSourcesModel>{
             "item": "EquipmentHats6",
             "displayName": "Green Headband",
             "sources": [
@@ -22900,7 +22938,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(582, <ItemSourcesModel>{
+        new ItemSourcesBase(583, <ItemSourcesModel>{
             "item": "EquipmentHats60",
             "displayName": "Adornment of the High Priest",
             "sources": [
@@ -22922,7 +22960,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(583, <ItemSourcesModel>{
+        new ItemSourcesBase(584, <ItemSourcesModel>{
             "item": "EquipmentHats61",
             "displayName": "Mark of Member",
             "sources": [
@@ -22944,7 +22982,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(584, <ItemSourcesModel>{
+        new ItemSourcesBase(585, <ItemSourcesModel>{
             "item": "EquipmentHats62",
             "displayName": "Fluffy Ramsy",
             "sources": [
@@ -22966,7 +23004,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(585, <ItemSourcesModel>{
+        new ItemSourcesBase(586, <ItemSourcesModel>{
             "item": "EquipmentHats63",
             "displayName": "Summer Shell",
             "sources": [
@@ -23010,7 +23048,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(586, <ItemSourcesModel>{
+        new ItemSourcesBase(587, <ItemSourcesModel>{
             "item": "EquipmentHats64",
             "displayName": "Nuget Cake Fedora",
             "sources": [
@@ -23032,7 +23070,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(587, <ItemSourcesModel>{
+        new ItemSourcesBase(588, <ItemSourcesModel>{
             "item": "EquipmentHats65",
             "displayName": "The Red Boaty",
             "sources": [
@@ -23054,7 +23092,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(588, <ItemSourcesModel>{
+        new ItemSourcesBase(589, <ItemSourcesModel>{
             "item": "EquipmentHats66",
             "displayName": "Honker Hat",
             "sources": [
@@ -23076,7 +23114,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(589, <ItemSourcesModel>{
+        new ItemSourcesBase(590, <ItemSourcesModel>{
             "item": "EquipmentHats67",
             "displayName": "Acorn Topper",
             "sources": [
@@ -23098,7 +23136,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(590, <ItemSourcesModel>{
+        new ItemSourcesBase(591, <ItemSourcesModel>{
             "item": "EquipmentHats68",
             "displayName": "Chizoar Helmet",
             "sources": [
@@ -23120,7 +23158,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(591, <ItemSourcesModel>{
+        new ItemSourcesBase(592, <ItemSourcesModel>{
             "item": "EquipmentHats69",
             "displayName": "Giftmas Snoozy Cap",
             "sources": [
@@ -23142,7 +23180,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(592, <ItemSourcesModel>{
+        new ItemSourcesBase(593, <ItemSourcesModel>{
             "item": "EquipmentHats70",
             "displayName": "Lustre Veil",
             "sources": [
@@ -23164,7 +23202,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(593, <ItemSourcesModel>{
+        new ItemSourcesBase(594, <ItemSourcesModel>{
             "item": "EquipmentHats71",
             "displayName": "Diabolical Headcase",
             "sources": [
@@ -23186,7 +23224,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(594, <ItemSourcesModel>{
+        new ItemSourcesBase(595, <ItemSourcesModel>{
             "item": "EquipmentHats73",
             "displayName": "Engineer Helmet",
             "sources": [
@@ -23242,7 +23280,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(595, <ItemSourcesModel>{
+        new ItemSourcesBase(596, <ItemSourcesModel>{
             "item": "EquipmentHats74",
             "displayName": "Thin Veil of The Troll",
             "sources": [
@@ -23264,7 +23302,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(596, <ItemSourcesModel>{
+        new ItemSourcesBase(597, <ItemSourcesModel>{
             "item": "EquipmentHats75",
             "displayName": "Apple Launch Hat",
             "sources": [
@@ -23342,7 +23380,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(597, <ItemSourcesModel>{
+        new ItemSourcesBase(598, <ItemSourcesModel>{
             "item": "EquipmentHats76",
             "displayName": "Funny Hat",
             "sources": [
@@ -23380,7 +23418,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(598, <ItemSourcesModel>{
+        new ItemSourcesBase(599, <ItemSourcesModel>{
             "item": "EquipmentHats77",
             "displayName": "Magma Core Headdress",
             "sources": [
@@ -23402,7 +23440,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(599, <ItemSourcesModel>{
+        new ItemSourcesBase(600, <ItemSourcesModel>{
             "item": "EquipmentHats78",
             "displayName": "Meteorhead",
             "sources": [
@@ -23424,7 +23462,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(600, <ItemSourcesModel>{
+        new ItemSourcesBase(601, <ItemSourcesModel>{
             "item": "EquipmentHats79",
             "displayName": "Ice Guard Helmet",
             "sources": [
@@ -23446,7 +23484,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(601, <ItemSourcesModel>{
+        new ItemSourcesBase(602, <ItemSourcesModel>{
             "item": "EquipmentHats8",
             "displayName": "Purple Tupacband",
             "sources": [
@@ -23468,7 +23506,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(602, <ItemSourcesModel>{
+        new ItemSourcesBase(603, <ItemSourcesModel>{
             "item": "EquipmentHats80",
             "displayName": "Corgi Topper",
             "sources": [
@@ -23543,7 +23581,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(603, <ItemSourcesModel>{
+        new ItemSourcesBase(604, <ItemSourcesModel>{
             "item": "EquipmentHats81",
             "displayName": "Siege Captain Cap",
             "sources": [
@@ -23570,7 +23608,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(604, <ItemSourcesModel>{
+        new ItemSourcesBase(605, <ItemSourcesModel>{
             "item": "EquipmentHats82",
             "displayName": "Ele Sorcerer Pointed Hat",
             "sources": [
@@ -23598,7 +23636,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(605, <ItemSourcesModel>{
+        new ItemSourcesBase(606, <ItemSourcesModel>{
             "item": "EquipmentHats83",
             "displayName": "Skulled Helmet of the Divine",
             "sources": [
@@ -23620,7 +23658,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(606, <ItemSourcesModel>{
+        new ItemSourcesBase(607, <ItemSourcesModel>{
             "item": "EquipmentHats84",
             "displayName": "The Crow Perch",
             "sources": [
@@ -23642,7 +23680,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(607, <ItemSourcesModel>{
+        new ItemSourcesBase(608, <ItemSourcesModel>{
             "item": "EquipmentHats85",
             "displayName": "Bedsheet with Holes",
             "sources": [
@@ -23751,7 +23789,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(608, <ItemSourcesModel>{
+        new ItemSourcesBase(609, <ItemSourcesModel>{
             "item": "EquipmentHats86",
             "displayName": "Carrotman Mask",
             "sources": [
@@ -23826,7 +23864,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(609, <ItemSourcesModel>{
+        new ItemSourcesBase(610, <ItemSourcesModel>{
             "item": "EquipmentHats87",
             "displayName": "Glublin Mask",
             "sources": [
@@ -23917,7 +23955,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(610, <ItemSourcesModel>{
+        new ItemSourcesBase(611, <ItemSourcesModel>{
             "item": "EquipmentHats88",
             "displayName": "Bloque Mask",
             "sources": [
@@ -24008,7 +24046,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(611, <ItemSourcesModel>{
+        new ItemSourcesBase(612, <ItemSourcesModel>{
             "item": "EquipmentHats89",
             "displayName": "Borzoi Topper",
             "sources": [
@@ -24048,7 +24086,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(612, <ItemSourcesModel>{
+        new ItemSourcesBase(613, <ItemSourcesModel>{
             "item": "EquipmentHats9",
             "displayName": "Yellow Headband",
             "sources": [
@@ -24070,7 +24108,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(613, <ItemSourcesModel>{
+        new ItemSourcesBase(614, <ItemSourcesModel>{
             "item": "EquipmentHats90",
             "displayName": "Straw Hat",
             "sources": [
@@ -24092,7 +24130,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(614, <ItemSourcesModel>{
+        new ItemSourcesBase(615, <ItemSourcesModel>{
             "item": "EquipmentHats91",
             "displayName": "Wig Bandana",
             "sources": [
@@ -24114,7 +24152,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(615, <ItemSourcesModel>{
+        new ItemSourcesBase(616, <ItemSourcesModel>{
             "item": "EquipmentHats92",
             "displayName": "Funky Hat",
             "sources": [
@@ -24136,7 +24174,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(616, <ItemSourcesModel>{
+        new ItemSourcesBase(617, <ItemSourcesModel>{
             "item": "EquipmentHats93",
             "displayName": "Reinforced Headband",
             "sources": [
@@ -24158,7 +24196,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(617, <ItemSourcesModel>{
+        new ItemSourcesBase(618, <ItemSourcesModel>{
             "item": "EquipmentHats94",
             "displayName": "Shogun Helmet",
             "sources": [
@@ -24180,7 +24218,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(618, <ItemSourcesModel>{
+        new ItemSourcesBase(619, <ItemSourcesModel>{
             "item": "EquipmentHats95",
             "displayName": "Gilded Headband",
             "sources": [
@@ -24202,7 +24240,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(619, <ItemSourcesModel>{
+        new ItemSourcesBase(620, <ItemSourcesModel>{
             "item": "EquipmentHats96",
             "displayName": "Bamboo Hat",
             "sources": [
@@ -24258,7 +24296,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(620, <ItemSourcesModel>{
+        new ItemSourcesBase(621, <ItemSourcesModel>{
             "item": "EquipmentHats97",
             "displayName": "Festive Beast Mask",
             "sources": [
@@ -24280,7 +24318,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(621, <ItemSourcesModel>{
+        new ItemSourcesBase(622, <ItemSourcesModel>{
             "item": "EquipmentHats98",
             "displayName": "Heiress Headdress",
             "sources": [
@@ -24302,7 +24340,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(622, <ItemSourcesModel>{
+        new ItemSourcesBase(623, <ItemSourcesModel>{
             "item": "EquipmentHats99",
             "displayName": "Spirited Mane",
             "sources": [
@@ -24324,7 +24362,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(623, <ItemSourcesModel>{
+        new ItemSourcesBase(624, <ItemSourcesModel>{
             "item": "EquipmentHatsBeg1",
             "displayName": "Ice Cream Sundae",
             "sources": [
@@ -24348,7 +24386,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(624, <ItemSourcesModel>{
+        new ItemSourcesBase(625, <ItemSourcesModel>{
             "item": "EquipmentKeychain0",
             "displayName": "Simple Key Chain",
             "sources": [
@@ -24418,7 +24456,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(625, <ItemSourcesModel>{
+        new ItemSourcesBase(626, <ItemSourcesModel>{
             "item": "EquipmentKeychain1",
             "displayName": "Leafy Chain",
             "sources": [
@@ -24472,7 +24510,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(626, <ItemSourcesModel>{
+        new ItemSourcesBase(627, <ItemSourcesModel>{
             "item": "EquipmentKeychain10",
             "displayName": "Cactus Chain",
             "sources": [
@@ -24510,7 +24548,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(627, <ItemSourcesModel>{
+        new ItemSourcesBase(628, <ItemSourcesModel>{
             "item": "EquipmentKeychain11",
             "displayName": "Relic Chain",
             "sources": [
@@ -24568,7 +24606,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(628, <ItemSourcesModel>{
+        new ItemSourcesBase(629, <ItemSourcesModel>{
             "item": "EquipmentKeychain12",
             "displayName": "Balloon Dog Chain",
             "sources": [
@@ -24606,7 +24644,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(629, <ItemSourcesModel>{
+        new ItemSourcesBase(630, <ItemSourcesModel>{
             "item": "EquipmentKeychain13",
             "displayName": "Frozen Tart Chain",
             "sources": [
@@ -24644,7 +24682,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(630, <ItemSourcesModel>{
+        new ItemSourcesBase(631, <ItemSourcesModel>{
             "item": "EquipmentKeychain14",
             "displayName": "Whatamelon Chain",
             "sources": [
@@ -24682,7 +24720,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(631, <ItemSourcesModel>{
+        new ItemSourcesBase(632, <ItemSourcesModel>{
             "item": "EquipmentKeychain15",
             "displayName": "9 Ball Chain",
             "sources": [
@@ -24720,7 +24758,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(632, <ItemSourcesModel>{
+        new ItemSourcesBase(633, <ItemSourcesModel>{
             "item": "EquipmentKeychain16",
             "displayName": "Pincer Hand Chain",
             "sources": [
@@ -24758,7 +24796,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(633, <ItemSourcesModel>{
+        new ItemSourcesBase(634, <ItemSourcesModel>{
             "item": "EquipmentKeychain17",
             "displayName": "Gilded Key Chain",
             "sources": [
@@ -24812,7 +24850,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(634, <ItemSourcesModel>{
+        new ItemSourcesBase(635, <ItemSourcesModel>{
             "item": "EquipmentKeychain18",
             "displayName": "Sushi Chain",
             "sources": [
@@ -24850,7 +24888,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(635, <ItemSourcesModel>{
+        new ItemSourcesBase(636, <ItemSourcesModel>{
             "item": "EquipmentKeychain19",
             "displayName": "Time Candy Chain",
             "sources": [
@@ -24888,7 +24926,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(636, <ItemSourcesModel>{
+        new ItemSourcesBase(637, <ItemSourcesModel>{
             "item": "EquipmentKeychain2",
             "displayName": "Red Sneaker Chain",
             "sources": [
@@ -24942,7 +24980,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(637, <ItemSourcesModel>{
+        new ItemSourcesBase(638, <ItemSourcesModel>{
             "item": "EquipmentKeychain20",
             "displayName": "Star Blobulyte Galaxy Chain",
             "sources": [
@@ -24999,7 +25037,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(638, <ItemSourcesModel>{
+        new ItemSourcesBase(639, <ItemSourcesModel>{
             "item": "EquipmentKeychain21",
             "displayName": "Mmm Donut Chain",
             "sources": [
@@ -25037,7 +25075,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(639, <ItemSourcesModel>{
+        new ItemSourcesBase(640, <ItemSourcesModel>{
             "item": "EquipmentKeychain22",
             "displayName": "Negative 7 Chain",
             "sources": [
@@ -25093,7 +25131,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(640, <ItemSourcesModel>{
+        new ItemSourcesBase(641, <ItemSourcesModel>{
             "item": "EquipmentKeychain23",
             "displayName": "Diamond Honker Chain",
             "sources": [
@@ -25131,7 +25169,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(641, <ItemSourcesModel>{
+        new ItemSourcesBase(642, <ItemSourcesModel>{
             "item": "EquipmentKeychain24",
             "displayName": "BobGoldPickle Chain",
             "sources": [
@@ -25169,7 +25207,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(642, <ItemSourcesModel>{
+        new ItemSourcesBase(643, <ItemSourcesModel>{
             "item": "EquipmentKeychain26",
             "displayName": "Key to Desert Chain",
             "sources": [
@@ -25194,7 +25232,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(643, <ItemSourcesModel>{
+        new ItemSourcesBase(644, <ItemSourcesModel>{
             "item": "EquipmentKeychain29",
             "displayName": "Spiritlord Horn Chain",
             "sources": [
@@ -25216,7 +25254,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(644, <ItemSourcesModel>{
+        new ItemSourcesBase(645, <ItemSourcesModel>{
             "item": "EquipmentKeychain3",
             "displayName": "Wartooth Chain",
             "sources": [
@@ -25270,7 +25308,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(645, <ItemSourcesModel>{
+        new ItemSourcesBase(646, <ItemSourcesModel>{
             "item": "EquipmentKeychain4",
             "displayName": "8 Ball Chain",
             "sources": [
@@ -25324,7 +25362,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(646, <ItemSourcesModel>{
+        new ItemSourcesBase(647, <ItemSourcesModel>{
             "item": "EquipmentKeychain5",
             "displayName": "Piggy Chain",
             "sources": [
@@ -25378,7 +25416,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(647, <ItemSourcesModel>{
+        new ItemSourcesBase(648, <ItemSourcesModel>{
             "item": "EquipmentKeychain6",
             "displayName": "Dumbphone Chain",
             "sources": [
@@ -25432,7 +25470,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(648, <ItemSourcesModel>{
+        new ItemSourcesBase(649, <ItemSourcesModel>{
             "item": "EquipmentKeychain7",
             "displayName": "Horn Chain",
             "sources": [
@@ -25486,7 +25524,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(649, <ItemSourcesModel>{
+        new ItemSourcesBase(650, <ItemSourcesModel>{
             "item": "EquipmentKeychain8",
             "displayName": "Rustic Key Chain",
             "sources": [
@@ -25540,7 +25578,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(650, <ItemSourcesModel>{
+        new ItemSourcesBase(651, <ItemSourcesModel>{
             "item": "EquipmentKeychain9",
             "displayName": "Taco Chain",
             "sources": [
@@ -25578,7 +25616,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(651, <ItemSourcesModel>{
+        new ItemSourcesBase(652, <ItemSourcesModel>{
             "item": "EquipmentNametag1",
             "displayName": "Riftwalker Nametag",
             "sources": [
@@ -25600,7 +25638,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(652, <ItemSourcesModel>{
+        new ItemSourcesBase(653, <ItemSourcesModel>{
             "item": "EquipmentNametag10",
             "displayName": "3rd Anniversary IdleOn Nametag",
             "sources": [
@@ -25660,7 +25698,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(653, <ItemSourcesModel>{
+        new ItemSourcesBase(654, <ItemSourcesModel>{
             "item": "EquipmentNametag11",
             "displayName": "Nightshade Nametag",
             "sources": [
@@ -25752,7 +25790,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(654, <ItemSourcesModel>{
+        new ItemSourcesBase(655, <ItemSourcesModel>{
             "item": "EquipmentNametag12",
             "displayName": "Megafeather Nametag",
             "sources": [
@@ -25832,7 +25870,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(655, <ItemSourcesModel>{
+        new ItemSourcesBase(656, <ItemSourcesModel>{
             "item": "EquipmentNametag13",
             "displayName": "Timeless Nametag",
             "sources": [
@@ -25872,7 +25910,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(656, <ItemSourcesModel>{
+        new ItemSourcesBase(657, <ItemSourcesModel>{
             "item": "EquipmentNametag14",
             "displayName": "Snowflake Nametag",
             "sources": [
@@ -25930,7 +25968,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(657, <ItemSourcesModel>{
+        new ItemSourcesBase(658, <ItemSourcesModel>{
             "item": "EquipmentNametag15",
             "displayName": "Frostyman Nametag",
             "sources": [
@@ -26004,7 +26042,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(658, <ItemSourcesModel>{
+        new ItemSourcesBase(659, <ItemSourcesModel>{
             "item": "EquipmentNametag16",
             "displayName": "Lovely Day Nametag",
             "sources": [
@@ -26061,7 +26099,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(659, <ItemSourcesModel>{
+        new ItemSourcesBase(660, <ItemSourcesModel>{
             "item": "EquipmentNametag17",
             "displayName": "Spectacular 4th Year Nametag",
             "sources": [
@@ -26117,7 +26155,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(660, <ItemSourcesModel>{
+        new ItemSourcesBase(661, <ItemSourcesModel>{
             "item": "EquipmentNametag18",
             "displayName": "4th Anniversary IdleOn Nametag",
             "sources": [
@@ -26159,7 +26197,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(661, <ItemSourcesModel>{
+        new ItemSourcesBase(662, <ItemSourcesModel>{
             "item": "EquipmentNametag19",
             "displayName": "Aethermoon Nametag",
             "sources": [
@@ -26199,7 +26237,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(662, <ItemSourcesModel>{
+        new ItemSourcesBase(663, <ItemSourcesModel>{
             "item": "EquipmentNametag20",
             "displayName": "Deadbones Nametag",
             "sources": [
@@ -26255,7 +26293,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(663, <ItemSourcesModel>{
+        new ItemSourcesBase(664, <ItemSourcesModel>{
             "item": "EquipmentNametag21",
             "displayName": "Treasure Nametag",
             "sources": [
@@ -26298,7 +26336,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(664, <ItemSourcesModel>{
+        new ItemSourcesBase(665, <ItemSourcesModel>{
             "item": "EquipmentNametag29",
             "displayName": "Reliquarium Nametag",
             "sources": [
@@ -26320,7 +26358,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(665, <ItemSourcesModel>{
+        new ItemSourcesBase(666, <ItemSourcesModel>{
             "item": "EquipmentNametag3",
             "displayName": "Balling Nametag",
             "sources": [
@@ -26349,7 +26387,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(666, <ItemSourcesModel>{
+        new ItemSourcesBase(667, <ItemSourcesModel>{
             "item": "EquipmentNametag30",
             "displayName": "Cropfall Nametag",
             "sources": [
@@ -26373,7 +26411,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(667, <ItemSourcesModel>{
+        new ItemSourcesBase(668, <ItemSourcesModel>{
             "item": "EquipmentNametag31",
             "displayName": "Gingerbread Nametag",
             "sources": [
@@ -26429,7 +26467,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(668, <ItemSourcesModel>{
+        new ItemSourcesBase(669, <ItemSourcesModel>{
             "item": "EquipmentNametag32",
             "displayName": "Sweet Chocolate Nametag",
             "sources": [
@@ -26471,7 +26509,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(669, <ItemSourcesModel>{
+        new ItemSourcesBase(670, <ItemSourcesModel>{
             "item": "EquipmentNametag33",
             "displayName": "Pot of Gold Nametag",
             "sources": [
@@ -26511,7 +26549,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(670, <ItemSourcesModel>{
+        new ItemSourcesBase(671, <ItemSourcesModel>{
             "item": "EquipmentNametag34",
             "displayName": "Emerald Nametag",
             "sources": [
@@ -26569,7 +26607,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(671, <ItemSourcesModel>{
+        new ItemSourcesBase(672, <ItemSourcesModel>{
             "item": "EquipmentNametag35",
             "displayName": "5th Anniversary IdleOn Nametag",
             "sources": [
@@ -26611,7 +26649,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(672, <ItemSourcesModel>{
+        new ItemSourcesBase(673, <ItemSourcesModel>{
             "item": "EquipmentNametag36",
             "displayName": "Wonderful 5th Year Nametag",
             "sources": [
@@ -26635,7 +26673,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(673, <ItemSourcesModel>{
+        new ItemSourcesBase(674, <ItemSourcesModel>{
             "item": "EquipmentNametag37",
             "displayName": "Grand Egg Nametag",
             "sources": [
@@ -26673,7 +26711,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(674, <ItemSourcesModel>{
+        new ItemSourcesBase(675, <ItemSourcesModel>{
             "item": "EquipmentNametag4",
             "displayName": "Vman Nametag",
             "sources": [
@@ -26695,7 +26733,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(675, <ItemSourcesModel>{
+        new ItemSourcesBase(676, <ItemSourcesModel>{
             "item": "EquipmentNametag41",
             "displayName": "All That Glitters Nametag",
             "sources": [
@@ -26719,7 +26757,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(676, <ItemSourcesModel>{
+        new ItemSourcesBase(677, <ItemSourcesModel>{
             "item": "EquipmentNametag42",
             "displayName": "Singed Nametag",
             "sources": [
@@ -26743,7 +26781,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(677, <ItemSourcesModel>{
+        new ItemSourcesBase(678, <ItemSourcesModel>{
             "item": "EquipmentNametag44",
             "displayName": "Spooky Scary Nametag",
             "sources": [
@@ -26767,7 +26805,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(678, <ItemSourcesModel>{
+        new ItemSourcesBase(679, <ItemSourcesModel>{
             "item": "EquipmentNametag5",
             "displayName": "Spring Flowers Nametag",
             "sources": [
@@ -26825,7 +26863,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(679, <ItemSourcesModel>{
+        new ItemSourcesBase(680, <ItemSourcesModel>{
             "item": "EquipmentNametag6b",
             "displayName": "Trash Tuna Nametag",
             "sources": [
@@ -26847,7 +26885,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(680, <ItemSourcesModel>{
+        new ItemSourcesBase(681, <ItemSourcesModel>{
             "item": "EquipmentNametag7",
             "displayName": "Island Adventurer Nametag",
             "sources": [
@@ -26869,7 +26907,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(681, <ItemSourcesModel>{
+        new ItemSourcesBase(682, <ItemSourcesModel>{
             "item": "EquipmentNametag8",
             "displayName": "Summer Shovel Nametag",
             "sources": [
@@ -26930,7 +26968,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(682, <ItemSourcesModel>{
+        new ItemSourcesBase(683, <ItemSourcesModel>{
             "item": "EquipmentNametag9",
             "displayName": "Falloween Nametag",
             "sources": [
@@ -26991,7 +27029,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(683, <ItemSourcesModel>{
+        new ItemSourcesBase(684, <ItemSourcesModel>{
             "item": "EquipmentNametagReplica0",
             "displayName": "Replica Nametag",
             "sources": [
@@ -27013,7 +27051,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(684, <ItemSourcesModel>{
+        new ItemSourcesBase(685, <ItemSourcesModel>{
             "item": "EquipmentNametagReplica43",
             "displayName": "Tome Immortal Nametag",
             "sources": [
@@ -27035,7 +27073,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(685, <ItemSourcesModel>{
+        new ItemSourcesBase(686, <ItemSourcesModel>{
             "item": "EquipmentPants1",
             "displayName": "Torn Jeans",
             "sources": [
@@ -27057,7 +27095,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(686, <ItemSourcesModel>{
+        new ItemSourcesBase(687, <ItemSourcesModel>{
             "item": "EquipmentPants10",
             "displayName": "Give Up On Life Pants",
             "sources": [
@@ -27223,7 +27261,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(687, <ItemSourcesModel>{
+        new ItemSourcesBase(688, <ItemSourcesModel>{
             "item": "EquipmentPants15",
             "displayName": "Bleached Designer Wode Patch Pants",
             "sources": [
@@ -27245,7 +27283,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(688, <ItemSourcesModel>{
+        new ItemSourcesBase(689, <ItemSourcesModel>{
             "item": "EquipmentPants16",
             "displayName": "Adam's Leaf",
             "sources": [
@@ -27267,7 +27305,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(689, <ItemSourcesModel>{
+        new ItemSourcesBase(690, <ItemSourcesModel>{
             "item": "EquipmentPants17",
             "displayName": "Amarok Hinds",
             "sources": [
@@ -27289,7 +27327,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(690, <ItemSourcesModel>{
+        new ItemSourcesBase(691, <ItemSourcesModel>{
             "item": "EquipmentPants18",
             "displayName": "Dirty Coal Miner Baggy Soot Pants",
             "sources": [
@@ -27311,7 +27349,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(691, <ItemSourcesModel>{
+        new ItemSourcesBase(692, <ItemSourcesModel>{
             "item": "EquipmentPants19",
             "displayName": "Trimmed Rune Platelegs",
             "sources": [
@@ -27333,7 +27371,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(692, <ItemSourcesModel>{
+        new ItemSourcesBase(693, <ItemSourcesModel>{
             "item": "EquipmentPants2",
             "displayName": "Copper Platelegs",
             "sources": [
@@ -27355,7 +27393,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(693, <ItemSourcesModel>{
+        new ItemSourcesBase(694, <ItemSourcesModel>{
             "item": "EquipmentPants20",
             "displayName": "Efaunt Hipilium",
             "sources": [
@@ -27377,7 +27415,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(694, <ItemSourcesModel>{
+        new ItemSourcesBase(695, <ItemSourcesModel>{
             "item": "EquipmentPants21",
             "displayName": "Void Imperium Shardshins",
             "sources": [
@@ -27399,7 +27437,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(695, <ItemSourcesModel>{
+        new ItemSourcesBase(696, <ItemSourcesModel>{
             "item": "EquipmentPants22",
             "displayName": "Fishing Overalls",
             "sources": [
@@ -27421,7 +27459,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(696, <ItemSourcesModel>{
+        new ItemSourcesBase(697, <ItemSourcesModel>{
             "item": "EquipmentPants23",
             "displayName": "Bandito Pantaloon",
             "sources": [
@@ -27443,7 +27481,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(697, <ItemSourcesModel>{
+        new ItemSourcesBase(698, <ItemSourcesModel>{
             "item": "EquipmentPants24",
             "displayName": "Lustre Scales",
             "sources": [
@@ -27465,7 +27503,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(698, <ItemSourcesModel>{
+        new ItemSourcesBase(699, <ItemSourcesModel>{
             "item": "EquipmentPants25",
             "displayName": "Diabolical Trimed Leg Guards",
             "sources": [
@@ -27487,7 +27525,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(699, <ItemSourcesModel>{
+        new ItemSourcesBase(700, <ItemSourcesModel>{
             "item": "EquipmentPants26",
             "displayName": "Magma Core Battleskirt",
             "sources": [
@@ -27509,7 +27547,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(700, <ItemSourcesModel>{
+        new ItemSourcesBase(701, <ItemSourcesModel>{
             "item": "EquipmentPants27",
             "displayName": "Spiked Leggings of the Divine",
             "sources": [
@@ -27531,7 +27569,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(701, <ItemSourcesModel>{
+        new ItemSourcesBase(702, <ItemSourcesModel>{
             "item": "EquipmentPants29",
             "displayName": "Marbiglass Legplates",
             "sources": [
@@ -27553,7 +27591,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(702, <ItemSourcesModel>{
+        new ItemSourcesBase(703, <ItemSourcesModel>{
             "item": "EquipmentPants3",
             "displayName": "Iron Platelegs",
             "sources": [
@@ -27575,7 +27613,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(703, <ItemSourcesModel>{
+        new ItemSourcesBase(704, <ItemSourcesModel>{
             "item": "EquipmentPants30",
             "displayName": "Tatters of the Gods",
             "sources": [
@@ -27597,7 +27635,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(704, <ItemSourcesModel>{
+        new ItemSourcesBase(705, <ItemSourcesModel>{
             "item": "EquipmentPants31",
             "displayName": "Emperor Zubon",
             "sources": [
@@ -27619,7 +27657,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(705, <ItemSourcesModel>{
+        new ItemSourcesBase(706, <ItemSourcesModel>{
             "item": "EquipmentPants32",
             "displayName": "Prehistoric Pantaloons",
             "sources": [
@@ -27641,7 +27679,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(706, <ItemSourcesModel>{
+        new ItemSourcesBase(707, <ItemSourcesModel>{
             "item": "EquipmentPants4",
             "displayName": "Gold Platelegs",
             "sources": [
@@ -27695,7 +27733,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(707, <ItemSourcesModel>{
+        new ItemSourcesBase(708, <ItemSourcesModel>{
             "item": "EquipmentPants5",
             "displayName": "Platinum Shins",
             "sources": [
@@ -27749,7 +27787,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(708, <ItemSourcesModel>{
+        new ItemSourcesBase(709, <ItemSourcesModel>{
             "item": "EquipmentPants6",
             "displayName": "Dementia Shins",
             "sources": [
@@ -27771,7 +27809,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(709, <ItemSourcesModel>{
+        new ItemSourcesBase(710, <ItemSourcesModel>{
             "item": "EquipmentPants8",
             "displayName": "Twisted Scales",
             "sources": [
@@ -27793,7 +27831,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(710, <ItemSourcesModel>{
+        new ItemSourcesBase(711, <ItemSourcesModel>{
             "item": "EquipmentPants9",
             "displayName": "Chizoar Scaled Leggings",
             "sources": [
@@ -27815,7 +27853,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(711, <ItemSourcesModel>{
+        new ItemSourcesBase(712, <ItemSourcesModel>{
             "item": "EquipmentPendant10",
             "displayName": "Sleek Shank",
             "sources": [
@@ -27837,7 +27875,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(712, <ItemSourcesModel>{
+        new ItemSourcesBase(713, <ItemSourcesModel>{
             "item": "EquipmentPendant11",
             "displayName": "Carrot Horror",
             "sources": [
@@ -27859,7 +27897,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(713, <ItemSourcesModel>{
+        new ItemSourcesBase(714, <ItemSourcesModel>{
             "item": "EquipmentPendant12",
             "displayName": "Tarantulight",
             "sources": [
@@ -27881,7 +27919,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(714, <ItemSourcesModel>{
+        new ItemSourcesBase(715, <ItemSourcesModel>{
             "item": "EquipmentPendant14",
             "displayName": "Fuscismatia",
             "sources": [
@@ -27903,7 +27941,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(715, <ItemSourcesModel>{
+        new ItemSourcesBase(716, <ItemSourcesModel>{
             "item": "EquipmentPendant16",
             "displayName": "Strung Bludgeon",
             "sources": [
@@ -27925,7 +27963,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(716, <ItemSourcesModel>{
+        new ItemSourcesBase(717, <ItemSourcesModel>{
             "item": "EquipmentPendant17",
             "displayName": "Chaotic Amarok Pendant",
             "sources": [
@@ -27947,7 +27985,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(717, <ItemSourcesModel>{
+        new ItemSourcesBase(718, <ItemSourcesModel>{
             "item": "EquipmentPendant18",
             "displayName": "Strung Steamy",
             "sources": [
@@ -27985,7 +28023,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(718, <ItemSourcesModel>{
+        new ItemSourcesBase(719, <ItemSourcesModel>{
             "item": "EquipmentPendant19",
             "displayName": "Cedar Pendant",
             "sources": [
@@ -28007,7 +28045,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(719, <ItemSourcesModel>{
+        new ItemSourcesBase(720, <ItemSourcesModel>{
             "item": "EquipmentPendant20",
             "displayName": "Fishhead Pendant",
             "sources": [
@@ -28029,7 +28067,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(720, <ItemSourcesModel>{
+        new ItemSourcesBase(721, <ItemSourcesModel>{
             "item": "EquipmentPendant21",
             "displayName": "Deathly Cluster Pendant",
             "sources": [
@@ -28051,7 +28089,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(721, <ItemSourcesModel>{
+        new ItemSourcesBase(722, <ItemSourcesModel>{
             "item": "EquipmentPendant22",
             "displayName": "Hallowed Tail Pendant",
             "sources": [
@@ -28073,7 +28111,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(722, <ItemSourcesModel>{
+        new ItemSourcesBase(723, <ItemSourcesModel>{
             "item": "EquipmentPendant23",
             "displayName": "Persephones Bouquet",
             "sources": [
@@ -28095,7 +28133,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(723, <ItemSourcesModel>{
+        new ItemSourcesBase(724, <ItemSourcesModel>{
             "item": "EquipmentPendant24",
             "displayName": "Chizoars Blankie",
             "sources": [
@@ -28149,7 +28187,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(724, <ItemSourcesModel>{
+        new ItemSourcesBase(725, <ItemSourcesModel>{
             "item": "EquipmentPendant25",
             "displayName": "Chizoars Caustic Scarf",
             "sources": [
@@ -28171,7 +28209,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(725, <ItemSourcesModel>{
+        new ItemSourcesBase(726, <ItemSourcesModel>{
             "item": "EquipmentPendant26",
             "displayName": "Polished Bludgeon",
             "sources": [
@@ -28193,7 +28231,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(726, <ItemSourcesModel>{
+        new ItemSourcesBase(727, <ItemSourcesModel>{
             "item": "EquipmentPendant27",
             "displayName": "Skullfish Pendant",
             "sources": [
@@ -28215,7 +28253,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(727, <ItemSourcesModel>{
+        new ItemSourcesBase(728, <ItemSourcesModel>{
             "item": "EquipmentPendant28",
             "displayName": "Crescent Moon Pendant",
             "sources": [
@@ -28243,7 +28281,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(728, <ItemSourcesModel>{
+        new ItemSourcesBase(729, <ItemSourcesModel>{
             "item": "EquipmentPendant29",
             "displayName": "Strung Tooth of the Divine",
             "sources": [
@@ -28297,7 +28335,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(729, <ItemSourcesModel>{
+        new ItemSourcesBase(730, <ItemSourcesModel>{
             "item": "EquipmentPendant30",
             "displayName": "The Divine Scarf",
             "sources": [
@@ -28319,7 +28357,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(730, <ItemSourcesModel>{
+        new ItemSourcesBase(731, <ItemSourcesModel>{
             "item": "EquipmentPendant31",
             "displayName": "Deathbloom Flower Pendant",
             "sources": [
@@ -28348,7 +28386,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(731, <ItemSourcesModel>{
+        new ItemSourcesBase(732, <ItemSourcesModel>{
             "item": "EquipmentPendant32",
             "displayName": "Slimy Necklace",
             "sources": [
@@ -28370,7 +28408,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(732, <ItemSourcesModel>{
+        new ItemSourcesBase(733, <ItemSourcesModel>{
             "item": "EquipmentPendant33",
             "displayName": "Emerald Bling Pendant",
             "sources": [
@@ -28397,7 +28435,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(733, <ItemSourcesModel>{
+        new ItemSourcesBase(734, <ItemSourcesModel>{
             "item": "EquipmentPendant34",
             "displayName": "Charred Pendant",
             "sources": [
@@ -28419,7 +28457,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(734, <ItemSourcesModel>{
+        new ItemSourcesBase(735, <ItemSourcesModel>{
             "item": "EquipmentPendant35",
             "displayName": "Bramble of the Emperor",
             "sources": [
@@ -28457,7 +28495,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(735, <ItemSourcesModel>{
+        new ItemSourcesBase(736, <ItemSourcesModel>{
             "item": "EquipmentPendant36",
             "displayName": "Butterfly Pendant",
             "sources": [
@@ -28479,7 +28517,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(736, <ItemSourcesModel>{
+        new ItemSourcesBase(737, <ItemSourcesModel>{
             "item": "EquipmentPendant6",
             "displayName": "Blubbery Icecream",
             "sources": [
@@ -28503,7 +28541,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(737, <ItemSourcesModel>{
+        new ItemSourcesBase(738, <ItemSourcesModel>{
             "item": "EquipmentPendant9",
             "displayName": "Little Wooden Katana",
             "sources": [
@@ -28525,7 +28563,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(738, <ItemSourcesModel>{
+        new ItemSourcesBase(739, <ItemSourcesModel>{
             "item": "EquipmentPunching1",
             "displayName": "Boxing Gloves",
             "sources": [
@@ -28547,7 +28585,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(739, <ItemSourcesModel>{
+        new ItemSourcesBase(740, <ItemSourcesModel>{
             "item": "EquipmentPunching10",
             "displayName": "Pentastud Slapper",
             "sources": [
@@ -28569,7 +28607,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(740, <ItemSourcesModel>{
+        new ItemSourcesBase(741, <ItemSourcesModel>{
             "item": "EquipmentPunching11",
             "displayName": "Mittens of the Gods",
             "sources": [
@@ -28591,7 +28629,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(741, <ItemSourcesModel>{
+        new ItemSourcesBase(742, <ItemSourcesModel>{
             "item": "EquipmentPunching12",
             "displayName": "Talon of the Hawk",
             "sources": [
@@ -28613,7 +28651,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(742, <ItemSourcesModel>{
+        new ItemSourcesBase(743, <ItemSourcesModel>{
             "item": "EquipmentPunching2",
             "displayName": "The Stingers",
             "sources": [
@@ -28635,7 +28673,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(743, <ItemSourcesModel>{
+        new ItemSourcesBase(744, <ItemSourcesModel>{
             "item": "EquipmentPunching3",
             "displayName": "Bandage Wraps",
             "sources": [
@@ -28657,7 +28695,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(744, <ItemSourcesModel>{
+        new ItemSourcesBase(745, <ItemSourcesModel>{
             "item": "EquipmentPunching4",
             "displayName": "Uninflated Glove",
             "sources": [
@@ -28679,7 +28717,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(745, <ItemSourcesModel>{
+        new ItemSourcesBase(746, <ItemSourcesModel>{
             "item": "EquipmentPunching5",
             "displayName": "Eclectic Ordeal",
             "sources": [
@@ -28701,7 +28739,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(746, <ItemSourcesModel>{
+        new ItemSourcesBase(747, <ItemSourcesModel>{
             "item": "EquipmentPunching6",
             "displayName": "Knuckle Sabers",
             "sources": [
@@ -28723,7 +28761,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(747, <ItemSourcesModel>{
+        new ItemSourcesBase(748, <ItemSourcesModel>{
             "item": "EquipmentPunching7",
             "displayName": "Diabolical Gauntlet",
             "sources": [
@@ -28745,7 +28783,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(748, <ItemSourcesModel>{
+        new ItemSourcesBase(749, <ItemSourcesModel>{
             "item": "EquipmentPunching8",
             "displayName": "Molten Core Knucklers",
             "sources": [
@@ -28767,7 +28805,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(749, <ItemSourcesModel>{
+        new ItemSourcesBase(750, <ItemSourcesModel>{
             "item": "EquipmentPunching9",
             "displayName": "Crackled Skull Destroyer",
             "sources": [
@@ -28789,7 +28827,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(750, <ItemSourcesModel>{
+        new ItemSourcesBase(751, <ItemSourcesModel>{
             "item": "EquipmentRings11",
             "displayName": "Defenders Dignity",
             "sources": [
@@ -28811,7 +28849,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(751, <ItemSourcesModel>{
+        new ItemSourcesBase(752, <ItemSourcesModel>{
             "item": "EquipmentRings12",
             "displayName": "Frisbee Ring",
             "sources": [
@@ -28833,7 +28871,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(752, <ItemSourcesModel>{
+        new ItemSourcesBase(753, <ItemSourcesModel>{
             "item": "EquipmentRings13",
             "displayName": "Silver Stopwatch",
             "sources": [
@@ -28855,7 +28893,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(753, <ItemSourcesModel>{
+        new ItemSourcesBase(754, <ItemSourcesModel>{
             "item": "EquipmentRings14",
             "displayName": "Dooble Goopi",
             "sources": [
@@ -28877,7 +28915,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(754, <ItemSourcesModel>{
+        new ItemSourcesBase(755, <ItemSourcesModel>{
             "item": "EquipmentRings15",
             "displayName": "Sanic Ring",
             "sources": [
@@ -28915,7 +28953,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(755, <ItemSourcesModel>{
+        new ItemSourcesBase(756, <ItemSourcesModel>{
             "item": "EquipmentRings16",
             "displayName": "Efaunt Trunculus",
             "sources": [
@@ -28937,7 +28975,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(756, <ItemSourcesModel>{
+        new ItemSourcesBase(757, <ItemSourcesModel>{
             "item": "EquipmentRings18",
             "displayName": "The Emperor's Opal",
             "sources": [
@@ -28959,7 +28997,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(757, <ItemSourcesModel>{
+        new ItemSourcesBase(758, <ItemSourcesModel>{
             "item": "EquipmentRings19",
             "displayName": "Bejeweled Ring",
             "sources": [
@@ -28981,7 +29019,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(758, <ItemSourcesModel>{
+        new ItemSourcesBase(759, <ItemSourcesModel>{
             "item": "EquipmentRings2",
             "displayName": "Copper Band",
             "sources": [
@@ -29003,7 +29041,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(759, <ItemSourcesModel>{
+        new ItemSourcesBase(760, <ItemSourcesModel>{
             "item": "EquipmentRings20",
             "displayName": "Rex Ring",
             "sources": [
@@ -29025,7 +29063,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(760, <ItemSourcesModel>{
+        new ItemSourcesBase(761, <ItemSourcesModel>{
             "item": "EquipmentRings21",
             "displayName": "Elf Twist Ring",
             "sources": [
@@ -29047,7 +29085,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(761, <ItemSourcesModel>{
+        new ItemSourcesBase(762, <ItemSourcesModel>{
             "item": "EquipmentRings22",
             "displayName": "Tenacity Ring",
             "sources": [
@@ -29069,7 +29107,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(762, <ItemSourcesModel>{
+        new ItemSourcesBase(763, <ItemSourcesModel>{
             "item": "EquipmentRings23",
             "displayName": "Neutron Ice Ring",
             "sources": [
@@ -29091,7 +29129,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(763, <ItemSourcesModel>{
+        new ItemSourcesBase(764, <ItemSourcesModel>{
             "item": "EquipmentRings24",
             "displayName": "Lab Ring",
             "sources": [
@@ -29113,7 +29151,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(764, <ItemSourcesModel>{
+        new ItemSourcesBase(765, <ItemSourcesModel>{
             "item": "EquipmentRings25",
             "displayName": "Chef Ring",
             "sources": [
@@ -29135,7 +29173,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(765, <ItemSourcesModel>{
+        new ItemSourcesBase(766, <ItemSourcesModel>{
             "item": "EquipmentRings26",
             "displayName": "Serrated Rex Ring",
             "sources": [
@@ -29157,7 +29195,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(766, <ItemSourcesModel>{
+        new ItemSourcesBase(767, <ItemSourcesModel>{
             "item": "EquipmentRings27",
             "displayName": "Protectors Pride",
             "sources": [
@@ -29179,7 +29217,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(767, <ItemSourcesModel>{
+        new ItemSourcesBase(768, <ItemSourcesModel>{
             "item": "EquipmentRings28",
             "displayName": "Midnight Stopwatch",
             "sources": [
@@ -29201,7 +29239,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(768, <ItemSourcesModel>{
+        new ItemSourcesBase(769, <ItemSourcesModel>{
             "item": "EquipmentRings29",
             "displayName": "Dawn Stopwatch",
             "sources": [
@@ -29223,7 +29261,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(769, <ItemSourcesModel>{
+        new ItemSourcesBase(770, <ItemSourcesModel>{
             "item": "EquipmentRings3",
             "displayName": "Steel Band",
             "sources": [
@@ -29245,7 +29283,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(770, <ItemSourcesModel>{
+        new ItemSourcesBase(771, <ItemSourcesModel>{
             "item": "EquipmentRings30",
             "displayName": "Souped Lab Ring",
             "sources": [
@@ -29267,7 +29305,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(771, <ItemSourcesModel>{
+        new ItemSourcesBase(772, <ItemSourcesModel>{
             "item": "EquipmentRings31",
             "displayName": "Tundra Killer Ring",
             "sources": [
@@ -29296,7 +29334,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(772, <ItemSourcesModel>{
+        new ItemSourcesBase(773, <ItemSourcesModel>{
             "item": "EquipmentRings32",
             "displayName": "Nebula Killer Ring",
             "sources": [
@@ -29327,7 +29365,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(773, <ItemSourcesModel>{
+        new ItemSourcesBase(774, <ItemSourcesModel>{
             "item": "EquipmentRings33",
             "displayName": "Dune Killer Ring",
             "sources": [
@@ -29368,7 +29406,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(774, <ItemSourcesModel>{
+        new ItemSourcesBase(775, <ItemSourcesModel>{
             "item": "EquipmentRings34",
             "displayName": "Magma Killer Ring",
             "sources": [
@@ -29397,7 +29435,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(775, <ItemSourcesModel>{
+        new ItemSourcesBase(776, <ItemSourcesModel>{
             "item": "EquipmentRings35",
             "displayName": "Zero Point Stopwatch",
             "sources": [
@@ -29419,7 +29457,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(776, <ItemSourcesModel>{
+        new ItemSourcesBase(777, <ItemSourcesModel>{
             "item": "EquipmentRings36",
             "displayName": "Demented Emperor Opal",
             "sources": [
@@ -29457,7 +29495,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(777, <ItemSourcesModel>{
+        new ItemSourcesBase(778, <ItemSourcesModel>{
             "item": "EquipmentRings37",
             "displayName": "Spirit Killer Ring",
             "sources": [
@@ -29485,7 +29523,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(778, <ItemSourcesModel>{
+        new ItemSourcesBase(779, <ItemSourcesModel>{
             "item": "EquipmentRings38",
             "displayName": "Starstrut Ring",
             "sources": [
@@ -29507,7 +29545,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(779, <ItemSourcesModel>{
+        new ItemSourcesBase(780, <ItemSourcesModel>{
             "item": "EquipmentRings6",
             "displayName": "Death Wish",
             "sources": [
@@ -29529,7 +29567,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(780, <ItemSourcesModel>{
+        new ItemSourcesBase(781, <ItemSourcesModel>{
             "item": "EquipmentRings7",
             "displayName": "Pugilist Demise",
             "sources": [
@@ -29551,7 +29589,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(781, <ItemSourcesModel>{
+        new ItemSourcesBase(782, <ItemSourcesModel>{
             "item": "EquipmentRingsChat1",
             "displayName": "Love Ring",
             "sources": [
@@ -29591,7 +29629,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(782, <ItemSourcesModel>{
+        new ItemSourcesBase(783, <ItemSourcesModel>{
             "item": "EquipmentRingsChat10",
             "displayName": "Meteorite Ring",
             "sources": [
@@ -29613,7 +29651,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(783, <ItemSourcesModel>{
+        new ItemSourcesBase(784, <ItemSourcesModel>{
             "item": "EquipmentRingsChat11",
             "displayName": "Equinox Ring",
             "sources": [
@@ -29635,7 +29673,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(784, <ItemSourcesModel>{
+        new ItemSourcesBase(785, <ItemSourcesModel>{
             "item": "EquipmentRingsChat2",
             "displayName": "Leafy Ring",
             "sources": [
@@ -29675,7 +29713,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(785, <ItemSourcesModel>{
+        new ItemSourcesBase(786, <ItemSourcesModel>{
             "item": "EquipmentRingsChat3",
             "displayName": "Wealth Ring",
             "sources": [
@@ -29715,7 +29753,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(786, <ItemSourcesModel>{
+        new ItemSourcesBase(787, <ItemSourcesModel>{
             "item": "EquipmentRingsChat4",
             "displayName": "Bob Ring",
             "sources": [
@@ -29755,7 +29793,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(787, <ItemSourcesModel>{
+        new ItemSourcesBase(788, <ItemSourcesModel>{
             "item": "EquipmentRingsChat5",
             "displayName": "Bubble Ring",
             "sources": [
@@ -29795,7 +29833,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(788, <ItemSourcesModel>{
+        new ItemSourcesBase(789, <ItemSourcesModel>{
             "item": "EquipmentRingsChat6",
             "displayName": "Cthulu's Ring",
             "sources": [
@@ -29835,7 +29873,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(789, <ItemSourcesModel>{
+        new ItemSourcesBase(790, <ItemSourcesModel>{
             "item": "EquipmentRingsChat9",
             "displayName": "HONK Ring",
             "sources": [
@@ -29857,7 +29895,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(790, <ItemSourcesModel>{
+        new ItemSourcesBase(791, <ItemSourcesModel>{
             "item": "EquipmentRingsFishing1",
             "displayName": "Shallow Watering",
             "sources": [
@@ -29879,7 +29917,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(791, <ItemSourcesModel>{
+        new ItemSourcesBase(792, <ItemSourcesModel>{
             "item": "EquipmentRingsFishing2",
             "displayName": "Oceanic Ring",
             "sources": [
@@ -29901,7 +29939,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(792, <ItemSourcesModel>{
+        new ItemSourcesBase(793, <ItemSourcesModel>{
             "item": "EquipmentRingsFishing3",
             "displayName": "Deepwater Trench Ring",
             "sources": [
@@ -29923,7 +29961,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(793, <ItemSourcesModel>{
+        new ItemSourcesBase(794, <ItemSourcesModel>{
             "item": "EquipmentShirts1",
             "displayName": "Orange Tee",
             "sources": [
@@ -29945,7 +29983,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(794, <ItemSourcesModel>{
+        new ItemSourcesBase(795, <ItemSourcesModel>{
             "item": "EquipmentShirts10",
             "displayName": "Fur Shirt",
             "sources": [
@@ -29967,7 +30005,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(795, <ItemSourcesModel>{
+        new ItemSourcesBase(796, <ItemSourcesModel>{
             "item": "EquipmentShirts11",
             "displayName": "Copper Platebody",
             "sources": [
@@ -29989,7 +30027,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(796, <ItemSourcesModel>{
+        new ItemSourcesBase(797, <ItemSourcesModel>{
             "item": "EquipmentShirts12",
             "displayName": "Iron Platebody",
             "sources": [
@@ -30043,7 +30081,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(797, <ItemSourcesModel>{
+        new ItemSourcesBase(798, <ItemSourcesModel>{
             "item": "EquipmentShirts13",
             "displayName": "Gold Platebody",
             "sources": [
@@ -30065,7 +30103,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(798, <ItemSourcesModel>{
+        new ItemSourcesBase(799, <ItemSourcesModel>{
             "item": "EquipmentShirts14",
             "displayName": "Platinum Platbody",
             "sources": [
@@ -30087,7 +30125,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(799, <ItemSourcesModel>{
+        new ItemSourcesBase(800, <ItemSourcesModel>{
             "item": "EquipmentShirts15",
             "displayName": "Dementia Body",
             "sources": [
@@ -30109,7 +30147,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(800, <ItemSourcesModel>{
+        new ItemSourcesBase(801, <ItemSourcesModel>{
             "item": "EquipmentShirts16",
             "displayName": "Spore Tee",
             "sources": [
@@ -30131,7 +30169,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(801, <ItemSourcesModel>{
+        new ItemSourcesBase(802, <ItemSourcesModel>{
             "item": "EquipmentShirts17",
             "displayName": "MCR Tshirt",
             "sources": [
@@ -30153,7 +30191,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(802, <ItemSourcesModel>{
+        new ItemSourcesBase(803, <ItemSourcesModel>{
             "item": "EquipmentShirts18",
             "displayName": "Amarok Bodyplate",
             "sources": [
@@ -30175,7 +30213,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(803, <ItemSourcesModel>{
+        new ItemSourcesBase(804, <ItemSourcesModel>{
             "item": "EquipmentShirts19",
             "displayName": "Planktop",
             "sources": [
@@ -30197,7 +30235,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(804, <ItemSourcesModel>{
+        new ItemSourcesBase(805, <ItemSourcesModel>{
             "item": "EquipmentShirts2",
             "displayName": "Blue Tee",
             "sources": [
@@ -30219,7 +30257,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(805, <ItemSourcesModel>{
+        new ItemSourcesBase(806, <ItemSourcesModel>{
             "item": "EquipmentShirts20",
             "displayName": "Hide Shirt",
             "sources": [
@@ -30241,7 +30279,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(806, <ItemSourcesModel>{
+        new ItemSourcesBase(807, <ItemSourcesModel>{
             "item": "EquipmentShirts21",
             "displayName": "Tattered Cloth",
             "sources": [
@@ -30391,7 +30429,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(807, <ItemSourcesModel>{
+        new ItemSourcesBase(808, <ItemSourcesModel>{
             "item": "EquipmentShirts22",
             "displayName": "Furled Robes",
             "sources": [
@@ -30413,7 +30451,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(808, <ItemSourcesModel>{
+        new ItemSourcesBase(809, <ItemSourcesModel>{
             "item": "EquipmentShirts23",
             "displayName": "Feral Leathering",
             "sources": [
@@ -30435,7 +30473,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(809, <ItemSourcesModel>{
+        new ItemSourcesBase(810, <ItemSourcesModel>{
             "item": "EquipmentShirts24",
             "displayName": "Green Tee",
             "sources": [
@@ -30457,7 +30495,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(810, <ItemSourcesModel>{
+        new ItemSourcesBase(811, <ItemSourcesModel>{
             "item": "EquipmentShirts25",
             "displayName": "Purple Tee",
             "sources": [
@@ -30479,7 +30517,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(811, <ItemSourcesModel>{
+        new ItemSourcesBase(812, <ItemSourcesModel>{
             "item": "EquipmentShirts26",
             "displayName": "Efaunt Ribcage",
             "sources": [
@@ -30501,7 +30539,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(812, <ItemSourcesModel>{
+        new ItemSourcesBase(813, <ItemSourcesModel>{
             "item": "EquipmentShirts27",
             "displayName": "Void Imperium Platebody",
             "sources": [
@@ -30523,7 +30561,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(813, <ItemSourcesModel>{
+        new ItemSourcesBase(814, <ItemSourcesModel>{
             "item": "EquipmentShirts28",
             "displayName": "Damascus Plates",
             "sources": [
@@ -30545,7 +30583,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(814, <ItemSourcesModel>{
+        new ItemSourcesBase(815, <ItemSourcesModel>{
             "item": "EquipmentShirts29",
             "displayName": "Evergreen Wraps",
             "sources": [
@@ -30567,7 +30605,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(815, <ItemSourcesModel>{
+        new ItemSourcesBase(816, <ItemSourcesModel>{
             "item": "EquipmentShirts3",
             "displayName": "Black Tee",
             "sources": [
@@ -30589,7 +30627,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(816, <ItemSourcesModel>{
+        new ItemSourcesBase(817, <ItemSourcesModel>{
             "item": "EquipmentShirts30",
             "displayName": "Elegantine Robes",
             "sources": [
@@ -30611,7 +30649,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(817, <ItemSourcesModel>{
+        new ItemSourcesBase(818, <ItemSourcesModel>{
             "item": "EquipmentShirts31",
             "displayName": "Member Hoodie",
             "sources": [
@@ -30633,7 +30671,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(818, <ItemSourcesModel>{
+        new ItemSourcesBase(819, <ItemSourcesModel>{
             "item": "EquipmentShirts32",
             "displayName": "Lustre Chestplate",
             "sources": [
@@ -30655,7 +30693,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(819, <ItemSourcesModel>{
+        new ItemSourcesBase(820, <ItemSourcesModel>{
             "item": "EquipmentShirts33",
             "displayName": "Diabolical Abdomen",
             "sources": [
@@ -30677,7 +30715,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(820, <ItemSourcesModel>{
+        new ItemSourcesBase(821, <ItemSourcesModel>{
             "item": "EquipmentShirts34",
             "displayName": "Trollish Garb",
             "sources": [
@@ -30699,7 +30737,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(821, <ItemSourcesModel>{
+        new ItemSourcesBase(822, <ItemSourcesModel>{
             "item": "EquipmentShirts35",
             "displayName": "Magma Core Wavemaille",
             "sources": [
@@ -30721,7 +30759,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(822, <ItemSourcesModel>{
+        new ItemSourcesBase(823, <ItemSourcesModel>{
             "item": "EquipmentShirts36",
             "displayName": "Serrated Chest of the Divine",
             "sources": [
@@ -30743,7 +30781,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(823, <ItemSourcesModel>{
+        new ItemSourcesBase(824, <ItemSourcesModel>{
             "item": "EquipmentShirts37",
             "displayName": "Marbiglass Tunic",
             "sources": [
@@ -30765,7 +30803,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(824, <ItemSourcesModel>{
+        new ItemSourcesBase(825, <ItemSourcesModel>{
             "item": "EquipmentShirts38",
             "displayName": "Robe of the Gods",
             "sources": [
@@ -30787,7 +30825,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(825, <ItemSourcesModel>{
+        new ItemSourcesBase(826, <ItemSourcesModel>{
             "item": "EquipmentShirts39",
             "displayName": "Emperor Sokutai Ho",
             "sources": [
@@ -30809,7 +30847,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(826, <ItemSourcesModel>{
+        new ItemSourcesBase(827, <ItemSourcesModel>{
             "item": "EquipmentShirts40",
             "displayName": "Mining Overalls",
             "sources": [
@@ -30831,7 +30869,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(827, <ItemSourcesModel>{
+        new ItemSourcesBase(828, <ItemSourcesModel>{
             "item": "EquipmentShirts41",
             "displayName": "Prehistoric Parka",
             "sources": [
@@ -30853,7 +30891,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(828, <ItemSourcesModel>{
+        new ItemSourcesBase(829, <ItemSourcesModel>{
             "item": "EquipmentShirts5",
             "displayName": "Studded Hide",
             "sources": [
@@ -30875,7 +30913,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(829, <ItemSourcesModel>{
+        new ItemSourcesBase(830, <ItemSourcesModel>{
             "item": "EquipmentShirts6",
             "displayName": "Chizoar Bodyplate",
             "sources": [
@@ -30897,7 +30935,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(830, <ItemSourcesModel>{
+        new ItemSourcesBase(831, <ItemSourcesModel>{
             "item": "EquipmentShoes1",
             "displayName": "Copper Boots",
             "sources": [
@@ -30919,7 +30957,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(831, <ItemSourcesModel>{
+        new ItemSourcesBase(832, <ItemSourcesModel>{
             "item": "EquipmentShoes14",
             "displayName": "Cauldrunners",
             "sources": [
@@ -30941,7 +30979,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(832, <ItemSourcesModel>{
+        new ItemSourcesBase(833, <ItemSourcesModel>{
             "item": "EquipmentShoes15",
             "displayName": "Iron Boots",
             "sources": [
@@ -30963,7 +31001,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(833, <ItemSourcesModel>{
+        new ItemSourcesBase(834, <ItemSourcesModel>{
             "item": "EquipmentShoes16",
             "displayName": "Cavern Trekkers",
             "sources": [
@@ -30985,7 +31023,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(834, <ItemSourcesModel>{
+        new ItemSourcesBase(835, <ItemSourcesModel>{
             "item": "EquipmentShoes17",
             "displayName": "Logger Heels",
             "sources": [
@@ -31007,7 +31045,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(835, <ItemSourcesModel>{
+        new ItemSourcesBase(836, <ItemSourcesModel>{
             "item": "EquipmentShoes18",
             "displayName": "Angler Boots",
             "sources": [
@@ -31029,7 +31067,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(836, <ItemSourcesModel>{
+        new ItemSourcesBase(837, <ItemSourcesModel>{
             "item": "EquipmentShoes19",
             "displayName": "Bandito Boots",
             "sources": [
@@ -31051,7 +31089,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(837, <ItemSourcesModel>{
+        new ItemSourcesBase(838, <ItemSourcesModel>{
             "item": "EquipmentShoes20",
             "displayName": "Amarok Paws",
             "sources": [
@@ -31073,7 +31111,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(838, <ItemSourcesModel>{
+        new ItemSourcesBase(839, <ItemSourcesModel>{
             "item": "EquipmentShoes21",
             "displayName": "Efaunts Broken Ankles",
             "sources": [
@@ -31095,7 +31133,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(839, <ItemSourcesModel>{
+        new ItemSourcesBase(840, <ItemSourcesModel>{
             "item": "EquipmentShoes22",
             "displayName": "Void Imperium Kicks",
             "sources": [
@@ -31117,7 +31155,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(840, <ItemSourcesModel>{
+        new ItemSourcesBase(841, <ItemSourcesModel>{
             "item": "EquipmentShoes23",
             "displayName": "Chizoar Walkers",
             "sources": [
@@ -31139,7 +31177,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(841, <ItemSourcesModel>{
+        new ItemSourcesBase(842, <ItemSourcesModel>{
             "item": "EquipmentShoes24",
             "displayName": "Lustre Shieldshoe",
             "sources": [
@@ -31161,7 +31199,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(842, <ItemSourcesModel>{
+        new ItemSourcesBase(843, <ItemSourcesModel>{
             "item": "EquipmentShoes25",
             "displayName": "Diabolical Toe Tips",
             "sources": [
@@ -31183,7 +31221,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(843, <ItemSourcesModel>{
+        new ItemSourcesBase(844, <ItemSourcesModel>{
             "item": "EquipmentShoes26",
             "displayName": "Rough Rockers",
             "sources": [
@@ -31205,7 +31243,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(844, <ItemSourcesModel>{
+        new ItemSourcesBase(845, <ItemSourcesModel>{
             "item": "EquipmentShoes27",
             "displayName": "Fiberous Footings",
             "sources": [
@@ -31227,7 +31265,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(845, <ItemSourcesModel>{
+        new ItemSourcesBase(846, <ItemSourcesModel>{
             "item": "EquipmentShoes28",
             "displayName": "Deep Sea Galoshes",
             "sources": [
@@ -31249,7 +31287,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(846, <ItemSourcesModel>{
+        new ItemSourcesBase(847, <ItemSourcesModel>{
             "item": "EquipmentShoes29",
             "displayName": "Spaggy Westerados",
             "sources": [
@@ -31271,7 +31309,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(847, <ItemSourcesModel>{
+        new ItemSourcesBase(848, <ItemSourcesModel>{
             "item": "EquipmentShoes3",
             "displayName": "Gold Boots",
             "sources": [
@@ -31293,7 +31331,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(848, <ItemSourcesModel>{
+        new ItemSourcesBase(849, <ItemSourcesModel>{
             "item": "EquipmentShoes30",
             "displayName": "Cooking Clogs",
             "sources": [
@@ -31315,7 +31353,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(849, <ItemSourcesModel>{
+        new ItemSourcesBase(850, <ItemSourcesModel>{
             "item": "EquipmentShoes31",
             "displayName": "Chef Hat Shoes",
             "sources": [
@@ -31337,7 +31375,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(850, <ItemSourcesModel>{
+        new ItemSourcesBase(851, <ItemSourcesModel>{
             "item": "EquipmentShoes32",
             "displayName": "Laboratory Scrubs",
             "sources": [
@@ -31359,7 +31397,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(851, <ItemSourcesModel>{
+        new ItemSourcesBase(852, <ItemSourcesModel>{
             "item": "EquipmentShoes33",
             "displayName": "Sheek Scrubs",
             "sources": [
@@ -31381,7 +31419,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(852, <ItemSourcesModel>{
+        new ItemSourcesBase(853, <ItemSourcesModel>{
             "item": "EquipmentShoes34",
             "displayName": "Soles of the Troll",
             "sources": [
@@ -31403,7 +31441,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(853, <ItemSourcesModel>{
+        new ItemSourcesBase(854, <ItemSourcesModel>{
             "item": "EquipmentShoes35",
             "displayName": "Magma Core Lavarunners",
             "sources": [
@@ -31425,7 +31463,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(854, <ItemSourcesModel>{
+        new ItemSourcesBase(855, <ItemSourcesModel>{
             "item": "EquipmentShoes36",
             "displayName": "Devious Slippers of the Divine",
             "sources": [
@@ -31447,7 +31485,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(855, <ItemSourcesModel>{
+        new ItemSourcesBase(856, <ItemSourcesModel>{
             "item": "EquipmentShoes37",
             "displayName": "Marbiglass Soles",
             "sources": [
@@ -31469,7 +31507,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(856, <ItemSourcesModel>{
+        new ItemSourcesBase(857, <ItemSourcesModel>{
             "item": "EquipmentShoes38",
             "displayName": "Drip of the Gods",
             "sources": [
@@ -31491,7 +31529,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(857, <ItemSourcesModel>{
+        new ItemSourcesBase(858, <ItemSourcesModel>{
             "item": "EquipmentShoes39",
             "displayName": "Divvy Slippers",
             "sources": [
@@ -31513,7 +31551,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(858, <ItemSourcesModel>{
+        new ItemSourcesBase(859, <ItemSourcesModel>{
             "item": "EquipmentShoes4",
             "displayName": "Platinum Boots",
             "sources": [
@@ -31535,7 +31573,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(859, <ItemSourcesModel>{
+        new ItemSourcesBase(860, <ItemSourcesModel>{
             "item": "EquipmentShoes40",
             "displayName": "Emperor Geta",
             "sources": [
@@ -31557,7 +31595,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(860, <ItemSourcesModel>{
+        new ItemSourcesBase(861, <ItemSourcesModel>{
             "item": "EquipmentShoes41",
             "displayName": "Prehistoric Bracers",
             "sources": [
@@ -31579,7 +31617,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(861, <ItemSourcesModel>{
+        new ItemSourcesBase(862, <ItemSourcesModel>{
             "item": "EquipmentShoes5",
             "displayName": "Dementia Boots",
             "sources": [
@@ -31601,7 +31639,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(862, <ItemSourcesModel>{
+        new ItemSourcesBase(863, <ItemSourcesModel>{
             "item": "EquipmentShoes7",
             "displayName": "Goo Galoshes",
             "sources": [
@@ -31639,7 +31677,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(863, <ItemSourcesModel>{
+        new ItemSourcesBase(864, <ItemSourcesModel>{
             "item": "EquipmentShoes9",
             "displayName": "Flip Flops",
             "sources": [
@@ -31661,7 +31699,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(864, <ItemSourcesModel>{
+        new ItemSourcesBase(865, <ItemSourcesModel>{
             "item": "EquipmentSmithingTabs2",
             "displayName": "Anvil Tab 2",
             "sources": [
@@ -31683,7 +31721,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(865, <ItemSourcesModel>{
+        new ItemSourcesBase(866, <ItemSourcesModel>{
             "item": "EquipmentSmithingTabs3",
             "displayName": "Anvil Tab 3",
             "sources": [
@@ -31705,7 +31743,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(866, <ItemSourcesModel>{
+        new ItemSourcesBase(867, <ItemSourcesModel>{
             "item": "EquipmentSmithingTabs4",
             "displayName": "Anvil Tab 4",
             "sources": [
@@ -31727,7 +31765,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(867, <ItemSourcesModel>{
+        new ItemSourcesBase(868, <ItemSourcesModel>{
             "item": "EquipmentSmithingTabs5",
             "displayName": "Anvil Tab 5",
             "sources": [
@@ -31749,7 +31787,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(868, <ItemSourcesModel>{
+        new ItemSourcesBase(869, <ItemSourcesModel>{
             "item": "EquipmentSmithingTabs6",
             "displayName": "Anvil Tab 6",
             "sources": [
@@ -31771,7 +31809,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(869, <ItemSourcesModel>{
+        new ItemSourcesBase(870, <ItemSourcesModel>{
             "item": "EquipmentSmithingTabs7",
             "displayName": "Anvil Tab 7",
             "sources": [
@@ -31793,7 +31831,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(870, <ItemSourcesModel>{
+        new ItemSourcesBase(871, <ItemSourcesModel>{
             "item": "EquipmentStatues",
             "displayName": undefined,
             "sources": [
@@ -31815,7 +31853,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(871, <ItemSourcesModel>{
+        new ItemSourcesBase(872, <ItemSourcesModel>{
             "item": "EquipmentStatues1",
             "displayName": "Power Statue",
             "sources": [
@@ -32077,7 +32115,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(872, <ItemSourcesModel>{
+        new ItemSourcesBase(873, <ItemSourcesModel>{
             "item": "EquipmentStatues10",
             "displayName": "Ol Reliable Statue",
             "sources": [
@@ -32131,7 +32169,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(873, <ItemSourcesModel>{
+        new ItemSourcesBase(874, <ItemSourcesModel>{
             "item": "EquipmentStatues11",
             "displayName": "Exp Book Statue",
             "sources": [
@@ -32313,7 +32351,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(874, <ItemSourcesModel>{
+        new ItemSourcesBase(875, <ItemSourcesModel>{
             "item": "EquipmentStatues12",
             "displayName": "Anvil Statue",
             "sources": [
@@ -32463,7 +32501,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(875, <ItemSourcesModel>{
+        new ItemSourcesBase(876, <ItemSourcesModel>{
             "item": "EquipmentStatues13",
             "displayName": "Cauldron Statue",
             "sources": [
@@ -32661,7 +32699,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(876, <ItemSourcesModel>{
+        new ItemSourcesBase(877, <ItemSourcesModel>{
             "item": "EquipmentStatues14",
             "displayName": "Beholder Statue",
             "sources": [
@@ -32763,7 +32801,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(877, <ItemSourcesModel>{
+        new ItemSourcesBase(878, <ItemSourcesModel>{
             "item": "EquipmentStatues15",
             "displayName": "Bullseye Statue",
             "sources": [
@@ -32865,7 +32903,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(878, <ItemSourcesModel>{
+        new ItemSourcesBase(879, <ItemSourcesModel>{
             "item": "EquipmentStatues16",
             "displayName": "Box Statue",
             "sources": [
@@ -32935,7 +32973,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(879, <ItemSourcesModel>{
+        new ItemSourcesBase(880, <ItemSourcesModel>{
             "item": "EquipmentStatues17",
             "displayName": "Twosoul Statue",
             "sources": [
@@ -33021,7 +33059,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(880, <ItemSourcesModel>{
+        new ItemSourcesBase(881, <ItemSourcesModel>{
             "item": "EquipmentStatues18",
             "displayName": "EhExPee Statue",
             "sources": [
@@ -33347,7 +33385,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(881, <ItemSourcesModel>{
+        new ItemSourcesBase(882, <ItemSourcesModel>{
             "item": "EquipmentStatues19",
             "displayName": "Seesaw Statue",
             "sources": [
@@ -33417,7 +33455,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(882, <ItemSourcesModel>{
+        new ItemSourcesBase(883, <ItemSourcesModel>{
             "item": "EquipmentStatues2",
             "displayName": "Speed Statue",
             "sources": [
@@ -33695,7 +33733,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(883, <ItemSourcesModel>{
+        new ItemSourcesBase(884, <ItemSourcesModel>{
             "item": "EquipmentStatues20",
             "displayName": "Pecunia Statue",
             "sources": [
@@ -33861,7 +33899,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(884, <ItemSourcesModel>{
+        new ItemSourcesBase(885, <ItemSourcesModel>{
             "item": "EquipmentStatues21",
             "displayName": "Mutton Statue",
             "sources": [
@@ -34043,7 +34081,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(885, <ItemSourcesModel>{
+        new ItemSourcesBase(886, <ItemSourcesModel>{
             "item": "EquipmentStatues22",
             "displayName": "Egg Statue",
             "sources": [
@@ -34209,7 +34247,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(886, <ItemSourcesModel>{
+        new ItemSourcesBase(887, <ItemSourcesModel>{
             "item": "EquipmentStatues23",
             "displayName": "Battleaxe Statue",
             "sources": [
@@ -34391,7 +34429,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(887, <ItemSourcesModel>{
+        new ItemSourcesBase(888, <ItemSourcesModel>{
             "item": "EquipmentStatues24",
             "displayName": "Spiral Statue",
             "sources": [
@@ -34509,7 +34547,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(888, <ItemSourcesModel>{
+        new ItemSourcesBase(889, <ItemSourcesModel>{
             "item": "EquipmentStatues25",
             "displayName": "Boat Statue",
             "sources": [
@@ -34691,7 +34729,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(889, <ItemSourcesModel>{
+        new ItemSourcesBase(890, <ItemSourcesModel>{
             "item": "EquipmentStatues26",
             "displayName": "Compost Statue",
             "sources": [
@@ -34889,7 +34927,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(890, <ItemSourcesModel>{
+        new ItemSourcesBase(891, <ItemSourcesModel>{
             "item": "EquipmentStatues27",
             "displayName": "Stealth Statue",
             "sources": [
@@ -35039,7 +35077,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(891, <ItemSourcesModel>{
+        new ItemSourcesBase(892, <ItemSourcesModel>{
             "item": "EquipmentStatues28",
             "displayName": "Essence Statue",
             "sources": [
@@ -35157,7 +35195,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(892, <ItemSourcesModel>{
+        new ItemSourcesBase(893, <ItemSourcesModel>{
             "item": "EquipmentStatues29",
             "displayName": "Villager Statue",
             "sources": [
@@ -35195,7 +35233,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(893, <ItemSourcesModel>{
+        new ItemSourcesBase(894, <ItemSourcesModel>{
             "item": "EquipmentStatues3",
             "displayName": "Mining Statue",
             "sources": [
@@ -35297,7 +35335,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(894, <ItemSourcesModel>{
+        new ItemSourcesBase(895, <ItemSourcesModel>{
             "item": "EquipmentStatues30",
             "displayName": "Dragon Warrior Statue",
             "sources": [
@@ -35354,7 +35392,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(895, <ItemSourcesModel>{
+        new ItemSourcesBase(896, <ItemSourcesModel>{
             "item": "EquipmentStatues31",
             "displayName": "Spelunky Statue",
             "sources": [
@@ -35792,7 +35830,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(896, <ItemSourcesModel>{
+        new ItemSourcesBase(897, <ItemSourcesModel>{
             "item": "EquipmentStatues32",
             "displayName": "Reef Coral Statue",
             "sources": [
@@ -36230,7 +36268,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(897, <ItemSourcesModel>{
+        new ItemSourcesBase(898, <ItemSourcesModel>{
             "item": "EquipmentStatues4",
             "displayName": "Feasty Statue",
             "sources": [
@@ -36572,7 +36610,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(898, <ItemSourcesModel>{
+        new ItemSourcesBase(899, <ItemSourcesModel>{
             "item": "EquipmentStatues5",
             "displayName": "Health Statue",
             "sources": [
@@ -36850,7 +36888,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(899, <ItemSourcesModel>{
+        new ItemSourcesBase(900, <ItemSourcesModel>{
             "item": "EquipmentStatues6",
             "displayName": "Kachow Statue",
             "sources": [
@@ -36984,7 +37022,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(900, <ItemSourcesModel>{
+        new ItemSourcesBase(901, <ItemSourcesModel>{
             "item": "EquipmentStatues7",
             "displayName": "Lumberbob Statue",
             "sources": [
@@ -37086,7 +37124,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(901, <ItemSourcesModel>{
+        new ItemSourcesBase(902, <ItemSourcesModel>{
             "item": "EquipmentStatues8",
             "displayName": "Thicc Skin Statue",
             "sources": [
@@ -37172,7 +37210,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(902, <ItemSourcesModel>{
+        new ItemSourcesBase(903, <ItemSourcesModel>{
             "item": "EquipmentStatues9",
             "displayName": "Oceanman Statue",
             "sources": [
@@ -37226,7 +37264,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(903, <ItemSourcesModel>{
+        new ItemSourcesBase(904, <ItemSourcesModel>{
             "item": "EquipmentSword1",
             "displayName": "Enforced Slasher",
             "sources": [
@@ -37248,7 +37286,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(904, <ItemSourcesModel>{
+        new ItemSourcesBase(905, <ItemSourcesModel>{
             "item": "EquipmentSword10",
             "displayName": "Sabertoothed Gorehacker",
             "sources": [
@@ -37270,7 +37308,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(905, <ItemSourcesModel>{
+        new ItemSourcesBase(906, <ItemSourcesModel>{
             "item": "EquipmentSword2",
             "displayName": "The Ice Breaker",
             "sources": [
@@ -37292,7 +37330,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(906, <ItemSourcesModel>{
+        new ItemSourcesBase(907, <ItemSourcesModel>{
             "item": "EquipmentSword3",
             "displayName": "Deuscythe",
             "sources": [
@@ -37314,7 +37352,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(907, <ItemSourcesModel>{
+        new ItemSourcesBase(908, <ItemSourcesModel>{
             "item": "EquipmentSword4",
             "displayName": "Slimsharp Fin",
             "sources": [
@@ -37336,7 +37374,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(908, <ItemSourcesModel>{
+        new ItemSourcesBase(909, <ItemSourcesModel>{
             "item": "EquipmentSword5",
             "displayName": "Diabolical Flesh Ripper",
             "sources": [
@@ -37358,7 +37396,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(909, <ItemSourcesModel>{
+        new ItemSourcesBase(910, <ItemSourcesModel>{
             "item": "EquipmentSword6",
             "displayName": "Magma Maul",
             "sources": [
@@ -37380,7 +37418,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(910, <ItemSourcesModel>{
+        new ItemSourcesBase(911, <ItemSourcesModel>{
             "item": "EquipmentSword7",
             "displayName": "Skull Lance",
             "sources": [
@@ -37402,7 +37440,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(911, <ItemSourcesModel>{
+        new ItemSourcesBase(912, <ItemSourcesModel>{
             "item": "EquipmentSword8",
             "displayName": "Elegant Spear",
             "sources": [
@@ -37424,7 +37462,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(912, <ItemSourcesModel>{
+        new ItemSourcesBase(913, <ItemSourcesModel>{
             "item": "EquipmentSword9",
             "displayName": "Massive Godbreaker",
             "sources": [
@@ -37446,7 +37484,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(913, <ItemSourcesModel>{
+        new ItemSourcesBase(914, <ItemSourcesModel>{
             "item": "EquipmentTools1",
             "displayName": "Junk Pickaxe",
             "sources": [
@@ -37484,7 +37522,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(914, <ItemSourcesModel>{
+        new ItemSourcesBase(915, <ItemSourcesModel>{
             "item": "EquipmentTools10",
             "displayName": "Poopy Pickaxe",
             "sources": [
@@ -37522,7 +37560,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(915, <ItemSourcesModel>{
+        new ItemSourcesBase(916, <ItemSourcesModel>{
             "item": "EquipmentTools11",
             "displayName": "Void Imperium Pik",
             "sources": [
@@ -37544,7 +37582,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(916, <ItemSourcesModel>{
+        new ItemSourcesBase(917, <ItemSourcesModel>{
             "item": "EquipmentTools12",
             "displayName": "Starfire Pickaxe",
             "sources": [
@@ -37566,7 +37604,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(917, <ItemSourcesModel>{
+        new ItemSourcesBase(918, <ItemSourcesModel>{
             "item": "EquipmentTools13",
             "displayName": "Skewered Snek",
             "sources": [
@@ -37588,7 +37626,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(918, <ItemSourcesModel>{
+        new ItemSourcesBase(919, <ItemSourcesModel>{
             "item": "EquipmentTools14",
             "displayName": "Marbiglass Pickaxe",
             "sources": [
@@ -37610,7 +37648,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(919, <ItemSourcesModel>{
+        new ItemSourcesBase(920, <ItemSourcesModel>{
             "item": "EquipmentTools15",
             "displayName": "Destroyer of the Mollo Gomme",
             "sources": [
@@ -37632,7 +37670,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(920, <ItemSourcesModel>{
+        new ItemSourcesBase(921, <ItemSourcesModel>{
             "item": "EquipmentTools16",
             "displayName": "Prehistoric Pickaxe",
             "sources": [
@@ -37654,7 +37692,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(921, <ItemSourcesModel>{
+        new ItemSourcesBase(922, <ItemSourcesModel>{
             "item": "EquipmentTools2",
             "displayName": "Copper Pickaxe",
             "sources": [
@@ -37676,7 +37714,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(922, <ItemSourcesModel>{
+        new ItemSourcesBase(923, <ItemSourcesModel>{
             "item": "EquipmentTools3",
             "displayName": "Iron Pickaxe",
             "sources": [
@@ -37698,7 +37736,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(923, <ItemSourcesModel>{
+        new ItemSourcesBase(924, <ItemSourcesModel>{
             "item": "EquipmentTools5",
             "displayName": "Gold Pickaxe",
             "sources": [
@@ -37720,7 +37758,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(924, <ItemSourcesModel>{
+        new ItemSourcesBase(925, <ItemSourcesModel>{
             "item": "EquipmentTools6",
             "displayName": "Platinum Pickaxe",
             "sources": [
@@ -37742,7 +37780,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(925, <ItemSourcesModel>{
+        new ItemSourcesBase(926, <ItemSourcesModel>{
             "item": "EquipmentTools7",
             "displayName": "Dementia Pickaxe",
             "sources": [
@@ -37764,7 +37802,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(926, <ItemSourcesModel>{
+        new ItemSourcesBase(927, <ItemSourcesModel>{
             "item": "EquipmentTools8",
             "displayName": "Lustre Pickaxe",
             "sources": [
@@ -37786,7 +37824,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(927, <ItemSourcesModel>{
+        new ItemSourcesBase(928, <ItemSourcesModel>{
             "item": "EquipmentTools9",
             "displayName": "Dreadlo Pickolo",
             "sources": [
@@ -37808,7 +37846,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(928, <ItemSourcesModel>{
+        new ItemSourcesBase(929, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet0",
             "displayName": "Old Hatchet",
             "sources": [
@@ -37830,7 +37868,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(929, <ItemSourcesModel>{
+        new ItemSourcesBase(930, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet1",
             "displayName": "Iron Hatchet",
             "sources": [
@@ -37852,7 +37890,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(930, <ItemSourcesModel>{
+        new ItemSourcesBase(931, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet10",
             "displayName": "Annihilator of the Yggdrasil",
             "sources": [
@@ -37874,7 +37912,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(931, <ItemSourcesModel>{
+        new ItemSourcesBase(932, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet11",
             "displayName": "Grumbie the Hatchet Hammer",
             "sources": [
@@ -37896,7 +37934,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(932, <ItemSourcesModel>{
+        new ItemSourcesBase(933, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet12",
             "displayName": "Marbiglass Hatchet",
             "sources": [
@@ -37918,7 +37956,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(933, <ItemSourcesModel>{
+        new ItemSourcesBase(934, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet13",
             "displayName": "Prehistoric Choppah",
             "sources": [
@@ -37940,7 +37978,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(934, <ItemSourcesModel>{
+        new ItemSourcesBase(935, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet2",
             "displayName": "Golden Axe",
             "sources": [
@@ -37962,7 +38000,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(935, <ItemSourcesModel>{
+        new ItemSourcesBase(936, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet2b",
             "displayName": "Stinky Axe",
             "sources": [
@@ -37984,7 +38022,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(936, <ItemSourcesModel>{
+        new ItemSourcesBase(937, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet3",
             "displayName": "Copper Chopper",
             "sources": [
@@ -38006,7 +38044,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(937, <ItemSourcesModel>{
+        new ItemSourcesBase(938, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet4",
             "displayName": "Plat Hatchet",
             "sources": [
@@ -38028,7 +38066,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(938, <ItemSourcesModel>{
+        new ItemSourcesBase(939, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet5",
             "displayName": "Dementia Dicer",
             "sources": [
@@ -38050,7 +38088,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(939, <ItemSourcesModel>{
+        new ItemSourcesBase(940, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet6",
             "displayName": "Lustre Logger",
             "sources": [
@@ -38072,7 +38110,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(940, <ItemSourcesModel>{
+        new ItemSourcesBase(941, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet7",
             "displayName": "Void Imperium Axe",
             "sources": [
@@ -38094,7 +38132,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(941, <ItemSourcesModel>{
+        new ItemSourcesBase(942, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet8",
             "displayName": "Starfire Hatchet",
             "sources": [
@@ -38116,7 +38154,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(942, <ItemSourcesModel>{
+        new ItemSourcesBase(943, <ItemSourcesModel>{
             "item": "EquipmentToolsHatchet9",
             "displayName": "Dreadlo Hatchet",
             "sources": [
@@ -38138,7 +38176,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(943, <ItemSourcesModel>{
+        new ItemSourcesBase(944, <ItemSourcesModel>{
             "item": "EquipmentWands1",
             "displayName": "Gnarled Wand",
             "sources": [
@@ -38160,7 +38198,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(944, <ItemSourcesModel>{
+        new ItemSourcesBase(945, <ItemSourcesModel>{
             "item": "EquipmentWands10",
             "displayName": "Cattle Core Soothsayer Staff",
             "sources": [
@@ -38182,7 +38220,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(945, <ItemSourcesModel>{
+        new ItemSourcesBase(946, <ItemSourcesModel>{
             "item": "EquipmentWands11",
             "displayName": "Staff of the Undead Plague",
             "sources": [
@@ -38204,7 +38242,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(946, <ItemSourcesModel>{
+        new ItemSourcesBase(947, <ItemSourcesModel>{
             "item": "EquipmentWands12",
             "displayName": "Sparky Marble Staff",
             "sources": [
@@ -38226,7 +38264,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(947, <ItemSourcesModel>{
+        new ItemSourcesBase(948, <ItemSourcesModel>{
             "item": "EquipmentWands13",
             "displayName": "Magnifique Godcaster",
             "sources": [
@@ -38248,7 +38286,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(948, <ItemSourcesModel>{
+        new ItemSourcesBase(949, <ItemSourcesModel>{
             "item": "EquipmentWands14",
             "displayName": "Beastly Orblauncher",
             "sources": [
@@ -38270,7 +38308,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(949, <ItemSourcesModel>{
+        new ItemSourcesBase(950, <ItemSourcesModel>{
             "item": "EquipmentWands2",
             "displayName": "Quarterstaff",
             "sources": [
@@ -38292,7 +38330,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(950, <ItemSourcesModel>{
+        new ItemSourcesBase(951, <ItemSourcesModel>{
             "item": "EquipmentWands3",
             "displayName": "Spriggly Storm",
             "sources": [
@@ -38314,7 +38352,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(951, <ItemSourcesModel>{
+        new ItemSourcesBase(952, <ItemSourcesModel>{
             "item": "EquipmentWands5",
             "displayName": "Starlight",
             "sources": [
@@ -38336,7 +38374,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(952, <ItemSourcesModel>{
+        new ItemSourcesBase(953, <ItemSourcesModel>{
             "item": "EquipmentWands6",
             "displayName": "Crows Nest",
             "sources": [
@@ -38358,7 +38396,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(953, <ItemSourcesModel>{
+        new ItemSourcesBase(954, <ItemSourcesModel>{
             "item": "EquipmentWands7",
             "displayName": "Grey Gatsby",
             "sources": [
@@ -38380,7 +38418,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(954, <ItemSourcesModel>{
+        new ItemSourcesBase(955, <ItemSourcesModel>{
             "item": "EquipmentWands8",
             "displayName": "Skullslip Hallow",
             "sources": [
@@ -38402,7 +38440,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(955, <ItemSourcesModel>{
+        new ItemSourcesBase(956, <ItemSourcesModel>{
             "item": "EquipmentWands9",
             "displayName": "Diabolical Opticule",
             "sources": [
@@ -38424,7 +38462,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(956, <ItemSourcesModel>{
+        new ItemSourcesBase(957, <ItemSourcesModel>{
             "item": "ExpBalloon1",
             "displayName": "Small Experience Balloon",
             "sources": [
@@ -39048,7 +39086,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(957, <ItemSourcesModel>{
+        new ItemSourcesBase(958, <ItemSourcesModel>{
             "item": "ExpBalloon2",
             "displayName": "Medium Experience Balloon",
             "sources": [
@@ -39384,7 +39422,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(958, <ItemSourcesModel>{
+        new ItemSourcesBase(959, <ItemSourcesModel>{
             "item": "ExpBalloon3",
             "displayName": "Large Experience Balloon",
             "sources": [
@@ -39628,7 +39666,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(959, <ItemSourcesModel>{
+        new ItemSourcesBase(960, <ItemSourcesModel>{
             "item": "Fish1",
             "displayName": "Goldfish",
             "sources": [
@@ -39666,7 +39704,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(960, <ItemSourcesModel>{
+        new ItemSourcesBase(961, <ItemSourcesModel>{
             "item": "Fish10",
             "displayName": "Shellfish",
             "sources": [
@@ -39688,7 +39726,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(961, <ItemSourcesModel>{
+        new ItemSourcesBase(962, <ItemSourcesModel>{
             "item": "Fish11",
             "displayName": "Jumbo Shrimp",
             "sources": [
@@ -39710,7 +39748,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(962, <ItemSourcesModel>{
+        new ItemSourcesBase(963, <ItemSourcesModel>{
             "item": "Fish12",
             "displayName": "Caulifish",
             "sources": [
@@ -39732,7 +39770,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(963, <ItemSourcesModel>{
+        new ItemSourcesBase(964, <ItemSourcesModel>{
             "item": "Fish13",
             "displayName": "Equinox Fish",
             "sources": [
@@ -39754,7 +39792,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(964, <ItemSourcesModel>{
+        new ItemSourcesBase(965, <ItemSourcesModel>{
             "item": "Fish14",
             "displayName": "Trench fish",
             "sources": [
@@ -39776,7 +39814,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(965, <ItemSourcesModel>{
+        new ItemSourcesBase(966, <ItemSourcesModel>{
             "item": "Fish1D",
             "displayName": "Goldfish",
             "sources": [
@@ -39798,7 +39836,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(966, <ItemSourcesModel>{
+        new ItemSourcesBase(967, <ItemSourcesModel>{
             "item": "Fish2",
             "displayName": "Hermit Can",
             "sources": [
@@ -39836,7 +39874,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(967, <ItemSourcesModel>{
+        new ItemSourcesBase(968, <ItemSourcesModel>{
             "item": "Fish3",
             "displayName": "Jellyfish",
             "sources": [
@@ -39890,7 +39928,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(968, <ItemSourcesModel>{
+        new ItemSourcesBase(969, <ItemSourcesModel>{
             "item": "Fish3D",
             "displayName": "Jellyfish",
             "sources": [
@@ -39912,7 +39950,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(969, <ItemSourcesModel>{
+        new ItemSourcesBase(970, <ItemSourcesModel>{
             "item": "Fish4",
             "displayName": "Bloach",
             "sources": [
@@ -39950,7 +39988,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(970, <ItemSourcesModel>{
+        new ItemSourcesBase(971, <ItemSourcesModel>{
             "item": "Fish5",
             "displayName": "Skelefish",
             "sources": [
@@ -39972,7 +40010,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(971, <ItemSourcesModel>{
+        new ItemSourcesBase(972, <ItemSourcesModel>{
             "item": "Fish6",
             "displayName": "Sand Shark",
             "sources": [
@@ -39994,7 +40032,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(972, <ItemSourcesModel>{
+        new ItemSourcesBase(973, <ItemSourcesModel>{
             "item": "Fish7",
             "displayName": "Manta Ray",
             "sources": [
@@ -40016,7 +40054,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(973, <ItemSourcesModel>{
+        new ItemSourcesBase(974, <ItemSourcesModel>{
             "item": "Fish8",
             "displayName": "Kraken",
             "sources": [
@@ -40038,7 +40076,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(974, <ItemSourcesModel>{
+        new ItemSourcesBase(975, <ItemSourcesModel>{
             "item": "Fish9",
             "displayName": "Icefish",
             "sources": [
@@ -40060,7 +40098,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(975, <ItemSourcesModel>{
+        new ItemSourcesBase(976, <ItemSourcesModel>{
             "item": "FishingRod10",
             "displayName": "Dreadlo Rod",
             "sources": [
@@ -40082,7 +40120,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(976, <ItemSourcesModel>{
+        new ItemSourcesBase(977, <ItemSourcesModel>{
             "item": "FishingRod11",
             "displayName": "Marbiglass Rod",
             "sources": [
@@ -40104,7 +40142,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(977, <ItemSourcesModel>{
+        new ItemSourcesBase(978, <ItemSourcesModel>{
             "item": "FishingRod12",
             "displayName": "Angler of the Iliunne",
             "sources": [
@@ -40126,7 +40164,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(978, <ItemSourcesModel>{
+        new ItemSourcesBase(979, <ItemSourcesModel>{
             "item": "FishingRod13",
             "displayName": "Prehistoric Rod",
             "sources": [
@@ -40148,7 +40186,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(979, <ItemSourcesModel>{
+        new ItemSourcesBase(980, <ItemSourcesModel>{
             "item": "FishingRod2",
             "displayName": "Copper Fish Rod",
             "sources": [
@@ -40170,7 +40208,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(980, <ItemSourcesModel>{
+        new ItemSourcesBase(981, <ItemSourcesModel>{
             "item": "FishingRod3",
             "displayName": "Iron Fishing Rod",
             "sources": [
@@ -40192,7 +40230,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(981, <ItemSourcesModel>{
+        new ItemSourcesBase(982, <ItemSourcesModel>{
             "item": "FishingRod4",
             "displayName": "Gold Fishing Rod",
             "sources": [
@@ -40214,7 +40252,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(982, <ItemSourcesModel>{
+        new ItemSourcesBase(983, <ItemSourcesModel>{
             "item": "FishingRod5",
             "displayName": "Plat Fishing Rod",
             "sources": [
@@ -40236,7 +40274,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(983, <ItemSourcesModel>{
+        new ItemSourcesBase(984, <ItemSourcesModel>{
             "item": "FishingRod6",
             "displayName": "Dementia Rod for Fishing",
             "sources": [
@@ -40258,7 +40296,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(984, <ItemSourcesModel>{
+        new ItemSourcesBase(985, <ItemSourcesModel>{
             "item": "FishingRod7",
             "displayName": "Void Imperium Rod",
             "sources": [
@@ -40280,7 +40318,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(985, <ItemSourcesModel>{
+        new ItemSourcesBase(986, <ItemSourcesModel>{
             "item": "FishingRod8",
             "displayName": "Lustre Rod",
             "sources": [
@@ -40302,7 +40340,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(986, <ItemSourcesModel>{
+        new ItemSourcesBase(987, <ItemSourcesModel>{
             "item": "FishingRod9",
             "displayName": "Starfire Rod",
             "sources": [
@@ -40324,7 +40362,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(987, <ItemSourcesModel>{
+        new ItemSourcesBase(988, <ItemSourcesModel>{
             "item": "FoodCatch1",
             "displayName": "Buttered Toasted Butter",
             "sources": [
@@ -40346,7 +40384,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(988, <ItemSourcesModel>{
+        new ItemSourcesBase(989, <ItemSourcesModel>{
             "item": "FoodChoppin1",
             "displayName": "Saucy Logfries",
             "sources": [
@@ -40368,7 +40406,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(989, <ItemSourcesModel>{
+        new ItemSourcesBase(990, <ItemSourcesModel>{
             "item": "FoodEvent1",
             "displayName": "Giftybread Man",
             "sources": [
@@ -40474,7 +40512,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(990, <ItemSourcesModel>{
+        new ItemSourcesBase(991, <ItemSourcesModel>{
             "item": "FoodEvent2",
             "displayName": "Chogg Nog",
             "sources": [
@@ -40616,7 +40654,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(991, <ItemSourcesModel>{
+        new ItemSourcesBase(992, <ItemSourcesModel>{
             "item": "FoodEvent3",
             "displayName": "Candy Canes",
             "sources": [
@@ -40722,7 +40760,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(992, <ItemSourcesModel>{
+        new ItemSourcesBase(993, <ItemSourcesModel>{
             "item": "FoodEvent4",
             "displayName": "Mistleberries",
             "sources": [
@@ -40864,7 +40902,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(993, <ItemSourcesModel>{
+        new ItemSourcesBase(994, <ItemSourcesModel>{
             "item": "FoodEvent5",
             "displayName": "Cherry Choco",
             "sources": [
@@ -40921,7 +40959,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(994, <ItemSourcesModel>{
+        new ItemSourcesBase(995, <ItemSourcesModel>{
             "item": "FoodEvent6",
             "displayName": "Lemony Choco",
             "sources": [
@@ -40978,7 +41016,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(995, <ItemSourcesModel>{
+        new ItemSourcesBase(996, <ItemSourcesModel>{
             "item": "FoodEvent7",
             "displayName": "Minto Choco",
             "sources": [
@@ -41035,7 +41073,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(996, <ItemSourcesModel>{
+        new ItemSourcesBase(997, <ItemSourcesModel>{
             "item": "FoodEvent8",
             "displayName": "Milk Choco",
             "sources": [
@@ -41092,7 +41130,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(997, <ItemSourcesModel>{
+        new ItemSourcesBase(998, <ItemSourcesModel>{
             "item": "FoodFish1",
             "displayName": "Slurpin Herm",
             "sources": [
@@ -41114,7 +41152,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(998, <ItemSourcesModel>{
+        new ItemSourcesBase(999, <ItemSourcesModel>{
             "item": "FoodG",
             "displayName": undefined,
             "sources": [
@@ -41136,7 +41174,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(999, <ItemSourcesModel>{
+        new ItemSourcesBase(1000, <ItemSourcesModel>{
             "item": "FoodG1",
             "displayName": "Golden Jam",
             "sources": [
@@ -41410,7 +41448,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1000, <ItemSourcesModel>{
+        new ItemSourcesBase(1001, <ItemSourcesModel>{
             "item": "FoodG10",
             "displayName": "Golden Hampter Gummy Candy",
             "sources": [
@@ -41688,7 +41726,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1001, <ItemSourcesModel>{
+        new ItemSourcesBase(1002, <ItemSourcesModel>{
             "item": "FoodG11",
             "displayName": "Golden Nigiri",
             "sources": [
@@ -41822,7 +41860,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1002, <ItemSourcesModel>{
+        new ItemSourcesBase(1003, <ItemSourcesModel>{
             "item": "FoodG12",
             "displayName": "Golden Dumpling",
             "sources": [
@@ -42068,7 +42106,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1003, <ItemSourcesModel>{
+        new ItemSourcesBase(1004, <ItemSourcesModel>{
             "item": "FoodG13",
             "displayName": "Golden Cake",
             "sources": [
@@ -42196,7 +42234,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1004, <ItemSourcesModel>{
+        new ItemSourcesBase(1005, <ItemSourcesModel>{
             "item": "FoodG14",
             "displayName": "Golden Saltwater Taffy",
             "sources": [
@@ -42634,7 +42672,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1005, <ItemSourcesModel>{
+        new ItemSourcesBase(1006, <ItemSourcesModel>{
             "item": "FoodG15",
             "displayName": "Golden Sugar Cookie",
             "sources": [
@@ -42656,7 +42694,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1006, <ItemSourcesModel>{
+        new ItemSourcesBase(1007, <ItemSourcesModel>{
             "item": "FoodG2",
             "displayName": "Golden Kebabs",
             "sources": [
@@ -42930,7 +42968,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1007, <ItemSourcesModel>{
+        new ItemSourcesBase(1008, <ItemSourcesModel>{
             "item": "FoodG3",
             "displayName": "Golden Meat Pie",
             "sources": [
@@ -43908,7 +43946,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1008, <ItemSourcesModel>{
+        new ItemSourcesBase(1009, <ItemSourcesModel>{
             "item": "FoodG4",
             "displayName": "Golden Nomwich",
             "sources": [
@@ -45126,7 +45164,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1009, <ItemSourcesModel>{
+        new ItemSourcesBase(1010, <ItemSourcesModel>{
             "item": "FoodG5",
             "displayName": "Golden Ham",
             "sources": [
@@ -45782,7 +45820,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1010, <ItemSourcesModel>{
+        new ItemSourcesBase(1011, <ItemSourcesModel>{
             "item": "FoodG6",
             "displayName": "Golden Bread",
             "sources": [
@@ -45909,7 +45947,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1011, <ItemSourcesModel>{
+        new ItemSourcesBase(1012, <ItemSourcesModel>{
             "item": "FoodG7",
             "displayName": "Golden Ribs",
             "sources": [
@@ -46603,7 +46641,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1012, <ItemSourcesModel>{
+        new ItemSourcesBase(1013, <ItemSourcesModel>{
             "item": "FoodG8",
             "displayName": "Golden Cheese",
             "sources": [
@@ -47153,7 +47191,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1013, <ItemSourcesModel>{
+        new ItemSourcesBase(1014, <ItemSourcesModel>{
             "item": "FoodG9",
             "displayName": "Golden Grilled Cheese Nomwich",
             "sources": [
@@ -47911,7 +47949,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1014, <ItemSourcesModel>{
+        new ItemSourcesBase(1015, <ItemSourcesModel>{
             "item": "FoodHealth1",
             "displayName": "Nomwich",
             "sources": [
@@ -47933,7 +47971,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1015, <ItemSourcesModel>{
+        new ItemSourcesBase(1016, <ItemSourcesModel>{
             "item": "FoodHealth10",
             "displayName": "Mountain Bread",
             "sources": [
@@ -48115,7 +48153,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1016, <ItemSourcesModel>{
+        new ItemSourcesBase(1017, <ItemSourcesModel>{
             "item": "FoodHealth11",
             "displayName": "Sheepie Dairy",
             "sources": [
@@ -48137,7 +48175,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1017, <ItemSourcesModel>{
+        new ItemSourcesBase(1018, <ItemSourcesModel>{
             "item": "FoodHealth12",
             "displayName": "Spicy Space Ribs",
             "sources": [
@@ -48159,7 +48197,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1018, <ItemSourcesModel>{
+        new ItemSourcesBase(1019, <ItemSourcesModel>{
             "item": "FoodHealth13",
             "displayName": "Cupcake",
             "sources": [
@@ -48181,7 +48219,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1019, <ItemSourcesModel>{
+        new ItemSourcesBase(1020, <ItemSourcesModel>{
             "item": "FoodHealth14",
             "displayName": "Lemon Slice",
             "sources": [
@@ -48203,7 +48241,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1020, <ItemSourcesModel>{
+        new ItemSourcesBase(1021, <ItemSourcesModel>{
             "item": "FoodHealth15",
             "displayName": "Grilled Cheese Nomwich",
             "sources": [
@@ -48225,7 +48263,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1021, <ItemSourcesModel>{
+        new ItemSourcesBase(1022, <ItemSourcesModel>{
             "item": "FoodHealth16",
             "displayName": "Raw Nigiri",
             "sources": [
@@ -48247,7 +48285,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1022, <ItemSourcesModel>{
+        new ItemSourcesBase(1023, <ItemSourcesModel>{
             "item": "FoodHealth17",
             "displayName": "Dumpling",
             "sources": [
@@ -48285,7 +48323,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1023, <ItemSourcesModel>{
+        new ItemSourcesBase(1024, <ItemSourcesModel>{
             "item": "FoodHealth18",
             "displayName": "Saltwater Taffy",
             "sources": [
@@ -48307,7 +48345,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1024, <ItemSourcesModel>{
+        new ItemSourcesBase(1025, <ItemSourcesModel>{
             "item": "FoodHealth19",
             "displayName": "Sugar Cookie",
             "sources": [
@@ -48329,7 +48367,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1025, <ItemSourcesModel>{
+        new ItemSourcesBase(1026, <ItemSourcesModel>{
             "item": "FoodHealth1d",
             "displayName": "Nomwich",
             "sources": [
@@ -48351,7 +48389,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1026, <ItemSourcesModel>{
+        new ItemSourcesBase(1027, <ItemSourcesModel>{
             "item": "FoodHealth2",
             "displayName": "Cheezy Pizza",
             "sources": [
@@ -48405,7 +48443,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1027, <ItemSourcesModel>{
+        new ItemSourcesBase(1028, <ItemSourcesModel>{
             "item": "FoodHealth3",
             "displayName": "Hot Dog",
             "sources": [
@@ -48475,7 +48513,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1028, <ItemSourcesModel>{
+        new ItemSourcesBase(1029, <ItemSourcesModel>{
             "item": "FoodHealth4",
             "displayName": "Saucy Weiner",
             "sources": [
@@ -48497,7 +48535,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1029, <ItemSourcesModel>{
+        new ItemSourcesBase(1030, <ItemSourcesModel>{
             "item": "FoodHealth5",
             "displayName": "Cranberry Jam",
             "sources": [
@@ -48519,7 +48557,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1030, <ItemSourcesModel>{
+        new ItemSourcesBase(1031, <ItemSourcesModel>{
             "item": "FoodHealth6",
             "displayName": "Kebab Sticks",
             "sources": [
@@ -48653,7 +48691,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1031, <ItemSourcesModel>{
+        new ItemSourcesBase(1032, <ItemSourcesModel>{
             "item": "FoodHealth7",
             "displayName": "Meat Pie",
             "sources": [
@@ -48819,7 +48857,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1032, <ItemSourcesModel>{
+        new ItemSourcesBase(1033, <ItemSourcesModel>{
             "item": "FoodHealth9",
             "displayName": "Yeti Ham",
             "sources": [
@@ -48857,7 +48895,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1033, <ItemSourcesModel>{
+        new ItemSourcesBase(1034, <ItemSourcesModel>{
             "item": "FoodMining1",
             "displayName": "Icing Ironbite",
             "sources": [
@@ -48895,7 +48933,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1034, <ItemSourcesModel>{
+        new ItemSourcesBase(1035, <ItemSourcesModel>{
             "item": "FoodPotGr1",
             "displayName": "Small Speed Potion",
             "sources": [
@@ -49301,7 +49339,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1035, <ItemSourcesModel>{
+        new ItemSourcesBase(1036, <ItemSourcesModel>{
             "item": "FoodPotGr2",
             "displayName": "Average Speed Potion",
             "sources": [
@@ -49467,7 +49505,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1036, <ItemSourcesModel>{
+        new ItemSourcesBase(1037, <ItemSourcesModel>{
             "item": "FoodPotGr3",
             "displayName": "Decent Speed Potion",
             "sources": [
@@ -49537,7 +49575,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1037, <ItemSourcesModel>{
+        new ItemSourcesBase(1038, <ItemSourcesModel>{
             "item": "FoodPotGr4",
             "displayName": "Potent Speed Potion",
             "sources": [
@@ -49575,7 +49613,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1038, <ItemSourcesModel>{
+        new ItemSourcesBase(1039, <ItemSourcesModel>{
             "item": "FoodPotMana1",
             "displayName": "Small Mana Potion",
             "sources": [
@@ -49677,7 +49715,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1039, <ItemSourcesModel>{
+        new ItemSourcesBase(1040, <ItemSourcesModel>{
             "item": "FoodPotMana3",
             "displayName": "Decent Mana Potion",
             "sources": [
@@ -49699,7 +49737,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1040, <ItemSourcesModel>{
+        new ItemSourcesBase(1041, <ItemSourcesModel>{
             "item": "FoodPotMana4",
             "displayName": "Potent Mana Potion",
             "sources": [
@@ -49865,7 +49903,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1041, <ItemSourcesModel>{
+        new ItemSourcesBase(1042, <ItemSourcesModel>{
             "item": "FoodPotOr1",
             "displayName": "Small Strength Potion",
             "sources": [
@@ -50111,7 +50149,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1042, <ItemSourcesModel>{
+        new ItemSourcesBase(1043, <ItemSourcesModel>{
             "item": "FoodPotOr2",
             "displayName": "Average Strength Potion",
             "sources": [
@@ -50293,7 +50331,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1043, <ItemSourcesModel>{
+        new ItemSourcesBase(1044, <ItemSourcesModel>{
             "item": "FoodPotOr3",
             "displayName": "Decent Strength Potion",
             "sources": [
@@ -50427,7 +50465,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1044, <ItemSourcesModel>{
+        new ItemSourcesBase(1045, <ItemSourcesModel>{
             "item": "FoodPotOr4",
             "displayName": "Potent Strength Potion",
             "sources": [
@@ -50449,7 +50487,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1045, <ItemSourcesModel>{
+        new ItemSourcesBase(1046, <ItemSourcesModel>{
             "item": "FoodPotRe1",
             "displayName": "Small Life Potion",
             "sources": [
@@ -50551,7 +50589,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1046, <ItemSourcesModel>{
+        new ItemSourcesBase(1047, <ItemSourcesModel>{
             "item": "FoodPotRe2",
             "displayName": "Average Life Potion",
             "sources": [
@@ -50605,7 +50643,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1047, <ItemSourcesModel>{
+        new ItemSourcesBase(1048, <ItemSourcesModel>{
             "item": "FoodPotRe3",
             "displayName": "Decent Life Potion",
             "sources": [
@@ -50771,7 +50809,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1048, <ItemSourcesModel>{
+        new ItemSourcesBase(1049, <ItemSourcesModel>{
             "item": "FoodPotRe4",
             "displayName": "Potent Life Potion",
             "sources": [
@@ -50793,7 +50831,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1049, <ItemSourcesModel>{
+        new ItemSourcesBase(1050, <ItemSourcesModel>{
             "item": "FoodPotYe1",
             "displayName": "Small EXP Potion",
             "sources": [
@@ -50847,7 +50885,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1050, <ItemSourcesModel>{
+        new ItemSourcesBase(1051, <ItemSourcesModel>{
             "item": "FoodPotYe2",
             "displayName": "Average EXP Potion",
             "sources": [
@@ -51125,7 +51163,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1051, <ItemSourcesModel>{
+        new ItemSourcesBase(1052, <ItemSourcesModel>{
             "item": "FoodPotYe3",
             "displayName": "Decent EXP Potion",
             "sources": [
@@ -51163,7 +51201,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1052, <ItemSourcesModel>{
+        new ItemSourcesBase(1053, <ItemSourcesModel>{
             "item": "FoodPotYe4",
             "displayName": "Potent EXP Potion",
             "sources": [
@@ -51185,7 +51223,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1053, <ItemSourcesModel>{
+        new ItemSourcesBase(1054, <ItemSourcesModel>{
             "item": "FoodPotYe5",
             "displayName": "Quotient EXP Potion",
             "sources": [
@@ -51607,7 +51645,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1054, <ItemSourcesModel>{
+        new ItemSourcesBase(1055, <ItemSourcesModel>{
             "item": "FoodTrapping1",
             "displayName": "Critter Numnums",
             "sources": [
@@ -51629,7 +51667,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1055, <ItemSourcesModel>{
+        new ItemSourcesBase(1056, <ItemSourcesModel>{
             "item": "FoodWorship1",
             "displayName": "Soulble Gum",
             "sources": [
@@ -51667,7 +51705,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1056, <ItemSourcesModel>{
+        new ItemSourcesBase(1057, <ItemSourcesModel>{
             "item": "Forest1",
             "displayName": "Glublin Ear",
             "sources": [
@@ -51705,7 +51743,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1057, <ItemSourcesModel>{
+        new ItemSourcesBase(1058, <ItemSourcesModel>{
             "item": "Forest2",
             "displayName": "Plank",
             "sources": [
@@ -51727,7 +51765,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1058, <ItemSourcesModel>{
+        new ItemSourcesBase(1059, <ItemSourcesModel>{
             "item": "Forest3",
             "displayName": "Bullfrog Horn",
             "sources": [
@@ -51749,7 +51787,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1059, <ItemSourcesModel>{
+        new ItemSourcesBase(1060, <ItemSourcesModel>{
             "item": "ForestTree",
             "displayName": "Forest Fibres",
             "sources": [
@@ -51771,7 +51809,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1060, <ItemSourcesModel>{
+        new ItemSourcesBase(1061, <ItemSourcesModel>{
             "item": "GalaxyA1",
             "displayName": "Purple Mush Cap",
             "sources": [
@@ -51793,7 +51831,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1061, <ItemSourcesModel>{
+        new ItemSourcesBase(1062, <ItemSourcesModel>{
             "item": "GalaxyA2",
             "displayName": "TV Remote",
             "sources": [
@@ -51815,7 +51853,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1062, <ItemSourcesModel>{
+        new ItemSourcesBase(1063, <ItemSourcesModel>{
             "item": "GalaxyA2b",
             "displayName": "Lost Batteries",
             "sources": [
@@ -51853,7 +51891,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1063, <ItemSourcesModel>{
+        new ItemSourcesBase(1064, <ItemSourcesModel>{
             "item": "GalaxyA3",
             "displayName": "Half Eaten Donut",
             "sources": [
@@ -51875,7 +51913,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1064, <ItemSourcesModel>{
+        new ItemSourcesBase(1065, <ItemSourcesModel>{
             "item": "GalaxyA4",
             "displayName": "Genie Lamp",
             "sources": [
@@ -51897,7 +51935,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1065, <ItemSourcesModel>{
+        new ItemSourcesBase(1066, <ItemSourcesModel>{
             "item": "GalaxyB1",
             "displayName": "Bottle Cap",
             "sources": [
@@ -51919,7 +51957,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1066, <ItemSourcesModel>{
+        new ItemSourcesBase(1067, <ItemSourcesModel>{
             "item": "GalaxyB2",
             "displayName": "Wurm Tail",
             "sources": [
@@ -51941,7 +51979,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1067, <ItemSourcesModel>{
+        new ItemSourcesBase(1068, <ItemSourcesModel>{
             "item": "GalaxyB3",
             "displayName": "Tongue Bone",
             "sources": [
@@ -51963,7 +52001,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1068, <ItemSourcesModel>{
+        new ItemSourcesBase(1069, <ItemSourcesModel>{
             "item": "GalaxyB4",
             "displayName": "Crumpled Wrapper",
             "sources": [
@@ -51985,7 +52023,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1069, <ItemSourcesModel>{
+        new ItemSourcesBase(1070, <ItemSourcesModel>{
             "item": "GalaxyB5",
             "displayName": "Smol Worm",
             "sources": [
@@ -52007,7 +52045,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1070, <ItemSourcesModel>{
+        new ItemSourcesBase(1071, <ItemSourcesModel>{
             "item": "GalaxyC1",
             "displayName": "Empty Oyster Shell",
             "sources": [
@@ -52029,7 +52067,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1071, <ItemSourcesModel>{
+        new ItemSourcesBase(1072, <ItemSourcesModel>{
             "item": "GalaxyC1b",
             "displayName": "Pearler Shell",
             "sources": [
@@ -52067,7 +52105,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1072, <ItemSourcesModel>{
+        new ItemSourcesBase(1073, <ItemSourcesModel>{
             "item": "GalaxyC2",
             "displayName": "Wriggly Ball",
             "sources": [
@@ -52089,7 +52127,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1073, <ItemSourcesModel>{
+        new ItemSourcesBase(1074, <ItemSourcesModel>{
             "item": "GalaxyC3",
             "displayName": "Gel Chunk",
             "sources": [
@@ -52111,7 +52149,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1074, <ItemSourcesModel>{
+        new ItemSourcesBase(1075, <ItemSourcesModel>{
             "item": "GalaxyC4",
             "displayName": "Condensed Zap",
             "sources": [
@@ -52133,7 +52171,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1075, <ItemSourcesModel>{
+        new ItemSourcesBase(1076, <ItemSourcesModel>{
             "item": "GemP1",
             "displayName": "Infinite Forge",
             "sources": [
@@ -52155,7 +52193,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1076, <ItemSourcesModel>{
+        new ItemSourcesBase(1077, <ItemSourcesModel>{
             "item": "GemP10",
             "displayName": "Marvelous Obol Stack",
             "sources": [
@@ -52225,7 +52263,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1077, <ItemSourcesModel>{
+        new ItemSourcesBase(1078, <ItemSourcesModel>{
             "item": "GemP11",
             "displayName": "Marvelous Obol Stack",
             "sources": [
@@ -52247,7 +52285,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1078, <ItemSourcesModel>{
+        new ItemSourcesBase(1079, <ItemSourcesModel>{
             "item": "GemP12",
             "displayName": "Marvelous Obol Stack",
             "sources": [
@@ -52269,7 +52307,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1079, <ItemSourcesModel>{
+        new ItemSourcesBase(1080, <ItemSourcesModel>{
             "item": "GemP13",
             "displayName": "Marvelous Obol Stack",
             "sources": [
@@ -52291,7 +52329,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1080, <ItemSourcesModel>{
+        new ItemSourcesBase(1081, <ItemSourcesModel>{
             "item": "GemP15",
             "displayName": "Marvelous Obol Stack",
             "sources": [
@@ -52313,7 +52351,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1081, <ItemSourcesModel>{
+        new ItemSourcesBase(1082, <ItemSourcesModel>{
             "item": "GemP16",
             "displayName": "Dungeon Loot Dice",
             "sources": [
@@ -52785,7 +52823,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1082, <ItemSourcesModel>{
+        new ItemSourcesBase(1083, <ItemSourcesModel>{
             "item": "GemP17",
             "displayName": undefined,
             "sources": [
@@ -52807,7 +52845,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1083, <ItemSourcesModel>{
+        new ItemSourcesBase(1084, <ItemSourcesModel>{
             "item": "GemP19",
             "displayName": "Bossius Obol Stack",
             "sources": [
@@ -52832,7 +52870,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1084, <ItemSourcesModel>{
+        new ItemSourcesBase(1085, <ItemSourcesModel>{
             "item": "GemP2",
             "displayName": undefined,
             "sources": [
@@ -52854,7 +52892,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1085, <ItemSourcesModel>{
+        new ItemSourcesBase(1086, <ItemSourcesModel>{
             "item": "GemP20",
             "displayName": "Infinite Forge",
             "sources": [
@@ -52876,7 +52914,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1086, <ItemSourcesModel>{
+        new ItemSourcesBase(1087, <ItemSourcesModel>{
             "item": "GemP21",
             "displayName": "Infinite Forge",
             "sources": [
@@ -52898,7 +52936,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1087, <ItemSourcesModel>{
+        new ItemSourcesBase(1088, <ItemSourcesModel>{
             "item": "GemP22",
             "displayName": "Infinite Forge",
             "sources": [
@@ -52920,7 +52958,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1088, <ItemSourcesModel>{
+        new ItemSourcesBase(1089, <ItemSourcesModel>{
             "item": "GemP23",
             "displayName": "Infinite Forge",
             "sources": [
@@ -52942,7 +52980,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1089, <ItemSourcesModel>{
+        new ItemSourcesBase(1090, <ItemSourcesModel>{
             "item": "GemP24",
             "displayName": "Infinite Forge",
             "sources": [
@@ -52964,7 +53002,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1090, <ItemSourcesModel>{
+        new ItemSourcesBase(1091, <ItemSourcesModel>{
             "item": "GemP25",
             "displayName": "Hyper Obol Stack",
             "sources": [
@@ -52998,7 +53036,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1091, <ItemSourcesModel>{
+        new ItemSourcesBase(1092, <ItemSourcesModel>{
             "item": "GemP26",
             "displayName": undefined,
             "sources": [
@@ -53020,7 +53058,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1092, <ItemSourcesModel>{
+        new ItemSourcesBase(1093, <ItemSourcesModel>{
             "item": "GemP27",
             "displayName": undefined,
             "sources": [
@@ -53042,7 +53080,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1093, <ItemSourcesModel>{
+        new ItemSourcesBase(1094, <ItemSourcesModel>{
             "item": "GemP28",
             "displayName": undefined,
             "sources": [
@@ -53064,7 +53102,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1094, <ItemSourcesModel>{
+        new ItemSourcesBase(1095, <ItemSourcesModel>{
             "item": "GemP29",
             "displayName": undefined,
             "sources": [
@@ -53086,7 +53124,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1095, <ItemSourcesModel>{
+        new ItemSourcesBase(1096, <ItemSourcesModel>{
             "item": "GemP3",
             "displayName": undefined,
             "sources": [
@@ -53108,7 +53146,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1096, <ItemSourcesModel>{
+        new ItemSourcesBase(1097, <ItemSourcesModel>{
             "item": "GemP30",
             "displayName": "Sand of Time",
             "sources": [
@@ -53274,7 +53312,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1097, <ItemSourcesModel>{
+        new ItemSourcesBase(1098, <ItemSourcesModel>{
             "item": "GemP31",
             "displayName": undefined,
             "sources": [
@@ -53296,7 +53334,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1098, <ItemSourcesModel>{
+        new ItemSourcesBase(1099, <ItemSourcesModel>{
             "item": "GemP32",
             "displayName": undefined,
             "sources": [
@@ -53318,7 +53356,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1099, <ItemSourcesModel>{
+        new ItemSourcesBase(1100, <ItemSourcesModel>{
             "item": "GemP35",
             "displayName": "Hyper Obol Stack Square Edition",
             "sources": [
@@ -53349,7 +53387,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1100, <ItemSourcesModel>{
+        new ItemSourcesBase(1101, <ItemSourcesModel>{
             "item": "GemP36",
             "displayName": "Funny 2hr Fishy",
             "sources": [
@@ -53393,7 +53431,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1101, <ItemSourcesModel>{
+        new ItemSourcesBase(1102, <ItemSourcesModel>{
             "item": "GemP37",
             "displayName": "Funny 2hr Feather",
             "sources": [
@@ -53435,7 +53473,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1102, <ItemSourcesModel>{
+        new ItemSourcesBase(1103, <ItemSourcesModel>{
             "item": "GemP4",
             "displayName": undefined,
             "sources": [
@@ -53457,7 +53495,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1103, <ItemSourcesModel>{
+        new ItemSourcesBase(1104, <ItemSourcesModel>{
             "item": "GemP40",
             "displayName": undefined,
             "sources": [
@@ -53479,7 +53517,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1104, <ItemSourcesModel>{
+        new ItemSourcesBase(1105, <ItemSourcesModel>{
             "item": "GemP41",
             "displayName": undefined,
             "sources": [
@@ -53501,7 +53539,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1105, <ItemSourcesModel>{
+        new ItemSourcesBase(1106, <ItemSourcesModel>{
             "item": "GemP42",
             "displayName": undefined,
             "sources": [
@@ -53523,7 +53561,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1106, <ItemSourcesModel>{
+        new ItemSourcesBase(1107, <ItemSourcesModel>{
             "item": "GemP43",
             "displayName": undefined,
             "sources": [
@@ -53545,7 +53583,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1107, <ItemSourcesModel>{
+        new ItemSourcesBase(1108, <ItemSourcesModel>{
             "item": "GemP48",
             "displayName": undefined,
             "sources": [
@@ -53567,7 +53605,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1108, <ItemSourcesModel>{
+        new ItemSourcesBase(1109, <ItemSourcesModel>{
             "item": "GemP49",
             "displayName": undefined,
             "sources": [
@@ -53589,7 +53627,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1109, <ItemSourcesModel>{
+        new ItemSourcesBase(1110, <ItemSourcesModel>{
             "item": "GemP5",
             "displayName": undefined,
             "sources": [
@@ -53611,7 +53649,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1110, <ItemSourcesModel>{
+        new ItemSourcesBase(1111, <ItemSourcesModel>{
             "item": "GemP50",
             "displayName": undefined,
             "sources": [
@@ -53633,7 +53671,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1111, <ItemSourcesModel>{
+        new ItemSourcesBase(1112, <ItemSourcesModel>{
             "item": "GemP51",
             "displayName": undefined,
             "sources": [
@@ -53655,7 +53693,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1112, <ItemSourcesModel>{
+        new ItemSourcesBase(1113, <ItemSourcesModel>{
             "item": "GemP52",
             "displayName": undefined,
             "sources": [
@@ -53677,7 +53715,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1113, <ItemSourcesModel>{
+        new ItemSourcesBase(1114, <ItemSourcesModel>{
             "item": "GemP53",
             "displayName": undefined,
             "sources": [
@@ -53699,7 +53737,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1114, <ItemSourcesModel>{
+        new ItemSourcesBase(1115, <ItemSourcesModel>{
             "item": "GemP54",
             "displayName": undefined,
             "sources": [
@@ -53721,7 +53759,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1115, <ItemSourcesModel>{
+        new ItemSourcesBase(1116, <ItemSourcesModel>{
             "item": "GemP55",
             "displayName": undefined,
             "sources": [
@@ -53743,7 +53781,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1116, <ItemSourcesModel>{
+        new ItemSourcesBase(1117, <ItemSourcesModel>{
             "item": "GemP56",
             "displayName": undefined,
             "sources": [
@@ -53765,7 +53803,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1117, <ItemSourcesModel>{
+        new ItemSourcesBase(1118, <ItemSourcesModel>{
             "item": "GemP57",
             "displayName": undefined,
             "sources": [
@@ -53787,7 +53825,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1118, <ItemSourcesModel>{
+        new ItemSourcesBase(1119, <ItemSourcesModel>{
             "item": "GemP6",
             "displayName": undefined,
             "sources": [
@@ -53809,7 +53847,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1119, <ItemSourcesModel>{
+        new ItemSourcesBase(1120, <ItemSourcesModel>{
             "item": "GemP7",
             "displayName": undefined,
             "sources": [
@@ -53831,7 +53869,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1120, <ItemSourcesModel>{
+        new ItemSourcesBase(1121, <ItemSourcesModel>{
             "item": "GemP8",
             "displayName": undefined,
             "sources": [
@@ -53853,7 +53891,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1121, <ItemSourcesModel>{
+        new ItemSourcesBase(1122, <ItemSourcesModel>{
             "item": "GemP9",
             "displayName": "Quality Obol Stack",
             "sources": [
@@ -53939,7 +53977,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1122, <ItemSourcesModel>{
+        new ItemSourcesBase(1123, <ItemSourcesModel>{
             "item": "GemQ1",
             "displayName": "Infinite Forge",
             "sources": [
@@ -53961,7 +53999,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1123, <ItemSourcesModel>{
+        new ItemSourcesBase(1124, <ItemSourcesModel>{
             "item": "GemQ10",
             "displayName": "Infinite Forge",
             "sources": [
@@ -53983,7 +54021,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1124, <ItemSourcesModel>{
+        new ItemSourcesBase(1125, <ItemSourcesModel>{
             "item": "GemQ11",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54005,7 +54043,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1125, <ItemSourcesModel>{
+        new ItemSourcesBase(1126, <ItemSourcesModel>{
             "item": "GemQ12",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54027,7 +54065,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1126, <ItemSourcesModel>{
+        new ItemSourcesBase(1127, <ItemSourcesModel>{
             "item": "GemQ13",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54049,7 +54087,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1127, <ItemSourcesModel>{
+        new ItemSourcesBase(1128, <ItemSourcesModel>{
             "item": "GemQ14",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54071,7 +54109,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1128, <ItemSourcesModel>{
+        new ItemSourcesBase(1129, <ItemSourcesModel>{
             "item": "GemQ15",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54093,7 +54131,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1129, <ItemSourcesModel>{
+        new ItemSourcesBase(1130, <ItemSourcesModel>{
             "item": "GemQ16",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54115,7 +54153,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1130, <ItemSourcesModel>{
+        new ItemSourcesBase(1131, <ItemSourcesModel>{
             "item": "GemQ17",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54137,7 +54175,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1131, <ItemSourcesModel>{
+        new ItemSourcesBase(1132, <ItemSourcesModel>{
             "item": "GemQ19",
             "displayName": undefined,
             "sources": [
@@ -54159,7 +54197,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1132, <ItemSourcesModel>{
+        new ItemSourcesBase(1133, <ItemSourcesModel>{
             "item": "GemQ2",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54181,7 +54219,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1133, <ItemSourcesModel>{
+        new ItemSourcesBase(1134, <ItemSourcesModel>{
             "item": "GemQ3",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54203,7 +54241,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1134, <ItemSourcesModel>{
+        new ItemSourcesBase(1135, <ItemSourcesModel>{
             "item": "GemQ4",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54225,7 +54263,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1135, <ItemSourcesModel>{
+        new ItemSourcesBase(1136, <ItemSourcesModel>{
             "item": "GemQ5",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54247,7 +54285,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1136, <ItemSourcesModel>{
+        new ItemSourcesBase(1137, <ItemSourcesModel>{
             "item": "GemQ6",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54269,7 +54307,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1137, <ItemSourcesModel>{
+        new ItemSourcesBase(1138, <ItemSourcesModel>{
             "item": "GemQ7",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54291,7 +54329,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1138, <ItemSourcesModel>{
+        new ItemSourcesBase(1139, <ItemSourcesModel>{
             "item": "GemQ8",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54313,7 +54351,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1139, <ItemSourcesModel>{
+        new ItemSourcesBase(1140, <ItemSourcesModel>{
             "item": "GemQ9",
             "displayName": "Infinite Forge",
             "sources": [
@@ -54335,7 +54373,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1140, <ItemSourcesModel>{
+        new ItemSourcesBase(1141, <ItemSourcesModel>{
             "item": "Gfoodcoupon",
             "displayName": "Gold Food Coupon",
             "sources": [
@@ -54889,7 +54927,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1141, <ItemSourcesModel>{
+        new ItemSourcesBase(1142, <ItemSourcesModel>{
             "item": "GfoodcouponS",
             "displayName": "Statue Coupon",
             "sources": [
@@ -54949,7 +54987,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1142, <ItemSourcesModel>{
+        new ItemSourcesBase(1143, <ItemSourcesModel>{
             "item": "Godshard",
             "displayName": "Godshard Ore",
             "sources": [
@@ -54987,7 +55025,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1143, <ItemSourcesModel>{
+        new ItemSourcesBase(1144, <ItemSourcesModel>{
             "item": "GodshardBar",
             "displayName": "Godshard Bar",
             "sources": [
@@ -55025,7 +55063,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1144, <ItemSourcesModel>{
+        new ItemSourcesBase(1145, <ItemSourcesModel>{
             "item": "Gold",
             "displayName": "Gold Ore",
             "sources": [
@@ -55079,7 +55117,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1145, <ItemSourcesModel>{
+        new ItemSourcesBase(1146, <ItemSourcesModel>{
             "item": "GoldBar",
             "displayName": "Gold Bar",
             "sources": [
@@ -55149,7 +55187,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1146, <ItemSourcesModel>{
+        new ItemSourcesBase(1147, <ItemSourcesModel>{
             "item": "GoldricP1",
             "displayName": "Casual Confidante",
             "sources": [
@@ -55171,7 +55209,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1147, <ItemSourcesModel>{
+        new ItemSourcesBase(1148, <ItemSourcesModel>{
             "item": "GoldricP2",
             "displayName": "Triumphant Treason",
             "sources": [
@@ -55193,7 +55231,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1148, <ItemSourcesModel>{
+        new ItemSourcesBase(1149, <ItemSourcesModel>{
             "item": "GoldricP3",
             "displayName": "Claiming Cashe",
             "sources": [
@@ -55215,7 +55253,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1149, <ItemSourcesModel>{
+        new ItemSourcesBase(1150, <ItemSourcesModel>{
             "item": "Grasslands1",
             "displayName": "Spore Cap",
             "sources": [
@@ -55269,7 +55307,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1150, <ItemSourcesModel>{
+        new ItemSourcesBase(1151, <ItemSourcesModel>{
             "item": "Grasslands2",
             "displayName": "Frog Leg",
             "sources": [
@@ -55595,7 +55633,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1151, <ItemSourcesModel>{
+        new ItemSourcesBase(1152, <ItemSourcesModel>{
             "item": "Grasslands3",
             "displayName": "Bean Slices",
             "sources": [
@@ -55633,7 +55671,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1152, <ItemSourcesModel>{
+        new ItemSourcesBase(1153, <ItemSourcesModel>{
             "item": "Grasslands4",
             "displayName": "Red Spore Cap",
             "sources": [
@@ -55655,7 +55693,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1153, <ItemSourcesModel>{
+        new ItemSourcesBase(1154, <ItemSourcesModel>{
             "item": "Hgg",
             "displayName": "Minuteglass",
             "sources": [
@@ -55677,7 +55715,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1154, <ItemSourcesModel>{
+        new ItemSourcesBase(1155, <ItemSourcesModel>{
             "item": "HoleGshape0",
             "displayName": "Gooey Triangle",
             "sources": [
@@ -55699,7 +55737,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1155, <ItemSourcesModel>{
+        new ItemSourcesBase(1156, <ItemSourcesModel>{
             "item": "HoleGshape1",
             "displayName": "Gooey Square",
             "sources": [
@@ -55721,7 +55759,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1156, <ItemSourcesModel>{
+        new ItemSourcesBase(1157, <ItemSourcesModel>{
             "item": "HoleGshape10",
             "displayName": "Quartz Nullagon",
             "sources": [
@@ -55743,7 +55781,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1157, <ItemSourcesModel>{
+        new ItemSourcesBase(1158, <ItemSourcesModel>{
             "item": "HoleGshape11",
             "displayName": "Quartz Brillagon",
             "sources": [
@@ -55765,7 +55803,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1158, <ItemSourcesModel>{
+        new ItemSourcesBase(1159, <ItemSourcesModel>{
             "item": "HoleGshape2",
             "displayName": "Gooey Pentagon",
             "sources": [
@@ -55787,7 +55825,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1159, <ItemSourcesModel>{
+        new ItemSourcesBase(1160, <ItemSourcesModel>{
             "item": "HoleGshape3",
             "displayName": "Gooey Hexagon",
             "sources": [
@@ -55809,7 +55847,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1160, <ItemSourcesModel>{
+        new ItemSourcesBase(1161, <ItemSourcesModel>{
             "item": "HoleGshape4",
             "displayName": "Gooey Heptagon",
             "sources": [
@@ -55831,7 +55869,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1161, <ItemSourcesModel>{
+        new ItemSourcesBase(1162, <ItemSourcesModel>{
             "item": "HoleGshape5",
             "displayName": "Gooey Nonagon",
             "sources": [
@@ -55853,7 +55891,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1162, <ItemSourcesModel>{
+        new ItemSourcesBase(1163, <ItemSourcesModel>{
             "item": "HoleGshape6",
             "displayName": "Quartz Prismagon",
             "sources": [
@@ -55875,7 +55913,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1163, <ItemSourcesModel>{
+        new ItemSourcesBase(1164, <ItemSourcesModel>{
             "item": "HoleGshape7",
             "displayName": "Quartz Cubigon",
             "sources": [
@@ -55897,7 +55935,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1164, <ItemSourcesModel>{
+        new ItemSourcesBase(1165, <ItemSourcesModel>{
             "item": "HoleGshape8",
             "displayName": "Quartz Pointagon",
             "sources": [
@@ -55919,7 +55957,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1165, <ItemSourcesModel>{
+        new ItemSourcesBase(1166, <ItemSourcesModel>{
             "item": "HoleGshape9",
             "displayName": "Quartz Octergon",
             "sources": [
@@ -55941,7 +55979,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1166, <ItemSourcesModel>{
+        new ItemSourcesBase(1167, <ItemSourcesModel>{
             "item": "Ht",
             "displayName": "Hat Premiumifier",
             "sources": [
@@ -56019,7 +56057,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1167, <ItemSourcesModel>{
+        new ItemSourcesBase(1168, <ItemSourcesModel>{
             "item": "InvBag1",
             "displayName": "Inventory Bag A",
             "sources": [
@@ -56041,7 +56079,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1168, <ItemSourcesModel>{
+        new ItemSourcesBase(1169, <ItemSourcesModel>{
             "item": "InvBag100",
             "displayName": "Snakeskinventory Bag",
             "sources": [
@@ -56063,7 +56101,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1169, <ItemSourcesModel>{
+        new ItemSourcesBase(1170, <ItemSourcesModel>{
             "item": "InvBag101",
             "displayName": "Totally Normal and not fake Bag",
             "sources": [
@@ -56085,7 +56123,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1170, <ItemSourcesModel>{
+        new ItemSourcesBase(1171, <ItemSourcesModel>{
             "item": "InvBag102",
             "displayName": "Blunderbag",
             "sources": [
@@ -56107,7 +56145,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1171, <ItemSourcesModel>{
+        new ItemSourcesBase(1172, <ItemSourcesModel>{
             "item": "InvBag103",
             "displayName": "Sandy Satchel",
             "sources": [
@@ -56129,7 +56167,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1172, <ItemSourcesModel>{
+        new ItemSourcesBase(1173, <ItemSourcesModel>{
             "item": "InvBag104",
             "displayName": "Bummo Bag",
             "sources": [
@@ -56151,7 +56189,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1173, <ItemSourcesModel>{
+        new ItemSourcesBase(1174, <ItemSourcesModel>{
             "item": "InvBag105",
             "displayName": "Capitalist Case",
             "sources": [
@@ -56173,7 +56211,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1174, <ItemSourcesModel>{
+        new ItemSourcesBase(1175, <ItemSourcesModel>{
             "item": "InvBag106",
             "displayName": "Wealthy Wallet",
             "sources": [
@@ -56195,7 +56233,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1175, <ItemSourcesModel>{
+        new ItemSourcesBase(1176, <ItemSourcesModel>{
             "item": "InvBag107",
             "displayName": "Prosperous Pouch",
             "sources": [
@@ -56217,7 +56255,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1176, <ItemSourcesModel>{
+        new ItemSourcesBase(1177, <ItemSourcesModel>{
             "item": "InvBag108",
             "displayName": "Sack of Success",
             "sources": [
@@ -56239,7 +56277,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1177, <ItemSourcesModel>{
+        new ItemSourcesBase(1178, <ItemSourcesModel>{
             "item": "InvBag109",
             "displayName": "Shivering Sack",
             "sources": [
@@ -56261,7 +56299,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1178, <ItemSourcesModel>{
+        new ItemSourcesBase(1179, <ItemSourcesModel>{
             "item": "InvBag110",
             "displayName": "Mamooth Hide Bag",
             "sources": [
@@ -56283,7 +56321,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1179, <ItemSourcesModel>{
+        new ItemSourcesBase(1180, <ItemSourcesModel>{
             "item": "InvBag111",
             "displayName": "Peeper Pouch",
             "sources": [
@@ -56305,7 +56343,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1180, <ItemSourcesModel>{
+        new ItemSourcesBase(1181, <ItemSourcesModel>{
             "item": "InvBag112",
             "displayName": "4th Anniversary Bag",
             "sources": [
@@ -56329,7 +56367,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1181, <ItemSourcesModel>{
+        new ItemSourcesBase(1182, <ItemSourcesModel>{
             "item": "InvBag113",
             "displayName": "Treasure Totebag",
             "sources": [
@@ -56351,7 +56389,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1182, <ItemSourcesModel>{
+        new ItemSourcesBase(1183, <ItemSourcesModel>{
             "item": "InvBag114",
             "displayName": "Rucksack of Riches",
             "sources": [
@@ -56373,7 +56411,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1183, <ItemSourcesModel>{
+        new ItemSourcesBase(1184, <ItemSourcesModel>{
             "item": "InvBag115",
             "displayName": "Loot Luggage",
             "sources": [
@@ -56395,7 +56433,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1184, <ItemSourcesModel>{
+        new ItemSourcesBase(1185, <ItemSourcesModel>{
             "item": "InvBag2",
             "displayName": "Inventory Bag B",
             "sources": [
@@ -56417,7 +56455,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1185, <ItemSourcesModel>{
+        new ItemSourcesBase(1186, <ItemSourcesModel>{
             "item": "InvBag21",
             "displayName": "Inventory Bag U",
             "sources": [
@@ -56439,7 +56477,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1186, <ItemSourcesModel>{
+        new ItemSourcesBase(1187, <ItemSourcesModel>{
             "item": "InvBag3",
             "displayName": "Inventory Bag C",
             "sources": [
@@ -56477,7 +56515,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1187, <ItemSourcesModel>{
+        new ItemSourcesBase(1188, <ItemSourcesModel>{
             "item": "InvBag4",
             "displayName": "Inventory Bag D",
             "sources": [
@@ -56499,7 +56537,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1188, <ItemSourcesModel>{
+        new ItemSourcesBase(1189, <ItemSourcesModel>{
             "item": "InvBag5",
             "displayName": "Inventory Bag E",
             "sources": [
@@ -56521,7 +56559,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1189, <ItemSourcesModel>{
+        new ItemSourcesBase(1190, <ItemSourcesModel>{
             "item": "InvBag6",
             "displayName": "Inventory Bag F",
             "sources": [
@@ -56543,7 +56581,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1190, <ItemSourcesModel>{
+        new ItemSourcesBase(1191, <ItemSourcesModel>{
             "item": "InvBag7",
             "displayName": "Inventory Bag G",
             "sources": [
@@ -56661,7 +56699,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1191, <ItemSourcesModel>{
+        new ItemSourcesBase(1192, <ItemSourcesModel>{
             "item": "InvBag8",
             "displayName": "Inventory Bag H",
             "sources": [
@@ -56683,7 +56721,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1192, <ItemSourcesModel>{
+        new ItemSourcesBase(1193, <ItemSourcesModel>{
             "item": "InvStorage1",
             "displayName": "Storage Chest 1",
             "sources": [
@@ -56705,7 +56743,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1193, <ItemSourcesModel>{
+        new ItemSourcesBase(1194, <ItemSourcesModel>{
             "item": "InvStorage10",
             "displayName": "Storage Chest 10",
             "sources": [
@@ -56727,7 +56765,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1194, <ItemSourcesModel>{
+        new ItemSourcesBase(1195, <ItemSourcesModel>{
             "item": "InvStorage11",
             "displayName": "Storage Chest 11",
             "sources": [
@@ -56749,7 +56787,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1195, <ItemSourcesModel>{
+        new ItemSourcesBase(1196, <ItemSourcesModel>{
             "item": "InvStorage12",
             "displayName": "Storage Chest 12",
             "sources": [
@@ -56771,7 +56809,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1196, <ItemSourcesModel>{
+        new ItemSourcesBase(1197, <ItemSourcesModel>{
             "item": "InvStorage13",
             "displayName": "Storage Chest 13",
             "sources": [
@@ -56793,7 +56831,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1197, <ItemSourcesModel>{
+        new ItemSourcesBase(1198, <ItemSourcesModel>{
             "item": "InvStorage14",
             "displayName": "Storage Chest 14",
             "sources": [
@@ -56943,7 +56981,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1198, <ItemSourcesModel>{
+        new ItemSourcesBase(1199, <ItemSourcesModel>{
             "item": "InvStorage15",
             "displayName": "Storage Chest 15",
             "sources": [
@@ -56965,7 +57003,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1199, <ItemSourcesModel>{
+        new ItemSourcesBase(1200, <ItemSourcesModel>{
             "item": "InvStorage16",
             "displayName": "Storage Chest 16",
             "sources": [
@@ -56987,7 +57025,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1200, <ItemSourcesModel>{
+        new ItemSourcesBase(1201, <ItemSourcesModel>{
             "item": "InvStorage17",
             "displayName": "Storage Chest 17",
             "sources": [
@@ -57009,7 +57047,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1201, <ItemSourcesModel>{
+        new ItemSourcesBase(1202, <ItemSourcesModel>{
             "item": "InvStorage18",
             "displayName": "Storage Chest 18",
             "sources": [
@@ -57031,7 +57069,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1202, <ItemSourcesModel>{
+        new ItemSourcesBase(1203, <ItemSourcesModel>{
             "item": "InvStorage19",
             "displayName": "Storage Chest 19",
             "sources": [
@@ -57053,7 +57091,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1203, <ItemSourcesModel>{
+        new ItemSourcesBase(1204, <ItemSourcesModel>{
             "item": "InvStorage2",
             "displayName": "Storage Chest 2",
             "sources": [
@@ -57075,7 +57113,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1204, <ItemSourcesModel>{
+        new ItemSourcesBase(1205, <ItemSourcesModel>{
             "item": "InvStorage20",
             "displayName": "Storage Chest 20",
             "sources": [
@@ -57097,7 +57135,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1205, <ItemSourcesModel>{
+        new ItemSourcesBase(1206, <ItemSourcesModel>{
             "item": "InvStorage21",
             "displayName": "Storage Chest 21",
             "sources": [
@@ -57119,7 +57157,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1206, <ItemSourcesModel>{
+        new ItemSourcesBase(1207, <ItemSourcesModel>{
             "item": "InvStorage22",
             "displayName": "Storage Chest 22",
             "sources": [
@@ -57141,7 +57179,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1207, <ItemSourcesModel>{
+        new ItemSourcesBase(1208, <ItemSourcesModel>{
             "item": "InvStorage23",
             "displayName": "Storage Chest 23",
             "sources": [
@@ -57163,7 +57201,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1208, <ItemSourcesModel>{
+        new ItemSourcesBase(1209, <ItemSourcesModel>{
             "item": "InvStorage24",
             "displayName": "Storage Chest 24",
             "sources": [
@@ -57329,7 +57367,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1209, <ItemSourcesModel>{
+        new ItemSourcesBase(1210, <ItemSourcesModel>{
             "item": "InvStorage25",
             "displayName": "Storage Chest 25",
             "sources": [
@@ -57495,7 +57533,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1210, <ItemSourcesModel>{
+        new ItemSourcesBase(1211, <ItemSourcesModel>{
             "item": "InvStorage26",
             "displayName": "Storage Chest 26",
             "sources": [
@@ -57517,7 +57555,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1211, <ItemSourcesModel>{
+        new ItemSourcesBase(1212, <ItemSourcesModel>{
             "item": "InvStorage27",
             "displayName": "Storage Chest 27",
             "sources": [
@@ -57539,7 +57577,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1212, <ItemSourcesModel>{
+        new ItemSourcesBase(1213, <ItemSourcesModel>{
             "item": "InvStorage28",
             "displayName": "Storage Chest 28",
             "sources": [
@@ -57561,7 +57599,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1213, <ItemSourcesModel>{
+        new ItemSourcesBase(1214, <ItemSourcesModel>{
             "item": "InvStorage29",
             "displayName": "Storage Chest 29",
             "sources": [
@@ -57583,7 +57621,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1214, <ItemSourcesModel>{
+        new ItemSourcesBase(1215, <ItemSourcesModel>{
             "item": "InvStorage3",
             "displayName": "Storage Chest 3",
             "sources": [
@@ -57605,7 +57643,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1215, <ItemSourcesModel>{
+        new ItemSourcesBase(1216, <ItemSourcesModel>{
             "item": "InvStorage30",
             "displayName": "Storage Chest 30",
             "sources": [
@@ -57627,7 +57665,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1216, <ItemSourcesModel>{
+        new ItemSourcesBase(1217, <ItemSourcesModel>{
             "item": "InvStorage31",
             "displayName": "Storage Chest 31",
             "sources": [
@@ -57649,7 +57687,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1217, <ItemSourcesModel>{
+        new ItemSourcesBase(1218, <ItemSourcesModel>{
             "item": "InvStorage4",
             "displayName": "Storage Chest 4",
             "sources": [
@@ -57671,7 +57709,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1218, <ItemSourcesModel>{
+        new ItemSourcesBase(1219, <ItemSourcesModel>{
             "item": "InvStorage5",
             "displayName": "Storage Chest 5",
             "sources": [
@@ -57709,7 +57747,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1219, <ItemSourcesModel>{
+        new ItemSourcesBase(1220, <ItemSourcesModel>{
             "item": "InvStorage6",
             "displayName": "Storage Chest 6",
             "sources": [
@@ -57731,7 +57769,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1220, <ItemSourcesModel>{
+        new ItemSourcesBase(1221, <ItemSourcesModel>{
             "item": "InvStorage7",
             "displayName": "Storage Chest 7",
             "sources": [
@@ -57753,7 +57791,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1221, <ItemSourcesModel>{
+        new ItemSourcesBase(1222, <ItemSourcesModel>{
             "item": "InvStorage8",
             "displayName": "Storage Chest 8",
             "sources": [
@@ -57775,7 +57813,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1222, <ItemSourcesModel>{
+        new ItemSourcesBase(1223, <ItemSourcesModel>{
             "item": "InvStorage9",
             "displayName": "Storage Chest 9",
             "sources": [
@@ -57797,7 +57835,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1223, <ItemSourcesModel>{
+        new ItemSourcesBase(1224, <ItemSourcesModel>{
             "item": "InvStorage99",
             "displayName": "Cosmic Storage Chest",
             "sources": [
@@ -57819,7 +57857,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1224, <ItemSourcesModel>{
+        new ItemSourcesBase(1225, <ItemSourcesModel>{
             "item": "InvStorageC",
             "displayName": "Cheesy Chest",
             "sources": [
@@ -57841,7 +57879,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1225, <ItemSourcesModel>{
+        new ItemSourcesBase(1226, <ItemSourcesModel>{
             "item": "InvStorageD",
             "displayName": "Woodlin Chest",
             "sources": [
@@ -57863,7 +57901,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1226, <ItemSourcesModel>{
+        new ItemSourcesBase(1227, <ItemSourcesModel>{
             "item": "InvStorageF",
             "displayName": "Dank Paypay Chest",
             "sources": [
@@ -57885,7 +57923,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1227, <ItemSourcesModel>{
+        new ItemSourcesBase(1228, <ItemSourcesModel>{
             "item": "InvStorageH",
             "displayName": "Holiday Chest",
             "sources": [
@@ -57909,7 +57947,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1228, <ItemSourcesModel>{
+        new ItemSourcesBase(1229, <ItemSourcesModel>{
             "item": "InvStorageL",
             "displayName": "Valenslime Chest",
             "sources": [
@@ -57933,7 +57971,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1229, <ItemSourcesModel>{
+        new ItemSourcesBase(1230, <ItemSourcesModel>{
             "item": "InvStorageN",
             "displayName": "Ninja Chest",
             "sources": [
@@ -57955,7 +57993,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1230, <ItemSourcesModel>{
+        new ItemSourcesBase(1231, <ItemSourcesModel>{
             "item": "InvStorageS",
             "displayName": "Gelatinous Chest",
             "sources": [
@@ -57977,7 +58015,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1231, <ItemSourcesModel>{
+        new ItemSourcesBase(1232, <ItemSourcesModel>{
             "item": "InvStorageZ",
             "displayName": "Buried Treasure Chest",
             "sources": [
@@ -58019,7 +58057,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1232, <ItemSourcesModel>{
+        new ItemSourcesBase(1233, <ItemSourcesModel>{
             "item": "Iron",
             "displayName": "Iron Ore",
             "sources": [
@@ -58057,7 +58095,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1233, <ItemSourcesModel>{
+        new ItemSourcesBase(1234, <ItemSourcesModel>{
             "item": "IronBar",
             "displayName": "Iron Bar",
             "sources": [
@@ -58111,7 +58149,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1234, <ItemSourcesModel>{
+        new ItemSourcesBase(1235, <ItemSourcesModel>{
             "item": "Island0",
             "displayName": "Garbage",
             "sources": [
@@ -58149,7 +58187,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1235, <ItemSourcesModel>{
+        new ItemSourcesBase(1236, <ItemSourcesModel>{
             "item": "Island1",
             "displayName": "Bottle",
             "sources": [
@@ -58189,7 +58227,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1236, <ItemSourcesModel>{
+        new ItemSourcesBase(1237, <ItemSourcesModel>{
             "item": "ItemsCoupon1",
             "displayName": "Resource Coupon",
             "sources": [
@@ -58211,7 +58249,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1237, <ItemSourcesModel>{
+        new ItemSourcesBase(1238, <ItemSourcesModel>{
             "item": "ItemsCoupon2",
             "displayName": "Really Really Resource Coupon",
             "sources": [
@@ -58233,7 +58271,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1238, <ItemSourcesModel>{
+        new ItemSourcesBase(1239, <ItemSourcesModel>{
             "item": "JobApplication",
             "displayName": "Job Application",
             "sources": [
@@ -58255,7 +58293,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1239, <ItemSourcesModel>{
+        new ItemSourcesBase(1240, <ItemSourcesModel>{
             "item": "Jungle1",
             "displayName": "Slime Sludge",
             "sources": [
@@ -58293,7 +58331,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1240, <ItemSourcesModel>{
+        new ItemSourcesBase(1241, <ItemSourcesModel>{
             "item": "Jungle2",
             "displayName": "Snake Skin",
             "sources": [
@@ -58331,7 +58369,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1241, <ItemSourcesModel>{
+        new ItemSourcesBase(1242, <ItemSourcesModel>{
             "item": "Jungle3",
             "displayName": "Carrot Cube",
             "sources": [
@@ -58369,7 +58407,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1242, <ItemSourcesModel>{
+        new ItemSourcesBase(1243, <ItemSourcesModel>{
             "item": "JungleTree",
             "displayName": "Jungle Logs",
             "sources": [
@@ -58407,7 +58445,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1243, <ItemSourcesModel>{
+        new ItemSourcesBase(1244, <ItemSourcesModel>{
             "item": "Key1",
             "displayName": "Forest Villa Key",
             "sources": [
@@ -58621,7 +58659,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1244, <ItemSourcesModel>{
+        new ItemSourcesBase(1245, <ItemSourcesModel>{
             "item": "Key2",
             "displayName": "Efaunt's Tomb Key",
             "sources": [
@@ -58899,7 +58937,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1245, <ItemSourcesModel>{
+        new ItemSourcesBase(1246, <ItemSourcesModel>{
             "item": "Key3",
             "displayName": "Chizoar's Cavern Key",
             "sources": [
@@ -59113,7 +59151,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1246, <ItemSourcesModel>{
+        new ItemSourcesBase(1247, <ItemSourcesModel>{
             "item": "Key4",
             "displayName": "Troll's Enclave Key",
             "sources": [
@@ -59247,7 +59285,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1247, <ItemSourcesModel>{
+        new ItemSourcesBase(1248, <ItemSourcesModel>{
             "item": "Key5",
             "displayName": "Kruk's Volcano Key",
             "sources": [
@@ -59397,7 +59435,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1248, <ItemSourcesModel>{
+        new ItemSourcesBase(1249, <ItemSourcesModel>{
             "item": "KeyFrag",
             "displayName": "Keychain Fragment",
             "sources": [
@@ -59419,7 +59457,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1249, <ItemSourcesModel>{
+        new ItemSourcesBase(1250, <ItemSourcesModel>{
             "item": "KrukPart",
             "displayName": "Kruk Tooth",
             "sources": [
@@ -59473,7 +59511,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1250, <ItemSourcesModel>{
+        new ItemSourcesBase(1251, <ItemSourcesModel>{
             "item": "KrukPart2",
             "displayName": "Kruk Cavity Tooth",
             "sources": [
@@ -59511,7 +59549,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1251, <ItemSourcesModel>{
+        new ItemSourcesBase(1252, <ItemSourcesModel>{
             "item": "Ladle",
             "displayName": "Cooking Ladle",
             "sources": [
@@ -59773,7 +59811,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1252, <ItemSourcesModel>{
+        new ItemSourcesBase(1253, <ItemSourcesModel>{
             "item": "LavaA1",
             "displayName": "Suggma Ashes",
             "sources": [
@@ -59795,7 +59833,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1253, <ItemSourcesModel>{
+        new ItemSourcesBase(1254, <ItemSourcesModel>{
             "item": "LavaA1b",
             "displayName": "Royal Suggma Urn",
             "sources": [
@@ -59833,7 +59871,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1254, <ItemSourcesModel>{
+        new ItemSourcesBase(1255, <ItemSourcesModel>{
             "item": "LavaA2",
             "displayName": "Plated Crumbs",
             "sources": [
@@ -59855,7 +59893,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1255, <ItemSourcesModel>{
+        new ItemSourcesBase(1256, <ItemSourcesModel>{
             "item": "LavaA3",
             "displayName": "Sundried Glass",
             "sources": [
@@ -59877,7 +59915,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1256, <ItemSourcesModel>{
+        new ItemSourcesBase(1257, <ItemSourcesModel>{
             "item": "LavaA4",
             "displayName": "Cheesy Crumbs",
             "sources": [
@@ -59899,7 +59937,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1257, <ItemSourcesModel>{
+        new ItemSourcesBase(1258, <ItemSourcesModel>{
             "item": "LavaA5",
             "displayName": "Stilt Pole",
             "sources": [
@@ -59921,7 +59959,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1258, <ItemSourcesModel>{
+        new ItemSourcesBase(1259, <ItemSourcesModel>{
             "item": "LavaA5b",
             "displayName": "Hampter",
             "sources": [
@@ -59943,7 +59981,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1259, <ItemSourcesModel>{
+        new ItemSourcesBase(1260, <ItemSourcesModel>{
             "item": "LavaB1",
             "displayName": "Meteorite",
             "sources": [
@@ -59965,7 +60003,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1260, <ItemSourcesModel>{
+        new ItemSourcesBase(1261, <ItemSourcesModel>{
             "item": "LavaB2",
             "displayName": "Shattered Skull",
             "sources": [
@@ -59987,7 +60025,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1261, <ItemSourcesModel>{
+        new ItemSourcesBase(1262, <ItemSourcesModel>{
             "item": "LavaB3",
             "displayName": "Orange Slice",
             "sources": [
@@ -60009,7 +60047,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1262, <ItemSourcesModel>{
+        new ItemSourcesBase(1263, <ItemSourcesModel>{
             "item": "LavaB3b",
             "displayName": "OJ Juice",
             "sources": [
@@ -60031,7 +60069,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1263, <ItemSourcesModel>{
+        new ItemSourcesBase(1264, <ItemSourcesModel>{
             "item": "LavaB4",
             "displayName": "Molten Lamp",
             "sources": [
@@ -60053,7 +60091,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1264, <ItemSourcesModel>{
+        new ItemSourcesBase(1265, <ItemSourcesModel>{
             "item": "LavaB5",
             "displayName": "Spitfire",
             "sources": [
@@ -60075,7 +60113,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1265, <ItemSourcesModel>{
+        new ItemSourcesBase(1266, <ItemSourcesModel>{
             "item": "LavaB6",
             "displayName": "Hard Hat",
             "sources": [
@@ -60097,7 +60135,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1266, <ItemSourcesModel>{
+        new ItemSourcesBase(1267, <ItemSourcesModel>{
             "item": "LavaC1",
             "displayName": "Wormie Slices",
             "sources": [
@@ -60119,7 +60157,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1267, <ItemSourcesModel>{
+        new ItemSourcesBase(1268, <ItemSourcesModel>{
             "item": "LavaC2",
             "displayName": "Mongo Worm Slices",
             "sources": [
@@ -60141,7 +60179,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1268, <ItemSourcesModel>{
+        new ItemSourcesBase(1269, <ItemSourcesModel>{
             "item": "Leaf1",
             "displayName": "Grass Leaf",
             "sources": [
@@ -60259,7 +60297,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1269, <ItemSourcesModel>{
+        new ItemSourcesBase(1270, <ItemSourcesModel>{
             "item": "Leaf2",
             "displayName": "Twisty Leaf",
             "sources": [
@@ -60297,7 +60335,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1270, <ItemSourcesModel>{
+        new ItemSourcesBase(1271, <ItemSourcesModel>{
             "item": "Leaf3",
             "displayName": "Arctic Leaf",
             "sources": [
@@ -60351,7 +60389,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1271, <ItemSourcesModel>{
+        new ItemSourcesBase(1272, <ItemSourcesModel>{
             "item": "Leaf4",
             "displayName": "Galactic Leaf",
             "sources": [
@@ -60405,7 +60443,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1272, <ItemSourcesModel>{
+        new ItemSourcesBase(1273, <ItemSourcesModel>{
             "item": "Leaf5",
             "displayName": "Magma Leaf",
             "sources": [
@@ -60475,7 +60513,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1273, <ItemSourcesModel>{
+        new ItemSourcesBase(1274, <ItemSourcesModel>{
             "item": "Leaf6",
             "displayName": "Spirit Leaf",
             "sources": [
@@ -60545,7 +60583,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1274, <ItemSourcesModel>{
+        new ItemSourcesBase(1275, <ItemSourcesModel>{
             "item": "Line1",
             "displayName": "Copper Twine",
             "sources": [
@@ -60567,7 +60605,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1275, <ItemSourcesModel>{
+        new ItemSourcesBase(1276, <ItemSourcesModel>{
             "item": "Line10",
             "displayName": "Needledrop",
             "sources": [
@@ -60589,7 +60627,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1276, <ItemSourcesModel>{
+        new ItemSourcesBase(1277, <ItemSourcesModel>{
             "item": "Line11",
             "displayName": "Scripticus Spoons",
             "sources": [
@@ -60611,7 +60649,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1277, <ItemSourcesModel>{
+        new ItemSourcesBase(1278, <ItemSourcesModel>{
             "item": "Line12",
             "displayName": "Its a Boy Celebration",
             "sources": [
@@ -60633,7 +60671,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1278, <ItemSourcesModel>{
+        new ItemSourcesBase(1279, <ItemSourcesModel>{
             "item": "Line13",
             "displayName": "Its a Girl Celebration",
             "sources": [
@@ -60767,7 +60805,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1279, <ItemSourcesModel>{
+        new ItemSourcesBase(1280, <ItemSourcesModel>{
             "item": "Line14",
             "displayName": "Its Alright Celebration",
             "sources": [
@@ -60789,7 +60827,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1280, <ItemSourcesModel>{
+        new ItemSourcesBase(1281, <ItemSourcesModel>{
             "item": "Line2",
             "displayName": "Silver Twine",
             "sources": [
@@ -60811,7 +60849,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1281, <ItemSourcesModel>{
+        new ItemSourcesBase(1282, <ItemSourcesModel>{
             "item": "Line3",
             "displayName": "Gold Twine",
             "sources": [
@@ -60833,7 +60871,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1282, <ItemSourcesModel>{
+        new ItemSourcesBase(1283, <ItemSourcesModel>{
             "item": "Line4",
             "displayName": "Platinum Twine",
             "sources": [
@@ -60887,7 +60925,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1283, <ItemSourcesModel>{
+        new ItemSourcesBase(1284, <ItemSourcesModel>{
             "item": "Line5",
             "displayName": "Leafy Vines",
             "sources": [
@@ -60909,7 +60947,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1284, <ItemSourcesModel>{
+        new ItemSourcesBase(1285, <ItemSourcesModel>{
             "item": "Line6",
             "displayName": "Fun Flags",
             "sources": [
@@ -60931,7 +60969,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1285, <ItemSourcesModel>{
+        new ItemSourcesBase(1286, <ItemSourcesModel>{
             "item": "Line7",
             "displayName": "Electrical Wiring",
             "sources": [
@@ -60953,7 +60991,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1286, <ItemSourcesModel>{
+        new ItemSourcesBase(1287, <ItemSourcesModel>{
             "item": "Line8",
             "displayName": "Wiener Links",
             "sources": [
@@ -61119,7 +61157,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1287, <ItemSourcesModel>{
+        new ItemSourcesBase(1288, <ItemSourcesModel>{
             "item": "Line9",
             "displayName": "Zeus Gon Fishin",
             "sources": [
@@ -61141,7 +61179,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1288, <ItemSourcesModel>{
+        new ItemSourcesBase(1289, <ItemSourcesModel>{
             "item": "LootDice",
             "displayName": "Loot Dice",
             "sources": [
@@ -61195,7 +61233,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1289, <ItemSourcesModel>{
+        new ItemSourcesBase(1290, <ItemSourcesModel>{
             "item": "Lustre",
             "displayName": "Lustre Ore",
             "sources": [
@@ -61233,7 +61271,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1290, <ItemSourcesModel>{
+        new ItemSourcesBase(1291, <ItemSourcesModel>{
             "item": "LustreBar",
             "displayName": "Lustre Bar",
             "sources": [
@@ -61271,7 +61309,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1291, <ItemSourcesModel>{
+        new ItemSourcesBase(1292, <ItemSourcesModel>{
             "item": "Marble",
             "displayName": "Marble Ore",
             "sources": [
@@ -61293,7 +61331,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1292, <ItemSourcesModel>{
+        new ItemSourcesBase(1293, <ItemSourcesModel>{
             "item": "MarbleBar",
             "displayName": "Marble Bar",
             "sources": [
@@ -61315,7 +61353,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1293, <ItemSourcesModel>{
+        new ItemSourcesBase(1294, <ItemSourcesModel>{
             "item": "MaxCapBag1",
             "displayName": "Cramped Mining Pouch",
             "sources": [
@@ -61337,7 +61375,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1294, <ItemSourcesModel>{
+        new ItemSourcesBase(1295, <ItemSourcesModel>{
             "item": "MaxCapBag10",
             "displayName": "Small Food Pouch",
             "sources": [
@@ -61359,7 +61397,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1295, <ItemSourcesModel>{
+        new ItemSourcesBase(1296, <ItemSourcesModel>{
             "item": "MaxCapBag2",
             "displayName": "Small Mining Pouch",
             "sources": [
@@ -61381,7 +61419,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1296, <ItemSourcesModel>{
+        new ItemSourcesBase(1297, <ItemSourcesModel>{
             "item": "MaxCapBag3",
             "displayName": "Average Mining Pouch",
             "sources": [
@@ -61403,7 +61441,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1297, <ItemSourcesModel>{
+        new ItemSourcesBase(1298, <ItemSourcesModel>{
             "item": "MaxCapBag4",
             "displayName": "Sizable Mining Pouch",
             "sources": [
@@ -61425,7 +61463,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1298, <ItemSourcesModel>{
+        new ItemSourcesBase(1299, <ItemSourcesModel>{
             "item": "MaxCapBag5",
             "displayName": "Big Mining Pouch",
             "sources": [
@@ -61447,7 +61485,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1299, <ItemSourcesModel>{
+        new ItemSourcesBase(1300, <ItemSourcesModel>{
             "item": "MaxCapBag6",
             "displayName": "Miniscule Food Pouch",
             "sources": [
@@ -61469,7 +61507,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1300, <ItemSourcesModel>{
+        new ItemSourcesBase(1301, <ItemSourcesModel>{
             "item": "MaxCapBag7",
             "displayName": "Cramped Choppin Pouch",
             "sources": [
@@ -61491,7 +61529,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1301, <ItemSourcesModel>{
+        new ItemSourcesBase(1302, <ItemSourcesModel>{
             "item": "MaxCapBag8",
             "displayName": "Cramped Food Pouch",
             "sources": [
@@ -61513,7 +61551,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1302, <ItemSourcesModel>{
+        new ItemSourcesBase(1303, <ItemSourcesModel>{
             "item": "MaxCapBag9",
             "displayName": "Small Choppin Pouch",
             "sources": [
@@ -61535,7 +61573,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1303, <ItemSourcesModel>{
+        new ItemSourcesBase(1304, <ItemSourcesModel>{
             "item": "MaxCapBagB1",
             "displayName": "Cramped Bug Pouch",
             "sources": [
@@ -61557,7 +61595,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1304, <ItemSourcesModel>{
+        new ItemSourcesBase(1305, <ItemSourcesModel>{
             "item": "MaxCapBagB10",
             "displayName": "Gargantuan Bug Pouch",
             "sources": [
@@ -61579,7 +61617,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1305, <ItemSourcesModel>{
+        new ItemSourcesBase(1306, <ItemSourcesModel>{
             "item": "MaxCapBagB11",
             "displayName": "Herculean Bug Pouch",
             "sources": [
@@ -61601,7 +61639,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1306, <ItemSourcesModel>{
+        new ItemSourcesBase(1307, <ItemSourcesModel>{
             "item": "MaxCapBagB12",
             "displayName": "Enormous Bug Pouch",
             "sources": [
@@ -61623,7 +61661,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1307, <ItemSourcesModel>{
+        new ItemSourcesBase(1308, <ItemSourcesModel>{
             "item": "MaxCapBagB2",
             "displayName": "Small Bug Pouch",
             "sources": [
@@ -61645,7 +61683,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1308, <ItemSourcesModel>{
+        new ItemSourcesBase(1309, <ItemSourcesModel>{
             "item": "MaxCapBagB3",
             "displayName": "Average Bug Pouch",
             "sources": [
@@ -61667,7 +61705,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1309, <ItemSourcesModel>{
+        new ItemSourcesBase(1310, <ItemSourcesModel>{
             "item": "MaxCapBagB4",
             "displayName": "Sizable Bug Pouch",
             "sources": [
@@ -61689,7 +61727,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1310, <ItemSourcesModel>{
+        new ItemSourcesBase(1311, <ItemSourcesModel>{
             "item": "MaxCapBagB5",
             "displayName": "Big Bug Pouch",
             "sources": [
@@ -61711,7 +61749,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1311, <ItemSourcesModel>{
+        new ItemSourcesBase(1312, <ItemSourcesModel>{
             "item": "MaxCapBagB6",
             "displayName": "Large Bug Pouch",
             "sources": [
@@ -61733,7 +61771,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1312, <ItemSourcesModel>{
+        new ItemSourcesBase(1313, <ItemSourcesModel>{
             "item": "MaxCapBagB7",
             "displayName": "Massive Bug Pouch",
             "sources": [
@@ -61755,7 +61793,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1313, <ItemSourcesModel>{
+        new ItemSourcesBase(1314, <ItemSourcesModel>{
             "item": "MaxCapBagB8",
             "displayName": "Volumetric Bug Pouch",
             "sources": [
@@ -61777,7 +61815,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1314, <ItemSourcesModel>{
+        new ItemSourcesBase(1315, <ItemSourcesModel>{
             "item": "MaxCapBagB9",
             "displayName": "Colossal Bug Pouch",
             "sources": [
@@ -61799,7 +61837,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1315, <ItemSourcesModel>{
+        new ItemSourcesBase(1316, <ItemSourcesModel>{
             "item": "MaxCapBagF10",
             "displayName": "Gargantuan Food Pouch",
             "sources": [
@@ -61821,7 +61859,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1316, <ItemSourcesModel>{
+        new ItemSourcesBase(1317, <ItemSourcesModel>{
             "item": "MaxCapBagF11",
             "displayName": "Herculean Food Pouch",
             "sources": [
@@ -61843,7 +61881,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1317, <ItemSourcesModel>{
+        new ItemSourcesBase(1318, <ItemSourcesModel>{
             "item": "MaxCapBagF12",
             "displayName": "Enormous Food Pouch",
             "sources": [
@@ -61865,7 +61903,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1318, <ItemSourcesModel>{
+        new ItemSourcesBase(1319, <ItemSourcesModel>{
             "item": "MaxCapBagF3",
             "displayName": "Average Food Pouch",
             "sources": [
@@ -61887,7 +61925,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1319, <ItemSourcesModel>{
+        new ItemSourcesBase(1320, <ItemSourcesModel>{
             "item": "MaxCapBagF4",
             "displayName": "Sizable Food Pouch",
             "sources": [
@@ -61909,7 +61947,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1320, <ItemSourcesModel>{
+        new ItemSourcesBase(1321, <ItemSourcesModel>{
             "item": "MaxCapBagF5",
             "displayName": "Big Food Pouch",
             "sources": [
@@ -61931,7 +61969,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1321, <ItemSourcesModel>{
+        new ItemSourcesBase(1322, <ItemSourcesModel>{
             "item": "MaxCapBagF6",
             "displayName": "Large Food Pouch",
             "sources": [
@@ -61953,7 +61991,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1322, <ItemSourcesModel>{
+        new ItemSourcesBase(1323, <ItemSourcesModel>{
             "item": "MaxCapBagF7",
             "displayName": "Massive Food Pouch",
             "sources": [
@@ -61975,7 +62013,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1323, <ItemSourcesModel>{
+        new ItemSourcesBase(1324, <ItemSourcesModel>{
             "item": "MaxCapBagF8",
             "displayName": "Volumetric Food Pouch",
             "sources": [
@@ -61997,7 +62035,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1324, <ItemSourcesModel>{
+        new ItemSourcesBase(1325, <ItemSourcesModel>{
             "item": "MaxCapBagF9",
             "displayName": "Colossal Food Pouch",
             "sources": [
@@ -62019,7 +62057,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1325, <ItemSourcesModel>{
+        new ItemSourcesBase(1326, <ItemSourcesModel>{
             "item": "MaxCapBagFi1",
             "displayName": "Cramped Fish Pouch",
             "sources": [
@@ -62041,7 +62079,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1326, <ItemSourcesModel>{
+        new ItemSourcesBase(1327, <ItemSourcesModel>{
             "item": "MaxCapBagFi10",
             "displayName": "Gargantuan Fish Pouch",
             "sources": [
@@ -62063,7 +62101,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1327, <ItemSourcesModel>{
+        new ItemSourcesBase(1328, <ItemSourcesModel>{
             "item": "MaxCapBagFi11",
             "displayName": "Herculean Fish Pouch",
             "sources": [
@@ -62085,7 +62123,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1328, <ItemSourcesModel>{
+        new ItemSourcesBase(1329, <ItemSourcesModel>{
             "item": "MaxCapBagFi12",
             "displayName": "Enormous Fish Pouch",
             "sources": [
@@ -62107,7 +62145,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1329, <ItemSourcesModel>{
+        new ItemSourcesBase(1330, <ItemSourcesModel>{
             "item": "MaxCapBagFi2",
             "displayName": "Small Fish Pouch",
             "sources": [
@@ -62129,7 +62167,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1330, <ItemSourcesModel>{
+        new ItemSourcesBase(1331, <ItemSourcesModel>{
             "item": "MaxCapBagFi3",
             "displayName": "Average Fish Pouch",
             "sources": [
@@ -62151,7 +62189,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1331, <ItemSourcesModel>{
+        new ItemSourcesBase(1332, <ItemSourcesModel>{
             "item": "MaxCapBagFi4",
             "displayName": "Sizable Fish Pouch",
             "sources": [
@@ -62173,7 +62211,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1332, <ItemSourcesModel>{
+        new ItemSourcesBase(1333, <ItemSourcesModel>{
             "item": "MaxCapBagFi5",
             "displayName": "Big Fish Pouch",
             "sources": [
@@ -62195,7 +62233,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1333, <ItemSourcesModel>{
+        new ItemSourcesBase(1334, <ItemSourcesModel>{
             "item": "MaxCapBagFi6",
             "displayName": "Large Fish Pouch",
             "sources": [
@@ -62217,7 +62255,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1334, <ItemSourcesModel>{
+        new ItemSourcesBase(1335, <ItemSourcesModel>{
             "item": "MaxCapBagFi7",
             "displayName": "Massive Fish Pouch",
             "sources": [
@@ -62239,7 +62277,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1335, <ItemSourcesModel>{
+        new ItemSourcesBase(1336, <ItemSourcesModel>{
             "item": "MaxCapBagFi8",
             "displayName": "Volumetric Fish Pouch",
             "sources": [
@@ -62261,7 +62299,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1336, <ItemSourcesModel>{
+        new ItemSourcesBase(1337, <ItemSourcesModel>{
             "item": "MaxCapBagFi9",
             "displayName": "Colossal Fish Pouch",
             "sources": [
@@ -62283,7 +62321,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1337, <ItemSourcesModel>{
+        new ItemSourcesBase(1338, <ItemSourcesModel>{
             "item": "MaxCapBagM1",
             "displayName": "Mini Materials Pouch",
             "sources": [
@@ -62321,7 +62359,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1338, <ItemSourcesModel>{
+        new ItemSourcesBase(1339, <ItemSourcesModel>{
             "item": "MaxCapBagM10",
             "displayName": "Colossal Matty Pouch",
             "sources": [
@@ -62343,7 +62381,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1339, <ItemSourcesModel>{
+        new ItemSourcesBase(1340, <ItemSourcesModel>{
             "item": "MaxCapBagM11",
             "displayName": "Gargantuan Matty Pouch",
             "sources": [
@@ -62365,7 +62403,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1340, <ItemSourcesModel>{
+        new ItemSourcesBase(1341, <ItemSourcesModel>{
             "item": "MaxCapBagM12",
             "displayName": "Herculean Matty Pouch",
             "sources": [
@@ -62387,7 +62425,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1341, <ItemSourcesModel>{
+        new ItemSourcesBase(1342, <ItemSourcesModel>{
             "item": "MaxCapBagM13",
             "displayName": "Enormous Matty Pouch",
             "sources": [
@@ -62409,7 +62447,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1342, <ItemSourcesModel>{
+        new ItemSourcesBase(1343, <ItemSourcesModel>{
             "item": "MaxCapBagM2",
             "displayName": "Cramped Material Pouch",
             "sources": [
@@ -62431,7 +62469,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1343, <ItemSourcesModel>{
+        new ItemSourcesBase(1344, <ItemSourcesModel>{
             "item": "MaxCapBagM3",
             "displayName": "Small Material Pouch",
             "sources": [
@@ -62453,7 +62491,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1344, <ItemSourcesModel>{
+        new ItemSourcesBase(1345, <ItemSourcesModel>{
             "item": "MaxCapBagM4",
             "displayName": "Average Material Pouch",
             "sources": [
@@ -62475,7 +62513,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1345, <ItemSourcesModel>{
+        new ItemSourcesBase(1346, <ItemSourcesModel>{
             "item": "MaxCapBagM5",
             "displayName": "Sizable Materials Pouch",
             "sources": [
@@ -62497,7 +62535,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1346, <ItemSourcesModel>{
+        new ItemSourcesBase(1347, <ItemSourcesModel>{
             "item": "MaxCapBagM6",
             "displayName": "Big Materials Pouch",
             "sources": [
@@ -62519,7 +62557,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1347, <ItemSourcesModel>{
+        new ItemSourcesBase(1348, <ItemSourcesModel>{
             "item": "MaxCapBagM7",
             "displayName": "Large Materials Pouch",
             "sources": [
@@ -62541,7 +62579,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1348, <ItemSourcesModel>{
+        new ItemSourcesBase(1349, <ItemSourcesModel>{
             "item": "MaxCapBagM8",
             "displayName": "Massive Materials Pouch",
             "sources": [
@@ -62563,7 +62601,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1349, <ItemSourcesModel>{
+        new ItemSourcesBase(1350, <ItemSourcesModel>{
             "item": "MaxCapBagM9",
             "displayName": "Volumetric Matty Pouch",
             "sources": [
@@ -62585,7 +62623,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1350, <ItemSourcesModel>{
+        new ItemSourcesBase(1351, <ItemSourcesModel>{
             "item": "MaxCapBagMi10",
             "displayName": "Gargantuan Mining Pouch",
             "sources": [
@@ -62607,7 +62645,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1351, <ItemSourcesModel>{
+        new ItemSourcesBase(1352, <ItemSourcesModel>{
             "item": "MaxCapBagMi11",
             "displayName": "Herculean Mining Pouch",
             "sources": [
@@ -62629,7 +62667,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1352, <ItemSourcesModel>{
+        new ItemSourcesBase(1353, <ItemSourcesModel>{
             "item": "MaxCapBagMi12",
             "displayName": "Enormous Mining Pouch",
             "sources": [
@@ -62651,7 +62689,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1353, <ItemSourcesModel>{
+        new ItemSourcesBase(1354, <ItemSourcesModel>{
             "item": "MaxCapBagMi6",
             "displayName": "Large Mining Pouch",
             "sources": [
@@ -62673,7 +62711,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1354, <ItemSourcesModel>{
+        new ItemSourcesBase(1355, <ItemSourcesModel>{
             "item": "MaxCapBagMi7",
             "displayName": "Massive Mining Pouch",
             "sources": [
@@ -62695,7 +62733,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1355, <ItemSourcesModel>{
+        new ItemSourcesBase(1356, <ItemSourcesModel>{
             "item": "MaxCapBagMi8",
             "displayName": "Volumetric Mining Pouch",
             "sources": [
@@ -62717,7 +62755,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1356, <ItemSourcesModel>{
+        new ItemSourcesBase(1357, <ItemSourcesModel>{
             "item": "MaxCapBagMi9",
             "displayName": "Colossal Mining Pouch",
             "sources": [
@@ -62739,7 +62777,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1357, <ItemSourcesModel>{
+        new ItemSourcesBase(1358, <ItemSourcesModel>{
             "item": "MaxCapBagS1",
             "displayName": "Small Soul Pouch",
             "sources": [
@@ -62761,7 +62799,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1358, <ItemSourcesModel>{
+        new ItemSourcesBase(1359, <ItemSourcesModel>{
             "item": "MaxCapBagS10",
             "displayName": "Herculean Soul Pouch",
             "sources": [
@@ -62783,7 +62821,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1359, <ItemSourcesModel>{
+        new ItemSourcesBase(1360, <ItemSourcesModel>{
             "item": "MaxCapBagS11",
             "displayName": "Enormous Soul Pouch",
             "sources": [
@@ -62805,7 +62843,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1360, <ItemSourcesModel>{
+        new ItemSourcesBase(1361, <ItemSourcesModel>{
             "item": "MaxCapBagS3",
             "displayName": "Sizable Soul Pouch",
             "sources": [
@@ -62827,7 +62865,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1361, <ItemSourcesModel>{
+        new ItemSourcesBase(1362, <ItemSourcesModel>{
             "item": "MaxCapBagS4",
             "displayName": "Big Soul Pouch",
             "sources": [
@@ -62849,7 +62887,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1362, <ItemSourcesModel>{
+        new ItemSourcesBase(1363, <ItemSourcesModel>{
             "item": "MaxCapBagS5",
             "displayName": "Large Soul Pouch",
             "sources": [
@@ -62871,7 +62909,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1363, <ItemSourcesModel>{
+        new ItemSourcesBase(1364, <ItemSourcesModel>{
             "item": "MaxCapBagS6",
             "displayName": "Massive Soul Pouch",
             "sources": [
@@ -62893,7 +62931,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1364, <ItemSourcesModel>{
+        new ItemSourcesBase(1365, <ItemSourcesModel>{
             "item": "MaxCapBagS7",
             "displayName": "Volumetric Soul Pouch",
             "sources": [
@@ -62915,7 +62953,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1365, <ItemSourcesModel>{
+        new ItemSourcesBase(1366, <ItemSourcesModel>{
             "item": "MaxCapBagS8",
             "displayName": "Colossal Soul Pouch",
             "sources": [
@@ -62937,7 +62975,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1366, <ItemSourcesModel>{
+        new ItemSourcesBase(1367, <ItemSourcesModel>{
             "item": "MaxCapBagS9",
             "displayName": "Gargantuan Soul Pouch",
             "sources": [
@@ -62959,7 +62997,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1367, <ItemSourcesModel>{
+        new ItemSourcesBase(1368, <ItemSourcesModel>{
             "item": "MaxCapBagT1",
             "displayName": "Miniature Choppin Pouch",
             "sources": [
@@ -62981,7 +63019,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1368, <ItemSourcesModel>{
+        new ItemSourcesBase(1369, <ItemSourcesModel>{
             "item": "MaxCapBagT10",
             "displayName": "Gargantuan Chopping Pouch",
             "sources": [
@@ -63003,7 +63041,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1369, <ItemSourcesModel>{
+        new ItemSourcesBase(1370, <ItemSourcesModel>{
             "item": "MaxCapBagT11",
             "displayName": "Herculean Chopping Pouch",
             "sources": [
@@ -63025,7 +63063,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1370, <ItemSourcesModel>{
+        new ItemSourcesBase(1371, <ItemSourcesModel>{
             "item": "MaxCapBagT12",
             "displayName": "Enormous Chopping Pouch",
             "sources": [
@@ -63047,7 +63085,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1371, <ItemSourcesModel>{
+        new ItemSourcesBase(1372, <ItemSourcesModel>{
             "item": "MaxCapBagT2",
             "displayName": "Miniature Mining Pouch",
             "sources": [
@@ -63069,7 +63107,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1372, <ItemSourcesModel>{
+        new ItemSourcesBase(1373, <ItemSourcesModel>{
             "item": "MaxCapBagT3",
             "displayName": "Average Choppin Pouch",
             "sources": [
@@ -63091,7 +63129,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1373, <ItemSourcesModel>{
+        new ItemSourcesBase(1374, <ItemSourcesModel>{
             "item": "MaxCapBagT4",
             "displayName": "Sizable Choppin Pouch",
             "sources": [
@@ -63113,7 +63151,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1374, <ItemSourcesModel>{
+        new ItemSourcesBase(1375, <ItemSourcesModel>{
             "item": "MaxCapBagT5",
             "displayName": "Big Choppin Pouch",
             "sources": [
@@ -63135,7 +63173,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1375, <ItemSourcesModel>{
+        new ItemSourcesBase(1376, <ItemSourcesModel>{
             "item": "MaxCapBagT6",
             "displayName": "Large Choppin Pouch",
             "sources": [
@@ -63157,7 +63195,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1376, <ItemSourcesModel>{
+        new ItemSourcesBase(1377, <ItemSourcesModel>{
             "item": "MaxCapBagT7",
             "displayName": "Massive Choppin Pouch",
             "sources": [
@@ -63179,7 +63217,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1377, <ItemSourcesModel>{
+        new ItemSourcesBase(1378, <ItemSourcesModel>{
             "item": "MaxCapBagT8",
             "displayName": "Volumetric Chopping Pouch",
             "sources": [
@@ -63201,7 +63239,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1378, <ItemSourcesModel>{
+        new ItemSourcesBase(1379, <ItemSourcesModel>{
             "item": "MaxCapBagT9",
             "displayName": "Colossal Chopping Pouch",
             "sources": [
@@ -63223,7 +63261,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1379, <ItemSourcesModel>{
+        new ItemSourcesBase(1380, <ItemSourcesModel>{
             "item": "MaxCapBagTr1",
             "displayName": "Small Critter Pouch",
             "sources": [
@@ -63245,7 +63283,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1380, <ItemSourcesModel>{
+        new ItemSourcesBase(1381, <ItemSourcesModel>{
             "item": "MaxCapBagTr10",
             "displayName": "Herculean Critta Pouch",
             "sources": [
@@ -63267,7 +63305,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1381, <ItemSourcesModel>{
+        new ItemSourcesBase(1382, <ItemSourcesModel>{
             "item": "MaxCapBagTr11",
             "displayName": "Enormous Critta Pouch",
             "sources": [
@@ -63289,7 +63327,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1382, <ItemSourcesModel>{
+        new ItemSourcesBase(1383, <ItemSourcesModel>{
             "item": "MaxCapBagTr3",
             "displayName": "Sizable Critter Pouch",
             "sources": [
@@ -63311,7 +63349,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1383, <ItemSourcesModel>{
+        new ItemSourcesBase(1384, <ItemSourcesModel>{
             "item": "MaxCapBagTr4",
             "displayName": "Big Critter Pouch",
             "sources": [
@@ -63333,7 +63371,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1384, <ItemSourcesModel>{
+        new ItemSourcesBase(1385, <ItemSourcesModel>{
             "item": "MaxCapBagTr5",
             "displayName": "Large Critter Pouch",
             "sources": [
@@ -63355,7 +63393,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1385, <ItemSourcesModel>{
+        new ItemSourcesBase(1386, <ItemSourcesModel>{
             "item": "MaxCapBagTr6",
             "displayName": "Massive Critter Pouch",
             "sources": [
@@ -63377,7 +63415,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1386, <ItemSourcesModel>{
+        new ItemSourcesBase(1387, <ItemSourcesModel>{
             "item": "MaxCapBagTr7",
             "displayName": "Volumetric Critta Pouch",
             "sources": [
@@ -63399,7 +63437,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1387, <ItemSourcesModel>{
+        new ItemSourcesBase(1388, <ItemSourcesModel>{
             "item": "MaxCapBagTr8",
             "displayName": "Colossal Critta Pouch",
             "sources": [
@@ -63421,7 +63459,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1388, <ItemSourcesModel>{
+        new ItemSourcesBase(1389, <ItemSourcesModel>{
             "item": "MaxCapBagTr9",
             "displayName": "Gargantuan Critta Pouch",
             "sources": [
@@ -63443,7 +63481,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1389, <ItemSourcesModel>{
+        new ItemSourcesBase(1390, <ItemSourcesModel>{
             "item": "Mayo",
             "displayName": "Mayonnaise Bottle",
             "sources": [
@@ -63465,7 +63503,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1390, <ItemSourcesModel>{
+        new ItemSourcesBase(1391, <ItemSourcesModel>{
             "item": "Meatloaf",
             "displayName": "Magic Meatloaf",
             "sources": [
@@ -63535,7 +63573,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1391, <ItemSourcesModel>{
+        new ItemSourcesBase(1392, <ItemSourcesModel>{
             "item": "MidnightCookie",
             "displayName": "Midnight Cookie",
             "sources": [
@@ -63749,7 +63787,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1392, <ItemSourcesModel>{
+        new ItemSourcesBase(1393, <ItemSourcesModel>{
             "item": "Motherlode",
             "displayName": "Motherlode Ore",
             "sources": [
@@ -63771,7 +63809,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1393, <ItemSourcesModel>{
+        new ItemSourcesBase(1394, <ItemSourcesModel>{
             "item": "MotherlodeTREE",
             "displayName": "Everlog",
             "sources": [
@@ -63793,7 +63831,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1394, <ItemSourcesModel>{
+        new ItemSourcesBase(1395, <ItemSourcesModel>{
             "item": "NPCtoken1",
             "displayName": "Easy Blunderhills NPC Token",
             "sources": [
@@ -63815,7 +63853,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1395, <ItemSourcesModel>{
+        new ItemSourcesBase(1396, <ItemSourcesModel>{
             "item": "NPCtoken10",
             "displayName": "Krunk Token",
             "sources": [
@@ -63837,7 +63875,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1396, <ItemSourcesModel>{
+        new ItemSourcesBase(1397, <ItemSourcesModel>{
             "item": "NPCtoken11",
             "displayName": "Tiki Chief Token",
             "sources": [
@@ -63859,7 +63897,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1397, <ItemSourcesModel>{
+        new ItemSourcesBase(1398, <ItemSourcesModel>{
             "item": "NPCtoken12",
             "displayName": "Sproutinald Token",
             "sources": [
@@ -63881,7 +63919,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1398, <ItemSourcesModel>{
+        new ItemSourcesBase(1399, <ItemSourcesModel>{
             "item": "NPCtoken13",
             "displayName": "Dog Bone Token",
             "sources": [
@@ -63903,7 +63941,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1399, <ItemSourcesModel>{
+        new ItemSourcesBase(1400, <ItemSourcesModel>{
             "item": "NPCtoken14",
             "displayName": "Dazey Token",
             "sources": [
@@ -63925,7 +63963,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1400, <ItemSourcesModel>{
+        new ItemSourcesBase(1401, <ItemSourcesModel>{
             "item": "NPCtoken15",
             "displayName": "TP Pete Token",
             "sources": [
@@ -63947,7 +63985,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1401, <ItemSourcesModel>{
+        new ItemSourcesBase(1402, <ItemSourcesModel>{
             "item": "NPCtoken16",
             "displayName": "Bandit Bob Token",
             "sources": [
@@ -63969,7 +64007,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1402, <ItemSourcesModel>{
+        new ItemSourcesBase(1403, <ItemSourcesModel>{
             "item": "NPCtoken17",
             "displayName": "Snake Jar Token",
             "sources": [
@@ -63991,7 +64029,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1403, <ItemSourcesModel>{
+        new ItemSourcesBase(1404, <ItemSourcesModel>{
             "item": "NPCtoken18",
             "displayName": "Whattso Token",
             "sources": [
@@ -64013,7 +64051,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1404, <ItemSourcesModel>{
+        new ItemSourcesBase(1405, <ItemSourcesModel>{
             "item": "NPCtoken19",
             "displayName": "Cowbo Jones Token",
             "sources": [
@@ -64035,7 +64073,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1405, <ItemSourcesModel>{
+        new ItemSourcesBase(1406, <ItemSourcesModel>{
             "item": "NPCtoken2",
             "displayName": "Med Blunderhills NPC Token",
             "sources": [
@@ -64057,7 +64095,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1406, <ItemSourcesModel>{
+        new ItemSourcesBase(1407, <ItemSourcesModel>{
             "item": "NPCtoken20",
             "displayName": "Carpetiem Token",
             "sources": [
@@ -64079,7 +64117,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1407, <ItemSourcesModel>{
+        new ItemSourcesBase(1408, <ItemSourcesModel>{
             "item": "NPCtoken21",
             "displayName": "Goldric Token",
             "sources": [
@@ -64101,7 +64139,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1408, <ItemSourcesModel>{
+        new ItemSourcesBase(1409, <ItemSourcesModel>{
             "item": "NPCtoken22",
             "displayName": "Fishpaste Token",
             "sources": [
@@ -64123,7 +64161,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1409, <ItemSourcesModel>{
+        new ItemSourcesBase(1410, <ItemSourcesModel>{
             "item": "NPCtoken23",
             "displayName": "Wellington Token",
             "sources": [
@@ -64145,7 +64183,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1410, <ItemSourcesModel>{
+        new ItemSourcesBase(1411, <ItemSourcesModel>{
             "item": "NPCtoken24",
             "displayName": "Loominadi Token",
             "sources": [
@@ -64167,7 +64205,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1411, <ItemSourcesModel>{
+        new ItemSourcesBase(1412, <ItemSourcesModel>{
             "item": "NPCtoken25",
             "displayName": "Djonnut Token",
             "sources": [
@@ -64189,7 +64227,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1412, <ItemSourcesModel>{
+        new ItemSourcesBase(1413, <ItemSourcesModel>{
             "item": "NPCtoken26",
             "displayName": "Scubidew Token",
             "sources": [
@@ -64211,7 +64249,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1413, <ItemSourcesModel>{
+        new ItemSourcesBase(1414, <ItemSourcesModel>{
             "item": "NPCtoken27",
             "displayName": "Cattleprod Token",
             "sources": [
@@ -64233,7 +64271,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1414, <ItemSourcesModel>{
+        new ItemSourcesBase(1415, <ItemSourcesModel>{
             "item": "NPCtoken28",
             "displayName": "Easy Yumyum Dez NPC Token",
             "sources": [
@@ -64255,7 +64293,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1415, <ItemSourcesModel>{
+        new ItemSourcesBase(1416, <ItemSourcesModel>{
             "item": "NPCtoken29",
             "displayName": "Med Yumyum Dez NPC Token",
             "sources": [
@@ -64277,7 +64315,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1416, <ItemSourcesModel>{
+        new ItemSourcesBase(1417, <ItemSourcesModel>{
             "item": "NPCtoken3",
             "displayName": "Hard Blunderhills NPC Token",
             "sources": [
@@ -64299,7 +64337,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1417, <ItemSourcesModel>{
+        new ItemSourcesBase(1418, <ItemSourcesModel>{
             "item": "NPCtoken30",
             "displayName": "Hard Yumyum Dez NPC Token",
             "sources": [
@@ -64321,7 +64359,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1418, <ItemSourcesModel>{
+        new ItemSourcesBase(1419, <ItemSourcesModel>{
             "item": "NPCtoken31",
             "displayName": "Lonely Hunter Token",
             "sources": [
@@ -64343,7 +64381,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1419, <ItemSourcesModel>{
+        new ItemSourcesBase(1420, <ItemSourcesModel>{
             "item": "NPCtoken32",
             "displayName": "Hoggi Token",
             "sources": [
@@ -64365,7 +64403,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1420, <ItemSourcesModel>{
+        new ItemSourcesBase(1421, <ItemSourcesModel>{
             "item": "NPCtoken33",
             "displayName": "Bellows Token",
             "sources": [
@@ -64387,7 +64425,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1421, <ItemSourcesModel>{
+        new ItemSourcesBase(1422, <ItemSourcesModel>{
             "item": "NPCtoken34",
             "displayName": "Snouts Token",
             "sources": [
@@ -64409,7 +64447,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1422, <ItemSourcesModel>{
+        new ItemSourcesBase(1423, <ItemSourcesModel>{
             "item": "NPCtoken35",
             "displayName": "Shuvelle Token",
             "sources": [
@@ -64431,7 +64469,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1423, <ItemSourcesModel>{
+        new ItemSourcesBase(1424, <ItemSourcesModel>{
             "item": "NPCtoken36",
             "displayName": "Yondergreen Token",
             "sources": [
@@ -64453,7 +64491,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1424, <ItemSourcesModel>{
+        new ItemSourcesBase(1425, <ItemSourcesModel>{
             "item": "NPCtoken37",
             "displayName": "Bill Brr Token",
             "sources": [
@@ -64475,7 +64513,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1425, <ItemSourcesModel>{
+        new ItemSourcesBase(1426, <ItemSourcesModel>{
             "item": "NPCtoken38",
             "displayName": "Crystalswine Token",
             "sources": [
@@ -64497,7 +64535,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1426, <ItemSourcesModel>{
+        new ItemSourcesBase(1427, <ItemSourcesModel>{
             "item": "NPCtoken39",
             "displayName": "Easy FB Tundra NPC Token",
             "sources": [
@@ -64519,7 +64557,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1427, <ItemSourcesModel>{
+        new ItemSourcesBase(1428, <ItemSourcesModel>{
             "item": "NPCtoken4",
             "displayName": "Stiltzcho Token",
             "sources": [
@@ -64541,7 +64579,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1428, <ItemSourcesModel>{
+        new ItemSourcesBase(1429, <ItemSourcesModel>{
             "item": "NPCtoken40",
             "displayName": "Med FB Tundra NPC Token",
             "sources": [
@@ -64563,7 +64601,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1429, <ItemSourcesModel>{
+        new ItemSourcesBase(1430, <ItemSourcesModel>{
             "item": "NPCtoken41",
             "displayName": "Hard FB Tundra NPC Token",
             "sources": [
@@ -64585,7 +64623,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1430, <ItemSourcesModel>{
+        new ItemSourcesBase(1431, <ItemSourcesModel>{
             "item": "NPCtoken5",
             "displayName": "Woodsman Token",
             "sources": [
@@ -64607,7 +64645,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1431, <ItemSourcesModel>{
+        new ItemSourcesBase(1432, <ItemSourcesModel>{
             "item": "NPCtoken6",
             "displayName": "Glumlee Token",
             "sources": [
@@ -64629,7 +64667,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1432, <ItemSourcesModel>{
+        new ItemSourcesBase(1433, <ItemSourcesModel>{
             "item": "NPCtoken7",
             "displayName": "Papua Piggea Token",
             "sources": [
@@ -64651,7 +64689,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1433, <ItemSourcesModel>{
+        new ItemSourcesBase(1434, <ItemSourcesModel>{
             "item": "NPCtoken9",
             "displayName": "Funguy Token",
             "sources": [
@@ -64673,7 +64711,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1434, <ItemSourcesModel>{
+        new ItemSourcesBase(1435, <ItemSourcesModel>{
             "item": "OakTree",
             "displayName": "Oak Logs",
             "sources": [
@@ -64711,7 +64749,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1435, <ItemSourcesModel>{
+        new ItemSourcesBase(1436, <ItemSourcesModel>{
             "item": "ObolAmarokA",
             "displayName": "Granite Obol of Amarok's Stare",
             "sources": [
@@ -64781,7 +64819,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1436, <ItemSourcesModel>{
+        new ItemSourcesBase(1437, <ItemSourcesModel>{
             "item": "ObolBronze0",
             "displayName": "Bronze STR Obol",
             "sources": [
@@ -64995,7 +65033,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1437, <ItemSourcesModel>{
+        new ItemSourcesBase(1438, <ItemSourcesModel>{
             "item": "ObolBronze1",
             "displayName": "Bronze AGI Obol",
             "sources": [
@@ -65193,7 +65231,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1438, <ItemSourcesModel>{
+        new ItemSourcesBase(1439, <ItemSourcesModel>{
             "item": "ObolBronze2",
             "displayName": "Bronze WIS Obol",
             "sources": [
@@ -65439,7 +65477,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1439, <ItemSourcesModel>{
+        new ItemSourcesBase(1440, <ItemSourcesModel>{
             "item": "ObolBronze3",
             "displayName": "Bronze LUK Obol",
             "sources": [
@@ -65861,7 +65899,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1440, <ItemSourcesModel>{
+        new ItemSourcesBase(1441, <ItemSourcesModel>{
             "item": "ObolBronzeCard",
             "displayName": "Bronze Obol of Cards",
             "sources": [
@@ -65883,7 +65921,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1441, <ItemSourcesModel>{
+        new ItemSourcesBase(1442, <ItemSourcesModel>{
             "item": "ObolBronzeCatching",
             "displayName": "Bronze Obol of Few Flies",
             "sources": [
@@ -65905,7 +65943,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1442, <ItemSourcesModel>{
+        new ItemSourcesBase(1443, <ItemSourcesModel>{
             "item": "ObolBronzeChoppin",
             "displayName": "Bronze Obol of Chippin Chops",
             "sources": [
@@ -65927,7 +65965,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1443, <ItemSourcesModel>{
+        new ItemSourcesBase(1444, <ItemSourcesModel>{
             "item": "ObolBronzeCons",
             "displayName": "Bronze Obol of Construction",
             "sources": [
@@ -66125,7 +66163,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1444, <ItemSourcesModel>{
+        new ItemSourcesBase(1445, <ItemSourcesModel>{
             "item": "ObolBronzeDamage",
             "displayName": "Bronze Obol of Puny Damage",
             "sources": [
@@ -66179,7 +66217,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1445, <ItemSourcesModel>{
+        new ItemSourcesBase(1446, <ItemSourcesModel>{
             "item": "ObolBronzeDef",
             "displayName": "Bronze Obol of Defence",
             "sources": [
@@ -67001,7 +67039,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1446, <ItemSourcesModel>{
+        new ItemSourcesBase(1447, <ItemSourcesModel>{
             "item": "ObolBronzeEXP",
             "displayName": "Bronze Obol of Experience",
             "sources": [
@@ -68079,7 +68117,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1447, <ItemSourcesModel>{
+        new ItemSourcesBase(1448, <ItemSourcesModel>{
             "item": "ObolBronzeFishing",
             "displayName": "Bronze Obol of Finite Fish",
             "sources": [
@@ -68101,7 +68139,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1448, <ItemSourcesModel>{
+        new ItemSourcesBase(1449, <ItemSourcesModel>{
             "item": "ObolBronzeKill",
             "displayName": "Bronze Obol of Multikill",
             "sources": [
@@ -68651,7 +68689,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1449, <ItemSourcesModel>{
+        new ItemSourcesBase(1450, <ItemSourcesModel>{
             "item": "ObolBronzeMining",
             "displayName": "Bronze Obol of Small Swings",
             "sources": [
@@ -68673,7 +68711,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1450, <ItemSourcesModel>{
+        new ItemSourcesBase(1451, <ItemSourcesModel>{
             "item": "ObolBronzePop",
             "displayName": "Bronze Obol of Pop",
             "sources": [
@@ -68695,7 +68733,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1451, <ItemSourcesModel>{
+        new ItemSourcesBase(1452, <ItemSourcesModel>{
             "item": "ObolBronzeTrapping",
             "displayName": "Bronze Obol of Trapping",
             "sources": [
@@ -68861,7 +68899,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1452, <ItemSourcesModel>{
+        new ItemSourcesBase(1453, <ItemSourcesModel>{
             "item": "ObolBronzeWorship",
             "displayName": "Bronze Obol of Worship",
             "sources": [
@@ -68995,7 +69033,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1453, <ItemSourcesModel>{
+        new ItemSourcesBase(1454, <ItemSourcesModel>{
             "item": "ObolChizoarA",
             "displayName": "Frozen Obol of Chizoar's Rage",
             "sources": [
@@ -69065,7 +69103,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1454, <ItemSourcesModel>{
+        new ItemSourcesBase(1455, <ItemSourcesModel>{
             "item": "ObolEfauntA",
             "displayName": "Skeletal Obol of Efaunt's Gaze",
             "sources": [
@@ -69135,7 +69173,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1455, <ItemSourcesModel>{
+        new ItemSourcesBase(1456, <ItemSourcesModel>{
             "item": "ObolEmp",
             "displayName": "Gilded Obol of the Emperor",
             "sources": [
@@ -69157,7 +69195,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1456, <ItemSourcesModel>{
+        new ItemSourcesBase(1457, <ItemSourcesModel>{
             "item": "ObolFrog",
             "displayName": "Grumpy Obol of the Grandfrogger",
             "sources": [
@@ -69179,7 +69217,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1457, <ItemSourcesModel>{
+        new ItemSourcesBase(1458, <ItemSourcesModel>{
             "item": "ObolGold0",
             "displayName": "Gold STR Obol",
             "sources": [
@@ -69249,7 +69287,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1458, <ItemSourcesModel>{
+        new ItemSourcesBase(1459, <ItemSourcesModel>{
             "item": "ObolGold1",
             "displayName": "Gold AGI Obol",
             "sources": [
@@ -69319,7 +69357,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1459, <ItemSourcesModel>{
+        new ItemSourcesBase(1460, <ItemSourcesModel>{
             "item": "ObolGold2",
             "displayName": "Gold WIS Obol",
             "sources": [
@@ -69389,7 +69427,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1460, <ItemSourcesModel>{
+        new ItemSourcesBase(1461, <ItemSourcesModel>{
             "item": "ObolGold3",
             "displayName": "Gold LUK Obol",
             "sources": [
@@ -70259,7 +70297,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1461, <ItemSourcesModel>{
+        new ItemSourcesBase(1462, <ItemSourcesModel>{
             "item": "ObolGoldCard",
             "displayName": "Golden Obol of Cards",
             "sources": [
@@ -70329,7 +70367,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1462, <ItemSourcesModel>{
+        new ItemSourcesBase(1463, <ItemSourcesModel>{
             "item": "ObolGoldCatching",
             "displayName": "Golden Obol of Insane Insects",
             "sources": [
@@ -70383,7 +70421,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1463, <ItemSourcesModel>{
+        new ItemSourcesBase(1464, <ItemSourcesModel>{
             "item": "ObolGoldChoppin",
             "displayName": "Golden Obol of Huge Hackin",
             "sources": [
@@ -70437,7 +70475,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1464, <ItemSourcesModel>{
+        new ItemSourcesBase(1465, <ItemSourcesModel>{
             "item": "ObolGoldCons",
             "displayName": "Golden Obol of Construction",
             "sources": [
@@ -70475,7 +70513,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1465, <ItemSourcesModel>{
+        new ItemSourcesBase(1466, <ItemSourcesModel>{
             "item": "ObolGoldDamage",
             "displayName": "Golden Obol of Big Boy Damage",
             "sources": [
@@ -70529,7 +70567,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1466, <ItemSourcesModel>{
+        new ItemSourcesBase(1467, <ItemSourcesModel>{
             "item": "ObolGoldDef",
             "displayName": "Golden Obol of Defence",
             "sources": [
@@ -70583,7 +70621,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1467, <ItemSourcesModel>{
+        new ItemSourcesBase(1468, <ItemSourcesModel>{
             "item": "ObolGoldEXP",
             "displayName": "Golden Obol of Experience",
             "sources": [
@@ -70637,7 +70675,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1468, <ItemSourcesModel>{
+        new ItemSourcesBase(1469, <ItemSourcesModel>{
             "item": "ObolGoldFishing",
             "displayName": "Golden Obol of Crazy Carp",
             "sources": [
@@ -70691,7 +70729,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1469, <ItemSourcesModel>{
+        new ItemSourcesBase(1470, <ItemSourcesModel>{
             "item": "ObolGoldKill",
             "displayName": "Golden Obol of Ultrakill",
             "sources": [
@@ -70745,7 +70783,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1470, <ItemSourcesModel>{
+        new ItemSourcesBase(1471, <ItemSourcesModel>{
             "item": "ObolGoldLuck",
             "displayName": "Golden Obol of Triple Sixes",
             "sources": [
@@ -70799,7 +70837,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1471, <ItemSourcesModel>{
+        new ItemSourcesBase(1472, <ItemSourcesModel>{
             "item": "ObolGoldMining",
             "displayName": "Golden Obol of Diligent Digging",
             "sources": [
@@ -70853,7 +70891,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1472, <ItemSourcesModel>{
+        new ItemSourcesBase(1473, <ItemSourcesModel>{
             "item": "ObolGoldMoney",
             "displayName": "Golden Obol of Plentiful Riches",
             "sources": [
@@ -70907,7 +70945,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1473, <ItemSourcesModel>{
+        new ItemSourcesBase(1474, <ItemSourcesModel>{
             "item": "ObolGoldPop",
             "displayName": "Golden Obol of Poppity Pop",
             "sources": [
@@ -70945,7 +70983,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1474, <ItemSourcesModel>{
+        new ItemSourcesBase(1475, <ItemSourcesModel>{
             "item": "ObolGoldTrapping",
             "displayName": "Golden Obol of Trapping",
             "sources": [
@@ -70983,7 +71021,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1475, <ItemSourcesModel>{
+        new ItemSourcesBase(1476, <ItemSourcesModel>{
             "item": "ObolGoldWorship",
             "displayName": "Golden Obol of Worship",
             "sources": [
@@ -71021,7 +71059,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1476, <ItemSourcesModel>{
+        new ItemSourcesBase(1477, <ItemSourcesModel>{
             "item": "ObolHyper0",
             "displayName": "Hyper Obol of Lucky Rolls",
             "sources": [
@@ -71062,7 +71100,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1477, <ItemSourcesModel>{
+        new ItemSourcesBase(1478, <ItemSourcesModel>{
             "item": "ObolHyper1",
             "displayName": "Hyper Obol of Stragiwisluk",
             "sources": [
@@ -71084,7 +71122,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1478, <ItemSourcesModel>{
+        new ItemSourcesBase(1479, <ItemSourcesModel>{
             "item": "ObolHyper2",
             "displayName": "Hyper Obol of Supa Damagio",
             "sources": [
@@ -71106,7 +71144,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1479, <ItemSourcesModel>{
+        new ItemSourcesBase(1480, <ItemSourcesModel>{
             "item": "ObolHyper3",
             "displayName": "Hyper Obol of Destruction",
             "sources": [
@@ -71128,7 +71166,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1480, <ItemSourcesModel>{
+        new ItemSourcesBase(1481, <ItemSourcesModel>{
             "item": "ObolHyperB0",
             "displayName": "Hyper Obol of Rare Drops",
             "sources": [
@@ -71150,7 +71188,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1481, <ItemSourcesModel>{
+        new ItemSourcesBase(1482, <ItemSourcesModel>{
             "item": "ObolHyperB1",
             "displayName": "Hyper Obol of All Statisticals",
             "sources": [
@@ -71172,7 +71210,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1482, <ItemSourcesModel>{
+        new ItemSourcesBase(1483, <ItemSourcesModel>{
             "item": "ObolHyperB2",
             "displayName": "Hyper Obol of Mega Damagio",
             "sources": [
@@ -71194,7 +71232,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1483, <ItemSourcesModel>{
+        new ItemSourcesBase(1484, <ItemSourcesModel>{
             "item": "ObolHyperB3",
             "displayName": "Hyper Obol of Decimation",
             "sources": [
@@ -71216,7 +71254,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1484, <ItemSourcesModel>{
+        new ItemSourcesBase(1485, <ItemSourcesModel>{
             "item": "ObolKnight",
             "displayName": "Vigilant Obol of Ice Guard",
             "sources": [
@@ -71238,7 +71276,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1485, <ItemSourcesModel>{
+        new ItemSourcesBase(1486, <ItemSourcesModel>{
             "item": "ObolKruk",
             "displayName": "Molten Obol of Dead Divine",
             "sources": [
@@ -71292,7 +71330,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1486, <ItemSourcesModel>{
+        new ItemSourcesBase(1487, <ItemSourcesModel>{
             "item": "ObolLava",
             "displayName": "Magma Obol of Big Time Domeo",
             "sources": [
@@ -71314,7 +71352,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1487, <ItemSourcesModel>{
+        new ItemSourcesBase(1488, <ItemSourcesModel>{
             "item": "ObolPink0",
             "displayName": "Dementia STR Obol",
             "sources": [
@@ -71352,7 +71390,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1488, <ItemSourcesModel>{
+        new ItemSourcesBase(1489, <ItemSourcesModel>{
             "item": "ObolPink1",
             "displayName": "Dementia AGI Obol",
             "sources": [
@@ -71390,7 +71428,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1489, <ItemSourcesModel>{
+        new ItemSourcesBase(1490, <ItemSourcesModel>{
             "item": "ObolPink2",
             "displayName": "Dementia WIS Obol",
             "sources": [
@@ -71428,7 +71466,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1490, <ItemSourcesModel>{
+        new ItemSourcesBase(1491, <ItemSourcesModel>{
             "item": "ObolPink3",
             "displayName": "Dementia LUK Obol",
             "sources": [
@@ -71466,7 +71504,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1491, <ItemSourcesModel>{
+        new ItemSourcesBase(1492, <ItemSourcesModel>{
             "item": "ObolPinkCard",
             "displayName": "Dementia Obol of Cards",
             "sources": [
@@ -71504,7 +71542,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1492, <ItemSourcesModel>{
+        new ItemSourcesBase(1493, <ItemSourcesModel>{
             "item": "ObolPinkCatching",
             "displayName": "Dementia Obol of Colossal Crawlies",
             "sources": [
@@ -71542,7 +71580,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1493, <ItemSourcesModel>{
+        new ItemSourcesBase(1494, <ItemSourcesModel>{
             "item": "ObolPinkChoppin",
             "displayName": "Dementia Obol of WOWOWOWWO",
             "sources": [
@@ -71564,7 +71602,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1494, <ItemSourcesModel>{
+        new ItemSourcesBase(1495, <ItemSourcesModel>{
             "item": "ObolPinkCons",
             "displayName": "Dementia Obol of Construction",
             "sources": [
@@ -71586,7 +71624,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1495, <ItemSourcesModel>{
+        new ItemSourcesBase(1496, <ItemSourcesModel>{
             "item": "ObolPinkDamage",
             "displayName": "Dementia Obol of Infinite Damage",
             "sources": [
@@ -71624,7 +71662,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1496, <ItemSourcesModel>{
+        new ItemSourcesBase(1497, <ItemSourcesModel>{
             "item": "ObolPinkDef",
             "displayName": "Dementia Obol of Defence",
             "sources": [
@@ -71662,7 +71700,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1497, <ItemSourcesModel>{
+        new ItemSourcesBase(1498, <ItemSourcesModel>{
             "item": "ObolPinkEXP",
             "displayName": "Dementia Obol of Experience",
             "sources": [
@@ -71700,7 +71738,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1498, <ItemSourcesModel>{
+        new ItemSourcesBase(1499, <ItemSourcesModel>{
             "item": "ObolPinkFishing",
             "displayName": "Dementia Obol of Monument Marlins",
             "sources": [
@@ -71738,7 +71776,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1499, <ItemSourcesModel>{
+        new ItemSourcesBase(1500, <ItemSourcesModel>{
             "item": "ObolPinkKill",
             "displayName": "Dementia Obol of Killionaire",
             "sources": [
@@ -71776,7 +71814,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1500, <ItemSourcesModel>{
+        new ItemSourcesBase(1501, <ItemSourcesModel>{
             "item": "ObolPinkLuck",
             "displayName": "Dementia Obol of Infinisixes",
             "sources": [
@@ -71814,7 +71852,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1501, <ItemSourcesModel>{
+        new ItemSourcesBase(1502, <ItemSourcesModel>{
             "item": "ObolPinkMining",
             "displayName": "Dementia Obol of Magisterial Metals",
             "sources": [
@@ -71852,7 +71890,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1502, <ItemSourcesModel>{
+        new ItemSourcesBase(1503, <ItemSourcesModel>{
             "item": "ObolPinkPop",
             "displayName": "Dementia Obol of Pop Pop Pop Pop",
             "sources": [
@@ -71890,7 +71928,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1503, <ItemSourcesModel>{
+        new ItemSourcesBase(1504, <ItemSourcesModel>{
             "item": "ObolPinkTrapping",
             "displayName": "Dementia Obol of Trapping",
             "sources": [
@@ -71912,7 +71950,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1504, <ItemSourcesModel>{
+        new ItemSourcesBase(1505, <ItemSourcesModel>{
             "item": "ObolPinkWorship",
             "displayName": "Dementia Obol of Worship",
             "sources": [
@@ -71934,7 +71972,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1505, <ItemSourcesModel>{
+        new ItemSourcesBase(1506, <ItemSourcesModel>{
             "item": "ObolPlatinum0",
             "displayName": "Platinum STR Obol",
             "sources": [
@@ -71972,7 +72010,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1506, <ItemSourcesModel>{
+        new ItemSourcesBase(1507, <ItemSourcesModel>{
             "item": "ObolPlatinum1",
             "displayName": "Platinum AGI Obol",
             "sources": [
@@ -72010,7 +72048,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1507, <ItemSourcesModel>{
+        new ItemSourcesBase(1508, <ItemSourcesModel>{
             "item": "ObolPlatinum2",
             "displayName": "Platinum WIS Obol",
             "sources": [
@@ -72048,7 +72086,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1508, <ItemSourcesModel>{
+        new ItemSourcesBase(1509, <ItemSourcesModel>{
             "item": "ObolPlatinum3",
             "displayName": "Platinum LUK Obol",
             "sources": [
@@ -72086,7 +72124,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1509, <ItemSourcesModel>{
+        new ItemSourcesBase(1510, <ItemSourcesModel>{
             "item": "ObolPlatinumCard",
             "displayName": "Platinum Obol of Cards",
             "sources": [
@@ -72124,7 +72162,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1510, <ItemSourcesModel>{
+        new ItemSourcesBase(1511, <ItemSourcesModel>{
             "item": "ObolPlatinumCatching",
             "displayName": "Platinum Obol of Ample Anthropods",
             "sources": [
@@ -72162,7 +72200,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1511, <ItemSourcesModel>{
+        new ItemSourcesBase(1512, <ItemSourcesModel>{
             "item": "ObolPlatinumChoppin",
             "displayName": "Platinum Obol of Lumby Loggo",
             "sources": [
@@ -72200,7 +72238,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1512, <ItemSourcesModel>{
+        new ItemSourcesBase(1513, <ItemSourcesModel>{
             "item": "ObolPlatinumCons",
             "displayName": "Platinum Obol of Construction",
             "sources": [
@@ -72222,7 +72260,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1513, <ItemSourcesModel>{
+        new ItemSourcesBase(1514, <ItemSourcesModel>{
             "item": "ObolPlatinumDamage",
             "displayName": "Platinum Obol of Lethal Damage",
             "sources": [
@@ -72260,7 +72298,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1514, <ItemSourcesModel>{
+        new ItemSourcesBase(1515, <ItemSourcesModel>{
             "item": "ObolPlatinumDef",
             "displayName": "Platinum Obol of Defense with an S",
             "sources": [
@@ -72298,7 +72336,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1515, <ItemSourcesModel>{
+        new ItemSourcesBase(1516, <ItemSourcesModel>{
             "item": "ObolPlatinumEXP",
             "displayName": "Platinum Obol of Experience",
             "sources": [
@@ -72336,7 +72374,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1516, <ItemSourcesModel>{
+        new ItemSourcesBase(1517, <ItemSourcesModel>{
             "item": "ObolPlatinumFishing",
             "displayName": "Platinum Obol of Tremendous Trout",
             "sources": [
@@ -72374,7 +72412,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1517, <ItemSourcesModel>{
+        new ItemSourcesBase(1518, <ItemSourcesModel>{
             "item": "ObolPlatinumKill",
             "displayName": "Platinum Obol of Killimanjaro",
             "sources": [
@@ -72412,7 +72450,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1518, <ItemSourcesModel>{
+        new ItemSourcesBase(1519, <ItemSourcesModel>{
             "item": "ObolPlatinumLuck",
             "displayName": "Platinum Obol of Yahtzee Sixes",
             "sources": [
@@ -72450,7 +72488,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1519, <ItemSourcesModel>{
+        new ItemSourcesBase(1520, <ItemSourcesModel>{
             "item": "ObolPlatinumMining",
             "displayName": "Platinum Obol of Dwarven Delving",
             "sources": [
@@ -72488,7 +72526,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1520, <ItemSourcesModel>{
+        new ItemSourcesBase(1521, <ItemSourcesModel>{
             "item": "ObolPlatinumPop",
             "displayName": "Platinum Obol of Poppity Poppy",
             "sources": [
@@ -72526,7 +72564,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1521, <ItemSourcesModel>{
+        new ItemSourcesBase(1522, <ItemSourcesModel>{
             "item": "ObolPlatinumTrapping",
             "displayName": "Platinum Obol of Trapping",
             "sources": [
@@ -72548,7 +72586,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1522, <ItemSourcesModel>{
+        new ItemSourcesBase(1523, <ItemSourcesModel>{
             "item": "ObolPlatinumWorship",
             "displayName": "Platinum Obol of Worship",
             "sources": [
@@ -72570,7 +72608,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1523, <ItemSourcesModel>{
+        new ItemSourcesBase(1524, <ItemSourcesModel>{
             "item": "ObolSilver0",
             "displayName": "Silver STR Obol",
             "sources": [
@@ -72768,7 +72806,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1524, <ItemSourcesModel>{
+        new ItemSourcesBase(1525, <ItemSourcesModel>{
             "item": "ObolSilver1",
             "displayName": "Silver AGI Obol",
             "sources": [
@@ -72950,7 +72988,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1525, <ItemSourcesModel>{
+        new ItemSourcesBase(1526, <ItemSourcesModel>{
             "item": "ObolSilver2",
             "displayName": "Silver WIS Obol",
             "sources": [
@@ -73164,7 +73202,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1526, <ItemSourcesModel>{
+        new ItemSourcesBase(1527, <ItemSourcesModel>{
             "item": "ObolSilver3",
             "displayName": "Silver LUK Obol",
             "sources": [
@@ -73362,7 +73400,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1527, <ItemSourcesModel>{
+        new ItemSourcesBase(1528, <ItemSourcesModel>{
             "item": "ObolSilverCard",
             "displayName": "Silver Obol of Cards",
             "sources": [
@@ -73416,7 +73454,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1528, <ItemSourcesModel>{
+        new ItemSourcesBase(1529, <ItemSourcesModel>{
             "item": "ObolSilverCatching",
             "displayName": "Silver Obol of Big Bugs",
             "sources": [
@@ -73470,7 +73508,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1529, <ItemSourcesModel>{
+        new ItemSourcesBase(1530, <ItemSourcesModel>{
             "item": "ObolSilverChoppin",
             "displayName": "Silver Obol of Big Bark",
             "sources": [
@@ -73524,7 +73562,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1530, <ItemSourcesModel>{
+        new ItemSourcesBase(1531, <ItemSourcesModel>{
             "item": "ObolSilverCons",
             "displayName": "Silver Obol of Construction",
             "sources": [
@@ -73578,7 +73616,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1531, <ItemSourcesModel>{
+        new ItemSourcesBase(1532, <ItemSourcesModel>{
             "item": "ObolSilverDamage",
             "displayName": "Silver Obol of Little Damage",
             "sources": [
@@ -74720,7 +74758,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1532, <ItemSourcesModel>{
+        new ItemSourcesBase(1533, <ItemSourcesModel>{
             "item": "ObolSilverDef",
             "displayName": "Silver Obol of Defence",
             "sources": [
@@ -74758,7 +74796,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1533, <ItemSourcesModel>{
+        new ItemSourcesBase(1534, <ItemSourcesModel>{
             "item": "ObolSilverEXP",
             "displayName": "Silver Obol of Experience",
             "sources": [
@@ -74812,7 +74850,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1534, <ItemSourcesModel>{
+        new ItemSourcesBase(1535, <ItemSourcesModel>{
             "item": "ObolSilverFishing",
             "displayName": "Silver Obol of Puny Pikes",
             "sources": [
@@ -74866,7 +74904,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1535, <ItemSourcesModel>{
+        new ItemSourcesBase(1536, <ItemSourcesModel>{
             "item": "ObolSilverKill",
             "displayName": "Silver Obol of Megakill",
             "sources": [
@@ -74888,7 +74926,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1536, <ItemSourcesModel>{
+        new ItemSourcesBase(1537, <ItemSourcesModel>{
             "item": "ObolSilverLuck",
             "displayName": "Silver Obol of Double Sixes",
             "sources": [
@@ -75710,7 +75748,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1537, <ItemSourcesModel>{
+        new ItemSourcesBase(1538, <ItemSourcesModel>{
             "item": "ObolSilverMining",
             "displayName": "Silver Obol of Moderate Mining",
             "sources": [
@@ -75764,7 +75802,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1538, <ItemSourcesModel>{
+        new ItemSourcesBase(1539, <ItemSourcesModel>{
             "item": "ObolSilverMoney",
             "displayName": "Silver Obol of Pocket Change",
             "sources": [
@@ -76858,7 +76896,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1539, <ItemSourcesModel>{
+        new ItemSourcesBase(1540, <ItemSourcesModel>{
             "item": "ObolSilverPop",
             "displayName": "Silver Obol of Pop Pop",
             "sources": [
@@ -76880,7 +76918,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1540, <ItemSourcesModel>{
+        new ItemSourcesBase(1541, <ItemSourcesModel>{
             "item": "ObolSilverTrapping",
             "displayName": "Silver Obol of Trapping",
             "sources": [
@@ -76934,7 +76972,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1541, <ItemSourcesModel>{
+        new ItemSourcesBase(1542, <ItemSourcesModel>{
             "item": "ObolSilverWorship",
             "displayName": "Silver Obol of Worship",
             "sources": [
@@ -76988,7 +77026,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1542, <ItemSourcesModel>{
+        new ItemSourcesBase(1543, <ItemSourcesModel>{
             "item": "ObolSlush",
             "displayName": "Slushy Obol of Much Dilapidation",
             "sources": [
@@ -77026,7 +77064,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1543, <ItemSourcesModel>{
+        new ItemSourcesBase(1544, <ItemSourcesModel>{
             "item": "ObolTroll",
             "displayName": "Jagged Obol of Massive Trolling",
             "sources": [
@@ -77096,7 +77134,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1544, <ItemSourcesModel>{
+        new ItemSourcesBase(1545, <ItemSourcesModel>{
             "item": "OilBarrel1",
             "displayName": "Crude Oil",
             "sources": [
@@ -77118,7 +77156,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1545, <ItemSourcesModel>{
+        new ItemSourcesBase(1546, <ItemSourcesModel>{
             "item": "OilBarrel2",
             "displayName": "Toxic Sludge",
             "sources": [
@@ -77156,7 +77194,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1546, <ItemSourcesModel>{
+        new ItemSourcesBase(1547, <ItemSourcesModel>{
             "item": "OilBarrel3",
             "displayName": "Radioactive Waste",
             "sources": [
@@ -77226,7 +77264,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1547, <ItemSourcesModel>{
+        new ItemSourcesBase(1548, <ItemSourcesModel>{
             "item": "OilBarrel4",
             "displayName": "Glumlee's Special Tutorial Oil",
             "sources": [
@@ -77248,7 +77286,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1548, <ItemSourcesModel>{
+        new ItemSourcesBase(1549, <ItemSourcesModel>{
             "item": "OilBarrel5",
             "displayName": "Eco Friendly Oil",
             "sources": [
@@ -77270,7 +77308,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1549, <ItemSourcesModel>{
+        new ItemSourcesBase(1550, <ItemSourcesModel>{
             "item": "OilBarrel6",
             "displayName": "Magma Barrel",
             "sources": [
@@ -77292,7 +77330,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1550, <ItemSourcesModel>{
+        new ItemSourcesBase(1551, <ItemSourcesModel>{
             "item": "OilBarrel7",
             "displayName": "Plasma Barrel",
             "sources": [
@@ -77314,7 +77352,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1551, <ItemSourcesModel>{
+        new ItemSourcesBase(1552, <ItemSourcesModel>{
             "item": "Orblet",
             "displayName": "Orblet",
             "sources": [
@@ -77336,7 +77374,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1552, <ItemSourcesModel>{
+        new ItemSourcesBase(1553, <ItemSourcesModel>{
             "item": "PalmTree",
             "displayName": "Tropilogs",
             "sources": [
@@ -77374,7 +77412,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1553, <ItemSourcesModel>{
+        new ItemSourcesBase(1554, <ItemSourcesModel>{
             "item": "PalmTreeD",
             "displayName": "Palm Tree Log",
             "sources": [
@@ -77396,7 +77434,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1554, <ItemSourcesModel>{
+        new ItemSourcesBase(1555, <ItemSourcesModel>{
             "item": "Pdaily0",
             "displayName": undefined,
             "sources": [
@@ -77418,7 +77456,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1555, <ItemSourcesModel>{
+        new ItemSourcesBase(1556, <ItemSourcesModel>{
             "item": "Pdaily1",
             "displayName": undefined,
             "sources": [
@@ -77440,7 +77478,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1556, <ItemSourcesModel>{
+        new ItemSourcesBase(1557, <ItemSourcesModel>{
             "item": "Peanut",
             "displayName": "Peanut",
             "sources": [
@@ -77478,7 +77516,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1557, <ItemSourcesModel>{
+        new ItemSourcesBase(1558, <ItemSourcesModel>{
             "item": "PeanutG",
             "displayName": "Golden Peanut",
             "sources": [
@@ -77500,7 +77538,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1558, <ItemSourcesModel>{
+        new ItemSourcesBase(1559, <ItemSourcesModel>{
             "item": "PeanutS",
             "displayName": "Stone Peanut",
             "sources": [
@@ -77522,7 +77560,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1559, <ItemSourcesModel>{
+        new ItemSourcesBase(1560, <ItemSourcesModel>{
             "item": "Pearl1",
             "displayName": "Aqua Pearl",
             "sources": [
@@ -77657,7 +77695,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1560, <ItemSourcesModel>{
+        new ItemSourcesBase(1561, <ItemSourcesModel>{
             "item": "Pearl2",
             "displayName": "Stained Pearl",
             "sources": [
@@ -77756,7 +77794,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1561, <ItemSourcesModel>{
+        new ItemSourcesBase(1562, <ItemSourcesModel>{
             "item": "Pearl3",
             "displayName": "Shiny Pearl",
             "sources": [
@@ -77836,7 +77874,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1562, <ItemSourcesModel>{
+        new ItemSourcesBase(1563, <ItemSourcesModel>{
             "item": "Pearl4",
             "displayName": "Black Pearl",
             "sources": [
@@ -78155,7 +78193,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1563, <ItemSourcesModel>{
+        new ItemSourcesBase(1564, <ItemSourcesModel>{
             "item": "Pearl5",
             "displayName": "Holy Pearl",
             "sources": [
@@ -78502,7 +78540,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1564, <ItemSourcesModel>{
+        new ItemSourcesBase(1565, <ItemSourcesModel>{
             "item": "Pearl6",
             "displayName": "Divinity Pearl",
             "sources": [
@@ -78725,7 +78763,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1565, <ItemSourcesModel>{
+        new ItemSourcesBase(1566, <ItemSourcesModel>{
             "item": "PetEgg",
             "displayName": "Mob Egg",
             "sources": [
@@ -78955,7 +78993,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1566, <ItemSourcesModel>{
+        new ItemSourcesBase(1567, <ItemSourcesModel>{
             "item": "Plat",
             "displayName": "Platinum Ore",
             "sources": [
@@ -78993,7 +79031,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1567, <ItemSourcesModel>{
+        new ItemSourcesBase(1568, <ItemSourcesModel>{
             "item": "PlatBar",
             "displayName": "Platinum Bar",
             "sources": [
@@ -79079,7 +79117,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1568, <ItemSourcesModel>{
+        new ItemSourcesBase(1569, <ItemSourcesModel>{
             "item": "PlatD",
             "displayName": "Platinum Ore",
             "sources": [
@@ -79101,7 +79139,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1569, <ItemSourcesModel>{
+        new ItemSourcesBase(1570, <ItemSourcesModel>{
             "item": "Prehistrium",
             "displayName": "Prehistrium Ore",
             "sources": [
@@ -79123,7 +79161,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1570, <ItemSourcesModel>{
+        new ItemSourcesBase(1571, <ItemSourcesModel>{
             "item": "PrehistriumBar",
             "displayName": "Prehistrium Bar",
             "sources": [
@@ -79145,7 +79183,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1571, <ItemSourcesModel>{
+        new ItemSourcesBase(1572, <ItemSourcesModel>{
             "item": "PremiumGem",
             "displayName": "Gem",
             "sources": [
@@ -81486,7 +81524,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1572, <ItemSourcesModel>{
+        new ItemSourcesBase(1573, <ItemSourcesModel>{
             "item": "PureWater",
             "displayName": "Distilled Water",
             "sources": [
@@ -81972,7 +82010,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1573, <ItemSourcesModel>{
+        new ItemSourcesBase(1574, <ItemSourcesModel>{
             "item": "PureWater2",
             "displayName": "Dense Water",
             "sources": [
@@ -82010,7 +82048,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1574, <ItemSourcesModel>{
+        new ItemSourcesBase(1575, <ItemSourcesModel>{
             "item": "Quest1",
             "displayName": "Mining Certificate",
             "sources": [
@@ -82032,7 +82070,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1575, <ItemSourcesModel>{
+        new ItemSourcesBase(1576, <ItemSourcesModel>{
             "item": "Quest100",
             "displayName": "Aether Fragment",
             "sources": [
@@ -82054,7 +82092,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1576, <ItemSourcesModel>{
+        new ItemSourcesBase(1577, <ItemSourcesModel>{
             "item": "Quest101",
             "displayName": "Arcane Rock",
             "sources": [
@@ -82078,7 +82116,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1577, <ItemSourcesModel>{
+        new ItemSourcesBase(1578, <ItemSourcesModel>{
             "item": "Quest102",
             "displayName": "Spirit Offering",
             "sources": [
@@ -82100,7 +82138,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1578, <ItemSourcesModel>{
+        new ItemSourcesBase(1579, <ItemSourcesModel>{
             "item": "Quest103",
             "displayName": "Fishbowl",
             "sources": [
@@ -82122,7 +82160,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1579, <ItemSourcesModel>{
+        new ItemSourcesBase(1580, <ItemSourcesModel>{
             "item": "Quest104",
             "displayName": "Darts",
             "sources": [
@@ -82160,7 +82198,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1580, <ItemSourcesModel>{
+        new ItemSourcesBase(1581, <ItemSourcesModel>{
             "item": "Quest105",
             "displayName": "Unstable Reliquarium",
             "sources": [
@@ -82182,7 +82220,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1581, <ItemSourcesModel>{
+        new ItemSourcesBase(1582, <ItemSourcesModel>{
             "item": "Quest106",
             "displayName": "Urie's Special Childhood Rock",
             "sources": [
@@ -82204,7 +82242,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1582, <ItemSourcesModel>{
+        new ItemSourcesBase(1583, <ItemSourcesModel>{
             "item": "Quest107",
             "displayName": "Arcane Fragment",
             "sources": [
@@ -82226,7 +82264,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1583, <ItemSourcesModel>{
+        new ItemSourcesBase(1584, <ItemSourcesModel>{
             "item": "Quest108",
             "displayName": "Stamina Battery",
             "sources": [
@@ -82312,7 +82350,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1584, <ItemSourcesModel>{
+        new ItemSourcesBase(1585, <ItemSourcesModel>{
             "item": "Quest11",
             "displayName": "Forest Villas Flyer Thingy",
             "sources": [
@@ -82334,7 +82372,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1585, <ItemSourcesModel>{
+        new ItemSourcesBase(1586, <ItemSourcesModel>{
             "item": "Quest110",
             "displayName": "Zenith Cluster",
             "sources": [
@@ -82356,7 +82394,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1586, <ItemSourcesModel>{
+        new ItemSourcesBase(1587, <ItemSourcesModel>{
             "item": "Quest111",
             "displayName": "Lucky Candle",
             "sources": [
@@ -82394,7 +82432,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1587, <ItemSourcesModel>{
+        new ItemSourcesBase(1588, <ItemSourcesModel>{
             "item": "Quest112",
             "displayName": "Funny 2hr Slice",
             "sources": [
@@ -82437,7 +82475,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1588, <ItemSourcesModel>{
+        new ItemSourcesBase(1589, <ItemSourcesModel>{
             "item": "Quest114",
             "displayName": "Glimmerwick Candle",
             "sources": [
@@ -82475,7 +82513,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1589, <ItemSourcesModel>{
+        new ItemSourcesBase(1590, <ItemSourcesModel>{
             "item": "Quest115",
             "displayName": "Half Finished Research Papers",
             "sources": [
@@ -82551,7 +82589,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1590, <ItemSourcesModel>{
+        new ItemSourcesBase(1591, <ItemSourcesModel>{
             "item": "Quest116",
             "displayName": undefined,
             "sources": [
@@ -82573,7 +82611,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1591, <ItemSourcesModel>{
+        new ItemSourcesBase(1592, <ItemSourcesModel>{
             "item": "Quest117",
             "displayName": "Edible Coin",
             "sources": [
@@ -82597,7 +82635,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1592, <ItemSourcesModel>{
+        new ItemSourcesBase(1593, <ItemSourcesModel>{
             "item": "Quest119",
             "displayName": "Pet Bonus Token",
             "sources": [
@@ -82635,7 +82673,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1593, <ItemSourcesModel>{
+        new ItemSourcesBase(1594, <ItemSourcesModel>{
             "item": "Quest12",
             "displayName": "Wood Board Bone",
             "sources": [
@@ -82657,7 +82695,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1594, <ItemSourcesModel>{
+        new ItemSourcesBase(1595, <ItemSourcesModel>{
             "item": "Quest120",
             "displayName": "Skeleton Key",
             "sources": [
@@ -82683,7 +82721,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1595, <ItemSourcesModel>{
+        new ItemSourcesBase(1596, <ItemSourcesModel>{
             "item": "Quest13",
             "displayName": "Empty Box",
             "sources": [
@@ -82705,7 +82743,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1596, <ItemSourcesModel>{
+        new ItemSourcesBase(1597, <ItemSourcesModel>{
             "item": "Quest14",
             "displayName": "Employment Statistics",
             "sources": [
@@ -82727,7 +82765,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1597, <ItemSourcesModel>{
+        new ItemSourcesBase(1598, <ItemSourcesModel>{
             "item": "Quest15",
             "displayName": "Red Frisbee",
             "sources": [
@@ -82749,7 +82787,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1598, <ItemSourcesModel>{
+        new ItemSourcesBase(1599, <ItemSourcesModel>{
             "item": "Quest16",
             "displayName": "Broken Mic",
             "sources": [
@@ -82771,7 +82809,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1599, <ItemSourcesModel>{
+        new ItemSourcesBase(1600, <ItemSourcesModel>{
             "item": "Quest17",
             "displayName": "Amarok Slab",
             "sources": [
@@ -82841,7 +82879,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1600, <ItemSourcesModel>{
+        new ItemSourcesBase(1601, <ItemSourcesModel>{
             "item": "Quest18",
             "displayName": "Loomi's Room Key",
             "sources": [
@@ -82863,7 +82901,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1601, <ItemSourcesModel>{
+        new ItemSourcesBase(1602, <ItemSourcesModel>{
             "item": "Quest19",
             "displayName": "Golden Dubloon",
             "sources": [
@@ -82981,7 +83019,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1602, <ItemSourcesModel>{
+        new ItemSourcesBase(1603, <ItemSourcesModel>{
             "item": "Quest20",
             "displayName": "Signed Arrest Warrant",
             "sources": [
@@ -83003,7 +83041,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1603, <ItemSourcesModel>{
+        new ItemSourcesBase(1604, <ItemSourcesModel>{
             "item": "Quest21",
             "displayName": "Time Thingy",
             "sources": [
@@ -83153,7 +83191,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1604, <ItemSourcesModel>{
+        new ItemSourcesBase(1605, <ItemSourcesModel>{
             "item": "Quest22",
             "displayName": "Corporatube Sub",
             "sources": [
@@ -85303,7 +85341,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1605, <ItemSourcesModel>{
+        new ItemSourcesBase(1606, <ItemSourcesModel>{
             "item": "Quest23",
             "displayName": "Instablab Follower",
             "sources": [
@@ -86173,7 +86211,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1606, <ItemSourcesModel>{
+        new ItemSourcesBase(1607, <ItemSourcesModel>{
             "item": "Quest24",
             "displayName": "Cloudsound Follower",
             "sources": [
@@ -89251,7 +89289,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1607, <ItemSourcesModel>{
+        new ItemSourcesBase(1608, <ItemSourcesModel>{
             "item": "Quest25",
             "displayName": "Birthday Card",
             "sources": [
@@ -89273,7 +89311,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1608, <ItemSourcesModel>{
+        new ItemSourcesBase(1609, <ItemSourcesModel>{
             "item": "Quest26",
             "displayName": "Pre Crime Box",
             "sources": [
@@ -89311,7 +89349,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1609, <ItemSourcesModel>{
+        new ItemSourcesBase(1610, <ItemSourcesModel>{
             "item": "Quest27",
             "displayName": "Bag o Nuts",
             "sources": [
@@ -89333,7 +89371,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1610, <ItemSourcesModel>{
+        new ItemSourcesBase(1611, <ItemSourcesModel>{
             "item": "Quest29",
             "displayName": "Chaotic Amarok Slab",
             "sources": [
@@ -89371,7 +89409,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1611, <ItemSourcesModel>{
+        new ItemSourcesBase(1612, <ItemSourcesModel>{
             "item": "Quest3",
             "displayName": "Ketchup Bottle",
             "sources": [
@@ -89393,7 +89431,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1612, <ItemSourcesModel>{
+        new ItemSourcesBase(1613, <ItemSourcesModel>{
             "item": "Quest30",
             "displayName": "Giftmas Box",
             "sources": [
@@ -89495,7 +89533,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1613, <ItemSourcesModel>{
+        new ItemSourcesBase(1614, <ItemSourcesModel>{
             "item": "Quest32",
             "displayName": "Monster Rating",
             "sources": [
@@ -89757,7 +89795,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1614, <ItemSourcesModel>{
+        new ItemSourcesBase(1615, <ItemSourcesModel>{
             "item": "Quest33",
             "displayName": "Player Rating With Letter P",
             "sources": [
@@ -89779,7 +89817,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1615, <ItemSourcesModel>{
+        new ItemSourcesBase(1616, <ItemSourcesModel>{
             "item": "Quest34",
             "displayName": "Player Rating With Letter S",
             "sources": [
@@ -89801,7 +89839,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1616, <ItemSourcesModel>{
+        new ItemSourcesBase(1617, <ItemSourcesModel>{
             "item": "Quest35",
             "displayName": "Googley Eyes",
             "sources": [
@@ -89823,7 +89861,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1617, <ItemSourcesModel>{
+        new ItemSourcesBase(1618, <ItemSourcesModel>{
             "item": "Quest36",
             "displayName": "Dootjat Eye",
             "sources": [
@@ -89845,7 +89883,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1618, <ItemSourcesModel>{
+        new ItemSourcesBase(1619, <ItemSourcesModel>{
             "item": "Quest37",
             "displayName": "Silver Antique",
             "sources": [
@@ -89883,7 +89921,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1619, <ItemSourcesModel>{
+        new ItemSourcesBase(1620, <ItemSourcesModel>{
             "item": "Quest38",
             "displayName": "Guild Giftbox",
             "sources": [
@@ -89905,7 +89943,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1620, <ItemSourcesModel>{
+        new ItemSourcesBase(1621, <ItemSourcesModel>{
             "item": "Quest39",
             "displayName": "Lovey Dovey Letter",
             "sources": [
@@ -89929,7 +89967,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1621, <ItemSourcesModel>{
+        new ItemSourcesBase(1622, <ItemSourcesModel>{
             "item": "Quest4",
             "displayName": "Mustard Bottle",
             "sources": [
@@ -89951,7 +89989,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1622, <ItemSourcesModel>{
+        new ItemSourcesBase(1623, <ItemSourcesModel>{
             "item": "Quest40",
             "displayName": "Choco Box",
             "sources": [
@@ -90025,7 +90063,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1623, <ItemSourcesModel>{
+        new ItemSourcesBase(1624, <ItemSourcesModel>{
             "item": "Quest41",
             "displayName": "Flowies",
             "sources": [
@@ -90047,7 +90085,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1624, <ItemSourcesModel>{
+        new ItemSourcesBase(1625, <ItemSourcesModel>{
             "item": "Quest42",
             "displayName": "Egg Capsule",
             "sources": [
@@ -90133,7 +90171,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1625, <ItemSourcesModel>{
+        new ItemSourcesBase(1626, <ItemSourcesModel>{
             "item": "Quest43",
             "displayName": "Gummy Bunny",
             "sources": [
@@ -90189,7 +90227,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1626, <ItemSourcesModel>{
+        new ItemSourcesBase(1627, <ItemSourcesModel>{
             "item": "Quest44",
             "displayName": "Goldegg Capsule",
             "sources": [
@@ -90261,7 +90299,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1627, <ItemSourcesModel>{
+        new ItemSourcesBase(1628, <ItemSourcesModel>{
             "item": "Quest45",
             "displayName": "Sesame Seed",
             "sources": [
@@ -90283,7 +90321,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1628, <ItemSourcesModel>{
+        new ItemSourcesBase(1629, <ItemSourcesModel>{
             "item": "Quest46",
             "displayName": "The Bobber Challenge Scroll",
             "sources": [
@@ -90305,7 +90343,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1629, <ItemSourcesModel>{
+        new ItemSourcesBase(1630, <ItemSourcesModel>{
             "item": "Quest47",
             "displayName": "Elderly Peanut",
             "sources": [
@@ -90327,7 +90365,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1630, <ItemSourcesModel>{
+        new ItemSourcesBase(1631, <ItemSourcesModel>{
             "item": "Quest49",
             "displayName": "Summer Cooler",
             "sources": [
@@ -90400,7 +90438,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1631, <ItemSourcesModel>{
+        new ItemSourcesBase(1632, <ItemSourcesModel>{
             "item": "Quest50",
             "displayName": "Beach Oyster",
             "sources": [
@@ -90476,7 +90514,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1632, <ItemSourcesModel>{
+        new ItemSourcesBase(1633, <ItemSourcesModel>{
             "item": "Quest51",
             "displayName": "Skull Coin",
             "sources": [
@@ -90514,7 +90552,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1633, <ItemSourcesModel>{
+        new ItemSourcesBase(1634, <ItemSourcesModel>{
             "item": "Quest52",
             "displayName": "Coin",
             "sources": [
@@ -90536,7 +90574,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1634, <ItemSourcesModel>{
+        new ItemSourcesBase(1635, <ItemSourcesModel>{
             "item": "Quest53",
             "displayName": "Meat Cube",
             "sources": [
@@ -90558,7 +90596,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1635, <ItemSourcesModel>{
+        new ItemSourcesBase(1636, <ItemSourcesModel>{
             "item": "Quest54",
             "displayName": "Sand Pile",
             "sources": [
@@ -90580,7 +90618,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1636, <ItemSourcesModel>{
+        new ItemSourcesBase(1637, <ItemSourcesModel>{
             "item": "Quest55",
             "displayName": "Buried Treasure",
             "sources": [
@@ -90602,7 +90640,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1637, <ItemSourcesModel>{
+        new ItemSourcesBase(1638, <ItemSourcesModel>{
             "item": "Quest56",
             "displayName": "Dootophone",
             "sources": [
@@ -90624,7 +90662,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1638, <ItemSourcesModel>{
+        new ItemSourcesBase(1639, <ItemSourcesModel>{
             "item": "Quest57",
             "displayName": "Damaged Cog",
             "sources": [
@@ -90646,7 +90684,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1639, <ItemSourcesModel>{
+        new ItemSourcesBase(1640, <ItemSourcesModel>{
             "item": "Quest59",
             "displayName": "Shuvelle's Vote",
             "sources": [
@@ -90668,7 +90706,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1640, <ItemSourcesModel>{
+        new ItemSourcesBase(1641, <ItemSourcesModel>{
             "item": "Quest6",
             "displayName": "Scouting Report",
             "sources": [
@@ -90690,7 +90728,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1641, <ItemSourcesModel>{
+        new ItemSourcesBase(1642, <ItemSourcesModel>{
             "item": "Quest60",
             "displayName": "Yondergreens Vote",
             "sources": [
@@ -90712,7 +90750,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1642, <ItemSourcesModel>{
+        new ItemSourcesBase(1643, <ItemSourcesModel>{
             "item": "Quest61",
             "displayName": "Bill Brr's Vote",
             "sources": [
@@ -90734,7 +90772,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1643, <ItemSourcesModel>{
+        new ItemSourcesBase(1644, <ItemSourcesModel>{
             "item": "Quest62",
             "displayName": "Signed Contract",
             "sources": [
@@ -90756,7 +90794,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1644, <ItemSourcesModel>{
+        new ItemSourcesBase(1645, <ItemSourcesModel>{
             "item": "Quest63",
             "displayName": "Shovel",
             "sources": [
@@ -90810,7 +90848,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1645, <ItemSourcesModel>{
+        new ItemSourcesBase(1646, <ItemSourcesModel>{
             "item": "Quest64",
             "displayName": "2021 Giftmas Box",
             "sources": [
@@ -90848,7 +90886,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1646, <ItemSourcesModel>{
+        new ItemSourcesBase(1647, <ItemSourcesModel>{
             "item": "Quest65",
             "displayName": "Pile of Processor Chips",
             "sources": [
@@ -90870,7 +90908,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1647, <ItemSourcesModel>{
+        new ItemSourcesBase(1648, <ItemSourcesModel>{
             "item": "Quest66",
             "displayName": "Strung Jewels",
             "sources": [
@@ -90892,7 +90930,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1648, <ItemSourcesModel>{
+        new ItemSourcesBase(1649, <ItemSourcesModel>{
             "item": "Quest67",
             "displayName": "Bottled World Town Teleport",
             "sources": [
@@ -90914,7 +90952,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1649, <ItemSourcesModel>{
+        new ItemSourcesBase(1650, <ItemSourcesModel>{
             "item": "Quest68",
             "displayName": "Bucket of Slush",
             "sources": [
@@ -90936,7 +90974,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1650, <ItemSourcesModel>{
+        new ItemSourcesBase(1651, <ItemSourcesModel>{
             "item": "Quest69",
             "displayName": "Skull",
             "sources": [
@@ -90974,7 +91012,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1651, <ItemSourcesModel>{
+        new ItemSourcesBase(1652, <ItemSourcesModel>{
             "item": "Quest7",
             "displayName": "Strange Rock",
             "sources": [
@@ -90996,7 +91034,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1652, <ItemSourcesModel>{
+        new ItemSourcesBase(1653, <ItemSourcesModel>{
             "item": "Quest70",
             "displayName": "Phone Box",
             "sources": [
@@ -91018,7 +91056,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1653, <ItemSourcesModel>{
+        new ItemSourcesBase(1654, <ItemSourcesModel>{
             "item": "Quest71",
             "displayName": "Gem Envelope",
             "sources": [
@@ -91210,7 +91248,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1654, <ItemSourcesModel>{
+        new ItemSourcesBase(1655, <ItemSourcesModel>{
             "item": "Quest72",
             "displayName": "Bottled Wind",
             "sources": [
@@ -91392,7 +91430,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1655, <ItemSourcesModel>{
+        new ItemSourcesBase(1656, <ItemSourcesModel>{
             "item": "Quest73",
             "displayName": "Gaming Fertilizer",
             "sources": [
@@ -91590,7 +91628,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1656, <ItemSourcesModel>{
+        new ItemSourcesBase(1657, <ItemSourcesModel>{
             "item": "Quest74",
             "displayName": "Rift Tear",
             "sources": [
@@ -91708,7 +91746,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1657, <ItemSourcesModel>{
+        new ItemSourcesBase(1658, <ItemSourcesModel>{
             "item": "Quest76",
             "displayName": "Silver Pocketwatch",
             "sources": [
@@ -91802,7 +91840,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1658, <ItemSourcesModel>{
+        new ItemSourcesBase(1659, <ItemSourcesModel>{
             "item": "Quest77",
             "displayName": "Gold Pocketwatch",
             "sources": [
@@ -91861,7 +91899,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1659, <ItemSourcesModel>{
+        new ItemSourcesBase(1660, <ItemSourcesModel>{
             "item": "Quest78",
             "displayName": "Equinox Mirror",
             "sources": [
@@ -91883,7 +91921,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1660, <ItemSourcesModel>{
+        new ItemSourcesBase(1661, <ItemSourcesModel>{
             "item": "Quest79",
             "displayName": "Halloween Treat",
             "sources": [
@@ -92051,7 +92089,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1661, <ItemSourcesModel>{
+        new ItemSourcesBase(1662, <ItemSourcesModel>{
             "item": "Quest80",
             "displayName": "Crop Transfer Ticket",
             "sources": [
@@ -92073,7 +92111,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1662, <ItemSourcesModel>{
+        new ItemSourcesBase(1663, <ItemSourcesModel>{
             "item": "Quest81",
             "displayName": "Compost Bag",
             "sources": [
@@ -92223,7 +92261,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1663, <ItemSourcesModel>{
+        new ItemSourcesBase(1664, <ItemSourcesModel>{
             "item": "Quest82",
             "displayName": "Summoner Stone",
             "sources": [
@@ -92293,7 +92331,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1664, <ItemSourcesModel>{
+        new ItemSourcesBase(1665, <ItemSourcesModel>{
             "item": "Quest83",
             "displayName": "Blue Tome Pages",
             "sources": [
@@ -92315,7 +92353,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1665, <ItemSourcesModel>{
+        new ItemSourcesBase(1666, <ItemSourcesModel>{
             "item": "Quest84",
             "displayName": "Red Tome Pages",
             "sources": [
@@ -92337,7 +92375,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1666, <ItemSourcesModel>{
+        new ItemSourcesBase(1667, <ItemSourcesModel>{
             "item": "Quest86",
             "displayName": "Basketball",
             "sources": [
@@ -92375,7 +92413,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1667, <ItemSourcesModel>{
+        new ItemSourcesBase(1668, <ItemSourcesModel>{
             "item": "Quest87",
             "displayName": "Secret Map",
             "sources": [
@@ -92397,7 +92435,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1668, <ItemSourcesModel>{
+        new ItemSourcesBase(1669, <ItemSourcesModel>{
             "item": "Quest88",
             "displayName": "Golden Oyster",
             "sources": [
@@ -92440,7 +92478,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1669, <ItemSourcesModel>{
+        new ItemSourcesBase(1670, <ItemSourcesModel>{
             "item": "Quest89",
             "displayName": "Event Point",
             "sources": [
@@ -92516,7 +92554,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1670, <ItemSourcesModel>{
+        new ItemSourcesBase(1671, <ItemSourcesModel>{
             "item": "Quest9",
             "displayName": "Picnic Token",
             "sources": [
@@ -92538,7 +92576,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1671, <ItemSourcesModel>{
+        new ItemSourcesBase(1672, <ItemSourcesModel>{
             "item": "Quest90",
             "displayName": "Blinding Lantern",
             "sources": [
@@ -92592,7 +92630,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1672, <ItemSourcesModel>{
+        new ItemSourcesBase(1673, <ItemSourcesModel>{
             "item": "Quest91",
             "displayName": "Golden Gift",
             "sources": [
@@ -92616,7 +92654,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1673, <ItemSourcesModel>{
+        new ItemSourcesBase(1674, <ItemSourcesModel>{
             "item": "Quest93",
             "displayName": "Worship Floppy Disc",
             "sources": [
@@ -92638,7 +92676,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1674, <ItemSourcesModel>{
+        new ItemSourcesBase(1675, <ItemSourcesModel>{
             "item": "Quest94",
             "displayName": "Temple Torch",
             "sources": [
@@ -92660,7 +92698,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1675, <ItemSourcesModel>{
+        new ItemSourcesBase(1676, <ItemSourcesModel>{
             "item": "Quest95",
             "displayName": "Winter Candle",
             "sources": [
@@ -92682,7 +92720,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1676, <ItemSourcesModel>{
+        new ItemSourcesBase(1677, <ItemSourcesModel>{
             "item": "Quest96",
             "displayName": "Aethermoon",
             "sources": [
@@ -92706,7 +92744,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1677, <ItemSourcesModel>{
+        new ItemSourcesBase(1678, <ItemSourcesModel>{
             "item": "Quest98",
             "displayName": "Charred Fragment",
             "sources": [
@@ -92728,7 +92766,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1678, <ItemSourcesModel>{
+        new ItemSourcesBase(1679, <ItemSourcesModel>{
             "item": "Quest99",
             "displayName": "Prisma Bubble",
             "sources": [
@@ -92750,7 +92788,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1679, <ItemSourcesModel>{
+        new ItemSourcesBase(1680, <ItemSourcesModel>{
             "item": "RGenh",
             "displayName": "Parchment of Enchantment",
             "sources": [
@@ -92788,7 +92826,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1680, <ItemSourcesModel>{
+        new ItemSourcesBase(1681, <ItemSourcesModel>{
             "item": "RGenhB",
             "displayName": "Parchment of Cease and Desist",
             "sources": [
@@ -92826,7 +92864,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1681, <ItemSourcesModel>{
+        new ItemSourcesBase(1682, <ItemSourcesModel>{
             "item": "RGshard0",
             "displayName": "Leafy Marble",
             "sources": [
@@ -92848,7 +92886,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1682, <ItemSourcesModel>{
+        new ItemSourcesBase(1683, <ItemSourcesModel>{
             "item": "RGshard1",
             "displayName": "Sandy Marble",
             "sources": [
@@ -92870,7 +92908,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1683, <ItemSourcesModel>{
+        new ItemSourcesBase(1684, <ItemSourcesModel>{
             "item": "RGshard2",
             "displayName": "Frosty Marble",
             "sources": [
@@ -92892,7 +92930,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1684, <ItemSourcesModel>{
+        new ItemSourcesBase(1685, <ItemSourcesModel>{
             "item": "RGshard3",
             "displayName": "Sparkly Marble",
             "sources": [
@@ -92914,7 +92952,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1685, <ItemSourcesModel>{
+        new ItemSourcesBase(1686, <ItemSourcesModel>{
             "item": "RGshard4",
             "displayName": "Toasty Marble",
             "sources": [
@@ -92936,7 +92974,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1686, <ItemSourcesModel>{
+        new ItemSourcesBase(1687, <ItemSourcesModel>{
             "item": "RGshard5",
             "displayName": "Wispy Marble",
             "sources": [
@@ -92958,7 +92996,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1687, <ItemSourcesModel>{
+        new ItemSourcesBase(1688, <ItemSourcesModel>{
             "item": "RGshard6",
             "displayName": "Briny Marble",
             "sources": [
@@ -92980,7 +93018,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1688, <ItemSourcesModel>{
+        new ItemSourcesBase(1689, <ItemSourcesModel>{
             "item": "RGshard7",
             "displayName": "NoNotYety Marble",
             "sources": [
@@ -93002,7 +93040,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1689, <ItemSourcesModel>{
+        new ItemSourcesBase(1690, <ItemSourcesModel>{
             "item": "Refinery1",
             "displayName": "Redox Salts",
             "sources": [
@@ -93024,7 +93062,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1690, <ItemSourcesModel>{
+        new ItemSourcesBase(1691, <ItemSourcesModel>{
             "item": "Refinery2",
             "displayName": "Explosive Salts",
             "sources": [
@@ -93046,7 +93084,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1691, <ItemSourcesModel>{
+        new ItemSourcesBase(1692, <ItemSourcesModel>{
             "item": "Refinery3",
             "displayName": "Spontaneity Salts",
             "sources": [
@@ -93068,7 +93106,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1692, <ItemSourcesModel>{
+        new ItemSourcesBase(1693, <ItemSourcesModel>{
             "item": "Refinery4",
             "displayName": "Dioxide Synthesis",
             "sources": [
@@ -93090,7 +93128,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1693, <ItemSourcesModel>{
+        new ItemSourcesBase(1694, <ItemSourcesModel>{
             "item": "Refinery5",
             "displayName": "Purple Salt",
             "sources": [
@@ -93112,7 +93150,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1694, <ItemSourcesModel>{
+        new ItemSourcesBase(1695, <ItemSourcesModel>{
             "item": "Refinery6",
             "displayName": "Nullo Salt",
             "sources": [
@@ -93134,7 +93172,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1695, <ItemSourcesModel>{
+        new ItemSourcesBase(1696, <ItemSourcesModel>{
             "item": "Refinery7",
             "displayName": "Crosslink Salt",
             "sources": [
@@ -93156,7 +93194,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1696, <ItemSourcesModel>{
+        new ItemSourcesBase(1697, <ItemSourcesModel>{
             "item": "Refinery8",
             "displayName": "Propagated Salt",
             "sources": [
@@ -93178,7 +93216,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1697, <ItemSourcesModel>{
+        new ItemSourcesBase(1698, <ItemSourcesModel>{
             "item": "Refinery9",
             "displayName": "Anionic Salt",
             "sources": [
@@ -93200,7 +93238,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1698, <ItemSourcesModel>{
+        new ItemSourcesBase(1699, <ItemSourcesModel>{
             "item": "ResetBox",
             "displayName": "Post Office Box Reseto Magnifico",
             "sources": [
@@ -93323,7 +93361,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1699, <ItemSourcesModel>{
+        new ItemSourcesBase(1700, <ItemSourcesModel>{
             "item": "ResetCompleted",
             "displayName": "Talent Point Reset Potion",
             "sources": [
@@ -93478,7 +93516,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1700, <ItemSourcesModel>{
+        new ItemSourcesBase(1701, <ItemSourcesModel>{
             "item": "ResetCompletedS",
             "displayName": "Star Talent Reset Potion",
             "sources": [
@@ -93655,7 +93693,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1701, <ItemSourcesModel>{
+        new ItemSourcesBase(1702, <ItemSourcesModel>{
             "item": "ResetFrag",
             "displayName": "Talent Point Reset Fragment",
             "sources": [
@@ -97277,7 +97315,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1702, <ItemSourcesModel>{
+        new ItemSourcesBase(1703, <ItemSourcesModel>{
             "item": "RibbonBig16",
             "displayName": undefined,
             "sources": [
@@ -97299,7 +97337,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1703, <ItemSourcesModel>{
+        new ItemSourcesBase(1704, <ItemSourcesModel>{
             "item": "SaharanFoal",
             "displayName": "Tundra Logs",
             "sources": [
@@ -97337,7 +97375,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1704, <ItemSourcesModel>{
+        new ItemSourcesBase(1705, <ItemSourcesModel>{
             "item": "Sewers1",
             "displayName": "Corn Kernels",
             "sources": [
@@ -97375,7 +97413,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1705, <ItemSourcesModel>{
+        new ItemSourcesBase(1706, <ItemSourcesModel>{
             "item": "Sewers1b",
             "displayName": "Golden Plop",
             "sources": [
@@ -97429,7 +97467,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1706, <ItemSourcesModel>{
+        new ItemSourcesBase(1707, <ItemSourcesModel>{
             "item": "Sewers2",
             "displayName": "Rats Tail",
             "sources": [
@@ -97467,7 +97505,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1707, <ItemSourcesModel>{
+        new ItemSourcesBase(1708, <ItemSourcesModel>{
             "item": "Sewers3",
             "displayName": "Bonemeal",
             "sources": [
@@ -97489,7 +97527,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1708, <ItemSourcesModel>{
+        new ItemSourcesBase(1709, <ItemSourcesModel>{
             "item": "SilverPen",
             "displayName": "Silver Pen",
             "sources": [
@@ -101431,7 +101469,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1709, <ItemSourcesModel>{
+        new ItemSourcesBase(1710, <ItemSourcesModel>{
             "item": "SmithingHammerChisel",
             "displayName": "Sculpting Tools",
             "sources": [
@@ -101453,7 +101491,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1710, <ItemSourcesModel>{
+        new ItemSourcesBase(1711, <ItemSourcesModel>{
             "item": "SmithingHammerChisel2",
             "displayName": "Guilding Tools",
             "sources": [
@@ -101475,7 +101513,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1711, <ItemSourcesModel>{
+        new ItemSourcesBase(1712, <ItemSourcesModel>{
             "item": "SmithingHammerChisel3",
             "displayName": "Onyx Tools",
             "sources": [
@@ -101497,7 +101535,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1712, <ItemSourcesModel>{
+        new ItemSourcesBase(1713, <ItemSourcesModel>{
             "item": "SmithingHammerChisel4",
             "displayName": "Zenith Tools",
             "sources": [
@@ -101519,7 +101557,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1713, <ItemSourcesModel>{
+        new ItemSourcesBase(1714, <ItemSourcesModel>{
             "item": "SmithingRecipes1",
             "displayName": "Beginner Recipe",
             "sources": [
@@ -101589,7 +101627,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1714, <ItemSourcesModel>{
+        new ItemSourcesBase(1715, <ItemSourcesModel>{
             "item": "SmithingRecipes2",
             "displayName": "Novice Recipe",
             "sources": [
@@ -101627,7 +101665,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1715, <ItemSourcesModel>{
+        new ItemSourcesBase(1716, <ItemSourcesModel>{
             "item": "SmithingRecipes3",
             "displayName": "Apprentice Recipe",
             "sources": [
@@ -101665,7 +101703,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1716, <ItemSourcesModel>{
+        new ItemSourcesBase(1717, <ItemSourcesModel>{
             "item": "SmithingRecipes4",
             "displayName": "Journeyman Recipe",
             "sources": [
@@ -101687,7 +101725,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1717, <ItemSourcesModel>{
+        new ItemSourcesBase(1718, <ItemSourcesModel>{
             "item": "SmithingRecipes5",
             "displayName": "Adept Recipe",
             "sources": [
@@ -101709,7 +101747,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1718, <ItemSourcesModel>{
+        new ItemSourcesBase(1719, <ItemSourcesModel>{
             "item": "SmithingRecipes6",
             "displayName": "Master Recipe",
             "sources": [
@@ -101731,7 +101769,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1719, <ItemSourcesModel>{
+        new ItemSourcesBase(1720, <ItemSourcesModel>{
             "item": "SmithingRecipes7",
             "displayName": "Virtuoso Recipe",
             "sources": [
@@ -101753,7 +101791,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1720, <ItemSourcesModel>{
+        new ItemSourcesBase(1721, <ItemSourcesModel>{
             "item": "SnowA1",
             "displayName": "Floof Ploof",
             "sources": [
@@ -101775,7 +101813,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1721, <ItemSourcesModel>{
+        new ItemSourcesBase(1722, <ItemSourcesModel>{
             "item": "SnowA2",
             "displayName": "Melty Cube",
             "sources": [
@@ -101797,7 +101835,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1722, <ItemSourcesModel>{
+        new ItemSourcesBase(1723, <ItemSourcesModel>{
             "item": "SnowA2a",
             "displayName": "Yellow Snowflake",
             "sources": [
@@ -101851,7 +101889,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1723, <ItemSourcesModel>{
+        new ItemSourcesBase(1724, <ItemSourcesModel>{
             "item": "SnowA3",
             "displayName": "Moustache Comb",
             "sources": [
@@ -101873,7 +101911,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1724, <ItemSourcesModel>{
+        new ItemSourcesBase(1725, <ItemSourcesModel>{
             "item": "SnowA4",
             "displayName": "Ram Wool",
             "sources": [
@@ -101895,7 +101933,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1725, <ItemSourcesModel>{
+        new ItemSourcesBase(1726, <ItemSourcesModel>{
             "item": "SnowB1",
             "displayName": "Sticky Stick",
             "sources": [
@@ -101917,7 +101955,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1726, <ItemSourcesModel>{
+        new ItemSourcesBase(1727, <ItemSourcesModel>{
             "item": "SnowB2",
             "displayName": "Mamooth Tusk",
             "sources": [
@@ -101939,7 +101977,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1727, <ItemSourcesModel>{
+        new ItemSourcesBase(1728, <ItemSourcesModel>{
             "item": "SnowB2a",
             "displayName": "Ice Age 3",
             "sources": [
@@ -101977,7 +102015,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1728, <ItemSourcesModel>{
+        new ItemSourcesBase(1729, <ItemSourcesModel>{
             "item": "SnowB3",
             "displayName": "Pen",
             "sources": [
@@ -101999,7 +102037,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1729, <ItemSourcesModel>{
+        new ItemSourcesBase(1730, <ItemSourcesModel>{
             "item": "SnowB4",
             "displayName": "Cracked Glass",
             "sources": [
@@ -102021,7 +102059,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1730, <ItemSourcesModel>{
+        new ItemSourcesBase(1731, <ItemSourcesModel>{
             "item": "SnowB5",
             "displayName": "Snow Ball",
             "sources": [
@@ -102043,7 +102081,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1731, <ItemSourcesModel>{
+        new ItemSourcesBase(1732, <ItemSourcesModel>{
             "item": "SnowC1",
             "displayName": "Sippy Straw",
             "sources": [
@@ -102065,7 +102103,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1732, <ItemSourcesModel>{
+        new ItemSourcesBase(1733, <ItemSourcesModel>{
             "item": "SnowC2",
             "displayName": "Cryosnake Skin",
             "sources": [
@@ -102087,7 +102125,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1733, <ItemSourcesModel>{
+        new ItemSourcesBase(1734, <ItemSourcesModel>{
             "item": "SnowC3",
             "displayName": "Audio Cord",
             "sources": [
@@ -102109,7 +102147,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1734, <ItemSourcesModel>{
+        new ItemSourcesBase(1735, <ItemSourcesModel>{
             "item": "SnowC4",
             "displayName": "Contact Lense",
             "sources": [
@@ -102131,7 +102169,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1735, <ItemSourcesModel>{
+        new ItemSourcesBase(1736, <ItemSourcesModel>{
             "item": "SnowC4a",
             "displayName": "Black Lense",
             "sources": [
@@ -102169,7 +102207,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1736, <ItemSourcesModel>{
+        new ItemSourcesBase(1737, <ItemSourcesModel>{
             "item": "SnowC5",
             "displayName": "Blood Bone",
             "sources": [
@@ -102191,7 +102229,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1737, <ItemSourcesModel>{
+        new ItemSourcesBase(1738, <ItemSourcesModel>{
             "item": "Soul1",
             "displayName": "Forest Soul",
             "sources": [
@@ -102245,7 +102283,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1738, <ItemSourcesModel>{
+        new ItemSourcesBase(1739, <ItemSourcesModel>{
             "item": "Soul2",
             "displayName": "Dune Soul",
             "sources": [
@@ -102299,7 +102337,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1739, <ItemSourcesModel>{
+        new ItemSourcesBase(1740, <ItemSourcesModel>{
             "item": "Soul3",
             "displayName": "Rooted Soul",
             "sources": [
@@ -102353,7 +102391,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1740, <ItemSourcesModel>{
+        new ItemSourcesBase(1741, <ItemSourcesModel>{
             "item": "Soul4",
             "displayName": "Frigid Soul",
             "sources": [
@@ -102407,7 +102445,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1741, <ItemSourcesModel>{
+        new ItemSourcesBase(1742, <ItemSourcesModel>{
             "item": "Soul5",
             "displayName": "Squishy Soul",
             "sources": [
@@ -102461,7 +102499,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1742, <ItemSourcesModel>{
+        new ItemSourcesBase(1743, <ItemSourcesModel>{
             "item": "Soul6",
             "displayName": "Oozie Soul",
             "sources": [
@@ -102515,7 +102553,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1743, <ItemSourcesModel>{
+        new ItemSourcesBase(1744, <ItemSourcesModel>{
             "item": "Soul7",
             "displayName": "Breezy Soul",
             "sources": [
@@ -102553,7 +102591,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1744, <ItemSourcesModel>{
+        new ItemSourcesBase(1745, <ItemSourcesModel>{
             "item": "Soul8",
             "displayName": "Deepsea Soul",
             "sources": [
@@ -102591,7 +102629,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1745, <ItemSourcesModel>{
+        new ItemSourcesBase(1746, <ItemSourcesModel>{
             "item": "Spelunking0",
             "displayName": "Chapter One 'The Fear Within'",
             "sources": [
@@ -102613,7 +102651,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1746, <ItemSourcesModel>{
+        new ItemSourcesBase(1747, <ItemSourcesModel>{
             "item": "Spelunking1",
             "displayName": "Chapter Two 'Decay Surrounds'",
             "sources": [
@@ -102635,7 +102673,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1747, <ItemSourcesModel>{
+        new ItemSourcesBase(1748, <ItemSourcesModel>{
             "item": "Spelunking2",
             "displayName": "Chapter Three 'This is Gospel'",
             "sources": [
@@ -102657,7 +102695,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1748, <ItemSourcesModel>{
+        new ItemSourcesBase(1749, <ItemSourcesModel>{
             "item": "Spelunking3",
             "displayName": "Chapter Four 'No Escape'",
             "sources": [
@@ -102679,7 +102717,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1749, <ItemSourcesModel>{
+        new ItemSourcesBase(1750, <ItemSourcesModel>{
             "item": "Spelunking4",
             "displayName": "Chapter Five 'Sunken Plunder'",
             "sources": [
@@ -102701,7 +102739,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1750, <ItemSourcesModel>{
+        new ItemSourcesBase(1751, <ItemSourcesModel>{
             "item": "Spelunking5",
             "displayName": "Chapter Six 'Kelp Primeval'",
             "sources": [
@@ -102723,7 +102761,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1751, <ItemSourcesModel>{
+        new ItemSourcesBase(1752, <ItemSourcesModel>{
             "item": "Spelunking6",
             "displayName": "Chapter Seven 'Burning Crusade'",
             "sources": [
@@ -102745,7 +102783,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1752, <ItemSourcesModel>{
+        new ItemSourcesBase(1753, <ItemSourcesModel>{
             "item": "SpiA1",
             "displayName": "Leafy Droplet",
             "sources": [
@@ -102783,7 +102821,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1753, <ItemSourcesModel>{
+        new ItemSourcesBase(1754, <ItemSourcesModel>{
             "item": "SpiA2",
             "displayName": "Rice Cake",
             "sources": [
@@ -102805,7 +102843,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1754, <ItemSourcesModel>{
+        new ItemSourcesBase(1755, <ItemSourcesModel>{
             "item": "SpiA2b",
             "displayName": "Stacked Rice Cake",
             "sources": [
@@ -102859,7 +102897,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1755, <ItemSourcesModel>{
+        new ItemSourcesBase(1756, <ItemSourcesModel>{
             "item": "SpiA3",
             "displayName": "Bamboo",
             "sources": [
@@ -102881,7 +102919,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1756, <ItemSourcesModel>{
+        new ItemSourcesBase(1757, <ItemSourcesModel>{
             "item": "SpiA4",
             "displayName": "Leafy Horn",
             "sources": [
@@ -102903,7 +102941,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1757, <ItemSourcesModel>{
+        new ItemSourcesBase(1758, <ItemSourcesModel>{
             "item": "SpiA5",
             "displayName": "Wooden Aortic Mass",
             "sources": [
@@ -102925,7 +102963,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1758, <ItemSourcesModel>{
+        new ItemSourcesBase(1759, <ItemSourcesModel>{
             "item": "SpiB1",
             "displayName": "Leafy Branch",
             "sources": [
@@ -102947,7 +102985,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1759, <ItemSourcesModel>{
+        new ItemSourcesBase(1760, <ItemSourcesModel>{
             "item": "SpiB2",
             "displayName": "Light Lantern",
             "sources": [
@@ -102969,7 +103007,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1760, <ItemSourcesModel>{
+        new ItemSourcesBase(1761, <ItemSourcesModel>{
             "item": "SpiB2b",
             "displayName": "Dark Lantern",
             "sources": [
@@ -102991,7 +103029,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1761, <ItemSourcesModel>{
+        new ItemSourcesBase(1762, <ItemSourcesModel>{
             "item": "SpiB3",
             "displayName": "Troll Flower",
             "sources": [
@@ -103013,7 +103051,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1762, <ItemSourcesModel>{
+        new ItemSourcesBase(1763, <ItemSourcesModel>{
             "item": "SpiB4",
             "displayName": "Chopped Leek",
             "sources": [
@@ -103035,7 +103073,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1763, <ItemSourcesModel>{
+        new ItemSourcesBase(1764, <ItemSourcesModel>{
             "item": "SpiC1",
             "displayName": "Shattered Ceramic",
             "sources": [
@@ -103057,7 +103095,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1764, <ItemSourcesModel>{
+        new ItemSourcesBase(1765, <ItemSourcesModel>{
             "item": "SpiC2",
             "displayName": "Eviscerated Chunk",
             "sources": [
@@ -103079,7 +103117,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1765, <ItemSourcesModel>{
+        new ItemSourcesBase(1766, <ItemSourcesModel>{
             "item": "SpiD1",
             "displayName": "Royal Yolk",
             "sources": [
@@ -103101,7 +103139,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1766, <ItemSourcesModel>{
+        new ItemSourcesBase(1767, <ItemSourcesModel>{
             "item": "SpiD2",
             "displayName": "Royal Fabric",
             "sources": [
@@ -103123,7 +103161,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1767, <ItemSourcesModel>{
+        new ItemSourcesBase(1768, <ItemSourcesModel>{
             "item": "SpiD3",
             "displayName": "Royal Headpiece",
             "sources": [
@@ -103177,7 +103215,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1768, <ItemSourcesModel>{
+        new ItemSourcesBase(1769, <ItemSourcesModel>{
             "item": "StampA10",
             "displayName": "Battleaxe Stamp",
             "sources": [
@@ -103199,7 +103237,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1769, <ItemSourcesModel>{
+        new ItemSourcesBase(1770, <ItemSourcesModel>{
             "item": "StampA11",
             "displayName": "Agile Stamp",
             "sources": [
@@ -103269,7 +103307,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1770, <ItemSourcesModel>{
+        new ItemSourcesBase(1771, <ItemSourcesModel>{
             "item": "StampA12",
             "displayName": "Vitality Stamp",
             "sources": [
@@ -103291,7 +103329,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1771, <ItemSourcesModel>{
+        new ItemSourcesBase(1772, <ItemSourcesModel>{
             "item": "StampA13",
             "displayName": "Book Stamp",
             "sources": [
@@ -103681,7 +103719,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1772, <ItemSourcesModel>{
+        new ItemSourcesBase(1773, <ItemSourcesModel>{
             "item": "StampA14",
             "displayName": "Manamoar Stamp",
             "sources": [
@@ -103703,7 +103741,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1773, <ItemSourcesModel>{
+        new ItemSourcesBase(1774, <ItemSourcesModel>{
             "item": "StampA15",
             "displayName": "Clover Stamp",
             "sources": [
@@ -103725,7 +103763,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1774, <ItemSourcesModel>{
+        new ItemSourcesBase(1775, <ItemSourcesModel>{
             "item": "StampA16",
             "displayName": "Scimitar Stamp",
             "sources": [
@@ -103747,7 +103785,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1775, <ItemSourcesModel>{
+        new ItemSourcesBase(1776, <ItemSourcesModel>{
             "item": "StampA17",
             "displayName": "Bullseye Stamp",
             "sources": [
@@ -103897,7 +103935,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1776, <ItemSourcesModel>{
+        new ItemSourcesBase(1777, <ItemSourcesModel>{
             "item": "StampA18",
             "displayName": "Feather Stamp",
             "sources": [
@@ -103919,7 +103957,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1777, <ItemSourcesModel>{
+        new ItemSourcesBase(1778, <ItemSourcesModel>{
             "item": "StampA19",
             "displayName": "Polearm Stamp",
             "sources": [
@@ -103941,7 +103979,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1778, <ItemSourcesModel>{
+        new ItemSourcesBase(1779, <ItemSourcesModel>{
             "item": "StampA20",
             "displayName": "Violence Stamp",
             "sources": [
@@ -104091,7 +104129,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1779, <ItemSourcesModel>{
+        new ItemSourcesBase(1780, <ItemSourcesModel>{
             "item": "StampA21",
             "displayName": "Buckler Stamp",
             "sources": [
@@ -104113,7 +104151,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1780, <ItemSourcesModel>{
+        new ItemSourcesBase(1781, <ItemSourcesModel>{
             "item": "StampA22",
             "displayName": "Hermes Stamp",
             "sources": [
@@ -104135,7 +104173,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1781, <ItemSourcesModel>{
+        new ItemSourcesBase(1782, <ItemSourcesModel>{
             "item": "StampA23",
             "displayName": "Sukka Foo",
             "sources": [
@@ -104157,7 +104195,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1782, <ItemSourcesModel>{
+        new ItemSourcesBase(1783, <ItemSourcesModel>{
             "item": "StampA24",
             "displayName": "Arcane Stamp",
             "sources": [
@@ -104179,7 +104217,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1783, <ItemSourcesModel>{
+        new ItemSourcesBase(1784, <ItemSourcesModel>{
             "item": "StampA25",
             "displayName": "Avast Yar Stamp",
             "sources": [
@@ -104201,7 +104239,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1784, <ItemSourcesModel>{
+        new ItemSourcesBase(1785, <ItemSourcesModel>{
             "item": "StampA26",
             "displayName": "Steve Sword",
             "sources": [
@@ -104223,7 +104261,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1785, <ItemSourcesModel>{
+        new ItemSourcesBase(1786, <ItemSourcesModel>{
             "item": "StampA27",
             "displayName": "Blover Stamp",
             "sources": [
@@ -104405,7 +104443,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1786, <ItemSourcesModel>{
+        new ItemSourcesBase(1787, <ItemSourcesModel>{
             "item": "StampA28",
             "displayName": "Stat Graph Stamp",
             "sources": [
@@ -104427,7 +104465,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1787, <ItemSourcesModel>{
+        new ItemSourcesBase(1788, <ItemSourcesModel>{
             "item": "StampA29",
             "displayName": "Gilded Axe Stamp",
             "sources": [
@@ -104449,7 +104487,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1788, <ItemSourcesModel>{
+        new ItemSourcesBase(1789, <ItemSourcesModel>{
             "item": "StampA3",
             "displayName": "Mana Stamp",
             "sources": [
@@ -104471,7 +104509,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1789, <ItemSourcesModel>{
+        new ItemSourcesBase(1790, <ItemSourcesModel>{
             "item": "StampA30",
             "displayName": "Diamond Axe Stamp",
             "sources": [
@@ -104493,7 +104531,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1790, <ItemSourcesModel>{
+        new ItemSourcesBase(1791, <ItemSourcesModel>{
             "item": "StampA31",
             "displayName": "Tripleshot Stamp",
             "sources": [
@@ -104643,7 +104681,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1791, <ItemSourcesModel>{
+        new ItemSourcesBase(1792, <ItemSourcesModel>{
             "item": "StampA32",
             "displayName": "Blackheart Stamp",
             "sources": [
@@ -104793,7 +104831,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1792, <ItemSourcesModel>{
+        new ItemSourcesBase(1793, <ItemSourcesModel>{
             "item": "StampA33",
             "displayName": "Maxo Slappo Stamp",
             "sources": [
@@ -104959,7 +104997,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1793, <ItemSourcesModel>{
+        new ItemSourcesBase(1794, <ItemSourcesModel>{
             "item": "StampA34",
             "displayName": "Sashe Sidestamp",
             "sources": [
@@ -104981,7 +105019,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1794, <ItemSourcesModel>{
+        new ItemSourcesBase(1795, <ItemSourcesModel>{
             "item": "StampA35",
             "displayName": "Intellectostampo",
             "sources": [
@@ -105147,7 +105185,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1795, <ItemSourcesModel>{
+        new ItemSourcesBase(1796, <ItemSourcesModel>{
             "item": "StampA36",
             "displayName": "Conjocharmo Stamp",
             "sources": [
@@ -105169,7 +105207,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1796, <ItemSourcesModel>{
+        new ItemSourcesBase(1797, <ItemSourcesModel>{
             "item": "StampA37",
             "displayName": "Dementia Sword Stamp",
             "sources": [
@@ -105191,7 +105229,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1797, <ItemSourcesModel>{
+        new ItemSourcesBase(1798, <ItemSourcesModel>{
             "item": "StampA38",
             "displayName": "Golden Sixes Stamp",
             "sources": [
@@ -105213,7 +105251,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1798, <ItemSourcesModel>{
+        new ItemSourcesBase(1799, <ItemSourcesModel>{
             "item": "StampA39",
             "displayName": "Stat Wallstreet Stamp",
             "sources": [
@@ -105235,7 +105273,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1799, <ItemSourcesModel>{
+        new ItemSourcesBase(1800, <ItemSourcesModel>{
             "item": "StampA4",
             "displayName": "Tomahawk Stamp",
             "sources": [
@@ -105257,7 +105295,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1800, <ItemSourcesModel>{
+        new ItemSourcesBase(1801, <ItemSourcesModel>{
             "item": "StampA40",
             "displayName": "Void Sword Stamp",
             "sources": [
@@ -105279,7 +105317,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1801, <ItemSourcesModel>{
+        new ItemSourcesBase(1802, <ItemSourcesModel>{
             "item": "StampA41",
             "displayName": "Void Axe Stamp",
             "sources": [
@@ -105301,7 +105339,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1802, <ItemSourcesModel>{
+        new ItemSourcesBase(1803, <ItemSourcesModel>{
             "item": "StampA42",
             "displayName": "Captalist Stats Stamp",
             "sources": [
@@ -105371,7 +105409,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1803, <ItemSourcesModel>{
+        new ItemSourcesBase(1804, <ItemSourcesModel>{
             "item": "StampA44",
             "displayName": "Gud EXP Stamp",
             "sources": [
@@ -105393,7 +105431,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1804, <ItemSourcesModel>{
+        new ItemSourcesBase(1805, <ItemSourcesModel>{
             "item": "StampA5",
             "displayName": "Target Stamp",
             "sources": [
@@ -105415,7 +105453,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1805, <ItemSourcesModel>{
+        new ItemSourcesBase(1806, <ItemSourcesModel>{
             "item": "StampA6",
             "displayName": "Shield Stamp",
             "sources": [
@@ -105437,7 +105475,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1806, <ItemSourcesModel>{
+        new ItemSourcesBase(1807, <ItemSourcesModel>{
             "item": "StampA7",
             "displayName": "Longsword Stamp",
             "sources": [
@@ -105459,7 +105497,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1807, <ItemSourcesModel>{
+        new ItemSourcesBase(1808, <ItemSourcesModel>{
             "item": "StampA8",
             "displayName": "Kapow Stamp",
             "sources": [
@@ -105481,7 +105519,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1808, <ItemSourcesModel>{
+        new ItemSourcesBase(1809, <ItemSourcesModel>{
             "item": "StampA9",
             "displayName": "Fist Stamp",
             "sources": [
@@ -105503,7 +105541,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1809, <ItemSourcesModel>{
+        new ItemSourcesBase(1810, <ItemSourcesModel>{
             "item": "StampB10",
             "displayName": "Cool Diggy Tool Stamp",
             "sources": [
@@ -105525,7 +105563,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1810, <ItemSourcesModel>{
+        new ItemSourcesBase(1811, <ItemSourcesModel>{
             "item": "StampB11",
             "displayName": "High IQ Lumber Stamp",
             "sources": [
@@ -105915,7 +105953,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1811, <ItemSourcesModel>{
+        new ItemSourcesBase(1812, <ItemSourcesModel>{
             "item": "StampB12",
             "displayName": "Swag Swingy Tool Stamp",
             "sources": [
@@ -105937,7 +105975,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1812, <ItemSourcesModel>{
+        new ItemSourcesBase(1813, <ItemSourcesModel>{
             "item": "StampB13",
             "displayName": "Alch Go Brrr Stamp",
             "sources": [
@@ -105975,7 +106013,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1813, <ItemSourcesModel>{
+        new ItemSourcesBase(1814, <ItemSourcesModel>{
             "item": "StampB14",
             "displayName": "Brainstew Stamps",
             "sources": [
@@ -105997,7 +106035,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1814, <ItemSourcesModel>{
+        new ItemSourcesBase(1815, <ItemSourcesModel>{
             "item": "StampB15",
             "displayName": "Drippy Drop Stamp",
             "sources": [
@@ -106115,7 +106153,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1815, <ItemSourcesModel>{
+        new ItemSourcesBase(1816, <ItemSourcesModel>{
             "item": "StampB16",
             "displayName": "Droplots Stamp",
             "sources": [
@@ -106265,7 +106303,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1816, <ItemSourcesModel>{
+        new ItemSourcesBase(1817, <ItemSourcesModel>{
             "item": "StampB17",
             "displayName": "Fishing Rod Stamp",
             "sources": [
@@ -106287,7 +106325,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1817, <ItemSourcesModel>{
+        new ItemSourcesBase(1818, <ItemSourcesModel>{
             "item": "StampB18",
             "displayName": "Fishhead Stamp",
             "sources": [
@@ -106309,7 +106347,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1818, <ItemSourcesModel>{
+        new ItemSourcesBase(1819, <ItemSourcesModel>{
             "item": "StampB19",
             "displayName": "Catch Net Stamp",
             "sources": [
@@ -106331,7 +106369,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1819, <ItemSourcesModel>{
+        new ItemSourcesBase(1820, <ItemSourcesModel>{
             "item": "StampB20",
             "displayName": "Fly Intel Stamp",
             "sources": [
@@ -106353,7 +106391,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1820, <ItemSourcesModel>{
+        new ItemSourcesBase(1821, <ItemSourcesModel>{
             "item": "StampB21",
             "displayName": "Bag o Heads Stamp",
             "sources": [
@@ -106423,7 +106461,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1821, <ItemSourcesModel>{
+        new ItemSourcesBase(1822, <ItemSourcesModel>{
             "item": "StampB22",
             "displayName": "Holy Mackerel Stamp",
             "sources": [
@@ -106445,7 +106483,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1822, <ItemSourcesModel>{
+        new ItemSourcesBase(1823, <ItemSourcesModel>{
             "item": "StampB23",
             "displayName": "Bugsack Stamp",
             "sources": [
@@ -106755,7 +106793,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1823, <ItemSourcesModel>{
+        new ItemSourcesBase(1824, <ItemSourcesModel>{
             "item": "StampB24",
             "displayName": "Buzz Buzz Stamp",
             "sources": [
@@ -106905,7 +106943,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1824, <ItemSourcesModel>{
+        new ItemSourcesBase(1825, <ItemSourcesModel>{
             "item": "StampB25",
             "displayName": "Hidey Box Stamp",
             "sources": [
@@ -106959,7 +106997,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1825, <ItemSourcesModel>{
+        new ItemSourcesBase(1826, <ItemSourcesModel>{
             "item": "StampB26",
             "displayName": "Purp Froge Stamp",
             "sources": [
@@ -106981,7 +107019,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1826, <ItemSourcesModel>{
+        new ItemSourcesBase(1827, <ItemSourcesModel>{
             "item": "StampB27",
             "displayName": "Spikemouth Stamp",
             "sources": [
@@ -107035,7 +107073,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1827, <ItemSourcesModel>{
+        new ItemSourcesBase(1828, <ItemSourcesModel>{
             "item": "StampB3",
             "displayName": "Anvil Zoomer Stamp",
             "sources": [
@@ -107201,7 +107239,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1828, <ItemSourcesModel>{
+        new ItemSourcesBase(1829, <ItemSourcesModel>{
             "item": "StampB30",
             "displayName": "Stample Stamp",
             "sources": [
@@ -107319,7 +107357,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1829, <ItemSourcesModel>{
+        new ItemSourcesBase(1830, <ItemSourcesModel>{
             "item": "StampB31",
             "displayName": "Saw Stamp",
             "sources": [
@@ -107853,7 +107891,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1830, <ItemSourcesModel>{
+        new ItemSourcesBase(1831, <ItemSourcesModel>{
             "item": "StampB32",
             "displayName": "Amplestample Stamp",
             "sources": [
@@ -107875,7 +107913,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1831, <ItemSourcesModel>{
+        new ItemSourcesBase(1832, <ItemSourcesModel>{
             "item": "StampB34",
             "displayName": "Flowin Stamp",
             "sources": [
@@ -108057,7 +108095,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1832, <ItemSourcesModel>{
+        new ItemSourcesBase(1833, <ItemSourcesModel>{
             "item": "StampB36",
             "displayName": "Banked Pts Stamp",
             "sources": [
@@ -108175,7 +108213,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1833, <ItemSourcesModel>{
+        new ItemSourcesBase(1834, <ItemSourcesModel>{
             "item": "StampB37",
             "displayName": "Cooked Meal Stamp",
             "sources": [
@@ -108197,7 +108235,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1834, <ItemSourcesModel>{
+        new ItemSourcesBase(1835, <ItemSourcesModel>{
             "item": "StampB38",
             "displayName": "Spice Stamp",
             "sources": [
@@ -108219,7 +108257,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1835, <ItemSourcesModel>{
+        new ItemSourcesBase(1836, <ItemSourcesModel>{
             "item": "StampB39",
             "displayName": "Ladle Stamp",
             "sources": [
@@ -108241,7 +108279,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1836, <ItemSourcesModel>{
+        new ItemSourcesBase(1837, <ItemSourcesModel>{
             "item": "StampB4",
             "displayName": "Lil' Mining Baggy Stamp",
             "sources": [
@@ -108263,7 +108301,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1837, <ItemSourcesModel>{
+        new ItemSourcesBase(1838, <ItemSourcesModel>{
             "item": "StampB40",
             "displayName": "Nest Eggs Stamp",
             "sources": [
@@ -108285,7 +108323,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1838, <ItemSourcesModel>{
+        new ItemSourcesBase(1839, <ItemSourcesModel>{
             "item": "StampB41",
             "displayName": "Egg Stamp",
             "sources": [
@@ -108307,7 +108345,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1839, <ItemSourcesModel>{
+        new ItemSourcesBase(1840, <ItemSourcesModel>{
             "item": "StampB42",
             "displayName": "Lab Tube Stamp",
             "sources": [
@@ -108329,7 +108367,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1840, <ItemSourcesModel>{
+        new ItemSourcesBase(1841, <ItemSourcesModel>{
             "item": "StampB43",
             "displayName": "Sailboat Stamp",
             "sources": [
@@ -108351,7 +108389,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1841, <ItemSourcesModel>{
+        new ItemSourcesBase(1842, <ItemSourcesModel>{
             "item": "StampB44",
             "displayName": "Gamejoy Stamp",
             "sources": [
@@ -108373,7 +108411,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1842, <ItemSourcesModel>{
+        new ItemSourcesBase(1843, <ItemSourcesModel>{
             "item": "StampB45",
             "displayName": "Divine Stamp",
             "sources": [
@@ -108395,7 +108433,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1843, <ItemSourcesModel>{
+        new ItemSourcesBase(1844, <ItemSourcesModel>{
             "item": "StampB46",
             "displayName": "Multitool Stamp",
             "sources": [
@@ -108417,7 +108455,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1844, <ItemSourcesModel>{
+        new ItemSourcesBase(1845, <ItemSourcesModel>{
             "item": "StampB47",
             "displayName": "Skelefish Stamp",
             "sources": [
@@ -108439,7 +108477,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1845, <ItemSourcesModel>{
+        new ItemSourcesBase(1846, <ItemSourcesModel>{
             "item": "StampB48",
             "displayName": "Crop Evo Stamp",
             "sources": [
@@ -108461,7 +108499,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1846, <ItemSourcesModel>{
+        new ItemSourcesBase(1847, <ItemSourcesModel>{
             "item": "StampB49",
             "displayName": "Sneaky Peeky Stamp",
             "sources": [
@@ -108563,7 +108601,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1847, <ItemSourcesModel>{
+        new ItemSourcesBase(1848, <ItemSourcesModel>{
             "item": "StampB5",
             "displayName": "Twin Ores Stamp",
             "sources": [
@@ -108585,7 +108623,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1848, <ItemSourcesModel>{
+        new ItemSourcesBase(1849, <ItemSourcesModel>{
             "item": "StampB50",
             "displayName": "Jade Mint Stamp",
             "sources": [
@@ -108735,7 +108773,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1849, <ItemSourcesModel>{
+        new ItemSourcesBase(1850, <ItemSourcesModel>{
             "item": "StampB51",
             "displayName": "Summoner Stone Stamp",
             "sources": [
@@ -108757,7 +108795,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1850, <ItemSourcesModel>{
+        new ItemSourcesBase(1851, <ItemSourcesModel>{
             "item": "StampB52",
             "displayName": "White Essence Stamp",
             "sources": [
@@ -108907,7 +108945,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1851, <ItemSourcesModel>{
+        new ItemSourcesBase(1852, <ItemSourcesModel>{
             "item": "StampB53",
             "displayName": "Triad Essence Stamp",
             "sources": [
@@ -108929,7 +108967,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1852, <ItemSourcesModel>{
+        new ItemSourcesBase(1853, <ItemSourcesModel>{
             "item": "StampB54",
             "displayName": "Dark Triad Essence Stamp",
             "sources": [
@@ -109015,7 +109053,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1853, <ItemSourcesModel>{
+        new ItemSourcesBase(1854, <ItemSourcesModel>{
             "item": "StampB55",
             "displayName": "Amber Stamp",
             "sources": [
@@ -109037,7 +109075,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1854, <ItemSourcesModel>{
+        new ItemSourcesBase(1855, <ItemSourcesModel>{
             "item": "StampB56",
             "displayName": "Little Rock Stamp",
             "sources": [
@@ -109059,7 +109097,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1855, <ItemSourcesModel>{
+        new ItemSourcesBase(1856, <ItemSourcesModel>{
             "item": "StampB57",
             "displayName": "Hardhat Stamp",
             "sources": [
@@ -109081,7 +109119,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1856, <ItemSourcesModel>{
+        new ItemSourcesBase(1857, <ItemSourcesModel>{
             "item": "StampB6",
             "displayName": "Choppin' Bag Stamp",
             "sources": [
@@ -109103,7 +109141,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1857, <ItemSourcesModel>{
+        new ItemSourcesBase(1858, <ItemSourcesModel>{
             "item": "StampB7",
             "displayName": "Duplogs Stamp",
             "sources": [
@@ -109125,7 +109163,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1858, <ItemSourcesModel>{
+        new ItemSourcesBase(1859, <ItemSourcesModel>{
             "item": "StampB8",
             "displayName": "Matty Bag Stamp",
             "sources": [
@@ -109147,7 +109185,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1859, <ItemSourcesModel>{
+        new ItemSourcesBase(1860, <ItemSourcesModel>{
             "item": "StampB9",
             "displayName": "Smart Dirt Stamp",
             "sources": [
@@ -109265,7 +109303,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1860, <ItemSourcesModel>{
+        new ItemSourcesBase(1861, <ItemSourcesModel>{
             "item": "StampC1",
             "displayName": "Questin Stamp",
             "sources": [
@@ -109287,7 +109325,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1861, <ItemSourcesModel>{
+        new ItemSourcesBase(1862, <ItemSourcesModel>{
             "item": "StampC10",
             "displayName": "Forge Stamp",
             "sources": [
@@ -109309,7 +109347,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1862, <ItemSourcesModel>{
+        new ItemSourcesBase(1863, <ItemSourcesModel>{
             "item": "StampC11",
             "displayName": "Vendor Stamp",
             "sources": [
@@ -109331,7 +109369,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1863, <ItemSourcesModel>{
+        new ItemSourcesBase(1864, <ItemSourcesModel>{
             "item": "StampC12",
             "displayName": "Sigil Stamp",
             "sources": [
@@ -109353,7 +109391,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1864, <ItemSourcesModel>{
+        new ItemSourcesBase(1865, <ItemSourcesModel>{
             "item": "StampC14",
             "displayName": "Talent II Stamp",
             "sources": [
@@ -109375,7 +109413,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1865, <ItemSourcesModel>{
+        new ItemSourcesBase(1866, <ItemSourcesModel>{
             "item": "StampC15",
             "displayName": "Talent III Stamp",
             "sources": [
@@ -109397,7 +109435,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1866, <ItemSourcesModel>{
+        new ItemSourcesBase(1867, <ItemSourcesModel>{
             "item": "StampC16",
             "displayName": "Talent IV Stamp",
             "sources": [
@@ -109419,7 +109457,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1867, <ItemSourcesModel>{
+        new ItemSourcesBase(1868, <ItemSourcesModel>{
             "item": "StampC18",
             "displayName": "Talent S Stamp",
             "sources": [
@@ -109441,7 +109479,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1868, <ItemSourcesModel>{
+        new ItemSourcesBase(1869, <ItemSourcesModel>{
             "item": "StampC19",
             "displayName": "Multikill Stamp",
             "sources": [
@@ -109591,7 +109629,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1869, <ItemSourcesModel>{
+        new ItemSourcesBase(1870, <ItemSourcesModel>{
             "item": "StampC2",
             "displayName": "Mason Jar Stamp",
             "sources": [
@@ -109613,7 +109651,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1870, <ItemSourcesModel>{
+        new ItemSourcesBase(1871, <ItemSourcesModel>{
             "item": "StampC20",
             "displayName": "Biblio Stamp",
             "sources": [
@@ -109635,7 +109673,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1871, <ItemSourcesModel>{
+        new ItemSourcesBase(1872, <ItemSourcesModel>{
             "item": "StampC21",
             "displayName": "DNA Stamp",
             "sources": [
@@ -109657,7 +109695,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1872, <ItemSourcesModel>{
+        new ItemSourcesBase(1873, <ItemSourcesModel>{
             "item": "StampC22",
             "displayName": "Refinery Stamp",
             "sources": [
@@ -109679,7 +109717,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1873, <ItemSourcesModel>{
+        new ItemSourcesBase(1874, <ItemSourcesModel>{
             "item": "StampC23",
             "displayName": "Atomic Stamp",
             "sources": [
@@ -110133,7 +110171,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1874, <ItemSourcesModel>{
+        new ItemSourcesBase(1875, <ItemSourcesModel>{
             "item": "StampC24",
             "displayName": "Cavern Resource Stamp",
             "sources": [
@@ -110155,7 +110193,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1875, <ItemSourcesModel>{
+        new ItemSourcesBase(1876, <ItemSourcesModel>{
             "item": "StampC25",
             "displayName": "Study Hall Stamp",
             "sources": [
@@ -110177,7 +110215,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1876, <ItemSourcesModel>{
+        new ItemSourcesBase(1877, <ItemSourcesModel>{
             "item": "StampC26",
             "displayName": "Kruker Stamp",
             "sources": [
@@ -110199,7 +110237,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1877, <ItemSourcesModel>{
+        new ItemSourcesBase(1878, <ItemSourcesModel>{
             "item": "StampC27",
             "displayName": "Corale Stamp",
             "sources": [
@@ -110221,7 +110259,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1878, <ItemSourcesModel>{
+        new ItemSourcesBase(1879, <ItemSourcesModel>{
             "item": "StampC3",
             "displayName": "Crystallin",
             "sources": [
@@ -110339,7 +110377,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1879, <ItemSourcesModel>{
+        new ItemSourcesBase(1880, <ItemSourcesModel>{
             "item": "StampC4",
             "displayName": "Arcade Ball Stamp",
             "sources": [
@@ -110361,7 +110399,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1880, <ItemSourcesModel>{
+        new ItemSourcesBase(1881, <ItemSourcesModel>{
             "item": "StampC5",
             "displayName": "Gold Ball Stamp",
             "sources": [
@@ -110383,7 +110421,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1881, <ItemSourcesModel>{
+        new ItemSourcesBase(1882, <ItemSourcesModel>{
             "item": "StampC6",
             "displayName": "Potion Stamp",
             "sources": [
@@ -110405,7 +110443,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1882, <ItemSourcesModel>{
+        new ItemSourcesBase(1883, <ItemSourcesModel>{
             "item": "StampC7",
             "displayName": "Golden Apple Stamp",
             "sources": [
@@ -110427,7 +110465,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1883, <ItemSourcesModel>{
+        new ItemSourcesBase(1884, <ItemSourcesModel>{
             "item": "StampC8",
             "displayName": "Ball Timer Stamp",
             "sources": [
@@ -110449,7 +110487,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1884, <ItemSourcesModel>{
+        new ItemSourcesBase(1885, <ItemSourcesModel>{
             "item": "StampC9",
             "displayName": "Card Stamp",
             "sources": [
@@ -110471,7 +110509,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1885, <ItemSourcesModel>{
+        new ItemSourcesBase(1886, <ItemSourcesModel>{
             "item": "Starfire",
             "displayName": "Starfire Ore",
             "sources": [
@@ -110525,7 +110563,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1886, <ItemSourcesModel>{
+        new ItemSourcesBase(1887, <ItemSourcesModel>{
             "item": "StarfireBar",
             "displayName": "Starfire Bar",
             "sources": [
@@ -110547,7 +110585,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1887, <ItemSourcesModel>{
+        new ItemSourcesBase(1888, <ItemSourcesModel>{
             "item": "StoneA1",
             "displayName": "Armor Upgrade Stone I",
             "sources": [
@@ -111065,7 +111103,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1888, <ItemSourcesModel>{
+        new ItemSourcesBase(1889, <ItemSourcesModel>{
             "item": "StoneA1b",
             "displayName": "Armor Upgrade Stone G",
             "sources": [
@@ -111103,7 +111141,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1889, <ItemSourcesModel>{
+        new ItemSourcesBase(1890, <ItemSourcesModel>{
             "item": "StoneA2",
             "displayName": "Armor Upgrade Stone II",
             "sources": [
@@ -111301,7 +111339,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1890, <ItemSourcesModel>{
+        new ItemSourcesBase(1891, <ItemSourcesModel>{
             "item": "StoneA2b",
             "displayName": "Armor Upgrade Stone B",
             "sources": [
@@ -111451,7 +111489,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1891, <ItemSourcesModel>{
+        new ItemSourcesBase(1892, <ItemSourcesModel>{
             "item": "StoneA3",
             "displayName": "Armor Upgrade Stone III",
             "sources": [
@@ -111537,7 +111575,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1892, <ItemSourcesModel>{
+        new ItemSourcesBase(1893, <ItemSourcesModel>{
             "item": "StoneA3b",
             "displayName": "Armor Upgrade Stone C",
             "sources": [
@@ -111655,7 +111693,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1893, <ItemSourcesModel>{
+        new ItemSourcesBase(1894, <ItemSourcesModel>{
             "item": "StoneA4",
             "displayName": "Armor Upgrade Stone IV",
             "sources": [
@@ -111725,7 +111763,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1894, <ItemSourcesModel>{
+        new ItemSourcesBase(1895, <ItemSourcesModel>{
             "item": "StoneA5",
             "displayName": "Armor Upgrade Stone V",
             "sources": [
@@ -111779,7 +111817,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1895, <ItemSourcesModel>{
+        new ItemSourcesBase(1896, <ItemSourcesModel>{
             "item": "StoneA6",
             "displayName": "Armor Upgrade Stone SK",
             "sources": [
@@ -111801,7 +111839,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1896, <ItemSourcesModel>{
+        new ItemSourcesBase(1897, <ItemSourcesModel>{
             "item": "StoneA7",
             "displayName": "Armor Upgrade Stone VI",
             "sources": [
@@ -111855,7 +111893,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1897, <ItemSourcesModel>{
+        new ItemSourcesBase(1898, <ItemSourcesModel>{
             "item": "StoneA8",
             "displayName": "Armor Upgrade Stone VII",
             "sources": [
@@ -111877,7 +111915,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1898, <ItemSourcesModel>{
+        new ItemSourcesBase(1899, <ItemSourcesModel>{
             "item": "StoneAe",
             "displayName": "Easter Armor Stone",
             "sources": [
@@ -111965,7 +112003,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1899, <ItemSourcesModel>{
+        new ItemSourcesBase(1900, <ItemSourcesModel>{
             "item": "StoneAeB",
             "displayName": "Summer Armor Stone",
             "sources": [
@@ -112043,7 +112081,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1900, <ItemSourcesModel>{
+        new ItemSourcesBase(1901, <ItemSourcesModel>{
             "item": "StoneHelm1",
             "displayName": "Helmet Upgrade Stone I",
             "sources": [
@@ -112145,7 +112183,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1901, <ItemSourcesModel>{
+        new ItemSourcesBase(1902, <ItemSourcesModel>{
             "item": "StoneHelm1b",
             "displayName": "Giftmas Helmet Upgrade Stone",
             "sources": [
@@ -112187,7 +112225,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1902, <ItemSourcesModel>{
+        new ItemSourcesBase(1903, <ItemSourcesModel>{
             "item": "StoneHelm6",
             "displayName": "Warped Helmet Upgrade Stone",
             "sources": [
@@ -112289,7 +112327,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1903, <ItemSourcesModel>{
+        new ItemSourcesBase(1904, <ItemSourcesModel>{
             "item": "StoneHelm7",
             "displayName": "Helmet Upgrade Stone SK",
             "sources": [
@@ -112311,7 +112349,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1904, <ItemSourcesModel>{
+        new ItemSourcesBase(1905, <ItemSourcesModel>{
             "item": "StonePremAGI",
             "displayName": "Premium AGI Stone",
             "sources": [
@@ -112349,7 +112387,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1905, <ItemSourcesModel>{
+        new ItemSourcesBase(1906, <ItemSourcesModel>{
             "item": "StonePremLUK",
             "displayName": "Premium LUK Stone",
             "sources": [
@@ -112403,7 +112441,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1906, <ItemSourcesModel>{
+        new ItemSourcesBase(1907, <ItemSourcesModel>{
             "item": "StonePremRestore",
             "displayName": "Premium Stone Refunder",
             "sources": [
@@ -112425,7 +112463,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1907, <ItemSourcesModel>{
+        new ItemSourcesBase(1908, <ItemSourcesModel>{
             "item": "StonePremSTR",
             "displayName": "Premium STR Stone",
             "sources": [
@@ -112463,7 +112501,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1908, <ItemSourcesModel>{
+        new ItemSourcesBase(1909, <ItemSourcesModel>{
             "item": "StonePremStatswap",
             "displayName": "Premium Bonus Swapper",
             "sources": [
@@ -112485,7 +112523,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1909, <ItemSourcesModel>{
+        new ItemSourcesBase(1910, <ItemSourcesModel>{
             "item": "StonePremWIS",
             "displayName": "Premium WIS Stone",
             "sources": [
@@ -112523,7 +112561,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1910, <ItemSourcesModel>{
+        new ItemSourcesBase(1911, <ItemSourcesModel>{
             "item": "StoneT1",
             "displayName": "Tool Upgrade Stone I",
             "sources": [
@@ -113185,7 +113223,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1911, <ItemSourcesModel>{
+        new ItemSourcesBase(1912, <ItemSourcesModel>{
             "item": "StoneT1e",
             "displayName": "Giftmas Tool Upgrade Stone",
             "sources": [
@@ -113227,7 +113265,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1912, <ItemSourcesModel>{
+        new ItemSourcesBase(1913, <ItemSourcesModel>{
             "item": "StoneT1eb",
             "displayName": "Summer Tool Upgrade Stone",
             "sources": [
@@ -113304,7 +113342,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1913, <ItemSourcesModel>{
+        new ItemSourcesBase(1914, <ItemSourcesModel>{
             "item": "StoneT2",
             "displayName": "Tool Upgrade Stone II",
             "sources": [
@@ -113694,7 +113732,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1914, <ItemSourcesModel>{
+        new ItemSourcesBase(1915, <ItemSourcesModel>{
             "item": "StoneT3",
             "displayName": "Tool Upgrade Stone III",
             "sources": [
@@ -113748,7 +113786,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1915, <ItemSourcesModel>{
+        new ItemSourcesBase(1916, <ItemSourcesModel>{
             "item": "StoneT4",
             "displayName": "Tool Upgrade Stone IV",
             "sources": [
@@ -113786,7 +113824,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1916, <ItemSourcesModel>{
+        new ItemSourcesBase(1917, <ItemSourcesModel>{
             "item": "StoneT5",
             "displayName": "Tool Upgrade Stone V",
             "sources": [
@@ -113808,7 +113846,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1917, <ItemSourcesModel>{
+        new ItemSourcesBase(1918, <ItemSourcesModel>{
             "item": "StoneT6",
             "displayName": "Tool Upgrade Stone SK",
             "sources": [
@@ -113830,7 +113868,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1918, <ItemSourcesModel>{
+        new ItemSourcesBase(1919, <ItemSourcesModel>{
             "item": "StoneT7",
             "displayName": "Tool Upgrade Stone VI",
             "sources": [
@@ -113852,7 +113890,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1919, <ItemSourcesModel>{
+        new ItemSourcesBase(1920, <ItemSourcesModel>{
             "item": "StoneT8",
             "displayName": "Tool Upgrade Stone VII",
             "sources": [
@@ -113874,7 +113912,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1920, <ItemSourcesModel>{
+        new ItemSourcesBase(1921, <ItemSourcesModel>{
             "item": "StoneTe",
             "displayName": "Easter Tool Upgrade Stone",
             "sources": [
@@ -113962,7 +114000,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1921, <ItemSourcesModel>{
+        new ItemSourcesBase(1922, <ItemSourcesModel>{
             "item": "StoneW1",
             "displayName": "Weapon Upgrade Stone I",
             "sources": [
@@ -114192,7 +114230,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1922, <ItemSourcesModel>{
+        new ItemSourcesBase(1923, <ItemSourcesModel>{
             "item": "StoneW2",
             "displayName": "Weapon Upgrade Stone II",
             "sources": [
@@ -114374,7 +114412,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1923, <ItemSourcesModel>{
+        new ItemSourcesBase(1924, <ItemSourcesModel>{
             "item": "StoneW3",
             "displayName": "Weapon Upgrade Stone III",
             "sources": [
@@ -114492,7 +114530,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1924, <ItemSourcesModel>{
+        new ItemSourcesBase(1925, <ItemSourcesModel>{
             "item": "StoneW3b",
             "displayName": "Weapon Upgrade Stone C",
             "sources": [
@@ -114514,7 +114552,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1925, <ItemSourcesModel>{
+        new ItemSourcesBase(1926, <ItemSourcesModel>{
             "item": "StoneW4",
             "displayName": "Weapon Upgrade Stone IV",
             "sources": [
@@ -114584,7 +114622,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1926, <ItemSourcesModel>{
+        new ItemSourcesBase(1927, <ItemSourcesModel>{
             "item": "StoneW5",
             "displayName": "Weapon Upgrade Stone V",
             "sources": [
@@ -114638,7 +114676,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1927, <ItemSourcesModel>{
+        new ItemSourcesBase(1928, <ItemSourcesModel>{
             "item": "StoneW6",
             "displayName": "Warped Weapon Upgrade Stone",
             "sources": [
@@ -114708,7 +114746,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1928, <ItemSourcesModel>{
+        new ItemSourcesBase(1929, <ItemSourcesModel>{
             "item": "StoneW7",
             "displayName": "Weapon Upgrade Stone SK",
             "sources": [
@@ -114730,7 +114768,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1929, <ItemSourcesModel>{
+        new ItemSourcesBase(1930, <ItemSourcesModel>{
             "item": "StoneW8",
             "displayName": "Weapon Upgrade Stone VI",
             "sources": [
@@ -114784,7 +114822,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1930, <ItemSourcesModel>{
+        new ItemSourcesBase(1931, <ItemSourcesModel>{
             "item": "StoneW9",
             "displayName": "Weapon Upgrade Stone VII",
             "sources": [
@@ -114806,7 +114844,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1931, <ItemSourcesModel>{
+        new ItemSourcesBase(1932, <ItemSourcesModel>{
             "item": "StoneWe",
             "displayName": "Easter Weapon Stone",
             "sources": [
@@ -114894,7 +114932,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1932, <ItemSourcesModel>{
+        new ItemSourcesBase(1933, <ItemSourcesModel>{
             "item": "StoneWeb",
             "displayName": "Summer Weapon Stone",
             "sources": [
@@ -114971,7 +115009,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1933, <ItemSourcesModel>{
+        new ItemSourcesBase(1934, <ItemSourcesModel>{
             "item": "StoneZ1",
             "displayName": "Mystery Upgrade Stone I",
             "sources": [
@@ -117041,7 +117079,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1934, <ItemSourcesModel>{
+        new ItemSourcesBase(1935, <ItemSourcesModel>{
             "item": "StoneZ2",
             "displayName": "Mystery Upgrade Stone II",
             "sources": [
@@ -118247,7 +118285,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1935, <ItemSourcesModel>{
+        new ItemSourcesBase(1936, <ItemSourcesModel>{
             "item": "StoneZ3",
             "displayName": "Mystery Upgrade Stone III",
             "sources": [
@@ -118717,7 +118755,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1936, <ItemSourcesModel>{
+        new ItemSourcesBase(1937, <ItemSourcesModel>{
             "item": "StoneZ4",
             "displayName": "Mystery Upgrade Stone IV",
             "sources": [
@@ -119189,7 +119227,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1937, <ItemSourcesModel>{
+        new ItemSourcesBase(1938, <ItemSourcesModel>{
             "item": "StumpTree",
             "displayName": "Veiny Logs",
             "sources": [
@@ -119227,7 +119265,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1938, <ItemSourcesModel>{
+        new ItemSourcesBase(1939, <ItemSourcesModel>{
             "item": "Tach0",
             "displayName": "Singulon",
             "sources": [
@@ -119249,7 +119287,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1939, <ItemSourcesModel>{
+        new ItemSourcesBase(1940, <ItemSourcesModel>{
             "item": "Tach1",
             "displayName": "Doubulon",
             "sources": [
@@ -119271,7 +119309,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1940, <ItemSourcesModel>{
+        new ItemSourcesBase(1941, <ItemSourcesModel>{
             "item": "Tach2",
             "displayName": "Verdon",
             "sources": [
@@ -119293,7 +119331,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1941, <ItemSourcesModel>{
+        new ItemSourcesBase(1942, <ItemSourcesModel>{
             "item": "Tach3",
             "displayName": "Bludon",
             "sources": [
@@ -119315,7 +119353,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1942, <ItemSourcesModel>{
+        new ItemSourcesBase(1943, <ItemSourcesModel>{
             "item": "Tach4",
             "displayName": "Massivon",
             "sources": [
@@ -119337,7 +119375,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1943, <ItemSourcesModel>{
+        new ItemSourcesBase(1944, <ItemSourcesModel>{
             "item": "Tach5",
             "displayName": "Aurion",
             "sources": [
@@ -119359,7 +119397,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1944, <ItemSourcesModel>{
+        new ItemSourcesBase(1945, <ItemSourcesModel>{
             "item": "TalentBook1",
             "displayName": "Special Talent Book",
             "sources": [
@@ -119557,7 +119595,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1945, <ItemSourcesModel>{
+        new ItemSourcesBase(1946, <ItemSourcesModel>{
             "item": "TalentPoint1",
             "displayName": "Talent Point Tab 1",
             "sources": [
@@ -119579,7 +119617,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1946, <ItemSourcesModel>{
+        new ItemSourcesBase(1947, <ItemSourcesModel>{
             "item": "TalentPoint2",
             "displayName": "Talent Point Tab 2",
             "sources": [
@@ -119633,7 +119671,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1947, <ItemSourcesModel>{
+        new ItemSourcesBase(1948, <ItemSourcesModel>{
             "item": "TalentPoint3",
             "displayName": "Talent Point Tab 3",
             "sources": [
@@ -119687,7 +119725,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1948, <ItemSourcesModel>{
+        new ItemSourcesBase(1949, <ItemSourcesModel>{
             "item": "TalentPoint4",
             "displayName": "Talent Point Tab 4",
             "sources": [
@@ -119725,7 +119763,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1949, <ItemSourcesModel>{
+        new ItemSourcesBase(1950, <ItemSourcesModel>{
             "item": "TalentPoint5",
             "displayName": "Talent Point Tab 5",
             "sources": [
@@ -119747,7 +119785,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1950, <ItemSourcesModel>{
+        new ItemSourcesBase(1951, <ItemSourcesModel>{
             "item": "TalentPoint6",
             "displayName": "Talent Point Special Tab",
             "sources": [
@@ -119785,7 +119823,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1951, <ItemSourcesModel>{
+        new ItemSourcesBase(1952, <ItemSourcesModel>{
             "item": "TaskSa1",
             "displayName": undefined,
             "sources": [
@@ -119807,7 +119845,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1952, <ItemSourcesModel>{
+        new ItemSourcesBase(1953, <ItemSourcesModel>{
             "item": "TaskSa2",
             "displayName": undefined,
             "sources": [
@@ -119829,7 +119867,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1953, <ItemSourcesModel>{
+        new ItemSourcesBase(1954, <ItemSourcesModel>{
             "item": "TaskSa3",
             "displayName": undefined,
             "sources": [
@@ -119851,7 +119889,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1954, <ItemSourcesModel>{
+        new ItemSourcesBase(1955, <ItemSourcesModel>{
             "item": "TaskSa4",
             "displayName": undefined,
             "sources": [
@@ -119873,7 +119911,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1955, <ItemSourcesModel>{
+        new ItemSourcesBase(1956, <ItemSourcesModel>{
             "item": "TaskSb1",
             "displayName": undefined,
             "sources": [
@@ -119895,7 +119933,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1956, <ItemSourcesModel>{
+        new ItemSourcesBase(1957, <ItemSourcesModel>{
             "item": "TaskSb2",
             "displayName": undefined,
             "sources": [
@@ -119917,7 +119955,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1957, <ItemSourcesModel>{
+        new ItemSourcesBase(1958, <ItemSourcesModel>{
             "item": "TaskSb3",
             "displayName": undefined,
             "sources": [
@@ -119939,7 +119977,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1958, <ItemSourcesModel>{
+        new ItemSourcesBase(1959, <ItemSourcesModel>{
             "item": "TaskSb4",
             "displayName": undefined,
             "sources": [
@@ -119961,7 +119999,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1959, <ItemSourcesModel>{
+        new ItemSourcesBase(1960, <ItemSourcesModel>{
             "item": "TaskSb5",
             "displayName": undefined,
             "sources": [
@@ -119983,7 +120021,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1960, <ItemSourcesModel>{
+        new ItemSourcesBase(1961, <ItemSourcesModel>{
             "item": "TaskSbb1",
             "displayName": undefined,
             "sources": [
@@ -120005,7 +120043,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1961, <ItemSourcesModel>{
+        new ItemSourcesBase(1962, <ItemSourcesModel>{
             "item": "TaskSbb2",
             "displayName": undefined,
             "sources": [
@@ -120027,7 +120065,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1962, <ItemSourcesModel>{
+        new ItemSourcesBase(1963, <ItemSourcesModel>{
             "item": "TaskSbd1",
             "displayName": undefined,
             "sources": [
@@ -120049,7 +120087,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1963, <ItemSourcesModel>{
+        new ItemSourcesBase(1964, <ItemSourcesModel>{
             "item": "TaskSbd2",
             "displayName": undefined,
             "sources": [
@@ -120071,7 +120109,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1964, <ItemSourcesModel>{
+        new ItemSourcesBase(1965, <ItemSourcesModel>{
             "item": "TaskSbd3",
             "displayName": undefined,
             "sources": [
@@ -120093,7 +120131,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1965, <ItemSourcesModel>{
+        new ItemSourcesBase(1966, <ItemSourcesModel>{
             "item": "TaskSbd4",
             "displayName": undefined,
             "sources": [
@@ -120115,7 +120153,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1966, <ItemSourcesModel>{
+        new ItemSourcesBase(1967, <ItemSourcesModel>{
             "item": "TaskSbd5",
             "displayName": undefined,
             "sources": [
@@ -120137,7 +120175,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1967, <ItemSourcesModel>{
+        new ItemSourcesBase(1968, <ItemSourcesModel>{
             "item": "TaskSbd6",
             "displayName": undefined,
             "sources": [
@@ -120159,7 +120197,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1968, <ItemSourcesModel>{
+        new ItemSourcesBase(1969, <ItemSourcesModel>{
             "item": "TaskSc1",
             "displayName": undefined,
             "sources": [
@@ -120181,7 +120219,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1969, <ItemSourcesModel>{
+        new ItemSourcesBase(1970, <ItemSourcesModel>{
             "item": "TaskSc2",
             "displayName": undefined,
             "sources": [
@@ -120203,7 +120241,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1970, <ItemSourcesModel>{
+        new ItemSourcesBase(1971, <ItemSourcesModel>{
             "item": "TaskSc3",
             "displayName": undefined,
             "sources": [
@@ -120225,7 +120263,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1971, <ItemSourcesModel>{
+        new ItemSourcesBase(1972, <ItemSourcesModel>{
             "item": "TaskSc4",
             "displayName": undefined,
             "sources": [
@@ -120247,7 +120285,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1972, <ItemSourcesModel>{
+        new ItemSourcesBase(1973, <ItemSourcesModel>{
             "item": "TaskSc5",
             "displayName": undefined,
             "sources": [
@@ -120269,7 +120307,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1973, <ItemSourcesModel>{
+        new ItemSourcesBase(1974, <ItemSourcesModel>{
             "item": "TaskSc6",
             "displayName": undefined,
             "sources": [
@@ -120291,7 +120329,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1974, <ItemSourcesModel>{
+        new ItemSourcesBase(1975, <ItemSourcesModel>{
             "item": "TaskSe1",
             "displayName": undefined,
             "sources": [
@@ -120313,7 +120351,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1975, <ItemSourcesModel>{
+        new ItemSourcesBase(1976, <ItemSourcesModel>{
             "item": "TaskSe2",
             "displayName": undefined,
             "sources": [
@@ -120335,7 +120373,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1976, <ItemSourcesModel>{
+        new ItemSourcesBase(1977, <ItemSourcesModel>{
             "item": "TaskSe3",
             "displayName": undefined,
             "sources": [
@@ -120357,7 +120395,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1977, <ItemSourcesModel>{
+        new ItemSourcesBase(1978, <ItemSourcesModel>{
             "item": "TaskSe4",
             "displayName": undefined,
             "sources": [
@@ -120379,7 +120417,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1978, <ItemSourcesModel>{
+        new ItemSourcesBase(1979, <ItemSourcesModel>{
             "item": "TaskSe5",
             "displayName": undefined,
             "sources": [
@@ -120401,7 +120439,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1979, <ItemSourcesModel>{
+        new ItemSourcesBase(1980, <ItemSourcesModel>{
             "item": "TaskSz1",
             "displayName": undefined,
             "sources": [
@@ -120423,7 +120461,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1980, <ItemSourcesModel>{
+        new ItemSourcesBase(1981, <ItemSourcesModel>{
             "item": "TaskSz2",
             "displayName": undefined,
             "sources": [
@@ -120445,7 +120483,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1981, <ItemSourcesModel>{
+        new ItemSourcesBase(1982, <ItemSourcesModel>{
             "item": "TaskSz3",
             "displayName": undefined,
             "sources": [
@@ -120467,7 +120505,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1982, <ItemSourcesModel>{
+        new ItemSourcesBase(1983, <ItemSourcesModel>{
             "item": "TaskSz4",
             "displayName": undefined,
             "sources": [
@@ -120489,7 +120527,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1983, <ItemSourcesModel>{
+        new ItemSourcesBase(1984, <ItemSourcesModel>{
             "item": "Tasksy1",
             "displayName": undefined,
             "sources": [
@@ -120511,7 +120549,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1984, <ItemSourcesModel>{
+        new ItemSourcesBase(1985, <ItemSourcesModel>{
             "item": "Tasksy2",
             "displayName": undefined,
             "sources": [
@@ -120533,7 +120571,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1985, <ItemSourcesModel>{
+        new ItemSourcesBase(1986, <ItemSourcesModel>{
             "item": "Tasksy3",
             "displayName": undefined,
             "sources": [
@@ -120555,7 +120593,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1986, <ItemSourcesModel>{
+        new ItemSourcesBase(1987, <ItemSourcesModel>{
             "item": "Tasksy4",
             "displayName": undefined,
             "sources": [
@@ -120577,7 +120615,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1987, <ItemSourcesModel>{
+        new ItemSourcesBase(1988, <ItemSourcesModel>{
             "item": "Tasksy5",
             "displayName": undefined,
             "sources": [
@@ -120599,7 +120637,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1988, <ItemSourcesModel>{
+        new ItemSourcesBase(1989, <ItemSourcesModel>{
             "item": "TestObj1",
             "displayName": "Wooden Spear",
             "sources": [
@@ -120621,7 +120659,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1989, <ItemSourcesModel>{
+        new ItemSourcesBase(1990, <ItemSourcesModel>{
             "item": "TestObj13",
             "displayName": "Viking Cap",
             "sources": [
@@ -120643,7 +120681,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1990, <ItemSourcesModel>{
+        new ItemSourcesBase(1991, <ItemSourcesModel>{
             "item": "TestObj3",
             "displayName": "Royal Bayonet",
             "sources": [
@@ -120665,7 +120703,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1991, <ItemSourcesModel>{
+        new ItemSourcesBase(1992, <ItemSourcesModel>{
             "item": "TestObj7",
             "displayName": "Steel Axe",
             "sources": [
@@ -120687,7 +120725,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1992, <ItemSourcesModel>{
+        new ItemSourcesBase(1993, <ItemSourcesModel>{
             "item": "Timecandy1",
             "displayName": "1 HR Time Candy",
             "sources": [
@@ -121429,7 +121467,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1993, <ItemSourcesModel>{
+        new ItemSourcesBase(1994, <ItemSourcesModel>{
             "item": "Timecandy2",
             "displayName": "2 HR Time Candy",
             "sources": [
@@ -122200,7 +122238,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1994, <ItemSourcesModel>{
+        new ItemSourcesBase(1995, <ItemSourcesModel>{
             "item": "Timecandy3",
             "displayName": "4 HR Time Candy",
             "sources": [
@@ -123016,7 +123054,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1995, <ItemSourcesModel>{
+        new ItemSourcesBase(1996, <ItemSourcesModel>{
             "item": "Timecandy4",
             "displayName": "12 HR Time Candy",
             "sources": [
@@ -123670,7 +123708,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1996, <ItemSourcesModel>{
+        new ItemSourcesBase(1997, <ItemSourcesModel>{
             "item": "Timecandy5",
             "displayName": "24 HR Time Candy",
             "sources": [
@@ -124298,7 +124336,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1997, <ItemSourcesModel>{
+        new ItemSourcesBase(1998, <ItemSourcesModel>{
             "item": "Timecandy6",
             "displayName": "72 HR Time Candy",
             "sources": [
@@ -124575,7 +124613,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1998, <ItemSourcesModel>{
+        new ItemSourcesBase(1999, <ItemSourcesModel>{
             "item": "Timecandy7",
             "displayName": "Steamy Time Candy",
             "sources": [
@@ -124629,7 +124667,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(1999, <ItemSourcesModel>{
+        new ItemSourcesBase(2000, <ItemSourcesModel>{
             "item": "Timecandy8",
             "displayName": "Spooky Time Candy",
             "sources": [
@@ -124731,7 +124769,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2000, <ItemSourcesModel>{
+        new ItemSourcesBase(2001, <ItemSourcesModel>{
             "item": "Timecandy9",
             "displayName": "Cosmic Time Candy",
             "sources": [
@@ -124908,7 +124946,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2001, <ItemSourcesModel>{
+        new ItemSourcesBase(2002, <ItemSourcesModel>{
             "item": "TixCol",
             "displayName": "Colosseum Ticket",
             "sources": [
@@ -125074,7 +125112,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2002, <ItemSourcesModel>{
+        new ItemSourcesBase(2003, <ItemSourcesModel>{
             "item": "ToiletTree",
             "displayName": "Potty Rolls",
             "sources": [
@@ -125112,7 +125150,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2003, <ItemSourcesModel>{
+        new ItemSourcesBase(2004, <ItemSourcesModel>{
             "item": "TrapBoxSet1",
             "displayName": "Cardboard Traps",
             "sources": [
@@ -125150,7 +125188,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2004, <ItemSourcesModel>{
+        new ItemSourcesBase(2005, <ItemSourcesModel>{
             "item": "TrapBoxSet10",
             "displayName": "Containment of the Zrgyios",
             "sources": [
@@ -125172,7 +125210,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2005, <ItemSourcesModel>{
+        new ItemSourcesBase(2006, <ItemSourcesModel>{
             "item": "TrapBoxSet11",
             "displayName": "Prehistoric Traps",
             "sources": [
@@ -125194,7 +125232,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2006, <ItemSourcesModel>{
+        new ItemSourcesBase(2007, <ItemSourcesModel>{
             "item": "TrapBoxSet2",
             "displayName": "Silkskin Traps",
             "sources": [
@@ -125216,7 +125254,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2007, <ItemSourcesModel>{
+        new ItemSourcesBase(2008, <ItemSourcesModel>{
             "item": "TrapBoxSet3",
             "displayName": "Wooden Traps",
             "sources": [
@@ -125238,7 +125276,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2008, <ItemSourcesModel>{
+        new ItemSourcesBase(2009, <ItemSourcesModel>{
             "item": "TrapBoxSet4",
             "displayName": "Natural Traps",
             "sources": [
@@ -125260,7 +125298,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2009, <ItemSourcesModel>{
+        new ItemSourcesBase(2010, <ItemSourcesModel>{
             "item": "TrapBoxSet5",
             "displayName": "Steel Traps",
             "sources": [
@@ -125282,7 +125320,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2010, <ItemSourcesModel>{
+        new ItemSourcesBase(2011, <ItemSourcesModel>{
             "item": "TrapBoxSet6",
             "displayName": "Meaty Traps",
             "sources": [
@@ -125304,7 +125342,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2011, <ItemSourcesModel>{
+        new ItemSourcesBase(2012, <ItemSourcesModel>{
             "item": "TrapBoxSet7",
             "displayName": "Royal Traps",
             "sources": [
@@ -125326,7 +125364,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2012, <ItemSourcesModel>{
+        new ItemSourcesBase(2013, <ItemSourcesModel>{
             "item": "TrapBoxSet8",
             "displayName": "Egalitarian Traps",
             "sources": [
@@ -125348,7 +125386,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2013, <ItemSourcesModel>{
+        new ItemSourcesBase(2014, <ItemSourcesModel>{
             "item": "TrapBoxSet9",
             "displayName": "Forbidden Traps",
             "sources": [
@@ -125370,7 +125408,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2014, <ItemSourcesModel>{
+        new ItemSourcesBase(2015, <ItemSourcesModel>{
             "item": "Trash",
             "displayName": "Broken Weapon",
             "sources": [
@@ -125392,7 +125430,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2015, <ItemSourcesModel>{
+        new ItemSourcesBase(2016, <ItemSourcesModel>{
             "item": "Trash2",
             "displayName": "Dried Paint Blob",
             "sources": [
@@ -125414,7 +125452,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2016, <ItemSourcesModel>{
+        new ItemSourcesBase(2017, <ItemSourcesModel>{
             "item": "Trash3",
             "displayName": "Engraved Bullet",
             "sources": [
@@ -125436,7 +125474,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2017, <ItemSourcesModel>{
+        new ItemSourcesBase(2018, <ItemSourcesModel>{
             "item": "Tree10",
             "displayName": "Dandielogs",
             "sources": [
@@ -125458,7 +125496,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2018, <ItemSourcesModel>{
+        new ItemSourcesBase(2019, <ItemSourcesModel>{
             "item": "Tree11",
             "displayName": "Willow Logs",
             "sources": [
@@ -125480,7 +125518,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2019, <ItemSourcesModel>{
+        new ItemSourcesBase(2020, <ItemSourcesModel>{
             "item": "Tree12",
             "displayName": "Bamboo Logs",
             "sources": [
@@ -125518,7 +125556,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2020, <ItemSourcesModel>{
+        new ItemSourcesBase(2021, <ItemSourcesModel>{
             "item": "Tree13",
             "displayName": "Effervescent Logs",
             "sources": [
@@ -125540,7 +125578,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2021, <ItemSourcesModel>{
+        new ItemSourcesBase(2022, <ItemSourcesModel>{
             "item": "Tree14",
             "displayName": "Seaweed Logs",
             "sources": [
@@ -125562,7 +125600,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2022, <ItemSourcesModel>{
+        new ItemSourcesBase(2023, <ItemSourcesModel>{
             "item": "Tree7",
             "displayName": "Wispy Lumber",
             "sources": [
@@ -125584,7 +125622,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2023, <ItemSourcesModel>{
+        new ItemSourcesBase(2024, <ItemSourcesModel>{
             "item": "Tree7D",
             "displayName": "Wispy Tree Log",
             "sources": [
@@ -125606,7 +125644,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2024, <ItemSourcesModel>{
+        new ItemSourcesBase(2025, <ItemSourcesModel>{
             "item": "Tree8",
             "displayName": "Cubed Logs",
             "sources": [
@@ -125628,7 +125666,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2025, <ItemSourcesModel>{
+        new ItemSourcesBase(2026, <ItemSourcesModel>{
             "item": "Tree9",
             "displayName": "Maple Logs",
             "sources": [
@@ -125666,7 +125704,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2026, <ItemSourcesModel>{
+        new ItemSourcesBase(2027, <ItemSourcesModel>{
             "item": "TreeInterior1",
             "displayName": "Stick",
             "sources": [
@@ -125688,7 +125726,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2027, <ItemSourcesModel>{
+        new ItemSourcesBase(2028, <ItemSourcesModel>{
             "item": "TreeInterior1b",
             "displayName": "Woodular Circle",
             "sources": [
@@ -125742,7 +125780,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2028, <ItemSourcesModel>{
+        new ItemSourcesBase(2029, <ItemSourcesModel>{
             "item": "TreeInterior2",
             "displayName": "Acorn",
             "sources": [
@@ -125764,7 +125802,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2029, <ItemSourcesModel>{
+        new ItemSourcesBase(2030, <ItemSourcesModel>{
             "item": "TrollPart",
             "displayName": "Troll Scales",
             "sources": [
@@ -125818,7 +125856,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2030, <ItemSourcesModel>{
+        new ItemSourcesBase(2031, <ItemSourcesModel>{
             "item": "Trophy1",
             "displayName": "King of Food",
             "sources": [
@@ -125840,7 +125878,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2031, <ItemSourcesModel>{
+        new ItemSourcesBase(2032, <ItemSourcesModel>{
             "item": "Trophy10",
             "displayName": "Critter Baron",
             "sources": [
@@ -125862,7 +125900,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2032, <ItemSourcesModel>{
+        new ItemSourcesBase(2033, <ItemSourcesModel>{
             "item": "Trophy11",
             "displayName": "YumYum Sheriff",
             "sources": [
@@ -125884,7 +125922,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2033, <ItemSourcesModel>{
+        new ItemSourcesBase(2034, <ItemSourcesModel>{
             "item": "Trophy12",
             "displayName": "Megalodon",
             "sources": [
@@ -125906,7 +125944,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2034, <ItemSourcesModel>{
+        new ItemSourcesBase(2035, <ItemSourcesModel>{
             "item": "Trophy13",
             "displayName": "Club Maestro",
             "sources": [
@@ -125928,7 +125966,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2035, <ItemSourcesModel>{
+        new ItemSourcesBase(2036, <ItemSourcesModel>{
             "item": "Trophy14",
             "displayName": "Beach Bro",
             "sources": [
@@ -125950,7 +125988,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2036, <ItemSourcesModel>{
+        new ItemSourcesBase(2037, <ItemSourcesModel>{
             "item": "Trophy15",
             "displayName": "Frost Prince",
             "sources": [
@@ -125972,7 +126010,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2037, <ItemSourcesModel>{
+        new ItemSourcesBase(2038, <ItemSourcesModel>{
             "item": "Trophy16",
             "displayName": "Idle Skiller",
             "sources": [
@@ -126010,7 +126048,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2038, <ItemSourcesModel>{
+        new ItemSourcesBase(2039, <ItemSourcesModel>{
             "item": "Trophy17",
             "displayName": "One of the Divine",
             "sources": [
@@ -126032,7 +126070,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2039, <ItemSourcesModel>{
+        new ItemSourcesBase(2040, <ItemSourcesModel>{
             "item": "Trophy19",
             "displayName": "Nebula Royal",
             "sources": [
@@ -126054,7 +126092,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2040, <ItemSourcesModel>{
+        new ItemSourcesBase(2041, <ItemSourcesModel>{
             "item": "Trophy2",
             "displayName": "Lucky Lad",
             "sources": [
@@ -129996,7 +130034,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2041, <ItemSourcesModel>{
+        new ItemSourcesBase(2042, <ItemSourcesModel>{
             "item": "Trophy20",
             "displayName": "Luckier Lad",
             "sources": [
@@ -130018,7 +130056,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2042, <ItemSourcesModel>{
+        new ItemSourcesBase(2043, <ItemSourcesModel>{
             "item": "Trophy22",
             "displayName": "Gladiator",
             "sources": [
@@ -130040,7 +130078,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2043, <ItemSourcesModel>{
+        new ItemSourcesBase(2044, <ItemSourcesModel>{
             "item": "Trophy23",
             "displayName": "Heroic Spirit",
             "sources": [
@@ -130062,7 +130100,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2044, <ItemSourcesModel>{
+        new ItemSourcesBase(2045, <ItemSourcesModel>{
             "item": "Trophy24",
             "displayName": "Nine Dart Finish",
             "sources": [
@@ -130084,7 +130122,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2045, <ItemSourcesModel>{
+        new ItemSourcesBase(2046, <ItemSourcesModel>{
             "item": "Trophy25",
             "displayName": "Luckiest Lad",
             "sources": [
@@ -130506,7 +130544,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2046, <ItemSourcesModel>{
+        new ItemSourcesBase(2047, <ItemSourcesModel>{
             "item": "Trophy3",
             "displayName": "Club Member",
             "sources": [
@@ -130544,7 +130582,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2047, <ItemSourcesModel>{
+        new ItemSourcesBase(2048, <ItemSourcesModel>{
             "item": "Trophy5",
             "displayName": "Dice Dynamo",
             "sources": [
@@ -130566,7 +130604,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2048, <ItemSourcesModel>{
+        new ItemSourcesBase(2049, <ItemSourcesModel>{
             "item": "Trophy6",
             "displayName": "Blunder Hero",
             "sources": [
@@ -130588,7 +130626,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2049, <ItemSourcesModel>{
+        new ItemSourcesBase(2050, <ItemSourcesModel>{
             "item": "Trophy7",
             "displayName": "Original Gamer",
             "sources": [
@@ -130610,7 +130648,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2050, <ItemSourcesModel>{
+        new ItemSourcesBase(2051, <ItemSourcesModel>{
             "item": "Trophy8",
             "displayName": "Trailblazer",
             "sources": [
@@ -130632,7 +130670,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2051, <ItemSourcesModel>{
+        new ItemSourcesBase(2052, <ItemSourcesModel>{
             "item": "Trophy9",
             "displayName": "Ultra Unboxer",
             "sources": [
@@ -130654,7 +130692,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2052, <ItemSourcesModel>{
+        new ItemSourcesBase(2053, <ItemSourcesModel>{
             "item": "TrophyReplica0",
             "displayName": "Replica Trophy",
             "sources": [
@@ -130676,7 +130714,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2053, <ItemSourcesModel>{
+        new ItemSourcesBase(2054, <ItemSourcesModel>{
             "item": "Void",
             "displayName": "Void Ore",
             "sources": [
@@ -130714,7 +130752,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2054, <ItemSourcesModel>{
+        new ItemSourcesBase(2055, <ItemSourcesModel>{
             "item": "VoidBar",
             "displayName": "Void Bar",
             "sources": [
@@ -130768,7 +130806,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2055, <ItemSourcesModel>{
+        new ItemSourcesBase(2056, <ItemSourcesModel>{
             "item": "Weight1",
             "displayName": "Wormie Weight",
             "sources": [
@@ -130806,7 +130844,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2056, <ItemSourcesModel>{
+        new ItemSourcesBase(2057, <ItemSourcesModel>{
             "item": "Weight10",
             "displayName": "Dynamite",
             "sources": [
@@ -130828,7 +130866,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2057, <ItemSourcesModel>{
+        new ItemSourcesBase(2058, <ItemSourcesModel>{
             "item": "Weight11",
             "displayName": "Not Dynamite",
             "sources": [
@@ -130850,7 +130888,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2058, <ItemSourcesModel>{
+        new ItemSourcesBase(2059, <ItemSourcesModel>{
             "item": "Weight12",
             "displayName": "Triple Threat",
             "sources": [
@@ -130872,7 +130910,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2059, <ItemSourcesModel>{
+        new ItemSourcesBase(2060, <ItemSourcesModel>{
             "item": "Weight13",
             "displayName": "Crash Box",
             "sources": [
@@ -131022,7 +131060,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2060, <ItemSourcesModel>{
+        new ItemSourcesBase(2061, <ItemSourcesModel>{
             "item": "Weight14",
             "displayName": "Fat Albert",
             "sources": [
@@ -131044,7 +131082,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2061, <ItemSourcesModel>{
+        new ItemSourcesBase(2062, <ItemSourcesModel>{
             "item": "Weight2",
             "displayName": "Iron Hook",
             "sources": [
@@ -131082,7 +131120,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2062, <ItemSourcesModel>{
+        new ItemSourcesBase(2063, <ItemSourcesModel>{
             "item": "Weight3",
             "displayName": "Basic Bobber",
             "sources": [
@@ -131120,7 +131158,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2063, <ItemSourcesModel>{
+        new ItemSourcesBase(2064, <ItemSourcesModel>{
             "item": "Weight4",
             "displayName": "Dualhook Prongs",
             "sources": [
@@ -131174,7 +131212,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2064, <ItemSourcesModel>{
+        new ItemSourcesBase(2065, <ItemSourcesModel>{
             "item": "Weight5",
             "displayName": "One Pound of Steel",
             "sources": [
@@ -131196,7 +131234,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2065, <ItemSourcesModel>{
+        new ItemSourcesBase(2066, <ItemSourcesModel>{
             "item": "Weight6",
             "displayName": "One Pound of Feathers",
             "sources": [
@@ -131218,7 +131256,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2066, <ItemSourcesModel>{
+        new ItemSourcesBase(2067, <ItemSourcesModel>{
             "item": "Weight7",
             "displayName": "Massless Unit for Physics Questions",
             "sources": [
@@ -131368,7 +131406,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2067, <ItemSourcesModel>{
+        new ItemSourcesBase(2068, <ItemSourcesModel>{
             "item": "Weight8",
             "displayName": "Literal Elephant",
             "sources": [
@@ -131390,7 +131428,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2068, <ItemSourcesModel>{
+        new ItemSourcesBase(2069, <ItemSourcesModel>{
             "item": "Weight9",
             "displayName": "Valve Patented Circle Thingies",
             "sources": [
@@ -131492,7 +131530,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2069, <ItemSourcesModel>{
+        new ItemSourcesBase(2070, <ItemSourcesModel>{
             "item": "Whetstone",
             "displayName": "Anvil Reset Whetstone",
             "sources": [
@@ -131514,7 +131552,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2070, <ItemSourcesModel>{
+        new ItemSourcesBase(2071, <ItemSourcesModel>{
             "item": "WorshipSkull1",
             "displayName": "Wax Skull",
             "sources": [
@@ -131536,7 +131574,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2071, <ItemSourcesModel>{
+        new ItemSourcesBase(2072, <ItemSourcesModel>{
             "item": "WorshipSkull10",
             "displayName": "Cultist Skull",
             "sources": [
@@ -131558,7 +131596,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2072, <ItemSourcesModel>{
+        new ItemSourcesBase(2073, <ItemSourcesModel>{
             "item": "WorshipSkull11",
             "displayName": "Crystal Skull of Esquire Vnoze",
             "sources": [
@@ -131580,7 +131618,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2073, <ItemSourcesModel>{
+        new ItemSourcesBase(2074, <ItemSourcesModel>{
             "item": "WorshipSkull12",
             "displayName": "Prehistoric Skull",
             "sources": [
@@ -131602,7 +131640,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2074, <ItemSourcesModel>{
+        new ItemSourcesBase(2075, <ItemSourcesModel>{
             "item": "WorshipSkull2",
             "displayName": "Ceramic Skull",
             "sources": [
@@ -131624,7 +131662,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2075, <ItemSourcesModel>{
+        new ItemSourcesBase(2076, <ItemSourcesModel>{
             "item": "WorshipSkull3",
             "displayName": "Horned Skull",
             "sources": [
@@ -131646,7 +131684,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2076, <ItemSourcesModel>{
+        new ItemSourcesBase(2077, <ItemSourcesModel>{
             "item": "WorshipSkull4",
             "displayName": "Prickle Skull",
             "sources": [
@@ -131668,7 +131706,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2077, <ItemSourcesModel>{
+        new ItemSourcesBase(2078, <ItemSourcesModel>{
             "item": "WorshipSkull5",
             "displayName": "Manifested Skull",
             "sources": [
@@ -131690,7 +131728,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2078, <ItemSourcesModel>{
+        new ItemSourcesBase(2079, <ItemSourcesModel>{
             "item": "WorshipSkull6",
             "displayName": "Glauss Skull",
             "sources": [
@@ -131712,7 +131750,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2079, <ItemSourcesModel>{
+        new ItemSourcesBase(2080, <ItemSourcesModel>{
             "item": "WorshipSkull7",
             "displayName": "Luciferian Skull",
             "sources": [
@@ -131734,7 +131772,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2080, <ItemSourcesModel>{
+        new ItemSourcesBase(2081, <ItemSourcesModel>{
             "item": "WorshipSkull8",
             "displayName": "Slush Skull",
             "sources": [
@@ -131756,7 +131794,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2081, <ItemSourcesModel>{
+        new ItemSourcesBase(2082, <ItemSourcesModel>{
             "item": "WorshipSkull9",
             "displayName": "Dreadnaught Skull",
             "sources": [
@@ -131778,7 +131816,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2082, <ItemSourcesModel>{
+        new ItemSourcesBase(2083, <ItemSourcesModel>{
             "item": "XP",
             "displayName": "Experience",
             "sources": [
@@ -131800,7 +131838,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2083, <ItemSourcesModel>{
+        new ItemSourcesBase(2084, <ItemSourcesModel>{
             "item": "rtt0",
             "displayName": "Bottled Town Teleport",
             "sources": [
@@ -132254,7 +132292,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2084, <ItemSourcesModel>{
+        new ItemSourcesBase(2085, <ItemSourcesModel>{
             "item": "w7A1",
             "displayName": "Equinox Flesh",
             "sources": [
@@ -132276,7 +132314,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2085, <ItemSourcesModel>{
+        new ItemSourcesBase(2086, <ItemSourcesModel>{
             "item": "w7A10",
             "displayName": "Fishfork",
             "sources": [
@@ -132298,7 +132336,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2086, <ItemSourcesModel>{
+        new ItemSourcesBase(2087, <ItemSourcesModel>{
             "item": "w7A11",
             "displayName": "Crabclaw",
             "sources": [
@@ -132320,7 +132358,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2087, <ItemSourcesModel>{
+        new ItemSourcesBase(2088, <ItemSourcesModel>{
             "item": "w7A12",
             "displayName": "Guardian Mace",
             "sources": [
@@ -132342,7 +132380,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2088, <ItemSourcesModel>{
+        new ItemSourcesBase(2089, <ItemSourcesModel>{
             "item": "w7A2",
             "displayName": "Doodlefins",
             "sources": [
@@ -132364,7 +132402,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2089, <ItemSourcesModel>{
+        new ItemSourcesBase(2090, <ItemSourcesModel>{
             "item": "w7A3",
             "displayName": "Earl Tail",
             "sources": [
@@ -132386,7 +132424,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2090, <ItemSourcesModel>{
+        new ItemSourcesBase(2091, <ItemSourcesModel>{
             "item": "w7A4",
             "displayName": "Cracked Shell",
             "sources": [
@@ -132408,7 +132446,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2091, <ItemSourcesModel>{
+        new ItemSourcesBase(2092, <ItemSourcesModel>{
             "item": "w7A5",
             "displayName": "Scaled Fragment",
             "sources": [
@@ -132430,7 +132468,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2092, <ItemSourcesModel>{
+        new ItemSourcesBase(2093, <ItemSourcesModel>{
             "item": "w7A6",
             "displayName": "Clammy Chunk",
             "sources": [
@@ -132452,7 +132490,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2093, <ItemSourcesModel>{
+        new ItemSourcesBase(2094, <ItemSourcesModel>{
             "item": "w7A7",
             "displayName": "Plastic Litter",
             "sources": [
@@ -132474,7 +132512,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2094, <ItemSourcesModel>{
+        new ItemSourcesBase(2095, <ItemSourcesModel>{
             "item": "w7A8",
             "displayName": "Pufferflesh",
             "sources": [
@@ -132496,7 +132534,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2095, <ItemSourcesModel>{
+        new ItemSourcesBase(2096, <ItemSourcesModel>{
             "item": "w7A9",
             "displayName": "Demonflesh",
             "sources": [
@@ -132518,7 +132556,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2096, <ItemSourcesModel>{
+        new ItemSourcesBase(2097, <ItemSourcesModel>{
             "item": "w7B1",
             "displayName": "Eye of Koi",
             "sources": [
@@ -132540,7 +132578,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2097, <ItemSourcesModel>{
+        new ItemSourcesBase(2098, <ItemSourcesModel>{
             "item": "w7B10",
             "displayName": "Magmaspike",
             "sources": [
@@ -132562,7 +132600,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2098, <ItemSourcesModel>{
+        new ItemSourcesBase(2099, <ItemSourcesModel>{
             "item": "w7B11",
             "displayName": "Pirate Mark II",
             "sources": [
@@ -132584,7 +132622,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2099, <ItemSourcesModel>{
+        new ItemSourcesBase(2100, <ItemSourcesModel>{
             "item": "w7B11b",
             "displayName": "Pirate Anchor",
             "sources": [
@@ -132606,7 +132644,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2100, <ItemSourcesModel>{
+        new ItemSourcesBase(2101, <ItemSourcesModel>{
             "item": "w7B12",
             "displayName": "Pirate Mark III",
             "sources": [
@@ -132628,7 +132666,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2101, <ItemSourcesModel>{
+        new ItemSourcesBase(2102, <ItemSourcesModel>{
             "item": "w7B12b",
             "displayName": "Pirate Ship Figurine",
             "sources": [
@@ -132650,7 +132688,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2102, <ItemSourcesModel>{
+        new ItemSourcesBase(2103, <ItemSourcesModel>{
             "item": "w7B1b",
             "displayName": "Immaculate Eye",
             "sources": [
@@ -132672,7 +132710,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2103, <ItemSourcesModel>{
+        new ItemSourcesBase(2104, <ItemSourcesModel>{
             "item": "w7B2",
             "displayName": "Bubble N Chains",
             "sources": [
@@ -132694,7 +132732,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2104, <ItemSourcesModel>{
+        new ItemSourcesBase(2105, <ItemSourcesModel>{
             "item": "w7B3",
             "displayName": "Pirate Emblem I",
             "sources": [
@@ -132716,7 +132754,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2105, <ItemSourcesModel>{
+        new ItemSourcesBase(2106, <ItemSourcesModel>{
             "item": "w7B4",
             "displayName": "Caviar",
             "sources": [
@@ -132738,7 +132776,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2106, <ItemSourcesModel>{
+        new ItemSourcesBase(2107, <ItemSourcesModel>{
             "item": "w7B5",
             "displayName": "Jelly Cube",
             "sources": [
@@ -132760,7 +132798,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2107, <ItemSourcesModel>{
+        new ItemSourcesBase(2108, <ItemSourcesModel>{
             "item": "w7B6",
             "displayName": "Tuft of Kelp",
             "sources": [
@@ -132782,7 +132820,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2108, <ItemSourcesModel>{
+        new ItemSourcesBase(2109, <ItemSourcesModel>{
             "item": "w7B7",
             "displayName": "Mantacakes",
             "sources": [
@@ -132804,7 +132842,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2109, <ItemSourcesModel>{
+        new ItemSourcesBase(2110, <ItemSourcesModel>{
             "item": "w7B8",
             "displayName": "Glowfish Tail",
             "sources": [
@@ -132826,7 +132864,7 @@ export const initItemSourceRepo = () => {
                 }
             ]
         }),
-        new ItemSourcesBase(2110, <ItemSourcesModel>{
+        new ItemSourcesBase(2111, <ItemSourcesModel>{
             "item": "w7B9",
             "displayName": "Ancient Scales",
             "sources": [

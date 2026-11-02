@@ -10,7 +10,7 @@
 ["subjects"."subjects/_core/editions.py"]
 "formula" = 8
 "lambda" = 2
-"lookup" = 14
+"lookup" = 11
 "method" = 8
 "pending" = 1
 "rounding" = 1
@@ -499,7 +499,7 @@
 "untyped read" = 2
 
 ["subjects"."subjects/world_3/atom_collider/atom_collider.py"]
-"formula" = 6
+"formula" = 4
 "game code" = 10
 "game table" = 1
 "lambda" = 1
@@ -549,7 +549,7 @@
 ["subjects"."subjects/world_3/worship/worship.py"]
 "formula" = 6
 "lambda" = 1
-"lookup" = 12
+"lookup" = 10
 "method" = 15
 "rounding" = 2
 "untyped read" = 1

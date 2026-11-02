@@ -9504,6 +9504,29 @@
     "skillPower": 0
   },
   {
+    "internalName": "EquipmentCape23",
+    "displayName": "Lovely Balloon",
+    "sellPrice": 1,
+    "typeGen": "aCape",
+    "Type": "Cape",
+    "kind": "Equip",
+    "craftCategory": null,
+    "levelReqToCraft": 55,
+    "levelReqToEquip": 1,
+    "itemClass": "All",
+    "weaponPower": 20,
+    "strength": 0,
+    "agility": 0,
+    "wisdom": 0,
+    "luck": 0,
+    "defence": 0,
+    "misc1": "250% Drop Rate",
+    "misc2": "",
+    "upgradeSlotsLeft": 0,
+    "skill": "",
+    "skillPower": 0
+  },
+  {
     "internalName": "StampA1",
     "displayName": "Sword Stamp",
     "sellPrice": 500,
@@ -9515,7 +9538,7 @@
     "bonus": "+{ Base Damage",
     "itemId": 1,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseDmg",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -9541,7 +9564,7 @@
     "bonus": "+{ Base HP",
     "itemId": 2,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseHP",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -9567,7 +9590,7 @@
     "bonus": "+{ Base MP",
     "itemId": 3,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseMP",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -9593,7 +9616,16 @@
     "bonus": "+{% Total Damage",
     "itemId": 4,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 6, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 6,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctDmg",
       "scaling": {"func": "decay", "x1": 6, "x2": 40},
       "upgradeInterval": 4,
@@ -9619,7 +9651,7 @@
     "bonus": "+{ Base Accuracy",
     "itemId": 5,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAcc",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -9645,7 +9677,7 @@
     "bonus": "+{ Base Defence",
     "itemId": 6,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseDef",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -9671,7 +9703,7 @@
     "bonus": "+{ Base Damage",
     "itemId": 7,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseDmg",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 4,
@@ -9697,7 +9729,16 @@
     "bonus": "+{% Critical Damage",
     "itemId": 8,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 8, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 8,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "effect": "CritDmg",
       "scaling": {"func": "decay", "x1": 8, "x2": 40},
       "upgradeInterval": 3,
@@ -9723,7 +9764,7 @@
     "bonus": "+{ STR",
     "itemId": 9,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseSTR",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -9749,7 +9790,16 @@
     "bonus": "+{% Total Damage",
     "itemId": 10,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 10,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctDmg",
       "scaling": {"func": "decay", "x1": 10, "x2": 40},
       "upgradeInterval": 4,
@@ -9775,7 +9825,7 @@
     "bonus": "+{ AGI",
     "itemId": 11,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAGI",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -9801,7 +9851,7 @@
     "bonus": "+{ Base HP",
     "itemId": 12,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseHP",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 4,
@@ -9827,7 +9877,7 @@
     "bonus": "+{ WIS",
     "itemId": 13,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseWIS",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -9853,7 +9903,7 @@
     "bonus": "+{ Base MP",
     "itemId": 14,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseMP",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 3,
@@ -9879,7 +9929,7 @@
     "bonus": "+{ LUK",
     "itemId": 15,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseLUK",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -9905,7 +9955,7 @@
     "bonus": "+{ Base Damage",
     "itemId": 16,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseDmg",
       "scaling": {"func": "add", "x1": 3, "x2": 0},
       "upgradeInterval": 4,
@@ -9931,7 +9981,7 @@
     "bonus": "+{ Base Accuracy.",
     "itemId": 17,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAcc",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 5,
@@ -9957,7 +10007,16 @@
     "bonus": "+{% Movement Speed",
     "itemId": 18,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 50, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 5,
+        "x2": 50,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctMoveSpd",
       "scaling": {"func": "decay", "x1": 5, "x2": 50},
       "upgradeInterval": 5,
@@ -9983,7 +10042,16 @@
     "bonus": "+{% Total Damage",
     "itemId": 19,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 16, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 16,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctDmg",
       "scaling": {"func": "decay", "x1": 16, "x2": 40},
       "upgradeInterval": 6,
@@ -10009,7 +10077,7 @@
     "bonus": "+{ STR",
     "itemId": 20,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseSTR",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
@@ -10035,7 +10103,7 @@
     "bonus": "+{ Base Defence",
     "itemId": 21,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseDef",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 7,
@@ -10061,7 +10129,7 @@
     "bonus": "+{ AGI",
     "itemId": 22,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAGI",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
@@ -10087,7 +10155,16 @@
     "bonus": "+{% Damage Toward Bosses",
     "itemId": 23,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 60, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 20,
+        "x2": 60,
+        "round": "",
+        "formula": ""
+      },
       "effect": "BossDmg",
       "scaling": {"func": "decay", "x1": 20, "x2": 60},
       "upgradeInterval": 10,
@@ -10113,7 +10190,7 @@
     "bonus": "+{ WIS",
     "itemId": 24,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseWIS",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
@@ -10139,7 +10216,7 @@
     "bonus": "+{ Base Damage",
     "itemId": 25,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseDmg",
       "scaling": {"func": "add", "x1": 6, "x2": 0},
       "upgradeInterval": 5,
@@ -10165,7 +10242,16 @@
     "bonus": "+{% Total Damage. Also grats on 1 million followers!",
     "itemId": 26,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 60, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 20,
+        "x2": 60,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctDmg",
       "scaling": {"func": "decay", "x1": 20, "x2": 60},
       "upgradeInterval": 10,
@@ -10191,7 +10277,7 @@
     "bonus": "+{ LUK",
     "itemId": 27,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseLUK",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 4,
@@ -10217,7 +10303,7 @@
     "bonus": "+{ All Stats. ''All Stats'' means STR, AGI, WIS, and LUK",
     "itemId": 28,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAllStat",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -10243,7 +10329,7 @@
     "bonus": "+{ Base Damage",
     "itemId": 29,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseDmg",
       "scaling": {"func": "add", "x1": 8, "x2": 0},
       "upgradeInterval": 6,
@@ -10269,7 +10355,16 @@
     "bonus": "+{% Total Damage",
     "itemId": 30,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 60, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 20,
+        "x2": 60,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctDmg",
       "scaling": {"func": "decay", "x1": 20, "x2": 60},
       "upgradeInterval": 10,
@@ -10295,7 +10390,7 @@
     "bonus": "+{ Base Accuracy",
     "itemId": 31,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAcc",
       "scaling": {"func": "add", "x1": 3, "x2": 0},
       "upgradeInterval": 10,
@@ -10321,7 +10416,7 @@
     "bonus": "+{ Base HP",
     "itemId": 32,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseHP",
       "scaling": {"func": "add", "x1": 10, "x2": 0},
       "upgradeInterval": 15,
@@ -10347,7 +10442,7 @@
     "bonus": "+{ STR",
     "itemId": 33,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseSTR",
       "scaling": {"func": "add", "x1": 4, "x2": 0},
       "upgradeInterval": 7,
@@ -10373,7 +10468,7 @@
     "bonus": "+{ AGI",
     "itemId": 34,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAGI",
       "scaling": {"func": "add", "x1": 4, "x2": 0},
       "upgradeInterval": 7,
@@ -10399,7 +10494,7 @@
     "bonus": "+{ WIS",
     "itemId": 35,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseWIS",
       "scaling": {"func": "add", "x1": 4, "x2": 0},
       "upgradeInterval": 7,
@@ -10425,7 +10520,7 @@
     "bonus": "+{ LUK",
     "itemId": 36,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseLUK",
       "scaling": {"func": "add", "x1": 4, "x2": 0},
       "upgradeInterval": 10,
@@ -10451,7 +10546,16 @@
     "bonus": "+{% Total Damage",
     "itemId": 37,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 80, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 25,
+        "x2": 80,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctDmg",
       "scaling": {"func": "decay", "x1": 25, "x2": 80},
       "upgradeInterval": 10,
@@ -10477,7 +10581,16 @@
     "bonus": "+{% Drop Rate",
     "itemId": 38,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 80, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 20,
+        "x2": 80,
+        "round": "",
+        "formula": ""
+      },
       "effect": "DropRate",
       "scaling": {"func": "decay", "x1": 20, "x2": 80},
       "upgradeInterval": 10,
@@ -10503,7 +10616,7 @@
     "bonus": "+{ All Stats.",
     "itemId": 39,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAllStat",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 2,
@@ -10529,7 +10642,7 @@
     "bonus": "+{ Base Damage",
     "itemId": 40,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseDmg",
       "scaling": {"func": "add", "x1": 12, "x2": 0},
       "upgradeInterval": 10,
@@ -10555,7 +10668,16 @@
     "bonus": "+{% Total Damage",
     "itemId": 41,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 200, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 35,
+        "x2": 200,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctDmg",
       "scaling": {"func": "decay", "x1": 35, "x2": 200},
       "upgradeInterval": 15,
@@ -10581,7 +10703,16 @@
     "bonus": "+{% All Stats",
     "itemId": 42,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 100, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 5,
+        "x2": 100,
+        "round": "",
+        "formula": ""
+      },
       "effect": "AllStatPct",
       "scaling": {"func": "decay", "x1": 5, "x2": 100},
       "upgradeInterval": 10,
@@ -10607,7 +10738,16 @@
     "bonus": "+{% Total Damage",
     "itemId": 43,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 200, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 50,
+        "x2": 200,
+        "round": "",
+        "formula": ""
+      },
       "effect": "PctDmg",
       "scaling": {"func": "decay", "x1": 50, "x2": 200},
       "upgradeInterval": 15,
@@ -10633,7 +10773,16 @@
     "bonus": "+{% Class EXP Multi",
     "itemId": 44,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 200, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 4,
+        "x2": 200,
+        "round": "",
+        "formula": ""
+      },
       "effect": "classxp",
       "scaling": {"func": "decay", "x1": 4, "x2": 200},
       "upgradeInterval": 15,
@@ -10659,7 +10808,7 @@
     "bonus": "+{ Base Mining Efficiency",
     "itemId": 1,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseMinEff",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
@@ -10685,7 +10834,7 @@
     "bonus": "+{ Base Choppin' Efficiency",
     "itemId": 2,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseChopEff",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
@@ -10711,7 +10860,7 @@
     "bonus": "+{% Anvil Production Speed. This affects the 'Produce' tab within the anvil.",
     "itemId": 3,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "AnvilPAspd",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -10737,7 +10886,7 @@
     "bonus": "+{% Carrying Capacity for Mining Items",
     "itemId": 4,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "MinCap",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
@@ -10763,7 +10912,16 @@
     "bonus": "+{% Multi-Ore Chance",
     "itemId": 5,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 15,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "effect": "DoubleMin",
       "scaling": {"func": "decay", "x1": 15, "x2": 40},
       "upgradeInterval": 5,
@@ -10789,7 +10947,7 @@
     "bonus": "+{% Carrying Capacity for Choppin' Items",
     "itemId": 6,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "ChopCap",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
@@ -10815,7 +10973,16 @@
     "bonus": "+{% Multi-Log Chance",
     "itemId": 7,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 15, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 15,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "effect": "DoubleChop",
       "scaling": {"func": "decay", "x1": 15, "x2": 40},
       "upgradeInterval": 5,
@@ -10841,7 +11008,7 @@
     "bonus": "+{% Carrying Capacity for Material Items",
     "itemId": 8,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "MatCap",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
@@ -10867,7 +11034,7 @@
     "bonus": "+{% Mining Exp Gain",
     "itemId": 9,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "MinExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -10893,7 +11060,7 @@
     "bonus": "+{ Base Mining Efficicency",
     "itemId": 10,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseMinEff",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 10,
@@ -10919,7 +11086,7 @@
     "bonus": "+{% Choppin Exp Gain",
     "itemId": 11,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "ChopExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -10945,7 +11112,7 @@
     "bonus": "+{ Base Choppin' Efficiency",
     "itemId": 12,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseChopEff",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 10,
@@ -10971,7 +11138,7 @@
     "bonus": "+{% Alchemy Speed",
     "itemId": 13,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "AlchSpd",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 4,
@@ -10997,7 +11164,7 @@
     "bonus": "+{% Alchemy Exp Gain",
     "itemId": 14,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "AlchExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -11023,7 +11190,7 @@
     "bonus": "+{% Liquid Regen Speed in Alchemy",
     "itemId": 15,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "LiquidSpd",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -11049,7 +11216,7 @@
     "bonus": "+{ Cap for all Liquids in Alchemy",
     "itemId": 16,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "LiquidCap",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -11075,7 +11242,7 @@
     "bonus": "+{ Base Fishing Efficiency",
     "itemId": 17,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseFishEff",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 5,
@@ -11101,7 +11268,7 @@
     "bonus": "+{% Fishing Exp Gain",
     "itemId": 18,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "FishExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -11127,7 +11294,7 @@
     "bonus": "+{ Base Catching Efficiency",
     "itemId": 19,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseCatchEff",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 5,
@@ -11153,7 +11320,7 @@
     "bonus": "+{% Catching Exp Gain",
     "itemId": 20,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "CatchExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -11179,7 +11346,7 @@
     "bonus": "+{% Carry Capacity for Fishing Items",
     "itemId": 21,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "FishCap",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
@@ -11205,7 +11372,16 @@
     "bonus": "+{% Multi-Fish Chance",
     "itemId": 22,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 20,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "effect": "DoubleFish",
       "scaling": {"func": "decay", "x1": 20, "x2": 40},
       "upgradeInterval": 5,
@@ -11231,7 +11407,7 @@
     "bonus": "+{% Carry Capacity for Catching Items",
     "itemId": 23,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "CatchCap",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
@@ -11257,7 +11433,16 @@
     "bonus": "+{% Multi-Bug Chance",
     "itemId": 24,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 40, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 20,
+        "x2": 40,
+        "round": "",
+        "formula": ""
+      },
       "effect": "DoubleCatch",
       "scaling": {"func": "decay", "x1": 20, "x2": 40},
       "upgradeInterval": 5,
@@ -11283,7 +11468,7 @@
     "bonus": "+{ Base Trapping Efficiency",
     "itemId": 25,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "TrappingEff",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 10,
@@ -11309,7 +11494,7 @@
     "bonus": "+{% Shiny Catch rate, multiplier",
     "itemId": 26,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "ShinyChance",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -11335,7 +11520,7 @@
     "bonus": "+{% Trapping Exp Gain",
     "itemId": 27,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "TrappingExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
@@ -11361,7 +11546,7 @@
     "bonus": "+{% Shiny Catch rate, multiplier",
     "itemId": 28,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "ShinyChance",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 3,
@@ -11387,7 +11572,7 @@
     "bonus": "+{% Building Speed",
     "itemId": 29,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BuildProd",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
@@ -11413,7 +11598,16 @@
     "bonus": "+{% 3D Printer Sampling Size",
     "itemId": 30,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 4, "x2": 30, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 4,
+        "x2": 30,
+        "round": "",
+        "formula": ""
+      },
       "effect": "SampleRate",
       "scaling": {"func": "decay", "x1": 4, "x2": 30},
       "upgradeInterval": 4,
@@ -11439,7 +11633,7 @@
     "bonus": "+{% Construction Exp Gain",
     "itemId": 31,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "ConstructionExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
@@ -11465,7 +11659,16 @@
     "bonus": "+{% 3D Printer Sampling Size",
     "itemId": 32,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 30, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 5,
+        "x2": 30,
+        "round": "",
+        "formula": ""
+      },
       "effect": "SampleRate",
       "scaling": {"func": "decay", "x1": 5, "x2": 30},
       "upgradeInterval": 4,
@@ -11491,7 +11694,7 @@
     "bonus": "+{ Base Worship Efficiency",
     "itemId": 33,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "WorshipEff",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 10,
@@ -11517,7 +11720,7 @@
     "bonus": "+{% Charge Rate per Hour, multiplier",
     "itemId": 34,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "WorshipCharge",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -11543,7 +11746,7 @@
     "bonus": "+{% Max Charge",
     "itemId": 35,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "WorshipMax",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -11569,7 +11772,7 @@
     "bonus": "+{ Starting Points in Worship Tower Defense",
     "itemId": 36,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "WorshipPTS",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 6,
@@ -11595,7 +11798,7 @@
     "bonus": "+{% Meal Cooking Speed",
     "itemId": 37,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "MealCook",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 15,
@@ -11621,7 +11824,7 @@
     "bonus": "+{% New Recipe Cooking Speed",
     "itemId": 38,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "RecipeCook",
       "scaling": {"func": "add", "x1": 2, "x2": 0},
       "upgradeInterval": 15,
@@ -11647,7 +11850,7 @@
     "bonus": "+{ Cooking Efficiency",
     "itemId": 39,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "CookingEff",
       "scaling": {"func": "add", "x1": 25, "x2": 0},
       "upgradeInterval": 10,
@@ -11673,7 +11876,7 @@
     "bonus": "+{% Breeding EXP Gain",
     "itemId": 40,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BreedExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
@@ -11699,7 +11902,7 @@
     "bonus": "+{% New Mob Chance",
     "itemId": 41,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "NewPet",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 15,
@@ -11725,7 +11928,7 @@
     "bonus": "+{% Lab Exp Gain",
     "itemId": 42,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "LabExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
@@ -11751,7 +11954,7 @@
     "bonus": "+{% Sailing Speed",
     "itemId": 43,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "SailSpd",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -11777,7 +11980,7 @@
     "bonus": "+{% Gaming EXP Gain",
     "itemId": 44,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "GamingExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -11803,7 +12006,7 @@
     "bonus": "+{% Divinity EXP Gain",
     "itemId": 45,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "DivineExp",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
@@ -11829,7 +12032,7 @@
     "bonus": "+{ All Skill Efficiency",
     "itemId": 46,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BaseAllEff",
       "scaling": {"func": "add", "x1": 10, "x2": 0},
       "upgradeInterval": 10,
@@ -11855,7 +12058,16 @@
     "bonus": "+{% Fishing Efficiency per Fishing Lv",
     "itemId": 47,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 0.2, "x2": 20, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 0.2,
+        "x2": 20,
+        "round": "",
+        "formula": ""
+      },
       "effect": "FishEffPerLv",
       "scaling": {"func": "decay", "x1": 0.2, "x2": 20},
       "upgradeInterval": 2,
@@ -11881,7 +12093,7 @@
     "bonus": "+{% Crop Evolution Chance",
     "itemId": 48,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "CropEvo",
       "scaling": {"func": "add", "x1": 5, "x2": 0},
       "upgradeInterval": 5,
@@ -11907,7 +12119,16 @@
     "bonus": "+{% Sneaking EXP Gain",
     "itemId": 49,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 150, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 50,
+        "x2": 150,
+        "round": "",
+        "formula": ""
+      },
       "effect": "SneakExp",
       "scaling": {"func": "decay", "x1": 50, "x2": 150},
       "upgradeInterval": 8,
@@ -11933,7 +12154,7 @@
     "bonus": "+{% Jade Coin Gain",
     "itemId": 50,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "JadeCoin",
       "scaling": {"func": "add", "x1": 0.5, "x2": 0},
       "upgradeInterval": 10,
@@ -11959,7 +12180,16 @@
     "bonus": "+{% Summoning EXP Gain",
     "itemId": 51,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 150, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 50,
+        "x2": 150,
+        "round": "",
+        "formula": ""
+      },
       "effect": "SummonExp",
       "scaling": {"func": "decay", "x1": 50, "x2": 150},
       "upgradeInterval": 8,
@@ -11985,7 +12215,7 @@
     "bonus": "+{% White Essence Gain",
     "itemId": 52,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "WhiteEss",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
@@ -12011,7 +12241,7 @@
     "bonus": "+{% G, Y, B Essence Gain",
     "itemId": 53,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "123Ess",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
@@ -12037,7 +12267,7 @@
     "bonus": "+{% P, R, C Essence Gain",
     "itemId": 54,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "456Ess",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 8,
@@ -12063,7 +12293,16 @@
     "bonus": "+{% Spelunking Amber gain",
     "itemId": 55,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 150, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 30,
+        "x2": 150,
+        "round": "",
+        "formula": ""
+      },
       "effect": "spelunkamb",
       "scaling": {"func": "decay", "x1": 30, "x2": 150},
       "upgradeInterval": 8,
@@ -12089,7 +12328,16 @@
     "bonus": "+{% Spelunking Efficiency",
     "itemId": 56,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 220, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 200,
+        "x2": 220,
+        "round": "",
+        "formula": ""
+      },
       "effect": "spelunkeff",
       "scaling": {"func": "decay", "x1": 200, "x2": 220},
       "upgradeInterval": 8,
@@ -12115,7 +12363,16 @@
     "bonus": "+{% Spelunking EXP Gain",
     "itemId": 57,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 150, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 50,
+        "x2": 150,
+        "round": "",
+        "formula": ""
+      },
       "effect": "spelunkxp",
       "scaling": {"func": "decay", "x1": 50, "x2": 150},
       "upgradeInterval": 8,
@@ -12141,7 +12398,16 @@
     "bonus": "+{% Quest Exp",
     "itemId": 1,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 50, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 70,
+        "x2": 50,
+        "round": "",
+        "formula": ""
+      },
       "effect": "QuestExp",
       "scaling": {"func": "decay", "x1": 70, "x2": 50},
       "upgradeInterval": 10,
@@ -12167,7 +12433,7 @@
     "bonus": "+{% Carry Capacity for ALL item types!",
     "itemId": 2,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "AllCarryCap",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 4,
@@ -12193,7 +12459,16 @@
     "bonus": "+{% Crystal Monster Spawn Chance",
     "itemId": 3,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 110, "x2": 50, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 110,
+        "x2": 50,
+        "round": "",
+        "formula": ""
+      },
       "effect": "CrySpawn",
       "scaling": {"func": "decay", "x1": 110, "x2": 50},
       "upgradeInterval": 10,
@@ -12219,7 +12494,16 @@
     "bonus": "+{% Arcade Ball recharge rate",
     "itemId": 4,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 100, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 50,
+        "x2": 100,
+        "round": "",
+        "formula": ""
+      },
       "effect": "ArcadeBallz",
       "scaling": {"func": "decay", "x1": 50, "x2": 100},
       "upgradeInterval": 10,
@@ -12245,7 +12529,16 @@
     "bonus": "+{% reduced golden ball cost for upgrades",
     "itemId": 5,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 40,
+        "x2": 100,
+        "round": "",
+        "formula": ""
+      },
       "effect": "GoldBallz",
       "scaling": {"func": "decay", "x1": 40, "x2": 100},
       "upgradeInterval": 10,
@@ -12271,7 +12564,7 @@
     "bonus": "+{% Effect from Boost Food, like Potions and stuff, like, such as!",
     "itemId": 6,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BFood",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -12297,7 +12590,7 @@
     "bonus": "+{% Effect from Golden Food. Sparkle sparkle!",
     "itemId": 7,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "GFood",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 4,
@@ -12323,7 +12616,16 @@
     "bonus": "+{hr Arcade Ball claim max time",
     "itemId": 8,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 30, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 12,
+        "x2": 30,
+        "round": "",
+        "formula": ""
+      },
       "effect": "ArcadeTimeMax",
       "scaling": {"func": "decay", "x1": 12, "x2": 30},
       "upgradeInterval": 5,
@@ -12349,7 +12651,7 @@
     "bonus": "+{% Card Drop Rate. Go get them cards boy-o!",
     "itemId": 9,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "CardDrop",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 10,
@@ -12375,7 +12677,16 @@
     "bonus": "+{% Forge Max Capacity",
     "itemId": 10,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 120, "x2": 250, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 120,
+        "x2": 250,
+        "round": "",
+        "formula": ""
+      },
       "effect": "ForgeCap",
       "scaling": {"func": "decay", "x1": 120, "x2": 250},
       "upgradeInterval": 10,
@@ -12401,7 +12712,16 @@
     "bonus": "+{% Shop Stock Quantity",
     "itemId": 11,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 35, "x2": 100, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 35,
+        "x2": 100,
+        "round": "",
+        "formula": ""
+      },
       "effect": "ShopQty",
       "scaling": {"func": "decay", "x1": 35, "x2": 100},
       "upgradeInterval": 10,
@@ -12427,7 +12747,16 @@
     "bonus": "+{% Sigil Charge rate",
     "itemId": 12,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 150, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 40,
+        "x2": 150,
+        "round": "",
+        "formula": ""
+      },
       "effect": "SigilCharge",
       "scaling": {"func": "decay", "x1": 40, "x2": 150},
       "upgradeInterval": 12,
@@ -12453,7 +12782,7 @@
     "bonus": "+{ Talent Points for Tab 1",
     "itemId": 13,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "Talent1",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -12479,7 +12808,7 @@
     "bonus": "+{ Talent Points for Tab 2",
     "itemId": 14,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "Talent2",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -12505,7 +12834,7 @@
     "bonus": "+{ Talent Points for Tab 3",
     "itemId": 15,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "Talent3",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -12531,7 +12860,7 @@
     "bonus": "+{ Talent Points for Tab 4",
     "itemId": 16,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "Talent4",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -12557,7 +12886,7 @@
     "bonus": "+{ Talent Points for Tab 5",
     "itemId": 17,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "Talent5",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -12583,7 +12912,7 @@
     "bonus": "+{ Talent Points for Star Tab",
     "itemId": 18,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "TalentS",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -12609,7 +12938,7 @@
     "bonus": "+{% Base Multikill Rate, for all worlds.",
     "itemId": 19,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "Overkill",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -12635,7 +12964,7 @@
     "bonus": "+{% Talent Book Library Refresh Speed",
     "itemId": 20,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "BookSpd",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 2,
@@ -12661,7 +12990,7 @@
     "bonus": "+{% DNA gained from Splicing",
     "itemId": 21,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "DNAsplice",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 3,
@@ -12687,7 +13016,7 @@
     "bonus": "+{% Faster refinery cycles",
     "itemId": 22,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "RefinerySpd",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 5,
@@ -12713,7 +13042,16 @@
     "bonus": "+{% Lower Atom Upgrade Costs",
     "itemId": 23,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 80, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 20,
+        "x2": 80,
+        "round": "",
+        "formula": ""
+      },
       "effect": "AtomCost",
       "scaling": {"func": "decay", "x1": 20, "x2": 80},
       "upgradeInterval": 8,
@@ -12739,7 +13077,16 @@
     "bonus": "+{% more Resources from all Caverns",
     "itemId": 24,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 100, "x2": 250, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 100,
+        "x2": 250,
+        "round": "",
+        "formula": ""
+      },
       "effect": "CavernRes",
       "scaling": {"func": "decay", "x1": 100, "x2": 250},
       "upgradeInterval": 20,
@@ -12765,7 +13112,16 @@
     "bonus": "+{% Study rate for Bolaia",
     "itemId": 25,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 160, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 30,
+        "x2": 160,
+        "round": "",
+        "formula": ""
+      },
       "effect": "VillageStudy",
       "scaling": {"func": "decay", "x1": 30, "x2": 160},
       "upgradeInterval": 15,
@@ -12791,7 +13147,7 @@
     "bonus": "+{ daily Kattlekruk bubble LVs",
     "itemId": 26,
     "stampData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "effect": "krukd",
       "scaling": {"func": "add", "x1": 1, "x2": 0},
       "upgradeInterval": 1,
@@ -12817,7 +13173,16 @@
     "bonus": "+{% Daily Coral gain for the Coral Reef",
     "itemId": 27,
     "stampData": {
-      "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 150, "round": ""},
+      "bonusCurve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 10,
+        "x2": 150,
+        "round": "",
+        "formula": ""
+      },
       "effect": "corale",
       "scaling": {"func": "decay", "x1": 10, "x2": 150},
       "upgradeInterval": 15,
@@ -37887,7 +38252,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mushG",
       "id": "A0",
       "tierRequirement": 5,
@@ -37910,7 +38275,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mushR",
       "id": "A1",
       "tierRequirement": 10,
@@ -37933,7 +38298,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogG",
       "id": "A2",
       "tierRequirement": 6,
@@ -37956,7 +38321,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "beanG",
       "id": "A3",
       "tierRequirement": 7,
@@ -37979,7 +38344,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "slimeG",
       "id": "A4",
       "tierRequirement": 8,
@@ -38002,7 +38367,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "snakeG",
       "id": "A5",
       "tierRequirement": 9,
@@ -38025,7 +38390,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "carrotO",
       "id": "A6",
       "tierRequirement": 10,
@@ -38048,7 +38413,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "goblinG",
       "id": "A7",
       "tierRequirement": 10,
@@ -38071,7 +38436,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "plank",
       "id": "A8",
       "tierRequirement": 10,
@@ -38094,7 +38459,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogBIG",
       "id": "A9",
       "tierRequirement": 10,
@@ -38117,7 +38482,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "poopSmall",
       "id": "A10",
       "tierRequirement": 10,
@@ -38140,7 +38505,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "ratB",
       "id": "A11",
       "tierRequirement": 10,
@@ -38163,7 +38528,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "branch",
       "id": "A12",
       "tierRequirement": 10,
@@ -38186,7 +38551,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "acorn",
       "id": "A13",
       "tierRequirement": 10,
@@ -38209,7 +38574,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Crystal0",
       "id": "A14",
       "tierRequirement": 3,
@@ -38232,7 +38597,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "poopD",
       "id": "A15",
       "tierRequirement": 1,
@@ -38255,7 +38620,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mushW",
       "id": "A16",
       "tierRequirement": 10,
@@ -38278,7 +38643,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "jarSand",
       "id": "B1",
       "tierRequirement": 10,
@@ -38301,7 +38666,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mimicA",
       "id": "B2",
       "tierRequirement": 10,
@@ -38324,7 +38689,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "crabcake",
       "id": "B3",
       "tierRequirement": 10,
@@ -38347,7 +38712,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "coconut",
       "id": "B4",
       "tierRequirement": 10,
@@ -38370,7 +38735,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "sandcastle",
       "id": "B5",
       "tierRequirement": 10,
@@ -38393,7 +38758,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "pincermin",
       "id": "B6",
       "tierRequirement": 10,
@@ -38416,7 +38781,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "potato",
       "id": "B7",
       "tierRequirement": 10,
@@ -38439,7 +38804,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "steak",
       "id": "B8",
       "tierRequirement": 10,
@@ -38462,7 +38827,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "moonman",
       "id": "B9",
       "tierRequirement": 10,
@@ -38485,7 +38850,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "sandgiant",
       "id": "B10",
       "tierRequirement": 10,
@@ -38508,7 +38873,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "snailZ",
       "id": "B11",
       "tierRequirement": 10,
@@ -38531,7 +38896,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "shovelR",
       "id": "B12",
       "tierRequirement": 10,
@@ -38554,7 +38919,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Crystal1",
       "id": "B13",
       "tierRequirement": 3,
@@ -38577,7 +38942,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bandit_Bob",
       "id": "B14",
       "tierRequirement": 1,
@@ -38600,7 +38965,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Copper",
       "id": "C1",
       "tierRequirement": 10,
@@ -38623,7 +38988,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Iron",
       "id": "C2",
       "tierRequirement": 10,
@@ -38646,7 +39011,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Gold",
       "id": "C3",
       "tierRequirement": 10,
@@ -38669,7 +39034,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "OakTree",
       "id": "C4",
       "tierRequirement": 10,
@@ -38692,7 +39057,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "BirchTree",
       "id": "C5",
       "tierRequirement": 10,
@@ -38715,7 +39080,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "JungleTree",
       "id": "C6",
       "tierRequirement": 10,
@@ -38738,7 +39103,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "ForestTree",
       "id": "C7",
       "tierRequirement": 10,
@@ -38761,7 +39126,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish1",
       "id": "C8",
       "tierRequirement": 10,
@@ -38784,7 +39149,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish2",
       "id": "C9",
       "tierRequirement": 10,
@@ -38807,7 +39172,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish3",
       "id": "C10",
       "tierRequirement": 10,
@@ -38830,7 +39195,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug1",
       "id": "C11",
       "tierRequirement": 10,
@@ -38853,7 +39218,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug2",
       "id": "C12",
       "tierRequirement": 10,
@@ -38915,7 +39280,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "ForgeA",
       "id": "C16",
       "tierRequirement": 10,
@@ -38938,7 +39303,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Dementia",
       "id": "D1",
       "tierRequirement": 10,
@@ -38961,7 +39326,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Plat",
       "id": "D2",
       "tierRequirement": 10,
@@ -38984,7 +39349,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Void",
       "id": "D3",
       "tierRequirement": 10,
@@ -39007,7 +39372,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Lustre",
       "id": "D4",
       "tierRequirement": 10,
@@ -39030,7 +39395,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "ToiletTree",
       "id": "D5",
       "tierRequirement": 10,
@@ -39053,7 +39418,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "StumpTree",
       "id": "D6",
       "tierRequirement": 10,
@@ -39076,7 +39441,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "PalmTree",
       "id": "D7",
       "tierRequirement": 10,
@@ -39099,7 +39464,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SaharanFoal",
       "id": "D8",
       "tierRequirement": 10,
@@ -39122,7 +39487,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug4",
       "id": "D9",
       "tierRequirement": 10,
@@ -39145,7 +39510,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug3",
       "id": "D10",
       "tierRequirement": 10,
@@ -39168,7 +39533,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish4",
       "id": "D11",
       "tierRequirement": 10,
@@ -39217,7 +39582,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "ForgeB",
       "id": "D16",
       "tierRequirement": 10,
@@ -39240,7 +39605,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SoulCard1",
       "id": "D17",
       "tierRequirement": 3,
@@ -39263,7 +39628,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SoulCard2",
       "id": "D18",
       "tierRequirement": 3,
@@ -39286,7 +39651,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard1",
       "id": "D19",
       "tierRequirement": 4,
@@ -39309,7 +39674,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard2",
       "id": "D20",
       "tierRequirement": 4,
@@ -39332,7 +39697,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard3",
       "id": "D21",
       "tierRequirement": 4,
@@ -39355,7 +39720,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "sheep",
       "id": "E0",
       "tierRequirement": 11,
@@ -39378,7 +39743,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "flake",
       "id": "E1",
       "tierRequirement": 12,
@@ -39401,7 +39766,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 9, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 9, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "stache",
       "id": "E2",
       "tierRequirement": 13,
@@ -39424,7 +39789,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "bloque",
       "id": "E3",
       "tierRequirement": 14,
@@ -39447,7 +39812,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mamoth",
       "id": "E4",
       "tierRequirement": 15,
@@ -39470,7 +39835,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "snowball",
       "id": "E5",
       "tierRequirement": 15,
@@ -39493,7 +39858,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "penguin",
       "id": "E6",
       "tierRequirement": 15,
@@ -39516,7 +39881,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "thermostat",
       "id": "E7",
       "tierRequirement": 15,
@@ -39539,7 +39904,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "glass",
       "id": "E8",
       "tierRequirement": 17,
@@ -39562,7 +39927,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "snakeB",
       "id": "E9",
       "tierRequirement": 17,
@@ -39585,7 +39950,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "speaker",
       "id": "E10",
       "tierRequirement": 17,
@@ -39608,7 +39973,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "eye",
       "id": "E11",
       "tierRequirement": 17,
@@ -39631,7 +39996,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "skele",
       "id": "E12",
       "tierRequirement": 15,
@@ -39654,7 +40019,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "skele2",
       "id": "E13",
       "tierRequirement": 15,
@@ -39677,7 +40042,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "ram",
       "id": "E14",
       "tierRequirement": 20,
@@ -39700,7 +40065,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Crystal2",
       "id": "E15",
       "tierRequirement": 10,
@@ -39736,7 +40101,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Tree7",
       "id": "F2",
       "tierRequirement": 10,
@@ -39759,7 +40124,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SoulCard3",
       "id": "F3",
       "tierRequirement": 3,
@@ -39782,7 +40147,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard4",
       "id": "F4",
       "tierRequirement": 4,
@@ -39805,7 +40170,16 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {
+        "kind": "add",
+        "per": 1.25,
+        "base": 0,
+        "every": 0,
+        "x1": 0,
+        "x2": 0,
+        "round": "",
+        "formula": ""
+      },
       "monster": "CritterCard5",
       "id": "F5",
       "tierRequirement": 4,
@@ -39828,7 +40202,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard6",
       "id": "F6",
       "tierRequirement": 5,
@@ -39851,7 +40225,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard7",
       "id": "F7",
       "tierRequirement": 6,
@@ -39874,7 +40248,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug5",
       "id": "F8",
       "tierRequirement": 10,
@@ -39897,7 +40271,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug6",
       "id": "F9",
       "tierRequirement": 10,
@@ -39920,7 +40294,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SoulCard4",
       "id": "F10",
       "tierRequirement": 4,
@@ -39943,7 +40317,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SoulCard5",
       "id": "F11",
       "tierRequirement": 5,
@@ -39966,7 +40340,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Tree8",
       "id": "F12",
       "tierRequirement": 10,
@@ -39989,7 +40363,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "AlienTree",
       "id": "F13",
       "tierRequirement": 10,
@@ -40012,7 +40386,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug7",
       "id": "F14",
       "tierRequirement": 10,
@@ -40035,7 +40409,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug8",
       "id": "F15",
       "tierRequirement": 10,
@@ -40058,7 +40432,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Starfire",
       "id": "F16",
       "tierRequirement": 12,
@@ -40081,7 +40455,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard8",
       "id": "F17",
       "tierRequirement": 7,
@@ -40104,7 +40478,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard9",
       "id": "F18",
       "tierRequirement": 9,
@@ -40127,7 +40501,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard10",
       "id": "F19",
       "tierRequirement": 12,
@@ -40150,7 +40524,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish5",
       "id": "F20",
       "tierRequirement": 8,
@@ -40173,7 +40547,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish6",
       "id": "F21",
       "tierRequirement": 10,
@@ -40196,7 +40570,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish7",
       "id": "F22",
       "tierRequirement": 10,
@@ -40219,7 +40593,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish8",
       "id": "F23",
       "tierRequirement": 10,
@@ -40242,7 +40616,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Tree9",
       "id": "F24",
       "tierRequirement": 12,
@@ -40265,7 +40639,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Tree10",
       "id": "F25",
       "tierRequirement": 15,
@@ -40288,7 +40662,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug9",
       "id": "F26",
       "tierRequirement": 12,
@@ -40311,7 +40685,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug10",
       "id": "F27",
       "tierRequirement": 15,
@@ -40334,7 +40708,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SoulCard6",
       "id": "F28",
       "tierRequirement": 7,
@@ -40357,7 +40731,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Dreadlo",
       "id": "F29",
       "tierRequirement": 15,
@@ -40380,7 +40754,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish9",
       "id": "F30",
       "tierRequirement": 15,
@@ -40403,7 +40777,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish10",
       "id": "F31",
       "tierRequirement": 18,
@@ -40426,7 +40800,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish11",
       "id": "F32",
       "tierRequirement": 24,
@@ -40449,7 +40823,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Fish12",
       "id": "F33",
       "tierRequirement": 30,
@@ -40472,7 +40846,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Tree12",
       "id": "F34",
       "tierRequirement": 15,
@@ -40495,7 +40869,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Tree13",
       "id": "F35",
       "tierRequirement": 15,
@@ -40518,7 +40892,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SoulCard7",
       "id": "F36",
       "tierRequirement": 7,
@@ -40541,7 +40915,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug12",
       "id": "F37",
       "tierRequirement": 15,
@@ -40564,7 +40938,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug13",
       "id": "F38",
       "tierRequirement": 15,
@@ -40587,7 +40961,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Godshard",
       "id": "F39",
       "tierRequirement": 400,
@@ -40610,7 +40984,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Tree14",
       "id": "F40",
       "tierRequirement": 1000,
@@ -40633,7 +41007,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SpelunkingCard0",
       "id": "F41",
       "tierRequirement": 100,
@@ -40656,7 +41030,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SpelunkingCard1",
       "id": "F42",
       "tierRequirement": 300,
@@ -40679,7 +41053,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SpelunkingCard2",
       "id": "F43",
       "tierRequirement": 3000,
@@ -40702,7 +41076,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Prehistrium",
       "id": "F44",
       "tierRequirement": 5000,
@@ -40725,7 +41099,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SoulCard8",
       "id": "F45",
       "tierRequirement": 250,
@@ -40748,7 +41122,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Bug14",
       "id": "F46",
       "tierRequirement": 1000,
@@ -40771,7 +41145,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "CritterCard11",
       "id": "F47",
       "tierRequirement": 50,
@@ -40794,7 +41168,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SpelunkingCard3",
       "id": "F48",
       "tierRequirement": 40000,
@@ -40817,7 +41191,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SpelunkingCard4",
       "id": "F49",
       "tierRequirement": 150000,
@@ -40840,7 +41214,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SpelunkingCard5",
       "id": "F50",
       "tierRequirement": 2500000,
@@ -40863,7 +41237,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SpelunkingCard6",
       "id": "F51",
       "tierRequirement": 4000000,
@@ -40886,7 +41260,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mushP",
       "id": "G1",
       "tierRequirement": 15,
@@ -40909,7 +41283,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4a2",
       "id": "G2",
       "tierRequirement": 17,
@@ -40932,7 +41306,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4a3",
       "id": "G3",
       "tierRequirement": 18,
@@ -40955,7 +41329,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "demonP",
       "id": "G4",
       "tierRequirement": 19,
@@ -40978,7 +41352,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4b1",
       "id": "G5",
       "tierRequirement": 21,
@@ -41001,7 +41375,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4b2",
       "id": "G6",
       "tierRequirement": 20,
@@ -41024,7 +41398,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4b3",
       "id": "G7",
       "tierRequirement": 22,
@@ -41047,7 +41421,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4b4",
       "id": "G8",
       "tierRequirement": 23,
@@ -41070,7 +41444,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4b5",
       "id": "G9",
       "tierRequirement": 24,
@@ -41093,7 +41467,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4c1",
       "id": "G10",
       "tierRequirement": 26,
@@ -41116,7 +41490,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4c2",
       "id": "G11",
       "tierRequirement": 27,
@@ -41139,7 +41513,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4c3",
       "id": "G12",
       "tierRequirement": 28,
@@ -41162,7 +41536,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w4c4",
       "id": "G13",
       "tierRequirement": 30,
@@ -41185,7 +41559,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Crystal3",
       "id": "G14",
       "tierRequirement": 10,
@@ -41208,7 +41582,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5a1",
       "id": "H1",
       "tierRequirement": 25,
@@ -41231,7 +41605,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5a2",
       "id": "H2",
       "tierRequirement": 28,
@@ -41254,7 +41628,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5a3",
       "id": "H3",
       "tierRequirement": 32,
@@ -41277,7 +41651,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5a4",
       "id": "H4",
       "tierRequirement": 35,
@@ -41300,7 +41674,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5a5",
       "id": "H5",
       "tierRequirement": 45,
@@ -41323,7 +41697,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5b1",
       "id": "H6",
       "tierRequirement": 48,
@@ -41346,7 +41720,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5b2",
       "id": "H7",
       "tierRequirement": 52,
@@ -41369,7 +41743,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5b3",
       "id": "H8",
       "tierRequirement": 60,
@@ -41392,7 +41766,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5b4",
       "id": "H9",
       "tierRequirement": 65,
@@ -41415,7 +41789,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5b5",
       "id": "H10",
       "tierRequirement": 70,
@@ -41438,7 +41812,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5b6",
       "id": "H11",
       "tierRequirement": 75,
@@ -41461,7 +41835,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5c1",
       "id": "H12",
       "tierRequirement": 80,
@@ -41484,7 +41858,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w5c2",
       "id": "H13",
       "tierRequirement": 100,
@@ -41507,7 +41881,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Crystal4",
       "id": "H14",
       "tierRequirement": 15,
@@ -41530,7 +41904,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "caveB",
       "id": "H15",
       "tierRequirement": 5000,
@@ -41553,7 +41927,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "caveC",
       "id": "H16",
       "tierRequirement": 10000,
@@ -41576,7 +41950,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "caveD",
       "id": "H17",
       "tierRequirement": 1000000,
@@ -41599,7 +41973,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6a1",
       "id": "I1",
       "tierRequirement": 50,
@@ -41622,7 +41996,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6a2",
       "id": "I2",
       "tierRequirement": 60,
@@ -41645,7 +42019,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6a3",
       "id": "I3",
       "tierRequirement": 75,
@@ -41668,7 +42042,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6a4",
       "id": "I4",
       "tierRequirement": 85,
@@ -41691,7 +42065,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6a5",
       "id": "I5",
       "tierRequirement": 100,
@@ -41714,7 +42088,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6b1",
       "id": "I6",
       "tierRequirement": 150,
@@ -41737,7 +42111,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6b2",
       "id": "I7",
       "tierRequirement": 170,
@@ -41760,7 +42134,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6b3",
       "id": "I8",
       "tierRequirement": 200,
@@ -41783,7 +42157,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6b4",
       "id": "I9",
       "tierRequirement": 250,
@@ -41806,7 +42180,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6c1",
       "id": "I10",
       "tierRequirement": 400,
@@ -41829,7 +42203,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6c2",
       "id": "I11",
       "tierRequirement": 500,
@@ -41852,7 +42226,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6d1",
       "id": "I12",
       "tierRequirement": 900,
@@ -41875,7 +42249,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6d2",
       "id": "I13",
       "tierRequirement": 1300,
@@ -41898,7 +42272,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w6d3",
       "id": "I14",
       "tierRequirement": 2500,
@@ -41921,7 +42295,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Crystal5",
       "id": "I15",
       "tierRequirement": 5000,
@@ -41944,7 +42318,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a1",
       "id": "J1",
       "tierRequirement": 5000,
@@ -41967,7 +42341,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a2",
       "id": "J2",
       "tierRequirement": 7000,
@@ -41990,7 +42364,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a3",
       "id": "J3",
       "tierRequirement": 8500,
@@ -42013,7 +42387,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a4",
       "id": "J4",
       "tierRequirement": 11000,
@@ -42036,7 +42410,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a5",
       "id": "J5",
       "tierRequirement": 15000,
@@ -42059,7 +42433,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a6",
       "id": "J6",
       "tierRequirement": 25000,
@@ -42082,7 +42456,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a7",
       "id": "J7",
       "tierRequirement": 35000,
@@ -42105,7 +42479,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a8",
       "id": "J8",
       "tierRequirement": 65000,
@@ -42128,7 +42502,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a9",
       "id": "J9",
       "tierRequirement": 100000,
@@ -42151,7 +42525,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a10",
       "id": "J10",
       "tierRequirement": 150000,
@@ -42174,7 +42548,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a11",
       "id": "J11",
       "tierRequirement": 250000,
@@ -42197,7 +42571,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7a12",
       "id": "J12",
       "tierRequirement": 400000,
@@ -42220,7 +42594,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b1",
       "id": "J13",
       "tierRequirement": 100000,
@@ -42243,7 +42617,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b2",
       "id": "J14",
       "tierRequirement": 300000,
@@ -42266,7 +42640,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b3",
       "id": "J15",
       "tierRequirement": 500000,
@@ -42289,7 +42663,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b4",
       "id": "J16",
       "tierRequirement": 900000,
@@ -42312,7 +42686,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b5",
       "id": "J17",
       "tierRequirement": 1500000,
@@ -42335,7 +42709,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b6",
       "id": "J18",
       "tierRequirement": 3500000,
@@ -42358,7 +42732,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b7",
       "id": "J19",
       "tierRequirement": 6000000,
@@ -42381,7 +42755,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b8",
       "id": "J20",
       "tierRequirement": 10000000,
@@ -42404,7 +42778,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b9",
       "id": "J21",
       "tierRequirement": 20000000,
@@ -42427,7 +42801,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b10",
       "id": "J22",
       "tierRequirement": 30000000,
@@ -42450,7 +42824,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b11",
       "id": "J23",
       "tierRequirement": 20000000,
@@ -42473,7 +42847,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "w7b12",
       "id": "J24",
       "tierRequirement": 40000000,
@@ -42496,7 +42870,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Crystal6",
       "id": "J99",
       "tierRequirement": 2500000,
@@ -42519,7 +42893,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogP",
       "id": "X0",
       "tierRequirement": 1.5,
@@ -42542,7 +42916,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogD",
       "id": "X1",
       "tierRequirement": 2,
@@ -42565,7 +42939,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogY",
       "id": "X2",
       "tierRequirement": 2,
@@ -42588,7 +42962,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogGR",
       "id": "X3",
       "tierRequirement": 1.5,
@@ -42611,7 +42985,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogGR2",
       "id": "X4",
       "tierRequirement": 1.5,
@@ -42634,7 +43008,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogGR3",
       "id": "X5",
       "tierRequirement": 1.5,
@@ -42657,7 +43031,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogGR4",
       "id": "X21",
       "tierRequirement": 1,
@@ -42680,7 +43054,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogGG",
       "id": "X22",
       "tierRequirement": 5,
@@ -42703,7 +43077,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "target",
       "id": "X6",
       "tierRequirement": 2,
@@ -42726,7 +43100,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "rocky",
       "id": "X7",
       "tierRequirement": 2,
@@ -42749,7 +43123,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "cactus",
       "id": "X8",
       "tierRequirement": 2,
@@ -42772,7 +43146,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "steakR",
       "id": "X9",
       "tierRequirement": 2,
@@ -42795,7 +43169,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "potatoB",
       "id": "X10",
       "tierRequirement": 5,
@@ -42818,7 +43192,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "snakeZ",
       "id": "X11",
       "tierRequirement": 1.5,
@@ -42841,7 +43215,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "snakeZ2",
       "id": "X12",
       "tierRequirement": 1.5,
@@ -42864,7 +43238,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "snakeZ3",
       "id": "X13",
       "tierRequirement": 1.5,
@@ -42887,7 +43261,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogR",
       "id": "X14",
       "tierRequirement": 2,
@@ -42910,7 +43284,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "frogW",
       "id": "X15",
       "tierRequirement": 3,
@@ -42933,7 +43307,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "totem",
       "id": "X16",
       "tierRequirement": 2,
@@ -42956,7 +43330,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "iceknight",
       "id": "X17",
       "tierRequirement": 8,
@@ -42979,7 +43353,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "iceBossZ",
       "id": "X18",
       "tierRequirement": 2,
@@ -43002,7 +43376,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "iceBossZ2",
       "id": "X19",
       "tierRequirement": 1.5,
@@ -43025,7 +43399,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "iceBossZ3",
       "id": "X20",
       "tierRequirement": 1.5,
@@ -43048,7 +43422,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "ghost",
       "id": "Y0",
       "tierRequirement": 2,
@@ -43071,7 +43445,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "xmasEvent",
       "id": "Y1",
       "tierRequirement": 1.5,
@@ -43094,7 +43468,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "xmasEvent2",
       "id": "Y2",
       "tierRequirement": 1.5,
@@ -43117,7 +43491,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "slimeR",
       "id": "Y3",
       "tierRequirement": 2,
@@ -43140,7 +43514,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "loveEvent",
       "id": "Y4",
       "tierRequirement": 1.5,
@@ -43163,7 +43537,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "loveEvent2",
       "id": "Y5",
       "tierRequirement": 1.5,
@@ -43186,7 +43560,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "sheepB",
       "id": "Y6",
       "tierRequirement": 3,
@@ -43209,7 +43583,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "snakeY",
       "id": "Y7",
       "tierRequirement": 3,
@@ -43232,7 +43606,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "EasterEvent1",
       "id": "Y8",
       "tierRequirement": 1.5,
@@ -43255,7 +43629,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "EasterEvent2",
       "id": "Y9",
       "tierRequirement": 1.5,
@@ -43278,7 +43652,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "crabcakeB",
       "id": "Y10",
       "tierRequirement": 4,
@@ -43301,7 +43675,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SummerEvent1",
       "id": "Y11",
       "tierRequirement": 8,
@@ -43324,7 +43698,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "SummerEvent2",
       "id": "Y12",
       "tierRequirement": 8,
@@ -43347,7 +43721,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "shovelY",
       "id": "Y13",
       "tierRequirement": 4,
@@ -43370,7 +43744,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "xmasEvent3",
       "id": "Y14",
       "tierRequirement": 1,
@@ -43393,7 +43767,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "loveEvent3",
       "id": "Y15",
       "tierRequirement": 1.5,
@@ -43416,7 +43790,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "springEvent1",
       "id": "Y16",
       "tierRequirement": 1,
@@ -43439,7 +43813,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "springEvent2",
       "id": "Y17",
       "tierRequirement": 1,
@@ -43462,7 +43836,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "fallEvent1",
       "id": "Y18",
       "tierRequirement": 3,
@@ -43485,7 +43859,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "anni4Event1",
       "id": "Y19",
       "tierRequirement": 4,
@@ -43508,7 +43882,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "cropfallEvent1",
       "id": "Y20",
       "tierRequirement": 6,
@@ -43531,7 +43905,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "xmasEvent4",
       "id": "Y21",
       "tierRequirement": 1,
@@ -43554,7 +43928,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "luckEvent1",
       "id": "Y22",
       "tierRequirement": 5,
@@ -43577,7 +43951,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "luckEvent2",
       "id": "Y23",
       "tierRequirement": 5,
@@ -43600,7 +43974,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "anni5Event1",
       "id": "Y24",
       "tierRequirement": 6,
@@ -43623,7 +43997,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "fallEvent2",
       "id": "Y25",
       "tierRequirement": 5,
@@ -43646,7 +44020,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "babayaga",
       "id": "Z0",
       "tierRequirement": 1.5,
@@ -43669,7 +44043,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "poopBig",
       "id": "Z1",
       "tierRequirement": 1.5,
@@ -43692,7 +44066,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "wolfA",
       "id": "Z2",
       "tierRequirement": 1.5,
@@ -43715,7 +44089,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss2A",
       "id": "Z3",
       "tierRequirement": 1.5,
@@ -43738,7 +44112,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "wolfB",
       "id": "Z4",
       "tierRequirement": 1.5,
@@ -43761,7 +44135,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "babaHour",
       "id": "Z5",
       "tierRequirement": 1.5,
@@ -43784,7 +44158,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "babaMummy",
       "id": "Z6",
       "tierRequirement": 1.5,
@@ -43807,7 +44181,16 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3.75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {
+        "kind": "add",
+        "per": 3.75,
+        "base": 0,
+        "every": 0,
+        "x1": 0,
+        "x2": 0,
+        "round": "",
+        "formula": ""
+      },
       "monster": "Boss2B",
       "id": "Z7",
       "tierRequirement": 1.5,
@@ -43830,7 +44213,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss3A",
       "id": "Z8",
       "tierRequirement": 1.5,
@@ -43853,7 +44236,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss3B",
       "id": "Z9",
       "tierRequirement": 1.5,
@@ -43876,7 +44259,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss4A",
       "id": "Z10",
       "tierRequirement": 2,
@@ -43899,7 +44282,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss4B",
       "id": "Z11",
       "tierRequirement": 2,
@@ -43922,7 +44305,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mini3a",
       "id": "Z12",
       "tierRequirement": 5,
@@ -43945,7 +44328,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mini4a",
       "id": "Z13",
       "tierRequirement": 5,
@@ -43968,7 +44351,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "wolfC",
       "id": "Z14",
       "tierRequirement": 10,
@@ -43991,7 +44374,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss2C",
       "id": "Z15",
       "tierRequirement": 11,
@@ -44014,7 +44397,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss3C",
       "id": "Z16",
       "tierRequirement": 12,
@@ -44037,7 +44420,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss4C",
       "id": "Z17",
       "tierRequirement": 4,
@@ -44060,7 +44443,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss5A",
       "id": "Z18",
       "tierRequirement": 3,
@@ -44083,7 +44466,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss5B",
       "id": "Z19",
       "tierRequirement": 4,
@@ -44106,7 +44489,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 18, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 18, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss5C",
       "id": "Z20",
       "tierRequirement": 5,
@@ -44129,7 +44512,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss6A",
       "id": "Z21",
       "tierRequirement": 6,
@@ -44152,7 +44535,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss6B",
       "id": "Z22",
       "tierRequirement": 9,
@@ -44175,7 +44558,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "Boss6C",
       "id": "Z23",
       "tierRequirement": 13,
@@ -44198,7 +44581,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mini5a",
       "id": "Z24",
       "tierRequirement": 4,
@@ -44221,7 +44604,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "mini6a",
       "id": "Z25",
       "tierRequirement": 5,
@@ -44244,7 +44627,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "slimeB",
       "id": "Z26",
       "tierRequirement": 2,
@@ -44267,7 +44650,7 @@
     "kind": "Quest",
     "craftCategory": null,
     "cardData": {
-      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+      "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
       "monster": "fm_rat",
       "id": "Z27",
       "tierRequirement": 100000000,

@@ -25,8 +25,10 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import PerLevel, curve
 from idleonwikibot.core.wiki.numbers import figure
+from idleonwikibot.core.wiki.part import entries_of, entry_reader
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
+from idleonwikibot.core.wiki.table import PageRow
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
@@ -144,8 +146,8 @@ class Worship(Subject):
     # A prayer is held at level 1 or more: its box starts there.
     prayers = Table("prayer_rows", key="name", files={"prayer_file": "{name}.png"})
     # The game's name for a totem, from its list and achievements; a note's totem= names one it does not.
-    totems = Table("totem_rows", key="number",
-                   files={"image_file": lambda row: f"{row['name']} Totem.gif" if row.get("name") else None})
+    totems = Table[PageRow]("totem_rows", key="number",
+                   files={"image_file": lambda row: f"{entry_reader(row, 'name')} Totem.gif" if entry_reader(row, "name") else None})
     towers = Table("tower_rows", key="name", files={"image_file": "{name}.png"})
     # A note's name= names a rank.
     ranks = Table("rank_rows", key="number", files={"skull_file": "Status Skull{number}.png"})
@@ -178,6 +180,7 @@ class Worship(Subject):
 
     def module_keys(self) -> dict[str, Any]:
         """The totems, which ``Module:Worlds`` names by their areas, each with its picture."""
-        files = {row["number"]: row.get("image_file") for row in self.declare("totems", Worship.totems)["rows"]}
+        rows = entries_of(self.declare("totems", Worship.totems)["rows"], "rows")
+        files = {entry_reader(row, "number"): entry_reader(row, "image_file") for row in rows}
         return {"totems": [one | ({"file": files[at]} if files.get(at) else {})
                            for at, one in enumerate(_totems(self.source, _soul(self.source)), 1)]}

@@ -2114,10 +2114,8 @@
 "reportUnknownVariableType" = 1
 
 ["idleonwikibot/subjects/world_3/construction/construction.py"]
-"reportUnknownArgumentType" = 3
-"reportUnknownLambdaType" = 9
 "reportUnknownMemberType" = 4
-"reportUnknownVariableType" = 3
+"reportUnknownVariableType" = 2
 
 ["idleonwikibot/subjects/world_3/construction/salt_lick/salt_lick.py"]
 "reportUnknownMemberType" = 2

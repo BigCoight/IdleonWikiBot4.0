@@ -1,6 +1,6 @@
 # Working a task
 
-You were given a task: `Do task W<n>, go.` These are the standing rules for every task. Read this whole file, then your brief `.claude/tasks/W<n>-*.md` (from the main checkout, `C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0`), then the rules pages it names. The brief says what to do; this file says how. Where the brief says otherwise (a branch, a scope), the brief wins.
+You were given a task: `Do task <id>, go.` (an id is a kind letter and a number: `W1`, `C2`, `D1`). These are the standing rules for every task. Read this whole file, then your brief `.claude/tasks/<id>-*.md` (from the main checkout, `C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0`), then the rules pages it names. The brief says what to do; this file says how. Where the brief says otherwise (a branch, a scope), the brief wins.
 
 ## Before any code
 
@@ -10,16 +10,16 @@ You were given a task: `Do task W<n>, go.` These are the standing rules for ever
 
 ## Branch and worktree
 
-- Your branch is `task-W<n>` from `main`, in `../wt-W<n>`, unless the brief names another:
+- Your branch is `task-<id>` from `main`, in `../wt-<id>`, unless the brief names another:
 
   ```
-  git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-W<n> ../wt-W<n> main
+  git -C C:\Users\AJZul\Desktop\IdleonWork\IdleonWikiBot4.0 worktree add -b task-<id> ../wt-<id> main
   ```
 
-  If it exists, continue it (read `.claude/handoff/W<n>.md` there first).
+  If it exists, continue it (read `.claude/handoff/<id>.md` there first).
 - `git branch --show-current` must say your branch before every commit. Write only inside your worktree. Files that are not yours: leave them exactly alone.
 - **Merge `main` into your branch** whenever it moves. **Never merge your branch into `main`. Never push. Never `--force`. Never remove a worktree.**
-- The interpreter is the main checkout's `.venv\Scripts\python.exe`. A worktree has no `generated/`: tests needing it skip there.
+- The interpreter is the main checkout's `.venv\Scripts\python.exe`. A worktree has no `generated/`: tests needing it skip there. **Never link `generated/` or `archive-old/` into a worktree** (mklink, junction or symlink): removing the worktree empties the main checkout's folder through the link. Pass `--sections-root ../IdleonWikiBot4.0/generated/sections`, `--archive-root ../IdleonWikiBot4.0/archive-old` or run the command from the main checkout instead.
 
 ## Code that lasts
 
@@ -44,13 +44,14 @@ You were given a task: `Do task W<n>, go.` These are the standing rules for ever
 ## Finishing
 
 - **Commit whenever a piece is green**, not all at the end. The message's subject names the task; its body says what changed and what was measured; end with `Co-Authored-By:` naming your model.
-- Before READY: `.claude/logs/W<n>.md` (two headings: **Hardcoded**, **Likely needed elsewhere**; "None" is an answer, an empty heading is not), `.claude/changes/W<n>.md` (release notes: no task, decision or Claude), and `.claude/handoff/W<n>.md` if the task continues in another session.
+- Before READY: `.claude/logs/<id>.md` (two headings: **Hardcoded**, **Likely needed elsewhere**; "None" is an answer, an empty heading is not), `.claude/changes/<id>.md` (release notes: no task, decision or Claude), and `.claude/handoff/<id>.md` if the task continues in another session.
+- **Stay under half your context.** Your use is the "Context used: N%" line the project hook adds after each prompt and at each new step; go by that figure only, never a guess from the conversation's length. When it nears 50%, stop at the next green commit: write `.claude/handoff/<id>.md` (what is committed, what is left in order, where the tools and scratch files are), commit it, and give the maintainer a ready-to-paste prompt for the next session (`Do task <id>, go.` (an id is a kind letter and a number: `W1`, `C2`, `D1`) plus the line "continue from `.claude/handoff/<id>.md`"). Do not start a new piece past that point.
 - **Never edit `MASTER_STATE.md` or `RELEASES.md`.**
 - Send the ready message to the wiki agent (find it with `ListAgents`; it is "Wiki agent"):
 
   ```
-  W<n> READY <branch> <head> tested <hash>
-  Logs: .claude/logs/W<n>.md
+  <id> READY <branch> <head> tested <hash>
+  Logs: .claude/logs/<id>.md
   Duplication: <each place the branch copies a pattern it found, or none>
   ```
 

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -1969,6 +1969,10 @@
       },
       {
        "kind": "sprite",
+       "sprite": "Hatrack2"
+      },
+      {
+       "kind": "sprite",
        "sprite": "KillDialogueEarly"
       },
       {
@@ -2680,7 +2684,7 @@
       },
       {
        "kind": "enemy",
-       "name": "Chippy"
+       "name": "Demon Hound"
       },
       {
        "kind": "sprite",

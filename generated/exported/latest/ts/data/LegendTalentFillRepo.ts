@@ -16,7 +16,8 @@ export const initLegendTalentFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined
         }),

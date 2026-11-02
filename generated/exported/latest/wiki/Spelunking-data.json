@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -3071,7 +3071,7 @@
     {
      "position": 1,
      "chapter": 1,
-     "chapterName": "The fear within",
+     "chapterName": "The Fear Within",
      "chapterItem": "Chapter One 'The Fear Within'",
      "order": 1,
      "bonus": "+{ Base Spelunking Efficiency",
@@ -3095,7 +3095,7 @@
     {
      "position": 2,
      "chapter": 1,
-     "chapterName": "The fear within",
+     "chapterName": "The Fear Within",
      "chapterItem": "Chapter One 'The Fear Within'",
      "order": 2,
      "bonus": "+{% Total Spelunking Efficiency",
@@ -3119,7 +3119,7 @@
     {
      "position": 3,
      "chapter": 1,
-     "chapterName": "The fear within",
+     "chapterName": "The Fear Within",
      "chapterItem": "Chapter One 'The Fear Within'",
      "order": 3,
      "bonus": "+{% Faster Spelunking Speed",
@@ -3143,7 +3143,7 @@
     {
      "position": 4,
      "chapter": 2,
-     "chapterName": "Decay surrounds",
+     "chapterName": "Decay Surrounds",
      "chapterItem": "Chapter Two 'Decay Surrounds'",
      "order": 1,
      "bonus": "+{ Base Spelunking Efficiency",
@@ -3169,7 +3169,7 @@
     {
      "position": 5,
      "chapter": 2,
-     "chapterName": "Decay surrounds",
+     "chapterName": "Decay Surrounds",
      "chapterItem": "Chapter Two 'Decay Surrounds'",
      "order": 2,
      "bonus": "+{% Spelunking EXP gain",
@@ -3195,7 +3195,7 @@
     {
      "position": 6,
      "chapter": 2,
-     "chapterName": "Decay surrounds",
+     "chapterName": "Decay Surrounds",
      "chapterItem": "Chapter Two 'Decay Surrounds'",
      "order": 3,
      "bonus": "}x Total Spelunking POW",
@@ -3221,7 +3221,7 @@
     {
      "position": 7,
      "chapter": 2,
-     "chapterName": "Decay surrounds",
+     "chapterName": "Decay Surrounds",
      "chapterItem": "Chapter Two 'Decay Surrounds'",
      "order": 4,
      "bonus": "}x Total Amber Found",
@@ -3247,7 +3247,7 @@
     {
      "position": 8,
      "chapter": 3,
-     "chapterName": "This is gospel",
+     "chapterName": "This is Gospel",
      "chapterItem": "Chapter Three 'This is Gospel'",
      "order": 1,
      "bonus": "+{ Max Stamina for All Players",
@@ -3271,7 +3271,7 @@
     {
      "position": 9,
      "chapter": 3,
-     "chapterName": "This is gospel",
+     "chapterName": "This is Gospel",
      "chapterItem": "Chapter Three 'This is Gospel'",
      "order": 2,
      "bonus": "+{% Faster Stamina Regeneration",
@@ -3295,7 +3295,7 @@
     {
      "position": 10,
      "chapter": 3,
-     "chapterName": "This is gospel",
+     "chapterName": "This is Gospel",
      "chapterItem": "Chapter Three 'This is Gospel'",
      "order": 3,
      "bonus": "{% extra Overstim Fill Rate",
@@ -3319,7 +3319,7 @@
     {
      "position": 11,
      "chapter": 4,
-     "chapterName": "No escape",
+     "chapterName": "No Escape",
      "chapterItem": "Chapter Four 'No Escape'",
      "order": 1,
      "bonus": "+{% Max Stamina for All Players",
@@ -3345,7 +3345,7 @@
     {
      "position": 12,
      "chapter": 4,
-     "chapterName": "No escape",
+     "chapterName": "No Escape",
      "chapterItem": "Chapter Four 'No Escape'",
      "order": 2,
      "bonus": "+{% Spelunking EXP gain",
@@ -3371,7 +3371,7 @@
     {
      "position": 13,
      "chapter": 4,
-     "chapterName": "No escape",
+     "chapterName": "No Escape",
      "chapterItem": "Chapter Four 'No Escape'",
      "order": 3,
      "bonus": "+{% chance to not use up Elixir",
@@ -3397,7 +3397,7 @@
     {
      "position": 14,
      "chapter": 4,
-     "chapterName": "No escape",
+     "chapterName": "No Escape",
      "chapterItem": "Chapter Four 'No Escape'",
      "order": 4,
      "bonus": "{% extra Chapter LVs from Pages",

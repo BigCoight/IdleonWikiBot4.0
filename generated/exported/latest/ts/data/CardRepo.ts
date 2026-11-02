@@ -16,7 +16,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mushG",
             "id": "A0",
@@ -35,7 +36,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mushR",
             "id": "A1",
@@ -54,7 +56,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogG",
             "id": "A2",
@@ -73,7 +76,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "beanG",
             "id": "A3",
@@ -92,7 +96,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "slimeG",
             "id": "A4",
@@ -111,7 +116,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "snakeG",
             "id": "A5",
@@ -130,7 +136,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "carrotO",
             "id": "A6",
@@ -149,7 +156,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "goblinG",
             "id": "A7",
@@ -168,7 +176,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "plank",
             "id": "A8",
@@ -187,7 +196,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogBIG",
             "id": "A9",
@@ -206,7 +216,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "poopSmall",
             "id": "A10",
@@ -225,7 +236,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "ratB",
             "id": "A11",
@@ -244,7 +256,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "branch",
             "id": "A12",
@@ -263,7 +276,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "acorn",
             "id": "A13",
@@ -282,7 +296,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Crystal0",
             "id": "A14",
@@ -301,7 +316,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mushW",
             "id": "A16",
@@ -320,7 +336,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "jarSand",
             "id": "B1",
@@ -339,7 +356,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mimicA",
             "id": "B2",
@@ -358,7 +376,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "crabcake",
             "id": "B3",
@@ -377,7 +396,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "coconut",
             "id": "B4",
@@ -396,7 +416,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "sandcastle",
             "id": "B5",
@@ -415,7 +436,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "pincermin",
             "id": "B6",
@@ -434,7 +456,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "potato",
             "id": "B7",
@@ -453,7 +476,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "steak",
             "id": "B8",
@@ -472,7 +496,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "moonman",
             "id": "B9",
@@ -491,7 +516,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "sandgiant",
             "id": "B10",
@@ -510,7 +536,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "snailZ",
             "id": "B11",
@@ -529,7 +556,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "shovelR",
             "id": "B12",
@@ -548,7 +576,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Crystal1",
             "id": "B13",
@@ -567,7 +596,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bandit_Bob",
             "id": "B14",
@@ -586,7 +616,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -605,7 +636,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -624,7 +656,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Copper",
             "id": "C1",
@@ -643,7 +676,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Iron",
             "id": "C2",
@@ -662,7 +696,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Gold",
             "id": "C3",
@@ -681,7 +716,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "ForgeA",
             "id": "C16",
@@ -700,7 +736,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "OakTree",
             "id": "C4",
@@ -719,7 +756,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "BirchTree",
             "id": "C5",
@@ -738,7 +776,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "JungleTree",
             "id": "C6",
@@ -757,7 +796,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "ForestTree",
             "id": "C7",
@@ -776,7 +816,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish1",
             "id": "C8",
@@ -795,7 +836,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish2",
             "id": "C9",
@@ -814,7 +856,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish3",
             "id": "C10",
@@ -833,7 +876,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug1",
             "id": "C11",
@@ -852,7 +896,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug2",
             "id": "C12",
@@ -871,7 +916,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -890,7 +936,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -909,7 +956,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -928,7 +976,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Plat",
             "id": "D2",
@@ -947,7 +996,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Dementia",
             "id": "D1",
@@ -966,7 +1016,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Void",
             "id": "D3",
@@ -985,7 +1036,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Lustre",
             "id": "D4",
@@ -1004,7 +1056,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "ForgeB",
             "id": "D16",
@@ -1023,7 +1076,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "PalmTree",
             "id": "D7",
@@ -1042,7 +1096,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "ToiletTree",
             "id": "D5",
@@ -1061,7 +1116,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "StumpTree",
             "id": "D6",
@@ -1080,7 +1136,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SaharanFoal",
             "id": "D8",
@@ -1099,7 +1156,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Tree7",
             "id": "F2",
@@ -1118,7 +1176,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "AlienTree",
             "id": "F13",
@@ -1137,7 +1196,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Tree8",
             "id": "F12",
@@ -1156,7 +1216,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish4",
             "id": "D11",
@@ -1175,7 +1236,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish5",
             "id": "F20",
@@ -1194,7 +1256,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish6",
             "id": "F21",
@@ -1213,7 +1276,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish7",
             "id": "F22",
@@ -1232,7 +1296,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish8",
             "id": "F23",
@@ -1251,7 +1316,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug3",
             "id": "D10",
@@ -1270,7 +1336,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug4",
             "id": "D9",
@@ -1289,7 +1356,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug5",
             "id": "F8",
@@ -1308,7 +1376,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug6",
             "id": "F9",
@@ -1327,7 +1396,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug7",
             "id": "F14",
@@ -1346,7 +1416,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SoulCard1",
             "id": "D17",
@@ -1365,7 +1436,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SoulCard2",
             "id": "D18",
@@ -1384,7 +1456,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SoulCard3",
             "id": "F3",
@@ -1403,7 +1476,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SoulCard4",
             "id": "F10",
@@ -1422,7 +1496,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard1",
             "id": "D19",
@@ -1441,7 +1516,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard2",
             "id": "D20",
@@ -1460,7 +1536,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard3",
             "id": "D21",
@@ -1479,7 +1556,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard4",
             "id": "F4",
@@ -1498,7 +1576,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard5",
             "id": "F5",
@@ -1517,7 +1596,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -1536,7 +1616,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "sheep",
             "id": "E0",
@@ -1555,7 +1636,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "flake",
             "id": "E1",
@@ -1574,7 +1656,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "stache",
             "id": "E2",
@@ -1593,7 +1676,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "bloque",
             "id": "E3",
@@ -1612,7 +1696,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mamoth",
             "id": "E4",
@@ -1631,7 +1716,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "snowball",
             "id": "E5",
@@ -1650,7 +1736,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "penguin",
             "id": "E6",
@@ -1669,7 +1756,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "thermostat",
             "id": "E7",
@@ -1688,7 +1776,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "glass",
             "id": "E8",
@@ -1707,7 +1796,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "snakeB",
             "id": "E9",
@@ -1726,7 +1816,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "speaker",
             "id": "E10",
@@ -1745,7 +1836,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "eye",
             "id": "E11",
@@ -1764,7 +1856,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "ram",
             "id": "E14",
@@ -1783,7 +1876,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "skele",
             "id": "E12",
@@ -1802,7 +1896,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "skele2",
             "id": "E13",
@@ -1821,7 +1916,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Crystal2",
             "id": "E15",
@@ -1840,7 +1936,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Starfire",
             "id": "F16",
@@ -1859,7 +1956,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Dreadlo",
             "id": "F29",
@@ -1878,7 +1976,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Godshard",
             "id": "F39",
@@ -1897,7 +1996,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Prehistrium",
             "id": "F44",
@@ -1916,7 +2016,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Tree9",
             "id": "F24",
@@ -1935,7 +2036,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Tree10",
             "id": "F25",
@@ -1954,7 +2056,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Tree12",
             "id": "F34",
@@ -1973,7 +2076,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Tree13",
             "id": "F35",
@@ -1992,7 +2096,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Tree14",
             "id": "F40",
@@ -2011,7 +2116,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish9",
             "id": "F30",
@@ -2030,7 +2136,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish10",
             "id": "F31",
@@ -2049,7 +2156,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish11",
             "id": "F32",
@@ -2068,7 +2176,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Fish12",
             "id": "F33",
@@ -2087,7 +2196,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug8",
             "id": "F15",
@@ -2106,7 +2216,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug9",
             "id": "F26",
@@ -2125,7 +2236,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug10",
             "id": "F27",
@@ -2144,7 +2256,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug12",
             "id": "F37",
@@ -2163,7 +2276,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug13",
             "id": "F38",
@@ -2182,7 +2296,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Bug14",
             "id": "F46",
@@ -2201,7 +2316,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard6",
             "id": "F6",
@@ -2220,7 +2336,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard7",
             "id": "F7",
@@ -2239,7 +2356,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard8",
             "id": "F17",
@@ -2258,7 +2376,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard9",
             "id": "F18",
@@ -2277,7 +2396,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard10",
             "id": "F19",
@@ -2296,7 +2416,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "CritterCard11",
             "id": "F47",
@@ -2315,7 +2436,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SoulCard5",
             "id": "F11",
@@ -2334,7 +2456,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SoulCard6",
             "id": "F28",
@@ -2353,7 +2476,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SoulCard7",
             "id": "F36",
@@ -2372,7 +2496,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SoulCard8",
             "id": "F45",
@@ -2391,7 +2516,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SpelunkingCard0",
             "id": "F41",
@@ -2410,7 +2536,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SpelunkingCard1",
             "id": "F42",
@@ -2429,7 +2556,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SpelunkingCard2",
             "id": "F43",
@@ -2448,7 +2576,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SpelunkingCard3",
             "id": "F48",
@@ -2467,7 +2596,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SpelunkingCard4",
             "id": "F49",
@@ -2486,7 +2616,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SpelunkingCard5",
             "id": "F50",
@@ -2505,7 +2636,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SpelunkingCard6",
             "id": "F51",
@@ -2524,7 +2656,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -2543,7 +2676,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -2562,7 +2696,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -2581,7 +2716,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -2600,7 +2736,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mushP",
             "id": "G1",
@@ -2619,7 +2756,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4a2",
             "id": "G2",
@@ -2638,7 +2776,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4a3",
             "id": "G3",
@@ -2657,7 +2796,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "demonP",
             "id": "G4",
@@ -2676,7 +2816,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4b2",
             "id": "G6",
@@ -2695,7 +2836,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4b1",
             "id": "G5",
@@ -2714,7 +2856,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4b3",
             "id": "G7",
@@ -2733,7 +2876,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4b4",
             "id": "G8",
@@ -2752,7 +2896,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4b5",
             "id": "G9",
@@ -2771,7 +2916,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4c1",
             "id": "G10",
@@ -2790,7 +2936,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4c2",
             "id": "G11",
@@ -2809,7 +2956,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4c3",
             "id": "G12",
@@ -2828,7 +2976,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w4c4",
             "id": "G13",
@@ -2847,7 +2996,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Crystal3",
             "id": "G14",
@@ -2866,7 +3016,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -2885,7 +3036,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -2904,7 +3056,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5a1",
             "id": "H1",
@@ -2923,7 +3076,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5a2",
             "id": "H2",
@@ -2942,7 +3096,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5a3",
             "id": "H3",
@@ -2961,7 +3116,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5a4",
             "id": "H4",
@@ -2980,7 +3136,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5a5",
             "id": "H5",
@@ -2999,7 +3156,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5b1",
             "id": "H6",
@@ -3018,7 +3176,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5b2",
             "id": "H7",
@@ -3037,7 +3196,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5b3",
             "id": "H8",
@@ -3056,7 +3216,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5b4",
             "id": "H9",
@@ -3075,7 +3236,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5b5",
             "id": "H10",
@@ -3094,7 +3256,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5b6",
             "id": "H11",
@@ -3113,7 +3276,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5c1",
             "id": "H12",
@@ -3132,7 +3296,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w5c2",
             "id": "H13",
@@ -3151,7 +3316,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "caveB",
             "id": "H15",
@@ -3170,7 +3336,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "caveC",
             "id": "H16",
@@ -3189,7 +3356,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "caveD",
             "id": "H17",
@@ -3208,7 +3376,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Crystal4",
             "id": "H14",
@@ -3227,7 +3396,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -3246,7 +3416,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -3265,7 +3436,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -3284,7 +3456,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -3303,7 +3476,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -3322,7 +3496,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -3341,7 +3516,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -3360,7 +3536,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6a1",
             "id": "I1",
@@ -3379,7 +3556,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6a2",
             "id": "I2",
@@ -3398,7 +3576,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6a3",
             "id": "I3",
@@ -3417,7 +3596,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6a4",
             "id": "I4",
@@ -3436,7 +3616,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6a5",
             "id": "I5",
@@ -3455,7 +3636,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6b1",
             "id": "I6",
@@ -3474,7 +3656,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6b2",
             "id": "I7",
@@ -3493,7 +3676,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6b3",
             "id": "I8",
@@ -3512,7 +3696,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6b4",
             "id": "I9",
@@ -3531,7 +3716,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6c1",
             "id": "I10",
@@ -3550,7 +3736,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6c2",
             "id": "I11",
@@ -3569,7 +3756,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6d1",
             "id": "I12",
@@ -3588,7 +3776,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6d2",
             "id": "I13",
@@ -3607,7 +3796,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w6d3",
             "id": "I14",
@@ -3626,7 +3816,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Crystal5",
             "id": "I15",
@@ -3645,7 +3836,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -3664,7 +3856,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a1",
             "id": "J1",
@@ -3683,7 +3876,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a2",
             "id": "J2",
@@ -3702,7 +3896,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a3",
             "id": "J3",
@@ -3721,7 +3916,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a4",
             "id": "J4",
@@ -3740,7 +3936,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a5",
             "id": "J5",
@@ -3759,7 +3956,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a6",
             "id": "J6",
@@ -3778,7 +3976,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a7",
             "id": "J7",
@@ -3797,7 +3996,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a8",
             "id": "J8",
@@ -3816,7 +4016,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a9",
             "id": "J9",
@@ -3835,7 +4036,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a10",
             "id": "J10",
@@ -3854,7 +4056,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a11",
             "id": "J11",
@@ -3873,7 +4076,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7a12",
             "id": "J12",
@@ -3892,7 +4096,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b1",
             "id": "J13",
@@ -3911,7 +4116,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b2",
             "id": "J14",
@@ -3930,7 +4136,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b3",
             "id": "J15",
@@ -3949,7 +4156,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b4",
             "id": "J16",
@@ -3968,7 +4176,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b5",
             "id": "J17",
@@ -3987,7 +4196,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b6",
             "id": "J18",
@@ -4006,7 +4216,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b7",
             "id": "J19",
@@ -4025,7 +4236,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b8",
             "id": "J20",
@@ -4044,7 +4256,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b9",
             "id": "J21",
@@ -4063,7 +4276,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b10",
             "id": "J22",
@@ -4082,7 +4296,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b11",
             "id": "J23",
@@ -4101,7 +4316,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "w7b12",
             "id": "J24",
@@ -4120,7 +4336,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Crystal6",
             "id": "J99",
@@ -4139,7 +4356,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -4158,7 +4376,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -4177,7 +4396,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -4196,7 +4416,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -4215,7 +4436,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -4234,7 +4456,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -4253,7 +4476,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -4272,7 +4496,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogP",
             "id": "X0",
@@ -4291,7 +4516,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogD",
             "id": "X1",
@@ -4310,7 +4536,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogY",
             "id": "X2",
@@ -4329,7 +4556,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogR",
             "id": "X14",
@@ -4348,7 +4576,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogW",
             "id": "X15",
@@ -4367,7 +4596,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogGG",
             "id": "X22",
@@ -4386,7 +4616,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogGR",
             "id": "X3",
@@ -4405,7 +4636,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogGR2",
             "id": "X4",
@@ -4424,7 +4656,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogGR3",
             "id": "X5",
@@ -4443,7 +4676,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "frogGR4",
             "id": "X21",
@@ -4462,7 +4696,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "target",
             "id": "X6",
@@ -4481,7 +4716,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "rocky",
             "id": "X7",
@@ -4500,7 +4736,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "steakR",
             "id": "X9",
@@ -4519,7 +4756,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "totem",
             "id": "X16",
@@ -4538,7 +4776,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "cactus",
             "id": "X8",
@@ -4557,7 +4796,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "potatoB",
             "id": "X10",
@@ -4576,7 +4816,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "snakeZ",
             "id": "X11",
@@ -4595,7 +4836,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "snakeZ2",
             "id": "X12",
@@ -4614,7 +4856,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "snakeZ3",
             "id": "X13",
@@ -4633,7 +4876,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "iceknight",
             "id": "X17",
@@ -4652,7 +4896,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "iceBossZ",
             "id": "X18",
@@ -4671,7 +4916,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "iceBossZ2",
             "id": "X19",
@@ -4690,7 +4936,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "iceBossZ3",
             "id": "X20",
@@ -4709,7 +4956,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -4728,7 +4976,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "slimeB",
             "id": "Z26",
@@ -4747,7 +4996,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "babayaga",
             "id": "Z0",
@@ -4766,7 +5016,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "poopBig",
             "id": "Z1",
@@ -4785,7 +5036,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "poopD",
             "id": "A15",
@@ -4804,7 +5056,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "wolfA",
             "id": "Z2",
@@ -4823,7 +5076,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "wolfB",
             "id": "Z4",
@@ -4842,7 +5096,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "wolfC",
             "id": "Z14",
@@ -4861,7 +5116,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "babaHour",
             "id": "Z5",
@@ -4880,7 +5136,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "babaMummy",
             "id": "Z6",
@@ -4899,7 +5156,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss2A",
             "id": "Z3",
@@ -4918,7 +5176,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss2B",
             "id": "Z7",
@@ -4937,7 +5196,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss2C",
             "id": "Z15",
@@ -4956,7 +5216,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mini3a",
             "id": "Z12",
@@ -4975,7 +5236,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss3A",
             "id": "Z8",
@@ -4994,7 +5256,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss3B",
             "id": "Z9",
@@ -5013,7 +5276,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss3C",
             "id": "Z16",
@@ -5032,7 +5296,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mini4a",
             "id": "Z13",
@@ -5051,7 +5316,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss4A",
             "id": "Z10",
@@ -5070,7 +5336,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss4B",
             "id": "Z11",
@@ -5089,7 +5356,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss4C",
             "id": "Z17",
@@ -5108,7 +5376,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mini5a",
             "id": "Z24",
@@ -5127,7 +5396,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss5A",
             "id": "Z18",
@@ -5146,7 +5416,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss5B",
             "id": "Z19",
@@ -5165,7 +5436,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss5C",
             "id": "Z20",
@@ -5184,7 +5456,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "mini6a",
             "id": "Z25",
@@ -5203,7 +5476,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss6A",
             "id": "Z21",
@@ -5222,7 +5496,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss6B",
             "id": "Z22",
@@ -5241,7 +5516,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Boss6C",
             "id": "Z23",
@@ -5260,7 +5536,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "fm_rat",
             "id": "Z27",
@@ -5279,7 +5556,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -5298,7 +5576,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -5317,7 +5596,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -5336,7 +5616,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "ghost",
             "id": "Y0",
@@ -5355,7 +5636,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "xmasEvent",
             "id": "Y1",
@@ -5374,7 +5656,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "xmasEvent2",
             "id": "Y2",
@@ -5393,7 +5676,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "slimeR",
             "id": "Y3",
@@ -5412,7 +5696,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "loveEvent",
             "id": "Y4",
@@ -5431,7 +5716,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "loveEvent2",
             "id": "Y5",
@@ -5450,7 +5736,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "loveEvent3",
             "id": "Y15",
@@ -5469,7 +5756,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "sheepB",
             "id": "Y6",
@@ -5488,7 +5776,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "snakeY",
             "id": "Y7",
@@ -5507,7 +5796,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "EasterEvent1",
             "id": "Y8",
@@ -5526,7 +5816,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "EasterEvent2",
             "id": "Y9",
@@ -5545,7 +5836,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "shovelY",
             "id": "Y13",
@@ -5564,7 +5856,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "crabcakeB",
             "id": "Y10",
@@ -5583,7 +5876,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SummerEvent1",
             "id": "Y11",
@@ -5602,7 +5896,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "SummerEvent2",
             "id": "Y12",
@@ -5621,7 +5916,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "xmasEvent3",
             "id": "Y14",
@@ -5640,7 +5936,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "springEvent1",
             "id": "Y16",
@@ -5659,7 +5956,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "springEvent2",
             "id": "Y17",
@@ -5678,7 +5976,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "fallEvent1",
             "id": "Y18",
@@ -5697,7 +5996,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "anni4Event1",
             "id": "Y19",
@@ -5716,7 +6016,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "cropfallEvent1",
             "id": "Y20",
@@ -5735,7 +6036,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "xmasEvent4",
             "id": "Y21",
@@ -5754,7 +6056,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "luckEvent1",
             "id": "Y22",
@@ -5773,7 +6076,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "luckEvent2",
             "id": "Y23",
@@ -5792,7 +6096,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "anni5Event1",
             "id": "Y24",
@@ -5811,7 +6116,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "fallEvent2",
             "id": "Y25",
@@ -5830,7 +6136,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -5849,7 +6156,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -5868,7 +6176,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -5887,7 +6196,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -5906,7 +6216,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",
@@ -5925,7 +6236,8 @@ export const initCardRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "monster": "Blank",
             "id": "A0",

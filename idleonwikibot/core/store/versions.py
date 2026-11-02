@@ -381,10 +381,10 @@ def _positions() -> dict[str, int]:
 
 def build_position(label: str) -> tuple[int, int]:
     """Where a build stands in the order the builds shipped. The renumbering restarted the series at
-    ``1.00``, so every old-series build (``O1.91``) and dated one stands before every new-series one;
+    ``1.00``, so every old-series build (``O1.91``, ``0.1.57``) and dated one stands before every new-series one;
     within a series, this table's file order is the build order (``Archive.in_build_order``), and a
     label the table does not hold stands after every build it does."""
     held = _positions()
     release = (labels.parse(label) or ("", ""))[0]
-    new_series = bool(release) and not release.startswith(labels.OLD_SERIES) and "-" not in release
+    new_series = bool(release) and not labels.before_renumbering_series(release)
     return int(new_series), held.get(label, len(held))

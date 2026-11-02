@@ -17,7 +17,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 700,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Guild Gifts"),
             "xPos": 194,
@@ -45,7 +46,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stat Runes"),
             "xPos": 110,
@@ -73,7 +75,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rucksack"),
             "xPos": 115,
@@ -101,7 +104,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Power of Pow"),
             "xPos": 90,
@@ -129,7 +133,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("REM Fighting"),
             "xPos": 98,
@@ -157,7 +162,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Make or Break"),
             "xPos": 98,
@@ -185,7 +191,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Multi Tool"),
             "xPos": 160,
@@ -213,7 +220,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sleepy Skiller"),
             "xPos": 167,
@@ -241,7 +249,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Coin Supercharger"),
             "xPos": 167,
@@ -269,7 +278,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bonus GP for small guilds"),
             "xPos": 194,
@@ -297,7 +307,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Gold Charm"),
             "xPos": 284,
@@ -325,7 +336,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Star Dazzle"),
             "xPos": 270,
@@ -353,7 +365,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("C2 Card Spotter"),
             "xPos": 238,
@@ -381,7 +394,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 16,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bestone"),
             "xPos": 232,
@@ -409,7 +423,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 120,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skilley Skillet"),
             "xPos": 232,
@@ -437,7 +452,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 28,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Craps"),
             "xPos": 305,
@@ -465,7 +481,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 26,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Anotha One"),
             "xPos": 296,
@@ -493,7 +510,8 @@ export const initGuildBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wait A Minute"),
             "xPos": 296,

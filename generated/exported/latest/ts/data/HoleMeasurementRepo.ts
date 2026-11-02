@@ -16,7 +16,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 45,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "description": new GameText("+{%_VILLAGER|EXP_GAIN"),
@@ -34,7 +35,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "description": new GameText("+{%_BRAVERY|SWORD_MAX_DMG"),
@@ -52,7 +54,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "description": new GameText("+{%_BELL_RING|访_PING_RATE"),
@@ -70,7 +73,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "description": new GameText("+{%_HARP|NOTE_GAIN"),
@@ -88,7 +92,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "description": new GameText("+{%_DAILY|LAMP_WISHES"),
@@ -106,7 +111,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "description": new GameText("+{%_BUCKET|FILL_RATE"),
@@ -124,7 +130,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "description": new GameText("+{%_HARP|STRING_EXP"),
@@ -142,7 +149,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 7,
             "description": new GameText("+{%_VILLAGER|EXP_GAIN"),
@@ -160,7 +168,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 8,
             "description": new GameText("+{%_HARP|NOTE_GAIN"),
@@ -178,7 +187,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 9,
             "description": new GameText("+{%_MULTIKILL|PER_TIER"),
@@ -196,7 +206,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 10,
             "description": new GameText("+{%_RUPIE|VALUE"),
@@ -214,7 +225,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 11,
             "description": new GameText("+{%_MONUMENT|AFK_RATE"),
@@ -232,7 +244,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 12,
             "description": new GameText("+{%_JAR|PRODUCE_SPD"),
@@ -250,7 +263,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 13,
             "description": new GameText("+{%_GAMBIT|POINTS"),
@@ -268,7 +282,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 14,
             "description": new GameText("+{%_RUPIE|VALUE"),
@@ -286,7 +301,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 15,
             "description": new GameText("+{%_DROP|RATE"),
@@ -304,7 +320,8 @@ export const initHoleMeasurementRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 16,
             "description": new GameText("+{%_FOUNTAIN|COINS_VALUE"),

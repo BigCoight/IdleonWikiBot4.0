@@ -929,5 +929,24 @@
     "line": 6,
     "levelRequired": 1000,
     "bonus": "1.50X ALL AMBER GAIN"
+  },
+  "19:0": {"skill": 19, "skillWord": null, "line": 0, "levelRequired": 150, "bonus": "+10% RESEARCH EXP"},
+  "19:1": {
+    "skill": 19,
+    "skillWord": null,
+    "line": 1,
+    "levelRequired": 200,
+    "bonus": "+1 MINIMUM ROLL FOR OBSERVATIONS"
+  },
+  "19:2": {"skill": 19, "skillWord": null, "line": 2, "levelRequired": 300, "bonus": "+1 RESEARCH PTS"},
+  "19:3": {"skill": 19, "skillWord": null, "line": 3, "levelRequired": 400, "bonus": "+15% RESEARCH EXP"},
+  "19:4": {"skill": 19, "skillWord": null, "line": 4, "levelRequired": 500, "bonus": "+1 RESEARCH PTS"},
+  "19:5": {"skill": 19, "skillWord": null, "line": 5, "levelRequired": 750, "bonus": "1.10X RESEARCH EXP"},
+  "19:6": {
+    "skill": 19,
+    "skillWord": null,
+    "line": 6,
+    "levelRequired": 1000,
+    "bonus": "+1 MAX ROLL FOR OBSERVATIONS"
   }
 }

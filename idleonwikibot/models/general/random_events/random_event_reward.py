@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Count
+from idleonwikibot.models._core.types import Count, Numeric
 
 
 class RandomEventReward(Model):
@@ -26,6 +26,11 @@ class RandomEventReward(Model):
     event: Count
     #: The event boss's monster id.
     boss: str
+    #: The chance the boss's kill drops a dungeon credit or a flurbo, and how many, before drop rate.
+    credit_chance: Numeric | None = None
+    credit_quantity: Numeric | None = None
+    flurbo_chance: Numeric | None = None
+    flurbo_quantity: Numeric | None = None
 
     class Meta:
         match_on = "item"

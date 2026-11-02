@@ -17,7 +17,8 @@ export const initFountainUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined
         }),
@@ -49,7 +50,8 @@ export const initFountainUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined
         }),
@@ -75,7 +77,8 @@ export const initFountainUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined
         }),
@@ -89,7 +92,8 @@ export const initFountainUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined
         }),
@@ -133,7 +137,8 @@ export const initFountainUpgradeFillRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shows": undefined
         }),

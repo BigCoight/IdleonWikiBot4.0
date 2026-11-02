@@ -19,6 +19,7 @@ from idleonwikibot.models.events.event_box_table import (
 )
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos.events.event_box_fold import BoxRefused
+from idleonwikibot.repos.events.event_box_idle_table_repo import EventBoxIdleTableRepo
 from idleonwikibot.repos.events.event_box_table_repo import EventBoxTableRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 
@@ -28,19 +29,20 @@ SCENES = {"Colosseum": "the Colosseum"}
 __all__ = ["BoxRefused", "box_table", "corrections"]
 
 
-def box_table(edition: Source, names: Source, box: str) -> dict[str, Any]:
+def box_table(edition: Source, names: Source, box: str, idle: bool = False) -> dict[str, Any]:
     """The loot table of ``box`` as ``edition``'s code opens it.
 
     Args:
         edition: The build the edition ran in.
         names: The build whose names a page prints.
         box: The box's item id.
+        idle: Read the box as opened with no event running.
 
     Raises:
         BoxRefused: A box the repository refused, or an item id that names no
             item and has no correction.
     """
-    table = edition.repo(EventBoxTableRepo).get(box)
+    table = edition.repo(EventBoxIdleTableRepo if idle else EventBoxTableRepo).get(box)
     if table is None:
         raise BoxRefused(f"{box}: no outcome in {edition.version.version}")
     if table.refused is not None:

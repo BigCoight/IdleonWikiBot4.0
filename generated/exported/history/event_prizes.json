@@ -22485,6 +22485,99 @@
      }
     ]
    }
+  },
+  {
+   "build": "1.25",
+   "sha256": "0e47e87bbe36198cbecc41943ea3cd8949f51e9350a4c125d67e3b7de9771ba4",
+   "manifest": null,
+   "published": null,
+   "prizes": {
+    "boxes": [
+     {
+      "box": "Quest49",
+      "same": true
+     },
+     {
+      "box": "Quest50",
+      "same": true
+     },
+     {
+      "box": "Quest43",
+      "same": true
+     },
+     {
+      "box": "Quest44",
+      "same": true
+     },
+     {
+      "box": "Quest39",
+      "same": true
+     },
+     {
+      "box": "Quest40",
+      "same": true
+     },
+     {
+      "box": "Quest70",
+      "same": true
+     },
+     {
+      "box": "Quest64",
+      "same": true
+     },
+     {
+      "box": "Quest75",
+      "same": true
+     },
+     {
+      "box": "Quest79",
+      "same": true
+     },
+     {
+      "box": "Quest85",
+      "same": true
+     },
+     {
+      "box": "Quest91",
+      "same": true
+     },
+     {
+      "box": "Quest92",
+      "same": true
+     },
+     {
+      "box": "Quest88",
+      "same": true
+     },
+     {
+      "box": "Quest109",
+      "same": true
+     },
+     {
+      "box": "Quest113",
+      "same": true
+     },
+     {
+      "box": "Quest117",
+      "same": true
+     },
+     {
+      "box": "Quest42",
+      "same": true
+     },
+     {
+      "box": "CardPack6",
+      "same": true
+     },
+     {
+      "box": "CardPack7",
+      "same": true
+     }
+    ],
+    "minigame": {
+     "same": true
+    }
+   }
   }
  ]
 }

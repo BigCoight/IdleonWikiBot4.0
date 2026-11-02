@@ -16,7 +16,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Coral_Restoration"),
             "maxLevel": 2,
@@ -36,7 +37,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Greatest_Drop_Party_Ever"),
             "maxLevel": 4,
@@ -56,7 +58,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Double_Aint_Enough"),
             "maxLevel": 3,
@@ -73,7 +76,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new LegendTalentBase(3, <LegendTalentModel>{
@@ -84,7 +88,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Extended_Database"),
             "maxLevel": 3,
@@ -104,7 +109,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Familiar_Firesale"),
             "maxLevel": 2,
@@ -124,7 +130,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kruk_be_Bubblin'"),
             "maxLevel": 5,
@@ -144,7 +151,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Charms_got_Rizz"),
             "maxLevel": 2,
@@ -164,7 +172,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Super_Duper_Talents"),
             "maxLevel": 5,
@@ -184,7 +193,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Buy_One_Get_One_Free"),
             "maxLevel": 2,
@@ -204,7 +214,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Superb_Gallerium"),
             "maxLevel": 2,
@@ -224,7 +235,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Picasso_Gaming"),
             "maxLevel": 5,
@@ -244,7 +256,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Davey_Jones_Returns"),
             "maxLevel": 4,
@@ -264,7 +277,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Opa_Opal_Style"),
             "maxLevel": 3,
@@ -284,7 +298,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Blue_Ribbon_Certification"),
             "maxLevel": 4,
@@ -304,7 +319,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Recycled_Particle_Upgrades"),
             "maxLevel": 1,
@@ -324,7 +340,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Reduced_Jail_Sentence"),
             "maxLevel": 2,
@@ -344,7 +361,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Thanatos's_Teachings"),
             "maxLevel": 2,
@@ -364,7 +382,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Yet_Another_Printer_Multi"),
             "maxLevel": 2,
@@ -384,7 +403,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cog_Lover"),
             "maxLevel": 2,
@@ -404,7 +424,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("More_Soot_More_Salt"),
             "maxLevel": 2,
@@ -424,7 +445,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skillium_Fancyson"),
             "maxLevel": 4,
@@ -444,7 +466,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Flopping_a_Full_House"),
             "maxLevel": 5,
@@ -464,7 +487,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Democracy_FTW"),
             "maxLevel": 1,
@@ -484,7 +508,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Daily_Shopping_Spree"),
             "maxLevel": 3,
@@ -504,7 +529,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("May_the_Best_Man_Win"),
             "maxLevel": 1,
@@ -524,7 +550,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Midusian_Appetite"),
             "maxLevel": 3,
@@ -544,7 +571,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Furry_Friends_Forever"),
             "maxLevel": 2,
@@ -564,7 +592,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Best_Story_Ever_Told"),
             "maxLevel": 3,
@@ -584,7 +613,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("+1_Slab"),
             "maxLevel": 2,
@@ -604,7 +634,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Whats_in_your_Jar?"),
             "maxLevel": 2,
@@ -624,7 +655,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Lightning_Fast_Naps"),
             "maxLevel": 2,
@@ -644,7 +676,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Big_Sig_Fig"),
             "maxLevel": 3,
@@ -664,7 +697,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Purebred_Eggs"),
             "maxLevel": 1,
@@ -684,7 +718,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Inevitable_Builder"),
             "maxLevel": 2,
@@ -704,7 +739,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Blessed_Be_Thy_Luck"),
             "maxLevel": 2,
@@ -724,7 +760,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Obsolete_No_More"),
             "maxLevel": 1,
@@ -744,7 +781,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wowa_Woowa"),
             "maxLevel": 5,
@@ -764,7 +802,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("6_O'Clock_Crystals"),
             "maxLevel": 1,
@@ -784,7 +823,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Shrine_World_Order_Bill"),
             "maxLevel": 1,
@@ -804,7 +844,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Super_Talent_Points"),
             "maxLevel": 1,
@@ -824,7 +865,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Minehead_My_Beloved"),
             "maxLevel": 6,
@@ -844,7 +886,8 @@ export const initLegendTalentRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Two_Time_Jelly_Operation"),
             "maxLevel": 6,

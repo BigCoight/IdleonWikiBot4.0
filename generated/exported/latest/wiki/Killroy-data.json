@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -369,15 +369,15 @@
       "rollWhileBelow": null,
       "examplePurchases": 100,
       "exampleShown": 1.44,
-      "disagrees": true,
+      "disagrees": false,
       "readers": [
        {
         "place": "Summoning.AllMasterclassDropz",
-        "term": "1 + v / 100",
+        "term": "max(1, v)",
         "sum": "none",
-        "reading": "Disagrees",
-        "applied": 1.0143333333333333,
-        "capApplied": 1.023
+        "reading": "Agrees",
+        "applied": 1.4333333333333333,
+        "capApplied": 2.3
        }
       ]
      },

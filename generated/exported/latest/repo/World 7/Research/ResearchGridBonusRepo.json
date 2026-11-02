@@ -1,6 +1,6 @@
 {
   "0": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 0,
     "name": "Name",
     "maxLevel": 1,
@@ -10,7 +10,7 @@
     "bonus": "desc"
   },
   "1": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 1,
     "name": "Name",
     "maxLevel": 1,
@@ -20,7 +20,7 @@
     "bonus": "desc"
   },
   "2": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 2,
     "name": "Name",
     "maxLevel": 1,
@@ -30,7 +30,7 @@
     "bonus": "desc"
   },
   "3": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 3,
     "name": "Name",
     "maxLevel": 1,
@@ -40,7 +40,7 @@
     "bonus": "desc"
   },
   "4": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 4,
     "name": "Name",
     "maxLevel": 1,
@@ -50,7 +50,7 @@
     "bonus": "desc"
   },
   "5": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 5,
     "name": "Name",
     "maxLevel": 1,
@@ -60,7 +60,7 @@
     "bonus": "desc"
   },
   "6": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 6,
     "name": "Name",
     "maxLevel": 1,
@@ -70,7 +70,7 @@
     "bonus": "desc"
   },
   "7": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 7,
     "name": "Name",
     "maxLevel": 1,
@@ -80,7 +80,7 @@
     "bonus": "desc"
   },
   "8": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 8,
     "name": "Name",
     "maxLevel": 1,
@@ -90,7 +90,7 @@
     "bonus": "desc"
   },
   "9": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 9,
     "name": "Name",
     "maxLevel": 1,
@@ -100,7 +100,7 @@
     "bonus": "desc"
   },
   "10": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 10,
     "name": "Name",
     "maxLevel": 1,
@@ -110,7 +110,7 @@
     "bonus": "desc"
   },
   "11": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 11,
     "name": "Name",
     "maxLevel": 1,
@@ -120,7 +120,7 @@
     "bonus": "desc"
   },
   "12": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 12,
     "name": "Name",
     "maxLevel": 1,
@@ -130,7 +130,7 @@
     "bonus": "desc"
   },
   "13": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 13,
     "name": "Name",
     "maxLevel": 1,
@@ -140,7 +140,7 @@
     "bonus": "desc"
   },
   "14": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 14,
     "name": "Name",
     "maxLevel": 1,
@@ -150,7 +150,7 @@
     "bonus": "desc"
   },
   "15": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 15,
     "name": "Name",
     "maxLevel": 1,
@@ -160,7 +160,7 @@
     "bonus": "desc"
   },
   "16": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 16,
     "name": "Name",
     "maxLevel": 1,
@@ -170,7 +170,7 @@
     "bonus": "desc"
   },
   "17": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 17,
     "name": "Name",
     "maxLevel": 1,
@@ -180,7 +180,7 @@
     "bonus": "desc"
   },
   "18": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 18,
     "name": "Name",
     "maxLevel": 1,
@@ -190,7 +190,7 @@
     "bonus": "desc"
   },
   "19": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 19,
     "name": "Name",
     "maxLevel": 1,
@@ -200,7 +200,7 @@
     "bonus": "desc"
   },
   "20": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 20,
     "name": "Name",
     "maxLevel": 1,
@@ -210,7 +210,7 @@
     "bonus": "desc"
   },
   "21": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 21,
     "name": "Name",
     "maxLevel": 1,
@@ -220,7 +220,7 @@
     "bonus": "desc"
   },
   "22": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 22,
     "name": "Name",
     "maxLevel": 1,
@@ -230,7 +230,7 @@
     "bonus": "desc"
   },
   "23": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 23,
     "name": "Name",
     "maxLevel": 1,
@@ -240,7 +240,7 @@
     "bonus": "desc"
   },
   "24": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 24,
     "name": "Name",
     "maxLevel": 1,
@@ -250,7 +250,7 @@
     "bonus": "desc"
   },
   "25": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 25,
     "name": "Name",
     "maxLevel": 1,
@@ -260,7 +260,7 @@
     "bonus": "desc"
   },
   "26": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 26,
     "name": "Name",
     "maxLevel": 1,
@@ -270,7 +270,7 @@
     "bonus": "desc"
   },
   "27": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 27,
     "name": "Name",
     "maxLevel": 1,
@@ -280,7 +280,7 @@
     "bonus": "desc"
   },
   "28": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 28,
     "name": "Name",
     "maxLevel": 1,
@@ -290,7 +290,7 @@
     "bonus": "desc"
   },
   "29": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 29,
     "name": "Name",
     "maxLevel": 1,
@@ -300,7 +300,7 @@
     "bonus": "desc"
   },
   "30": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 30,
     "name": "Name",
     "maxLevel": 1,
@@ -310,7 +310,7 @@
     "bonus": "desc"
   },
   "31": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 31,
     "name": "Smart Eye",
     "maxLevel": 3,
@@ -320,7 +320,7 @@
     "bonus": "Raises the minimum possible Roll by +1 for each failed Roll, up to +$. This resets back to 0 upon a successful Roll. Also +{% Research EXP Gain."
   },
   "32": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 32,
     "name": "Name",
     "maxLevel": 1,
@@ -330,7 +330,7 @@
     "bonus": "desc"
   },
   "33": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 33,
     "name": "Name",
     "maxLevel": 1,
@@ -340,7 +340,7 @@
     "bonus": "desc"
   },
   "34": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 34,
     "name": "Name",
     "maxLevel": 1,
@@ -350,7 +350,7 @@
     "bonus": "desc"
   },
   "35": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 35,
     "name": "Name",
     "maxLevel": 1,
@@ -360,7 +360,7 @@
     "bonus": "desc"
   },
   "36": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 36,
     "name": "Name",
     "maxLevel": 1,
@@ -370,7 +370,7 @@
     "bonus": "desc"
   },
   "37": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 37,
     "name": "Name",
     "maxLevel": 1,
@@ -380,7 +380,7 @@
     "bonus": "desc"
   },
   "38": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 38,
     "name": "Name",
     "maxLevel": 1,
@@ -390,7 +390,7 @@
     "bonus": "desc"
   },
   "39": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 39,
     "name": "Name",
     "maxLevel": 1,
@@ -400,7 +400,7 @@
     "bonus": "desc"
   },
   "40": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 40,
     "name": "Name",
     "maxLevel": 1,
@@ -410,7 +410,7 @@
     "bonus": "desc"
   },
   "41": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 41,
     "name": "Name",
     "maxLevel": 1,
@@ -420,7 +420,7 @@
     "bonus": "desc"
   },
   "42": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 42,
     "name": "Name",
     "maxLevel": 1,
@@ -430,7 +430,7 @@
     "bonus": "desc"
   },
   "43": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 43,
     "name": "Name",
     "maxLevel": 1,
@@ -440,7 +440,7 @@
     "bonus": "desc"
   },
   "44": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 44,
     "name": "Name",
     "maxLevel": 1,
@@ -450,7 +450,7 @@
     "bonus": "desc"
   },
   "45": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 45,
     "name": "Name",
     "maxLevel": 1,
@@ -460,7 +460,7 @@
     "bonus": "desc"
   },
   "46": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 46,
     "name": "Name",
     "maxLevel": 1,
@@ -470,7 +470,7 @@
     "bonus": "desc"
   },
   "47": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 47,
     "name": "Sticker-it To Em!",
     "maxLevel": 2,
@@ -480,7 +480,7 @@
     "bonus": "Unlocks a new TRUE Damage Multiplier as shown in the Sticker Depot, which goes up by +{% for every Sticker you find!"
   },
   "48": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 48,
     "name": "Materials Science",
     "maxLevel": 4,
@@ -490,7 +490,7 @@
     "bonus": "Reduces the Cycle Time for the Polymerization tab in the Refinery by {%"
   },
   "49": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 49,
     "name": "Polymer Refinery",
     "maxLevel": 2,
@@ -500,7 +500,7 @@
     "bonus": "Unlocks a new tab in the Refinery, POLYMERIZATION! Also, +{% faster refinery cycles for ALL tabs!"
   },
   "50": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 50,
     "name": "Pts Every Ten",
     "maxLevel": 1,
@@ -510,7 +510,7 @@
     "bonus": "Get +  extra Research PTS every 10 Research LVs! Also, +{% Research EXP Gain!"
   },
   "51": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 51,
     "name": "Sharp Eye",
     "maxLevel": 4,
@@ -520,7 +520,7 @@
     "bonus": "Increase the max possible Roll while searching for new observations by + , and +{% Research EXP gain!"
   },
   "52": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 52,
     "name": "Holding Onto You",
     "maxLevel": 3,
@@ -530,7 +530,7 @@
     "bonus": "Twists the Kaleidoscope behind both of your eyes, increasing their effect by +{%"
   },
   "53": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 53,
     "name": "Name",
     "maxLevel": 1,
@@ -540,7 +540,7 @@
     "bonus": "desc"
   },
   "54": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 54,
     "name": "Name",
     "maxLevel": 1,
@@ -550,7 +550,7 @@
     "bonus": "desc"
   },
   "55": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 55,
     "name": "Name",
     "maxLevel": 1,
@@ -560,7 +560,7 @@
     "bonus": "desc"
   },
   "56": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 56,
     "name": "Name",
     "maxLevel": 1,
@@ -570,7 +570,7 @@
     "bonus": "desc"
   },
   "57": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 57,
     "name": "Name",
     "maxLevel": 1,
@@ -580,7 +580,7 @@
     "bonus": "desc"
   },
   "58": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 58,
     "name": "Name",
     "maxLevel": 1,
@@ -590,7 +590,7 @@
     "bonus": "desc"
   },
   "59": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 59,
     "name": "Name",
     "maxLevel": 1,
@@ -600,7 +600,7 @@
     "bonus": "desc"
   },
   "60": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 60,
     "name": "Name",
     "maxLevel": 1,
@@ -610,7 +610,7 @@
     "bonus": "desc"
   },
   "61": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 61,
     "name": "Name",
     "maxLevel": 1,
@@ -620,7 +620,7 @@
     "bonus": "desc"
   },
   "62": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 62,
     "name": "Name",
     "maxLevel": 1,
@@ -630,7 +630,7 @@
     "bonus": "desc"
   },
   "63": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 63,
     "name": "Name",
     "maxLevel": 1,
@@ -640,7 +640,7 @@
     "bonus": "desc"
   },
   "64": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 64,
     "name": "Name",
     "maxLevel": 1,
@@ -650,7 +650,7 @@
     "bonus": "desc"
   },
   "65": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 65,
     "name": "Name",
     "maxLevel": 1,
@@ -660,7 +660,7 @@
     "bonus": "desc"
   },
   "66": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 66,
     "name": "Name",
     "maxLevel": 1,
@@ -670,7 +670,7 @@
     "bonus": "desc"
   },
   "67": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 67,
     "name": "Stickery Crowns",
     "maxLevel": 3,
@@ -680,7 +680,7 @@
     "bonus": "For every King Rat Crown you reclaim, your Megacrop growth chance goes up by {%. Total Bonus:^x"
   },
   "68": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 68,
     "name": "Boony Crowns",
     "maxLevel": 1,
@@ -690,7 +690,7 @@
     "bonus": "For every King Rat Crown you reclaim, all your stickers gives {% higher bonuses. Total Bonus:$%"
   },
   "69": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 69,
     "name": "Adequate Sized, Actually",
     "maxLevel": 2,
@@ -700,7 +700,7 @@
     "bonus": "All Tiny Cogs you get have a {% chance be 1 Tier higher than they otherwise would've been! Huge, honestly!"
   },
   "70": {
-    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 70,
     "name": "Takin' Notes",
     "maxLevel": 4,
@@ -710,7 +710,7 @@
     "bonus": "Multiplies Research EXP gain by }x, TRUE multiplier style! So this bonus will never be additive!"
   },
   "71": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 71,
     "name": "Powered Down Research",
     "maxLevel": 2,
@@ -720,7 +720,7 @@
     "bonus": "Further increases your Research AFK Gains rate by +{%, in your unending quest for 100%"
   },
   "72": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 72,
     "name": "Kaleidoscope",
     "maxLevel": 4,
@@ -730,7 +730,7 @@
     "bonus": "Gives +  Kaleidoscopes to use for Observations! Also, +{% Kaleidoscope effect!"
   },
   "73": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 73,
     "name": "Name",
     "maxLevel": 1,
@@ -740,7 +740,7 @@
     "bonus": "desc"
   },
   "74": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 74,
     "name": "Name",
     "maxLevel": 1,
@@ -750,7 +750,7 @@
     "bonus": "desc"
   },
   "75": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 75,
     "name": "Name",
     "maxLevel": 1,
@@ -760,7 +760,7 @@
     "bonus": "desc"
   },
   "76": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 76,
     "name": "Name",
     "maxLevel": 1,
@@ -770,7 +770,7 @@
     "bonus": "desc"
   },
   "77": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 77,
     "name": "Name",
     "maxLevel": 1,
@@ -780,7 +780,7 @@
     "bonus": "desc"
   },
   "78": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 78,
     "name": "Name",
     "maxLevel": 1,
@@ -790,7 +790,7 @@
     "bonus": "desc"
   },
   "79": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 79,
     "name": "Name",
     "maxLevel": 1,
@@ -800,7 +800,7 @@
     "bonus": "desc"
   },
   "80": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 80,
     "name": "Name",
     "maxLevel": 1,
@@ -810,7 +810,7 @@
     "bonus": "desc"
   },
   "81": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 81,
     "name": "Name",
     "maxLevel": 1,
@@ -820,7 +820,7 @@
     "bonus": "desc"
   },
   "82": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 82,
     "name": "Name",
     "maxLevel": 1,
@@ -830,7 +830,7 @@
     "bonus": "desc"
   },
   "83": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 83,
     "name": "Name",
     "maxLevel": 1,
@@ -840,7 +840,7 @@
     "bonus": "desc"
   },
   "84": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 84,
     "name": "Name",
     "maxLevel": 1,
@@ -850,7 +850,7 @@
     "bonus": "desc"
   },
   "85": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 85,
     "name": "Name",
     "maxLevel": 1,
@@ -860,7 +860,7 @@
     "bonus": "desc"
   },
   "86": {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 86,
     "name": "Equinox Nightmares",
     "maxLevel": 3,
@@ -870,7 +870,7 @@
     "bonus": "Unlocks new dreams to complete at the Equinox Valley in World 3! @ Also boosts Equinox Bar Fill Rate by }x"
   },
   "87": {
-    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 87,
     "name": "Gaming Zuperbits",
     "maxLevel": 2,
@@ -880,7 +880,7 @@
     "bonus": "Unlocks the Zuperbits page of Superbits in Gaming! Yea, you ain't done with those just yet! Also gives }x Gaming Bit Multi!"
   },
   "88": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 88,
     "name": "Sticker Depot",
     "maxLevel": 3,
@@ -890,7 +890,7 @@
     "bonus": "Unlocks the Sticker mechanic for Farming! Also, boosts Megacrop growth chance by }x"
   },
   "89": {
-    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 89,
     "name": "Tiny Cogs",
     "maxLevel": 4,
@@ -900,7 +900,7 @@
     "bonus": "Unlocks the Tiny Cog board, and generates a single Tiny Cog per day! Also boosts Flaggy Rate by }x"
   },
   "90": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 90,
     "name": "Observationalistic",
     "maxLevel": 4,
@@ -910,7 +910,7 @@
     "bonus": "Gives you +  more Daily Rolls for getting new Observations! Also, +{% Research EXP gain!"
   },
   "91": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 91,
     "name": "Optical Monocle",
     "maxLevel": 4,
@@ -920,7 +920,7 @@
     "bonus": "Gives +  Optical Monocles to use for Observations! Also +{% Insight EXP gain, to level up your Observations faster with!"
   },
   "92": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 92,
     "name": "Oracular Spectacular",
     "maxLevel": 2,
@@ -930,7 +930,7 @@
     "bonus": "Taking only what you need from it, your Optical Monocles generate +{% more Insight!"
   },
   "93": {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 93,
     "name": "Game Design 101",
     "maxLevel": 3,
@@ -940,7 +940,7 @@
     "bonus": "Psst... you forgot to give Observation LV a purpose while helping Lava research new content! How about you do... Observations give }x more EXP per LV!"
   },
   "94": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 94,
     "name": "Game Design 102",
     "maxLevel": 4,
@@ -950,7 +950,7 @@
     "bonus": "Design problem, why would players level up old Observations? How about... +{% Research EXP per TOTAL Observation LV! @ Total Bonus:$%"
   },
   "95": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 95,
     "name": "Name",
     "maxLevel": 1,
@@ -960,7 +960,7 @@
     "bonus": "desc"
   },
   "96": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 96,
     "name": "Name",
     "maxLevel": 1,
@@ -970,7 +970,7 @@
     "bonus": "desc"
   },
   "97": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 97,
     "name": "Name",
     "maxLevel": 1,
@@ -980,7 +980,7 @@
     "bonus": "desc"
   },
   "98": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 98,
     "name": "Name",
     "maxLevel": 1,
@@ -990,7 +990,7 @@
     "bonus": "desc"
   },
   "99": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 99,
     "name": "Name",
     "maxLevel": 1,
@@ -1000,7 +1000,7 @@
     "bonus": "desc"
   },
   "100": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 100,
     "name": "Name",
     "maxLevel": 1,
@@ -1010,7 +1010,7 @@
     "bonus": "desc"
   },
   "101": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 101,
     "name": "Name",
     "maxLevel": 1,
@@ -1020,7 +1020,7 @@
     "bonus": "desc"
   },
   "102": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 102,
     "name": "Name",
     "maxLevel": 1,
@@ -1030,7 +1030,7 @@
     "bonus": "desc"
   },
   "103": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 103,
     "name": "Name",
     "maxLevel": 1,
@@ -1040,7 +1040,7 @@
     "bonus": "desc"
   },
   "104": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 104,
     "name": "Name",
     "maxLevel": 1,
@@ -1050,7 +1050,7 @@
     "bonus": "desc"
   },
   "105": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 105,
     "name": "Revival of the Undead Battalion",
     "maxLevel": 1,
@@ -1060,7 +1060,7 @@
     "bonus": "Your Sailing Boats turn into the Undead Battalion at LV 400+ These boats find 3x more Treasure, are 3x faster, and have 3x higher Artifact Find Chance!"
   },
   "106": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 106,
     "name": "The Maw",
     "maxLevel": 4,
@@ -1070,7 +1070,7 @@
     "bonus": "Unlocks a new island in Sailing, THE MAW! @ Also, }x Artifact Find Chance. You'll need it."
   },
   "107": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 107,
     "name": "Palettable Crowns",
     "maxLevel": 1,
@@ -1080,7 +1080,7 @@
     "bonus": "+{% Palette Luck for every King Rat Crown you reclaim. @ Total Bonus:$%"
   },
   "108": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 108,
     "name": "Rat King of Olde",
     "maxLevel": 2,
@@ -1090,7 +1090,7 @@
     "bonus": "You can now buy the Rat King from the Import Shop in Gaming! Also, +{% King Tokens per hour!"
   },
   "109": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 109,
     "name": "Transcendent Artifacts",
     "maxLevel": 1,
@@ -1100,7 +1100,7 @@
     "bonus": "Unlocks Transcendent Sailing Artifacts tier, and boosts Artifact Find Chance by a smol +{%"
   },
   "110": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 110,
     "name": "All Night Studying",
     "maxLevel": 2,
@@ -1110,7 +1110,7 @@
     "bonus": "Boosts Research EXP gain by +{% @ You'll be filling out this Grid in no time at all!"
   },
   "111": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 111,
     "name": "Research AFK Gains",
     "maxLevel": 2,
@@ -1120,7 +1120,7 @@
     "bonus": "+{% Research AFK Gains. This affects OFFLINE gains for Research, Minehead, Insight... everything Research related!"
   },
   "112": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 112,
     "name": "See 'Em All",
     "maxLevel": 1,
@@ -1130,7 +1130,7 @@
     "bonus": "+{% Research EXP gain per Observation found! @ Total Bonus:+$%"
   },
   "113": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 113,
     "name": "Name",
     "maxLevel": 1,
@@ -1140,7 +1140,7 @@
     "bonus": "desc"
   },
   "114": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 114,
     "name": "Name",
     "maxLevel": 1,
@@ -1150,7 +1150,7 @@
     "bonus": "desc"
   },
   "115": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 115,
     "name": "Name",
     "maxLevel": 1,
@@ -1160,7 +1160,7 @@
     "bonus": "desc"
   },
   "116": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 116,
     "name": "Name",
     "maxLevel": 1,
@@ -1170,7 +1170,7 @@
     "bonus": "desc"
   },
   "117": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 117,
     "name": "Name",
     "maxLevel": 1,
@@ -1180,7 +1180,7 @@
     "bonus": "desc"
   },
   "118": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 118,
     "name": "Name",
     "maxLevel": 1,
@@ -1190,7 +1190,7 @@
     "bonus": "desc"
   },
   "119": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 119,
     "name": "Name",
     "maxLevel": 1,
@@ -1200,7 +1200,7 @@
     "bonus": "desc"
   },
   "120": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 120,
     "name": "Name",
     "maxLevel": 1,
@@ -1210,7 +1210,7 @@
     "bonus": "desc"
   },
   "121": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 121,
     "name": "Name",
     "maxLevel": 1,
@@ -1220,7 +1220,7 @@
     "bonus": "desc"
   },
   "122": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 122,
     "name": "Name",
     "maxLevel": 1,
@@ -1230,7 +1230,7 @@
     "bonus": "desc"
   },
   "123": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 123,
     "name": "Name",
     "maxLevel": 1,
@@ -1240,7 +1240,7 @@
     "bonus": "desc"
   },
   "124": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 124,
     "name": "Name",
     "maxLevel": 1,
@@ -1250,7 +1250,7 @@
     "bonus": "desc"
   },
   "125": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 125,
     "name": "Better Button",
     "maxLevel": 3,
@@ -1260,7 +1260,7 @@
     "bonus": "All button bonuses are +{% bigger, which is ballin' since all button upgrades sans Class EXP are multiplicative!"
   },
   "126": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 126,
     "name": "Insta Skips",
     "maxLevel": 2,
@@ -1270,7 +1270,7 @@
     "bonus": "Every week, you get +  Insta uses for The Button on the Mantaray map, which let you skip the current demand. @ Also, +{% chance for +1 use every day"
   },
   "127": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 127,
     "name": "Eclectoplasmaticism",
     "maxLevel": 1,
@@ -1280,7 +1280,7 @@
     "bonus": "What kind of word is Eclectopl... whatever, this gives you +{% TRUE DMG Multi per Eclectic Sigil!"
   },
   "128": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 128,
     "name": "Eclectic Sigils",
     "maxLevel": 1,
@@ -1290,7 +1290,7 @@
     "bonus": "Sigils can be upgraded a 5th time to Eclectic! @ NOTE:You must defeat Lore Boss 7 in Spelunking first!"
   },
   "129": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 129,
     "name": "Mr Minehead Linguistics",
     "maxLevel": 4,
@@ -1300,7 +1300,7 @@
     "bonus": "You can now speak to Mr Minehead and play his Depth Charge game! Also, +{ base Minehead Currency/hr"
   },
   "130": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 130,
     "name": "Legendary Yellow Fever",
     "maxLevel": 3,
@@ -1310,7 +1310,7 @@
     "bonus": "Raises the Max LV of certain Yellow Legend Talents by + . Also, }x Class EXP gain!"
   },
   "131": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 131,
     "name": "Legendary Red Fever",
     "maxLevel": 3,
@@ -1320,7 +1320,7 @@
     "bonus": "Raises the Max LV of certain Red Legend Talents by + . @ Also, }x Class EXP gain!"
   },
   "132": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 132,
     "name": "Legendary Brown Fever",
     "maxLevel": 3,
@@ -1330,7 +1330,7 @@
     "bonus": "Raises the Max LV of certain Brown Legend Talents by + . Also, }x Class EXP gain!"
   },
   "133": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 133,
     "name": "Name",
     "maxLevel": 1,
@@ -1340,7 +1340,7 @@
     "bonus": "desc"
   },
   "134": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 134,
     "name": "Name",
     "maxLevel": 1,
@@ -1350,7 +1350,7 @@
     "bonus": "desc"
   },
   "135": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 135,
     "name": "Name",
     "maxLevel": 1,
@@ -1360,7 +1360,7 @@
     "bonus": "desc"
   },
   "136": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 136,
     "name": "Name",
     "maxLevel": 1,
@@ -1370,7 +1370,7 @@
     "bonus": "desc"
   },
   "137": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 137,
     "name": "Name",
     "maxLevel": 1,
@@ -1380,7 +1380,7 @@
     "bonus": "desc"
   },
   "138": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 138,
     "name": "Name",
     "maxLevel": 1,
@@ -1390,7 +1390,7 @@
     "bonus": "desc"
   },
   "139": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 139,
     "name": "Name",
     "maxLevel": 1,
@@ -1400,7 +1400,7 @@
     "bonus": "desc"
   },
   "140": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 140,
     "name": "Name",
     "maxLevel": 1,
@@ -1410,7 +1410,7 @@
     "bonus": "desc"
   },
   "141": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 141,
     "name": "Name",
     "maxLevel": 1,
@@ -1420,7 +1420,7 @@
     "bonus": "desc"
   },
   "142": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 142,
     "name": "Name",
     "maxLevel": 1,
@@ -1430,7 +1430,7 @@
     "bonus": "desc"
   },
   "143": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 143,
     "name": "Name",
     "maxLevel": 1,
@@ -1440,7 +1440,7 @@
     "bonus": "desc"
   },
   "144": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 144,
     "name": "Name",
     "maxLevel": 1,
@@ -1450,7 +1450,7 @@
     "bonus": "desc"
   },
   "145": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 145,
     "name": "Name",
     "maxLevel": 1,
@@ -1460,7 +1460,7 @@
     "bonus": "desc"
   },
   "146": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 146,
     "name": "Risky Strategy",
     "maxLevel": 2,
@@ -1470,7 +1470,7 @@
     "bonus": "Your Minehead Damage is boosted by +{% for every tile revealed in a single turn. This resets at the start of every turn."
   },
   "147": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 147,
     "name": "Depth Charge Rematch!",
     "maxLevel": 4,
@@ -1480,7 +1480,7 @@
     "bonus": "Gives you +  more tries every day at Mr Minehead's Depth Charge! Also, +{% Minehead Currency/hr"
   },
   "148": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 148,
     "name": "More of that Minehead Money Pls",
     "maxLevel": 4,
@@ -1490,7 +1490,7 @@
     "bonus": "Multiplies Minehead Currency/hr by }x"
   },
   "149": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 149,
     "name": "Glimbo Linguistics",
     "maxLevel": 1,
@@ -1500,7 +1500,7 @@
     "bonus": "You can now speak to Glimbo, and make trades with him! Also boosts coins dropped by monsters by }x!"
   },
   "150": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 150,
     "name": "Masterclass Research",
     "maxLevel": 2,
@@ -1510,7 +1510,7 @@
     "bonus": "Reduces the cost of all OG Masterclass upgrades (DB, WW, AC) by {% every day, FOREVER! Total Reduction:-&%"
   },
   "151": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 151,
     "name": "Spelunking Research",
     "maxLevel": 2,
@@ -1520,7 +1520,7 @@
     "bonus": "Boosts Spelunking POW by +{% every day, FOREVER! @ Total Boost:^x POW"
   },
   "152": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 152,
     "name": "Legendary Green Fever",
     "maxLevel": 3,
@@ -1530,7 +1530,7 @@
     "bonus": "Raises the Max LV of certain Green Legend Talents by + . Also, }x Class EXP gain!"
   },
   "153": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 153,
     "name": "Name",
     "maxLevel": 1,
@@ -1540,7 +1540,7 @@
     "bonus": "desc"
   },
   "154": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 154,
     "name": "Name",
     "maxLevel": 1,
@@ -1550,7 +1550,7 @@
     "bonus": "desc"
   },
   "155": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 155,
     "name": "Name",
     "maxLevel": 1,
@@ -1560,7 +1560,7 @@
     "bonus": "desc"
   },
   "156": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 156,
     "name": "Name",
     "maxLevel": 1,
@@ -1570,7 +1570,7 @@
     "bonus": "desc"
   },
   "157": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 157,
     "name": "Name",
     "maxLevel": 1,
@@ -1580,7 +1580,7 @@
     "bonus": "desc"
   },
   "158": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 158,
     "name": "Name",
     "maxLevel": 1,
@@ -1590,7 +1590,7 @@
     "bonus": "desc"
   },
   "159": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 159,
     "name": "Name",
     "maxLevel": 1,
@@ -1600,7 +1600,7 @@
     "bonus": "desc"
   },
   "160": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 160,
     "name": "Name",
     "maxLevel": 1,
@@ -1610,7 +1610,7 @@
     "bonus": "desc"
   },
   "161": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 161,
     "name": "Name",
     "maxLevel": 1,
@@ -1620,7 +1620,7 @@
     "bonus": "desc"
   },
   "162": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 162,
     "name": "Name",
     "maxLevel": 1,
@@ -1630,7 +1630,7 @@
     "bonus": "desc"
   },
   "163": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 163,
     "name": "Name",
     "maxLevel": 1,
@@ -1640,7 +1640,7 @@
     "bonus": "desc"
   },
   "164": {
-    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 164,
     "name": "Menagerie Missionary",
     "maxLevel": 4,
@@ -1650,7 +1650,7 @@
     "bonus": "Unlocks +  more Missions for the Luminous Menagerie, so you can claim more shells and rank up! @ Also, +{% hourly Lumi Gains"
   },
   "165": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 165,
     "name": "Lil' Baby Menagerie",
     "maxLevel": 4,
@@ -1660,7 +1660,7 @@
     "bonus": "Adds a baby menagerie jellyfish here in town for quick access to the Luminous Menagerie! @ Also boosts hourly Lumi Gains by }x"
   },
   "166": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 166,
     "name": "Minehead Copium",
     "maxLevel": 4,
@@ -1670,7 +1670,7 @@
     "bonus": "If your 1st click is on a depth charge, 50% chance it wiggles and doesn't count! Happens up to   times per game. @ Also, +{% Minehead Currency gain!"
   },
   "167": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 167,
     "name": "Minehead Damagio",
     "maxLevel": 3,
@@ -1680,7 +1680,7 @@
     "bonus": "Multiplies all damage you deal in Mr Minehead's Depth Charge by }x"
   },
   "168": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 168,
     "name": "Glimbo Insider Trading Secrets",
     "maxLevel": 1,
@@ -1690,7 +1690,7 @@
     "bonus": "+{% Drop Rate TRUE Multi per 100 Glimbo Trades! @ Total Bonus:^x DR"
   },
   "169": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 169,
     "name": "Glimbo BOGO Offer",
     "maxLevel": 2,
@@ -1700,7 +1700,7 @@
     "bonus": "Some of Glimbo's trades give +  additional LVs! This works retroactively. Also, }x Coin gain"
   },
   "170": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 170,
     "name": "All Quick All Done",
     "maxLevel": 3,
@@ -1710,7 +1710,7 @@
     "bonus": "Every day, the first 'All Quick' use at the MSA in World 3 gives }x more Souls and EXP!"
   },
   "171": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 171,
     "name": "Day 'N' Nite",
     "maxLevel": 4,
@@ -1720,7 +1720,7 @@
     "bonus": "Increases the Max LV of all Day and Night Market upgrades by +{"
   },
   "172": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 172,
     "name": "Well Dressed",
     "maxLevel": 2,
@@ -1730,7 +1730,7 @@
     "bonus": "The first MISC Bonus on your Attire Equipment (i.e. Clothing) gives }x more bonus!"
   },
   "173": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 173,
     "name": "Divine Design",
     "maxLevel": 1,
@@ -1740,7 +1740,7 @@
     "bonus": "<. Also, +{% Drop Rate."
   },
   "174": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 174,
     "name": "Name",
     "maxLevel": 1,
@@ -1750,7 +1750,7 @@
     "bonus": "desc"
   },
   "175": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 175,
     "name": "Name",
     "maxLevel": 1,
@@ -1760,7 +1760,7 @@
     "bonus": "desc"
   },
   "176": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 176,
     "name": "Name",
     "maxLevel": 1,
@@ -1770,7 +1770,7 @@
     "bonus": "desc"
   },
   "177": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 177,
     "name": "Name",
     "maxLevel": 1,
@@ -1780,7 +1780,7 @@
     "bonus": "desc"
   },
   "178": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 178,
     "name": "Name",
     "maxLevel": 1,
@@ -1790,7 +1790,7 @@
     "bonus": "desc"
   },
   "179": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 179,
     "name": "Name",
     "maxLevel": 1,
@@ -1800,7 +1800,7 @@
     "bonus": "desc"
   },
   "180": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 180,
     "name": "Name",
     "maxLevel": 1,
@@ -1810,7 +1810,7 @@
     "bonus": "desc"
   },
   "181": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 181,
     "name": "Name",
     "maxLevel": 1,
@@ -1820,7 +1820,7 @@
     "bonus": "desc"
   },
   "182": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 182,
     "name": "Name",
     "maxLevel": 1,
@@ -1830,7 +1830,7 @@
     "bonus": "desc"
   },
   "183": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 183,
     "name": "Name",
     "maxLevel": 1,
@@ -1840,7 +1840,7 @@
     "bonus": "desc"
   },
   "184": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 184,
     "name": "Name",
     "maxLevel": 1,
@@ -1850,7 +1850,7 @@
     "bonus": "desc"
   },
   "185": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 185,
     "name": "Cellular Warfare",
     "maxLevel": 4,
@@ -1860,7 +1860,7 @@
     "bonus": "Multiplies all damage dealt by your cells during operations by }x @ A true operator must consider the indirect bloodcell gain..."
   },
   "186": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 186,
     "name": "Daily Operating Procedure",
     "maxLevel": 4,
@@ -1870,7 +1870,7 @@
     "bonus": "Gives you +  more operations to start every day at the Jelly Operator game!"
   },
   "187": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 187,
     "name": "Jelly Operator Linguistics",
     "maxLevel": 4,
@@ -1880,7 +1880,7 @@
     "bonus": "You can now speak to the Jelly found in the Jellofish map to play the Jelly Operator game! @ Also, }x more Bloodcells gained from operations!"
   },
   "188": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 188,
     "name": "Shakin' It",
     "maxLevel": 2,
@@ -1890,7 +1890,7 @@
     "bonus": "Every day, you get another +  extra uses for ALL your shakers at the Sushi Station! @ And +{% chance for free use when using Shakers!"
   },
   "189": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 189,
     "name": "Sushi Station Linguistics",
     "maxLevel": 4,
@@ -1900,7 +1900,7 @@
     "bonus": "You can now speak to the knife found in the map past Glimbo to play the Sushi Station game! @ Also, }x more Bucks gained from your Sushi!"
   },
   "190": {
-    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 190,
     "name": "Masterius Cookerius",
     "maxLevel": 4,
@@ -1910,7 +1910,7 @@
     "bonus": "Multiplies your EXP gain for Cooking Mastery, a feature unlocked at Rift 61, by a massive }x @ Also gives +  Yellow PTS to spend on Meals!"
   },
   "191": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 191,
     "name": "Royal Rewards",
     "maxLevel": 4,
@@ -1920,7 +1920,7 @@
     "bonus": "Regal Mobs now have a {% chance to give +3 kills for your Royal Guardian's Orb of Virisimilitude instead of simply +2 kills"
   },
   "192": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 192,
     "name": "Name",
     "maxLevel": 1,
@@ -1930,7 +1930,7 @@
     "bonus": "desc"
   },
   "193": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 193,
     "name": "Name",
     "maxLevel": 1,
@@ -1940,7 +1940,7 @@
     "bonus": "desc"
   },
   "194": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 194,
     "name": "Name",
     "maxLevel": 1,
@@ -1950,7 +1950,7 @@
     "bonus": "desc"
   },
   "195": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 195,
     "name": "Name",
     "maxLevel": 1,
@@ -1960,7 +1960,7 @@
     "bonus": "desc"
   },
   "196": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 196,
     "name": "Name",
     "maxLevel": 1,
@@ -1970,7 +1970,7 @@
     "bonus": "desc"
   },
   "197": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 197,
     "name": "Name",
     "maxLevel": 1,
@@ -1980,7 +1980,7 @@
     "bonus": "desc"
   },
   "198": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 198,
     "name": "Name",
     "maxLevel": 1,
@@ -1990,7 +1990,7 @@
     "bonus": "desc"
   },
   "199": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 199,
     "name": "Name",
     "maxLevel": 1,
@@ -2000,7 +2000,7 @@
     "bonus": "desc"
   },
   "200": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 200,
     "name": "Name",
     "maxLevel": 1,
@@ -2010,7 +2010,7 @@
     "bonus": "desc"
   },
   "201": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 201,
     "name": "Name",
     "maxLevel": 1,
@@ -2020,7 +2020,7 @@
     "bonus": "desc"
   },
   "202": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 202,
     "name": "Name",
     "maxLevel": 1,
@@ -2030,7 +2030,7 @@
     "bonus": "desc"
   },
   "203": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 203,
     "name": "Name",
     "maxLevel": 1,
@@ -2040,7 +2040,7 @@
     "bonus": "desc"
   },
   "204": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 204,
     "name": "Name",
     "maxLevel": 1,
@@ -2050,7 +2050,7 @@
     "bonus": "desc"
   },
   "205": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 205,
     "name": "Name",
     "maxLevel": 1,
@@ -2060,7 +2060,7 @@
     "bonus": "desc"
   },
   "206": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 206,
     "name": "Name",
     "maxLevel": 1,
@@ -2070,7 +2070,7 @@
     "bonus": "desc"
   },
   "207": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 207,
     "name": "Name",
     "maxLevel": 1,
@@ -2080,7 +2080,7 @@
     "bonus": "desc"
   },
   "208": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 208,
     "name": "Name",
     "maxLevel": 1,
@@ -2090,7 +2090,7 @@
     "bonus": "desc"
   },
   "209": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 209,
     "name": "Name",
     "maxLevel": 1,
@@ -2100,7 +2100,7 @@
     "bonus": "desc"
   },
   "210": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 210,
     "name": "Name",
     "maxLevel": 1,
@@ -2110,7 +2110,7 @@
     "bonus": "desc"
   },
   "211": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 211,
     "name": "Name",
     "maxLevel": 1,
@@ -2120,7 +2120,7 @@
     "bonus": "desc"
   },
   "212": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 212,
     "name": "Name",
     "maxLevel": 1,
@@ -2130,7 +2130,7 @@
     "bonus": "desc"
   },
   "213": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 213,
     "name": "Name",
     "maxLevel": 1,
@@ -2140,7 +2140,7 @@
     "bonus": "desc"
   },
   "214": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 214,
     "name": "Name",
     "maxLevel": 1,
@@ -2150,7 +2150,7 @@
     "bonus": "desc"
   },
   "215": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 215,
     "name": "Name",
     "maxLevel": 1,
@@ -2160,7 +2160,7 @@
     "bonus": "desc"
   },
   "216": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 216,
     "name": "Name",
     "maxLevel": 1,
@@ -2170,7 +2170,7 @@
     "bonus": "desc"
   },
   "217": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 217,
     "name": "Name",
     "maxLevel": 1,
@@ -2180,7 +2180,7 @@
     "bonus": "desc"
   },
   "218": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 218,
     "name": "Name",
     "maxLevel": 1,
@@ -2190,7 +2190,7 @@
     "bonus": "desc"
   },
   "219": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 219,
     "name": "Name",
     "maxLevel": 1,
@@ -2200,7 +2200,7 @@
     "bonus": "desc"
   },
   "220": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 220,
     "name": "Name",
     "maxLevel": 1,
@@ -2210,7 +2210,7 @@
     "bonus": "desc"
   },
   "221": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 221,
     "name": "Name",
     "maxLevel": 1,
@@ -2220,7 +2220,7 @@
     "bonus": "desc"
   },
   "222": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 222,
     "name": "Name",
     "maxLevel": 1,
@@ -2230,7 +2230,7 @@
     "bonus": "desc"
   },
   "223": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 223,
     "name": "Name",
     "maxLevel": 1,
@@ -2240,7 +2240,7 @@
     "bonus": "desc"
   },
   "224": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 224,
     "name": "Name",
     "maxLevel": 1,
@@ -2250,7 +2250,7 @@
     "bonus": "desc"
   },
   "225": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 225,
     "name": "Name",
     "maxLevel": 1,
@@ -2260,7 +2260,7 @@
     "bonus": "desc"
   },
   "226": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 226,
     "name": "Name",
     "maxLevel": 1,
@@ -2270,7 +2270,7 @@
     "bonus": "desc"
   },
   "227": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 227,
     "name": "Name",
     "maxLevel": 1,
@@ -2280,7 +2280,7 @@
     "bonus": "desc"
   },
   "228": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 228,
     "name": "Name",
     "maxLevel": 1,
@@ -2290,7 +2290,7 @@
     "bonus": "desc"
   },
   "229": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 229,
     "name": "Name",
     "maxLevel": 1,
@@ -2300,7 +2300,7 @@
     "bonus": "desc"
   },
   "230": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 230,
     "name": "Name",
     "maxLevel": 1,
@@ -2310,7 +2310,7 @@
     "bonus": "desc"
   },
   "231": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 231,
     "name": "Name",
     "maxLevel": 1,
@@ -2320,7 +2320,7 @@
     "bonus": "desc"
   },
   "232": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 232,
     "name": "Name",
     "maxLevel": 1,
@@ -2330,7 +2330,7 @@
     "bonus": "desc"
   },
   "233": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 233,
     "name": "Name",
     "maxLevel": 1,
@@ -2340,7 +2340,7 @@
     "bonus": "desc"
   },
   "234": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 234,
     "name": "Name",
     "maxLevel": 1,
@@ -2350,7 +2350,7 @@
     "bonus": "desc"
   },
   "235": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 235,
     "name": "Name",
     "maxLevel": 1,
@@ -2360,7 +2360,7 @@
     "bonus": "desc"
   },
   "236": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 236,
     "name": "Name",
     "maxLevel": 1,
@@ -2370,7 +2370,7 @@
     "bonus": "desc"
   },
   "237": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 237,
     "name": "Name",
     "maxLevel": 1,
@@ -2380,7 +2380,7 @@
     "bonus": "desc"
   },
   "238": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 238,
     "name": "Name",
     "maxLevel": 1,
@@ -2390,7 +2390,7 @@
     "bonus": "desc"
   },
   "239": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 239,
     "name": "Name",
     "maxLevel": 1,

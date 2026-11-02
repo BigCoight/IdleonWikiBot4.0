@@ -28,6 +28,9 @@
 #              the code that opens it in this build.
 #   uses       item ids of items whose own use rolls, published from this
 #              build's inventory code (the Skeleton Key).
+#   idle       present, to read the boxes as opened with no event running: the
+#              leaves that need a running event are left out. An edition
+#              of this kind is a build, not an event.
 #   why        the evidence for `build`: the edition's dates and the builds
 #              that hold its state. An entry without one is refused.
 #
@@ -44,7 +47,7 @@
 event = "Summer Break"
 year = 2021
 key = "Summer"
-build = "2021-07-18"
+build = "0.1.22e"
 minigame = false
 shop = false
 boxes = ["Quest49", "Quest50"]
@@ -55,7 +58,7 @@ why = """Server key `Summer`, end 2021-07-19 04:00 UTC. Its state is in 2021-06-
 event = "Giftmas"
 year = 2021
 key = "Winter"
-build = "2021-12-31"
+build = "0.1.40c"
 minigame = false
 shop = false
 boxes = ["Quest64"]
@@ -64,9 +67,21 @@ why = """Server key `Winter`, end 2022-01-01 07:00 UTC. Its state is in 2021-12-
 
 [[edition]]
 event = "Easter"
+year = 2021
+key = "Easter2021"
+build = "0.1.14"
+minigame = false
+shop = false
+boxes = ["Quest42", "Quest44", "Quest43"]
+quests = ["Egggulyte"]
+uses = []
+why = """Ran 2021-04-08 to 2021-04-20. The build names no server key for it, so the key is the edition's own name. 2021-04-08 is the only build published between its start and 2021-05-31. Its `EasterEgg`, `EasterGoldEgg` and `EasterCandyBunny` branches are the 2021 odds."""
+
+[[edition]]
+event = "Easter"
 year = 2022
 key = "Easter"
-build = "2022-04-21"
+build = "0.1.55"
 minigame = false
 shop = false
 boxes = ["Quest42", "Quest44", "Quest43"]
@@ -74,10 +89,21 @@ uses = []
 why = """Server key `Easter`, end 2022-05-01 07:00 UTC. Its state is in 2022-04-21 to 2022-07-12; 2022-04-21 is the only one published before the end."""
 
 [[edition]]
+event = "Spring Splendor"
+year = 2023
+key = "springFR"
+build = "0.1.83"
+minigame = false
+shop = false
+boxes = ["Quest75"]
+uses = []
+why = """Server key `springFR`, 2023-05-24 to 2023-06-11. Its state is in 1.82c and 1.83; 1.83 (2023-06-02) is the last published before the end."""
+
+[[edition]]
 event = "iOS Release"
 year = 2022
 key = "iOS"
-build = "2022-09-21"
+build = "0.1.61b"
 minigame = false
 shop = false
 boxes = ["Quest70"]
@@ -88,7 +114,7 @@ why = """Server key `iOS`, end 2022-09-22 05:40 UTC. Its state is in 2022-08-12 
 event = "Summer Break"
 year = 2023
 key = "SummerOn"
-build = "O1.89"
+build = "0.1.89"
 minigame = false
 shop = false
 boxes = ["Quest49", "Quest50"]
@@ -100,7 +126,7 @@ to O1.91; O1.89 is the last published (2023-08-21) before the end. The Beach Oys
 event = "Falloween"
 year = 2023
 key = "FallOn"
-build = "O1.91a"
+build = "0.1.91a"
 minigame = false
 shop = false
 boxes = ["Quest79"]
@@ -111,7 +137,7 @@ why = """Server key `FallOn`, end 2023-11-06 08:37 UTC. Its state is in O1.91a t
 event = "Anniversary"
 year = 2024
 key = "AnniOn"
-build = "O2.05a"
+build = "0.2.05a"
 minigame = false
 shop = false
 boxes = ["Quest85"]
@@ -124,7 +150,7 @@ before the end."""
 event = "Summer Break"
 year = 2024
 key = "SumOn"
-build = "O2.12b"
+build = "0.2.12b"
 minigame = false
 shop = true
 boxes = ["Quest49", "Quest88"]
@@ -136,7 +162,7 @@ to O2.23a; O2.12b (2024-08-10) is the only one published before the end."""
 event = "Giftmas"
 year = 2024
 key = "WintoOn"
-build = "O2.25"
+build = "0.2.25"
 minigame = true
 shop = true
 boxes = ["Quest92", "Quest91"]
@@ -149,7 +175,7 @@ shows no odds; its chances are its slices' share of the turn. The Giftmas Presen
 event = "Valenslimes Day"
 year = 2025
 key = "ValOn"
-build = "O2.30"
+build = "0.2.30"
 minigame = true
 shop = true
 boxes = ["Quest40"]
@@ -162,7 +188,7 @@ published before the end. The wheel's chances are its slices' share."""
 event = "Anniversary"
 year = 2025
 key = "BabaBooeyOn"
-build = "O2.34d"
+build = "0.2.34d"
 minigame = true
 shop = true
 boxes = ["Quest85"]
@@ -175,7 +201,7 @@ before the end."""
 event = "Summer Break"
 year = 2025
 key = "SummerFRlessgo"
-build = "O2.40a"
+build = "0.2.40a"
 minigame = true
 shop = true
 boxes = ["Quest49", "Quest88"]
@@ -327,3 +353,15 @@ icon = "Prisma Bubble"
 link = "Prisma Bubble"
 evidence = """The Daily Dig raises the slot with \
 `The_treasure_was_Prisma_Bubbles_for_Alchemy!` (1.22)."""
+
+[[edition]]
+event = "Current Build"
+year = 2026
+key = "CurrentBuild"
+build = "1.25"
+minigame = false
+shop = false
+boxes = ["Quest70", "Quest88", "Quest42", "Quest44", "Quest43", "Quest50"]
+uses = []
+idle = true
+why = """Not an event: the boxes of 1.25, the newest build, opened with no event running (the leaves that test the event's state as on are left out). Phone Box, Golden Oyster, Egg Capsule and Beach Oyster are the items whose pages show it."""

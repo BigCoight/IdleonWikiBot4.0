@@ -16,7 +16,8 @@ export const initOrionBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "bonus": new GameText("+{%_Class_XP"),
@@ -30,7 +31,8 @@ export const initOrionBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "bonus": new GameText("+{_Base_DMG"),
@@ -44,7 +46,8 @@ export const initOrionBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "bonus": new GameText("+{%_Total_DMG"),
@@ -58,7 +61,8 @@ export const initOrionBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "bonus": new GameText("+{%_Skill_XP"),
@@ -72,7 +76,8 @@ export const initOrionBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "bonus": new GameText("+{%_Drop_Rate"),
@@ -86,7 +91,8 @@ export const initOrionBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "bonus": new GameText("+{_All_Stat"),

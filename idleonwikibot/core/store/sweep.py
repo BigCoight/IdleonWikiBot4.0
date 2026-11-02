@@ -45,7 +45,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 
-from idleonwikibot.core.store.labels import OLD_SERIES, next_label, parse
+from idleonwikibot.core.store.labels import EARLY_ACCESS, OLD_SERIES, next_label, parse
 
 #: An optional bound on how far back a sweep goes, in years. `None` -- the
 #: default -- is every manifest the list holds.
@@ -60,7 +60,7 @@ RENUMBERED = datetime(2025, 11, 6, 18, 1, 35, tzinfo=UTC)
 def before_renumbering(label: str) -> bool:
     """Whether a label names a build published before :data:`RENUMBERED`.
 
-    True for an old-series release, `O1.81`, and for a silent build dated
+    True for an old-series release, `O1.81` or `0.1.81`, and for a silent build dated
     before the renumbering's day, `2021-04-02`: those are the builds filed in
     `archive-old/`. False for everything else, a label that fits no scheme
     included. A date on the renumbering's own day is False: the label cannot
@@ -70,7 +70,7 @@ def before_renumbering(label: str) -> bool:
     if parsed is None:
         return False
     release = parsed[0]
-    if release.startswith(OLD_SERIES):
+    if release.startswith((OLD_SERIES, EARLY_ACCESS)):
         return True
     if "-" in release:
         return date.fromisoformat(release) < RENUMBERED.date()

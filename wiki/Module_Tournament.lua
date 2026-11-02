@@ -64,7 +64,7 @@ layout.roster = {
 }
 
 layout.changes = {
-    caption = '{raid} Loot Changes',
+    caption = '{difficulty} Loot Changes',
     form = 'table',
     skip_empty = true,
     columns = {

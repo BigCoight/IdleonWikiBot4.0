@@ -16,7 +16,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 0,
@@ -38,7 +39,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 1,
@@ -60,7 +62,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 2,
@@ -82,7 +85,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 3,
@@ -104,7 +108,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 4,
@@ -126,7 +131,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 5,
@@ -148,7 +154,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 6,
@@ -170,7 +177,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 7,
@@ -192,7 +200,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 8,
@@ -214,7 +223,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 9,
@@ -236,7 +246,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 10,
@@ -258,7 +269,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 11,
@@ -280,7 +292,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 12,
@@ -302,7 +315,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 13,
@@ -324,7 +338,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 14,
@@ -346,7 +361,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 15,
@@ -368,7 +384,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 16,
@@ -390,7 +407,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 17,
@@ -412,7 +430,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 18,
@@ -434,7 +453,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 0,
             "index": 19,
@@ -456,7 +476,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 0,
@@ -478,7 +499,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 1,
@@ -500,7 +522,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 2,
@@ -522,7 +545,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 3,
@@ -544,7 +568,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 4,
@@ -566,7 +591,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 5,
@@ -588,7 +614,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 6,
@@ -610,7 +637,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 7,
@@ -632,7 +660,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 8,
@@ -654,7 +683,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 9,
@@ -676,7 +706,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 10,
@@ -698,7 +729,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 11,
@@ -720,7 +752,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 12,
@@ -742,7 +775,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 13,
@@ -764,7 +798,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 14,
@@ -786,7 +821,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 15,
@@ -808,7 +844,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 16,
@@ -830,7 +867,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 17,
@@ -852,7 +890,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 18,
@@ -874,7 +913,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 1,
             "index": 19,
@@ -896,7 +936,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 0,
@@ -918,7 +959,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 1,
@@ -940,7 +982,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 2,
@@ -962,7 +1005,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 3,
@@ -984,7 +1028,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 4,
@@ -1006,7 +1051,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 5,
@@ -1028,7 +1074,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 6,
@@ -1050,7 +1097,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 7,
@@ -1072,7 +1120,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 8,
@@ -1094,7 +1143,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 9,
@@ -1116,7 +1166,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 10,
@@ -1138,7 +1189,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 11,
@@ -1160,7 +1212,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 12,
@@ -1182,7 +1235,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 13,
@@ -1204,7 +1258,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 14,
@@ -1226,7 +1281,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 15,
@@ -1248,7 +1304,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 16,
@@ -1270,7 +1327,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 17,
@@ -1292,7 +1350,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 18,
@@ -1314,7 +1373,8 @@ export const initFountainUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "group": 2,
             "index": 19,

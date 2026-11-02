@@ -411,6 +411,14 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
       * (1 + Companions(170 = Magician Grub)))
         * (1 + min(1.5 * RunCodeOfTypeXforThingY("CardLv", "Crystal6"), 15) / 100)
         * (1 + Summoning2("MeritocBonusz", 5, 0) / 100)
+        * (
+            1
+            + min(
+                100,
+                Labb("TotalGreenSigils", "0", 0, 0)
+                * ResearchStuff("Grid_Bonus", 127, 0)
+            ) / 100
+        )
     if save.BundlesReceived.bon_a == 1:
         cache.DNSM.DamageDealtLIST[2] = 1.5 * cache.DNSM.DamageDealtLIST[2]
     cache.DNSM.DamageDealtLIST[2] *= (1 + cache.DNSM.FamBonusQTYs[80] / 100)
@@ -426,7 +434,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
 return cache.DNSM.TotStatMAP.MaxDmg812
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `FarmingStuffs`, `FoodBonuses`, `GamingStatType`, `GetBribeBonus`, `GetBuffBonuses`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `Log2`, `MainframeBonus`, `MealBonus`, `Minehead`, `Ninja`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeedBonus`, `ReturnClasses`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `SaltLick`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`, `push`  
+**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `FarmingStuffs`, `FoodBonuses`, `GamingStatType`, `GetBribeBonus`, `GetBuffBonuses`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `Log2`, `MainframeBonus`, `MealBonus`, `Minehead`, `Ninja`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeedBonus`, `ResearchStuff`, `ReturnClasses`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `SaltLick`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`, `push`  
 **Reads:** `BundlesReceived`, `CharacterClass`, `CurrentMap`, `CustomMaps`, `DNSM`, `Divinity`, `Dream`, `DummyNumbersStatManager`, `EquipmentOrder`, `EquipmentQuantity`, `FamilyValuesMap`, `FoodSlotsOwned`, `GetPlayersUsernames`, `ItemDefinitionsGET`, `Lv0`, `Menagerie`, `OptionsListAccount`, `PixelHelperActor`, `QuestComplete`, `UserInfo`, `WeeklyBoss`  
 
 **Follows on to:** [AGI](TotalStats.md#agi), [LUK](TotalStats.md#luk), [STR](TotalStats.md#str), [TotalQuestsComplete](ArbitraryCode.md#totalquestscomplete), [WIS](TotalStats.md#wis), [Weapon_Power](TotalStats.md#weapon_power)

@@ -486,6 +486,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Changelog/1.25",
+  "revid": 107041,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
   "title": "Changelog/All Builds",
   "revid": 106743,
   "summary": "Changelog: every build's page, newest first, with its date and what it changed",
@@ -3072,6 +3078,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "File:Halloween Pumpkin (Premium Helmet).png",
+  "revid": 106913,
+  "summary": "The Halloween Pumpkin hat's picture under its page's name",
+  "how": "created by the bot"
+ },
+ {
   "title": "Friend Bonuses",
   "revid": 103974,
   "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
@@ -3099,6 +3111,12 @@
   "title": "Luminous Menagerie",
   "revid": 104706,
   "summary": "Luminous Menagerie: missions, unlocks, boosts and ranks from the game's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "MediaWiki:Gadget-GameTableLayout.js",
+  "revid": 106948,
+  "summary": "GameTableLayout gadget: a Table / Cards switch over swappable GameTable lists; pinned picture and name columns in the table look",
   "how": "created by the bot"
  },
  {
@@ -3187,8 +3205,8 @@
  },
  {
   "title": "Module:Bonuses/sandbox",
-  "revid": 106789,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107001,
+  "summary": "Draft of Module:Bonuses: stat lists on the stat's page, one list alone with only=, chip classes",
   "how": "created by the bot"
  },
  {
@@ -3615,6 +3633,12 @@
   "title": "Module:Changelog/1.24/data.json",
   "revid": 105593,
   "summary": "Changelog 1.24: what the game changed from 1.23b",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Changelog/1.25/data.json",
+  "revid": 107039,
+  "summary": "Generated from 1.25",
   "how": "created by the bot"
  },
  {
@@ -5436,6 +5460,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:History/World 6/Royal Armory/data.json",
+  "revid": 107131,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:History/World 6/Sneaking Item/data.json",
   "revid": 106688,
   "summary": "Generated from latest",
@@ -5749,14 +5779,14 @@
  },
  {
   "title": "Module:ItemSources/sandbox",
-  "revid": 105331,
-  "summary": "Item sources draft: the table in a section box",
+  "revid": 106999,
+  "summary": "Sandbox draft: a source named only by its kind can be removed by its label",
   "how": "created by the bot"
  },
  {
   "title": "Module:ItemTable/sandbox",
-  "revid": 106810,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 106943,
+  "summary": "Sandbox: Module:ItemTable on the sandbox GameTable",
   "how": "created by the bot"
  },
  {
@@ -6006,6 +6036,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:PerLevel/sandbox",
+  "revid": 106974,
+  "summary": "Sandbox draft: infinitely scaling objects' POW lines as per-depth fills",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:PetMart",
   "revid": 104384,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
@@ -6193,8 +6229,8 @@
  },
  {
   "title": "Module:Spelunking/sandbox",
-  "revid": 106823,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 106991,
+  "summary": "Sandbox draft: raw heading rows tagged for the card look",
   "how": "created by the bot"
  },
  {
@@ -6546,6 +6582,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:ItemWrittenSourceStore/sandbox",
+  "revid": 107257,
+  "summary": "Sandbox draft: Update=yes, stored in a test table",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:NPCInfobox/Box/sandbox",
   "revid": 104285,
   "summary": "Sandbox: draft module and data for review",
@@ -6576,6 +6618,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:Skillingbonus/The Caverns",
+  "revid": 107002,
+  "summary": "The Caverns' bonus lists as a Skillingbonus subpage, so each list can be drawn alone",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:Skillingbonus/sandbox",
   "revid": 103811,
   "summary": "Draft: a skill page's Bonuses tabber drawn in one call",
@@ -6585,6 +6633,18 @@
   "title": "Template:Slab/styles.css",
   "revid": 105906,
   "summary": "Slab: the grid cells' styles, one class per part",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:SpelunkingTable/Row/sandbox",
+  "revid": 106969,
+  "summary": "Sandbox: a floor box on the infinitely scaling objects, their POW lines computed for it",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:SpelunkingTable/sandbox",
+  "revid": 106970,
+  "summary": "Sandbox: rows from the sandbox row",
   "how": "created by the bot"
  },
  {
@@ -6672,6 +6732,36 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/1.25/Changelog/1.25",
+  "revid": 107037,
+  "summary": "Sandbox pass: 1.25 changelog",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Changes/Changelog",
+  "revid": 107038,
+  "summary": "Sandbox pass: 1.25 changelog",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Changes/Subjects",
+  "revid": 107266,
+  "summary": "Sandbox pass: 1.25 subjects",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:Changelog/1.25/data.json (laid out)",
+  "revid": 107035,
+  "summary": "Sandbox pass: 1.25 changelog",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:Changelog/builds.json (laid out)",
+  "revid": 107036,
+  "summary": "Sandbox pass: 1.25 changelog",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Birthday and Skeleton Key",
   "revid": 103964,
   "summary": "Sandbox: module calls to check",
@@ -6750,6 +6840,126 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Agility",
+  "revid": 107016,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Alchemy",
+  "revid": 107003,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Catching",
+  "revid": 107007,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Choppin",
+  "revid": 107004,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Construction",
+  "revid": 107010,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Cooking",
+  "revid": 107012,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Fishing",
+  "revid": 107006,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Laboratory",
+  "revid": 107011,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Smithing",
+  "revid": 107005,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Spelunking",
+  "revid": 107013,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Strength",
+  "revid": 107015,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Talent Book Library",
+  "revid": 107022,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/The Caverns",
+  "revid": 107017,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/The Caverns/Glowshroom Tunnels",
+  "revid": 107019,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/The Caverns/Sentinel Passages",
+  "revid": 107021,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/The Caverns/Shallow Caverns",
+  "revid": 107018,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/The Caverns/Underground Overgrowth",
+  "revid": 107020,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Trapping",
+  "revid": 107009,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Wisdom",
+  "revid": 107014,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Bonus Tables/Worship",
+  "revid": 107008,
+  "summary": "Sandbox pass: bonus tables drawn by the draft Module:Bonuses",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Breeding",
   "revid": 99226,
   "summary": "W13 sandbox: Breeding's mobs and upgrades beside their drafts",
@@ -6777,6 +6987,12 @@
   "title": "User:BigCoight/sandbox/Card Chances",
   "revid": 104194,
   "summary": "Card drop chances and source rows, before and after",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card layouts",
+  "revid": 106944,
+  "summary": "Sandbox: card and table layouts test",
   "how": "created by the bot"
  },
  {
@@ -7023,6 +7239,12 @@
   "title": "User:BigCoight/sandbox/GameTable doc",
   "revid": 103263,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/GameTable raw rows",
+  "revid": 106992,
+  "summary": "Sandbox draft: raw heading rows tagged for the card look",
   "how": "created by the bot"
  },
  {
@@ -7344,6 +7566,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Item source store test",
+  "revid": 107293,
+  "summary": "Sandbox: does a save store a source row",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Item source update",
+  "revid": 107259,
+  "summary": "Sandbox test rows for Update=yes",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Justice Cases",
   "revid": 103607,
   "summary": "Draft: Monument Of Justice tab",
@@ -7353,6 +7587,18 @@
   "title": "User:BigCoight/sandbox/Justice Cases/Changes",
   "revid": 103610,
   "summary": "Change list: Monument Of Justice tab text",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Killroy check/Module:Killroy",
+  "revid": 107302,
+  "summary": "Sandbox: Killroy with agreeing readers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Killroy check/Module:Killroy/data.json",
+  "revid": 107303,
+  "summary": "Sandbox: Killroy 1.25 data",
   "how": "created by the bot"
  },
  {
@@ -7710,6 +7956,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Spelunking floor",
+  "revid": 106971,
+  "summary": "Sandbox: Spelunking floor calculator test",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Subject Modules",
   "revid": 103260,
   "summary": "Sandbox draft: subject modules laying out their own tables",
@@ -7863,6 +8115,54 @@
   "title": "User:BigCoight/sandbox/Vault and Bonus Sources/Upgrade Vault",
   "revid": 105898,
   "summary": "Draft for review: Slab tabs, vault max-level sources, Glimbo trade costs, bonus sources",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W120/Beach Oyster",
+  "revid": 107254,
+  "summary": "Sandbox draft: W120/Beach Oyster",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W120/Changes",
+  "revid": 107249,
+  "summary": "Sandbox draft: W120/Changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W120/Egg Capsule",
+  "revid": 107252,
+  "summary": "Sandbox draft: W120/Egg Capsule",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W120/Events Easter 2021",
+  "revid": 107256,
+  "summary": "Sandbox draft: W120/Events Easter 2021",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W120/Events Spring Splendor",
+  "revid": 107255,
+  "summary": "Sandbox draft: W120/Events Spring Splendor",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W120/Golden Oyster",
+  "revid": 107251,
+  "summary": "Sandbox draft: W120/Golden Oyster",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W120/Phone Box",
+  "revid": 107250,
+  "summary": "Sandbox draft: W120/Phone Box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/W120/Spring Baggie",
+  "revid": 107253,
+  "summary": "Sandbox draft: W120/Spring Baggie",
   "how": "created by the bot"
  },
  {

@@ -3712,7 +3712,7 @@
 "misc" = 46
 
 ["idleonwikibot/subjects/_core/editions.py"]
-"explicit-any" = 11
+"explicit-any" = 10
 "misc" = 90
 
 ["idleonwikibot/subjects/_core/uses.py"]
@@ -3888,10 +3888,6 @@
 ["idleonwikibot/subjects/npcs/npc_dialogue.py"]
 "explicit-any" = 4
 "misc" = 18
-
-["idleonwikibot/subjects/npcs/quest.py"]
-"explicit-any" = 2
-"misc" = 10
 
 ["idleonwikibot/subjects/plumbing/text/glyphs.py"]
 "explicit-any" = 4

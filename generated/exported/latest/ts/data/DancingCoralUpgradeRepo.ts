@@ -16,7 +16,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "cost": 20,
@@ -32,7 +33,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "cost": 100,
@@ -48,7 +50,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "cost": 250,
@@ -64,7 +67,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "cost": 1000,
@@ -80,7 +84,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "cost": 3000,
@@ -96,7 +101,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "cost": 25000,
@@ -112,7 +118,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "cost": 500000,
@@ -128,7 +135,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 7,
             "cost": 10000000,
@@ -144,7 +152,8 @@ export const initDancingCoralUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 8,
             "cost": 250000000,

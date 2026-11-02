@@ -16,7 +16,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "name": new GameText("Mega_Mongo_Sticker"),
@@ -32,7 +33,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "name": new GameText("Laissez_Maize_Sticker"),
@@ -48,7 +50,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "name": new GameText("Chocotastic_Muffin_Sticker"),
@@ -64,7 +67,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "name": new GameText("UWU_Kawaii_Rice_Sticker"),
@@ -80,7 +84,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "name": new GameText("Sporrious_Stalk_Sticker"),
@@ -96,7 +101,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "name": new GameText("Glassical_Bananical_Sticker"),
@@ -112,7 +118,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "name": new GameText("Threepeat_Champ_Sticker"),
@@ -128,7 +135,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 7,
             "name": new GameText("Nonexistent_Sticker"),
@@ -144,7 +152,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 8,
             "name": new GameText("Nonexistent_Sticker"),
@@ -160,7 +169,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 9,
             "name": new GameText("Nonexistent_Sticker"),
@@ -176,7 +186,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 10,
             "name": new GameText("Nonexistent_Sticker"),
@@ -192,7 +203,8 @@ export const initFarmingStickerRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 11,
             "name": new GameText("Nonexistent_Sticker"),

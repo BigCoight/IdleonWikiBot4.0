@@ -113,9 +113,14 @@
         + save.OptionsListAccount[364]
         * Windwalker("CompassBonus", 43, 0) / 100
     )
+    * (
+        1
+        + save.OptionsListAccount[479]
+        * Thingies("LegendPTS_bonus", 17, 0) / 100
+    )
 ```
 
-**Uses:** `Companions`, `Ninja`, `RiftStuff`, `Sailing`, `Summoning`, `Windwalker`, `getLOG`, `getbonus2`  
+**Uses:** `Companions`, `Ninja`, `RiftStuff`, `Sailing`, `Summoning`, `Thingies`, `Windwalker`, `getLOG`, `getbonus2`  
 **Reads:** `OptionsListAccount`  
 
 ### BookReqTime
