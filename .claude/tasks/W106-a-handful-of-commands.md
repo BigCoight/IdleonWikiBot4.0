@@ -1,4 +1,4 @@
-# Task W106 — Core reorganised, a handful of commands, and wiki/ as a mirror by place
+# Task W106 — Commands reorganised and the long tests split
 
 **Model:** Opus · **Effort:** high · **Size:** L
 
@@ -57,3 +57,9 @@ Measured on main: 27 of `core/wiki`'s 106 modules (about 4,100 lines) read game 
 | Mixed | `source.py`, `override_claims.py` | split by the same line; the data either holds moves to `views/`; override claims are checks and may sit with `repos/_core` |
 
 W115 moves the bonus and item pieces it touches (`bonus_names`, `bonus_display`, `item_titles`) first and splits `bonus_grants` (data to a view, words to `Shown` rows); W106 takes the rest after W115 merges. Each module's exact side is checked against its imports before it moves (the layer order: a view never imports `subjects/`).
+
+## Merged in
+
+This task also does these briefs' work; each is done when its own acceptance holds.
+
+- **W109**, [Split the long tests, and the split tools as commands](parts/W109-split-the-long-tests-and-the-split-tools-as-commands.md): its brief is part of this task, acceptance included.

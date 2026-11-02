@@ -1,6 +1,6 @@
-# Task W134 — World 4's cape vines: a repository and a page table
+# Task W134 — New game data on the wiki: cape vines, dungeon multipliers, Pet Mart gems
 
-**Model:** Opus · **Effort:** `medium` · **Size:** M — a new system read from 1.25's code: find it, model it, export it, draw one table.
+**Model:** Opus · **Effort:** `medium` · **Size:** L
 
 **Read [`.claude/WORKER.md`](../WORKER.md) first.** **Lean**: fewest calls, batched scripts, short reports.
 
@@ -18,3 +18,10 @@
 ## Acceptance
 
 Values drawn from the game, no typed number without its check; sandbox pass with a change list before any live write; renders clean at 375 px and desktop. **CHECK, DON'T RECALL.**
+
+## Merged in
+
+This task also does these briefs' work; each is done when its own acceptance holds.
+
+- **W135**, [Dungeon credit and flurbo multipliers as rules facts](parts/W135-dungeon-credit-and-flurbo-multipliers.md): its brief is part of this task, acceptance included.
+- **W122**, [The Pet Mart's daily free gems, recorded and computed](parts/W122-pet-mart-daily-free-gems.md): its brief is part of this task, acceptance included.

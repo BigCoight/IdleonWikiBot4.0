@@ -33,3 +33,9 @@ Build 1.25 is captured; its changelog is in `generated/exported/1.25/`. W115b is
 ## Acceptance
 
 Each item shown on a regenerated page in the bot sandbox with a change list before any live write; no hand-typed game value. **CHECK, DON'T RECALL.**
+
+## Merged in
+
+This task also does these briefs' work; each is done when its own acceptance holds.
+
+- **W132**, [Settle the label-table rows for O2.28, O2.32 and O2.35, whose bundles no archive holds](parts/W132-label-table-rows-for-bundles-no-archive-holds.md): its brief is part of this task, acceptance included.

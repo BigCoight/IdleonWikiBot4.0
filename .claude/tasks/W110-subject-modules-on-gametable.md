@@ -25,3 +25,10 @@ OPEN QUESTIONS: show the maintainer Spelunking's before and after (rendered page
 HANDOFF: several sessions; at low context write `.claude/handoff/W110.md` (modules done, Cargo tables dropped or kept with their readers, the next), commit, send `W110 HANDOFF task-W110 <head>`.
 
 DONE WHEN: every subject module rebuilt by W102 is on the pattern; no Cargo table without a reader; each module saved once with its go; the `wiki/` mirror matches live; `.claude/logs/W110.md` written; the ready message sent in the form `standards/merge_review.md` gives.
+
+## Merged in
+
+This task also does these briefs' work; each is done when its own acceptance holds.
+
+- **W89**, [Killroy's Slaughterhouse tables from game data](parts/W89-killroys-slaughterhouse-tables-from-game-data.md): its brief is part of this task, acceptance included.
+- **W96**, [Tournament: one reading per build, past seasons kept](parts/W96-tournament-reads-one-reading-and-keeps-past-seasons.md): its brief is part of this task, acceptance included.

@@ -1,6 +1,6 @@
-# Task W124 — App routes answer in under two seconds on the real archive
+# Task W124 — The app: fast screens and links that open
 
-**Model:** Opus · **Effort:** `medium` · **Size:** M · **Touches:** `core/app/`
+**Model:** Opus · **Effort:** `medium` · **Size:** L
 (the slow views), `core/export/find_index.py`
 
 ## What and why
@@ -42,3 +42,10 @@ the pages near 2 s may be contention. `/find` reads a 180 MB `find.sqlite`; Task
 - Each route in the table measured before and after, in the report.
 - The touched tests (`-m "not slow"`), `ruff`, and `mypy --strict` on what you
   touch.
+
+## Merged in
+
+This task also does these briefs' work; each is done when its own acceptance holds.
+
+- **W130**, [The bundle parse blocks other requests while it runs](parts/W130-bundle-parse-blocks-requests.md): its brief is part of this task, acceptance included.
+- **W131**, [The Label list links repositories its screen refuses](parts/W131-label-list-links-repositories-the-screen-refuses.md): its brief is part of this task, acceptance included.

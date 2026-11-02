@@ -1,6 +1,6 @@
-# Task W123 — Server tests pin their snapshot, and the event box prize rule checked
+# Task W123 — Main's checks green: server tests, old builds, stale citations
 
-**Model:** Opus · **Effort:** `medium` · **Size:** M · **Touches:** `tests/test_server_data.py`,
+**Model:** Sonnet 5.5 · **Effort:** `medium` · **Size:** L
 `tests/test_friend_bonuses.py`, `tests/test_export.py`, `core/extract/server_pass.py`,
 `repos/server/`, `facts/misc/event_boxes.py`, the box rules repository
 
@@ -67,3 +67,11 @@ Find on which builds, if any, a box's code awards the replacing prize, from
 the bundles. Where none does, the rule is not the game's: drop `rare` from the
 fact and every table line drawn from it. Where some do, read it on those
 builds and check the tables state the builds it applies to.
+
+## Merged in
+
+This task also does these briefs' work; each is done when its own acceptance holds.
+
+- **W126**, [Fix the checks the item-templates branch shipped red](parts/W126-fix-the-checks-the-item-templates-branch-shipped-red.md): its brief is part of this task, acceptance included.
+- **W129**, [State the rule, not the task or decision number](parts/W129-state-the-rule-not-the-task-or-decision-number.md): its brief is part of this task, acceptance included.
+- **W133**, [Build StatBonusRepo, AssetRepo and TalentLibraryVipRepo on builds older than the tables they read](parts/W133-stat-bonus-and-asset-repos-build-on-builds-before-their-tables.md): its brief is part of this task, acceptance included.
