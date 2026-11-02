@@ -229,7 +229,7 @@ python -m idleonwikibot known-failures junit.xml
 
 ### `guards`
 
-Runs the guard suite: the test files marked `guard`, the static checks that need no generated data (about 13 seconds from nothing, 12 once the scan cache `.guard_cache/` is warm; the cache is keyed on file contents and ignored by git). The commit hook and the `guards` workflow run the same command.
+Runs the guard suite: the test files marked `guard`, the static checks that need no generated data (the scan cache `.guard_cache/` is keyed on file contents and ignored by git). The `guards` workflow runs the same command. The commit hook runs it without the guards marked `lists` (a list or limit to lower, a page to rewrite) or `scan` (a whole-package rule no one file's change shows), so a commit stays under 30 seconds; `check` runs them all.
 
 ```bash
 python -m idleonwikibot guards

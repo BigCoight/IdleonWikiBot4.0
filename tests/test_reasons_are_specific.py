@@ -44,6 +44,7 @@ def reasons() -> Counter[str]:
     return found
 
 
+@pytest.mark.scan
 def test_no_reason_is_repeated_beyond_the_listed() -> None:
     wrong = [f"{count}x: {why!r}" for why, count in reasons().items() if count > max(1, REPEATED.get(why, 1))]
     assert not wrong, "say what each value is (a game count is read, a game cap is a fact, a page's rows are the page's):\n" + "\n".join(wrong)

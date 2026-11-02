@@ -33,6 +33,7 @@ def _over(found: dict[str, int], ceiling: dict[str, int]) -> dict[str, tuple[int
     return {layer: (n, ceiling.get(layer, 0)) for layer, n in found.items() if n > ceiling.get(layer, 0)}
 
 
+@pytest.mark.scan
 def test_every_declaration_holds() -> None:
     assert scan.problems([], scan.declared()) == []
 

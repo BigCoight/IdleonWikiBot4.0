@@ -193,6 +193,7 @@ def test_a_listed_case_that_was_fixed_leaves_the_list() -> None:
 ENTRY_HOMES = ("models/", "repos/_core/declared_sections.py")
 
 
+@pytest.mark.scan
 def test_from_entry_is_given_game_data() -> None:
     """``from_entry`` validates game data still in its JSON form. A dict written out in the call is a model made
     from values the code already holds, so it goes through the constructor, which the type checker reads field by

@@ -31,6 +31,7 @@ import idleonwikibot.core.cli
 """
 
 
+@pytest.mark.scan
 def test_the_cli_loads_without_the_development_tools() -> None:
     done = subprocess.run([sys.executable, "-c", LOAD], cwd=REPO_ROOT, capture_output=True, text=True)
     assert done.returncode == 0, done.stderr[-2000:]

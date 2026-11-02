@@ -47,6 +47,7 @@ def _readers(module: str, texts: dict[str, str]) -> list[str]:
     return [rel for rel, text in texts.items() if pattern.search(text)]
 
 
+@pytest.mark.scan
 def test_every_view_has_several_readers_or_serves_the_machinery() -> None:
     lonely: dict[str, list[str]] = {}
     texts = _texts()

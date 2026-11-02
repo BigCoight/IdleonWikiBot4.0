@@ -1,8 +1,9 @@
 """The commit gate: ruff and mypy on the staged Python files, then the guard suite.
 
-The commit runs the guards that refuse (a file gaining a case, a limit passed); the ``lists`` guards,
-whole-package scans that only ask for a list or a limit to be lowered or a generated page rewritten,
-run in ``guards``, ``check`` and the workflow.
+The commit runs the guards that refuse a file gaining a case; the ``lists`` guards (they only ask for a list or a
+limit to be lowered or a generated page rewritten) and the ``scan`` guards (whole-package rules no one file's
+change shows: a view's readers, every declaration, repeated reasons, ratchet limits, the CLI's imports) run in
+``guards``, ``check`` and the workflow, so the commit stays under 30 seconds.
 
 The guard suite is the test files that carry ``pytest.mark.guard``, named on the
 command line: ``-m guard`` alone collects all 400-odd test files in every worker,
@@ -52,9 +53,9 @@ def guard_files() -> list[str]:
 
 def guard_command(every: bool = True) -> list[str]:
     """The pytest arguments that run the guard suite: its marker and its files; the commit's (``every``
-    False) without the ``lists`` guards, which only ask for a list to be lowered or a page rewritten."""
+    False) without the ``lists`` and ``scan`` guards."""
     workers = "-n0" if every else f"-n{COMMIT_WORKERS}"
-    return ["pytest", "-q", workers, "-m", "guard" if every else "guard and not lists", *guard_files()]
+    return ["pytest", "-q", workers, "-m", "guard" if every else "guard and not lists and not scan", *guard_files()]
 
 
 def run_guards() -> int:
