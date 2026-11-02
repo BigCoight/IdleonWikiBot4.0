@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world_2.killroy.killroy_rule import KILLROY_RULE
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.world_2.killroy.killroy_prime_step import KillroyPrimeStep
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
@@ -43,7 +44,7 @@ class KillroyPrimeFacts(Repository[KillroyPrimeStep]):
                     continue
                 damage = rules[DAMAGE].run(bindings={"RiftStuff(...)": killroy})
                 row = KillroyPrimeStep(
-                    percent=percent, kills_required=kills, damage_percent=100 * damage
+                    percent=percent, kills_required=kills, damage_percent=Percent.of_fraction(damage)
                 )
                 self.add(str(percent), row)
         except RuleRefused as error:

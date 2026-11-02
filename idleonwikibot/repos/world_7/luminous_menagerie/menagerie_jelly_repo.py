@@ -11,6 +11,7 @@ from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_ladles import (
     MENAGERIE_LADLES,
 )
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import (
     MenagerieJelly,
     MenagerieJellyPanel,
@@ -173,7 +174,7 @@ class MenagerieJellyPanelRepo(Repository[MenagerieJellyPanel]):
         )):
             start, rise = _line(_formula(rules, rule, 0, {SLOT.format(slot): "L"}))
             # A multiplier (`}`) is written as its rise in hundredths over 1.
-            per, base = (rise * 100, 0.0) if text.endswith("}x") else (rise, start)
+            per, base = (Percent.of_fraction(rise), 0.0) if text.endswith("}x") else (rise, start)
             cost = _formula(rules, "SilverJellyCosts", at_, {SLOT.format(slot): "L"})
             panels.append(MenagerieJellyPanel(jelly="Silver", position=at_, name=name, text=text, per_level=per,
                                               base=base, cost_formula=cost, first_cost=round(at(cost, 0)),

@@ -1385,11 +1385,8 @@
 ["hand rebuilds"."models/_core/common/level_curve.py"]
 "unit scaling" = 4
 
-["hand rebuilds"."models/world_3/construction/tiny_cog_roll.py"]
-"unit scaling" = 1
-
 ["hand rebuilds"."models/world_7/spelunking/auto_mode.py"]
-"unit scaling" = 2
+"unit scaling" = 1
 
 ["hand rebuilds"."repos/account/achievements/achievement_task_facts.py"]
 "copied fields" = 1
@@ -1401,10 +1398,10 @@
 "fact lookup" = 1
 
 ["hand rebuilds"."repos/account/minigames/arcane_crystal_step_facts.py"]
-"unit scaling" = 2
+"unit scaling" = 1
 
 ["hand rebuilds"."repos/account/pets/companion_repo.py"]
-"unit scaling" = 3
+"unit scaling" = 2
 
 ["hand rebuilds"."repos/enemies/drop_table_repo.py"]
 "copied fields" = 1
@@ -1420,7 +1417,6 @@
 
 ["hand rebuilds"."repos/events/event_minigame_prize_facts.py"]
 "copied fields" = 1
-"unit scaling" = 1
 
 ["hand rebuilds"."repos/general/maps/map_exit_repo.py"]
 "fact lookup" = 1
@@ -1464,9 +1460,6 @@
 ["hand rebuilds"."repos/talents/talent_bonus_rule_facts.py"]
 "fact lookup" = 3
 
-["hand rebuilds"."repos/talents/talent_book_library/talent_book_code.py"]
-"unit scaling" = 2
-
 ["hand rebuilds"."repos/world_1/dungeons/passive_stats/dungeon_passive_repo.py"]
 "fact lookup" = 1
 
@@ -1478,9 +1471,6 @@
 
 ["hand rebuilds"."repos/world_1/star_signs/star_sign_repo.py"]
 "fact lookup" = 2
-
-["hand rebuilds"."repos/world_2/killroy/killroy_prime_facts.py"]
-"unit scaling" = 1
 
 ["hand rebuilds"."repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
 "unit scaling" = 1
@@ -1511,9 +1501,6 @@
 
 ["hand rebuilds"."repos/world_4/cooking/cooking_mastery/cooking_mastery_repo.py"]
 "fact lookup" = 1
-
-["hand rebuilds"."repos/world_4/cooking/cooking_ribbon_repo.py"]
-"unit scaling" = 6
 
 ["hand rebuilds"."repos/world_4/laboratory/lab_board_repo.py"]
 "fact lookup" = 2
@@ -1548,9 +1535,6 @@
 ["hand rebuilds"."repos/world_6/orblet_market/orblet_glorification_repo.py"]
 "copied fields" = 1
 
-["hand rebuilds"."repos/world_6/royal_armory/armory_upgrade_repo.py"]
-"unit scaling" = 4
-
 ["hand rebuilds"."repos/world_6/sneaking/beanstalk_food_repo.py"]
 "unit scaling" = 1
 
@@ -1570,13 +1554,10 @@
 "fact lookup" = 1
 
 ["hand rebuilds"."repos/world_7/luminous_menagerie/menagerie_jelly_repo.py"]
-"unit scaling" = 2
+"unit scaling" = 1
 
 ["hand rebuilds"."repos/world_7/minehead/minehead_rules_repo.py"]
 "copied fields" = 1
-
-["hand rebuilds"."repos/world_7/research/research_lens_fill_repo.py"]
-"unit scaling" = 1
 
 ["hand rebuilds"."repos/world_7/research/research_shape_repo.py"]
 "unit scaling" = 2
@@ -1668,3 +1649,4 @@
 
 ["hand rebuilds"."subjects/world_7/the_clamworks/clamworks.py"]
 "unit scaling" = 3
+

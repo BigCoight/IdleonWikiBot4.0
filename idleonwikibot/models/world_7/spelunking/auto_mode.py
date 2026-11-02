@@ -7,6 +7,7 @@ from enum import StrEnum
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, Numeric
+from idleonwikibot.models._core.units import Percent
 
 
 class AutoElixirWhen(StrEnum):
@@ -67,7 +68,7 @@ class SpelunkingAutoElixir(Model):
         """
         if self.decay_base is None or self.decay_percent is None:
             return None
-        base, rate = float(self.decay_base), 1 + float(self.decay_percent) / 100
+        base, rate = float(self.decay_base), Percent.to_factor(float(self.decay_percent))
         return math.floor(math.log(base) / math.log(rate)) + 1
 
 

@@ -8,6 +8,7 @@ from idleonwikibot.facts.world_6.royal_armory.armory_fills import ARMORY_FILLS
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.repos._core.misc.upgrades.base import TieredUpgradeRepo
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
@@ -52,16 +53,16 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
         for low, high in fills.ranges:
             if low == fills.rank_exp_rows.first:
                 for at in range(low, high + 1):
-                    made[at] = LevelCurve.per_level(per[at] / 100, 1)
+                    made[at] = LevelCurve.per_level(Percent.to_fraction(per[at]), 1)
         # The rows the screen fills by a rule of their own, which comes before a range.
         made.update(
             {
                 # Purified maps: one plus the purify base and the level's bonus, in hundredths.
-                1: LevelCurve.per_level(per[1] / 100, 1 + float(fills.purify_base) / 100),
+                1: LevelCurve.per_level(Percent.to_fraction(per[1]), Percent.to_factor(float(fills.purify_base))),
                 19: LevelCurve.per_level(per[19], float(fills.worker_base)),
                 21: LevelCurve.per_level(per[21], float(fills.guard_base)),
                 23: LevelCurve.per_level(
-                    float(fills.militia_base) * per[23] / 100, float(fills.militia_base)
+                    Percent.to_fraction(float(fills.militia_base) * per[23]), float(fills.militia_base)
                 ),
                 39: LevelCurve.per_level(per[39]),
                 40: LevelCurve.per_level(per[40]),

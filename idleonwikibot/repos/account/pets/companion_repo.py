@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 from idleonwikibot.facts.account.pets.companion_legacy_odds import COMPANION_LEGACY_ODDS
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.account.pets.companion import Companion
 from idleonwikibot.models.account.pets.companion_pool import CompanionPool
 from idleonwikibot.repos._core.base import Repository
@@ -94,7 +95,7 @@ class CompanionRepo(Repository[Companion]):
         if band is None or size <= 0:
             return []
         tiers = sorted(self.odds.items(), key=lambda pair: int(pair[0]))
-        return [_shown(one.share(band) / size * 100) for _key, one in tiers]
+        return [_shown(Percent.of_fraction(one.share(band) / size)) for _key, one in tiers]
 
     def _weighted(self, pool: CompanionPool, member: int) -> list[float]:
         """A weighted banner's chances, which are per companion rather than per band."""

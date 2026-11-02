@@ -28,6 +28,11 @@ class Percent(float):
         return percent / 100
 
     @staticmethod
+    def to_factor(percent: float) -> float:
+        """A percent as the multiplier it adds to: ``25`` becomes ``1.25``, the game's ``}`` (``1 + bonus / 100``)."""
+        return 1 + percent / 100
+
+    @staticmethod
     def of_fraction(fraction: float) -> float:
         """A fraction from 0 to 1 written as the game's percent: ``0.25`` becomes ``25``."""
         return fraction * 100

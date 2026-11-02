@@ -6,6 +6,7 @@ import math
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, Numeric
+from idleonwikibot.models._core.units import Percent
 
 
 class TinyCogRoll(Model):
@@ -48,7 +49,7 @@ class TinyCogRoll(Model):
 
         ``unlocked`` is whether the Menagerie unlock is owned: one climb more, or a cap one tier higher.
         """
-        lift = bonus / 100
+        lift = Percent.to_fraction(bonus)
         whole, part = math.floor(lift), lift - math.floor(lift)
         starts = {min(self.start_cap, whole): 1 - part}
         if part:

@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.world_7.research.research_lens_rules import RESEARCH_LENS_RULES
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.world_7.research.research_lens_fill import ResearchLensFill
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
@@ -47,4 +48,4 @@ class ResearchLensFillRepo(Repository[ResearchLensFill]):
         except (RuleRefused, ArithmeticError) as error:
             self.refused(f"{RESEARCH_LENS_RULES.name}", error)
             return
-        self.add(str(KALEIDOSCOPE), ResearchLensFill(index=KALEIDOSCOPE, value=round(100 * float(value))))
+        self.add(str(KALEIDOSCOPE), ResearchLensFill(index=KALEIDOSCOPE, value=round(Percent.of_fraction(float(value)))))
