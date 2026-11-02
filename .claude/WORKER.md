@@ -19,7 +19,7 @@ You were given a task: `Do task W<n>, go.` These are the standing rules for ever
   If it exists, continue it (read `.claude/handoff/W<n>.md` there first).
 - `git branch --show-current` must say your branch before every commit. Write only inside your worktree. Files that are not yours: leave them exactly alone.
 - **Merge `main` into your branch** whenever it moves. **Never merge your branch into `main`. Never push. Never `--force`. Never remove a worktree.**
-- The interpreter is the main checkout's `.venv\Scripts\python.exe`. A worktree has no `generated/`: tests needing it skip there.
+- The interpreter is the main checkout's `.venv\Scripts\python.exe`. A worktree has no `generated/`: tests needing it skip there. **Never link `generated/` or `archive-old/` into a worktree** (mklink, junction or symlink): removing the worktree empties the main checkout's folder through the link. Pass `--sections-root ../IdleonWikiBot4.0/generated/sections`, `--archive-root ../IdleonWikiBot4.0/archive-old` or run the command from the main checkout instead.
 
 ## Code that lasts
 
