@@ -1,0 +1,1 @@
+Do task W115, go. Resume task-W115b in C:\Users\AJZul\Desktop\IdleonWork\wt-W115b: read .claude/handoff/W115b.md there first ("Resume here", twelfth session). Continue from the ten pages' proof of the worn stats. No wiki writes or sandbox pass without the maintainer's go; stash@{0} and stash@{1} stay. Run only the test files a change reaches, in the background.
