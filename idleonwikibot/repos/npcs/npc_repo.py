@@ -71,7 +71,8 @@ class NpcRepo(Repository[Npc]):
     main_quests: MainQuestRepo
     quest_names: QuestNameRepo
     map_names: MapNameRepo
-    scenes: MapSceneRepo
+    #: None for a build older than `MapMainNPC`; see `Repository.optional_dependencies`.
+    scenes: MapSceneRepo | None
 
     def build(self) -> None:
         placed = self._placements()
@@ -159,6 +160,8 @@ class NpcRepo(Repository[Npc]):
         """
         maps = {one.id: one.internal_name for one in self.map_names.by_key.values()}
         found: dict[str, list[str]] = {}
+        if self.scenes is None:
+            return found
         for scene in self.scenes.as_list:
             where = maps.get(scene.map_index)
             if where is None or not scene.main_npc:
