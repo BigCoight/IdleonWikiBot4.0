@@ -311,3 +311,16 @@ pattern = 'ban_[a-z]'
 why = "a gem shop pack's banner, named by the pack (ban_a is 5th Birthday Bundle.png)"
 
 [new_art.names]
+# Each read off the banner's own title, the wiki's "<Pack>.png" naming (ban_b
+# is Time_Traveler_Pack.png); ban_h's banner says "Coral Guardian" alone.
+ban_e = "Crystalline Glunko Pack.png"
+ban_f = "Paradise Pack.png"
+ban_g = "Armadillius Superius Pack.png"
+ban_h = "Coral Guardian Pack.png"
+ban_i = "Daydreamer Pack.png"
+ban_j = "Gelatinous Pack.png"
+ban_k = "Alpha Omega Pack.png"
+ban_l = "Imperial Power Pack.png"
+ban_m = "Pack of Magnificence.png"
+ban_n = "Halloween Pack.png"
+ban_o = "Cathie's Big Day Pack.png"
