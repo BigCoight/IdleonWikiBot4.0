@@ -23,9 +23,29 @@ class PictureRule(OverrideRow):
     rows: dict[str, str] = {}
 
 
+class ArtPart(OverrideRow):
+    """New pictures of one kind, matched by their asset name."""
+
+    #: A regular expression matched against the whole asset name (``NametagLeft_43``).
+    pattern: str
+    #: What the pictures are, as the plan states it.
+    why: str
+
+
+class NewArt(OverrideRow):
+    """New pictures a row's rule cannot name: the kinds never sent, and names by hand."""
+
+    part: list[ArtPart] = []
+    #: Kinds named by hand: each new one needs its name in ``names``.
+    hand: list[ArtPart] = []
+    #: A picture's file name, by asset name (``ban_k``).
+    names: dict[str, str] = {}
+
+
 class RowPicturesFile(OverrideFile):
     """``overrides/wiki/row_pictures``: each repository's rule, by class name."""
 
     stem: ClassVar[str] = "row_pictures"
 
     repository: dict[str, PictureRule] = {}
+    new_art: NewArt = NewArt()

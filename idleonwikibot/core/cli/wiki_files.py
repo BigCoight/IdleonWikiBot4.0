@@ -12,7 +12,10 @@ Files are named three ways, and may be mixed:
 * ``--red-links-from PAGE`` takes every missing file the page links to;
 * ``--generated FILE`` reads a manifest a generator wrote beside its output
   (``wiki-sailing-map`` writes one), each entry giving the name, the file and
-  its description line.
+  its description line;
+* ``--new-art`` takes the build's new pictures the wiki lacks, each under the
+  name its kind's rule gives or listed with why it is not sent
+  (:mod:`idleonwikibot.core.wiki.new_art`).
 
 Assets are read from the ``images`` export of the build, which must exist.
 """
@@ -26,6 +29,7 @@ from pathlib import Path
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
+    add_common,
     add_exported_root,
     api_for,
     fail,
@@ -33,9 +37,15 @@ from idleonwikibot.core.cli.common import (
 from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
-from idleonwikibot.core.wiki import files
+from idleonwikibot.core.wiki import files, new_art
 from idleonwikibot.core.wiki.client import Refused, Wiki, WikiError
-from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
+from idleonwikibot.core.wiki.picture_index import PictureIndex, game_hashes, rules
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
+from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
+from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.assets.asset_repo import AssetRepo
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -79,6 +89,22 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         "those named.",
     )
     command.add_argument(
+        "--new-art",
+        action="store_true",
+        help="Upload the build's new pictures the wiki lacks, each under the name its kind's rule "
+        "gives; the plan lists the rest with why each is not sent.",
+    )
+    _add_sending(command)
+    add_exported_root(command)
+    add_archive_root(command)
+    add_common(command)
+    command.set_defaults(handler=run)
+
+
+
+def _add_sending(command: argparse.ArgumentParser) -> None:
+    """What a send needs: the files to replace, the account, and the go to send."""
+    command.add_argument(
         "--new-version",
         nargs="+",
         default=[],
@@ -94,15 +120,13 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
         action="store_true",
         help="Send the files the plan uploads. Without this nothing is sent.",
     )
-    add_exported_root(command)
-    add_archive_root(command)
-    command.set_defaults(handler=run)
 
 
 def run(args: argparse.Namespace) -> int:
+    exported: Path = args.exported_root
     try:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
-        index = files.ImageIndex(args.exported_root / resolved.label / "images")
+        index = files.ImageIndex(exported / resolved.label / "images")
         mapped = json.loads(args.map.read_text(encoding="utf-8")) if args.map else {}
         generated = [_generated(path) for path in args.generated]
     except (MissingArtefact, FileNotFoundError, KeyError, ValueError) as error:
@@ -112,16 +136,17 @@ def run(args: argparse.Namespace) -> int:
     try:
         known = files.embargoes()
         files.check_embargo_pages(wiki, known)
-        names = list(args.file)
         red = files.red_file_links(wiki, args.red_links_from) if args.red_links_from else []
-        candidates = [_candidate(index, mapped, one) for one in names + red]
-        candidates += [one for one, _ in generated]
-        if args.pictures is not None:
-            candidates += _pictures(index, PictureIndex.load(resolved.label, args.exported_root), args.pictures)
+        candidates = [_candidate(index, mapped, one) for one in [*args.file, *red]] + [one for one, _ in generated]
+        pictures: list[str] | None = args.pictures
+        if pictures is not None:
+            candidates += _pictures(index, PictureIndex.load(resolved.label, exported), pictures)
+        if args.new_art:
+            candidates += _new_art(wiki, index, resolved.label, args.sections_root, exported)
         judged = files.plan(
             wiki, candidates, known, {_bare(one) for one in args.new_version}
         )
-    except (files.EmbargoUnaccounted, WikiError, ValueError, MissingIndex) as error:
+    except (files.EmbargoUnaccounted, WikiError, ValueError, FileNotFoundError) as error:
         return fail(error)
 
     texts = {one.name: text for one, text in generated}
@@ -172,6 +197,22 @@ def _pictures(images: files.ImageIndex, index: PictureIndex, only: list[str]) ->
         for entry in rows.values():
             found.setdefault(entry["want"], images.asset(entry["sprite"], entry["want"]))
     return list(found.values())
+
+
+def _new_art(wiki: Wiki, images: files.ImageIndex, label: str, sections: Path,
+             exported: Path) -> list[files.Candidate]:
+    """The build's new pictures the wiki lacks: each under its kind's name, or held with the reason."""
+    assets = Source.for_version(Version(label, sections)).repo(AssetRepo)
+    found = new_art.judge(
+        new_art.arrivals(label, exported), dict(assets.items()), game_hashes(images.root),
+        WikiFiles.from_wiki(wiki), PictureIndex.load(label, exported), rules(),
+        override_file(RowPicturesFile).new_art,
+    )
+    for problem in found.problems:
+        print(f"  PROBLEM {problem}")
+    return [images.asset(one.asset, one.name) if one.name
+            else files.Candidate(one.asset.rsplit("/", 1)[-1], None, one.asset, held=one.why)
+            for one in found.judged]
 
 
 def _candidate(index: files.ImageIndex, mapped: dict[str, str], given: str) -> files.Candidate:

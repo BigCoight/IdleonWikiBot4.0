@@ -19,8 +19,8 @@ Each goes through four steps, and the maintainer's go is the third:
    is ticked on the checklist.
 
 **Images have no sandbox**: ``File:`` pages are shared with every reader, so the
-images' plan is their change list. They are the red file links of the
-changelog's sandbox copies, which link exactly the files the live pages will.
+images' plan is their change list: the changelog sandbox copies' red file links,
+and the build's new pictures the wiki lacks (``wiki-files --new-art``).
 
 Nothing here writes a page outside the account's own sandbox: every sandbox
 title is checked against :func:`sandbox_root` before it is sent. The live
@@ -410,7 +410,7 @@ def command_for(batch: str, label: str, upload_now: bool, images_from: Sequence[
     if batch == "subjects":
         return [*base, "wiki-update", "--version", label, *passed, *flag]
     if batch == "images":
-        return [*base, "wiki-files", "--version", label, "--red-links-from", *images_from, *passed, *flag]
+        return [*base, "wiki-files", "--version", label, "--new-art", "--red-links-from", *images_from, *passed, *flag]
     raise KeyError(f"{batch!r} is not a batch; the batches are {BATCHES}")
 
 

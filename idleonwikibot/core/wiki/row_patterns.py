@@ -7,7 +7,10 @@ picture index fill their patterns here.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
+
+from idleonwikibot.core.extract.game_values import JsonLike
 
 #: The game's blank in a text column: nothing is written there.
 BLANK = "_"
@@ -35,6 +38,14 @@ def cased(text: str) -> str:
     words = text.replace("_", " ").split()
     return " ".join(word.capitalize() if word.isupper() and len(word) > 1 else word
                      for word in words)
+
+
+def blanks(pattern: str, row: Mapping[str, JsonLike], slot: int | None = None) -> list[str]:
+    """The fields ``pattern`` names that the row leaves without a value: a name
+    filled without them is not the row's name."""
+    names = [part.partition("}")[0].removesuffix("+1") for part in pattern.split("{")[1:]]
+    values: dict[str, JsonLike] = dict(row)
+    return [name for name in names if not name.startswith("#") and not filled(f"{{{name}}}", values, 0, slot)]
 
 
 def filled(pattern: str, row: dict[str, Any], place: int, slot: int | None = None,
