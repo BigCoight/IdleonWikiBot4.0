@@ -24,6 +24,7 @@ from typing import Any
 
 from idleonwikibot.core.export.parts import RepoResult
 from idleonwikibot.core.extract.facts import FACTS_SECTION
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store.fingerprint import (
     code_digest,
     digest_file,
@@ -60,7 +61,7 @@ class ExportCache:
         self.classes = classes
         self._entries: dict[str, list[tuple[Path, dict[str, Any]]]] = {}
         self._resolved: dict[str, tuple[Path, dict[str, Any]] | None] = {}
-        self._facts: dict[str, Any] | None = None
+        self._facts: dict[str, Json] | None = None
 
     def candidates(self, name: str) -> list[tuple[Path, dict[str, Any]]]:
         """The stored exports of ``name``, newest first, each with the folder it is in."""
@@ -85,7 +86,7 @@ class ExportCache:
     def _fact_digest(self, fact: str) -> str:
         if self._facts is None:
             self._facts = self.version.fact_records()
-        record = self._facts.get(fact) if isinstance(self._facts, dict) else None
+        record = self._facts.get(fact)
         return "absent" if record is None else digest_json(record)
 
     def key(self, name: str, reads: dict[str, Any], deps: dict[str, str]) -> str:
@@ -150,11 +151,15 @@ class ExportCache:
     def restore(self, name: str, kept: tuple[Path, dict[str, Any]], root: Path) -> RepoResult:
         """Write a stored export's files under ``root`` and describe it as a build would."""
         folder, found = kept
+        data = folder / DATA
+        # An entry kept for a TypeScript export holds its data; one without it is
+        # unusable, and the caller builds the repository instead.
+        if self.typescript and not data.is_file():
+            raise FileNotFoundError(data)
         for number, relative in enumerate(found["files"]):
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(folder / str(number), target)
-        data = folder / DATA
         return RepoResult(
             name,
             rows=found["rows"],
