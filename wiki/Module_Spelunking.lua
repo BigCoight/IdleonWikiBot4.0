@@ -19,6 +19,7 @@
 -- p.auto       the Auto button's speeds, from data.auto
 -- p.autoElixirs when Auto uses each elixir
 -- p.autoValue  one number of the Auto rule, for a sentence
+-- p.objects    one tunnel's objects as a table, for Template:SpelunkingTable
 
 local T = require('Module:GameTable')
 local p = T.subject('Spelunking', {})
@@ -575,6 +576,119 @@ function p.autoValue(frame)
         return '<span class="error">Module:Spelunking: no Auto value ' .. mw.text.nowiki(name) .. '</span>'
     end
     return frame:preprocess(number(auto[name]))
+end
+
+-- One tunnel's objects, drawn here rather than by a Cargo query with a row
+-- template: each row's template and its six {{#invoke:PerLevel}} calls were
+-- counted towards the page's include size at every level they were nested in,
+-- and ten tunnels came to most of the 2 MB limit.
+--   {{#invoke:Spelunking|objects|tunnel=Pebble Cove|caption=Pebblecove objects}}
+-- `tunnel` is the game's name; `bosses=yes` keeps the tunnel's lore boss;
+-- `limit` the most rows. A rock's display on Data:Spelunking Notes (a
+-- {{SpelunkingNote}}, joined on the name without apostrophes) is shown for its name.
+local PerLevel = require('Module:PerLevel')
+local Notes = require('Module:Notes')
+local Numbers = require('Module:NumberFormater')
+local SHARES = { { '100%', 1 }, { '75%', 0.75 }, { '50%', 0.5 }, { '25%', 0.25 }, { '10%', 0.1 }, { '5%', 0.05 } }
+local BELOW = "Can't appear at this depth"
+
+local function joinKey(name)
+    return (tostring(name or ''):gsub('&#39;', ''):gsub("'", ''))
+end
+
+local function displays()
+    local out = {}
+    for _, note in ipairs(Notes.read('Data:Spelunking Notes', 'SpelunkingNote').notes) do
+        local display = note.args.display
+        if display and display ~= '' then out[joinKey(note.args[1] or note.args.name)] = display end
+    end
+    return out
+end
+
+-- A figure as {{#expr}} writes it: fourteen significant digits, PHP's
+-- precision, so the table's numbers are the ones the template's arithmetic gave.
+local function expr(x)
+    return tonumber(string.format('%.14g', x))
+end
+
+-- A whole number as plain digits from its fourteen significant ones: written
+-- through a float, 8e23 would read 799999999999999991611392.
+local function digits(x)
+    local text = string.format('%.14g', x)
+    local mantissa, exponent = text:match('^([%d.]+)e%+?(%d+)$')
+    if not mantissa then return text end
+    local whole, fraction = mantissa:match('^(%d+)%.?(%d*)$')
+    return whole .. fraction .. string.rep('0', tonumber(exponent) - #fraction)
+end
+
+-- The requirement at a share of full power: POW x share^(5/3), as
+-- Template:SpelunkingPOW writes it, where that formula and its reason are kept.
+local function shareText(pow, share)
+    local at = pow * share ^ (5 / 3)
+    if at < 1 then return tostring(expr(math.floor(at * 100 + 0.5) / 100)) end
+    return Numbers.formatnumberwithtootip(digits(math.floor(at + 0.5)))
+end
+
+local function depthBox(id, depth)
+    return "'''Depth''' <span class=\"gtc-field\" id=\"gtc-field-" .. id .. '" data-calculator-type="number" ' ..
+        'data-calculator-placeholder="' .. depth .. '" style="width:calc(4ch + 30px);box-sizing:border-box;' ..
+        'font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);border:1px solid var(--contrast-3);' ..
+        'border-radius:12px;padding:1px 4px 1px 8px;line-height:1.4">' .. depth .. '</span>'
+end
+
+local function powCell(one, id)
+    local lines, pow = {}, one.powRequirement or 0
+    local infinite = one.infinitePowScaling == 1
+    if infinite then lines[1] = depthBox(id, value(one.minimumDepth or 0)) end
+    for _, share in ipairs(SHARES) do
+        local shown
+        if infinite then
+            local depth = one.minimumDepth or 0
+            shown = PerLevel.text({ kind = 'power', per = one.powMulti or 1, base = expr(pow * share[2] ^ (5 / 3)),
+                offset = -depth, counter = 'depth', from = depth, below = BELOW })
+        else
+            shown = shareText(pow, share[2])
+        end
+        lines[#lines + 1] = "'''" .. share[1] .. ":''' " .. shown
+    end
+    return table.concat(lines, '<br>')
+end
+
+local function objectRow(one, position, shown)
+    local id = 'depth' .. value(one.tunnel) .. '_' .. value(one.order)
+    local infinite = one.infinitePowScaling == 1
+    return '<tr' .. (infinite and (' data-gt-level="' .. id .. '" data-gt-counter="depth"') or '') .. '>' ..
+        '<td>[[File:SpelunkingTunnel' .. (position + 1) .. 'Object' .. value(one.order) .. '.png]]</td>' ..
+        '<td>' .. (shown[joinKey(one.nameKey or one.name)] or ("'''" .. value(one.name) .. "'''")) .. '</td>' ..
+        '<td>' .. powCell(one, id) .. '</td>' ..
+        '<td>' .. (infinite and (value(one.powMulti) .. 'x') or '&mdash;') .. '</td>' ..
+        '<td>' .. value(one.health) .. '</td><td>' .. value(one.amberMultiplier) .. '</td><td>' ..
+        value(one.minimumDepth) .. '</td></tr>'
+end
+
+function p.objects(frame)
+    local args = frame.args
+    local tunnel = mw.text.trim(args.tunnel or '')
+    local position
+    for _, one in ipairs(T.rows('Spelunking', 'tunnels')) do
+        if one.name == tunnel then position = one.position end
+    end
+    if position == nil then
+        return '<span class="error">No tunnel called ' .. mw.text.nowiki(tunnel) .. ' in Module:Spelunking/data.json</span>'
+    end
+    local bosses, limit = args.bosses == 'yes', tonumber(args.limit) or 100
+    local rocks = {}
+    for _, one in ipairs(T.rows('Spelunking', 'rocks')) do
+        if one.tunnel == position and (bosses or one.isBoss ~= 1) then rocks[#rocks + 1] = one end
+    end
+    table.sort(rocks, function(a, b) return (a.order or 0) < (b.order or 0) end)
+    local shown = displays()
+    local caption = mw.text.trim(args.caption or '') ~= '' and args.caption or (tunnel .. ' objects')
+    local out = { '{| class="wikitable gtc-container"', '|+' .. caption, '!Image', '!Name', '!POW Requirement',
+        '!POW Requirement Multi', '!Health', '!Amber Amount Multiplier', '!Minimum Depth To Spawn' }
+    for i = 1, math.min(#rocks, limit) do out[#out + 1] = objectRow(rocks[i], position, shown) end
+    out[#out + 1] = '|}'
+    return table.concat(out, '\n')
 end
 
 return p
