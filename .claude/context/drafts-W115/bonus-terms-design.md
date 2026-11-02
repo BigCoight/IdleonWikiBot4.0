@@ -119,3 +119,11 @@ The 42 "Not yet read from the game" rows (the wiki agent's list) wait on this: e
 Most of the 61 are whole blocks whose list is read through a `DNSM` table or another block (`GetTalentNumber`, `CardBonusREAL`, `MealBonus`, `Companions`).
 
 Proof: no grant leaves any stat. The stats gain the terms of the newly read blocks: the AFK gains up to 40 each, plus `SkillStats` keys that hand on to `skillstats2`. 16 unnamed rules are new stats (`FishingToolkit.D1`–`D3`, `TowerStats.damage`, `Stuff2.TotalOpalsEarned` …). Of the ten pages, only Bonuses changes: +36 rows, ~38 changed, 1 gone. Fishing items gain their Depth misc stat (`EtcBonuses('12')`–`'14'`), and their worn stats move to "(Stats)". Carbon splits into (1)/(2): its old row has no text and the new one does.
+
+## Save reads without a source (1.24, 2026-11-03)
+
+Ruled: a save list gets its source where code indexes it beside a game list by the same name. Survey (`pairs.py` in the thirteenth session's scratchpad, over the whole bundle, per function):
+
+- Clear pairs exist: `SaltLick`↔`SaltLicks`, `ArcadeUpg`↔`ArcadeShopInfo`, `Divinity`↔`GodsInfo`, `BribeStatus`↔`BribeDescriptions`, `CauldronP2W`↔`CauldronP2Wbonuses`, `Ninja`↔`NinjaUpg`, `Holes`↔`HolesInfo`.
+- Matching a name per function is noisy: a minified loop variable in a large function pairs unrelated lists (`AchSteam2Reg`, `RANDOlist`, `ShopQTY` with most saves). A pair needs more than one shared name.
+- Some of the 42 have no list anywhere: `FurnaceLevels` (Forge Upgrades) is read only at literal indexes (`ForgeStats`: `[0]`, `[1]`), and no section or scene names it. The same holds for single option slots (`OptionsListAccount[406]`, Cog Build Speed).
