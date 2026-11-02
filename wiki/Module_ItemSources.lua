@@ -131,6 +131,12 @@ local QUALIFIED = { Arcade = true }
 -- so every removal can be found and dropped once the bot is fixed.
 local REMOVED_CATEGORY = 'Pages removing a game source'
 
+-- A page whose `Update=yes` call matches no source the bot reads.
+local UNMATCHED_CATEGORY = 'Pages updating a source the game does not give'
+
+-- The Cargo table `Template:ItemWrittenSourceStore` fills.
+local WRITTEN = 'WrittenSourceData'
+
 -- The kinds that are here for a while and then not, for a list's event flag.
 local TIMELY = { EventBox = true, EventMinigame = true, LimitedSpecial = true }
 
@@ -359,15 +365,17 @@ end
 --- What an editor has written down about where this item comes from.
 --
 -- Drawn as rows of their own, after the game's; a note never replaces a
--- source the bot reads. `Remove=yes` takes a read source out instead.
+-- source the bot reads. `Remove=yes` takes a read source out instead, and
+-- `Update=yes` takes it out and draws the call in its place, keeping the read
+-- source's chance, quantity and type where the call leaves them out.
 --
 -- Sources the game's tables do not hold: Copper Ore's chest is read from the
 -- game, and the vein it is mined from is written here.
 --
 -- `WrittenSourceData`, which the item pages fill themselves, a call per source.
 local function written(name)
-    local rows = mw.ext.cargo.query('WrittenSourceData',
-        'Source,Link,SpecialText,Category,Chance,Quantity,Remove',
+    local rows = mw.ext.cargo.query(WRITTEN,
+        'Source,Link,SpecialText,Category,Chance,Quantity,Remove,Updating',
         { where = 'Item LIKE "' .. likeness(name) .. '"', limit = '200' })
     local out, removed = {}, {}
     for _, row in ipairs(rows) do
@@ -377,6 +385,8 @@ local function written(name)
             if (row.Remove or '0') == '1' then
                 removed[#removed + 1] = row
             else
+                -- An update removes the source it matches and is drawn itself.
+                if (row.Updating or '0') == '1' then removed[#removed + 1] = row end
                 out[#out + 1] = row
             end
         end
@@ -385,15 +395,18 @@ local function written(name)
 end
 
 --- Whether an editor removed this read source: a `Remove=yes` row whose
--- words match it, as an overwrite's do.
-local function removed_by(row, removed)
+-- words match it, as an overwrite's do. An `Update=yes` row matches on its
+-- `Source` alone: its `SpecialText` is what it adds, not what it names.
+local function removed_by(row, removed, removals_only)
     -- A source named only by its kind (a Gem Shop grant) is matched by the
     -- label it is drawn with.
     local name = row.SourceName or ''
     if name == '' then name = KIND[row.Kind] or row.Kind or '' end
     for _, said in ipairs(removed) do
-        if same_source(name,
-                       (said.Source or '') .. ' ' .. (said.SpecialText or '')) then
+        local update = (said.Updating or '0') == '1'
+        local label = said.Source or ''
+        if not update then label = label .. ' ' .. (said.SpecialText or '') end
+        if not (removals_only and update) and same_source(name, label) then
             return true
         end
     end
@@ -410,6 +423,31 @@ local function written_cell(row)
         cell = cell .. ' (' .. blurb .. ')'
     end
     return cell
+end
+
+--- Each `Update=yes` row takes what it leaves out from the read source it
+-- updates: its chance, its quantity and its type. Returns how many update no
+-- read source.
+local function inherit(hand, rows)
+    local unmatched = 0
+    for _, said in ipairs(hand) do
+        if (said.Updating or '0') == '1' then
+            local found
+            for _, row in ipairs(rows) do
+                if removed_by(row, { said }) then found = row break end
+            end
+            if found == nil then
+                unmatched = unmatched + 1
+            else
+                if (said.Chance or '') == '' or tonumber(said.Chance) == 0 then said.Chance = found.Chance end
+                if (said.Quantity or '') == '' then said.Quantity = found.Quantity end
+                if (said.Category or '') == '' or said.Category == 'None' then
+                    said.Category = KIND[found.Kind] or found.Kind
+                end
+            end
+        end
+    end
+    return unmatched
 end
 
 local function written_kind(row)
@@ -562,19 +600,23 @@ function p.bulk(wanted)
         table.insert(read[row.Item], row)
     end
     local cut = {}
-    for _, row in ipairs(mw.ext.cargo.query('WrittenSourceData',
-        'Item,Source,Link,SpecialText,Category,EventRules,Chance,Quantity,Remove',
+    for _, row in ipairs(mw.ext.cargo.query(WRITTEN,
+        'Item,Source,Link,SpecialText,Category,EventRules,Chance,Quantity,Remove,Updating',
         { where = 'Item IN (' .. table.concat(names, ',') .. ')', limit = '5000' })) do
         if (row.Source or '') ~= '' and not mw.ustring.find(row.Source, '{{{', 1, true) then
-            local into = (row.Remove or '0') == '1' and cut or hand
-            into[row.Item] = into[row.Item] or {}
-            table.insert(into[row.Item], row)
+            -- An update is both: it removes the read source and is drawn.
+            local update = (row.Updating or '0') == '1'
+            for _, into in ipairs((row.Remove or '0') == '1' and { cut } or update and { cut, hand } or { hand }) do
+                into[row.Item] = into[row.Item] or {}
+                table.insert(into[row.Item], row)
+            end
         end
     end
 
     local said, known, seasonal, dungeon, rate = {}, {}, {}, {}, {}
     for _, one in ipairs(wanted) do
         local theirs, removed = hand[one.name] or {}, cut[one.name] or {}
+        inherit(theirs, read[one.internal] or {})
         local mine = {}
         for _, row in ipairs(read[one.internal] or {}) do
             if not removed_by(row, removed) then mine[#mine + 1] = row end
@@ -729,6 +771,7 @@ function p.render(frame)
     -- says Drop and no rate is claimed.
     local name = one.Name or mw.title.getCurrentTitle().subpageText
     local hand, removed = written(name)
+    local unmatched = inherit(hand, rows)
     local cut = 0
 
     local dropped, rest = {}, {}
@@ -739,7 +782,8 @@ function p.render(frame)
         end
         -- A source an editor removed is not drawn at all.
         if removed_by(row, removed) then
-            cut = cut + 1
+            -- Only a removal files the page as removing a source.
+            if removed_by(row, removed, true) then cut = cut + 1 end
             row = nil
         end
         -- A read row is drawn as the game gives it. An editor's note never
@@ -752,8 +796,9 @@ function p.render(frame)
         end
     end
     -- Categories are added to articles only.
-    local category = (cut > 0 and mw.title.getCurrentTitle().namespace == 0)
-        and ('[[Category:' .. REMOVED_CATEGORY .. ']]') or ''
+    local article = mw.title.getCurrentTitle().namespace == 0
+    local category = (cut > 0 and article) and ('[[Category:' .. REMOVED_CATEGORY .. ']]') or ''
+    if unmatched > 0 and article then category = category .. '[[Category:' .. UNMATCHED_CATEGORY .. ']]' end
     if #dropped == 0 and #rest == 0 and #hand == 0 then
         -- Not `Unobtainable`. Nothing the bot reads gives this item out and no
         -- editor has written a source down either, which is a narrower claim

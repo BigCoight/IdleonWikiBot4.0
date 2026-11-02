@@ -27,6 +27,8 @@ in the tables it draws, beside the sources the bot reads from the game.
 | <code>EventRules</code> || no || Anything non-empty marks a source that only drops during an event.
 |-
 | <code>Remove</code> || no || Anything non-empty removes the source the bot read that this call's <code>Source</code> matches. See below.
+|-
+| <code>Update</code> || no || Anything non-empty replaces the source the bot read that this call's <code>Source</code> matches with this call. See below.
 |}
 
 === A call is a row of its own ===
@@ -54,6 +56,18 @@ Every page holding a removal is listed in
 [[:Category:Pages removing a game source]], so each can be checked and taken
 out once the bot no longer reads the wrong source. A source that is wrong on
 many pages is a mistake in the bot and is fixed there.
+
+=== It can update a source the bot read ===
+A call with <code>Update=yes</code> does in one call what a removal and a new
+source do in two: it takes out the read source its <code>Source</code> matches
+(matched as <code>Remove</code> matches) and draws itself instead, after the
+game's sources. What the call leaves out it takes from the read source: its
+chance, its quantity and its type. Use it to say more about a source the bot
+reads, such as which Gem Shop bundle sells an item:
+<pre>{{ItemWrittenSourceStore|Item=Crystal Crescent|Source=Gem Shop|Link=Gem Shop|SpecialText=Armadillius Superius Pack|Update=yes}}</pre>
+A call whose <code>Source</code> matches no read source is drawn as a source of
+its own, and the page is listed in
+[[:Category:Pages updating a source the game does not give]].
 
 === Source and Link are required, and not taken from the page ===
 These calls sit on the item's own page, where the page name is the item
@@ -126,6 +140,7 @@ Run '''Create data''' after changing the declaration:
  |Chance=Float
  |Quantity=Float
  |Remove=Boolean
+ |Updating=Boolean
 }}</noinclude><includeonly><span style="display:none">{{#cargo_store:_table=WrittenSourceData
  |Item={{{Item|}}}
  |Source={{{Source|}}}
@@ -136,4 +151,5 @@ Run '''Create data''' after changing the declaration:
  |Chance={{{Chance|}}}
  |Quantity={{{Quantity|}}}
  |Remove={{#if:{{{Remove|}}}|1|0}}
+ |Updating={{#if:{{{Update|}}}|1|0}}
 }}</span></includeonly>

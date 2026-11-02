@@ -90,6 +90,10 @@ local function bonusLines(notes, bonus)
         elseif reader.reading == 'Unstated' then
             lines[#lines + 1] = "'''Also " .. readerName(notes, reader.place) .. ":''' " .. reader.term ..
                 ', up to ' .. taken(reader, reader.capApplied) .. '.'
+        else
+            -- A reader that applies the bonus as shown draws no line; its name
+            -- in the notes stays for the build where it does not.
+            notes.mark('Readers', reader.place)
         end
     end
     return lines
