@@ -59,7 +59,7 @@ class NpcRepo(Repository[Npc]):
     """
 
     first_lines = KeyedSection(DialogueDefinitions, "scripts.DialogueDefinitions")
-    second_lines = KeyedSection(DialogueDefinitions, "scripts.DialogueDefinitions2")
+    second_lines = KeyedSection(DialogueDefinitions, "scripts.DialogueDefinitions2", optional=True)
     place = Place("NPCs")
     #: The decoded map files, read here rather than through `MapLayoutRepo`, which cannot be built for a
     #: capture extracted before the map reader existed: an NPC's dialogue must not stop arriving because a

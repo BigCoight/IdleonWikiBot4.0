@@ -73,6 +73,7 @@ build = "2021-04-08"
 minigame = false
 shop = false
 boxes = ["Quest42", "Quest44", "Quest43"]
+quests = ["Egggulyte"]
 uses = []
 why = """Ran 2021-04-08 to 2021-04-20. The build names no server key for it, so the key is the edition's own name. 2021-04-08 is the only build published between its start and 2021-05-31. Its `EasterEgg`, `EasterGoldEgg` and `EasterCandyBunny` branches are the 2021 odds."""
 
