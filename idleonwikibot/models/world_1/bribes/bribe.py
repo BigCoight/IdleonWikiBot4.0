@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.term_row import WordsInDesc
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class Bribe(Model):
+class Bribe(Model, WordsInDesc):
     """One row of the game's BribeDescriptions data."""
 
     name: DisplayText = column(0)

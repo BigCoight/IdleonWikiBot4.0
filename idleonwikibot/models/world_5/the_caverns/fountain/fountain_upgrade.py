@@ -8,10 +8,11 @@ from pydantic import Field
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class FountainUpgrade(BonusCurved):
+class FountainUpgrade(BonusCurved, WordsInDescription):
     """A Fountain upgrade, its cost curve and what unlocks it.
 
     Every column but one is named by the game's own rules rather than inferred::

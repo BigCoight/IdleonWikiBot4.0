@@ -5,10 +5,11 @@ from __future__ import annotations
 from typing import ClassVar
 
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class OrionBonus(BonusCurved):
+class OrionBonus(BonusCurved, WordsInBonus, KeyedByIndex):
     """A bonus of Orion's, as the side panel of his screen labels it.
 
     ``Owlz`` rows 1 to 6, column 4. **That column is not the upgrade's own in

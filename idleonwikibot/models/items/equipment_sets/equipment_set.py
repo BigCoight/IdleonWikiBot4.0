@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import GivesItsValue
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class EquipmentSet(GivesItsValue, Model):
+class EquipmentSet(GivesItsValue, Model, WordsInDescription):
     """A set: its three item lists, how much of it is needed, and the bonus.
 
     The section holds a set as four lists -- armour, tools, weapons, and a

@@ -8,10 +8,11 @@ from typing import ClassVar
 from pydantic import model_validator
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedByIndex
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class HarpString(Model):
+class HarpString(Model, KeyedByIndex):
     """A harp string: what a strum does, and what each of its levels adds.
 
     `HolesInfo[45]` holds both texts in one string, the strum's effect then
@@ -57,3 +58,7 @@ class HarpString(Model):
 
     def render(self) -> str:
         return str(self.strum_effect)
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the row: its ``level_bonus``."""
+        return str(self.level_bonus)

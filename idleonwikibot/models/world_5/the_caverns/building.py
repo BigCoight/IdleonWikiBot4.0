@@ -8,6 +8,7 @@ from pydantic import BeforeValidator, Field
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column as at
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 #: What column 4 holds on a building whose price is its flat cost.
@@ -31,7 +32,7 @@ def _flat(value: object) -> object:
 FlatCostApplies = Annotated[bool, BeforeValidator(_flat)]
 
 
-class HoleBuilding(Model):
+class HoleBuilding(Model, WordsInDescription):
     """A schematic of Kaipu's: what it costs, and what it does.
 
     Named by the game's own rules. ``BuildCost`` charges column 3 as it stands

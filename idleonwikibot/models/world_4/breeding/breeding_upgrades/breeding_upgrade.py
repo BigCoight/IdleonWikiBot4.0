@@ -5,10 +5,16 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric, Numeric
+from idleonwikibot.models._core.term_row import WordsInDescription
+from idleonwikibot.models._core.types import (
+    Count,
+    DisplayText,
+    MaybeNumeric,
+    Numeric,
+)
 
 
-class BreedingUpgrade(Model):
+class BreedingUpgrade(Model, WordsInDescription):
     """One PetUpgrade row."""
 
     upgrade_name: DisplayText = column(0)

@@ -115,7 +115,7 @@
 "reportPrivateUsage" = 1
 "reportUnusedFunction" = 7
 
-["idleonwikibot/core/bonuses/resolve.py"]
+["idleonwikibot/core/bonuses/row_reads.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 2

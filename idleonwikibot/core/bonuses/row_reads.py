@@ -1,0 +1,65 @@
+"""How a term's row is read from the row as its export writes it: the field paths ``bonus_terms.toml``
+still names (``match``, ``text``, ``where``), and how a key is compared. A row whose model answers for
+itself (`KeyedTerm`, `WordedTerm`) is read by its model instead; these leave as the models take over.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Callable, Mapping
+from typing import Any
+
+#: How a key is compared with the field it indexes. Numbers are compared as the
+#: game writes them, so 10 and "10" are one key.
+NUMBER = re.compile(r"^-?\d+(\.0+)?$")
+
+
+def same_key(value: Any) -> str:
+    text = str(value)
+    return str(int(float(text))) if NUMBER.match(text) else text
+
+
+def misc_text(value: Any) -> str:
+    """An item's misc stat as the game keys it: the text without its number.
+
+    ``"10% Mining Efficincy"`` is ``"% MINING EFFICINCY"``, the key
+    ``IDforETCbonus`` holds for bonus 10.
+    """
+    text = re.sub(r"^\s*[-+]?\d+(\.\d+)?", "", str(value))
+    return " ".join(text.replace("_", " ").upper().split())
+
+
+#: The comparisons a source may ask for, by name.
+NORMALISE: dict[str, Callable[[Any], str]] = {"same": same_key, "misc": misc_text}
+
+
+def keeps(where: str, row: Mapping[str, Any]) -> bool:
+    """Whether ``row`` meets every condition of ``where``: ``path=a|b``, or
+    ``path!=a|b`` for all but those, conditions joined with ``&``."""
+    for condition in filter(None, (one.strip() for one in where.split("&"))):
+        negate = "!=" in condition
+        path, _, value = condition.partition("!=" if negate else "=")
+        held = {same_key(one) for one, _ in values_at(row, path.strip())}
+        if any(one.strip() in held for one in value.split("|")) == negate:
+            return False
+    return True
+
+
+#: A repository's rows, ``key -> the row as its export writes it``.
+Rows = Mapping[str, Mapping[str, Any]]
+
+
+def values_at(row: Any, path: str) -> list[tuple[Any, int | None]]:
+    """The values at ``path`` in a row, each with its list index if it is in one."""
+    if path == "":
+        return [(row, None)]
+    head, _, rest = path.partition(".")
+    if head.endswith("[]"):
+        items = row.get(head[:-2]) if isinstance(row, Mapping) else None
+        found: list[tuple[Any, int | None]] = []
+        for index, item in enumerate(items or []):
+            found.extend((value, index) for value, _ in values_at(item, rest))
+        return found
+    if not isinstance(row, Mapping) or head not in row:
+        return []
+    return values_at(row[head], rest)

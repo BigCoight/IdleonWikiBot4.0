@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText
 from idleonwikibot.models.world_7.coral_reef.coral_rules import KidBonus
 
 
-class CoralKidUpgrade(Model):
+class CoralKidUpgrade(Model, WordsInDescription, KeyedByIndex):
     """An upgrade's text, from entry 25 of the composite ``Spelunky`` list, and
     the numbers the game's code holds for it.
 

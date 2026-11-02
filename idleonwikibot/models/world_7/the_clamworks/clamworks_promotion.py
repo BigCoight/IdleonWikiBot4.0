@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class ClamworksPromotion(Model):
+class ClamworksPromotion(Model, WordsInBonus, KeyedByIndex):
     """A bonus the Clamworks grants at a Worker Class level.
 
     Entry 30 of the composite ``Spelunky`` list. Entry *i* is granted once the

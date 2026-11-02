@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class CosmoUpgrade(BonusCurved):
+class CosmoUpgrade(BonusCurved, WordsInDescription):
     """A Cosmo upgrade, and what one level of it gives.
 
     Named by the game's own rules rather than inferred: it multiplies

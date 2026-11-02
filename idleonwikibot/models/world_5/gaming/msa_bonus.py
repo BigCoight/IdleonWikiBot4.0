@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedByIndex
 from idleonwikibot.models._core.types import Count, Numeric
 
 
-class MsaBonus(Model):
+class MsaBonus(Model, KeyedByIndex):
     """What an MSA bonus adds per ten total waves, and what turns it on.
 
     Its text is the gating upgrade's: a Superbit (`GamingSuperbitRepo`) or a

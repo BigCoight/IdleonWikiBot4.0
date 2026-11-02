@@ -1,0 +1,101 @@
+"""How a row answers a stat formula's term: the keys the term finds it by and its words for the effect read.
+
+A term (``Holes("CosmoBonusQTY", 10, 0)``) finds rows by a key; a row found by its place in its
+repository or by its key needs nothing of its own. A row found by a field of its own says which
+(`KeyedTerm`), and a row whose words a term reads says which (`WordedTerm`): the row's model answers
+for its row, never a field name written in a file.
+"""
+
+from __future__ import annotations
+
+from typing import Protocol, runtime_checkable
+
+#: A key a term compares with a row's: the game's number or text, as the row holds it.
+type TermKey = str | int | float
+
+
+@runtime_checkable
+class KeyedTerm(Protocol):
+    """A row a term finds by keys of its own, each with the effect of the row it names (None: the row's one)."""
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]: ...
+
+
+@runtime_checkable
+class WordedTerm(Protocol):
+    """A row with the game's words for the effect a term reads of it (``slot``: which, where it holds several)."""
+
+    def term_text(self, slot: int | None) -> str: ...
+
+
+# The common reads, one each: a model inherits the one naming its own field.
+
+
+class _HasIndex(Protocol):
+    """A row holding ``index``."""
+
+    @property
+    def index(self) -> int: ...
+
+
+class KeyedByIndex:
+    """A row a term finds by its ``index``."""
+
+    def term_keys(self: _HasIndex) -> list[tuple[TermKey, int | None]]:
+        return [(self.index, None)]
+
+
+class _HasBonus(Protocol):
+    """A row holding ``bonus``."""
+
+    @property
+    def bonus(self) -> object: ...
+
+
+class WordsInBonus:
+    """A row whose words a term reads are its ``bonus``."""
+
+    def term_text(self: _HasBonus, slot: int | None) -> str:
+        return str(self.bonus)
+
+
+class _HasDesc(Protocol):
+    """A row holding ``desc``."""
+
+    @property
+    def desc(self) -> object: ...
+
+
+class WordsInDesc:
+    """A row whose words a term reads are its ``desc``."""
+
+    def term_text(self: _HasDesc, slot: int | None) -> str:
+        return str(self.desc)
+
+
+class _HasDescription(Protocol):
+    """A row holding ``description``."""
+
+    @property
+    def description(self) -> object: ...
+
+
+class WordsInDescription:
+    """A row whose words a term reads are its ``description``."""
+
+    def term_text(self: _HasDescription, slot: int | None) -> str:
+        return str(self.description)
+
+
+class _HasText(Protocol):
+    """A row holding ``text``."""
+
+    @property
+    def text(self) -> object: ...
+
+
+class WordsInText:
+    """A row whose words a term reads are its ``text``."""
+
+    def term_text(self: _HasText, slot: int | None) -> str:
+        return str(self.text)

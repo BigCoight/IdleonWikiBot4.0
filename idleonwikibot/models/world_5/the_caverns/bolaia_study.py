@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedByIndex
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class BolaiaStudy(Model):
+class BolaiaStudy(Model, KeyedByIndex):
     """A cavern Bolaia can study, and what each study level gives there.
 
     Three `HolesInfo` entries by position: the cavern's name (`[68]`), the
@@ -32,5 +33,9 @@ class BolaiaStudy(Model):
 
     def render(self) -> str:
         return str(self.cavern)
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the row: its ``description``."""
+        return "" if self.description is None else str(self.description)
 
 

@@ -9,7 +9,13 @@ from pydantic import model_validator
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace, without_marks
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric, ShippedName
+from idleonwikibot.models._core.term_row import WordsInDesc
+from idleonwikibot.models._core.types import (
+    Count,
+    DisplayText,
+    Numeric,
+    ShippedName,
+)
 
 #: What the game writes in the upgrade's price column for a companion it does
 #: not sell an upgrade for. Measured on 1.20: **87 of the 169 companions carry
@@ -21,7 +27,7 @@ from idleonwikibot.models._core.types import Count, DisplayText, Numeric, Shippe
 NO_UPGRADE = 9999
 
 
-class Companion(Model):
+class Companion(Model, WordsInDesc):
     """One row of the game's CompanionDB data.
 
     ``id`` is the monster's registration key, **not text a player ever sees**.

@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.term_row import WordsInText
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -58,7 +59,7 @@ class MenagerieUnlock(Model):
         return str(self.text)
 
 
-class MenagerieBoost(Model):
+class MenagerieBoost(Model, WordsInText):
     """An upgradable bonus, in the game's order (``Research[57]``, ``[58]``).
 
     ``{`` is ``per_level`` times the level; ``}`` is ``1 + that / 100``.

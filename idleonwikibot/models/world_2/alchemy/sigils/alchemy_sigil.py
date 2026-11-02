@@ -5,10 +5,11 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.term_row import WordsInDesc
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class AlchemySigil(Model):
+class AlchemySigil(Model, WordsInDesc):
     """One row of the game's SigilDesc data."""
 
     name: DisplayText = column(0)

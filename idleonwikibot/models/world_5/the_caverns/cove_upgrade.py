@@ -7,6 +7,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, ItemId, Numeric
 from idleonwikibot.overrides.constants import section_column
 
@@ -14,7 +15,7 @@ from idleonwikibot.overrides.constants import section_column
 PER_PAGE = section_column(12)
 
 
-class CoveUpgrade(BonusCurved):
+class CoveUpgrade(BonusCurved, WordsInDescription, KeyedByIndex):
     """One upgrade of the Cove, from four `RandoListo2` entries by position.
 
     Entries 11 to 14 are 24 wide and line up: name, description, the bonus a

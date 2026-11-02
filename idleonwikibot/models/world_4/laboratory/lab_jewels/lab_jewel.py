@@ -38,3 +38,7 @@ class LabJewel(Model):
     def bonus_face(self, slot: int | None, text: str) -> BonusFace:
         """The row's bonus, a fixed amount written as it is."""
         return BonusFace(name=str(self.name), text=text, fixed=self.bonus_given, fixed_raw=True)
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the row: its ``effect``."""
+        return str(self.effect)

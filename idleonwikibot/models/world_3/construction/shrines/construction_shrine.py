@@ -5,10 +5,11 @@ from __future__ import annotations
 from idleonwikibot.models._core.bonus_face import BonusFace, counted, cut_from
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import WordsInDesc
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class ConstructionShrine(BonusCurved):
+class ConstructionShrine(BonusCurved, WordsInDesc):
     """One row of the game's ShrineInfo data."""
 
     name: DisplayText = column(0)

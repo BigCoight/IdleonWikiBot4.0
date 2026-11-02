@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from typing import TypedDict
 
@@ -15,14 +15,15 @@ from idleonwikibot.core.bonuses.places import (
 from idleonwikibot.core.bonuses.resolve import (
     POSITION,
     Resolver,
-    Rows,
+    Source,
     Total,
     bonus_terms,
     equipment_totals,
 )
+from idleonwikibot.core.bonuses.row_reads import Rows
 from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Term, rule_code
-from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS
+from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS, Working
 from idleonwikibot.facts.plumbing.bonus_index.screen_formulas import SCREEN_FORMULAS
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
@@ -99,10 +100,8 @@ class StatBonusRepo(Repository[StatBonus]):
                                    *([] if screens is None else [Formulas.from_record(screens.model_dump())]))
         sources, working = bonus_terms()
         totals = equipment_totals()
-        resolver = Resolver(self._repositories({one.repository for one in sources}
-                                               | {one.via_repository for one in sources}
-                                               | {one.repository for one in totals}),
-                            sources, working)
+        resolver = self.resolver({one.repository for one in sources} | {one.via_repository for one in sources}
+                                 | {one.repository for one in totals}, sources, working)
         for rule, reason in sorted(formulas.refused.items()):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
         names = stat_names()
@@ -322,9 +321,10 @@ class StatBonusRepo(Repository[StatBonus]):
         return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
                               slot=row.slot, term=str(term), text=row.text, percent=percent)
 
-    def _repositories(self, names: set[str]) -> dict[str, Rows]:
-        """The rows of each named repository this build can build, as exported, each with its place."""
-        rows, places, _ = exported_rows(self.version, names)
+    def resolver(self, names: set[str], sources: Iterable[Source], working: Iterable[Working]) -> Resolver:
+        """A resolver over each named repository this build can build: its rows as exported, each with its
+        place, and as its models, which answer for their keys and words."""
+        rows, places, models = exported_rows(self.version, names)
         found: dict[str, Rows] = {name: {key: {**row, POSITION: places[name][key]}
                                          for key, row in held.items()} for name, held in rows.items()}
         missing = sorted(names - set(found) - {""})
@@ -333,7 +333,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 "StatBonusRepo: bonus_terms.toml names repositories this build "
                 "cannot build, whose terms resolve to no row: " + ", ".join(missing)
             )
-        return found
+        return Resolver(found, sources, working, models)
 
 
 class _Stacks(TypedDict):

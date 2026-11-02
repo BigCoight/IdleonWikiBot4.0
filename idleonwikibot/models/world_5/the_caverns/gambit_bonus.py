@@ -4,10 +4,17 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.types import Count, DisplayText, Flag, MaybeText, Numeric
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
+from idleonwikibot.models._core.types import (
+    Count,
+    DisplayText,
+    Flag,
+    MaybeText,
+    Numeric,
+)
 
 
-class GambitBonus(Model):
+class GambitBonus(Model, WordsInDescription, KeyedByIndex):
     """A Gambit bonus: what it gives, and whether it grows with the points.
 
     `HolesInfo[71]`, one ``|``-separated string per bonus:

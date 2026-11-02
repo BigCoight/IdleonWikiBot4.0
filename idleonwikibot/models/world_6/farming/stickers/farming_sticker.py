@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class FarmingSticker(BonusCurved):
+class FarmingSticker(BonusCurved, WordsInDescription, KeyedByIndex):
     """A sticker of the Sticker Depot, from three `Research` entries by position.
 
     ``}`` and ``{`` in the description are where the game writes the bonus as a

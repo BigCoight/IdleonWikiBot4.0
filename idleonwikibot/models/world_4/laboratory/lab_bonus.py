@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column as at
+from idleonwikibot.models._core.term_row import TermKey, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class LabBonus(Model):
+class LabBonus(Model, WordsInDescription):
     """A lab bonus: where it sits on the board, and what it gives on and off.
 
     The table is in two pieces. `LabMainBonus` holds bonuses 0 to 13 and four
@@ -34,3 +35,7 @@ class LabBonus(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the row by: its ``number``."""
+        return [(self.number, None)]

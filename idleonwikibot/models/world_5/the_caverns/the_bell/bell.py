@@ -7,6 +7,7 @@ from typing import ClassVar
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -32,7 +33,7 @@ class BellAction(Model):
         return str(self.name)
 
 
-class BellBonus(BonusCurved):
+class BellBonus(BonusCurved, WordsInDescription, KeyedByIndex):
     """One bonus the bell can roll, and how much of it a level gives.
 
     `HolesInfo[59]` is a flat list read two at a time: a description then its

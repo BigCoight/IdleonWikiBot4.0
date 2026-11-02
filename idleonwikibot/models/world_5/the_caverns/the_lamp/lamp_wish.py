@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.term_row import WordsInDesc
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class LampWish(Model):
+class LampWish(Model, WordsInDesc):
     """One of ``LampWishes``: its name, price and speech. Its made count is ``Holes[21][index]``."""
 
     #: The wish's position in the Lamp's list, from 0.

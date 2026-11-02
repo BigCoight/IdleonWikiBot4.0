@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class FarmingLandRankUpgrade(BonusCurved):
+class FarmingLandRankUpgrade(BonusCurved, WordsInDescription, KeyedByIndex):
     """A farming land rank upgrade, from four `NinjaInfo` entries by position.
 
     ``{`` in the description is where the game writes the bonus.

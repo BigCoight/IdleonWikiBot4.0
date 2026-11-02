@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import TermKey, WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class EmperorBonus(BonusCurved):
+class EmperorBonus(BonusCurved, WordsInBonus):
     """A bonus the Emperor grants, and every position that grants it.
 
     The section is three parallel lists rather than a table of rows: the first
@@ -49,3 +50,7 @@ class EmperorBonus(BonusCurved):
     def bonus_face(self, slot: int | None, text: str) -> BonusFace:
         """An emperor bonus grows with each award."""
         return BonusFace(text=text, curve=counted(self.bonus_curve, "award"))
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the row by: its ``id``."""
+        return [(self.id, None)]

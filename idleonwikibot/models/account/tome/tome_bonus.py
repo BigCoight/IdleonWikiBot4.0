@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class TomeBonus(Model):
+class TomeBonus(Model, WordsInBonus, KeyedByIndex):
     """One label of `NinjaInfo[33]`: a bonus the Tome's score pays.
 
     The screen draws label *i* beside the value of the `TomeBonus` rule for

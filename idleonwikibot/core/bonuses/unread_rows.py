@@ -24,7 +24,7 @@ from collections import defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
+from idleonwikibot.core.bonuses.resolve import Source, bonus_terms
 from idleonwikibot.core.bonuses.terms import Argument, Term
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
@@ -159,8 +159,7 @@ def unread_rows(code: bytes, version: Version) -> Finding:
     other = {one.repository for one in sources
              if not one.call or one.prefix or one.via_repository or one.rule}
     judged = [one for one in sources if one.call and one.repository and one.repository not in other]
-    resolver = Resolver(StatBonusRepo(version)._repositories({one.repository for one in judged}),
-                        sources, working)
+    resolver = StatBonusRepo(version).resolver({one.repository for one in judged}, sources, working)
     reached: dict[str, set[str]] = defaultdict(set)
     computed: set[str] = set()
     for term in calls(code, {one.call for one in judged}):

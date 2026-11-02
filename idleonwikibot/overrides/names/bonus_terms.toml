@@ -170,16 +170,12 @@ evidence = "CardBonusREAL(e) returns DNSM.CardBonusS[IDforCardBonus[e]]: the car
 call = "MealBonus"
 key = 0
 repository = "CookingMealRepo"
-match = "bonusKey"
-text = "bonusText"
 evidence = "MealBonus(\"Seff\") totals the meals whose bonus key (Meals column 3) is the argument."
 
 [[source]]
 call = "chipBonuses"
 key = 0
 repository = "LabChipRepo"
-match = "stat"
-text = "bonus"
 evidence = "chipBonuses(\"eff\") totals the equipped chips whose ChipDesc stat key is the argument."
 
 [[source]]
@@ -187,7 +183,6 @@ call = "GetSetBonus"
 key = 0
 repository = "EquipmentSetRepo"
 match = "#key"
-text = "description"
 evidence = "GetSetBonus(\"COPPER_SET\", \"Bonus\", 0, 0) reads EquipmentSets by the set's name."
 
 [[source]]
@@ -212,15 +207,12 @@ call = "Companions"
 key = 0
 repository = "CompanionRepo"
 match = "#position"
-text = "desc"
 evidence = "Companions(5) indexes CompanionDB's rows (logic_ids)."
 
 [[source]]
 call = "AchieveStatus"
 key = 0
 repository = "AchievementRepo"
-match = "index"
-text = "rewards"
 evidence = "AchieveStatus(37) indexes RegAchieves' rows (logic_ids); filler rows repeat a name, so the row is matched by its index."
 
 [[source]]
@@ -236,7 +228,6 @@ call = "GetBribeBonus"
 key = 0
 repository = "BribeRepo"
 match = "#position"
-text = "desc"
 evidence = "GetBribeBonus(\"36\") indexes BribeDescriptions' rows (logic_ids)."
 
 [[source]]
@@ -244,7 +235,6 @@ call = "Shrine"
 key = 0
 repository = "ConstructionShrineRepo"
 match = "#position"
-text = "desc"
 evidence = "Shrine(6) indexes ShrineInfo's rows (logic_ids)."
 
 [[source]]
@@ -252,7 +242,6 @@ call = "SaltLick"
 key = 0
 repository = "SaltLickRepo"
 match = "#position"
-text = "desc"
 evidence = "SaltLick(2) indexes SaltLicks' rows (logic_ids)."
 
 [[source]]
@@ -269,7 +258,6 @@ call = "CardSetBonuses"
 key = 1
 repository = "CardSetBonusRepo"
 match = "#position"
-text = "bonus"
 evidence = "CardSetBonuses(0, \"1\") indexes IDforCardSETbonus by the second argument (logic_ids)."
 
 [[source]]
@@ -317,8 +305,6 @@ evidence = "DNSM.BoxRewards[\"MinEffPct\"] is the post office bonus whose key is
 [[source]]
 table = "MealBonusesS"
 repository = "CookingMealRepo"
-match = "bonusKey"
-text = "bonusText"
 evidence = "DNSM.MealBonusesS[\"ResearchXP\"] holds MealBonus(key)'s totals by the meal's bonus key."
 
 [[source]]
@@ -360,7 +346,6 @@ dispatch = "VaultUpgBonus"
 key = 1
 repository = "VaultUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Summoning(\"VaultUpgBonus\", t): UpgVault[t]*CustomLists.UpgradeVault[t][5]."
 
 [[source]]
@@ -369,7 +354,6 @@ dispatch = "SummUpgBonus"
 key = 1
 repository = "SummoningUpgradeRepo"
 match = "#position"
-text = "bonus"
 evidence = "Summoning(\"SummUpgBonus\", t) reads CustomLists.SummonUPG[t]."
 
 [[source]]
@@ -378,7 +362,6 @@ dispatch = "GrimoireUpgBonus"
 key = 1
 repository = "GrimoireUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Summoning(\"GrimoireUpgBonus\", t) reads Grimoire[t] and CustomLists.GrimoireUpg[t]."
 
 [[source]]
@@ -386,8 +369,6 @@ call = "Summoning"
 dispatch = "VotingBonusz"
 key = 1
 repository = "BallotBonusRepo"
-match = "index"
-text = "description"
 evidence = "Summoning(\"VotingBonusz\", 7, 0) in Mining Efficiency; ballot 7 is \"Boosts all Mining EXP gain and Mining Efficiency\"."
 
 [[source]]
@@ -395,8 +376,6 @@ call = "Summoning"
 dispatch = "WinBonus"
 key = 1
 repository = "SummoningWinBonusRepo"
-match = "index"
-text = "description"
 evidence = "Summoning(\"WinBonus\", 14, 0) in All Efficiencies; the argument is the winner's bonus row."
 
 [[source]]
@@ -404,8 +383,6 @@ call = "Summoning"
 dispatch = "EventShopOwned"
 key = 1
 repository = "EventShopUpgradeRepo"
-match = "index"
-text = "description"
 evidence = "Summoning(\"EventShopOwned\", t) reads the event shop purchase t (Number2Letter)."
 
 [[source]]
@@ -414,7 +391,6 @@ dispatch = "ShopUpgBonus"
 key = 1
 repository = "SpelunkingUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Spelunk(\"ShopUpgBonus\", t): CustomLists.SpelunkUpg[t][4]*Spelunk[5][t]."
 
 [[source]]
@@ -433,7 +409,6 @@ dispatch = "ArmoryUpgBonus"
 key = 1
 repository = "ArmoryUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "RoyalG(\"ArmoryUpgBonus\", t) reads CustomLists.ArmoryUpg[t]."
 
 [[source]]
@@ -441,8 +416,6 @@ call = "ResearchStuff"
 dispatch = "Grid_Bonus"
 key = 1
 repository = "ResearchGridBonusRepo"
-match = "square"
-text = "bonus"
 evidence = "ResearchStuff(\"Grid_Bonus\", t, i) reads Research[0][t] and CustomLists.ResGridSquares[t]: square t. i chooses what is returned (1 the level, 2 the bonus), not one of the square's effects."
 
 [[source]]
@@ -451,7 +424,6 @@ dispatch = "ArcaneUpgBonus"
 key = 1
 repository = "TesseractUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "ArcaneType(\"ArcaneUpgBonus\", t) reads Arcane[t] and CustomLists.ArcaneUpg[t]."
 
 [[source]]
@@ -460,7 +432,6 @@ dispatch = "UpgradeQTY"
 key = 1
 repository = "JellyUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "JellyOperation(\"UpgradeQTY\", t) reads CustomLists.JellyUPG[t]."
 
 [[source]]
@@ -469,7 +440,6 @@ dispatch = "UpgradeQTY"
 key = 1
 repository = "SushiStationUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "SushiStuff(\"UpgradeQTY\", t) reads CustomLists.SushiUPG[t]."
 
 [[source]]
@@ -478,7 +448,6 @@ dispatch = "LegendPTS_bonus"
 key = 1
 repository = "LegendTalentRepo"
 match = "#position"
-text = "description"
 evidence = "Thingies(\"LegendPTS_bonus\", t) reads CustomLists.LegendTalents[t]."
 
 [[source]]
@@ -487,7 +456,6 @@ dispatch = "LoreEpiBon"
 key = 1
 repository = "TomeEpilogueBonusRepo"
 match = "#position"
-text = "bonus"
 evidence = "Thingies(\"LoreEpiBon\", t) returns DNSM.LoreEpiBon[max(0, t)], filled from CustomLists.Spelunky[20] and [21] at position t: the Tome's epilogue bonus t."
 
 [[source]]
@@ -505,7 +473,6 @@ dispatch = "ZenithMarketBonus"
 key = 1
 repository = "ZenithMarketUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Thingies(\"ZenithMarketBonus\", t) reads CustomLists.ZenithMarket[t]."
 
 [[source]]
@@ -514,7 +481,6 @@ dispatch = "BoostQTY"
 key = 1
 repository = "MenagerieBoostRepo"
 match = "#position"
-text = "text"
 evidence = "MenagerieStuff(\"BoostQTY\", t) = CustomLists.Research[58][t] * Menagerie[3][t]: boost t's bonus a level times its level."
 
 [[source]]
@@ -606,7 +572,6 @@ dispatch = "ArtifactBonus"
 key = 1
 repository = "SailingArtifactRepo"
 match = "#position"
-text = "bonus"
 evidence = "Sailing(\"ArtifactBonus\", t) reads CustomLists.ArtifactInfo[t]."
 
 [[source]]
@@ -615,7 +580,6 @@ dispatch = "TotUpgBonus"
 key = 1
 repository = "BubbaUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Bubbastuff(\"TotUpgBonus\", t) reads CustomLists.BubbaUpg[t]."
 
 [[source]]
@@ -624,7 +588,6 @@ dispatch = "NLbonuses"
 key = 1
 repository = "SneakingUpgradeRepo"
 match = "#position"
-text = "bonus"
 evidence = "Ninja(\"NLbonuses\", t) reads CustomLists.NinjaUpg[t]."
 
 [[source]]
@@ -633,7 +596,6 @@ dispatch = "UpgradeQTY"
 key = 1
 repository = "MineheadUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Minehead(\"UpgradeQTY\", t) reads CustomLists.MineheadUPG[t]."
 
 [[source]]
@@ -678,7 +640,6 @@ dispatch = "MonumentROGbonuses"
 key = [1, 2]
 repository = "MonumentRewardRepo"
 match = "#key"
-text = "description"
 evidence = "Holes(\"MonumentROGbonuses\", 0, 0) in Mining Efficiency: monument 0 (Bravery), reward 0, \"+{% Mining Efficiency\"."
 
 # --- Dungeons --------------------------------------------------------------------
@@ -694,8 +655,6 @@ evidence = "DungeonCalc(\"BonusCalcs\",0) writes DungeonStatsA[DungPassiveStats[
 [[source]]
 table = "DungeonStats"
 repository = "DungeonItemRepo"
-match = "bonus"
-text = "description"
 evidence = "DungeonCalc(\"BonusCalcs\",1) adds to DungeonStatsB[CustomMaps.DungItems[i][1]] (DungItems[6]+DungItems[2]*DungUpg[0][i]) times the count owned, for every RNG item i; DungeonStats[k] sums A, B and C."
 
 # --- Caverns ------------------------------------------------------------------
@@ -706,7 +665,6 @@ dispatch = "B_UPG"
 key = 1
 repository = "HoleBuildingRepo"
 match = "#position"
-text = "description"
 evidence = "Holes(\"B_UPG\", t): 0 unless Holes[13][t], the building t is built; HoleBuildingRepo adds HolesBuildings' rows in section order."
 
 [[source]]
@@ -715,7 +673,6 @@ dispatch = "CosmoBonusQTY"
 key = [1, 2]
 repository = "CosmoUpgradeRepo"
 match = "#key"
-text = "description"
 evidence = "Holes(\"CosmoBonusQTY\", t, i): CustomLists.CosmoUpgrades[t][i][0]*Holes[4+t][i], upgrade i of group t."
 
 [[source]]
@@ -723,8 +680,6 @@ call = "Holes"
 dispatch = "MeasurementBonusTOTAL"
 key = 1
 repository = "HoleMeasurementRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"MeasurementBonusTOTAL\", t): MeasurementBaseBonus(t) times the multiplier of CustomLists.HolesInfo[52][t]."
 
 [[source]]
@@ -732,8 +687,6 @@ call = "Holes"
 dispatch = "BellBonuss"
 key = 1
 repository = "BellBonusRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"BellBonuss\", t): Holes[17][t]*CustomLists.HolesInfo[59][2t+1]."
 
 [[source]]
@@ -741,8 +694,6 @@ call = "Holes"
 dispatch = "HarpStringLVbonus"
 key = 1
 repository = "HarpStringRepo"
-match = "index"
-text = "levelBonus"
 evidence = "Holes(\"HarpStringLVbonus\", t): CustomLists.HolesInfo[47][t]*Holes[19][2t]."
 
 [[source]]
@@ -750,8 +701,6 @@ call = "Holes"
 dispatch = "BellMethodsQTY"
 key = 1
 repository = "BellMethodRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"BellMethodsQTY\", t): 2*Holes[16][t] times CustomLists.HolesInfo[61][t]."
 
 [[source]]
@@ -768,8 +717,6 @@ call = "Holes"
 dispatch = "StudyBolaiaBonuses"
 key = 1
 repository = "BolaiaStudyRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"StudyBolaiaBonuses\", t): Bolaia study t's bonus."
 
 [[source]]
@@ -777,8 +724,6 @@ call = "Holes"
 dispatch = "GambitBonuses"
 key = 1
 repository = "GambitBonusRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"GambitBonuses\", t): gambit bonus t."
 
 [[source]]
@@ -791,7 +736,6 @@ key_offset = -4
 slot = 2
 repository = "LampWishRepo"
 match = "#position"
-text = "desc"
 evidence = "Holes(\"LampBonuses\", t, i): group t's i-th value from \"25,10,8;15,40,10;...\" times Holes[21][4 + 2t], the level of wish 4 + 2t."
 
 [[source]]
@@ -800,7 +744,6 @@ dispatch = "Fountain_BonTOT"
 key = [1, 2]
 repository = "FountainUpgradeRepo"
 match = "#key"
-text = "description"
 evidence = "Holes2(\"Fountain_BonTOT\", t, i) totals CustomLists.HoleFountUPG: water t, upgrade i."
 
 [[source]]
@@ -808,8 +751,6 @@ call = "Holes2"
 dispatch = "Cglunko_upgBon"
 key = 1
 repository = "CoveUpgradeRepo"
-match = "index"
-text = "description"
 evidence = "Holes2(\"Cglunko_upgBon\", t): OptionsListAccount[630+t]*CustomLists.RandoListo2[13][t], the Cove upgrade t."
 
 # --- World 7 and the research screen's systems ---------------------------------
@@ -838,7 +779,6 @@ dispatch = "BigFishBonuses"
 key = 1
 repository = "BigFishBonusRepo"
 match = "#position"
-text = "description"
 evidence = "Spelunk(\"BigFishBonuses\", t): DNSM.BigFishBon[t], filled for each row of CustomLists.Spelunky[18]."
 
 [[source]]
@@ -846,8 +786,6 @@ call = "Spelunk"
 dispatch = "ElixirEffectQTY"
 key = 1
 repository = "SpelunkingElixirRepo"
-match = "position"
-text = "description"
 evidence = "Spelunk(\"ElixirEffectQTY\", t): CustomLists.Spelunky[17][t]."
 
 [[source]]
@@ -855,8 +793,6 @@ call = "Thingies"
 dispatch = "EmperorBon"
 key = 1
 repository = "EmperorBonusRepo"
-match = "id"
-text = "bonus"
 evidence = "Thingies(\"EmperorBon\", t): DNSM.EmperorBon[t], filled from CustomLists.EmperorBon by bonus."
 
 [[source]]
@@ -864,8 +800,6 @@ call = "Thingies"
 dispatch = "DancingCoralBonus"
 key = 1
 repository = "DancingCoralUpgradeRepo"
-match = "index"
-text = "bonus"
 evidence = "Thingies(\"DancingCoralBonus\", t): CustomLists.Spelunky[24][t] times TowerInfo[18+t] past 200."
 
 [[source]]
@@ -873,8 +807,6 @@ call = "Thingies"
 dispatch = "CoralKidUpgBonus"
 key = 1
 repository = "CoralKidUpgradeRepo"
-match = "index"
-text = "description"
 evidence = "Thingies(\"CoralKidUpgBonus\", t) by OptionsListAccount[427+t], the Coral Kid upgrade t."
 
 # --- Gaming, Farming, Sneaking, Summoning -----------------------------------------
@@ -905,7 +837,6 @@ key_max = 4
 key_offset = 1
 repository = "GamingUpgradeRepo"
 match = "#position"
-text = "desc"
 evidence = "GamingStatType(\"FertilizerUpgCosts\", t) prices Gaming[1 + t], and SproutCapacity reads Gaming[3]: Gaming[1..3] are the levels of CustomLists.GamingUpgrade[0..2] (Sprout Value, Speed, Capacity)."
 
 [[source]]
@@ -955,7 +886,6 @@ call = "GamingStatType"
 dispatch = "MSA_Bonus"
 key = 1
 repository = "MsaBonusFacts"
-match = "index"
 evidence = "GamingStatType(\"MSA_Bonus\", t): bonus t, gated on its superbit (bonus 0 on superbit 7)."
 
 [[source]]
@@ -964,7 +894,6 @@ dispatch = "ExoticBonusQTY"
 key = 1
 repository = "ExoticMarketUpgradeRepo"
 match = "#position"
-text = "bonus"
 evidence = "FarmingStuffs(\"ExoticBonusQTY\", t) totals FarmUpg[20+t] by CustomLists.MarketExoticInfo[t]."
 
 [[source]]
@@ -972,8 +901,6 @@ call = "FarmingStuffs"
 dispatch = "LankRankUpgBonus"
 key = 1
 repository = "FarmingLandRankUpgradeRepo"
-match = "index"
-text = "description"
 evidence = "FarmingStuffs(\"LankRankUpgBonus\", t): CustomLists.NinjaInfo[36][t]*FarmRank[2][t]."
 
 [[source]]
@@ -982,7 +909,6 @@ dispatch = "BasketUpgQTY"
 key = 2
 repository = "FarmingMarketUpgradeRepo"
 match = "#position"
-text = "bonus"
 evidence = "FarmingStuffs(\"BasketUpgQTY\", 0, i): FarmUpg[2+i]*CustomLists.MarketInfo[i][8], the market upgrade i."
 
 [[source]]
@@ -990,8 +916,6 @@ call = "FarmingStuffs"
 dispatch = "CropSCbonus"
 key = 1
 repository = "FarmingCropScientistRepo"
-match = "index"
-text = "description"
 evidence = "FarmingStuffs(\"CropSCbonus\", t): the crop scientist's bonus t, by crops found."
 
 [[source]]
@@ -999,8 +923,6 @@ call = "FarmingStuffs"
 dispatch = "StickerBonus"
 key = 1
 repository = "FarmingStickerRepo"
-match = "index"
-text = "description"
 evidence = "FarmingStuffs(\"StickerBonus\", t): Research[9][t]*CustomLists.Research[25][t], sticker t."
 
 [[source]]
@@ -1008,8 +930,6 @@ call = "Summoning2"
 dispatch = "BonusAmountcook"
 key = 1
 repository = "CookingMasteryRepo"
-match = "index"
-text = "text"
 evidence = "Summoning2(\"BonusAmountcook\", t, 99) is Cooking Mastery flavour t's bonus: ExpRateCook multiplies flavours 0, 1, 2, 4 and 5, the daily ribbons add floor(min(3, flavour 3 / 100 + random)) ranks."
 
 [[source]]
@@ -1017,8 +937,6 @@ call = "Summoning2"
 dispatch = "MeritocBonusz"
 key = 1
 repository = "MeritocracyBonusRepo"
-match = "index"
-text = "description"
 evidence = "Summoning2(\"MeritocBonusz\", t): CustomLists.NinjaInfo[41][1+3t] when t is the voted bonus."
 
 [[source]]
@@ -1026,8 +944,6 @@ call = "Summoning"
 dispatch = "RooBonuses"
 key = 1
 repository = "PoppyBonusRepo"
-match = "index"
-text = "bonus"
 evidence = "Summoning(\"RooBonuses\", t): Poppy's bonus t, DNSM.RooBonus[t]."
 
 [[source]]
@@ -1035,8 +951,6 @@ call = "Summoning"
 dispatch = "OwlBonuses"
 key = 1
 repository = "OrionBonusRepo"
-match = "index"
-text = "bonus"
 evidence = "Summoning(\"OwlBonuses\", t): Orion's bonus t."
 
 [[source]]
@@ -1044,8 +958,6 @@ call = "Summoning"
 dispatch = "TomeBonus"
 key = 1
 repository = "TomeBonusRepo"
-match = "index"
-text = "bonus"
 evidence = "Summoning(\"TomeBonus\", t): the Tome's bonus t by Tome score; 0 is \"+{% DMG\"."
 
 [[source]]
@@ -1116,8 +1028,6 @@ evidence = "RiftStuff(\"RiftSkillBonus,0\", 1) in Mining Efficiency: skill 0 (Mi
 table = "FamBonusQTYs"
 key_divisor = 2
 repository = "GameClassRepo"
-match = "index"
-text = "familyBonus"
 evidence = "CalcTalent fills DNSM.FamBonusQTYs[2*class+I], I the family bonus's first or second scaling: [14] is Warrior's +{ TOTAL STR (in STR), [42] Hunter's efficiency (in All Efficiencies)."
 
 [[source]]
@@ -1125,7 +1035,6 @@ call = "CompLV2"
 key = 0
 repository = "CompanionRepo"
 match = "#position"
-text = "desc"
 evidence = "CompLV2(e): 1 when DNSM.CompanionLVz[e] is at least 1, companion e is owned; Companions(e) indexes the same CompanionDB rows."
 
 
@@ -1136,8 +1045,6 @@ call = "MainframeBonus"
 key = 0
 key_max = 100
 repository = "LabBonusRepo"
-match = "number"
-text = "description"
 evidence = "MainframeBonus(e) below 100 reads CustomLists.LabMainBonus[e]: the lab board's bonus e."
 
 [[source]]
@@ -1147,7 +1054,6 @@ key_min = 100
 key_offset = 100
 repository = "LabJewelRepo"
 match = "#position"
-text = "effect"
 evidence = "MainframeBonus(e) from 100 is DNSM.LabMFbonuses[e], the jewels, jewel e-100 (MainframeBonus(112) in Base Skill Efficiency is the 13th jewel)."
 
 [[source]]
@@ -1174,7 +1080,6 @@ dispatch = "SigilBonus"
 key = 2
 repository = "AlchemySigilRepo"
 match = "#position"
-text = "desc"
 evidence = "Labb(\"SigilBonus\", \"Blank\", i): CustomLists.SigilDesc[i][3], by the sigil's level CauldronP2W[4][1+2i]."
 
 [[source]]
@@ -1183,7 +1088,6 @@ dispatch = "PetUpgBONUS"
 key = 2
 repository = "BreedingUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Breeding(\"PetUpgBONUS\", \"0\", i): breeding upgrade i by its level Breeding[2][i]."
 
 [[source]]
@@ -1217,8 +1121,6 @@ call = "RoyalG"
 dispatch = "StatueBon"
 key = 1
 repository = "RoyalStatueRepo"
-match = "index"
-text = "description"
 evidence = "RoyalG(\"StatueBon\", t): CustomLists.Research[41][t] plus Research[42][t] a level past the first, by RoyalG[0][t]; RoyalStatueRepo row 0's base bonus is Research[41][0], 200."
 
 [[source]]
@@ -1227,7 +1129,6 @@ dispatch = "CloudBonus"
 key = 1
 repository = "EquinoxChallengeRepo"
 match = "#key"
-text = "reward"
 evidence = "Dreamstuff(\"CloudBonus\", t): 1 once WeeklyBoss[\"d_\"+t] is -1, cloud t is done; Drop Rate reads cloud 69, \"1.05x Drop Rate multi\"."
 
 [[source]]
@@ -1236,7 +1137,6 @@ dispatch = "RoG_BonusQTY"
 key = 1
 repository = "JellyObstructionRepo"
 match = "#position"
-text = "bonus"
 evidence = "JellyOperation(\"RoG_BonusQTY\", t): CustomLists.Research[47][t] once Research[7][9] passes t; JellyObstructionRepo row 0's bonus amount is Research[47][0], 50."
 
 [[source]]
@@ -1267,7 +1167,6 @@ key_times = 0
 key_offset = -7
 repository = "LampWishRepo"
 match = "#position"
-text = "desc"
 evidence = "Holes(\"LampBonuses\", 99) is 25 * Holes[21][7] (times the Zenith Market's bonus): the level of wish 7, Infinite Resources, read by the Well's Bucket Fill Rate."
 
 [[source]]
@@ -1278,7 +1177,6 @@ key_max = 16
 key_offset = 2
 repository = "EquinoxUpgradeRepo"
 match = "#position"
-text = "upgrade"
 evidence = "Dream[2 + t] is Equinox upgrade t's level: a full bar raises Dream[2 + RoyalG[3][6]] by one while below Dreamstuff(\"UpgMaxLV\", t). Laboratory Connection Range adds Dream[8], upgrade 6, Laboratory Fuse."
 
 [[source]]
@@ -1298,7 +1196,6 @@ key = 0
 key_max = 27
 repository = "ConstructionBuildingRepo"
 match = "#position"
-text = "bonus"
 evidence = "TowerInfo[b] is building b's level for the 27 buildings: Library Checkout Speed adds 5 * TowerInfo[1], the Talent Book Library's +{% Checkout Refresh Speed, its bonusIncrement 5."
 
 [[source]]
@@ -1315,7 +1212,6 @@ dispatch = "2"
 key = 1
 repository = "BreedingUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Breeding[2][u] is breeding upgrade u's level: Breeding EXP adds 2 * Breeding[2][0], upgrade 0, No Upgrade Selected, whose text says it boosts breeding exp."
 
 [[source]]
@@ -1323,7 +1219,6 @@ call = "CaptBonusCalc"
 key = 0
 repository = "SailingCaptainBonusRepo"
 match = "#position"
-text = "bonus"
 evidence = "CaptBonusCalc(e, t) totals the bonus of captain t whose first or second bonus type (Captains[t][1] or [2]) is e: Artifact Chance reads type 3, CaptainBonuses row 3, +{% Artifact Find Chance."
 
 [[source]]
@@ -1339,8 +1234,6 @@ evidence = "WorkbenchStuff(\"SampleSizeBONUS\") adds min(5, .5 * Tasks[2][2][4])
 save = "GemItemsPurchased"
 key = 0
 repository = "GemShopItemRepo"
-match = "purchaseIndex"
-text = "description"
 evidence = "CookingR(\"CookingSPEED\") makes kitchen t a Richelin Kitchen while GemItemsPurchased[120] > t; GemItemsPurchased[n] counts the Gem Shop item whose purchase index is n (GemQ11, Richelin Kitchen, is 120)."
 
 # --- Bonuses only an inline rule reads ---------------------------------------
@@ -1350,8 +1243,6 @@ call = "Thingies"
 dispatch = "ClamWorkBonus"
 key = 1
 repository = "ClamworksPromotionRepo"
-match = "index"
-text = "bonus"
 evidence = "Thingies(\"ClamWorkBonus\", t) is 1 while OptionsListAccount[464] > t, the Clamworks promotion reached; ReefDayGains adds 20 * ClamWorkBonus(5), promotion 5's +20% extra Daily Coral."
 
 [[source]]
@@ -1407,8 +1298,6 @@ call = "RandomEvent"
 dispatch = "FractalIslandBonus"
 key = 1
 repository = "FractalIslandBonusFacts"
-match = "index"
-text = "text"
 evidence = "RandomEvent(\"FractalIslandBonus\", t) is DNSM.FracIsBn[t], which the island's screen fills with 1 for each bonus whose hours OptionsListAccount[184] has reached (fractal_island)."
 
 # --- The forge's oil barrels ------------------------------------------------

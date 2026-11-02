@@ -7,10 +7,11 @@ from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class ConstructionBuilding(Model):
+class ConstructionBuilding(Model, WordsInBonus):
     """One tower or building.
 
     Its description and bonus text arrive as a single column split on the marker

@@ -8,6 +8,7 @@ from pydantic import BeforeValidator
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 #: The suffix that makes a base bonus approach its value instead of growing by it (``MeasurementBaseBonus``).
@@ -24,7 +25,7 @@ def _has_suffix(written: object) -> object:
     return written.endswith(APPROACHES) if isinstance(written, str) else written
 
 
-class HoleMeasurement(BonusCurved):
+class HoleMeasurement(BonusCurved, WordsInDescription, KeyedByIndex):
     """A measurement: its bonus, the stat that multiplies it, and its price.
 
     Five ``HolesInfo`` entries line up by position: the bonus text (``MeasurementBonuses``), the stat that

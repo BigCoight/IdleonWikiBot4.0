@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class SpelunkingUpgrade(BonusCurved):
+class SpelunkingUpgrade(BonusCurved, WordsInDescription):
     """One row of the game's SpelunkUpg data.
 
     ``column`` and ``tier`` are where the shop draws the upgrade, and together

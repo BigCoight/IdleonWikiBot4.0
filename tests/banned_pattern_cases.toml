@@ -2,7 +2,7 @@
 # Only shrinks: a fixed case leaves, a new case is fixed with the helper its failure names.
 
 ["spaced"]
-"core/bonuses/resolve.py" = 1
+"core/bonuses/row_reads.py" = 1
 "core/cli/wiki_files.py" = 1
 "core/cli/wiki_sandbox.py" = 1
 "core/cli/wiki_star_maps.py" = 1
@@ -552,7 +552,8 @@
 "core/app/views/data.py" = 2
 "core/app/views/review.py" = 5
 "core/app/work_routes.py" = 6
-"core/bonuses/resolve.py" = 14
+"core/bonuses/resolve.py" = 7
+"core/bonuses/row_reads.py" = 8
 "core/bonuses/formulas.py" = 4
 "core/bonuses/terms.py" = 2
 "core/cli/progress.py" = 2

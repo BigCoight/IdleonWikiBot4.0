@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import TermKey, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class SpelunkingElixir(Model):
+class SpelunkingElixir(Model, WordsInDescription):
     """An elixir's effect and the number that fills it in.
 
     Two entries of the ragged ``Spelunky`` array describe the twelve between
@@ -40,3 +41,7 @@ class SpelunkingElixir(Model):
 
     def render(self) -> str:
         return f"{self.position}: {self.description}"
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the row by: its ``position``."""
+        return [(self.position, None)]

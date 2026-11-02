@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column as at
+from idleonwikibot.models._core.term_row import TermKey, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
 
 #: The shop's own name on a slot it draws nothing in.
@@ -15,7 +16,7 @@ EMPTY_SLOT = "NAME_OF_ITEM"
 NO_ITEM = "Blank"
 
 
-class GemShopItem(Model):
+class GemShopItem(Model, WordsInDescription):
     """A purchasable, and which section of the shop sells it.
 
     The section is not on the row: `MTXinfo` is a grid of groups and lists, and
@@ -79,3 +80,7 @@ class GemShopItem(Model):
     def bonus_face(self, slot: int | None, text: str) -> BonusFace:
         """The row by its name as the game shows it."""
         return BonusFace(name=self.shop_name, text=text)
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the row by: its ``purchase_index``."""
+        return [] if self.purchase_index is None else [(self.purchase_index, None)]

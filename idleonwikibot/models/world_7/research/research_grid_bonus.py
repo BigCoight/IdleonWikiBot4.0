@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import TermKey, WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class ResearchGridBonus(BonusCurved):
+class ResearchGridBonus(BonusCurved, WordsInBonus):
     """One square of the research grid.
 
     The game's row does not carry the square's number; its position in the table
@@ -40,3 +41,7 @@ class ResearchGridBonus(BonusCurved):
 
     #: The bonus is the level times this.
     level_times: ClassVar[str] = "bonus_per_level"
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the row by: its ``square``."""
+        return [(self.square, None)]

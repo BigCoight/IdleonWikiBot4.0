@@ -17,3 +17,7 @@ class EquinoxChallenge(Model):
 
     class Meta:
         width = 4
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the row: its ``reward``."""
+        return str(self.reward)

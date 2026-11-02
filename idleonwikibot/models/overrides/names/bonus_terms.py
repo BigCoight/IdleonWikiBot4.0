@@ -26,7 +26,7 @@ class BonusTermsSource(OverrideRow):
     slot: int | None = None
     slot_from: int = 0
     repository: str = ""
-    match: str = "#position"
+    match: str = ""
     text: str = ""
     via_repository: str = ""
     via_match: str = ""

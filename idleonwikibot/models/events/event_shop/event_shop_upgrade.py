@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class EventShopUpgrade(Model):
+class EventShopUpgrade(Model, WordsInDescription, KeyedByIndex):
     """One pair of `NinjaInfo[39]`: an upgrade and its Event Point price.
 
     The first of the pair is `name_@_description`, split here on the game's

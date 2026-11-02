@@ -38,3 +38,7 @@ class EquinoxUpgrade(Model):
         """An upgrade's bonus a level, without the total the screen fills from a save."""
         per = LevelCurve.per_level(self.bonus_per_level) if self.bonus_per_level else None
         return BonusFace(name=str(self.name), text=cut_from(text, "Total Bonus"), curve=counted(per))
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the row: its ``upgrade``."""
+        return str(self.upgrade)

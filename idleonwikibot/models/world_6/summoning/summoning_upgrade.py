@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class SummoningUpgrade(BonusCurved):
+class SummoningUpgrade(BonusCurved, WordsInBonus):
     """One node of the summoning upgrade board.
 
     Source row, twelve columns. The first three place the node on screen::
