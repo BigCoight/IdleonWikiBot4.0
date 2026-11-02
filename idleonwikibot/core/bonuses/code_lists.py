@@ -7,6 +7,8 @@ a section read them (`BonusTermRepo`).
 
 from __future__ import annotations
 
+from tree_sitter import Node
+
 from idleonwikibot.core.bonuses.terms import game_attribute
 from idleonwikibot.core.bonuses.vocabulary import DNSM_NAMES
 from idleonwikibot.core.extract.code_literals import text_of
@@ -31,3 +33,44 @@ def code_lists(code: str) -> frozenset[str]:
         if inner is not None and outer is not None and text_of(inner, source) == "h":
             found.add(text_of(outer, source))
     return frozenset(found)
+
+
+def code_indexes(code: str, inputs: list[str]) -> dict[str, tuple[int, ...]]:
+    """Each list the code reads by name, with the inputs indexing it, outermost first, each by its place
+    among ``inputs``: ``CosmoUpgrades[0|t][0|i]`` with inputs ``t, i`` is ``(0, 1)``. An index naming no
+    input, or several, ends the key there; a list read with no input index is left out. Where a list is
+    read several ways, the longest key."""
+    source = code.encode()
+    found: dict[str, tuple[int, ...]] = {}
+    for node in walk(parse(source).root_node):
+        holder = game_attribute(node, source)
+        if holder is None or holder in DNSM_NAMES or node.parent is None:
+            continue
+        named = node.parent.parent
+        if named is None or named.type != "member_expression":
+            continue
+        inner, outer = node.parent.child_by_field_name("property"), named.child_by_field_name("property")
+        if inner is None or outer is None or text_of(inner, source) != "h":
+            continue
+        key = _indexed_by(named, source, inputs)
+        name = text_of(outer, source)
+        if key and len(key) > len(found.get(name, ())):
+            found[name] = key
+    return found
+
+
+def _indexed_by(held: Node, source: bytes, inputs: list[str]) -> tuple[int, ...]:
+    """The inputs indexing ``held`` through its subscripts, outermost first, until one names no single input.
+    A number index picks a part of the list (``Research[58]``) and is passed over."""
+    key: list[int] = []
+    at = held
+    while (up := at.parent) is not None and up.type == "subscript_expression" and up.child_by_field_name("object") == at:
+        at = up
+        index = up.child_by_field_name("index")
+        if index is None or index.type == "number":
+            continue
+        named = {text_of(one, source) for one in walk(index) if one.type == "identifier"} & set(inputs)
+        if len(named) != 1:
+            break
+        key.append(inputs.index(named.pop()))
+    return tuple(key)

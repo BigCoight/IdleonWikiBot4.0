@@ -30,7 +30,7 @@ Proof at each step: `dump_repos.py`, every repository's rows identical; the ten 
 
 ## Questions
 
-- Is the fact over called blocks a new shape (`/capture`), or an extension of the rules facts' reader?
+- Is the fact over called blocks a new shape (`/capture`), or an extension of the rules facts' reader? **Ruled (the maintainer, 2026-11-02): extend what exists.** `code_lists.code_indexes(code, inputs)` gives each list a branch reads and the inputs indexing it; `stat_formulas` widens to every block a term calls. No new shape.
 - Should `[[working]]` stay data (an override) or become code beside `GUARD_CALLS`?
 
 ## Survey (1.24 scratch build; signed off the same day)
@@ -91,3 +91,16 @@ Following that ruling, two more items, not yet put to the maintainer:
 3. `WornStat` (`models/items/`): `StrEnum` of the six field names, `field` naming the `EquipBlock` attribute, `label` = `spaced(value)`. `EquipBlock.worn(stat)` returns the amount. A per-build check against `stat_formulas`' `TotalStats` branches (each branch reading `TotalStatsDN` is a `WornStat`, and the reverse).
 4. A view or `JoinedView` of the items with their slot (`ItemRepo` and `EquipSlotRepo` by `typeGen`) gives each worn item its amounts by `WornStat` and its condition (gated by a switch, dungeon only, or none). `Resolver.carriers` and `BonusListingRow.worn_stats` read it. The six `[[total]]` entries and the `Total` model's `field`/`where` go, and the totals' rules (`TotalStats.STR`, …) come from the enum.
 5. The Bonuses page: the condition goes beside the worn item's words, a new display column on the shared `BonusDrawn` row (ask the wiki-side shape: a note column, or words). Prove with `dump_repos.py` and the ten pages. The expected differences are the 63 items joining, the gated and dungeon notes, and the dungeon weapons leaving Weapon Power.
+
+## Code indexes against the file (1.24 scratch build, 2026-11-02)
+
+`code_indexes` over each called branch (`rule_code`: statements and expression), a list matched to the source's repository through `_readers` (a Combined counts), the file's key a prefix of the code's:
+
+| Sources | What the code shows |
+| --- | --- |
+| 42 | the code's list and key agree with the file: build these rows from the code |
+| 33 | the called block is not in `stat_formulas`: widen the fact, then survey again |
+| 46 | the branch fills a cached `DNSM` table in a loop, reads a save, or calls another block: follow one level, else they stay in the file |
+
+The 42 "Not yet read from the game" rows (the wiki agent's list) wait on this: each needs a source, and the file may not grow (ruled the same day: fact-built sources first).
+
