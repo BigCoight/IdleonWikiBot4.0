@@ -567,6 +567,10 @@ rule = "WorkbenchStuff.maxBookLv"
 name = "Max Book Level"
 
 [[stat]]
+rule = "Dreamstuff.BarFillRate"
+name = "Equinox Fill Rate"
+
+[[stat]]
 rule = "WorkbenchStuff.CogBuildSpdBonus"
 name = "Cog Build Speed"
 
