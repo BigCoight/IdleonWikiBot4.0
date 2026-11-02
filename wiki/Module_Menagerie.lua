@@ -247,6 +247,13 @@ function p.jellyfish(frame)
         out[#out + 1] = intro
         local explained = redReread(jelly)
         if explained then out[#out + 1] = explained end
+        if jelly.colour == 'Silver' then
+            local stats = T.values('Menagerie', 'unlocks').obol_stats or {}
+            if #stats > 0 then
+                out[#out + 1] = "The Obol MISC multiplier applies to every stat on an Obol other than Strength, " ..
+                    "Agility, Wisdom and Luck: " .. table.concat(stats, ', ') .. '.'
+            end
+        end
         if #T.rows('Menagerie', 'jelly_panels', { jelly = jelly.colour }) > 0 then
             out[#out + 1] = p.jelly_panels(frame:newChild({ title = frame:getTitle(),
                 args = { jelly = jelly.colour, caption = name } }))

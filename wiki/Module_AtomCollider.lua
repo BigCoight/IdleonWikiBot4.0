@@ -46,7 +46,7 @@ layout.atoms = {
             max = { field = 'max_level' },
             unit = 'x Atoms',
             note = 'Before reductions.',
-            today = { kind = 'amount', field = 'total_cost', before = '{{Icons|Atoms}} ' },
+            today = { kind = 'amount', field = 'first_cost', before = 'Level 1: {{Icons|Atoms}} ' },
         },
     },
 }

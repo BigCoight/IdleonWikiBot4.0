@@ -34,8 +34,10 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Mapping
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.max_levels import drawn_calls, max_level
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import said
@@ -113,7 +115,7 @@ def _tiny_cogs(source: Source) -> dict[str, Any]:
         "tiers": [{"tier": at, "chance": base[at - 1] if at <= len(base) else 0.0,
                    "chanceUnlocked": unlocked[at - 1] if unlocked else None, "chanceMost": most[at - 1]}
                   for at in range(1, len(most) + 1)],
-        "start": _tiny_cog_start(source, roll),
+        "start": {**_tiny_cog_start(source, roll), "unlockRaises": roll.unlock_raises},
         "unlock": None if unlock is None else {"text": str(unlock.text), "details": unlock.hover, "rank": unlock.rank},
         "bonuses": [bonuses[kind] for kind in sorted(bonuses)],
     }
@@ -248,7 +250,7 @@ class Construction(Subject):
     )
     # Each tier: the chance a new Tiny Cog is it, and what each kind of cog gives
     # at it, as the board writes it: a multiplier, its label the board's.
-    tinyCogs = Table(
+    tinyCogs = Table[Mapping[str, Json]](
         "tiny_cog_rows",
         key="tier",
         notes=False,
@@ -257,8 +259,8 @@ class Construction(Subject):
     jewelCogs = Table("jewel_rows", key="name", notes=False, files={"type_file": "{name}.png"})
     # A tier rolls a body of rank 0 to its most; the broken body on every tier.
     # The first tier is given below every threshold, from level 1.
-    basicCogs = Table("basic_rows", key="code", values={"t_heads": lambda rows: rows[0]["tier_heads"] if rows else []})
-    boostCogs = Table(
+    basicCogs = Table[Mapping[str, Json]]("basic_rows", key="code", values={"t_heads": lambda rows: rows[0]["tier_heads"] if rows else []})
+    boostCogs = Table[Mapping[str, Json]](
         "boost_rows",
         key="area",
         files={"area_file": "{boost_file}"},

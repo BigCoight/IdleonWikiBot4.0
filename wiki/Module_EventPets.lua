@@ -17,7 +17,7 @@ layout.gambles = {
     caption = 'Event Pet',
     form = 'table',
     columns = {
-        { kind = 'link', head = 'Pet', id = 'pet', field = 'pet', noted = { note = 'pet' } },
+        { kind = 'link', head = 'Pet', id = 'pet', field = 'pet', to = 'Pets', noted = { note = 'pet' } },
         { kind = 'amount', head = 'Cost per Try', id = 'cost', field = 'cost', after = ' [[Pet Crystal]]s' },
         { kind = 'number', head = 'Crystals Held to Open', id = 'least', field = 'least', commas = true, empty = '&mdash;' },
         { kind = 'chance', head = 'Odds, First Try', id = 'first', field = 'first_chance' },

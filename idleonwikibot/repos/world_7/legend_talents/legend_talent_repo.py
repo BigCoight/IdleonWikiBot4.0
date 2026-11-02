@@ -14,6 +14,12 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.legend_talents.legend_talent_fill_repo import (
     LegendTalentFillRepo,
 )
+from idleonwikibot.repos.world_7.research.research_grid_bonus_repo import (
+    ResearchGridBonusRepo,
+)
+from idleonwikibot.repos.world_7.research.research_grid_fills_facts import (
+    ResearchGridFillsFacts,
+)
 
 #: The `Spelunky` entry listing the talents in the screen's order, by index.
 ORDER = section_index("Spelunky", "LegendTalentOrder")
@@ -33,6 +39,8 @@ class LegendTalentRepo(Repository[LegendTalent]):
     place = Place("Legend Talents")
 
     fills: LegendTalentFillRepo
+    grid_fills: ResearchGridFillsFacts
+    grid_squares: ResearchGridBonusRepo
 
     def build(self) -> None:
         held = self.order_values
@@ -54,6 +62,19 @@ class LegendTalentRepo(Repository[LegendTalent]):
                 continue
             self.add(str(row.name), row)
         self._fills()
+
+    def raised_levels(self, key: str) -> int:
+        """The most levels the talent called ``key`` gains over its own max: its Research Grid squares' and the Menagerie's."""
+        at = next((index for index, one in enumerate(self.as_list) if str(one.name) == key), None)
+        grid = self.grid_fills.row()
+        if at is None or grid is None:
+            return 0
+        squares = {int(one.square): one for one in self.grid_squares.as_list}
+        from_grid = sum(int(float(squares[int(square)].max_level)) for square, listed in grid.legend_talents.items()
+                        if int(square) in squares and at in (int(one) for one in listed))
+        given = grid.menagerie_legend_talents
+        from_menagerie = given.levels if given is not None and at in (int(one) for one in given.talents) else 0
+        return from_grid + from_menagerie
 
     def _fills(self) -> None:
         """Each row's curves from the Legend Talents screen's fills, joined by its place among the keyed rows."""

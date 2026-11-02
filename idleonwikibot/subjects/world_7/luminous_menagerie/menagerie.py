@@ -125,10 +125,10 @@ class Menagerie(Subject):
     def unlock_values(self) -> dict[str, Any]:
         """The Omega Arcade Ball unlock's calculator: the chance a mob drops a ball as a formula of
         the balls found ``L`` (the game's rule, before Drop Rarity), and the same written for a reader."""
-        formula = self.source.repo(MenagerieUnlockRepo).omega_chance_formula()
-        if formula is None:
-            return {}
-        return {"omega_chance": formula, "omega_chance_note": formula.replace("L", "balls found")}
+        unlocks = self.source.repo(MenagerieUnlockRepo)
+        formula = unlocks.omega_chance_formula()
+        omega = {} if formula is None else {"omega_chance": formula, "omega_chance_note": formula.replace("L", "balls found")}
+        return {**omega, "obol_stats": unlocks.multiplied_obol_stats()}
 
     def rank_rows(self) -> list[dict[str, Any]]:
         """Each rank, with the unlock and the boost that open at it."""

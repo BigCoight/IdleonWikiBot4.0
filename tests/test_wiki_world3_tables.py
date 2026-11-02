@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki import data_pages
+from idleonwikibot.core.wiki.cost_formula import total
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
@@ -81,7 +82,9 @@ def test_the_atoms_cost_to_the_cap_the_game_computes(cut: Callable[..., Version]
     heading = rows[11]["opens_heading"]
     assert [heading.index(one) for one in ("Compass", "Jelly Operation", "Minehead", "Sushi Station")] == sorted(
         heading.index(one) for one in ("Compass", "Jelly Operation", "Minehead", "Sushi Station"))
-    hydrogen = {"totalCost": rows[0]["total_cost"]}
+    hydrogen = {"totalCost": total(rows[0]["cost_formula"], 0, 70)}
+    # Until a level is typed the page shows the cost of level 1: (2 + 0) * 1.35 ** 0.
+    assert rows[0]["first_cost"] == 2
     # (2 + 1 * level) * 1.35 ** level over levels 0 to 69, each price floored below a
     # million as AtomCost floors it: the unfloored sum overstates it by about 19.
     priced = [(2 + level) * 1.35**level for level in range(70)]

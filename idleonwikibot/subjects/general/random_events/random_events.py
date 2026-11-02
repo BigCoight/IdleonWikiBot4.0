@@ -3,7 +3,10 @@
 `RandomEventRewardRepo` holds every unique drop: the event (its place in the
 game's list), the event's boss and the drop's 1-in odds. Grouped here by event,
 in the game's order, with the boss and the items by name. The events' names and
-their task lines are the wiki's own, on Data:Random Events Notes.
+their task lines are the wiki's own, on Data:Random Events Notes. The boss's
+dungeon credits and flurbos are its own ``MonsterDrops`` rows for the two
+items the game lists as the ones held to use (``RANDOlist``): the chance a kill
+drops one, before drop rate and quantity.
 
 The keys the unconverted ``Module:RandomEvents`` reads (events) are published
 beside the declared table until nothing reads them.
@@ -31,6 +34,8 @@ def _events(source: Source) -> list[dict[str, Any]]:
             "event": int(one.event) + 1,
             "boss": str(boss.name).replace("_", " ") if boss is not None else str(one.boss),
             "rewards": [],
+            "credit_chance": one.credit_chance, "credit_quantity": one.credit_quantity,
+            "flurbo_chance": one.flurbo_chance, "flurbo_quantity": one.flurbo_quantity,
         })
         event["rewards"].append({"item": source.item_name(str(one.item)), "chance": 1 / one.one_in})
     return [events[at] for at in sorted(events)]

@@ -23,6 +23,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from idleonwikibot.core.wiki.cost_formula import at as cost_at
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
@@ -119,15 +120,13 @@ class AtomCollider(Subject):
 
     place = Place("Atom Collider")
 
-    # The atoms after the first ones open one at a time: a heading before them
-    # names what opens each. A note's file= names an atom's picture, its after=
+    # Each source owned opens the next atom: a heading before them names the sources. A note's file= names an atom's picture, its after=
     # a line under the effect.
     atoms = Table(
         "atom_rows",
         key="name",
         files={"image_file": "{name}.png"},
-        values={"cost_head": lambda rows: "style='width: 230px;'|Atoms" + (
-            f" to Lvl {rows[0]['max_level']}" if rows and rows[0]["max_level"] is not None else "") if rows else ""},
+        values={"cost_head": lambda rows: "style='width: 230px;'|Atoms" if rows else ""},
     )
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
 
@@ -147,17 +146,18 @@ class AtomCollider(Subject):
             feature = opened["feature"]
             link = f"[[{LINKS[feature]}|{feature}]]" if feature in LINKS else f"[[{feature}]]"
             named.append(f"{link} ({opened['name']})" if opened.get("name") else link)
-        heading = ("The atoms below open one at a time, in this order, one for each of: " + listed(named)
+        heading = ("Each of the following opens the next atom, in any order: " + listed(named)
                    if named else "")
         cap = _cap(self.source)
         out = []
         for at, one in enumerate(_atoms(self.source)):
             later = at >= rules.available
+            formula: str = one["costFormula"]
             out.append({
                 "name": one["name"], "max_level": cap, "per_level": one["perLevel"], "one_per_level": 1,
                 # The player's own total is left out; < is the atom's level.
                 "text": re.sub(r"\s*Total bonus:.*$", "", one["text"], flags=re.S).replace("<", "~"),
-                "cost_formula": one["costFormula"], "total_cost": one["totalCost"],
+                "cost_formula": formula, "first_cost": cost_at(formula, 0),
                 "opened": "later" if later else "first", "opens_heading": heading if later else "",
             })
         return out

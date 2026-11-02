@@ -203,7 +203,11 @@ function p.transmute(frame)
         inputs = { { name = 'divinityPts', label = 'Divinity Points' }, { name = 'activeKills', label = 'Active Kills' },
             { name = 'timeElapsed', label = 'Time Elapsed (hours)' },
             { name = 'transmuteLevel', label = 'Singularity upgrade ' .. held.raisedBy .. ' level' } },
-        outputs = { { label = 'Singularity Spirals', formula = held.formula, format = 'full' } } }))
+        outputs = {
+            { label = 'Base from Divinity Points', formula = held.base, format = 'game' },
+            { label = 'Active Kills Multiplier', formula = held.killMulti, format = 'game' },
+            { label = 'Time Elapsed Multiplier', formula = held.timeMulti, format = 'game' },
+            { label = 'Singularity Spirals', formula = held.formula, format = 'full' } } }))
 end
 
 return p

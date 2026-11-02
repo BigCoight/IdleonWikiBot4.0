@@ -34,6 +34,15 @@ class TinyCogRoll(Model):
         """The Menagerie unlock this build's roll reads, whichever it raises."""
         return self.climb_unlock if self.climb_unlock is not None else self.cap_unlock
 
+    @property
+    def unlock_raises(self) -> str | None:
+        """What the unlock raises: the tier ``cap``, or the ``climbs`` the roll makes; none without one."""
+        if self.cap_unlock is not None:
+            return "cap"
+        if self.climb_unlock is not None:
+            return "climbs"
+        return None
+
     def tier_chances(self, bonus: float = 0, unlocked: bool = False) -> list[float]:
         """The chance of each tier from 0 to the cap, with ``bonus`` percent added to the start's draw.
 
