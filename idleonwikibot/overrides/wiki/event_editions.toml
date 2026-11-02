@@ -64,6 +64,17 @@ why = """Server key `Winter`, end 2022-01-01 07:00 UTC. Its state is in 2021-12-
 
 [[edition]]
 event = "Easter"
+year = 2021
+key = "Easter2021"
+build = "2021-04-08"
+minigame = false
+shop = false
+boxes = ["Quest42", "Quest44", "Quest43"]
+uses = []
+why = """Ran 2021-04-08 to 2021-04-20. The build names no server key for it, so the key is the edition's own name. 2021-04-08 is the only build published between its start and 2021-05-31. Its `EasterEgg`, `EasterGoldEgg` and `EasterCandyBunny` branches are the 2021 odds."""
+
+[[edition]]
+event = "Easter"
 year = 2022
 key = "Easter"
 build = "2022-04-21"
@@ -72,6 +83,17 @@ shop = false
 boxes = ["Quest42", "Quest44", "Quest43"]
 uses = []
 why = """Server key `Easter`, end 2022-05-01 07:00 UTC. Its state is in 2022-04-21 to 2022-07-12; 2022-04-21 is the only one published before the end."""
+
+[[edition]]
+event = "Spring Splendor"
+year = 2023
+key = "springFR"
+build = "1.83"
+minigame = false
+shop = false
+boxes = ["Quest75"]
+uses = []
+why = """Server key `springFR`, 2023-05-24 to 2023-06-11. Its state is in 1.82c and 1.83; 1.83 (2023-06-02) is the last published before the end."""
 
 [[edition]]
 event = "iOS Release"
