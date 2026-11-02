@@ -1103,6 +1103,12 @@ table.gt-ncards.gt-as-cards tr.gt-headrow > th {
 table.gt-ncards.gt-as-cards tr.gt-headrow > th.gt-img-head {
 	display: none;
 }
+/* The sort bar holds only what the sorter sorts: a table it does not sort has no bar,
+   and a heading it does not sort (unsortable, or no sorter yet) has no button. */
+table.gt-ncards.gt-as-cards:not(.jquery-tablesorter) tr.gt-headrow,
+table.gt-ncards.gt-as-cards tr.gt-headrow > th:not(.headerSort) {
+	display: none;
+}
 /* The switch sits on the bar's middle line, as the arrow does. */
 .mw-collapsible-toggle.gt-has-swap .gt-swap-toggle {
 	align-self: center;
