@@ -132,3 +132,9 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 - No field names in any file: how a row is read is a `TermRow` protocol on its model, with position and key defaults.
 - The terms that are no bonus are code: a declared tuple in `core/bonuses/vocabulary.py` beside `GUARD_CALLS`.
 - Design note: `.claude/context/drafts-W115/bonus-terms-design.md`.
+
+## What the game totals over worn items (the maintainer, 2026-11-02)
+
+- **The worn stats are an enum named by the game's item fields**: `WornStat` (`STR`, `AGI`, `WIS`, `LUK`, `Defence`, `Weapon_Power`), each naming its `EquipBlock` field, its label the spaced value. A check per build refuses a `TotalStats` branch that reads an item field the enum lacks, and a value no branch reads.
+- **An item is worn when the game's slot list takes it**: `CustomLists.EquipmentTypeReq` rows 0 and 1, the rows `TotalStats` sums over `EquipmentOrder`, read by a repository; the hand list of item types that are not worn goes. DNA splicers (a tool slot) and the trophy and nametag replicas count.
+- **A slot `TotalStats` skips while a system is on is counted and marked**: the trophy and nametag slots (`GalleryBonusSystemON`), the premium hat slot (`PremHatBonusesSystemON`) and the cape slot (`CapevineBonusesSystemON`), each slot's switch read from the code; the Bonuses page notes the condition on those items. Why: the game sums them only while the system is off, and the reader decides which applies.

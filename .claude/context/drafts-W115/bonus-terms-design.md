@@ -47,3 +47,47 @@ The `stat_formulas` fact's branches, with each list a branch indexes mapped to t
 | 22 | DNSM tables and save reads: no called code, so they stay in the file, checked against each build |
 
 So 59 sources can be read from the game now; the file's residue is about 84 before the fact is extended.
+
+## The equipment totals (survey and rulings, 2026-11-02)
+
+What `TotalStats` does (1.24 bundle, the function's equipment loop; the `stat_formulas` fact keeps only each branch's `TotalStatsDN=0` and expression, not this loop):
+
+- It sums `EquipmentOrder` rows 0 and 1: `for row in 0..1, for slot in 0 .. 8 + 8*(1-row)`, so 16 slots in row 0 and 8 in row 1. A slot only takes an item whose `typeGen` is in `CustomLists.EquipmentTypeReq[row]` (section `EquipmentTypeReq`, which no repository reads yet). Row 1, slot 7 holds `"8"`, a slot no item type fits. Row 2 is food.
+- **Skipped while a system is on**, from the loop's guard:
+  - row 0, slots 10 and 14 (trophy, nametag): `_customBlock_Gallery("GalleryBonusSystemON",0,0)`;
+  - slot 8 (premium hat): `PremHatBonusesSystemON`;
+  - slot 12 (cape): `CapevineBonusesSystemON`.
+- **In a dungeon** (`_customBlock_Dungon() != -1`) only items whose name holds `Dung` count, and outside one every item does. The dungeon branch of each stat is `floor(TotalStatsDN)` alone.
+- **A Power stat** (the argument holds `Power`):
+  - `Weapon_Power` sums row 0 only, over items whose internal name holds none of `CustomLists.PowerSuffixes` (`Mining, Choppin, Fishing, Catching, Trapping, Worship, Dung`). On 1.24 that leaves out the 123 dungeon weapons.
+  - A skill's power (`Mining_Power`, …) sums row 1's slot at the suffix's position.
+- Every other stat `e` adds `ItemDefinitionsGET[item].h[e]`, plus the save's `EquipmentMap` upgrade, from every slot of both rows.
+
+Against `bonus_terms.toml`'s `where`, the same 63 items differ on every build checked (1.20d to 1.25):
+
+- **DNA splicers (4):** `aDNAgun` is a tool slot, and they carry STR/AGI/WIS/LUK/Defence. The toml leaves them out; the game sums them.
+- **Replica trophies (25) and nametags (34):** `aTrophy`/`aNametag` slots, summed only while the Gallery system is off.
+
+Ruled (`subjects-rebuilt.md`, "What the game totals over worn items"):
+
+- `WornStat` is an enum by the game's field names.
+- Worn means the slot list takes the item.
+- The gated slots are counted and marked.
+
+Following that ruling, two more items, not yet put to the maintainer:
+
+- Dungeon items count for the non-Power stats, marked "in a dungeon".
+- Weapon Power follows the suffix rule (row 0, the dungeon weapons out).
+
+### Plan
+
+1. `EquipSlotRepo` (`repos/items/`, place `Items`) over `EquipmentTypeReq`. One row per (row, slot), `accepts: TypeGen | None`; a slot holding a number is no type, as documented, and the check is that it fits no item.
+2. A fact over `TotalStats`' loop, a shape or a hand reader through `code_literals`/`nodes`, holding:
+   - the rows summed and the slots per row;
+   - each gated slot with its switch block's argument;
+   - the dungeon marker (`Dung`);
+   - the Power rule (the suffix list's name, Weapon_Power's row).
+   It refuses when the loop's shape changes.
+3. `WornStat` (`models/items/`): `StrEnum` of the six field names, `field` naming the `EquipBlock` attribute, `label` = `spaced(value)`. `EquipBlock.worn(stat)` returns the amount. A per-build check against `stat_formulas`' `TotalStats` branches (each branch reading `TotalStatsDN` is a `WornStat`, and the reverse).
+4. A view or `JoinedView` of the items with their slot (`ItemRepo` and `EquipSlotRepo` by `typeGen`) gives each worn item its amounts by `WornStat` and its condition (gated by a switch, dungeon only, or none). `Resolver.carriers` and `BonusListingRow.worn_stats` read it. The six `[[total]]` entries and the `Total` model's `field`/`where` go, and the totals' rules (`TotalStats.STR`, …) come from the enum.
+5. The Bonuses page: the condition goes beside the worn item's words, a new display column on the shared `BonusDrawn` row (ask the wiki-side shape: a note column, or words). Prove with `dump_repos.py` and the ten pages. The expected differences are the 63 items joining, the gated and dungeon notes, and the dungeon weapons leaving Weapon Power.
