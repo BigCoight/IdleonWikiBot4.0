@@ -45,7 +45,7 @@ You were given a task: `Do task W<n>, go.` These are the standing rules for ever
 
 - **Commit whenever a piece is green**, not all at the end. The message's subject names the task; its body says what changed and what was measured; end with `Co-Authored-By:` naming your model.
 - Before READY: `.claude/logs/W<n>.md` (two headings: **Hardcoded**, **Likely needed elsewhere**; "None" is an answer, an empty heading is not), `.claude/changes/W<n>.md` (release notes: no task, decision or Claude), and `.claude/handoff/W<n>.md` if the task continues in another session.
-- **Stay under half your context.** When a session nears 50% of its context, stop at the next green commit: write `.claude/handoff/W<n>.md` (what is committed, what is left in order, where the tools and scratch files are), commit it, and give the maintainer a ready-to-paste prompt for the next session (`Do task W<n>, go.` plus the line "continue from `.claude/handoff/W<n>.md`"). Do not start a new piece past that point.
+- **Stay under half your context.** Your use is the "Context used: N%" line the project hook adds after each prompt and at each new step; go by that figure only, never a guess from the conversation's length. When it nears 50%, stop at the next green commit: write `.claude/handoff/W<n>.md` (what is committed, what is left in order, where the tools and scratch files are), commit it, and give the maintainer a ready-to-paste prompt for the next session (`Do task W<n>, go.` plus the line "continue from `.claude/handoff/W<n>.md`"). Do not start a new piece past that point.
 - **Never edit `MASTER_STATE.md` or `RELEASES.md`.**
 - Send the ready message to the wiki agent (find it with `ListAgents`; it is "Wiki agent"):
 
