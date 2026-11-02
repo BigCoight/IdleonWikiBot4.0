@@ -91,16 +91,12 @@ key = 1
 slot = 0
 slot_from = 1
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "GetTalentNumber(1, 142): the second argument indexes TalentIconNames (logic_ids); the first is which of the talent's two bonuses, 1 or 2."
 
 [[source]]
 call = "TalentCalc"
 key = 0
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids)."
 
 [[source]]
@@ -109,8 +105,6 @@ key = 1
 slot = 0
 slot_from = 1
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209] in GoldFoodBonuses: the second argument is the talent whose computed value it scales."
 
 [[source]]
@@ -119,8 +113,6 @@ key = 0
 slot = 1
 slot_from = 1
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "GetBuffBonuses(40, 2) beside AddBuffType(40, ...): the first argument is the active talent's number, the second which of its bonuses."
 
 [[source]]
@@ -191,7 +183,6 @@ key = 0
 slot = 1
 repository = "WorshipPrayerRepo"
 match = "#position"
-text = "bonus,curse"
 evidence = "prayersReal(e, t) reads CustomLists.PrayerInfo[e][3+t]: prayer e, its bonus (t=0) or curse (t=1)."
 
 [[source]]
@@ -295,8 +286,6 @@ evidence = "DNSM.AlchVials[\"MinEff\"] is the vial whose key (AlchemyDescription
 [[source]]
 table = "BoxRewards"
 repository = "PostOfficeBox"
-match = "bonuses[].bonusKey"
-text = "bonuses[].bonus"
 evidence = "DNSM.BoxRewards[\"MinEffPct\"] is the post office bonus whose key is the field; a box holds three, and the list index is the bonus."
 
 [[source]]
@@ -307,15 +296,11 @@ evidence = "DNSM.MealBonusesS[\"ResearchXP\"] holds MealBonus(key)'s totals by t
 [[source]]
 table = "CalcTalentMAP"
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds each talent's computed value by its number."
 
 [[source]]
 table = "StarSigns"
 repository = "StarSignRepo"
-match = "keys[]|index"
-text = "bonuses[]"
 evidence = "DNSM.StarSigns[\"MiningEff\"]: each sign's block (if StarSignsDL contains \"4\") adds to its keys, read by the star_sign_keys fact; a numeric field (StarSigns.h[69] in GoldFoodBonuses) is the sign's index."
 
 [[source]]
@@ -395,8 +380,6 @@ dispatch = "ChapterBonus"
 key = 1
 slot = 2
 repository = "SpelunkingChapterRepo"
-match = "index"
-text = "bonuses[].name"
 evidence = "Spelunk(\"ChapterBonus\", t, i) reads CustomLists.SpelunkChapters[t]: chapter t, line i."
 
 [[source]]
@@ -1048,8 +1031,6 @@ key = 1
 slot = 0
 slot_from = 1
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "GetTalentNumberNoTalentTome(1, n) reads talent n as GetTalentNumber does, without the Tome's bonus (logic_ids: TalentIconNames)."
 
 [[source]]
@@ -1130,8 +1111,6 @@ call = "Breeding"
 dispatch = "ShinyBonusS"
 key = 2
 repository = "BreedingPetRepo"
-match = "shinyBonus.index"
-text = "shinyBonus.description"
 evidence = "Breeding(\"ShinyBonusS\", \"Nah\", n): DNSM.ShinyBonusS[n], the total over every pet whose PetStats shiny bonus is type n."
 
 # --- Working terms --------------------------------------------------------------
@@ -1212,7 +1191,6 @@ dispatch = "2"
 key = [1, 2]
 repository = "TaskShopUpgradeRepo"
 match = "#key"
-text = "description1+description2"
 evidence = "WorkbenchStuff(\"SampleSizeBONUS\") adds min(5, .5 * Tasks[2][2][4]); Tasks[2][shop][item] is the merit shop item's purchases, TaskShopUpgradeRepo's key shop:item (2:4 is +0.5% Printer Sample Size per purchase)."
 
 [[source]]
@@ -1274,8 +1252,6 @@ call = "RandomEvent"
 dispatch = "KillroyBonuses"
 key = 1
 repository = "KillroySkullShopRepo"
-match = "bonus.index"
-text = "description"
 evidence = "RandomEvent(\"KillroyBonuses\", t) is base + gain * L / (half + L), L the purchases in OptionsListAccount[228 + t] (467 + t - 3 from t = 3); the Skull Shop offer whose bonus index is t sells them (t = 0: Artifact Find Chance, OptionsListAccount[228])."
 
 [[source]]

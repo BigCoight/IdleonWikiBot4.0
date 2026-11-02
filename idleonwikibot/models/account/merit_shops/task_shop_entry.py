@@ -57,3 +57,7 @@ class TaskShopEntry(Model):
 
     def render(self) -> str:
         return f"{self.description_1} {self.description_2}".strip()
+
+    def term_text(self, slot: int | None) -> str:
+        """The upgrade's words, which the game writes over two lines."""
+        return " ".join(str(one) for one in (self.description_1, self.description_2) if one).strip()

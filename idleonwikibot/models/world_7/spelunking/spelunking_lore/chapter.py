@@ -10,6 +10,7 @@ from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.columns import held
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.term_row import KeyedByIndex, at_slot
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -61,7 +62,7 @@ class SpelunkingChapterBonus(BonusCurved):
     scaled_by: ClassVar[str] = "scaling"
 
 
-class SpelunkingChapter(GivesASlotsCurve, Model):
+class SpelunkingChapter(GivesASlotsCurve, Model, KeyedByIndex):
     """A chapter, keyed by the name the game writes on its pages.
 
     `SpelunkChapters` is groups of bonus rows and nothing else; the name is read
@@ -81,4 +82,8 @@ class SpelunkingChapter(GivesASlotsCurve, Model):
 
     def render(self) -> str:
         return f"{self.name}: {len(self.bonuses)} bonuses"
+
+    def term_text(self, slot: int | None) -> str:
+        """The words of the chapter's bonus ``slot``."""
+        return at_slot([one.name for one in self.bonuses], slot)
 

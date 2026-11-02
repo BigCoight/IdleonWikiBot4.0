@@ -8,6 +8,7 @@ for its row, never a field name written in a file.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Protocol, runtime_checkable
 
 #: A key a term compares with a row's: the game's number or text, as the row holds it.
@@ -127,3 +128,24 @@ class KeyedByPosition:
 
     def term_keys(self: _HasPosition) -> list[tuple[TermKey, int | None]]:
         return [(self.position, None)]
+
+
+
+class _HasId(Protocol):
+    """A row holding ``id``."""
+
+    @property
+    def id(self) -> int: ...
+
+
+class KeyedById:
+    """A row a term finds by its ``id``."""
+
+    def term_keys(self: _HasId) -> list[tuple[TermKey, int | None]]:
+        return [(self.id, None)]
+
+def at_slot(words: Sequence[object], slot: int | None) -> str:
+    """The words of the effect ``slot`` names among a row's several; the first where it names none of them."""
+    if slot is not None and 0 <= slot < len(words):
+        return str(words[slot])
+    return str(words[0]) if words else ""
