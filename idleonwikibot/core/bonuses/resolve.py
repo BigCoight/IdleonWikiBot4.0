@@ -409,7 +409,7 @@ class Resolver:
                 )
                 model = self.models.get(source.repository, {}).get(row_key)
                 read = read_of(model, source.reading)
-                if read is not None:
+                if read is not None and not source.text:
                     text = at_slot(read.words, chosen)
                 elif isinstance(model, WordedTerm) and not source.text:
                     text = model.term_text(chosen)

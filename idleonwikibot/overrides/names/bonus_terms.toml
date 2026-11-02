@@ -119,15 +119,14 @@ evidence = "GetBuffBonuses(40, 2) beside AddBuffType(40, ...): the first argumen
 call = "StampBonusOfTypeX"
 key = 0
 repository = "ItemRepo"
-match = "specific.stampData.effect"
-text = "specific.bonus"
+reading = "stamp"
 evidence = "StampBonusOfTypeX(\"BaseMinEff\") totals the stamps whose StampDetails effect key is the argument; Pickaxe Stamp and Cool Diggy Tool Stamp carry BaseMinEff."
 
 [[source]]
 call = "EtcBonuses"
 key = 0
 repository = "ItemRepo"
-match = "specific.misc1|specific.misc2"
+reading = "misc"
 text = "#match"
 via_repository = "EtcBonusRepo"
 normalise = "misc"
@@ -292,8 +291,7 @@ evidence = "DNSM.StarSigns[\"MiningEff\"]: each sign's block (if StarSignsDL con
 call = "GoldFoodBonuses"
 key = 0
 repository = "ItemRepo"
-match = "specific.goldenFoodData.key"
-text = "specific.goldenFoodData.effect"
+reading = "golden food"
 evidence = "GoldFoodBonuses(\"MiningEff\") totals the equipped golden foods whose consumable Effect is the argument; Golden Peanut (PeanutG) has Effect=\"MiningEff\"."
 
 # --- Dispatches, row by the second argument -----------------------------------
@@ -452,7 +450,6 @@ dispatch = "Have_ban_k"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "Thingies(\"Have_ban_k\") is whether the Gem Shop bundle ban_k is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -461,7 +458,6 @@ dispatch = "Have_ban_l"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "Thingies(\"Have_ban_l\") is whether the Gem Shop bundle ban_l is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -470,7 +466,6 @@ dispatch = "Have_ban_m"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "Thingies(\"Have_ban_m\") is whether the Gem Shop bundle ban_m is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -479,7 +474,6 @@ dispatch = "bun_v"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "BundlesReceived.bun_v is whether the Gem Shop bundle bun_v is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -488,7 +482,6 @@ dispatch = "ban_f"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "BundlesReceived.ban_f is whether the Gem Shop bundle ban_f is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -497,7 +490,6 @@ dispatch = "ban_a"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "BundlesReceived.ban_a is whether the Gem Shop bundle ban_a is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -505,7 +497,6 @@ table = "ArcMultBon"
 repository = "NamedBonusRepo"
 match = "#all"
 where = "key=ArcMultBon"
-text = "text"
 evidence = "DNSM.ArcMultBon[t] is the current map's Arcane Crystal multiplier for its bonus t, the slot computed from the stat; named in named_bonuses.toml."
 
 [[source]]
@@ -514,7 +505,6 @@ dispatch = "PinkJellyBonus"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "MenagerieStuff(\"PinkJellyBonus\") is Menagerie[0][4], the Pink Jellies bought; named in named_bonuses.toml."
 
 [[source]]
@@ -526,7 +516,6 @@ key_max = 4
 key_prefix = "ConstBuildBONUSES:"
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "MenagerieStuff(\"ConstBuildBONUSES\", 3) is the fourth Menagerie build's bonus; named in named_bonuses.toml."
 
 [[source]]
@@ -954,7 +943,6 @@ prefix = "RiftSkillBonus,"
 key = [-1, 1]
 repository = "RiftSkillMasteryFacts"
 match = "#key"
-text = "bonus"
 evidence = "RiftStuff(\"RiftSkillBonus,0\", 1) in Mining Efficiency: skill 0 (Mining), line 1, \"+10% MINING EFFICIENCY\"."
 
 # --- Packed and indirect keys ----------------------------------------------------
@@ -1003,8 +991,7 @@ evidence = "GetTalentNumberNoTalentTome(1, n) reads talent n as GetTalentNumber 
 call = "TotalFoodBonuses"
 key = 0
 repository = "ItemRepo"
-match = "specific.key"
-text = "specific.description"
+reading = "food"
 evidence = "TotalFoodBonuses(e) totals Amount times its effect bonus for each equipped food whose ItemDefinitions Effect is e."
 
 [[source]]
@@ -1180,7 +1167,6 @@ key_max = 2
 repository = "RiftSkillMasteryFacts"
 match = "line"
 where = "skill!=18"
-text = "bonus"
 evidence = "RiftStuff('RiftSkillETC', t) sums RiftStuff('RiftSkillBonus,s', t + 2) over skills s = 0 to 17 (Spelunking, 18, is not counted): line 3 (+10% All Skill EXP) at t = 1, line 5 (+1% Printer Output) at t = 3, line 6 (+25% All Skill EXP) at t = 4"
 
 [[source]]
@@ -1193,7 +1179,6 @@ key_max = 5
 repository = "RiftSkillMasteryFacts"
 match = "line"
 where = "skill!=18"
-text = "bonus"
 evidence = "RiftStuff('RiftSkillETC', t) sums RiftStuff('RiftSkillBonus,s', t + 2) over skills s = 0 to 17 (Spelunking, 18, is not counted): line 3 (+10% All Skill EXP) at t = 1, line 5 (+1% Printer Output) at t = 3, line 6 (+25% All Skill EXP) at t = 4"
 
 [[source]]
@@ -1206,7 +1191,6 @@ key_max = 3
 repository = "RiftSkillMasteryFacts"
 match = "line"
 where = "skill!=0|2|3|5|6|8|18"
-text = "bonus"
 evidence = "RiftStuff('RiftSkillETC', 2) sums line 4 (+5% All Skill Efficiency) over the skills 0 to 17 the code does not skip: 0, 2, 3, 5, 6 and 8 are left out"
 
 [[source]]
@@ -1230,8 +1214,8 @@ call = "FoodBonuses"
 rule = "ForgeSpeeed.ForgeSpeeed"
 match = "#all"
 repository = "ItemRepo"
+reading = "food"
 where = "specific.key=SpeedForge"
-text = "specific.description"
 evidence = "ForgeSpeeed: if (ItemDefinitionsGET[ForgeItemOrder[3e+1]].Effect == 'SpeedForge') speed *= 1 + Amount * FoodBonuses(Effect + 'EffectBonus') / 100, and FoodBonuses returns 1 for any key containing 'ForgeEffectBonus'. The slot's item is any item whose effect key is SpeedForge (the oil barrels)."
 
 [[source]]
@@ -1239,8 +1223,8 @@ call = "FoodBonuses"
 rule = "ForgeEtcDetails.BarsMade"
 match = "#all"
 repository = "ItemRepo"
+reading = "food"
 where = "specific.key=DoubleBarsForge"
-text = "specific.description"
 evidence = "ForgeEtcDetails('BarsMade'): if (ItemDefinitionsGET[ForgeItemOrder[3t+1]].Effect == 'DoubleBarsForge') chance *= 1 + Amount * FoodBonuses(Effect + 'EffectBonus') / 100, and FoodBonuses returns 1 for any key containing 'ForgeEffectBonus'. The slot's item is any item whose effect key is DoubleBarsForge (the oil barrels)."
 
 # --- The equipment total ------------------------------------------------------

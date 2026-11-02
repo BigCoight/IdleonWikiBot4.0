@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class RiftSkillMastery(Model):
+class RiftSkillMastery(Model, WordsInBonus):
     """What a skill's Mastery grants at one total level.
 
     Read off the Rift's own lists and drawing by the extract stage
