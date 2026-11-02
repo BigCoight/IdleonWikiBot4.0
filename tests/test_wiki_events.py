@@ -137,10 +137,10 @@ def test_an_old_series_edition_names_its_key_and_its_own_build() -> None:
     old = {
         f"{one['event']} {one['year']}": (one["key"], one["build"])
         for one in editions.editions()
-        if one["build"].startswith("O")
+        if one["build"].startswith("0.")
     }
-    assert old["Giftmas 2024"] == ("WintoOn", "O2.25")
-    assert old["Summer Break 2025"] == ("SummerFRlessgo", "O2.40a")
+    assert old["Giftmas 2024"] == ("WintoOn", "0.2.25")
+    assert old["Summer Break 2025"] == ("SummerFRlessgo", "0.2.40a")
     assert all(one.get("key") for one in editions.editions())
 
 
