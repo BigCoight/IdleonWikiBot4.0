@@ -1,20 +1,20 @@
-# 1.23b -> 1.24
+# 1.24 -> 1.25
 
-Written 2026-10-23 00:09:02.
+Written 2026-11-02 15:28:50.
 
 Compared using **re-derived from the archived bundles with today's code**.
 
 | Version | Bundle | Steam build | Captured | Format | Provenance |
 | --- | --- | --- | --- | --- | --- |
-| 1.23b | `96da128969ea` | -- | 2026-10-22 14:19:44 | 20 | manifest re-derived, assets re-derived, rules re-derived, data re-derived |
 | 1.24 | `6a2fb3bbae93` | -- | 2026-10-22 14:37:19 | 20 | manifest re-derived, assets re-derived, rules re-derived, data re-derived |
+| 1.25 | `0e47e87bbe36` | 26365625 | 2026-11-02 14:10:53 | 20 | manifest re-derived, assets re-derived, rules re-derived, data re-derived |
 
 ## 1. SECTIONS -- what the bundle gained or lost
 
 ```
-Sections: 1.23b -> 1.24
+Sections: 1.24 -> 1.25
 
-    (the manifests were extracted as 96da128969ea and 6a2fb3bbae93)
+    (the manifests were extracted as 6a2fb3bbae93 and 0e47e87bbe36)
 
 NEW sections (0)
     none
@@ -28,192 +28,121 @@ NEWLY FAILING (0)
 NOW WORKING (0)
     none
 
-SIZE CHANGED (12)
-    CompanionDB: 178 -> 179 entries (+1)
-    GemPopupBundleMessages: 61 -> 62 entries (+1)
-    IDforETCbonus: 107 -> 108 entries (+1)
-    ImgInstCards: 68 -> 69 entries (+1)
-    MonsterDrops: 367 -> 369 entries (+2)
-    Research: 63 -> 64 entries (+1)
-    SlabItemSort: 1931 -> 1935 entries (+4)
-    TournyRewards: 5 -> 6 entries (+1)
-    _assets: 18850 -> 18894 entries (+44)
-    _grants: 432 -> 443 entries (+11)
-    scripts.ItemDefinitions6: 500 -> 509 entries (+9)
-    scripts.MonsterDefinitions: 415 -> 417 entries (+2)
+SIZE CHANGED (7)
+    GemPopupBundleMessages: 62 -> 63 entries (+1)
+    SlabItemSort: 1935 -> 1938 entries (+3)
+    _assets: 18894 -> 18910 entries (+16)
+    _grants: 443 -> 445 entries (+2)
+    _server_vars: 79 -> 80 entries (+1)
+    scripts.ItemDefinitions: 487 -> 488 entries (+1)
+    scripts.MonsterDefinitions: 417 -> 418 entries (+1)
 
 ```
 
 ## Data
 
-**57** of 525 repositories changed.
+**33** of 535 repositories changed.
 
 | Repository | Where | What changed |
 | --- | --- | --- |
 | [Friend Bonus History](changelog/data/FriendBonusHistoryRepo.md) | Account/Friends | 1 changed |
-| [Gem Shop Item](changelog/data/GemShopItemRepo.md) | Account/Gem Shop | 8 changed |
-| [Limited Specials History](changelog/data/LimitedSpecialsHistoryRepo.md) | Account/Gem Shop | 1 added, 1 changed |
-| [Companion Pool](changelog/data/CompanionPoolRepo.md) | Account/Pets | 2 changed |
-| [Companion](changelog/data/CompanionRepo.md) | Account/Pets | 1 added, 7 changed |
-| [Tournament Raid Names Record Facts](changelog/data/TournamentRaidNamesRecordFacts.md) | Account/Tournament | 1 changed |
-| [Card](changelog/data/CardRepo.md) | Cards | 1 added, 1 changed |
-| [Drop Table Source](changelog/data/DropTableSourceRepo.md) | Enemies | 2 changed |
-| [Enemy](changelog/data/EnemyRepo.md) | Enemies | 2 added, 1 changed |
-| [Monster Drop](changelog/data/MonsterDropRepo.md) | Enemies | 2 added, 1 changed |
-| [Monster](changelog/data/MonsterRepo.md) | Enemies | 2 added, 1 changed |
-| [Scene Spawn Facts](changelog/data/SceneSpawnFacts.md) | Enemies | 1 removed |
-| [Event Shop Upgrade](changelog/data/EventShopUpgradeRepo.md) | Events/Event Shop | 12 added, 1 changed |
-| [Event Box Drop](changelog/data/EventBoxDropRepo.md) | Events | 1 changed |
-| [Event Box Facts](changelog/data/EventBoxFacts.md) | Events | 12 added, 44 changed |
-| [Event Box Table](changelog/data/EventBoxTableRepo.md) | Events | 1 changed |
-| [Event Minigame Prize Facts](changelog/data/EventMinigamePrizeFacts.md) | Events | 12 changed |
-| [Event Pet History](changelog/data/EventPetHistoryRepo.md) | Events | 1 added, 2 changed |
-| [Event Shop History](changelog/data/EventShopHistoryRepo.md) | Events | 11 added, 1 changed |
-| [Event Shop Lineup](changelog/data/EventShopLineupRepo.md) | Events | 12 changed |
-| [Running Event Facts](changelog/data/RunningEventFacts.md) | Events | 1 changed |
+| [Limited Specials History](changelog/data/LimitedSpecialsHistoryRepo.md) | Account/Gem Shop | 1 added, 1 removed |
+| [Companion Pool](changelog/data/CompanionPoolRepo.md) | Account/Pets | 1 changed |
+| [Companion](changelog/data/CompanionRepo.md) | Account/Pets | 1 added, 1 removed |
+| [Enemy](changelog/data/EnemyRepo.md) | Enemies | 1 added |
+| [Monster](changelog/data/MonsterRepo.md) | Enemies | 1 added |
+| [Event Pet History](changelog/data/EventPetHistoryRepo.md) | Events | 1 added, 1 removed, 1 changed |
+| [Event Shop History](changelog/data/EventShopHistoryRepo.md) | Events | 12 changed |
 | [Map Layout](changelog/data/MapLayoutRepo.md) | General/Maps | 1 changed |
-| [Scene Monster](changelog/data/SceneMonsterRepo.md) | General/Maps | 1 removed |
-| [Scene Picture](changelog/data/ScenePictureRepo.md) | General/Maps | 1 added, 2 removed |
-| [Det Drops](changelog/data/DetDropsRepo.md) | Items | 3 added, 20 changed |
-| [Etc Bonus](changelog/data/EtcBonusRepo.md) | Items | 1 added |
-| [Item Code Grant](changelog/data/ItemCodeGrantRepo.md) | Items | 5 added, 2 removed, 2 changed |
-| [Item Detail](changelog/data/ItemDetailRepo.md) | Items | 9 added, 2 changed |
-| [Item](changelog/data/ItemRepo.md) | Items | 9 added, 3 changed |
-| [Item Source](changelog/data/ItemSourceRepo.md) | Items | 8 added, 1 removed, 52 changed |
-| [Specific Item](changelog/data/SpecificItemRepo.md) | Items | 9 added, 2 changed |
-| [Timely Source](changelog/data/TimelySourceRepo.md) | Items | 7 added, 22 changed |
-| [Dialogue Line](changelog/data/DialogueLineRepo.md) | NPCs | 2 added, 1 changed |
-| [Asset](changelog/data/AssetRepo.md) | Plumbing/Assets | 44 added, 36 changed |
-| [Stat Bonus](changelog/data/StatBonusRepo.md) | Plumbing/Bonus Index | 2 added, 34 changed |
+| [Scene Picture](changelog/data/ScenePictureRepo.md) | General/Maps | 1 added |
+| [Item Code Grant](changelog/data/ItemCodeGrantRepo.md) | Items | 1 added |
+| [Item Detail](changelog/data/ItemDetailRepo.md) | Items | 1 added |
+| [Item](changelog/data/ItemRepo.md) | Items | 1 added |
+| [Item Source](changelog/data/ItemSourceRepo.md) | Items | 1 added |
+| [Specific Item](changelog/data/SpecificItemRepo.md) | Items | 1 added |
+| [Timely Source](changelog/data/TimelySourceRepo.md) | Items | 32 changed |
+| [Asset](changelog/data/AssetRepo.md) | Plumbing/Assets | 16 added, 20 changed |
+| [Stat Bonus](changelog/data/StatBonusRepo.md) | Plumbing/Bonus Index | 1 added, 15 changed |
 | [Behaviour](changelog/data/BehaviourRepo.md) | Plumbing/Game Lists | 1 changed |
 | [Rando List](changelog/data/RandoListRepo.md) | Plumbing/Game Lists | 1 changed |
-| [Cost Rule](changelog/data/CostRuleRepo.md) | Plumbing/Rules | 2 changed |
-| [Server Var](changelog/data/ServerVarRepo.md) | Plumbing/Server | 79 changed |
+| [Server Var](changelog/data/ServerVarRepo.md) | Plumbing/Server | 1 added, 79 changed |
 | [Tournament Division Points](changelog/data/TournamentDivisionPointsRepo.md) | Plumbing/Server | 3 changed |
 | [Tournament Level Up](changelog/data/TournamentLevelUpRepo.md) | Plumbing/Server | 5 changed |
 | [Tournament Raid Lineup](changelog/data/TournamentRaidLineupRepo.md) | Plumbing/Server | 10 changed |
-| [Tournament Raid Loot](changelog/data/TournamentRaidLootRepo.md) | Plumbing/Server | 1 added, 1 removed, 5 changed |
+| [Tournament Raid Loot](changelog/data/TournamentRaidLootRepo.md) | Plumbing/Server | 6 changed |
 | [Tournament Shop Item](changelog/data/TournamentShopItemRepo.md) | Plumbing/Server | 5 changed |
-| [Display Name](changelog/data/DisplayNameRepo.md) | Plumbing/Text | 12 added, 5 changed |
-| [Font Glyph](changelog/data/FontGlyphRepo.md) | Plumbing/Text | 4 added, 7 changed |
-| [Anvil Recipe Source](changelog/data/AnvilRecipeSourceRepo.md) | World 1/Anvil | 1 changed |
+| [Display Name](changelog/data/DisplayNameRepo.md) | Plumbing/Text | 2 added |
+| [Font Glyph](changelog/data/FontGlyphRepo.md) | Plumbing/Text | 5 added |
 | [Killroy Skull Shop](changelog/data/KillroySkullShopRepo.md) | World 2/Killroy/Skull Shop | 1 changed |
-| [Tiny Cog Roll Facts](changelog/data/TinyCogRollFacts.md) | World 3/Construction | 1 changed |
-| [Slab Item Order](changelog/data/SlabItemOrderRepo.md) | World 5/The Slab | 4 added, 1538 changed |
-| [Jelly Fever Facts](changelog/data/JellyFeverFacts.md) | World 7/Jelly Operation | 1 changed |
-| [Jelly Rules Facts](changelog/data/JellyRulesFacts.md) | World 7/Jelly Operation | 1 changed |
-| [Menagerie Unlock](changelog/data/MenagerieUnlockRepo.md) | World 7/Luminous Menagerie | 1 changed |
-| [Minehead Opponent](changelog/data/MineheadOpponent.md) | World 7/Minehead | 1 changed |
-| [Minehead Opponent](changelog/data/MineheadOpponentRepo.md) | World 7/Minehead | 1 changed |
-| [Sushi Station Upgrade](changelog/data/SushiStationUpgradeRepo.md) | World 7/Sushi Station | 1 changed |
-| [Tesseract Rules](changelog/data/TesseractRulesRepo.md) | World 7/Tesseract | 1 changed |
+| [Rift Skill Mastery Facts](changelog/data/RiftSkillMasteryFacts.md) | World 4/Rift/Skill Mastery | 7 added |
+| [Slab Item Order](changelog/data/SlabItemOrderRepo.md) | World 5/The Slab | 3 added |
+| [Armory Upgrade](changelog/data/ArmoryUpgradeRepo.md) | World 6/Royal Armory | 1 changed |
+| [Menagerie Mission](changelog/data/MenagerieMissionRepo.md) | World 7/Luminous Menagerie | 1 changed |
 
 ## Logic
 
-**14** functions changed, 1765 rules unchanged. 38 of 38 changes read as prose.
+**10** functions changed, 1790 rules unchanged. 16 of 17 changes read as prose.
 
 | Function | What changed |
 | --- | --- |
-| [ArcaneType](changelog/logic/ArcaneType.md) | 1 changed |
-| [Bubbastuff](changelog/logic/Bubbastuff.md) | 2 changed |
 | [DamageDealed](changelog/logic/DamageDealed.md) | 1 changed |
-| [ExpMulti](changelog/logic/ExpMulti.md) | 1 changed |
-| [JellyOperation](changelog/logic/JellyOperation.md) | 4 changed |
-| [MenagerieStuff](changelog/logic/MenagerieStuff.md) | 1 added, 8 changed |
-| [ResearchStuff](changelog/logic/ResearchStuff.md) | 2 changed |
-| [RunCodeOfType](changelog/logic/RunCodeOfType.md) | 2 added, 7 changed |
-| [Spelunk](changelog/logic/Spelunk.md) | 1 changed |
-| [Stuff2](changelog/logic/Stuff2.md) | 1 changed |
-| [Summoning](changelog/logic/Summoning.md) | 1 added, 1 changed |
-| [SushiStuff](changelog/logic/SushiStuff.md) | 1 changed |
-| [Thingies](changelog/logic/Thingies.md) | 2 changed |
-| [eventStatus](changelog/logic/eventStatus.md) | 1 changed |
+| [FarmingStuffs](changelog/logic/FarmingStuffs.md) | 1 changed |
+| [Gallery](changelog/logic/Gallery.md) | 3 added |
+| [ResearchStuff](changelog/logic/ResearchStuff.md) | 4 changed |
+| [RoyalG](changelog/logic/RoyalG.md) | 2 changed |
+| [Spelunk](changelog/logic/Spelunk.md) | 2 changed |
+| [Stuff2](changelog/logic/Stuff2.md) | 1 added |
+| [Summoning](changelog/logic/Summoning.md) | 1 changed |
+| [Thingies](changelog/logic/Thingies.md) | 1 added |
+| [WorkbenchStuff](changelog/logic/WorkbenchStuff.md) | 1 changed |
 
 ## 4. ASSETS -- what art was added, removed or redrawn
 
 ```
-Assets: 1.23b -> 1.24
+Assets: 1.24 -> 1.25
 
-NEW art (44)
-    assets/data/2CardsY25.png  (Halloween Grave Card)
-    assets/data/CardsY25.png  (Halloween Grave Card)
-    assets/data/EquipmentHats145.png  (Witch Hat)
-    assets/data/EquipmentHats145_x1.png
-    assets/data/EquipmentHats146.png  (Stiltmole Mask)
-    assets/data/EquipmentHats146_x1.png
-    assets/data/EquipmentHats147.png  (Warlock Hat)
-    assets/data/EquipmentHats147_x1.png
-    assets/data/EquipmentHats148.png  (Bronze Tournament Conehead)
-    assets/data/EquipmentHats148_x1.png
-    assets/data/EquipmentHats149.png  (Silver Tournament Conehead)
-    assets/data/EquipmentHats149_x1.png
-    assets/data/EquipmentHats150.png  (Gold Tournament Conehead)
-    assets/data/EquipmentHats150_x1.png
-    assets/data/EquipmentNametag44.png  (Spooky Scary Nametag)
-    assets/data/EquipmentNametag44_x1.png
-    assets/data/EquipmentNametagReplica44.png  (Spooky Scary Nametag)
-    assets/data/EquipmentNametagReplica44_x1.png
-    assets/data/EventShopBuy58.png
-    assets/data/EventShopBuy59.png
-    assets/data/EventShopBuy60.png
-    assets/data/EventShopBuy61.png
-    assets/data/EventShopBuy62.png
-    assets/data/EventShopBuy63.png
-    assets/data/EventShopBuy64.png
-    assets/data/EventShopBuy65.png
-    assets/data/EventShopBuy66.png
-    assets/data/EventShopBuy67.png
-    assets/data/EventShopBuy68.png
-    assets/data/EventShopBuy69.png
-    assets/data/EventShopBuy70.png
-    assets/data/EventShopBuy71.png
-    assets/data/NametagLeft_44.png
-    assets/data/NametagMiddle_44.png
-    assets/data/NametagRight_44.png
-    assets/data/Plat144_2.png
-    assets/data/TournyMatchBG3_0.png
-    assets/data/TournyMatchBG3_1.png
-    assets/data/TournyMatchBG4_0.png
-    assets/data/TournyMatchBG4_1.png
-    ... and 4 more
+NEW art (16)
+    assets/data/B_c.png
+    assets/data/CapeHelpA.png
+    assets/data/CapeHelpB.png
+    assets/data/CapeVineBG.png
+    assets/data/CapeVineDeposit.png
+    assets/data/CapeVineHighlight.png
+    assets/data/CapeVineInfo.png
+    assets/data/CapeVineRope0.png
+    assets/data/CapeVineRope1.png
+    assets/data/EquipmentCape23.png  (Lovely Balloon)
+    assets/data/EquipmentCape23_x1.png
+    assets/data/M_c.png
+    assets/data/ban_o.png
+    assets/graphics/1x/sprite-2-254.png  (Catherine)
+    assets/graphics/1x/sprite-574-24.png  (WeaponCape)
+    assets/graphics/1x/sprite-673-63.png  (Scenery3)
 
 REMOVED art (0)
     none
 
-REDRAWN (33)
-    assets/data/EventShop.png  [13,912 -> 16,835 bytes]
-    assets/data/EventShopBuy56.png  [106 -> 1,070 bytes]
-    assets/data/EventShopBuy57.png  [106 -> 973 bytes]
-    assets/data/EventWheel_0.png  [18,170 -> 21,064 bytes]
-    assets/data/EventWheel_1.png  [18,520 -> 13,518 bytes]
-    assets/data/HourlyWinBG.png  [8,642 -> 8,633 bytes]
-    assets/data/HourlyWinBGb.png  [1,570 -> 1,543 bytes]
-    assets/data/MTXshopPica5.png  [20,181 -> 18,516 bytes]
-    assets/data/NewStuffDispE.png  [24,080 -> 23,307 bytes]
-    assets/data/PlatE10.png  [73,342 -> 74,062 bytes]
-    assets/data/PlatE13.png  [97,387 -> 120,824 bytes]
-    assets/data/Quest79_x1.png  [1,011 -> 1,000 bytes]
-    assets/data/TournyMatchBG2_0.png  [21,759 -> 38,676 bytes]
-    assets/data/TournyMatchBG2_1.png  [17,764 -> 34,204 bytes]
-    assets/data/WheelInfo.png  [5,635 -> 8,386 bytes]
-    assets/data/WheelPrizes.png  [32,730 -> 33,727 bytes]
-    assets/data/behaviors.mbs  [56,328 -> 56,329 bytes]
-    assets/data/menubutE.png  [1,535 -> 1,517 bytes]
-    assets/data/resources.mbs  [61,879 -> 61,932 bytes]
-    assets/data/scene-3.mbs  (GrasslandaTown)
-    assets/graphics/1x/font-106.fnt
-    assets/graphics/1x/font-106.png  [78,639 -> 84,113 bytes]
-    assets/graphics/1x/font-591.fnt  [1,706 -> 1,704 bytes]
-    assets/graphics/1x/font-591.png  [35,696 -> 37,719 bytes]
-    assets/graphics/1x/font-628.fnt  [2,704 -> 2,767 bytes]
-    assets/graphics/1x/font-628.png  [116,650 -> 117,218 bytes]
-    assets/graphics/1x/font-726.png  [59,841 -> 59,931 bytes]
-    assets/graphics/1x/font-750.fnt  [5,538 -> 5,560 bytes]
-    assets/graphics/1x/font-750.png  [311,811 -> 316,747 bytes]
-    assets/graphics/1x/sprite-32-0.png  (Helmet)  [30,440 -> 31,479 bytes]
-    assets/graphics/1x/sprite-32-1.png  (Helmet)  [28,280 -> 29,221 bytes]
-    assets/graphics/1x/sprite-673-53.png  (Scenery3)  [325 -> 377 bytes]
-    assets/graphics/1x/sprite-673-54.png  (Scenery3)  [371 -> 443 bytes]
+REDRAWN (20)
+    assets/data/MfaceT105.png  [758 -> 1,382 bytes]
+    assets/data/MfaceT178.png  [107 -> 1,158 bytes]
+    assets/data/NametagLeft_44.png  [941 -> 935 bytes]
+    assets/data/NametagRight_44.png  [918 -> 910 bytes]
+    assets/data/PatchNotesIG.png  [4,890 -> 5,875 bytes]
+    assets/data/Plat106.png  [75,958 -> 81,299 bytes]
+    assets/data/behaviors.mbs  [56,329 -> 56,342 bytes]
+    assets/data/resources.mbs  [61,932 -> 62,008 bytes]
+    assets/data/scene-53.mbs  (ySnowaTown)  [1,591 -> 1,611 bytes]
+    assets/data/scene-78.mbs  (xSpaceaaTown)  [1,271 -> 1,326 bytes]
+    assets/graphics/1x/font-259.fnt  [1,842 -> 1,864 bytes]
+    assets/graphics/1x/font-259.png  [16,907 -> 17,402 bytes]
+    assets/graphics/1x/font-558.fnt  [1,035 -> 1,062 bytes]
+    assets/graphics/1x/font-558.png  [71,649 -> 71,761 bytes]
+    assets/graphics/1x/font-726.fnt  [1,781 -> 1,808 bytes]
+    assets/graphics/1x/font-726.png  [59,931 -> 60,097 bytes]
+    assets/graphics/1x/font-784.fnt  [1,952 -> 1,994 bytes]
+    assets/graphics/1x/font-784.png  [68,717 -> 71,660 bytes]
+    assets/graphics/1x/sprite-673-53.png  (Scenery3)  [377 -> 325 bytes]
+    assets/graphics/1x/sprite-673-54.png  (Scenery3)  [443 -> 371 bytes]
 
 REPACKED (same picture, different bytes) (0)
     none
@@ -221,30 +150,22 @@ REPACKED (same picture, different bytes) (0)
 RESIZED (no hash to confirm) (0)
     none
 
-CHANGES BY FAMILY (11)
-    EventShopBuy                 16
-    font-                        9
-    EquipmentHats                6
-    TournyMatchBG3_              2
-    TournyMatchBG4_              2
-    sprite-2-                    2
-    EventWheel_                  2
-    PlatE                        2
-    TournyMatchBG2_              2
-    sprite-32-                   2
-    sprite-673-                  2
+CHANGES BY FAMILY (5)
+    font-                        8
+    sprite-673-                  3
+    CapeVineRope                 2
+    MfaceT                       2
+    scene-                       2
 
-unchanged: 18817
+unchanged: 18874
 ```
 
 ## 5. MAPS -- which places changed, and what they look like now
 
 1 of 162 maps changed.
 
-### GrasslandaTown
+### xSpaceaaTown
 
-- 2 actor(s) changed:
-  - NPCs 18: x 254 -> 258; y 273 -> 269
-  - Scenery3 20 (Event_cardo -> Wheelz): y 191 -> 203
-- actors the code makes 6 -> 5
+- 1 actor(s) added: Scenery3 22
+- regions 11 -> 12
 

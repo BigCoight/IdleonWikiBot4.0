@@ -17,7 +17,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 700,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Guild_Gifts"),
             "xPos": 194,
@@ -42,7 +43,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stat_Runes"),
             "xPos": 110,
@@ -67,7 +69,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rucksack"),
             "xPos": 115,
@@ -92,7 +95,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Power_of_Pow"),
             "xPos": 90,
@@ -117,7 +121,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("REM_Fighting"),
             "xPos": 98,
@@ -142,7 +147,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Make_or_Break"),
             "xPos": 98,
@@ -167,7 +173,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Multi_Tool"),
             "xPos": 160,
@@ -192,7 +199,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sleepy_Skiller"),
             "xPos": 167,
@@ -217,7 +225,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Coin_Supercharger"),
             "xPos": 167,
@@ -242,7 +251,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bonus_GP_for_small_guilds"),
             "xPos": 194,
@@ -267,7 +277,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Gold_Charm"),
             "xPos": 284,
@@ -292,7 +303,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Star_Dazzle"),
             "xPos": 270,
@@ -317,7 +329,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("C2_Card_Spotter"),
             "xPos": 238,
@@ -342,7 +355,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 16,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bestone"),
             "xPos": 232,
@@ -367,7 +381,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 120,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Skilley_Skillet"),
             "xPos": 232,
@@ -392,7 +407,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 28,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Craps"),
             "xPos": 305,
@@ -417,7 +433,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 26,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Anotha_One"),
             "xPos": 296,
@@ -442,7 +459,8 @@ export const initGuildBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wait_A_Minute"),
             "xPos": 296,

@@ -118,6 +118,13 @@
     "inputs": [],
     "expression": "Math.round(c.asNumber(a.engine.getGameAttribute(\"GemItemsPurchased\")[0|c.asNumber(this._PurchaseInfoList[4])])*c.asNumber(this._PurchaseInfoList[7])+c.asNumber(this._PurchaseInfoList[3]))"
   },
+  "glimbo_cost_rule:Glimbo_Cost": {
+    "key": "glimbo_cost_rule:Glimbo_Cost",
+    "fact": "glimbo_cost_rule",
+    "branch": "Glimbo_Cost",
+    "inputs": ["t", "i"],
+    "expression": "1e9>(1+c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t])+1.5*c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[28][0|t]),c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.max(.1,1-25*m._customBlock_Summoning(\"EventShopOwned\",38,0)/100)?Math.floor(Math.max(1,(1+c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t])+1.5*c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[28][0|t]),c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.max(.1,1-25*m._customBlock_Summoning(\"EventShopOwned\",38,0)/100)*Math.max(.2,1-m._customBlock_Companions(57)/100))):(1+c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t])+1.5*c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[28][0|t]),c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.max(.1,1-25*m._customBlock_Summoning(\"EventShopOwned\",38,0)/100)*Math.max(.01,1-m._customBlock_Companions(57)/100)"
+  },
   "jelly_cost_rule:UpgCost": {
     "key": "jelly_cost_rule:UpgCost",
     "fact": "jelly_cost_rule",

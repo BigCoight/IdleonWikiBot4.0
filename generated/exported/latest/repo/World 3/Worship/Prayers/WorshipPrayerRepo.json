@@ -1,6 +1,6 @@
 {
   "Big Brain Time": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Big Brain Time",
     "id": 1,
     "bonus": "+{% Class EXP",
@@ -12,10 +12,19 @@
     "unlockZone": "Goblin Gorefest",
     "unlockWave": 10,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 25, "base": 225, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 25,
+      "base": 225,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Skilled Dimwit": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Skilled Dimwit",
     "id": 1,
     "bonus": "+{% Skill Efficiency",
@@ -27,10 +36,19 @@
     "unlockZone": "Goblin Gorefest",
     "unlockWave": 25,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Unending Energy": {
-    "bonusCurve": {"kind": "add", "per": 2.5, "base": 22.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 2.5,
+      "base": 22.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Unending Energy",
     "id": 1,
     "bonus": "+{% Class and Skill EXP",
@@ -42,10 +60,10 @@
     "unlockZone": "Goblin Gorefest",
     "unlockWave": 51,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Shiny Snitch": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Shiny Snitch",
     "id": 1,
     "bonus": "Shiny Critters drop in bundles of { instead of 1.",
@@ -57,10 +75,28 @@
     "unlockZone": "Goblin Gorefest",
     "unlockWave": 81,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 1.5, "base": 13.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 13.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Zerg Rushogen": {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 4.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 0.5,
+      "base": 4.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Zerg Rushogen",
     "id": 1,
     "bonus": "+{% AFK Gain Rate",
@@ -72,10 +108,19 @@
     "unlockZone": "Goblin Gorefest",
     "unlockWave": 121,
     "maxLevel": 20,
-    "curseCurve": {"kind": "add", "per": 1.2, "base": 10.8, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 1.2,
+      "base": 10.8,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Tachion of the Titans": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tachion of the Titans",
     "id": 2,
     "bonus": "Giant Monsters can now spawn on Monster Kill",
@@ -87,10 +132,10 @@
     "unlockZone": "Wakawaka War",
     "unlockWave": 11,
     "maxLevel": 2,
-    "curseCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Balance of Precision": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Balance of Precision",
     "id": 2,
     "bonus": "+{% Total Accuracy",
@@ -102,10 +147,19 @@
     "unlockZone": "Wakawaka War",
     "unlockWave": 31,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 0.5, "base": 4.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 0.5,
+      "base": 4.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Midas Minded": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Midas Minded",
     "id": 2,
     "bonus": "+{% Drop Rate",
@@ -117,10 +171,19 @@
     "unlockZone": "Wakawaka War",
     "unlockWave": 71,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 25, "base": 225, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 25,
+      "base": 225,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Jawbreaker": {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 36, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 36, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Jawbreaker",
     "id": 2,
     "bonus": "+{% Coins from Monsters",
@@ -132,10 +195,28 @@
     "unlockZone": "Wakawaka War",
     "unlockWave": 101,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 20, "base": 180, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 20,
+      "base": 180,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "The Royal Sampler": {
-    "bonusCurve": {"kind": "add", "per": 1.5, "base": 13.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 13.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "The Royal Sampler",
     "id": 3,
     "bonus": "+{% 3d Printer Sample Size",
@@ -147,10 +228,19 @@
     "unlockZone": "Acorn Assault",
     "unlockWave": 21,
     "maxLevel": 20,
-    "curseCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Antifun Spirit": {
-    "bonusCurve": {"kind": "add", "per": 70, "base": 630, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 70,
+      "base": 630,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Antifun Spirit",
     "id": 3,
     "bonus": "+{% Minigame Reward Multi",
@@ -162,10 +252,19 @@
     "unlockZone": "Acorn Assault",
     "unlockWave": 41,
     "maxLevel": 10,
-    "curseCurve": {"kind": "add", "per": 0.9, "base": 8.1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 0.9,
+      "base": 8.1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Circular Criticals": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Circular Criticals",
     "id": 3,
     "bonus": "+{% Critical Hit Chance",
@@ -177,10 +276,19 @@
     "unlockZone": "Acorn Assault",
     "unlockWave": 71,
     "maxLevel": 20,
-    "curseCurve": {"kind": "add", "per": 1.5, "base": 13.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 13.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Ruck Sack": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Ruck Sack",
     "id": 3,
     "bonus": "+{% Carry Capacity",
@@ -192,10 +300,19 @@
     "unlockZone": "Acorn Assault",
     "unlockWave": 111,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 1.5, "base": 13.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 13.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Fibers of Absence": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Fibers of Absence",
     "id": 4,
     "bonus": "+{% Kills for Deathnote and opening portals",
@@ -207,10 +324,19 @@
     "unlockZone": "Frosty Firefight",
     "unlockWave": 21,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 1.5, "base": 13.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 13.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Vacuous Tissue": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Vacuous Tissue",
     "id": 4,
     "bonus": "+100% Dungeon Credits and Flurbos",
@@ -222,10 +348,10 @@
     "unlockZone": "Frosty Firefight",
     "unlockWave": 51,
     "maxLevel": 1,
-    "curseCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Beefy For Real": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Beefy For Real",
     "id": 4,
     "bonus": "+{% Total Damage",
@@ -237,10 +363,19 @@
     "unlockZone": "Frosty Firefight",
     "unlockWave": 121,
     "maxLevel": 40,
-    "curseCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {"kind": "add", "per": 1, "base": 9, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Balance of Pain": {
-    "bonusCurve": {"kind": "add", "per": 0.8, "base": 7.2, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 0.8,
+      "base": 7.2,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Balance of Pain",
     "id": 5,
     "bonus": "+{% Multikill per Damage Tier",
@@ -252,10 +387,19 @@
     "unlockZone": "Clash of Cans",
     "unlockWave": 21,
     "maxLevel": 30,
-    "curseCurve": {"kind": "add", "per": 1.5, "base": 13.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {
+      "kind": "add",
+      "per": 1.5,
+      "base": 13.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   "Balance of Proficiency": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Balance of Proficiency",
     "id": 5,
     "bonus": "+{% Skill EXP Gain",
@@ -267,10 +411,10 @@
     "unlockZone": "Clash of Cans",
     "unlockWave": 51,
     "maxLevel": 50,
-    "curseCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Glitterbug": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Glitterbug",
     "id": 5,
     "bonus": "+{% chance for Giant Mobs to summon 2 Crystal Mobs",
@@ -282,6 +426,6 @@
     "unlockZone": "Clash of Cans",
     "unlockWave": 131,
     "maxLevel": 30,
-    "curseCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "curseCurve": {"kind": "add", "per": 2, "base": 18, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   }
 }

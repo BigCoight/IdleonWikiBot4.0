@@ -16,7 +16,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Woodular_Shrine"),
             "desc": new GameText("Boosts_Total_Damage_of_players_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),
@@ -32,7 +33,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Isaccian_Shrine"),
             "desc": new GameText("Boosts_Max_HP_and_DEF_of_players_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),
@@ -48,7 +50,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Crystal_Shrine"),
             "desc": new GameText("Boosts_the_Lv_Up_Rate_of_all_Shrines_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),
@@ -64,7 +67,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Pantheon_Shrine"),
             "desc": new GameText("Boosts_Carry_Capacity_of_players_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),
@@ -80,7 +84,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Clover_Shrine"),
             "desc": new GameText("Boosts_Drop_Rate_of_players_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),
@@ -96,7 +101,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Summereading_Shrine"),
             "desc": new GameText("Boosts_ALL_Exp_Gain_of_players_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),
@@ -112,7 +118,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Crescent_Shrine"),
             "desc": new GameText("Boosts_Crystal_and_Giant_Spawn_chance_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),
@@ -128,7 +135,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Undead_Shrine"),
             "desc": new GameText("Boosts_Respawn_Rate_of_monsters_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),
@@ -144,7 +152,8 @@ export const initConstructionShrineRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": "down"
+                "round": "down",
+                "formula": ""
             },
             "name": new GameText("Primordial_Shrine"),
             "desc": new GameText("Boosts_AFK_Gain_Rate_on_this_map_by_+{%._@_AFK_Time_to_next_Lv:_@_}"),

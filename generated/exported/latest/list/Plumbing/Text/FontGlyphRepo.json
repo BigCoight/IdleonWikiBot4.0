@@ -32748,6 +32748,19 @@
   },
   {
     "font": 259,
+    "codePoint": 35584,
+    "character": "謀",
+    "page": "assets/graphics/1x/font-259.png",
+    "x": 178,
+    "y": 176,
+    "width": 169,
+    "height": 12,
+    "xOffset": 0,
+    "yOffset": 0,
+    "advance": 169
+  },
+  {
+    "font": 259,
     "codePoint": 36000,
     "character": "負",
     "page": "assets/graphics/1x/font-259.png",
@@ -69655,6 +69668,19 @@
   },
   {
     "font": 558,
+    "codePoint": 23481,
+    "character": "容",
+    "page": "assets/graphics/1x/font-558.png",
+    "x": 3,
+    "y": 486,
+    "width": 16,
+    "height": 16,
+    "xOffset": 0,
+    "yOffset": 0,
+    "advance": 16
+  },
+  {
+    "font": 558,
     "codePoint": 36151,
     "character": "贷",
     "page": "assets/graphics/1x/font-558.png",
@@ -90845,6 +90871,19 @@
   },
   {
     "font": 726,
+    "codePoint": 20301,
+    "character": "位",
+    "page": "assets/graphics/1x/font-726.png",
+    "x": 712,
+    "y": 324,
+    "width": 208,
+    "height": 18,
+    "xOffset": 0,
+    "yOffset": 0,
+    "advance": 208
+  },
+  {
+    "font": 726,
     "codePoint": 21038,
     "character": "刮",
     "page": "assets/graphics/1x/font-726.png",
@@ -110992,6 +111031,32 @@
     "xOffset": 0,
     "yOffset": 0,
     "advance": 335
+  },
+  {
+    "font": 784,
+    "codePoint": 26797,
+    "character": "梭",
+    "page": "assets/graphics/1x/font-784.png",
+    "x": 383,
+    "y": 479,
+    "width": 85,
+    "height": 21,
+    "xOffset": 0,
+    "yOffset": 0,
+    "advance": 85
+  },
+  {
+    "font": 784,
+    "codePoint": 26799,
+    "character": "梯",
+    "page": "assets/graphics/1x/font-784.png",
+    "x": 493,
+    "y": 521,
+    "width": 325,
+    "height": 81,
+    "xOffset": 0,
+    "yOffset": 0,
+    "advance": 325
   },
   {
     "font": 784,

@@ -16,7 +16,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 382,
             "screenY": 45,
@@ -43,7 +44,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 477,
             "screenY": 45,
@@ -70,7 +72,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 631,
             "screenY": 47,
@@ -97,7 +100,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 746,
             "screenY": 47,
@@ -124,7 +128,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 549,
             "screenY": 92,
@@ -151,7 +156,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 746,
             "screenY": 164,
@@ -178,7 +184,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 122,
             "screenY": 196,
@@ -205,7 +212,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 383,
             "screenY": 149,
@@ -232,7 +240,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 650,
             "screenY": 191,
@@ -278,7 +287,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 168,
             "screenY": 246,
@@ -305,7 +315,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 266,
             "screenY": 149,
@@ -332,7 +343,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 445,
             "screenY": 244,
@@ -359,7 +371,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -386,7 +399,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 568,
             "screenY": 244,
@@ -413,7 +427,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 692,
             "screenY": 244,
@@ -440,7 +455,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 789,
             "screenY": 243,
@@ -467,7 +483,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -494,7 +511,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -521,7 +539,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -548,7 +567,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -575,7 +595,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -602,7 +623,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -629,7 +651,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -656,7 +679,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -683,7 +707,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -710,7 +735,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -737,7 +763,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -764,7 +791,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -791,7 +819,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -818,7 +847,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,
@@ -845,7 +875,8 @@ export const initSneakingUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "screenX": 0,
             "screenY": 0,

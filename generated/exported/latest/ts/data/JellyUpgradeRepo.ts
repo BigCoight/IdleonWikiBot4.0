@@ -16,7 +16,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Amoeba_Cell_Cultivation"),
             "maxLevel": 1,
@@ -35,7 +36,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Plasmid_Cell_Cultivation"),
             "maxLevel": 1,
@@ -54,7 +56,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ribosome_Cell_Cultivation"),
             "maxLevel": 1,
@@ -73,7 +76,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Organelle_Cell_Cultivation"),
             "maxLevel": 1,
@@ -92,7 +96,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Immunoid_Cell_Cultivation"),
             "maxLevel": 1,
@@ -111,7 +116,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Virus_Cell_Cultivation"),
             "maxLevel": 1,
@@ -130,7 +136,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mitochondria_Cell_Cultivation"),
             "maxLevel": 1,
@@ -149,7 +156,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Gigacyst_Cell_Cultivation"),
             "maxLevel": 1,
@@ -168,7 +176,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Another_Unlock"),
             "maxLevel": 25,
@@ -187,7 +196,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Slot_Unlocking"),
             "maxLevel": 1,
@@ -206,7 +216,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Biology"),
             "maxLevel": 9999,
@@ -225,7 +236,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Evolution"),
             "maxLevel": 9999,
@@ -244,7 +256,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("DPS_Biometrics"),
             "maxLevel": 1,
@@ -263,7 +276,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Proximity_Stimulus"),
             "maxLevel": 5,
@@ -282,7 +296,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cells_of_Three,_Better_They_Be!"),
             "maxLevel": 1,
@@ -301,7 +316,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Viral_Injection"),
             "maxLevel": 4,
@@ -320,7 +336,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Feverizer"),
             "maxLevel": 6,
@@ -339,7 +356,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Mutilation"),
             "maxLevel": 20,
@@ -358,7 +376,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Destruction_I"),
             "maxLevel": 9999,
@@ -377,7 +396,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Destruction_II"),
             "maxLevel": 9999,
@@ -396,7 +416,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Destruction_III"),
             "maxLevel": 9999,
@@ -415,7 +436,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Desolation_I"),
             "maxLevel": 9999,
@@ -434,7 +456,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Desolation_II"),
             "maxLevel": 9999,
@@ -453,7 +476,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bloodcell_Coagulation"),
             "maxLevel": 9999,
@@ -472,7 +496,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bloodletting_I"),
             "maxLevel": 9999,
@@ -491,7 +516,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bloodletting_II"),
             "maxLevel": 9999,
@@ -510,7 +536,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Blood_Tribunal_I"),
             "maxLevel": 9999,
@@ -529,7 +556,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Blood_Tribunal_II"),
             "maxLevel": 9999,
@@ -548,7 +576,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Immuno_Weakening"),
             "maxLevel": 1,
@@ -567,7 +596,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Stronkroid"),
             "maxLevel": 150,
@@ -586,7 +616,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Adaptation_I"),
             "maxLevel": 9999,
@@ -605,7 +636,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Adaptation_II"),
             "maxLevel": 9999,
@@ -624,7 +656,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Metabolism"),
             "maxLevel": 10,
@@ -643,7 +676,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cell_Dialysis"),
             "maxLevel": 25,
@@ -662,7 +696,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Lower_Cholesterol"),
             "maxLevel": 9999,
@@ -681,7 +716,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Revival_Shots"),
             "maxLevel": 5,
@@ -700,7 +736,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Critical_Status"),
             "maxLevel": 1,
@@ -719,7 +756,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rift_Guy's_Upgrade"),
             "maxLevel": 0,
@@ -738,7 +776,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Daily_Transfusion"),
             "maxLevel": 20,
@@ -757,7 +796,8 @@ export const initJellyUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Operational_Bonuses"),
             "maxLevel": 1,

@@ -19,7 +19,8 @@ export const initCoralReefFillFacts = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoralReefFillBase(1, <CoralReefFillModel>{
@@ -34,7 +35,8 @@ export const initCoralReefFillFacts = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoralReefFillBase(2, <CoralReefFillModel>{
@@ -49,7 +51,8 @@ export const initCoralReefFillFacts = () => {
                 "every": 4,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new CoralReefFillBase(3, <CoralReefFillModel>{
@@ -64,7 +67,8 @@ export const initCoralReefFillFacts = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         })    
 ]

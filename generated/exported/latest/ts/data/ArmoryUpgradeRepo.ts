@@ -16,7 +16,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Resource_Grades"),
             "baseCost": 1,
@@ -42,7 +43,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Perfect_Purification"),
             "baseCost": 1,
@@ -62,7 +64,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 63,
             "shelfCostType": 34,
@@ -76,7 +79,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingdom_Expansion_2"),
             "baseCost": 1,
@@ -102,7 +106,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingdom_Expansion_3"),
             "baseCost": 1,
@@ -128,7 +133,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingdom_Expansion_4"),
             "baseCost": 1,
@@ -154,7 +160,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingdom_Expansion_5"),
             "baseCost": 1,
@@ -180,7 +187,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingdom_Expansion_6"),
             "baseCost": 1,
@@ -206,7 +214,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingdom_Expansion_7"),
             "baseCost": 1,
@@ -232,7 +241,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingdom_Expansion_8"),
             "baseCost": 1,
@@ -258,7 +268,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Blunder_Outpost_PTS"),
             "baseCost": 1,
@@ -284,7 +295,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Yumyum_Outpost_PTS"),
             "baseCost": 1,
@@ -310,7 +322,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tundra_Outpost_PTS"),
             "baseCost": 1,
@@ -336,7 +349,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Hyperion_Outpost_PTS"),
             "baseCost": 1,
@@ -362,7 +376,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Plateau_Outpost_PTS"),
             "baseCost": 1,
@@ -388,7 +403,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Valley_Outpost_PTS"),
             "baseCost": 1,
@@ -414,7 +430,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Shimmerfin_Outpost_PTS"),
             "baseCost": 1,
@@ -440,7 +457,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("World_8_Outpost_PTS"),
             "baseCost": 1,
@@ -466,7 +484,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Peacetime_Milita"),
             "baseCost": 1,
@@ -492,7 +511,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Global_Decree_-_RG"),
             "baseCost": 1,
@@ -518,7 +538,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wonderful_Workers"),
             "baseCost": 1,
@@ -538,7 +559,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 15,
             "shelfCostType": 3,
@@ -552,7 +574,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tremendous_Traders"),
             "baseCost": 1,
@@ -572,7 +595,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 12,
             "shelfCostType": 4,
@@ -586,7 +610,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Great_Guards"),
             "baseCost": 1,
@@ -606,7 +631,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 26,
             "shelfCostType": 12,
@@ -620,7 +646,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Super_Surveyors"),
             "baseCost": 1,
@@ -640,7 +667,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 44,
             "shelfCostType": 22,
@@ -654,7 +682,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Mighty_Militia"),
             "baseCost": 1,
@@ -674,7 +703,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 20,
             "shelfCostType": 5,
@@ -688,7 +718,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Charismatic_Commanders"),
             "baseCost": 1,
@@ -708,7 +739,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 29,
             "shelfCostType": 13,
@@ -722,7 +754,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingsman_Knights"),
             "baseCost": 1,
@@ -742,7 +775,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 50,
             "shelfCostType": 24,
@@ -756,7 +790,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Passionate_Priests"),
             "baseCost": 1,
@@ -776,7 +811,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 58,
             "shelfCostType": 31,
@@ -790,7 +826,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Trader_Profession"),
             "baseCost": 1,
@@ -816,7 +853,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Guard_Profession"),
             "baseCost": 1,
@@ -842,7 +880,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Surveyor_Profession"),
             "baseCost": 1,
@@ -868,7 +907,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Collect_Resources_Tool"),
             "baseCost": 0,
@@ -894,7 +934,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Upgrade_Outposts_Tool"),
             "baseCost": 0,
@@ -920,7 +961,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Move_Units_Tool"),
             "baseCost": 0.1,
@@ -946,7 +988,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rat_Breeding_Protocol_I"),
             "baseCost": 1,
@@ -972,7 +1015,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rat_Breeding_Protocol_II"),
             "baseCost": 1,
@@ -998,7 +1042,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Anti-Rodent_Power_Move_I"),
             "baseCost": 1,
@@ -1024,7 +1069,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Anti-Rodent_Power_Move_II"),
             "baseCost": 1,
@@ -1050,7 +1096,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Parchment_of_Enchantment"),
             "baseCost": 1,
@@ -1076,7 +1123,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Parchment_Surplus"),
             "baseCost": 1,
@@ -1102,7 +1150,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Parchment_Doubleprint"),
             "baseCost": 1,
@@ -1122,7 +1171,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 53,
             "shelfCostType": 26,
@@ -1136,7 +1186,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Parchment_Recycling"),
             "baseCost": 1,
@@ -1156,7 +1207,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shelf": 62,
             "shelfCostType": 33,
@@ -1170,7 +1222,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Royal_Marble"),
             "baseCost": 1,
@@ -1196,7 +1249,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Support_Camps"),
             "baseCost": 1,
@@ -1222,7 +1276,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Super_Support"),
             "baseCost": 1,
@@ -1248,7 +1303,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Savage_Strongholds"),
             "baseCost": 1,
@@ -1274,7 +1330,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Royal_Reverence"),
             "baseCost": 0.1,
@@ -1300,7 +1357,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Royal_Talent_Points_I"),
             "baseCost": 0.2,
@@ -1326,7 +1384,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Royal_Talent_Points_II"),
             "baseCost": 1,
@@ -1352,7 +1411,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Royal_Talent_Points_III"),
             "baseCost": 1,
@@ -1378,7 +1438,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Royal_Talent_Points_IV"),
             "baseCost": 1,
@@ -1404,7 +1465,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Global_Decree_-_OL"),
             "baseCost": 1,
@@ -1430,7 +1492,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Global_Decree_-_PM"),
             "baseCost": 1,
@@ -1456,7 +1519,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Experiential_Triumph"),
             "baseCost": 1,
@@ -1482,7 +1546,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tip-Top_'sources"),
             "baseCost": 1,
@@ -1508,7 +1573,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Guardian_Loyalty"),
             "baseCost": 1,
@@ -1534,7 +1600,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Talent_Reattainment"),
             "baseCost": 1,
@@ -1560,7 +1627,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Super_Talent_Unban"),
             "baseCost": 1,
@@ -1586,7 +1654,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Greater_Education"),
             "baseCost": 1,
@@ -1612,7 +1681,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Solo_Militia_Status"),
             "baseCost": 0.1,
@@ -1638,7 +1708,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Orblet_Pittance"),
             "baseCost": 1,
@@ -1664,7 +1735,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Blunder_Hills_Militia"),
             "baseCost": 0.25,
@@ -1690,7 +1762,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Yumyum_Desert_Militia"),
             "baseCost": 1,
@@ -1716,7 +1789,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Frostbite_Tundra_Militia"),
             "baseCost": 1,
@@ -1742,7 +1816,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Hyperion_Nebula_Militia"),
             "baseCost": 1,
@@ -1768,7 +1843,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Smouldering_Plateau_Militia"),
             "baseCost": 1,
@@ -1794,7 +1870,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Spirited_Valley_Militia"),
             "baseCost": 1,
@@ -1820,7 +1897,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Shimmerfin_Deep_Militia"),
             "baseCost": 1,
@@ -1846,7 +1924,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("World_8_Militia"),
             "baseCost": 1,
@@ -1872,7 +1951,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Kingdom_Sovereignty"),
             "baseCost": 0.25,
@@ -1898,7 +1978,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Super_Savagery"),
             "baseCost": 1,
@@ -1924,7 +2005,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Resource_Replenish"),
             "baseCost": 1,
@@ -1950,7 +2032,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Trading_Rank"),
             "baseCost": 1,
@@ -1976,7 +2059,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Intel_Rank"),
             "baseCost": 1,
@@ -2002,7 +2086,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Command_Rank"),
             "baseCost": 1,
@@ -2028,7 +2113,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Military_Rank"),
             "baseCost": 1,
@@ -2054,7 +2140,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Purity_Rank"),
             "baseCost": 1,
@@ -2063,7 +2150,7 @@ export const initArmoryUpgradeRepo = () => {
             "value": 1,
             "unlockRequirement": 8800,
             "description": new GameText("Achieving_a_PURITY_Rank_of_1_means_that_Outpost_and_Map_are_Purified._Click_the_膛_button_to_see_Purified_Bonuses."),
-            "hasTooltip": false,
+            "hasTooltip": true,
             "costType": 9,
             "filler1": 0,
             "filler2": 0,
@@ -2080,7 +2167,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Farmer_Joe"),
             "baseCost": 1,
@@ -2106,7 +2194,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("State-Wide_Propoganda"),
             "baseCost": 1,
@@ -2132,7 +2221,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Statue_Flair"),
             "baseCost": 1,
@@ -2158,7 +2248,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Compounding_Outposting"),
             "baseCost": 1,
@@ -2184,7 +2275,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Prismatic_Guardian"),
             "baseCost": 1,
@@ -2210,7 +2302,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Weekly_Skull_Stipend"),
             "baseCost": 1,
@@ -2236,7 +2329,8 @@ export const initArmoryUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ribbonic_Guardian"),
             "baseCost": 1,

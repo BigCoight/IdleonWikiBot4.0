@@ -1,9 +1,9 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
-  "enemies": 398,
+  "enemies": 399,
   "pages": 148,
   "tables": 49
  },
@@ -6873,7 +6873,7 @@
      "name": "Wood Board Bone",
      "quantity": 1.0,
      "gate": {
-      "npc": "Dog Bone (NPC)",
+      "npc": "Dog Bone",
       "quest": "Why he Die???"
      }
     },
@@ -26455,7 +26455,7 @@
      "kind": "Item",
      "chance": 0.0005,
      "item": "EquipmentHats36",
-     "name": "Halloween Pumpkin (Hat)",
+     "name": "Halloween Pumpkin (Premium Helmet)",
      "quantity": 1.0
     }
    ],
@@ -28116,6 +28116,40 @@
    "skill": "FIGHTING",
    "link": null,
    "label": "Poppy",
+   "category": null,
+   "world": null,
+   "area": null,
+   "alsoAreas": [],
+   "where": null,
+   "placedBy": "game",
+   "speed": 5.0,
+   "respawn": 40.0,
+   "attack": 2.0,
+   "health": 14000.0,
+   "defence": 1.0,
+   "exp": 420.0,
+   "accuracy": [
+    0.5,
+    1.5
+   ],
+   "defence0": 0.53,
+   "scaled": null,
+   "coins": null,
+   "weakness": null,
+   "card": null,
+   "prev": null,
+   "next": null,
+   "drops": [],
+   "classDrops": []
+  },
+  {
+   "id": "cathie",
+   "name": "Catherine",
+   "page": null,
+   "titledBy": null,
+   "skill": "FIGHTING",
+   "link": null,
+   "label": "Catherine",
    "category": null,
    "world": null,
    "area": null,

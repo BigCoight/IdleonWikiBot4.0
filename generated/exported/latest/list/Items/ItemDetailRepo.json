@@ -5357,6 +5357,17 @@
     "craftCategory": null
   },
   {
+    "internalName": "EquipmentCape23",
+    "displayName": "Lovely Balloon",
+    "sellPrice": 1,
+    "typeGen": "aCape",
+    "ID": 24,
+    "Type": "Cape",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
+  {
     "internalName": "StampA1",
     "displayName": "Sword Stamp",
     "sellPrice": 500,

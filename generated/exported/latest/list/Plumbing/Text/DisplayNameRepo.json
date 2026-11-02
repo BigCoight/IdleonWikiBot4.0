@@ -3395,6 +3395,13 @@
     "decidedBy": "game"
   },
   {
+    "key": "item:EquipmentCape23",
+    "namespace": "item",
+    "internalName": "EquipmentCape23",
+    "displayName": "Lovely Balloon",
+    "decidedBy": "game"
+  },
+  {
     "key": "item:StampA1",
     "namespace": "item",
     "internalName": "StampA1",
@@ -17217,6 +17224,13 @@
     "namespace": "monster",
     "internalName": "poppy",
     "displayName": "Poppy",
+    "decidedBy": "game"
+  },
+  {
+    "key": "monster:cathie",
+    "namespace": "monster",
+    "internalName": "cathie",
+    "displayName": "Catherine",
     "decidedBy": "game"
   },
   {

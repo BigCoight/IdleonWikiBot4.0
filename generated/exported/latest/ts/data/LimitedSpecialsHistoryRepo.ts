@@ -3842,11 +3842,12 @@ export const initLimitedSpecialsHistoryRepo = () => {
         }),
         new LimitedSpecialsPeriodBase(45, <LimitedSpecialsPeriodModel>{
             "first": "1.24",
-            "last": "1.24",
+            "last": "1.25",
             "started": "2026-10-21",
             "ended": undefined,
             "builds": [
-                "1.24"
+                "1.24",
+                "1.25"
             ],
             "offers": [
                 {

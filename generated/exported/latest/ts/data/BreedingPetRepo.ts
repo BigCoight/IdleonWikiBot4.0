@@ -20,7 +20,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 16,
                 "description": new GameText("+{%_Faster_Shiny_Mob_Lv_Up_Rate"),
@@ -41,7 +42,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
@@ -62,7 +64,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
@@ -83,7 +86,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 15,
                 "description": new GameText("+{%_Faster_Refinery_Speed"),
@@ -104,7 +108,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 20,
                 "description": new GameText("+{%_Bonuses_from_All_Meals"),
@@ -125,7 +130,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 0,
                 "description": new GameText("+{%_Drop_Rate"),
@@ -146,7 +152,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
@@ -167,7 +174,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 4,
                 "description": new GameText("+{%_Multikill_Per_Tier"),
@@ -188,7 +196,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 22,
                 "description": new GameText("+{_Base_Efficiency_for_All_Skills"),
@@ -209,7 +218,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
@@ -230,7 +240,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 16,
                 "description": new GameText("+{%_Faster_Shiny_Mob_Lv_Up_Rate"),
@@ -251,7 +262,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 22,
                 "description": new GameText("+{_Base_Efficiency_for_All_Skills"),
@@ -272,7 +284,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 7,
                 "description": new GameText("+{_Base_AGI"),
@@ -293,7 +306,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 23,
                 "description": new GameText("+{_Base_Critters_per_Trap"),
@@ -314,7 +328,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
@@ -335,7 +350,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
@@ -356,7 +372,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 4,
                 "description": new GameText("+{%_Multikill_Per_Tier"),
@@ -377,7 +394,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 1,
                 "description": new GameText("+{%_Class_EXP"),
@@ -398,7 +416,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
@@ -419,7 +438,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 2,
                 "description": new GameText("+{%_Skill_EXP"),
@@ -440,7 +460,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 11,
                 "description": new GameText("+{_Tab_2_Talent_Pts"),
@@ -461,7 +482,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 19,
                 "description": new GameText("+{%_Line_Width_in_Lab"),
@@ -482,7 +504,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 6,
                 "description": new GameText("+{_Base_STR"),
@@ -503,7 +526,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
@@ -524,7 +548,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 22,
                 "description": new GameText("+{_Base_Efficiency_for_All_Skills"),
@@ -545,7 +570,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 21,
                 "description": new GameText("+{%_Higher_Artifact_Find_Chance"),
@@ -566,7 +592,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 15,
                 "description": new GameText("+{%_Faster_Refinery_Speed"),
@@ -587,7 +614,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 8,
                 "description": new GameText("+{_Base_WIS"),
@@ -608,7 +636,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 22,
                 "description": new GameText("+{_Base_Efficiency_for_All_Skills"),
@@ -629,7 +658,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 13,
                 "description": new GameText("+{_Tab_4_Talent_Pts"),
@@ -650,7 +680,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
@@ -671,7 +702,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 9,
                 "description": new GameText("+{_Base_LUK"),
@@ -692,7 +724,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 16,
                 "description": new GameText("+{%_Faster_Shiny_Mob_Lv_Up_Rate"),
@@ -713,7 +746,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 25,
                 "description": new GameText("+{%_Summoning_EXP_gain"),
@@ -734,7 +768,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 20,
                 "description": new GameText("+{%_Bonuses_from_All_Meals"),
@@ -755,7 +790,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 12,
                 "description": new GameText("+{_Tab_3_Talent_Pts"),
@@ -776,7 +812,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
@@ -797,7 +834,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 0,
                 "description": new GameText("+{%_Drop_Rate"),
@@ -818,7 +856,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 9,
                 "description": new GameText("+{_Base_LUK"),
@@ -839,7 +878,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 4,
                 "description": new GameText("+{%_Multikill_Per_Tier"),
@@ -860,7 +900,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 21,
                 "description": new GameText("+{%_Higher_Artifact_Find_Chance"),
@@ -881,7 +922,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 1,
                 "description": new GameText("+{%_Class_EXP"),
@@ -902,7 +944,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
@@ -923,7 +966,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 2,
                 "description": new GameText("+{%_Skill_EXP"),
@@ -944,7 +988,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 16,
                 "description": new GameText("+{%_Faster_Shiny_Mob_Lv_Up_Rate"),
@@ -965,7 +1010,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 14,
                 "description": new GameText("+{_Star_Talent_Pts"),
@@ -986,7 +1032,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 6,
                 "description": new GameText("+{_Base_STR"),
@@ -1007,7 +1054,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 3,
                 "description": new GameText("+{_Infinite_Star_Signs"),
@@ -1028,7 +1076,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
@@ -1049,7 +1098,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 4,
                 "description": new GameText("+{%_Multikill_Per_Tier"),
@@ -1070,7 +1120,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
@@ -1091,7 +1142,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
@@ -1112,7 +1164,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 24,
                 "description": new GameText("+{%_Farming_EXP_gain"),
@@ -1133,7 +1186,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 17,
                 "description": new GameText("+{%_Sail_Captain_EXP_Gain"),
@@ -1154,7 +1208,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 25,
                 "description": new GameText("+{%_Summoning_EXP_gain"),
@@ -1175,7 +1230,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 15,
                 "description": new GameText("+{%_Faster_Refinery_Speed"),
@@ -1196,7 +1252,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 7,
                 "description": new GameText("+{_Base_AGI"),
@@ -1217,7 +1274,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 18,
                 "description": new GameText("+{%_Lower_Minimum_Travel_Time_for_Sailing"),
@@ -1238,7 +1296,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 21,
                 "description": new GameText("+{%_Higher_Artifact_Find_Chance"),
@@ -1259,7 +1318,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 5,
                 "description": new GameText("+{%_Total_Damage"),
@@ -1280,7 +1340,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 0,
                 "description": new GameText("+{%_Drop_Rate"),
@@ -1301,7 +1362,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 1,
                 "description": new GameText("+{%_Class_EXP"),
@@ -1322,7 +1384,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 6,
                 "description": new GameText("+{_Base_STR"),
@@ -1343,7 +1406,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 2,
                 "description": new GameText("+{%_Skill_EXP"),
@@ -1364,7 +1428,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 23,
                 "description": new GameText("+{_Base_Critters_per_Trap"),
@@ -1385,7 +1450,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 7,
                 "description": new GameText("+{_Base_AGI"),
@@ -1406,7 +1472,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 8,
                 "description": new GameText("+{_Base_WIS"),
@@ -1427,7 +1494,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 9,
                 "description": new GameText("+{_Base_LUK"),
@@ -1448,7 +1516,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
@@ -1469,7 +1538,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
@@ -1490,7 +1560,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),
@@ -1511,7 +1582,8 @@ export const initBreedingPetRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "index": 10,
                 "description": new GameText("+{_Tab_1_Talent_Pts"),

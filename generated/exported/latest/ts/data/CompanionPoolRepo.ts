@@ -110,6 +110,7 @@ export const initCompanionPoolRepo = () => {
                 55,
                 56,
                 57,
+                105,
                 109,
                 116,
                 126,

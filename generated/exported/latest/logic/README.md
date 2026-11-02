@@ -1,6 +1,6 @@
 # Game logic
 
-Rewritten from the game bundle, version **1.24**.
+Rewritten from the game bundle, version **1.25**.
 
 The game keeps its rules in large functions. Most of those dispatch on a
 string, and each named rule inside one is a section here; the rest compute
@@ -11,13 +11,13 @@ guessed, and anything that could not be simplified is shown as it was.
 Numeric ids are resolved to names where `overrides/names/logic_ids.toml` knows
 how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 
-**306 of 1802 rules still carry engine residue**, flagged in place and listed in `_residue.json`.
+**306 of 1807 rules still carry engine residue**, flagged in place and listed in `_residue.json`.
 
 | Function | Rules |
 | --- | ---: |
 | [Holes](Holes.md) | 105 |
 | [Spelunk](Spelunk.md) | 83 |
-| [Thingies](Thingies.md) | 74 |
+| [Thingies](Thingies.md) | 75 |
 | [Summoning](Summoning.md) | 71 |
 | [Holes2](Holes2.md) | 68 |
 | [RoyalG](RoyalG.md) | 63 |
@@ -45,13 +45,13 @@ how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 | [ActionBlock](ActionBlock.md) | 22 |
 | [DungeonCalc](DungeonCalc.md) | 21 |
 | [RunCodeOfType](RunCodeOfType.md) | 20 |
+| [Stuff2](Stuff2.md) | 19 |
+| [Gallery](Gallery.md) | 19 |
 | [RunCodeOfTypeXforThingY](RunCodeOfTypeXforThingY.md) | 18 |
-| [Stuff2](Stuff2.md) | 18 |
 | [CookingR](CookingR.md) | 17 |
 | [WorshipStuff](WorshipStuff.md) | 16 |
 | [TrappingStuffs](TrappingStuffs.md) | 16 |
 | [RiftStuff](RiftStuff.md) | 16 |
-| [Gallery](Gallery.md) | 16 |
 | [TotalStats](TotalStats.md) | 15 |
 | [CauldronStats](CauldronStats.md) | 15 |
 | [Labb](Labb.md) | 15 |
@@ -206,4 +206,4 @@ how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 | [IsPointInPolygon](IsPointInPolygon.md) | 1 |
 | [RomanNumeralDisp](RomanNumeralDisp.md) | 1 |
 
-**1802 rules across 190 functions.**
+**1807 rules across 190 functions.**

@@ -937,6 +937,55 @@ export const initRiftSkillMasteryFacts = () => {
             "line": 6,
             "levelRequired": 1000,
             "bonus": new GameText("1.50X_ALL_AMBER_GAIN")
+        }),
+        new RiftSkillMasteryBase(133, <RiftSkillMasteryModel>{
+            "skill": 19,
+            "skillWord": undefined,
+            "line": 0,
+            "levelRequired": 150,
+            "bonus": new GameText("+10%_RESEARCH_EXP")
+        }),
+        new RiftSkillMasteryBase(134, <RiftSkillMasteryModel>{
+            "skill": 19,
+            "skillWord": undefined,
+            "line": 1,
+            "levelRequired": 200,
+            "bonus": new GameText("+1_MINIMUM_ROLL_FOR_OBSERVATIONS")
+        }),
+        new RiftSkillMasteryBase(135, <RiftSkillMasteryModel>{
+            "skill": 19,
+            "skillWord": undefined,
+            "line": 2,
+            "levelRequired": 300,
+            "bonus": new GameText("+1_RESEARCH_PTS")
+        }),
+        new RiftSkillMasteryBase(136, <RiftSkillMasteryModel>{
+            "skill": 19,
+            "skillWord": undefined,
+            "line": 3,
+            "levelRequired": 400,
+            "bonus": new GameText("+15%_RESEARCH_EXP")
+        }),
+        new RiftSkillMasteryBase(137, <RiftSkillMasteryModel>{
+            "skill": 19,
+            "skillWord": undefined,
+            "line": 4,
+            "levelRequired": 500,
+            "bonus": new GameText("+1_RESEARCH_PTS")
+        }),
+        new RiftSkillMasteryBase(138, <RiftSkillMasteryModel>{
+            "skill": 19,
+            "skillWord": undefined,
+            "line": 5,
+            "levelRequired": 750,
+            "bonus": new GameText("1.10X_RESEARCH_EXP")
+        }),
+        new RiftSkillMasteryBase(139, <RiftSkillMasteryModel>{
+            "skill": 19,
+            "skillWord": undefined,
+            "line": 6,
+            "levelRequired": 1000,
+            "bonus": new GameText("+1_MAX_ROLL_FOR_OBSERVATIONS")
         })    
 ]
 }

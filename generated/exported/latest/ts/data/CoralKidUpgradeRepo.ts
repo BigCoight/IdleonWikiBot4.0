@@ -20,7 +20,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 10,
@@ -41,7 +42,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 2,
@@ -62,7 +64,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 20,
                     "x2": 25,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "curve",
                 "per": undefined,
@@ -83,7 +86,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 1,
@@ -104,7 +108,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 2,
@@ -125,7 +130,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 100,
                     "x2": 40,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "curve",
                 "per": undefined,
@@ -146,7 +152,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 100,
@@ -167,7 +174,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 10,
@@ -188,7 +196,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 50,
@@ -209,7 +218,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 125,
                     "x2": 100,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "curve",
                 "per": undefined,
@@ -230,7 +240,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 5,
@@ -251,7 +262,8 @@ export const initCoralKidUpgradeRepo = () => {
                     "every": 0,
                     "x1": 0,
                     "x2": 0,
-                    "round": ""
+                    "round": "",
+                    "formula": ""
                 },
                 "kind": "linear",
                 "per": 1,

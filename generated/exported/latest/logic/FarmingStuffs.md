@@ -496,8 +496,10 @@ round(
 ### LandRankEXPmulti
 
 ```python
-1
+FarmingStuffs("PlotRankGain", 0, 0)
 ```
+
+**Uses:** `FarmingStuffs`  
 
 ### LandRankUpgBonusTOTAL
 

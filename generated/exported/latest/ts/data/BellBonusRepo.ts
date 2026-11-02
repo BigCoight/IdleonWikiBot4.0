@@ -16,7 +16,8 @@ export const initBellBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 0,
             "description": new GameText("+{%_BUCKET|FILL_RATE"),
@@ -30,7 +31,8 @@ export const initBellBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 1,
             "description": new GameText("+{%_ALL|VILLAGER_EXP"),
@@ -44,7 +46,8 @@ export const initBellBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "description": new GameText("+{%_HARP|NOTE_GAINS"),
@@ -58,7 +61,8 @@ export const initBellBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "description": new GameText("+{%_DAILY|LAMP_WISHES"),
@@ -72,7 +76,8 @@ export const initBellBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "description": new GameText("+{%_EXTRA|RUPIE_CHANCE"),
@@ -86,7 +91,8 @@ export const initBellBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "description": new GameText("+{%_DOUBLE|TORCH_CHANCE"),
@@ -100,7 +106,8 @@ export const initBellBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "description": new GameText("+{%_COINS|FROM_FOUNTAIN"),

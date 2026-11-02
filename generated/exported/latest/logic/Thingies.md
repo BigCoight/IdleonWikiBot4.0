@@ -1,6 +1,6 @@
 # Thingies
 
-74 rules, rewritten from the game bundle.
+75 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -46,6 +46,7 @@
 - [Have_ban_k](#have_ban_k)
 - [Have_ban_l](#have_ban_l)
 - [Have_ban_m](#have_ban_m)
+- [Have_ban_o](#have_ban_o)
 - [Have_bon_f](#have_bon_f)
 - [Have_bon_x](#have_bon_x)
 - [Have_bon_y](#have_bon_y)
@@ -673,6 +674,14 @@ if save.BundlesReceived.ban_l == 1 then 1 else 0
 
 ```python
 if save.BundlesReceived.ban_m == 1 then 1 else 0
+```
+
+**Reads:** `BundlesReceived`  
+
+### Have_ban_o
+
+```python
+if save.BundlesReceived.ban_o == 1 then 1 else 0
 ```
 
 **Reads:** `BundlesReceived`  

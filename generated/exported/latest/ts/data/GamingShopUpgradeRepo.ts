@@ -15,7 +15,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "import",
             "index": 0,
@@ -41,7 +42,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "import",
             "index": 2,
@@ -58,7 +60,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "import",
             "index": 3,
@@ -75,7 +78,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "import",
             "index": 4,
@@ -101,7 +105,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "import",
             "index": 6,
@@ -118,7 +123,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "import",
             "index": 7,
@@ -135,7 +141,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "import",
             "index": 8,
@@ -152,7 +159,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "acorn",
             "index": 0,
@@ -169,7 +177,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "rat",
             "index": 0,
@@ -195,7 +204,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "rat",
             "index": 1,
@@ -221,7 +231,8 @@ export const initGamingShopUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "shop": "rat",
             "index": 2,

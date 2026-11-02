@@ -5343,6 +5343,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 55,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentCape23", <ItemDetailModel>{
+            "internalName": "EquipmentCape23",
+            "displayName": new GameText("Lovely_Balloon"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aCape,
+            "ID": 24,
+            "Type": "Cape",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("StampA1", <ItemDetailModel>{
             "internalName": "StampA1",
             "displayName": new GameText("Sword_Stamp"),

@@ -16,7 +16,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sushi_Slot"),
             "maxLevel": 50,
@@ -35,7 +36,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fuel_Capacity_I"),
             "maxLevel": 9999,
@@ -54,7 +56,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fuel_Capacity_II"),
             "maxLevel": 9999,
@@ -70,7 +73,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(3, <SushiStationUpgradeModel>{
@@ -81,7 +85,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fuel_Capacity_III"),
             "maxLevel": 9999,
@@ -97,7 +102,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(4, <SushiStationUpgradeModel>{
@@ -108,7 +114,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fuel_Capacity_IV"),
             "maxLevel": 9999,
@@ -124,7 +131,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(5, <SushiStationUpgradeModel>{
@@ -135,7 +143,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fuel_Capacity_V"),
             "maxLevel": 9999,
@@ -151,7 +160,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(6, <SushiStationUpgradeModel>{
@@ -162,7 +172,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Superior_Sushi_Skillz"),
             "maxLevel": 45,
@@ -178,7 +189,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(7, <SushiStationUpgradeModel>{
@@ -189,7 +201,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Quality_Freshness"),
             "maxLevel": 25,
@@ -208,7 +221,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fastburn_Fuel_I"),
             "maxLevel": 9999,
@@ -227,7 +241,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fastburn_Fuel_II"),
             "maxLevel": 9999,
@@ -243,7 +258,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(10, <SushiStationUpgradeModel>{
@@ -254,7 +270,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fastburn_Fuel_III"),
             "maxLevel": 9999,
@@ -270,7 +287,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(11, <SushiStationUpgradeModel>{
@@ -281,7 +299,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fastburn_Fuel_IV"),
             "maxLevel": 9999,
@@ -297,7 +316,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(12, <SushiStationUpgradeModel>{
@@ -308,7 +328,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fastburn_Fuel_V"),
             "maxLevel": 9999,
@@ -324,7 +345,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(13, <SushiStationUpgradeModel>{
@@ -335,7 +357,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Seared_Knowledge"),
             "maxLevel": 1,
@@ -354,7 +377,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Hot_Slot"),
             "maxLevel": 20,
@@ -370,7 +394,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(15, <SushiStationUpgradeModel>{
@@ -381,7 +406,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Cold_Slot"),
             "maxLevel": 8,
@@ -397,7 +423,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(16, <SushiStationUpgradeModel>{
@@ -408,7 +435,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Milktoast_Slot"),
             "maxLevel": 12,
@@ -424,7 +452,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(17, <SushiStationUpgradeModel>{
@@ -435,7 +464,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Salt_Shaker"),
             "maxLevel": 1,
@@ -454,7 +484,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pepper_Shaker"),
             "maxLevel": 1,
@@ -473,7 +504,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Saffron_Shaker"),
             "maxLevel": 1,
@@ -492,7 +524,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Shake_N'_Bake"),
             "maxLevel": 10,
@@ -511,7 +544,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bottomless_Shakers"),
             "maxLevel": 20,
@@ -530,7 +564,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sasaphrax_Saffron"),
             "maxLevel": 23,
@@ -546,7 +581,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(23, <SushiStationUpgradeModel>{
@@ -557,7 +593,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Charcoal_Fireplace"),
             "maxLevel": 15,
@@ -576,7 +613,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Copper_Firelighter"),
             "maxLevel": 1,
@@ -595,7 +633,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Potassium_Firelighter"),
             "maxLevel": 1,
@@ -614,7 +653,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Lithium_Firelighter"),
             "maxLevel": 1,
@@ -630,7 +670,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(27, <SushiStationUpgradeModel>{
@@ -641,7 +682,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Barium_Firelighter"),
             "maxLevel": 1,
@@ -657,7 +699,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(28, <SushiStationUpgradeModel>{
@@ -668,7 +711,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Overtuned_Fuel"),
             "maxLevel": 1,
@@ -687,7 +731,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Heat_of_the_East_Wind"),
             "maxLevel": 1,
@@ -706,7 +751,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Customer_Surcharge_I"),
             "maxLevel": 9999,
@@ -725,7 +771,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Customer_Surcharge_II"),
             "maxLevel": 9999,
@@ -744,7 +791,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Customer_Surcharge_III"),
             "maxLevel": 9999,
@@ -763,7 +811,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Customer_Surcharge_IV"),
             "maxLevel": 9999,
@@ -782,7 +831,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Customer_Surcharge_V"),
             "maxLevel": 9999,
@@ -801,7 +851,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Quickpay_Fee"),
             "maxLevel": 120,
@@ -820,7 +871,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wholesale_Pricing"),
             "maxLevel": 9999,
@@ -836,7 +888,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(37, <SushiStationUpgradeModel>{
@@ -847,7 +900,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("2nd_Degree_Searing"),
             "maxLevel": 9999,
@@ -863,7 +917,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new SushiStationUpgradeBase(38, <SushiStationUpgradeModel>{
@@ -874,7 +929,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("3rd_Degree_Searing"),
             "maxLevel": 9999,
@@ -893,7 +949,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Combo_Meter"),
             "maxLevel": 1,
@@ -912,7 +969,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("No_Tax_on_Tips"),
             "maxLevel": 9999,
@@ -931,7 +989,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Hourly_Wage_Meter"),
             "maxLevel": 9999,
@@ -950,7 +1009,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Movement_Mittens"),
             "maxLevel": 1,
@@ -969,7 +1029,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sushi_Tier_Vision"),
             "maxLevel": 9999,
@@ -988,7 +1049,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Sushi_Service_Bonuses"),
             "maxLevel": 1,
@@ -1007,7 +1069,8 @@ export const initSushiStationUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Rift_Guy's_Upgrade"),
             "maxLevel": 0,

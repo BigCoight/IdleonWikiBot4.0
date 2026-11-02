@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
   "items": 624,
   "uses": 1801
@@ -9647,7 +9647,7 @@
    "item": "Quest12",
    "ordering": 1,
    "kind": "Quest",
-   "key": "Dog Bone (NPC): Why he Die???",
+   "key": "Dog Bone: Why he Die???",
    "repository": "NpcRepo",
    "quantity": 3
   },
@@ -9751,7 +9751,7 @@
    "item": "Quest17",
    "ordering": 7,
    "kind": "Quest",
-   "key": "Dog Bone (NPC): Bow Wow going Dow..n!",
+   "key": "Dog Bone: Bow Wow going Dow..n!",
    "repository": "NpcRepo",
    "quantity": 25
   },

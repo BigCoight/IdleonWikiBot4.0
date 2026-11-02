@@ -2,93 +2,210 @@
   "1": {"row": 1, "curve": null, "shows": "the station's fuel cap", "doubledBy": null},
   "2": {
     "row": 2,
-    "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "3": {
     "row": 3,
-    "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "4": {
     "row": 4,
-    "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "5": {
     "row": 5,
-    "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "6": {
     "row": 6,
-    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shows": null,
     "doubledBy": "Sushi Station Upgrade Doublers"
   },
   "8": {"row": 8, "curve": null, "shows": "the station's fuel made an hour", "doubledBy": null},
   "9": {
     "row": 9,
-    "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "10": {
     "row": 10,
-    "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "11": {
     "row": 11,
-    "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "12": {
     "row": 12,
-    "curve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "14": {
     "row": 14,
-    "curve": {"kind": "constant", "per": 0, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 1.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "15": {
     "row": 15,
-    "curve": {"kind": "constant", "per": 0, "base": 0.2, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 0.2,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "16": {
     "row": 16,
-    "curve": {"kind": "constant", "per": 0, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "22": {
     "row": 22,
-    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shows": null,
     "doubledBy": "Sushi Station Upgrade Doublers"
   },
   "25": {"row": 25, "curve": null, "shows": "the station's own count", "doubledBy": null},
   "26": {
     "row": 26,
-    "curve": {"kind": "constant", "per": 0, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 2,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
   "27": {
     "row": 27,
-    "curve": {"kind": "constant", "per": 0, "base": 2.5, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 2.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": null
   },
@@ -96,13 +213,22 @@
   "29": {"row": 29, "curve": null, "shows": "how many sushi the station has found", "doubledBy": null},
   "36": {
     "row": 36,
-    "curve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "doubledBy": "Sushi Station Upgrade Doublers"
   },
   "37": {
     "row": 37,
-    "curve": {"kind": "add", "per": 0.1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {"kind": "add", "per": 0.1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shows": null,
     "doubledBy": "Sushi Station Upgrade Doublers"
   }

@@ -79,7 +79,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -95,7 +96,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -111,7 +113,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -127,7 +130,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -143,7 +147,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -159,7 +164,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -175,7 +181,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -191,7 +198,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -207,7 +215,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -223,7 +232,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 250,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 0,
                     "monumentName": new GameText("Bravery"),
@@ -303,7 +313,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -319,7 +330,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -335,7 +347,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 500,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -351,7 +364,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -367,7 +381,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -383,7 +398,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -399,7 +415,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -415,7 +432,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 300,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -431,7 +449,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -447,7 +466,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 250,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 1,
                     "monumentName": new GameText("Justice"),
@@ -527,7 +547,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -543,7 +564,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -559,7 +581,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -575,7 +598,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -591,7 +615,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -607,7 +632,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 0,
                         "x2": 0,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -623,7 +649,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 100,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -639,7 +666,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 35,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -655,7 +683,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 50,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),
@@ -671,7 +700,8 @@ export const initMonumentRepo = () => {
                         "every": 0,
                         "x1": 250,
                         "x2": 250,
-                        "round": ""
+                        "round": "",
+                        "formula": ""
                     },
                     "monument": 2,
                     "monumentName": new GameText("Wisdom"),

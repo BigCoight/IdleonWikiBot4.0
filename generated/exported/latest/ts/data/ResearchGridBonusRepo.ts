@@ -16,7 +16,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 0,
             "name": new GameText("Name"),
@@ -34,7 +35,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 1,
             "name": new GameText("Name"),
@@ -52,7 +54,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 2,
             "name": new GameText("Name"),
@@ -70,7 +73,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 3,
             "name": new GameText("Name"),
@@ -88,7 +92,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 4,
             "name": new GameText("Name"),
@@ -106,7 +111,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 5,
             "name": new GameText("Name"),
@@ -124,7 +130,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 6,
             "name": new GameText("Name"),
@@ -142,7 +149,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 7,
             "name": new GameText("Name"),
@@ -160,7 +168,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 8,
             "name": new GameText("Name"),
@@ -178,7 +187,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 9,
             "name": new GameText("Name"),
@@ -196,7 +206,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 10,
             "name": new GameText("Name"),
@@ -214,7 +225,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 11,
             "name": new GameText("Name"),
@@ -232,7 +244,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 12,
             "name": new GameText("Name"),
@@ -250,7 +263,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 13,
             "name": new GameText("Name"),
@@ -268,7 +282,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 14,
             "name": new GameText("Name"),
@@ -286,7 +301,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 15,
             "name": new GameText("Name"),
@@ -304,7 +320,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 16,
             "name": new GameText("Name"),
@@ -322,7 +339,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 17,
             "name": new GameText("Name"),
@@ -340,7 +358,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 18,
             "name": new GameText("Name"),
@@ -358,7 +377,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 19,
             "name": new GameText("Name"),
@@ -376,7 +396,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 20,
             "name": new GameText("Name"),
@@ -394,7 +415,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 21,
             "name": new GameText("Name"),
@@ -412,7 +434,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 22,
             "name": new GameText("Name"),
@@ -430,7 +453,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 23,
             "name": new GameText("Name"),
@@ -448,7 +472,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 24,
             "name": new GameText("Name"),
@@ -466,7 +491,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 25,
             "name": new GameText("Name"),
@@ -484,7 +510,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 26,
             "name": new GameText("Name"),
@@ -502,7 +529,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 27,
             "name": new GameText("Name"),
@@ -520,7 +548,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 28,
             "name": new GameText("Name"),
@@ -538,7 +567,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 29,
             "name": new GameText("Name"),
@@ -556,7 +586,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 30,
             "name": new GameText("Name"),
@@ -574,7 +605,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 31,
             "name": new GameText("Smart_Eye"),
@@ -592,7 +624,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 32,
             "name": new GameText("Name"),
@@ -610,7 +643,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 33,
             "name": new GameText("Name"),
@@ -628,7 +662,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 34,
             "name": new GameText("Name"),
@@ -646,7 +681,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 35,
             "name": new GameText("Name"),
@@ -664,7 +700,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 36,
             "name": new GameText("Name"),
@@ -682,7 +719,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 37,
             "name": new GameText("Name"),
@@ -700,7 +738,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 38,
             "name": new GameText("Name"),
@@ -718,7 +757,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 39,
             "name": new GameText("Name"),
@@ -736,7 +776,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 40,
             "name": new GameText("Name"),
@@ -754,7 +795,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 41,
             "name": new GameText("Name"),
@@ -772,7 +814,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 42,
             "name": new GameText("Name"),
@@ -790,7 +833,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 43,
             "name": new GameText("Name"),
@@ -808,7 +852,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 44,
             "name": new GameText("Name"),
@@ -826,7 +871,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 45,
             "name": new GameText("Name"),
@@ -844,7 +890,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 46,
             "name": new GameText("Name"),
@@ -862,7 +909,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 47,
             "name": new GameText("Sticker-it_To_Em!"),
@@ -880,7 +928,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 48,
             "name": new GameText("Materials_Science"),
@@ -898,7 +947,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 49,
             "name": new GameText("Polymer_Refinery"),
@@ -916,7 +966,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 50,
             "name": new GameText("Pts_Every_Ten"),
@@ -934,7 +985,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 51,
             "name": new GameText("Sharp_Eye"),
@@ -952,7 +1004,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 52,
             "name": new GameText("Holding_Onto_You"),
@@ -970,7 +1023,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 53,
             "name": new GameText("Name"),
@@ -988,7 +1042,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 54,
             "name": new GameText("Name"),
@@ -1006,7 +1061,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 55,
             "name": new GameText("Name"),
@@ -1024,7 +1080,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 56,
             "name": new GameText("Name"),
@@ -1042,7 +1099,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 57,
             "name": new GameText("Name"),
@@ -1060,7 +1118,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 58,
             "name": new GameText("Name"),
@@ -1078,7 +1137,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 59,
             "name": new GameText("Name"),
@@ -1096,7 +1156,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 60,
             "name": new GameText("Name"),
@@ -1114,7 +1175,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 61,
             "name": new GameText("Name"),
@@ -1132,7 +1194,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 62,
             "name": new GameText("Name"),
@@ -1150,7 +1213,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 63,
             "name": new GameText("Name"),
@@ -1168,7 +1232,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 64,
             "name": new GameText("Name"),
@@ -1186,7 +1251,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 65,
             "name": new GameText("Name"),
@@ -1204,7 +1270,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 66,
             "name": new GameText("Name"),
@@ -1222,7 +1289,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 67,
             "name": new GameText("Stickery_Crowns"),
@@ -1240,7 +1308,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 68,
             "name": new GameText("Boony_Crowns"),
@@ -1258,7 +1327,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 69,
             "name": new GameText("Adequate_Sized,_Actually"),
@@ -1276,7 +1346,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 70,
             "name": new GameText("Takin'_Notes"),
@@ -1294,7 +1365,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 71,
             "name": new GameText("Powered_Down_Research"),
@@ -1312,7 +1384,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 72,
             "name": new GameText("Kaleidoscope"),
@@ -1330,7 +1403,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 73,
             "name": new GameText("Name"),
@@ -1348,7 +1422,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 74,
             "name": new GameText("Name"),
@@ -1366,7 +1441,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 75,
             "name": new GameText("Name"),
@@ -1384,7 +1460,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 76,
             "name": new GameText("Name"),
@@ -1402,7 +1479,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 77,
             "name": new GameText("Name"),
@@ -1420,7 +1498,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 78,
             "name": new GameText("Name"),
@@ -1438,7 +1517,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 79,
             "name": new GameText("Name"),
@@ -1456,7 +1536,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 80,
             "name": new GameText("Name"),
@@ -1474,7 +1555,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 81,
             "name": new GameText("Name"),
@@ -1492,7 +1574,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 82,
             "name": new GameText("Name"),
@@ -1510,7 +1593,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 83,
             "name": new GameText("Name"),
@@ -1528,7 +1612,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 84,
             "name": new GameText("Name"),
@@ -1546,7 +1631,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 85,
             "name": new GameText("Name"),
@@ -1564,7 +1650,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 86,
             "name": new GameText("Equinox_Nightmares"),
@@ -1582,7 +1669,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 87,
             "name": new GameText("Gaming_Zuperbits"),
@@ -1600,7 +1688,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 88,
             "name": new GameText("Sticker_Depot"),
@@ -1618,7 +1707,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 89,
             "name": new GameText("Tiny_Cogs"),
@@ -1636,7 +1726,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 90,
             "name": new GameText("Observationalistic"),
@@ -1654,7 +1745,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 91,
             "name": new GameText("Optical_Monocle"),
@@ -1672,7 +1764,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 92,
             "name": new GameText("Oracular_Spectacular"),
@@ -1690,7 +1783,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 93,
             "name": new GameText("Game_Design_101"),
@@ -1708,7 +1802,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 94,
             "name": new GameText("Game_Design_102"),
@@ -1726,7 +1821,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 95,
             "name": new GameText("Name"),
@@ -1744,7 +1840,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 96,
             "name": new GameText("Name"),
@@ -1762,7 +1859,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 97,
             "name": new GameText("Name"),
@@ -1780,7 +1878,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 98,
             "name": new GameText("Name"),
@@ -1798,7 +1897,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 99,
             "name": new GameText("Name"),
@@ -1816,7 +1916,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 100,
             "name": new GameText("Name"),
@@ -1834,7 +1935,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 101,
             "name": new GameText("Name"),
@@ -1852,7 +1954,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 102,
             "name": new GameText("Name"),
@@ -1870,7 +1973,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 103,
             "name": new GameText("Name"),
@@ -1888,7 +1992,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 104,
             "name": new GameText("Name"),
@@ -1906,7 +2011,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 105,
             "name": new GameText("Revival_of_the_Undead_Battalion"),
@@ -1924,7 +2030,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 106,
             "name": new GameText("The_Maw"),
@@ -1942,7 +2049,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 107,
             "name": new GameText("Palettable_Crowns"),
@@ -1960,7 +2068,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 108,
             "name": new GameText("Rat_King_of_Olde"),
@@ -1978,7 +2087,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 109,
             "name": new GameText("Transcendent_Artifacts"),
@@ -1996,7 +2106,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 110,
             "name": new GameText("All_Night_Studying"),
@@ -2014,7 +2125,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 111,
             "name": new GameText("Research_AFK_Gains"),
@@ -2032,7 +2144,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 112,
             "name": new GameText("See_'Em_All"),
@@ -2050,7 +2163,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 113,
             "name": new GameText("Name"),
@@ -2068,7 +2182,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 114,
             "name": new GameText("Name"),
@@ -2086,7 +2201,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 115,
             "name": new GameText("Name"),
@@ -2104,7 +2220,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 116,
             "name": new GameText("Name"),
@@ -2122,7 +2239,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 117,
             "name": new GameText("Name"),
@@ -2140,7 +2258,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 118,
             "name": new GameText("Name"),
@@ -2158,7 +2277,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 119,
             "name": new GameText("Name"),
@@ -2176,7 +2296,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 120,
             "name": new GameText("Name"),
@@ -2194,7 +2315,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 121,
             "name": new GameText("Name"),
@@ -2212,7 +2334,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 122,
             "name": new GameText("Name"),
@@ -2230,7 +2353,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 123,
             "name": new GameText("Name"),
@@ -2248,7 +2372,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 124,
             "name": new GameText("Name"),
@@ -2266,7 +2391,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 125,
             "name": new GameText("Better_Button"),
@@ -2284,7 +2410,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 126,
             "name": new GameText("Insta_Skips"),
@@ -2302,7 +2429,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 127,
             "name": new GameText("Eclectoplasmaticism"),
@@ -2320,7 +2448,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 128,
             "name": new GameText("Eclectic_Sigils"),
@@ -2338,7 +2467,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 129,
             "name": new GameText("Mr_Minehead_Linguistics"),
@@ -2356,7 +2486,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 130,
             "name": new GameText("Legendary_Yellow_Fever"),
@@ -2374,7 +2505,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 131,
             "name": new GameText("Legendary_Red_Fever"),
@@ -2392,7 +2524,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 132,
             "name": new GameText("Legendary_Brown_Fever"),
@@ -2410,7 +2543,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 133,
             "name": new GameText("Name"),
@@ -2428,7 +2562,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 134,
             "name": new GameText("Name"),
@@ -2446,7 +2581,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 135,
             "name": new GameText("Name"),
@@ -2464,7 +2600,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 136,
             "name": new GameText("Name"),
@@ -2482,7 +2619,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 137,
             "name": new GameText("Name"),
@@ -2500,7 +2638,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 138,
             "name": new GameText("Name"),
@@ -2518,7 +2657,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 139,
             "name": new GameText("Name"),
@@ -2536,7 +2676,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 140,
             "name": new GameText("Name"),
@@ -2554,7 +2695,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 141,
             "name": new GameText("Name"),
@@ -2572,7 +2714,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 142,
             "name": new GameText("Name"),
@@ -2590,7 +2733,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 143,
             "name": new GameText("Name"),
@@ -2608,7 +2752,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 144,
             "name": new GameText("Name"),
@@ -2626,7 +2771,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 145,
             "name": new GameText("Name"),
@@ -2644,7 +2790,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 146,
             "name": new GameText("Risky_Strategy"),
@@ -2662,7 +2809,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 147,
             "name": new GameText("Depth_Charge_Rematch!"),
@@ -2680,7 +2828,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 148,
             "name": new GameText("More_of_that_Minehead_Money_Pls"),
@@ -2698,7 +2847,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 149,
             "name": new GameText("Glimbo_Linguistics"),
@@ -2716,7 +2866,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 150,
             "name": new GameText("Masterclass_Research"),
@@ -2734,7 +2885,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 151,
             "name": new GameText("Spelunking_Research"),
@@ -2752,7 +2904,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 152,
             "name": new GameText("Legendary_Green_Fever"),
@@ -2770,7 +2923,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 153,
             "name": new GameText("Name"),
@@ -2788,7 +2942,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 154,
             "name": new GameText("Name"),
@@ -2806,7 +2961,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 155,
             "name": new GameText("Name"),
@@ -2824,7 +2980,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 156,
             "name": new GameText("Name"),
@@ -2842,7 +2999,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 157,
             "name": new GameText("Name"),
@@ -2860,7 +3018,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 158,
             "name": new GameText("Name"),
@@ -2878,7 +3037,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 159,
             "name": new GameText("Name"),
@@ -2896,7 +3056,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 160,
             "name": new GameText("Name"),
@@ -2914,7 +3075,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 161,
             "name": new GameText("Name"),
@@ -2932,7 +3094,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 162,
             "name": new GameText("Name"),
@@ -2950,7 +3113,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 163,
             "name": new GameText("Name"),
@@ -2968,7 +3132,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 164,
             "name": new GameText("Menagerie_Missionary"),
@@ -2986,7 +3151,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 165,
             "name": new GameText("Lil'_Baby_Menagerie"),
@@ -3004,7 +3170,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 166,
             "name": new GameText("Minehead_Copium"),
@@ -3022,7 +3189,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 167,
             "name": new GameText("Minehead_Damagio"),
@@ -3040,7 +3208,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 168,
             "name": new GameText("Glimbo_Insider_Trading_Secrets"),
@@ -3058,7 +3227,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 169,
             "name": new GameText("Glimbo_BOGO_Offer"),
@@ -3076,7 +3246,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 170,
             "name": new GameText("All_Quick_All_Done"),
@@ -3094,7 +3265,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 171,
             "name": new GameText("Day_'N'_Nite"),
@@ -3112,7 +3284,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 172,
             "name": new GameText("Well_Dressed"),
@@ -3130,7 +3303,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 173,
             "name": new GameText("Divine_Design"),
@@ -3148,7 +3322,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 174,
             "name": new GameText("Name"),
@@ -3166,7 +3341,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 175,
             "name": new GameText("Name"),
@@ -3184,7 +3360,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 176,
             "name": new GameText("Name"),
@@ -3202,7 +3379,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 177,
             "name": new GameText("Name"),
@@ -3220,7 +3398,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 178,
             "name": new GameText("Name"),
@@ -3238,7 +3417,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 179,
             "name": new GameText("Name"),
@@ -3256,7 +3436,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 180,
             "name": new GameText("Name"),
@@ -3274,7 +3455,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 181,
             "name": new GameText("Name"),
@@ -3292,7 +3474,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 182,
             "name": new GameText("Name"),
@@ -3310,7 +3493,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 183,
             "name": new GameText("Name"),
@@ -3328,7 +3512,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 184,
             "name": new GameText("Name"),
@@ -3346,7 +3531,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 185,
             "name": new GameText("Cellular_Warfare"),
@@ -3364,7 +3550,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 186,
             "name": new GameText("Daily_Operating_Procedure"),
@@ -3382,7 +3569,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 187,
             "name": new GameText("Jelly_Operator_Linguistics"),
@@ -3400,7 +3588,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 188,
             "name": new GameText("Shakin'_It"),
@@ -3418,7 +3607,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 189,
             "name": new GameText("Sushi_Station_Linguistics"),
@@ -3436,7 +3626,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 190,
             "name": new GameText("Masterius_Cookerius"),
@@ -3454,7 +3645,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 191,
             "name": new GameText("Royal_Rewards"),
@@ -3472,7 +3664,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 192,
             "name": new GameText("Name"),
@@ -3490,7 +3683,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 193,
             "name": new GameText("Name"),
@@ -3508,7 +3702,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 194,
             "name": new GameText("Name"),
@@ -3526,7 +3721,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 195,
             "name": new GameText("Name"),
@@ -3544,7 +3740,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 196,
             "name": new GameText("Name"),
@@ -3562,7 +3759,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 197,
             "name": new GameText("Name"),
@@ -3580,7 +3778,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 198,
             "name": new GameText("Name"),
@@ -3598,7 +3797,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 199,
             "name": new GameText("Name"),
@@ -3616,7 +3816,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 200,
             "name": new GameText("Name"),
@@ -3634,7 +3835,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 201,
             "name": new GameText("Name"),
@@ -3652,7 +3854,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 202,
             "name": new GameText("Name"),
@@ -3670,7 +3873,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 203,
             "name": new GameText("Name"),
@@ -3688,7 +3892,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 204,
             "name": new GameText("Name"),
@@ -3706,7 +3911,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 205,
             "name": new GameText("Name"),
@@ -3724,7 +3930,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 206,
             "name": new GameText("Name"),
@@ -3742,7 +3949,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 207,
             "name": new GameText("Name"),
@@ -3760,7 +3968,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 208,
             "name": new GameText("Name"),
@@ -3778,7 +3987,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 209,
             "name": new GameText("Name"),
@@ -3796,7 +4006,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 210,
             "name": new GameText("Name"),
@@ -3814,7 +4025,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 211,
             "name": new GameText("Name"),
@@ -3832,7 +4044,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 212,
             "name": new GameText("Name"),
@@ -3850,7 +4063,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 213,
             "name": new GameText("Name"),
@@ -3868,7 +4082,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 214,
             "name": new GameText("Name"),
@@ -3886,7 +4101,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 215,
             "name": new GameText("Name"),
@@ -3904,7 +4120,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 216,
             "name": new GameText("Name"),
@@ -3922,7 +4139,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 217,
             "name": new GameText("Name"),
@@ -3940,7 +4158,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 218,
             "name": new GameText("Name"),
@@ -3958,7 +4177,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 219,
             "name": new GameText("Name"),
@@ -3976,7 +4196,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 220,
             "name": new GameText("Name"),
@@ -3994,7 +4215,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 221,
             "name": new GameText("Name"),
@@ -4012,7 +4234,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 222,
             "name": new GameText("Name"),
@@ -4030,7 +4253,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 223,
             "name": new GameText("Name"),
@@ -4048,7 +4272,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 224,
             "name": new GameText("Name"),
@@ -4066,7 +4291,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 225,
             "name": new GameText("Name"),
@@ -4084,7 +4310,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 226,
             "name": new GameText("Name"),
@@ -4102,7 +4329,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 227,
             "name": new GameText("Name"),
@@ -4120,7 +4348,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 228,
             "name": new GameText("Name"),
@@ -4138,7 +4367,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 229,
             "name": new GameText("Name"),
@@ -4156,7 +4386,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 230,
             "name": new GameText("Name"),
@@ -4174,7 +4405,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 231,
             "name": new GameText("Name"),
@@ -4192,7 +4424,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 232,
             "name": new GameText("Name"),
@@ -4210,7 +4443,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 233,
             "name": new GameText("Name"),
@@ -4228,7 +4462,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 234,
             "name": new GameText("Name"),
@@ -4246,7 +4481,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 235,
             "name": new GameText("Name"),
@@ -4264,7 +4500,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 236,
             "name": new GameText("Name"),
@@ -4282,7 +4519,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 237,
             "name": new GameText("Name"),
@@ -4300,7 +4538,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 238,
             "name": new GameText("Name"),
@@ -4318,7 +4557,8 @@ export const initResearchGridBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "square": 239,
             "name": new GameText("Name"),

@@ -1,0 +1,10 @@
+[
+  {
+    "fact": "cavern_rules",
+    "rule": "WellOpal_cost",
+    "arguments": [],
+    "slotAttribute": "Holes",
+    "slotPath": [11, 9],
+    "shown": "round"
+  }
+]

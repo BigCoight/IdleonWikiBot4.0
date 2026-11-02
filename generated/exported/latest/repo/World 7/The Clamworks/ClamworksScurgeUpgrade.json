@@ -28,7 +28,16 @@
     "bonusPerLevel": 200,
     "cost": 1,
     "levelRequired": 10,
-    "curve": {"kind": "power", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "power",
+      "per": 100,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "formula": null
   },
@@ -39,7 +48,16 @@
     "bonusPerLevel": 25,
     "cost": 1,
     "levelRequired": 25,
-    "curve": {"kind": "cheaper", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "curve": {
+      "kind": "cheaper",
+      "per": 25,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "formula": null
   },
@@ -72,7 +90,16 @@
     "bonusPerLevel": 1,
     "cost": 1,
     "levelRequired": 250,
-    "curve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 75, "x2": 25, "round": ""},
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 75,
+      "x2": 25,
+      "round": "",
+      "formula": ""
+    },
     "shows": null,
     "formula": null
   },

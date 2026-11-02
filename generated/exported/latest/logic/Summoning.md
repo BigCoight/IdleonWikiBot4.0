@@ -106,7 +106,7 @@ else:
 ### AllMasterclassDropz
 
 ```python
-(1 + RandomEvent("KillroyBonuses", 4, 0) / 100)
+max(1, RandomEvent("KillroyBonuses", 4, 0))
     * (1 + Spelunk("ShopUpgBonus", 49, 0) / 100)
     * (1 + cache.DNSM.AlchVials["7masta"] / 100)
     * (1 + Minehead("Button_Bonuses", 4, 0) / 100)
@@ -1714,7 +1714,7 @@ else:
 **Inputs:** `t`
 
 ```python
-if str(t) in CustomLists.Research[63] then 25
+if str(t) in CustomLists.Research[63 = VaultUpgMaxLV_most] then 25
     * Summoning("EventShopOwned", 65, 0) else 0
 ```
 

@@ -213,10 +213,9 @@
   {"map": 323, "monster": "w7b8", "how": "scene"},
   {"map": 324, "monster": "w7b10", "how": "scene"},
   {"map": 324, "monster": "w7b8", "how": "scene"},
-  {"map": 216, "monster": "Pet5", "how": "drop"},
   {"map": 151, "monster": "mini4a", "how": "drop"},
   {"map": 52, "monster": "babaHour", "how": "drop"},
   {"map": 105, "monster": "mini3a", "how": "drop"},
-  {"map": 72, "monster": "moonman", "how": "drop"},
+  {"map": 216, "monster": "caveA", "how": "drop"},
   {"map": 16, "monster": "frogBIG", "how": "drop"}
 ]

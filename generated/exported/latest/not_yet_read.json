@@ -1,9 +1,11 @@
 {
- "label": "1.24",
- "previous": "1.23b",
+ "label": "1.25",
+ "previous": "1.24",
  "compared": [
   "sections",
-  "rules"
+  "columns",
+  "rules",
+  "handlers"
  ],
  "sections": [
   {
@@ -551,7 +553,7 @@
   },
   {
    "name": "GemPopupBundleMessages",
-   "rows": 62,
+   "rows": 63,
    "width": null,
    "handlers": [],
    "rules": [],
@@ -616,6 +618,14 @@
   {
    "name": "NumberOfWeaponsMAP",
    "rows": 6,
+   "width": null,
+   "handlers": [],
+   "rules": [],
+   "new": false
+  },
+  {
+   "name": "PetIDtoBundle",
+   "rows": 19,
    "width": null,
    "handlers": [],
    "rules": [],
@@ -906,51 +916,6 @@
    "new": false
   },
   {
-   "section": "CogMatrices",
-   "spelling": "CogMatrices[*][*][0]",
-   "depth": 2,
-   "index": 0,
-   "rows": 11,
-   "handlers": [
-    "ActorEvents_481._customEvent_WorkbenchStuff2",
-    "ActorEvents_481._event_2"
-   ],
-   "repositories": [
-    "ConstructionCogBoostAreaRepo"
-   ],
-   "new": false
-  },
-  {
-   "section": "CogMatrices",
-   "spelling": "CogMatrices[*][*][1]",
-   "depth": 2,
-   "index": 1,
-   "rows": 11,
-   "handlers": [
-    "ActorEvents_481._customEvent_WorkbenchStuff2",
-    "ActorEvents_481._event_2"
-   ],
-   "repositories": [
-    "ConstructionCogBoostAreaRepo"
-   ],
-   "new": false
-  },
-  {
-   "section": "PlayerCapacities",
-   "spelling": "PlayerCapacities[2]",
-   "depth": 0,
-   "index": 2,
-   "rows": 3,
-   "handlers": [
-    "ActorEvents_312._event_StorgInfoTALENT",
-    "ActorEvents_312.init"
-   ],
-   "repositories": [
-    "StorageOrderRepo"
-   ],
-   "new": false
-  },
-  {
    "section": "SummonUPG",
    "spelling": "SummonUPG[*][10]",
    "depth": 1,
@@ -961,8 +926,7 @@
     "ActorEvents_623._event_13"
    ],
    "repositories": [
-    "SummoningUpgradeRepo",
-    "TextMarkReadoutRepo"
+    "SummoningUpgradeRepo"
    ],
    "new": false
   },
@@ -991,150 +955,7 @@
     "ActorEvents_510.init"
    ],
    "repositories": [
-    "ArcadeBonusRepo",
-    "ArcadeLevelStepRepo"
-   ],
-   "new": false
-  },
-  {
-   "section": "CompanionSetsInfo",
-   "spelling": "CompanionSetsInfo[2]",
-   "depth": 0,
-   "index": 2,
-   "rows": 3,
-   "handlers": [
-    "ActorEvents_577._event_10"
-   ],
-   "repositories": [
-    "CompanionPoolRepo"
-   ],
-   "new": false
-  },
-  {
-   "section": "HolesInfo",
-   "spelling": "HolesInfo[2]",
-   "depth": 0,
-   "index": 2,
-   "rows": 77,
-   "handlers": [
-    "SceneEvents_135.init"
-   ],
-   "repositories": [
-    "BellBonusRepo",
-    "BellMethodRepo",
-    "BolaiaStudyRepo",
-    "BraveryEnemyRepo",
-    "BraveryLineRepo",
-    "CosmoUpgradeRepo",
-    "DenAmplifierRepo",
-    "FountainUpgradeRepo",
-    "GambitBonusRepo",
-    "HarpStringRepo",
-    "HoleBuildingRepo",
-    "HoleMeasurementRepo",
-    "HoleRulesRepo",
-    "JarCollectibleRepo",
-    "JarTypeRepo",
-    "JusticeCaseRepo",
-    "MonumentRewardRepo",
-    "MonumentUnlockRepo",
-    "WellSedimentRepo"
-   ],
-   "new": false
-  },
-  {
-   "section": "HolesInfo",
-   "spelling": "HolesInfo[3]",
-   "depth": 0,
-   "index": 3,
-   "rows": 77,
-   "handlers": [
-    "SceneEvents_135.init"
-   ],
-   "repositories": [
-    "BellBonusRepo",
-    "BellMethodRepo",
-    "BolaiaStudyRepo",
-    "BraveryEnemyRepo",
-    "BraveryLineRepo",
-    "CosmoUpgradeRepo",
-    "DenAmplifierRepo",
-    "FountainUpgradeRepo",
-    "GambitBonusRepo",
-    "HarpStringRepo",
-    "HoleBuildingRepo",
-    "HoleMeasurementRepo",
-    "HoleRulesRepo",
-    "JarCollectibleRepo",
-    "JarTypeRepo",
-    "JusticeCaseRepo",
-    "MonumentRewardRepo",
-    "MonumentUnlockRepo",
-    "WellSedimentRepo"
-   ],
-   "new": false
-  },
-  {
-   "section": "HolesInfo",
-   "spelling": "HolesInfo[49]",
-   "depth": 0,
-   "index": 49,
-   "rows": 77,
-   "handlers": [
-    "ActorEvents_670._event_Hole"
-   ],
-   "repositories": [
-    "BellBonusRepo",
-    "BellMethodRepo",
-    "BolaiaStudyRepo",
-    "BraveryEnemyRepo",
-    "BraveryLineRepo",
-    "CosmoUpgradeRepo",
-    "DenAmplifierRepo",
-    "FountainUpgradeRepo",
-    "GambitBonusRepo",
-    "HarpStringRepo",
-    "HoleBuildingRepo",
-    "HoleMeasurementRepo",
-    "HoleRulesRepo",
-    "JarCollectibleRepo",
-    "JarTypeRepo",
-    "JusticeCaseRepo",
-    "MonumentRewardRepo",
-    "MonumentUnlockRepo",
-    "WellSedimentRepo"
-   ],
-   "new": false
-  },
-  {
-   "section": "HolesInfo",
-   "spelling": "HolesInfo[4]",
-   "depth": 0,
-   "index": 4,
-   "rows": 77,
-   "handlers": [
-    "SceneEvents_135.init"
-   ],
-   "repositories": [
-    "BellBonusRepo",
-    "BellMethodRepo",
-    "BolaiaStudyRepo",
-    "BraveryEnemyRepo",
-    "BraveryLineRepo",
-    "CosmoUpgradeRepo",
-    "DenAmplifierRepo",
-    "FountainUpgradeRepo",
-    "GambitBonusRepo",
-    "HarpStringRepo",
-    "HoleBuildingRepo",
-    "HoleMeasurementRepo",
-    "HoleRulesRepo",
-    "JarCollectibleRepo",
-    "JarTypeRepo",
-    "JusticeCaseRepo",
-    "MonumentRewardRepo",
-    "MonumentUnlockRepo",
-    "WellSedimentRepo"
+    "ArcadeBonusRepo"
    ],
    "new": false
   },
@@ -1174,9 +995,7 @@
    "field": "blue_marker_from",
    "index": null,
    "rows": 58,
-   "sections": [
-    "MainQuests"
-   ],
+   "sections": [],
    "new": false
   },
   {
@@ -1191,6 +1010,28 @@
    "new": false
   },
   {
+   "repository": "BubbaUpgradeRepo",
+   "model": "BubbaUpgrade",
+   "field": "unread_column_5",
+   "index": null,
+   "rows": 28,
+   "sections": [
+    "BubbaUpg"
+   ],
+   "new": false
+  },
+  {
+   "repository": "BubbaUpgradeRepo",
+   "model": "BubbaUpgrade",
+   "field": "unread_column_6",
+   "index": null,
+   "rows": 28,
+   "sections": [
+    "BubbaUpg"
+   ],
+   "new": false
+  },
+  {
    "repository": "TrappingCritterRepo",
    "model": "TrappingCritter",
    "field": "unread_column_3",
@@ -1198,18 +1039,6 @@
    "rows": 11,
    "sections": [
     "TrappingInfo"
-   ],
-   "new": false
-  },
-  {
-   "repository": "BreedingInfiniteTerritoryRepo",
-   "model": "BreedingInfiniteTerritory",
-   "field": "unread_column_20",
-   "index": null,
-   "rows": 50,
-   "sections": [
-    "TerritoryINF",
-    "_customblocks"
    ],
    "new": false
   },
@@ -1386,28 +1215,6 @@
    "new": false
   },
   {
-   "repository": "BubbaUpgradeRepo",
-   "model": "BubbaUpgrade",
-   "field": "unread_column_5",
-   "index": null,
-   "rows": 28,
-   "sections": [
-    "BubbaUpg"
-   ],
-   "new": false
-  },
-  {
-   "repository": "BubbaUpgradeRepo",
-   "model": "BubbaUpgrade",
-   "field": "unread_column_6",
-   "index": null,
-   "rows": 28,
-   "sections": [
-    "BubbaUpg"
-   ],
-   "new": false
-  },
-  {
    "repository": "LegendTalentRepo",
    "model": "LegendTalent",
    "field": "unread_column_3",
@@ -1415,7 +1222,6 @@
    "rows": 50,
    "sections": [
     "LegendTalents",
-    "Spelunky",
     "_customblocks"
    ],
    "new": false
@@ -1531,30 +1337,10 @@
   {
    "kind": "chain",
    "literals": 18,
-   "sample": "0==t?2:1==t?4:2==t?7:3==t?13:4==t?20:5==t?10:6==t?40:7==t?70:8==t?125:1",
-   "rules": [
-    "Tower2Stats.BaseTowerCost"
-   ],
-   "handlers": [],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 18,
    "sample": "2e-4>this._DN4?6:.019>this._DN4?9:.085>this._DN4?7:.135>this._DN4?8:.13525>this._DN4?5:.15>this._DN4?4:.2>this._DN4?3:.29>this._DN4?2:.5>this._DN4?1:0",
    "rules": [],
    "handlers": [
     "ActorEvents_670._event_OwlEvent"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 16,
-   "sample": "0==i?this._DummyText=\"+5%_Trapping_EXP\":1==i?this._DummyText=\"+5%_Trapping_Efficiency\":2==i?this._DummyText=\"+15%_Shiny_Critter_Chance\":3==i?this._DummyText=\"+5...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_229._event_2"
    ],
    "new": false
   },
@@ -1589,26 +1375,6 @@
    "new": false
   },
   {
-   "kind": "packed",
-   "literals": 15,
-   "sample": "\"1 2 3 4 5 6 7 9 12 13 14 15 16 17 19\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_741._event_3"
-   ],
-   "new": false
-  },
-  {
-   "kind": "packed",
-   "literals": 15,
-   "sample": "\"34 35 36 37 38 39 40 41 42 46 47 48 49 50 51\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_741._event_Tournament"
-   ],
-   "new": false
-  },
-  {
    "kind": "chain",
    "literals": 14,
    "sample": ".999<this._DN4?\"New_Recipe_Chance:_Utmost_Certainty\":.899<this._DN4?\"New_Recipe_Chance:_Almost_Certain\":.699<this._DN4?\"New_Recipe_Chance:_Very_Likely\":.399<thi...",
@@ -1616,16 +1382,6 @@
    "handlers": [
     "ActorEvents_510._event_3"
    ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 14,
-   "sample": "150>c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.skillLvRanksDN)?a.engine.getGameAttribute(\"DNSM\").h.skillLvRanksDN2=0:200>c.asNumber(a.engine.getGameAttribut...",
-   "rules": [
-    "RiftStuff.skillLvRanks"
-   ],
-   "handlers": [],
    "new": false
   },
   {
@@ -1656,7 +1412,7 @@
    "handlers": [
     "ActorEvents_201._event_Mapoptions"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -1675,16 +1431,6 @@
    "rules": [],
    "handlers": [
     "ActorEvents_481._customEvent_WorkbenchStuff2"
-   ],
-   "new": false
-  },
-  {
-   "kind": "packed",
-   "literals": 14,
-   "sample": "\"11 12 14 15 16 19 21 22 23 24 26 30 31 33\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_741._event_Minehead"
    ],
    "new": false
   },
@@ -1721,16 +1467,6 @@
   {
    "kind": "chain",
    "literals": 12,
-   "sample": "0==this._GenINFO[2]?this._DummyText=\"i\":1==this._GenINFO[2]?this._DummyText=\"j\":2==this._GenINFO[2]?this._DummyText=\"k\":3==this._GenINFO[2]?this._DummyText=\"~\":...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_312._event_2"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 12,
    "sample": "1==this._GenINFO[43]?\"(^\":2==this._GenINFO[43]?\"(#\":3==this._GenINFO[43]?\"(\\\\\":4==this._GenINFO[43]?\"(|\":-1==this._GenINFO[43]?\"_____[\":5==this._GenINFO[43]?\"(`...",
    "rules": [],
    "handlers": [
@@ -1756,7 +1492,7 @@
    "handlers": [
     "ActorEvents_623._customEvent_FarmingStuff"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -1829,7 +1565,7 @@
    "handlers": [
     "ActorEvents_201._event_Mapoptions"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "chain",
@@ -1934,16 +1670,6 @@
   {
    "kind": "packed",
    "literals": 9,
-   "sample": "\"25 27 29 31 32 34 41 42 44\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_713._event_Spelunking"
-   ],
-   "new": false
-  },
-  {
-   "kind": "packed",
-   "literals": 9,
    "sample": "\"73 72 113 99 101 84 76 100 94\"",
    "rules": [],
    "handlers": [
@@ -1958,16 +1684,6 @@
    "rules": [],
    "handlers": [
     "ActorEvents_38._event_InventoryItem2"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 8,
-   "sample": "-1==this._GenINFO[76]?this._DummyText=\"LIQUIDS\":0==this._GenINFO[76]?this._DummyText=\"WATER_DROPS\":1==this._GenINFO[76]?this._DummyText=\"LIQUID_N}\":2==this._Gen...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_232._event_coinshopP2w"
    ],
    "new": false
   },
@@ -1994,6 +1710,16 @@
   {
    "kind": "chain",
    "literals": 8,
+   "sample": ".39>this._DummyNumber4?\"Timecandy1\":.4>this._DummyNumber4?\"Timecandy2\":.403>this._DummyNumber4?\"Timecandy3\":.4035>this._DummyNumber4?\"Timecandy4\":\"Timecandy5\"",
+   "rules": [],
+   "handlers": [
+    "ActorEvents_29._event_LevelUps"
+   ],
+   "new": false
+  },
+  {
+   "kind": "chain",
+   "literals": 8,
    "sample": "0==Math.floor(c.asNumber(this._GenINFO[73])/2)?this._DummyNumber2=414:1==Math.floor(c.asNumber(this._GenINFO[73])/2)?this._DummyNumber2=488:2==Math.floor(c.asNu...",
    "rules": [],
    "handlers": [
@@ -2014,20 +1740,10 @@
   {
    "kind": "chain",
    "literals": 8,
-   "sample": "0==e?25:1==e?30:2==e?29:3==e?5:0",
-   "rules": [
-    "totalcointypes.totalcointypes"
-   ],
-   "handlers": [],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 8,
-   "sample": "0==m._customBlock_Language()?this._DummyText=\"à\":1==m._customBlock_Language()?this._DummyText=\"è\":2==m._customBlock_Language()?this._DummyText=\"ï\":3==m._customB...",
+   "sample": "0==m._customBlock_Ninja(\"ActionDisp\",c.asNumber(this._GenINFO[74]),-1)?this._DT1=\"G\":3==m._customBlock_Ninja(\"ActionDisp\",c.asNumber(this._GenINFO[74]),-1)?this...",
    "rules": [],
    "handlers": [
-    "ActorEvents_481._event_DungHHandRift"
+    "ActorEvents_623._event_10"
    ],
    "new": false
   },
@@ -2038,16 +1754,6 @@
    "rules": [],
    "handlers": [
     "SceneEvents_115.init"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 8,
-   "sample": "0==this._GenINFO[72]?this._DummyText='\"':1==this._GenINFO[72]?this._DummyText=\"{\":2==this._GenINFO[72]?this._DummyText=\"/\":3==this._GenINFO[72]?this._DummyText=...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_481._event_DungHHandRift"
    ],
    "new": false
   },
@@ -2139,7 +1845,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2148,10 +1854,9 @@
    "rules": [],
    "handlers": [
     "ActorEvents_672._event_Click",
-    "ActorEvents_672._event_Drawing",
     "ActorEvents_672.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2161,7 +1866,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2212,7 +1917,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2232,7 +1937,7 @@
    "handlers": [
     "ActorEvents_672.init"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2265,16 +1970,6 @@
    "new": false
   },
   {
-   "kind": "packed",
-   "literals": 7,
-   "sample": "\"87 88 90 91 93 95 97\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_741._event_Jelly"
-   ],
-   "new": false
-  },
-  {
    "kind": "chain",
    "literals": 6,
    "sample": "\"Bug2\"==this._GenINFO[71]?\"Bug2\":\"FishSmall\"==this._GenINFO[71]?\"Fish1\":\"FishMed\"==this._GenINFO[71]?\"Fish5\":a.engine.getGameAttribute(\"CustomMaps\").h.MonsterDr...",
@@ -2292,16 +1987,6 @@
    "handlers": [
     "ActorEvents_148._customBlock_CastAttack2"
    ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "\"aObolCircle\"==a.engine.getGameAttribute(\"ItemDefinitionsGET\").h[e].h.typeGen?a.engine.gameAttributes.h.DummyNumber2=0:\"aObolSquare\"==a.engine.getGameAttribute(...",
-   "rules": [
-    "GiveItem.GiveItem"
-   ],
-   "handlers": [],
    "new": false
   },
   {
@@ -2377,16 +2062,6 @@
   {
    "kind": "chain",
    "literals": 6,
-   "sample": "0==Math.round(c.asNumber(this._GenINFO[20])-33)?this._GenINFO[59]=\"*\":1==Math.round(c.asNumber(this._GenINFO[20])-33)?this._GenINFO[59]=\"{\":2==Math.round(c.asNu...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_232._event_5"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
    "sample": "0==a.engine.getGameAttribute(\"BossInfo\")[0][0]?this._DummyText=\"\":1==a.engine.getGameAttribute(\"BossInfo\")[0][0]?this._DummyText=\"b\":2==a.engine.getGameAttribut...",
    "rules": [],
    "handlers": [
@@ -2417,32 +2092,12 @@
   {
    "kind": "chain",
    "literals": 6,
-   "sample": "0==a.engine.getGameAttribute(\"RoyalMaps\")[0|this._DummyRepeatIndex][10]?this._DummyText=\"脾\":1==a.engine.getGameAttribute(\"RoyalMaps\")[0|this._DummyRepeatIndex][...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_201._event_Mapoptions"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
    "sample": "0==t?258:1==t?328:2==t?431:541",
    "rules": [],
    "handlers": [
     "ActorEvents_29._event_InventTabsHOLD",
     "ActorEvents_29._event_OBOLS",
     "ActorEvents_29._event_addobol"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "0==this._DummyNumber2?\"WATER_DROPLETS\":1==this._DummyNumber2?\"LIQUID_NITROGEN\":2==this._DummyNumber2?\"TRENCH_SEAWATER\":\"TOXIC_MERCURY\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_232._event_5"
    ],
    "new": false
   },
@@ -2459,20 +2114,10 @@
   {
    "kind": "chain",
    "literals": 6,
-   "sample": "0==this._GenINFO[17]?this._TRIGGERtext=\"b\":1==this._GenINFO[17]?this._TRIGGERtext=\"d\":2==this._GenINFO[17]?this._TRIGGERtext=\"f\":3==this._GenINFO[17]&&(this._TR...",
+   "sample": "0==this._DummyNumber?1:1==this._DummyNumber?5:2==this._DummyNumber?25:100",
    "rules": [],
    "handlers": [
-    "ActorEvents_232._event_CAULDRON"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "0==this._GenINFO[18]?this._TRIGGERtext=\"a\":1==this._GenINFO[18]?this._TRIGGERtext=\"c\":2==this._GenINFO[18]?this._TRIGGERtext=\"e\":3==this._GenINFO[18]&&(this._TR...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_232._event_CAULDRON"
+    "ActorEvents_232._event_postoffice"
    ],
    "new": false
   },
@@ -2483,66 +2128,6 @@
    "rules": [],
    "handlers": [
     "ActorEvents_481._event_killroy"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "0==this._GenINFO[32]?\"WARRIORS\":1==this._GenINFO[32]?\"ARCHERS\":2==this._GenINFO[32]?\"MAGES\":\"PRO_GAMERS\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_481._event_5"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "0==this._GenINFO[51]?this._DummyText=\"Speed_(Lv.{)@@-@@Brew_Rate_increased_by_}%\":1==this._GenINFO[51]?this._DummyText=\"Luck_(Lv.{)@@-@@New_Bubble_chance_is_}x_...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_232._event_4"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "0==this._GenINFO[76]?this._TRIGGEREDtext+=\"b\":1==this._GenINFO[76]?this._TRIGGEREDtext+=\"c\":2==this._GenINFO[76]?this._TRIGGEREDtext+=\"d\":(3==this._GenINFO[76]|...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_577._event_DivinitySlab"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "0==this._Qinfo[8][s]?\"BEGINNER\":1==this._Qinfo[8][s]?\"WARRIOR\":2==this._Qinfo[8][s]?\"ARCHER\":\"MAGE\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_122._event_QuestDesc"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "0==this._TradeProgress?this._DummyText=\"洛\":1==this._TradeProgress?this._DummyText=\"洞\":2==this._TradeProgress?this._DummyText=\"洋\":(e.setFont(c.getFont(473)),this...",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_290._event_information"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "133>this._DummyNumber2?0:215>this._DummyNumber2?1:293>this._DummyNumber2?2:3",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_232._event_CAULDRON"
    ],
    "new": false
   },
@@ -2619,16 +2204,6 @@
   {
    "kind": "chain",
    "literals": 6,
-   "sample": "20.7>this._DN1?0:193.6>this._DN1?2:336.5>this._DN1?1:0",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_670._event_Events"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
    "sample": "326>c.getMouseX()?this._dummynumber=0:410>c.getMouseX()?this._dummynumber=1:519>c.getMouseX()?this._dummynumber=2:this._dummynumber=3",
    "rules": [],
    "handlers": [
@@ -2659,31 +2234,11 @@
   {
    "kind": "chain",
    "literals": 6,
-   "sample": "3==t?80:2==t?35:1==t?20:0",
-   "rules": [
-    "cauldronp2wbonuses.LiquidCauldronLvReq"
-   ],
-   "handlers": [],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
    "sample": "3>Math.abs(a.engine.getGameAttribute(\"CurrentMap\")-c.asNumber(a.engine.getGameAttribute(\"NONdummies\")[66]))?a.engine.gameAttributes.h.DummyText=\"The_reindeer_is...",
    "rules": [],
    "handlers": [
     "Design_23_23_EveryScene.init"
    ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "40==a.engine.getGameAttribute(\"CurrentMap\")?1:71==a.engine.getGameAttribute(\"CurrentMap\")?2:119==a.engine.getGameAttribute(\"CurrentMap\")?3:-1",
-   "rules": [
-    "Dungon.Dungon"
-   ],
-   "handlers": [],
    "new": false
   },
   {
@@ -2703,16 +2258,6 @@
    "rules": [],
    "handlers": [
     "SceneEvents_46._customEvent_MakePurchase"
-   ],
-   "new": false
-  },
-  {
-   "kind": "chain",
-   "literals": 6,
-   "sample": "60<=this._DN3?\"A\":30<=this._DN3?\"B\":0<this._DN3?\"C\":\"D\"",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_623._event_10"
    ],
    "new": false
   },
@@ -2739,10 +2284,21 @@
   {
    "kind": "chain",
    "literals": 6,
-   "sample": "6==this._GenINFO[212][s]?this._DN4*=5:7==this._GenINFO[212][s]?this._DN4*=1.5:9==this._GenINFO[212][s]?this._DN4*=2:8!=this._GenINFO[212][s]&&(this._DN3=8==this...",
+   "sample": "6>a.engine.getGameAttribute(\"CharacterClass\")?e._DN2=0:18>a.engine.getGameAttribute(\"CharacterClass\")?e._DN2=1:30>a.engine.getGameAttribute(\"CharacterClass\")?e....",
    "rules": [],
    "handlers": [
-    "ActorEvents_670._event_5"
+    "ActorEvents_498.init"
+   ],
+   "new": false
+  },
+  {
+   "kind": "chain",
+   "literals": 6,
+   "sample": "6>a.engine.getGameAttribute(\"CharacterClass\")?this._DN2=0:18>a.engine.getGameAttribute(\"CharacterClass\")?this._DN2=1:30>a.engine.getGameAttribute(\"CharacterClas...",
+   "rules": [],
+   "handlers": [
+    "ActorEvents_498._customEvent_DungeonStuffs",
+    "ActorEvents_498._customEvent_DungeonStuffs2"
    ],
    "new": false
   },
@@ -2794,7 +2350,7 @@
    "handlers": [
     "ActorEvents_670._event_10"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -2819,27 +2375,27 @@
   {
    "kind": "packed",
    "literals": 6,
+   "sample": "\"21,22,33,37,39,52\"",
+   "rules": [],
+   "handlers": [
+    "ActorEvents_670._customEvent_CavernStuffz2"
+   ],
+   "new": false
+  },
+  {
+   "kind": "packed",
+   "literals": 6,
    "sample": "\"22 22 56 90 90 56\"",
    "rules": [],
    "handlers": [
     "ActorEvents_713._event_11"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "array",
    "literals": 5,
    "sample": "[\"+\",\"杆\",\"权\",\"杂\",\"杀\"]",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_713._event_6"
-   ],
-   "new": false
-  },
-  {
-   "kind": "array",
-   "literals": 5,
-   "sample": "[\"0\",\"5\",\"9\",\"13\",\"14\"]",
    "rules": [],
    "handlers": [
     "ActorEvents_713._event_6"
@@ -2949,12 +2505,32 @@
   {
    "kind": "array",
    "literals": 5,
+   "sample": "[\"Select_an_upgrade,_these_bonuses_are_permanent_and_affect_the_rest_of_the_game!\",\"+{%_Damage_to_Monsters\",\"+{%_Coins_dropped_by_monsters\",\"+{%_Class_EXP_when_...",
+   "rules": [],
+   "handlers": [
+    "ActorEvents_713._event_9"
+   ],
+   "new": false
+  },
+  {
+   "kind": "array",
+   "literals": 5,
+   "sample": "[\"Select_an_upgrade,_these_bonuses_are_permanent_and_affect_the_rest_of_the_game!\",\"+{%_Extra_Damage_against_Monsters!\",\"+{_Talent_PTS_for_the_first_page!\",\"All...",
+   "rules": [],
+   "handlers": [
+    "ActorEvents_713._event_9"
+   ],
+   "new": false
+  },
+  {
+   "kind": "array",
+   "literals": 5,
    "sample": "[\"Yellow\",\"Red\",\"Brown\",\"Green\",\"White\"]",
    "rules": [],
    "handlers": [
     "ActorEvents_713._event_8"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "array",
@@ -2975,7 +2551,7 @@
    "handlers": [
     "ActorEvents_201._event_Mapoptions"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "array",
@@ -3008,7 +2584,7 @@
     "ActorEvents_741._event_7",
     "ActorEvents_741._event_8"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "packed",
@@ -3096,16 +2672,6 @@
   {
    "kind": "array",
    "literals": 4,
-   "sample": "[\"3\",\"4\",\"11\",\"12\"]",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_713._event_6"
-   ],
-   "new": false
-  },
-  {
-   "kind": "array",
-   "literals": 4,
    "sample": "[\"3\",\"9\",\"12\",\"18\"]",
    "rules": [],
    "handlers": [
@@ -3113,7 +2679,6 @@
     "ActorEvents_670._customEvent_CavernStuffz",
     "ActorEvents_670._customEvent_CavernStuffz2",
     "ActorEvents_670._event_12",
-    "ActorEvents_670._event_9",
     "ActorEvents_670._event_caverns03"
    ],
    "new": false
@@ -3125,16 +2690,6 @@
    "rules": [],
    "handlers": [
     "ActorEvents_670._customEvent_HoleStuffz"
-   ],
-   "new": false
-  },
-  {
-   "kind": "array",
-   "literals": 4,
-   "sample": "[\"79\",\"80\",\"999\",\"999\"]",
-   "rules": [],
-   "handlers": [
-    "ActorEvents_741._event_GlimboTrading"
    ],
    "new": false
   },
@@ -3186,7 +2741,7 @@
    "handlers": [
     "ActorEvents_741._event_7"
    ],
-   "new": false
+   "new": true
   },
   {
    "kind": "array",
@@ -3241,11 +2796,11 @@
    "new": false
   }
  ],
- "read_by_facts": 105,
+ "read_by_facts": 129,
  "positions": 24,
  "not_data": 25,
  "refused": {
-  "clamworks_class_exp": "retired in 1.23: the game removed this rule (piece 1 (holes: above, per) matches nothing; holes not found: above, per; nearest at byte 4246435 (31% alike): `DNSM.h.AlchVials.h[\"7classexp\"] / 100 + 1`; differs: `max(0, (OptionsListAccount[464] - $above) * $per)` where the code has `DNSM.h.AlchVials.h[\"7classexp\"]`)"
+  "clamworks_class_exp": "retired in 1.23: the game removed this rule (piece 1 (holes: above, per) matches nothing; holes not found: above, per; nearest at byte 4248657 (31% alike): `DNSM.h.AlchVials.h[\"7classexp\"] / 100 + 1`; differs: `max(0, (OptionsListAccount[464] - $above) * $per)` where the code has `DNSM.h.AlchVials.h[\"7classexp\"]`)"
  },
  "failed": {}
 }

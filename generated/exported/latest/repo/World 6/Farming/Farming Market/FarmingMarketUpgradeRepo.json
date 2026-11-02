@@ -1,6 +1,6 @@
 {
   "LAND PLOTS": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "LAND PLOTS",
     "bonus": "You get { extra plots of land to plant crops in",
     "cropId": 0,
@@ -12,7 +12,7 @@
     "bonusPerLevel": 1
   },
   "STRONGER VINES": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "STRONGER VINES",
     "bonus": "+{% chance for +1 crop when fully grown",
     "cropId": 1,
@@ -24,7 +24,7 @@
     "bonusPerLevel": 2
   },
   "NUTRITIOUS SOIL": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "NUTRITIOUS SOIL",
     "bonus": "+{% growth speed for all land",
     "cropId": 7,
@@ -36,7 +36,7 @@
     "bonusPerLevel": 1
   },
   "SMARTER SEEDS": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "SMARTER SEEDS",
     "bonus": "+{% farming EXP gain from all sources",
     "cropId": 21,
@@ -48,7 +48,7 @@
     "bonusPerLevel": 3
   },
   "BIOLOGY BOOST": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "BIOLOGY BOOST",
     "bonus": "+{% chance of crop evolution, or 'next crop' chance",
     "cropId": 46,
@@ -60,7 +60,7 @@
     "bonusPerLevel": 15
   },
   "PRODUCT DOUBLER": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "PRODUCT DOUBLER",
     "bonus": "+{% chance for crops to be worth 2x when collected",
     "cropId": 30,
@@ -72,7 +72,7 @@
     "bonusPerLevel": 3
   },
   "MORE BEENZ": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "MORE BEENZ",
     "bonus": "+{% magic beans gained when trading in crops",
     "cropId": 61,
@@ -84,7 +84,7 @@
     "bonusPerLevel": 2
   },
   "RANK BOOST": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "RANK BOOST",
     "bonus": "Plots earn +{% more Rank XP when a crop is collected",
     "cropId": 84,
@@ -96,7 +96,7 @@
     "bonusPerLevel": 3
   },
   "OVERGROWTH": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "OVERGROWTH",
     "bonus": "Unlocks Overgrowth (OG). Each OG doubles crop value ~ EXP",
     "cropId": 2,
@@ -108,7 +108,7 @@
     "bonusPerLevel": 1
   },
   "EVOLUTION GMO": {
-    "bonusCurve": {"kind": "add", "per": 0.8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "EVOLUTION GMO",
     "bonus": "}x crop evolution chance per crop you have 200 of",
     "cropId": 2,
@@ -120,7 +120,7 @@
     "bonusPerLevel": 0.8
   },
   "SPEED GMO": {
-    "bonusCurve": {"kind": "add", "per": 0.3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "SPEED GMO",
     "bonus": "+{% growth speed per crop you have 1000 of",
     "cropId": 2,
@@ -132,7 +132,7 @@
     "bonusPerLevel": 0.3
   },
   "OG FERTILIZER": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "OG FERTILIZER",
     "bonus": "}x higher chance for Overgrowth to occur",
     "cropId": 2,
@@ -144,7 +144,7 @@
     "bonusPerLevel": 1
   },
   "EXP GMO": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "EXP GMO",
     "bonus": "+{% farming EXP gain crop you have 2500 of",
     "cropId": 2,
@@ -156,7 +156,7 @@
     "bonusPerLevel": 1
   },
   "LAND RANK": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "LAND RANK",
     "bonus": "Each plot now gets Rank XP when a crop is collected.",
     "cropId": 2,
@@ -168,7 +168,16 @@
     "bonusPerLevel": 1
   },
   "VALUE GMO": {
-    "bonusCurve": {"kind": "add", "per": 0.02, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 0.02,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "VALUE GMO",
     "bonus": "+{% crop value per per crop you have 10000 of",
     "cropId": 2,
@@ -180,7 +189,7 @@
     "bonusPerLevel": 0.02
   },
   "SUPER GMO": {
-    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "SUPER GMO",
     "bonus": "+{% all 'GMO' bonuses per crop you have 100K",
     "cropId": 2,

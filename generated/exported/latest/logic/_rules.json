@@ -3611,6 +3611,7 @@
    "PlayerHPmax",
    "PlayerMPmax",
    "PlayerSpeedBonus",
+   "ResearchStuff",
    "ReturnClasses",
    "RiftStuff",
    "RoyalG",
@@ -3636,7 +3637,7 @@
    "prayersReal",
    "push"
   ],
-  "formula": "t = cache.DNSM.TotStatMAP\nif cache.DNSM.TotStatMAP.MaxDmg812 is not set:\n    t = cache.DNSM\n    i = CustomMaps.ClassStatTypes\n    i = TotalStats(str(i[str(ReturnClasses(save.CharacterClass)[0])][0])) * (1 + (Talent(1, 95 = STRENGTH IN NUMBERS) + (Talent(1, 455 = KNOWLEDGE IS POWER) + Talent(1, 20 = LUCKY HIT)) + (cache.DNSM.AlchBubbles.W6 + (cache.DNSM.AlchBubbles.A6 + cache.DNSM.AlchBubbles.M6))) / 100)\n    t.DamageDealtSTATtype = i\n    i = []\n    t = cache.DNSM\n    cache.DNSM.DamageDealtLIST = i\n    cache.DNSM.DamageDealtLIST.push(pow((TotalStats(\"Weapon_Power\") * (1 + (Talent(1, 97 = CARRY A BIG STICK) + (Talent(1, 277 = HIGH POLYMER LIMBS) + (Talent(1, 457 = POWER OVERWHELMING) + Holes(\"CosmoBonusQTY\", 2, 4)))) / 100) + Talent(1, 5 = SHARPENED AXE)) / 3, 2) + (cache.DNSM.DamageDealtSTATtype + GoldFoodBonuses(\"BaseDamage\") + min(150, 2 * TotalStats(\"Weapon_Power\") + cache.DNSM.DamageDealtSTATtype)) + (ArcadeBonus(0 = +{ Base Damage) + (Summoning(\"OwlBonuses\", 1, 0) + (Summoning(\"VaultUpgBonus\", 0, 0) + Summoning(\"VaultUpgBonus\", 20, 0) * Summoning(\"VaultKillzTotal\", 5, 0)))))\n    cache.DNSM.DamageDealtLIST[0] += (StampBonus(\"BaseDmg\") + EtcBonus(\"16\" = BASE DAMAGE) + ArbitraryCode(\"StatueBonusGiven0\") + (cache.DNSM.BoxRewards.basedmg + (cache.DNSM.AlchBubbles.bdmgHP * getLOG(max(PlayerHPmax() - 250, 1)) + cache.DNSM.AlchBubbles.bdmgSPD * (Log2(max(PlayerSpeedBonus() - 0.1, 0)) / 0.25) + (cache.DNSM.AlchBubbles.bdmgMP * getLOG(max(PlayerMPmax() - 150, 1)) + (CardBonus(4 = +{ Base Damage) + (Labb(\"SigilBonus\", \"Blank\", 4, 0) + RunCodeOfTypeXforThingY(\"CardLv\", \"fallEvent2\")))))))\n    if cache.DNSM.DamageDealtLIST[0] > 4000:\n        cache.DNSM.DamageDealtLIST[0] = 4000 + max(pow(cache.DNSM.DamageDealtLIST[0] - 4000, 0.91), 0)\n        if cache.DNSM.DamageDealtLIST[0] > 15000:\n            cache.DNSM.DamageDealtLIST[0] = 15000 + max(pow(cache.DNSM.DamageDealtLIST[0] - 15000, 0.84), 0)\n    cache.DNSM.DDoTdn = 0\n    t = cache.DNSM\n    i = new StringMap()\n    t.DDoTmap = i\n    for index in range(floor(save.FoodSlotsOwned)):\n        if \"Blank\" != save.EquipmentOrder[2][index] and save.EquipmentQuantity[2][index] != 0:\n            t = save.ItemDefinitionsGET\n            if \"BaseDmgBoosts\" == t[str(save.EquipmentOrder[2][index])].Effect:\n                i = cache.DNSM\n                t = save.ItemDefinitionsGET\n                i.DDoTmap = t[str(save.EquipmentOrder[2][index])]\n                t = cache.DNSM\n                t.DDoTdn = cache.DNSM.DDoTdn + cache.DNSM.DDoTmap.Amount * FoodBonuses(cache.DNSM.DDoTmap.Effect + \"EffectBonus\")\n    cache.DNSM.DamageDealtLIST[0] += cache.DNSM.DDoTdn\n    cache.DNSM.DamageDealtLIST.push(1 + (pow(cache.DNSM.DamageDealtSTATtype, 0.7) + (Summoning(\"VaultUpgBonus\", 27, 0) * Summoning(\"VaultKillzTotal\", 6, 0) + Summoning(\"VaultUpgBonus\", 15, 0) * save.OptionsListAccount[338] + (0.4 * Summoning(\"VaultUpgBonus\", 10, 0) + GetBribeBonus(\"30\" = Muscles on Muscles)) + GetBribeBonus(\"20\" = Photoshopped Dmg Range) + (StampBonus(\"PctDmg\") + FarmingStuffs(\"LankRankUpgBonus\", 14, 0) + ArbitraryCode(\"StatueBonusGiven22\") + Talent(1, 113 = BLIND ADRENALINE)) + (getLOG(PlayerHPmax()) * Talent(1, 86 = MEAT SHANK) + (getLOG(PlayerMPmax()) * Talent(1, 446 = OVERCLOCKED ENERGY) + (Summoning(\"OwlBonuses\", 2, 0) + (Summoning(\"RooBonuses\", 4, 0) + (Bubbastuff(\"BubbaRoG_Bonuses\", 4, 0) + (Summoning(\"VaultUpgBonus\", 80, 0) + Spelunk(\"ShopUpgBonus\", 64, 0))))))))) / 100)\n    cache.DNSM.DamageDealtLIST[1] *= (1 + Talent(1, 284 = VEINS OF THE INFERNAL) * (min(100, save.Lv0[2]) / 10) / 100) * (1 + Summoning(\"WinBonus\", 0, 0) / 100) * (1 + (Talent(2, 463 = CHOPPIN IT UP EZ) * floor(save.FamilyValuesMap.MinigameHiscores[0] / 25) + (cache.DNSM.AlchBubbles.W12 + (cache.DNSM.AlchBubbles.A12 + cache.DNSM.AlchBubbles.M12) + TalentCalc(31 = SKILLAGE DAMAGE) + TalentCalc(110 = APOCALYPSE ZOW) + Talent(1, 125 = PRECISION POWER) * TalentCalc(125 = PRECISION POWER) + TalentCalc(485 = VIRILE VIALS) + (TalentCalc(305 = LOOTY MC SHOOTY) / 50 + (TalentCalc(470 = PAPERWORK GREAT...) / 10 + Holes(\"B_UPG\", 57, 0))) + Talent(1, 290 = SPEEDNA) * floor(min(PlayerSpeedBonus() - 1, 10) / 0.15) + (TalentCalc(656 = DREAMER DAMAGE) + getLOG(save.OptionsListAccount[161]) * Talent(1, 649 = FILTHY DAMAGE) + (getLOG(save.OptionsListAccount[71 = Dungeon XP]) * Talent(1, 638 = DUNGEONIC DAMAGE) + min(ArbitraryCode(\"TotalQuestsComplete\"), Talent(1, 658 = QUEST KAPOW!)))) + Divinity(\"Bonus_Minor\", save.GetPlayersUsernames.indexOf(save.UserInfo[0]), 7))) / 100) * GoldFoodBonuses(\"Damage\")\n    cache.DNSM.DamageDealtLIST.push(WorkbenchStuff(\"AdditionExtraDMG\", 0, 0) * (1 + cache.DNSM.AlchVials[\"7dmg\"] / 100) * (1 + RiftStuff(\"eclipseSkulls\", 0) / 100) * (1 + GamingStatType(\"PaletteBonus\", 34, 0) / 100) * (1 + save.Dream[6] / 10) * (1 + Ninja(\"PristineBon\", 0, 0) / 100) * (1 + Summoning(\"SummUpgBonus\", 79, 0) / 100) * (1 + Holes2(\"Cglunko_upgBon\", 19, 0) / 100) * (1 + (GetBuffBonuses(108, 2) + Thingies(\"FriendBonusStatz\", 0, 0) + (cache.DNSM.StarSigns.PctDmg + (max(0, save.Divinity[25] - 10) * getbonus2(1, 507, -1) + floor(max(0, save.Lv0[0] - 200) / 50) * getbonus2(1, 50, -1)))) / 100) * (1 + (Summoning(\"GrimoireUpgBonus\", 35, 0) + GetSetBonus(\"LUSTRE_SET\", \"Bonus\", 0, 0) + Shrine(0 = Woodular Shrine) + Holes(\"MonumentROGbonuses\", 0, 6) + (cache.DNSM.BoxRewards[\"12c\"] + (cache.DNSM.BoxRewards[\"21c\"] + cache.DNSM.BoxRewards[\"23c\"]) + cache.DNSM.FamBonusQTYs[20]) + (Sailing(\"ArtifactBonus\", 25, 0) + (AtomCollider(\"AtomBonuses\", 9, 0) + (Breeding(\"ShinyBonusS\", \"Nah\", 5, -1) + (GamingStatType(\"MSA_Bonus\", 0, 0) + (save.OptionsListAccount[178] * Dreamstuff(\"AllShimmerBonuses\", 0) + (FarmingStuffs(\"CropSCbonus\", 0, 0) + Summoning(\"VaultUpgBonus\", 41, 0) * getLOG(save.OptionsListAccount[346])))))))) / 100) * (1 + (RiftStuff(\"RiftSkillETC\", 0) + cache.DNSM.AlchBubbles.pctDmg1 + (cache.DNSM.AlchBubbles.pctDmg2 + (cache.DNSM.AlchBubbles.pctDmg3 + (Sailing(\"ArtifactBonus\", 2, 0) + (Sailing(\"ArtifactBonus\", 8, 0) + (cache.DNSM.AlchBubbles.W5 * floor(max(TotalStats(\"STR\"), TotalStats(\"LUK\")) / 250) + cache.DNSM.AlchBubbles.A5 * floor(TotalStats(\"AGI\") / 250) + (cache.DNSM.AlchBubbles.M5 * floor(TotalStats(\"WIS\") / 250) + (WorkbenchStuff(\"ConstMasteryBonus\", 1, 0) + (Summoning(\"TomeBonus\", 0, 0) + (Windwalker(\"CompassBonus\", 48, 0) + (FarmingStuffs(\"ExoticBonusQTY\", 41, 0) + save.OptionsListAccount[419]))))))))))) / 100) * (1 + (Talent(1, 6 = GILDED SWORD) + (SaltLick(9 = +{% Total Damage dealt.) + (EtcBonus(\"45\" = % TOTAL DAMAGE) + prayersReal(15, 0))) + (MainframeBonus(0) + (MainframeBonus(11) + MainframeBonus(110)) + (Sailing(\"ArtifactBonus\", 27, 0) + (Sailing(\"ArtifactBonus\", 29, 0) + (Holes(\"B_UPG\", 84, 100) + (ArcadeBonus(46 = +{% Total Damage) + save.OptionsListAccount[435])))))) / 100) * (1 + (Companions(10 = Frog) + Companions(156 = Valenslime) + (CardBonus(42 = +{% Total Damage) + CardSetBonuses(0 = {% EXP if below Lv 50, \"5\"))) / 100) * (1 + (20 * Breeding(\"PetArenaBonus\", \"0\", 2, 0) + 40 * Breeding(\"PetArenaBonus\", \"0\", 15, 0) + (chipBonuses(\"dmg\") + MealBonus(\"TotDmg\")) + 2 * AchieveStatus(58 = Big Frog Angry) + 3 * AchieveStatus(59 = Big Frog Furious) + (5 * AchieveStatus(60 = Big Frog Big Sad) + 5 * AchieveStatus(62 = Big Frog Big Mad)) + 2 * AchieveStatus(119 = Tomb Raider) + 3 * AchieveStatus(120 = Tomb Defiler) + (5 * AchieveStatus(121 = Tomb Completionist) + 4 * AchieveStatus(189 = Equinox Visitor) + 2 * AchieveStatus(185 = Boss Defeated) + 3 * AchieveStatus(186 = Manager Defeated) + (5 * AchieveStatus(187 = Kingpin Defeated) + (AchieveStatus(240 = The True Pirate) + AchieveStatus(280 = Maple Logger)) + 3 * AchieveStatus(297 = Chemical Collector) + (2 * AchieveStatus(303 = Legendary Flag) + (2 * AchieveStatus(364 = Legumulucky) + (4 * AchieveStatus(354 = Leet Lanterns) + 3 * AchieveStatus(375 = Summoning CM)))) + (Divinity(\"BlesssBonus\", 7, 0) + Divinity(\"BlesssBonus\", 8, 0))))) / 100) * max((1 - Talent(1, 24 = CURSE OF MR LOOTY BOOTY) / 100) * (1 - GetBuffBonuses(124, 2) / 100) * max(0.01, 1 - (prayersReal(6, 1) + prayersReal(13, 1)) / 100), 0.05))\n    cache.DNSM.DamageDealtLIST[2] *= (1 + Minehead(\"BonusQTY\", 0, 0) / 100) * (1 + Minehead(\"WepPowDmgPCT\", 0, 0) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 37, 0) / 100) * (1 + RoyalG(\"StatueBon\", 0, 0) / 100) * pow(1 + Thingies(\"CoralKidUpgBonus\", 11, 0) / 100, max(0, save.Divinity[25] - 35))\n    t = save.WeeklyBoss\n    if \"g\" in save.WeeklyBoss:\n        cache.DNSM.DamageDealtLIST[2] *= (1 + min(150, save.WeeklyBoss.g) / 100)\n    if save.QuestComplete.Cactolyte3 == 0 and save.CharacterClass == 2 and save.PixelHelperActor[0].ActorEvents_29._ItemsOwnedMap.Quest47 >= 1:\n        cache.DNSM.DamageDealtLIST[2] = 0.5 * cache.DNSM.DamageDealtLIST[2]\n    if cache.DNSM.DamageDealtLIST[1] > 100:\n        cache.DNSM.DamageDealtLIST[1] = 100 + max(pow(cache.DNSM.DamageDealtLIST[1] - 100, 0.86), 0)\n    if cache.DNSM.DamageDealtLIST[1] > 2000000:\n        cache.DNSM.DamageDealtLIST[1] = 2000000 * pow(cache.DNSM.DamageDealtLIST[1] / 2000000, 0.5)\n    if cache.DNSM.DamageDealtLIST[1] > 100000000:\n        cache.DNSM.DamageDealtLIST[1] = 100000000 * pow(cache.DNSM.DamageDealtLIST[1] / 100000000, 0.3)\n    if cache.DNSM.DamageDealtLIST[2] > 100:\n        cache.DNSM.DamageDealtLIST[2] = 100 + max(pow(cache.DNSM.DamageDealtLIST[2] - 100, 0.86), 0)\n    if cache.DNSM.DamageDealtLIST[2] > 20000000:\n        cache.DNSM.DamageDealtLIST[2] = 20000000 * pow(cache.DNSM.DamageDealtLIST[2] / 20000000, 0.8)\n    if cache.DNSM.DamageDealtLIST[2] > 500000000:\n        cache.DNSM.DamageDealtLIST[2] = 500000000 * pow(cache.DNSM.DamageDealtLIST[2] / 500000000, 0.6)\n    if cache.DNSM.DamageDealtLIST[2] > 2000000000:\n        cache.DNSM.DamageDealtLIST[2] = 2000000000 * pow(cache.DNSM.DamageDealtLIST[2] / 2000000000, 0.45)\n    if cache.DNSM.DamageDealtLIST[2] > 15000000000:\n        cache.DNSM.DamageDealtLIST[2] = 15000000000 * pow(cache.DNSM.DamageDealtLIST[2] / 15000000000, 0.36)\n    if cache.DNSM.DamageDealtLIST[2] > 60000000000:\n        cache.DNSM.DamageDealtLIST[2] = 60000000000 * pow(cache.DNSM.DamageDealtLIST[2] / 60000000000, 0.28)\n    cache.DNSM.DamageDealtLIST[2] *= (1 + EtcBonus(\"72\" = % DAMAGE MULTI) / 100) * (1 + EtcBonus(\"75\" = % DAMAGE BONUS) / 100) * (1 + EtcBonus(\"104\" = % BIGGER DAMAGE) / 100) * (1 + Summoning(\"VotingBonusz\", 1, 0) / 100) * (1 + Holes2(\"Fountain_BonTOT\", 1, 16) / 100) * (1 + SushiStuff(\"RoG_BonusQTY\", 49, 0) / 100) * (1 + 0.1 * GamingStatType(\"SuperBitType\", 64, 0)) * (1 + 10 * floor((96 + save.OptionsListAccount[232]) / 100) / 100) * (1 + CardBonus(96 = +{% Total Damage Multi) / 100) * max(1, FarmingStuffs(\"StickerDMGmulti\", 0, 0)) * (1 + (Summoning(\"TomeBonus\", 6, 0) + (AchieveStatus(371 = Straw Hat Stacking) + AchieveStatus(384 = W6 is Donezo))) / 100) * (1 + max(0, min(2, RiftStuff(\"KillroyDMG\", 0) / 100)))\n    cache.DNSM.DamageDealtLIST[2] *= max(1, (1 + Companions(12 = Ancient Golem)) * (1 + Companions(33 = Chippy)) * (1 + 2 * Companions(160 = Glunko The Massive)) * (1 + 0.5 * Companions(168 = Crystal Glunko)) * (1 + Companions(170 = Magician Grub))) * (1 + min(1.5 * RunCodeOfTypeXforThingY(\"CardLv\", \"Crystal6\"), 15) / 100) * (1 + Summoning2(\"MeritocBonusz\", 5, 0) / 100)\n    if save.BundlesReceived.bon_a == 1:\n        cache.DNSM.DamageDealtLIST[2] = 1.5 * cache.DNSM.DamageDealtLIST[2]\n    cache.DNSM.DamageDealtLIST[2] *= (1 + cache.DNSM.FamBonusQTYs[80] / 100)\n    if Thingies(\"ReliquariumInPosession\", 0, 0) == 1:\n        cache.DNSM.DamageDealtLIST[2] = pow(cache.DNSM.DamageDealtLIST[2], 4 / (5 + save.OptionsListAccount[473]))\n    if save.CurrentMap == 306:\n        cache.DNSM.DamageDealtLIST[2] /= pow(100, save.Menagerie[5][2])\n    t = cache.DNSM.TotStatMAP\n    t.MaxDmg812 = cache.DNSM.DamageDealtLIST[0] * cache.DNSM.DamageDealtLIST[1] * cache.DNSM.DamageDealtLIST[2]\nreturn cache.DNSM.TotStatMAP.MaxDmg812",
+  "formula": "t = cache.DNSM.TotStatMAP\nif cache.DNSM.TotStatMAP.MaxDmg812 is not set:\n    t = cache.DNSM\n    i = CustomMaps.ClassStatTypes\n    i = TotalStats(str(i[str(ReturnClasses(save.CharacterClass)[0])][0])) * (1 + (Talent(1, 95 = STRENGTH IN NUMBERS) + (Talent(1, 455 = KNOWLEDGE IS POWER) + Talent(1, 20 = LUCKY HIT)) + (cache.DNSM.AlchBubbles.W6 + (cache.DNSM.AlchBubbles.A6 + cache.DNSM.AlchBubbles.M6))) / 100)\n    t.DamageDealtSTATtype = i\n    i = []\n    t = cache.DNSM\n    cache.DNSM.DamageDealtLIST = i\n    cache.DNSM.DamageDealtLIST.push(pow((TotalStats(\"Weapon_Power\") * (1 + (Talent(1, 97 = CARRY A BIG STICK) + (Talent(1, 277 = HIGH POLYMER LIMBS) + (Talent(1, 457 = POWER OVERWHELMING) + Holes(\"CosmoBonusQTY\", 2, 4)))) / 100) + Talent(1, 5 = SHARPENED AXE)) / 3, 2) + (cache.DNSM.DamageDealtSTATtype + GoldFoodBonuses(\"BaseDamage\") + min(150, 2 * TotalStats(\"Weapon_Power\") + cache.DNSM.DamageDealtSTATtype)) + (ArcadeBonus(0 = +{ Base Damage) + (Summoning(\"OwlBonuses\", 1, 0) + (Summoning(\"VaultUpgBonus\", 0, 0) + Summoning(\"VaultUpgBonus\", 20, 0) * Summoning(\"VaultKillzTotal\", 5, 0)))))\n    cache.DNSM.DamageDealtLIST[0] += (StampBonus(\"BaseDmg\") + EtcBonus(\"16\" = BASE DAMAGE) + ArbitraryCode(\"StatueBonusGiven0\") + (cache.DNSM.BoxRewards.basedmg + (cache.DNSM.AlchBubbles.bdmgHP * getLOG(max(PlayerHPmax() - 250, 1)) + cache.DNSM.AlchBubbles.bdmgSPD * (Log2(max(PlayerSpeedBonus() - 0.1, 0)) / 0.25) + (cache.DNSM.AlchBubbles.bdmgMP * getLOG(max(PlayerMPmax() - 150, 1)) + (CardBonus(4 = +{ Base Damage) + (Labb(\"SigilBonus\", \"Blank\", 4, 0) + RunCodeOfTypeXforThingY(\"CardLv\", \"fallEvent2\")))))))\n    if cache.DNSM.DamageDealtLIST[0] > 4000:\n        cache.DNSM.DamageDealtLIST[0] = 4000 + max(pow(cache.DNSM.DamageDealtLIST[0] - 4000, 0.91), 0)\n        if cache.DNSM.DamageDealtLIST[0] > 15000:\n            cache.DNSM.DamageDealtLIST[0] = 15000 + max(pow(cache.DNSM.DamageDealtLIST[0] - 15000, 0.84), 0)\n    cache.DNSM.DDoTdn = 0\n    t = cache.DNSM\n    i = new StringMap()\n    t.DDoTmap = i\n    for index in range(floor(save.FoodSlotsOwned)):\n        if \"Blank\" != save.EquipmentOrder[2][index] and save.EquipmentQuantity[2][index] != 0:\n            t = save.ItemDefinitionsGET\n            if \"BaseDmgBoosts\" == t[str(save.EquipmentOrder[2][index])].Effect:\n                i = cache.DNSM\n                t = save.ItemDefinitionsGET\n                i.DDoTmap = t[str(save.EquipmentOrder[2][index])]\n                t = cache.DNSM\n                t.DDoTdn = cache.DNSM.DDoTdn + cache.DNSM.DDoTmap.Amount * FoodBonuses(cache.DNSM.DDoTmap.Effect + \"EffectBonus\")\n    cache.DNSM.DamageDealtLIST[0] += cache.DNSM.DDoTdn\n    cache.DNSM.DamageDealtLIST.push(1 + (pow(cache.DNSM.DamageDealtSTATtype, 0.7) + (Summoning(\"VaultUpgBonus\", 27, 0) * Summoning(\"VaultKillzTotal\", 6, 0) + Summoning(\"VaultUpgBonus\", 15, 0) * save.OptionsListAccount[338] + (0.4 * Summoning(\"VaultUpgBonus\", 10, 0) + GetBribeBonus(\"30\" = Muscles on Muscles)) + GetBribeBonus(\"20\" = Photoshopped Dmg Range) + (StampBonus(\"PctDmg\") + FarmingStuffs(\"LankRankUpgBonus\", 14, 0) + ArbitraryCode(\"StatueBonusGiven22\") + Talent(1, 113 = BLIND ADRENALINE)) + (getLOG(PlayerHPmax()) * Talent(1, 86 = MEAT SHANK) + (getLOG(PlayerMPmax()) * Talent(1, 446 = OVERCLOCKED ENERGY) + (Summoning(\"OwlBonuses\", 2, 0) + (Summoning(\"RooBonuses\", 4, 0) + (Bubbastuff(\"BubbaRoG_Bonuses\", 4, 0) + (Summoning(\"VaultUpgBonus\", 80, 0) + Spelunk(\"ShopUpgBonus\", 64, 0))))))))) / 100)\n    cache.DNSM.DamageDealtLIST[1] *= (1 + Talent(1, 284 = VEINS OF THE INFERNAL) * (min(100, save.Lv0[2]) / 10) / 100) * (1 + Summoning(\"WinBonus\", 0, 0) / 100) * (1 + (Talent(2, 463 = CHOPPIN IT UP EZ) * floor(save.FamilyValuesMap.MinigameHiscores[0] / 25) + (cache.DNSM.AlchBubbles.W12 + (cache.DNSM.AlchBubbles.A12 + cache.DNSM.AlchBubbles.M12) + TalentCalc(31 = SKILLAGE DAMAGE) + TalentCalc(110 = APOCALYPSE ZOW) + Talent(1, 125 = PRECISION POWER) * TalentCalc(125 = PRECISION POWER) + TalentCalc(485 = VIRILE VIALS) + (TalentCalc(305 = LOOTY MC SHOOTY) / 50 + (TalentCalc(470 = PAPERWORK GREAT...) / 10 + Holes(\"B_UPG\", 57, 0))) + Talent(1, 290 = SPEEDNA) * floor(min(PlayerSpeedBonus() - 1, 10) / 0.15) + (TalentCalc(656 = DREAMER DAMAGE) + getLOG(save.OptionsListAccount[161]) * Talent(1, 649 = FILTHY DAMAGE) + (getLOG(save.OptionsListAccount[71 = Dungeon XP]) * Talent(1, 638 = DUNGEONIC DAMAGE) + min(ArbitraryCode(\"TotalQuestsComplete\"), Talent(1, 658 = QUEST KAPOW!)))) + Divinity(\"Bonus_Minor\", save.GetPlayersUsernames.indexOf(save.UserInfo[0]), 7))) / 100) * GoldFoodBonuses(\"Damage\")\n    cache.DNSM.DamageDealtLIST.push(WorkbenchStuff(\"AdditionExtraDMG\", 0, 0) * (1 + cache.DNSM.AlchVials[\"7dmg\"] / 100) * (1 + RiftStuff(\"eclipseSkulls\", 0) / 100) * (1 + GamingStatType(\"PaletteBonus\", 34, 0) / 100) * (1 + save.Dream[6] / 10) * (1 + Ninja(\"PristineBon\", 0, 0) / 100) * (1 + Summoning(\"SummUpgBonus\", 79, 0) / 100) * (1 + Holes2(\"Cglunko_upgBon\", 19, 0) / 100) * (1 + (GetBuffBonuses(108, 2) + Thingies(\"FriendBonusStatz\", 0, 0) + (cache.DNSM.StarSigns.PctDmg + (max(0, save.Divinity[25] - 10) * getbonus2(1, 507, -1) + floor(max(0, save.Lv0[0] - 200) / 50) * getbonus2(1, 50, -1)))) / 100) * (1 + (Summoning(\"GrimoireUpgBonus\", 35, 0) + GetSetBonus(\"LUSTRE_SET\", \"Bonus\", 0, 0) + Shrine(0 = Woodular Shrine) + Holes(\"MonumentROGbonuses\", 0, 6) + (cache.DNSM.BoxRewards[\"12c\"] + (cache.DNSM.BoxRewards[\"21c\"] + cache.DNSM.BoxRewards[\"23c\"]) + cache.DNSM.FamBonusQTYs[20]) + (Sailing(\"ArtifactBonus\", 25, 0) + (AtomCollider(\"AtomBonuses\", 9, 0) + (Breeding(\"ShinyBonusS\", \"Nah\", 5, -1) + (GamingStatType(\"MSA_Bonus\", 0, 0) + (save.OptionsListAccount[178] * Dreamstuff(\"AllShimmerBonuses\", 0) + (FarmingStuffs(\"CropSCbonus\", 0, 0) + Summoning(\"VaultUpgBonus\", 41, 0) * getLOG(save.OptionsListAccount[346])))))))) / 100) * (1 + (RiftStuff(\"RiftSkillETC\", 0) + cache.DNSM.AlchBubbles.pctDmg1 + (cache.DNSM.AlchBubbles.pctDmg2 + (cache.DNSM.AlchBubbles.pctDmg3 + (Sailing(\"ArtifactBonus\", 2, 0) + (Sailing(\"ArtifactBonus\", 8, 0) + (cache.DNSM.AlchBubbles.W5 * floor(max(TotalStats(\"STR\"), TotalStats(\"LUK\")) / 250) + cache.DNSM.AlchBubbles.A5 * floor(TotalStats(\"AGI\") / 250) + (cache.DNSM.AlchBubbles.M5 * floor(TotalStats(\"WIS\") / 250) + (WorkbenchStuff(\"ConstMasteryBonus\", 1, 0) + (Summoning(\"TomeBonus\", 0, 0) + (Windwalker(\"CompassBonus\", 48, 0) + (FarmingStuffs(\"ExoticBonusQTY\", 41, 0) + save.OptionsListAccount[419]))))))))))) / 100) * (1 + (Talent(1, 6 = GILDED SWORD) + (SaltLick(9 = +{% Total Damage dealt.) + (EtcBonus(\"45\" = % TOTAL DAMAGE) + prayersReal(15, 0))) + (MainframeBonus(0) + (MainframeBonus(11) + MainframeBonus(110)) + (Sailing(\"ArtifactBonus\", 27, 0) + (Sailing(\"ArtifactBonus\", 29, 0) + (Holes(\"B_UPG\", 84, 100) + (ArcadeBonus(46 = +{% Total Damage) + save.OptionsListAccount[435])))))) / 100) * (1 + (Companions(10 = Frog) + Companions(156 = Valenslime) + (CardBonus(42 = +{% Total Damage) + CardSetBonuses(0 = {% EXP if below Lv 50, \"5\"))) / 100) * (1 + (20 * Breeding(\"PetArenaBonus\", \"0\", 2, 0) + 40 * Breeding(\"PetArenaBonus\", \"0\", 15, 0) + (chipBonuses(\"dmg\") + MealBonus(\"TotDmg\")) + 2 * AchieveStatus(58 = Big Frog Angry) + 3 * AchieveStatus(59 = Big Frog Furious) + (5 * AchieveStatus(60 = Big Frog Big Sad) + 5 * AchieveStatus(62 = Big Frog Big Mad)) + 2 * AchieveStatus(119 = Tomb Raider) + 3 * AchieveStatus(120 = Tomb Defiler) + (5 * AchieveStatus(121 = Tomb Completionist) + 4 * AchieveStatus(189 = Equinox Visitor) + 2 * AchieveStatus(185 = Boss Defeated) + 3 * AchieveStatus(186 = Manager Defeated) + (5 * AchieveStatus(187 = Kingpin Defeated) + (AchieveStatus(240 = The True Pirate) + AchieveStatus(280 = Maple Logger)) + 3 * AchieveStatus(297 = Chemical Collector) + (2 * AchieveStatus(303 = Legendary Flag) + (2 * AchieveStatus(364 = Legumulucky) + (4 * AchieveStatus(354 = Leet Lanterns) + 3 * AchieveStatus(375 = Summoning CM)))) + (Divinity(\"BlesssBonus\", 7, 0) + Divinity(\"BlesssBonus\", 8, 0))))) / 100) * max((1 - Talent(1, 24 = CURSE OF MR LOOTY BOOTY) / 100) * (1 - GetBuffBonuses(124, 2) / 100) * max(0.01, 1 - (prayersReal(6, 1) + prayersReal(13, 1)) / 100), 0.05))\n    cache.DNSM.DamageDealtLIST[2] *= (1 + Minehead(\"BonusQTY\", 0, 0) / 100) * (1 + Minehead(\"WepPowDmgPCT\", 0, 0) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 37, 0) / 100) * (1 + RoyalG(\"StatueBon\", 0, 0) / 100) * pow(1 + Thingies(\"CoralKidUpgBonus\", 11, 0) / 100, max(0, save.Divinity[25] - 35))\n    t = save.WeeklyBoss\n    if \"g\" in save.WeeklyBoss:\n        cache.DNSM.DamageDealtLIST[2] *= (1 + min(150, save.WeeklyBoss.g) / 100)\n    if save.QuestComplete.Cactolyte3 == 0 and save.CharacterClass == 2 and save.PixelHelperActor[0].ActorEvents_29._ItemsOwnedMap.Quest47 >= 1:\n        cache.DNSM.DamageDealtLIST[2] = 0.5 * cache.DNSM.DamageDealtLIST[2]\n    if cache.DNSM.DamageDealtLIST[1] > 100:\n        cache.DNSM.DamageDealtLIST[1] = 100 + max(pow(cache.DNSM.DamageDealtLIST[1] - 100, 0.86), 0)\n    if cache.DNSM.DamageDealtLIST[1] > 2000000:\n        cache.DNSM.DamageDealtLIST[1] = 2000000 * pow(cache.DNSM.DamageDealtLIST[1] / 2000000, 0.5)\n    if cache.DNSM.DamageDealtLIST[1] > 100000000:\n        cache.DNSM.DamageDealtLIST[1] = 100000000 * pow(cache.DNSM.DamageDealtLIST[1] / 100000000, 0.3)\n    if cache.DNSM.DamageDealtLIST[2] > 100:\n        cache.DNSM.DamageDealtLIST[2] = 100 + max(pow(cache.DNSM.DamageDealtLIST[2] - 100, 0.86), 0)\n    if cache.DNSM.DamageDealtLIST[2] > 20000000:\n        cache.DNSM.DamageDealtLIST[2] = 20000000 * pow(cache.DNSM.DamageDealtLIST[2] / 20000000, 0.8)\n    if cache.DNSM.DamageDealtLIST[2] > 500000000:\n        cache.DNSM.DamageDealtLIST[2] = 500000000 * pow(cache.DNSM.DamageDealtLIST[2] / 500000000, 0.6)\n    if cache.DNSM.DamageDealtLIST[2] > 2000000000:\n        cache.DNSM.DamageDealtLIST[2] = 2000000000 * pow(cache.DNSM.DamageDealtLIST[2] / 2000000000, 0.45)\n    if cache.DNSM.DamageDealtLIST[2] > 15000000000:\n        cache.DNSM.DamageDealtLIST[2] = 15000000000 * pow(cache.DNSM.DamageDealtLIST[2] / 15000000000, 0.36)\n    if cache.DNSM.DamageDealtLIST[2] > 60000000000:\n        cache.DNSM.DamageDealtLIST[2] = 60000000000 * pow(cache.DNSM.DamageDealtLIST[2] / 60000000000, 0.28)\n    cache.DNSM.DamageDealtLIST[2] *= (1 + EtcBonus(\"72\" = % DAMAGE MULTI) / 100) * (1 + EtcBonus(\"75\" = % DAMAGE BONUS) / 100) * (1 + EtcBonus(\"104\" = % BIGGER DAMAGE) / 100) * (1 + Summoning(\"VotingBonusz\", 1, 0) / 100) * (1 + Holes2(\"Fountain_BonTOT\", 1, 16) / 100) * (1 + SushiStuff(\"RoG_BonusQTY\", 49, 0) / 100) * (1 + 0.1 * GamingStatType(\"SuperBitType\", 64, 0)) * (1 + 10 * floor((96 + save.OptionsListAccount[232]) / 100) / 100) * (1 + CardBonus(96 = +{% Total Damage Multi) / 100) * max(1, FarmingStuffs(\"StickerDMGmulti\", 0, 0)) * (1 + (Summoning(\"TomeBonus\", 6, 0) + (AchieveStatus(371 = Straw Hat Stacking) + AchieveStatus(384 = W6 is Donezo))) / 100) * (1 + max(0, min(2, RiftStuff(\"KillroyDMG\", 0) / 100)))\n    cache.DNSM.DamageDealtLIST[2] *= max(1, (1 + Companions(12 = Ancient Golem)) * (1 + Companions(33 = Chippy)) * (1 + 2 * Companions(160 = Glunko The Massive)) * (1 + 0.5 * Companions(168 = Crystal Glunko)) * (1 + Companions(170 = Magician Grub))) * (1 + min(1.5 * RunCodeOfTypeXforThingY(\"CardLv\", \"Crystal6\"), 15) / 100) * (1 + Summoning2(\"MeritocBonusz\", 5, 0) / 100) * (1 + min(100, Labb(\"TotalGreenSigils\", \"0\", 0, 0) * ResearchStuff(\"Grid_Bonus\", 127, 0)) / 100)\n    if save.BundlesReceived.bon_a == 1:\n        cache.DNSM.DamageDealtLIST[2] = 1.5 * cache.DNSM.DamageDealtLIST[2]\n    cache.DNSM.DamageDealtLIST[2] *= (1 + cache.DNSM.FamBonusQTYs[80] / 100)\n    if Thingies(\"ReliquariumInPosession\", 0, 0) == 1:\n        cache.DNSM.DamageDealtLIST[2] = pow(cache.DNSM.DamageDealtLIST[2], 4 / (5 + save.OptionsListAccount[473]))\n    if save.CurrentMap == 306:\n        cache.DNSM.DamageDealtLIST[2] /= pow(100, save.Menagerie[5][2])\n    t = cache.DNSM.TotStatMAP\n    t.MaxDmg812 = cache.DNSM.DamageDealtLIST[0] * cache.DNSM.DamageDealtLIST[1] * cache.DNSM.DamageDealtLIST[2]\nreturn cache.DNSM.TotStatMAP.MaxDmg812",
   "params": [],
   "state": [
    "BundlesReceived",
@@ -5149,8 +5150,10 @@
   "state": []
  },
  "FarmingStuffs.LandRankEXPmulti": {
-  "calls": [],
-  "formula": "return 1",
+  "calls": [
+   "FarmingStuffs"
+  ],
+  "formula": "return FarmingStuffs(\"PlotRankGain\", 0, 0)",
   "params": [],
   "state": []
  },
@@ -5719,6 +5722,27 @@
   ],
   "state": []
  },
+ "Gallery.CapevineBonusMulti": {
+  "calls": [
+   "Companions",
+   "Stuff2"
+  ],
+  "formula": "return if Stuff2(\"GoldCapeVinesOwned\", 0, 0) > t or t == 999 then 1 + (len(save.Spelunk[54]) + Companions(105 = Catherine)) / 100 else 0.25 * (1 + (len(save.Spelunk[54]) + Companions(105 = Catherine)) / 100)",
+  "params": [
+   "t"
+  ],
+  "state": [
+   "Spelunk"
+  ]
+ },
+ "Gallery.CapevineBonusesSystemON": {
+  "calls": [],
+  "formula": "return if save.KillsLeft2Advance[100][0] <= 0 then 1 else 0",
+  "params": [],
+  "state": [
+   "KillsLeft2Advance"
+  ]
+ },
  "Gallery.GalleryBonusMulti": {
   "calls": [
    "Companions",
@@ -5753,6 +5777,21 @@
   "formula": "return 1 + (len(save.Spelunk[46]) + (Companions(31 = Wild Boar) + 10 * Summoning(\"EventShopOwned\", 30, 0) + (Minehead(\"BonusQTY\", 21, 0) + SushiStuff(\"RoG_BonusQTY\", 36, 0)))) / 100",
   "params": [],
   "state": [
+   "Spelunk"
+  ]
+ },
+ "Gallery.InitializeCapeBonuses": {
+  "calls": [
+   "Gallery",
+   "split"
+  ],
+  "formula": "if t != -1:\n    n = cache.DNSM\n    i = cache.DNSM.CapeVineBonTOT is not set\nelse:\n    i = true\nif i:\n    n = cache.DNSM\n    s = new StringMap()\n    n.CapeVineBonTOT = s\n    for temp in range(len(save.Spelunk[54])):\n        cache.DNSM.GalleryDN1 = temp\n        n = cache.DNSM\n        s = save.Spelunk[54][temp]\n        n.GalleryDT2 = s\n        for index in range(2):\n            s = save.ItemDefinitionsGET\n            n = str(cache.DNSM.GalleryDT2)\n            if \"0\" != s[n][\"UQ\" + round(index + 1) + \"txt\"]:\n                temp = cache.DNSM.CapeVineBonTOT\n                n = save.ItemDefinitionsGET\n                s = str(cache.DNSM.GalleryDT2)\n                s = str(n[s][\"UQ\" + round(index + 1) + \"txt\"])\n                o = cache.DNSM.CapeVineBonTOT\n                u = save.ItemDefinitionsGET\n                n = o[str(u[str(cache.DNSM.GalleryDT2)][\"UQ\" + round(index + 1) + \"txt\"])]\n                o = Gallery(\"CapevineBonusMulti\", cache.DNSM.GalleryDN1, 0)\n                d = save.ItemDefinitionsGET\n                d = n + o * d[str(cache.DNSM.GalleryDT2)][\"UQ\" + round(index + 1) + \"val\"]\n                temp[s] = d\n        cache.DNSM.GalleryDT = \"Weapon_Power,STR,AGI,WIS,LUK,Defence\"\n        for o in range(len(str(cache.DNSM.GalleryDT).split(\",\"))):\n            temp = cache.DNSM.CapeVineBonTOT\n            n = str(str(cache.DNSM.GalleryDT).split(\",\")[o])\n            s = cache.DNSM.PremHatBonTOT\n            d = str(str(cache.DNSM.GalleryDT).split(\",\")[o])\n            d = s[d]\n            u = Gallery(\"CapevineBonusMulti\", cache.DNSM.GalleryDN1, 0)\n            b = save.ItemDefinitionsGET\n            b = b[str(cache.DNSM.GalleryDT2)]\n            d += u * b[str(str(cache.DNSM.GalleryDT).split(\",\")[o])]\n            temp[n] = d\nreturn 1",
+  "params": [
+   "t"
+  ],
+  "state": [
+   "DNSM",
+   "ItemDefinitionsGET",
    "Spelunk"
   ]
  },
@@ -12293,11 +12332,12 @@
    "Companions",
    "JellyOperation",
    "ResearchStuff",
+   "RiftStuff",
    "Summoning",
    "SushiStuff",
    "Thingies"
   ],
-  "formula": "return floor(save.Lv0[20] + (10 * Companions(153 = Rift Stalker) + 5 * CompLV2(153) + (SushiStuff(\"RoG_BonusQTY\", 3, 0) + (SushiStuff(\"RoG_BonusQTY\", 13, 0) + (min(10, round(save.Sailing[3][37])) + (save.Tasks[2][6][3] + (JellyOperation(\"RoG_BonusQTY\", 4, 0) + (JellyOperation(\"RoG_BonusQTY\", 57, 0) + (5 * Thingies(\"Have_ban_k\", 0, 0) + Summoning(\"EventShopOwned\", 64, 0)))))))) + floor(save.Lv0[20] / 10) * round(1 + (min(1, floor(save.Lv0[20] / 60)) + ResearchStuff(\"Grid_Bonus\", 50, 1)))))",
+  "formula": "return floor(save.Lv0[20] + (10 * Companions(153 = Rift Stalker) + 5 * CompLV2(153) + (SushiStuff(\"RoG_BonusQTY\", 3, 0) + (SushiStuff(\"RoG_BonusQTY\", 13, 0) + (min(10, round(save.Sailing[3][37])) + (save.Tasks[2][6][3] + (JellyOperation(\"RoG_BonusQTY\", 4, 0) + (JellyOperation(\"RoG_BonusQTY\", 57, 0) + (5 * Thingies(\"Have_ban_k\", 0, 0) + (Summoning(\"EventShopOwned\", 64, 0) + (RiftStuff(\"RiftSkillBonus,19\", 2) + RiftStuff(\"RiftSkillBonus,19\", 4)))))))))) + floor(save.Lv0[20] / 10) * round(1 + (min(1, floor(save.Lv0[20] / 60)) + ResearchStuff(\"Grid_Bonus\", 50, 1)))))",
   "params": [],
   "state": [
    "Lv0",
@@ -12393,17 +12433,19 @@
   "calls": [
    "JellyOperation",
    "ResearchStuff",
+   "RiftStuff",
    "SushiStuff"
   ],
-  "formula": "return floor(100 + (ResearchStuff(\"Grid_Bonus\", 51, 1) + (SushiStuff(\"RoG_BonusQTY\", 30, 0) + JellyOperation(\"RoG_BonusQTY\", 12, 0))))",
+  "formula": "return floor(100 + (ResearchStuff(\"Grid_Bonus\", 51, 1) + (SushiStuff(\"RoG_BonusQTY\", 30, 0) + (JellyOperation(\"RoG_BonusQTY\", 12, 0) + RiftStuff(\"RiftSkillBonus,19\", 6)))))",
   "params": [],
   "state": []
  },
  "ResearchStuff.MinRoll": {
   "calls": [
-   "ResearchStuff"
+   "ResearchStuff",
+   "RiftStuff"
   ],
-  "formula": "return floor(1 + min(save.OptionsListAccount[514] * ResearchStuff(\"Grid_Bonus\", 31, 1), ResearchStuff(\"Grid_Bonus\", 31, 2)))",
+  "formula": "return floor(1 + (min(save.OptionsListAccount[514] * ResearchStuff(\"Grid_Bonus\", 31, 1), ResearchStuff(\"Grid_Bonus\", 31, 2)) + RiftStuff(\"RiftSkillBonus,19\", 1)))",
   "params": [],
   "state": [
    "OptionsListAccount"
@@ -12499,6 +12541,7 @@
    "Minehead",
    "RandomEvent",
    "ResearchStuff",
+   "RiftStuff",
    "RoyalG",
    "RunCodeOfTypeXforThingY",
    "Sailing",
@@ -12506,7 +12549,7 @@
    "SushiStuff",
    "Thingies"
   ],
-  "formula": "return (1 + (FarmingStuffs(\"StickerBonus\", 1, 99) + (cache.DNSM.MealBonusesS.ResearchXP + (Thingies(\"DancingCoralBonus\", 4, 0) + (FarmingStuffs(\"CropSCbonus\", 9, 0) + (ResearchStuff(\"Grid_Bonus\", 50, 0) + (ResearchStuff(\"Grid_Bonus\", 90, 0) + (ResearchStuff(\"Grid_Bonus\", 110, 0) + (ResearchStuff(\"Grid_Bonus\", 112, 2) + (Thingies(\"ZenithMarketBonus\", 8, 0) + (GamingStatType(\"MSA_Bonus\", 10, 0) + (Sailing(\"SlabboBonus\", 7, 0) + (Thingies(\"LoreEpiBon\", 7, 0) + (min(RunCodeOfTypeXforThingY(\"CardLv\", \"w7b1\"), 10) + (min(2 * RunCodeOfTypeXforThingY(\"CardLv\", \"w7b4\"), 15) + (min(50, GetSetBonus(\"PREHISTORIC_SET\", \"Bonus\", 0, 0)) + (ResearchStuff(\"Grid_Bonus\", 94, 2) + (ResearchStuff(\"Grid_Bonus\", 31, 0) + ResearchStuff(\"Grid_Bonus\", 51, 0) + (min(RunCodeOfTypeXforThingY(\"CardLv\", \"w7a11\"), 10) + (min(3 * RunCodeOfTypeXforThingY(\"CardLv\", \"w7b8\"), 20) + (Spelunk(\"ShopUpgBonus\", 63, 0) + (25 * Breeding(\"PetArenaCrucBonus\", \"0\", 2 = +25% RESEARCH EXP GAINS, 0) + 35 * Breeding(\"PetArenaCrucBonus\", \"0\", 8 = 1.50X TOTAL SPELUNKING POW, 0)))))))))))))))))))))) / 100) * (1 + ResearchStuff(\"Grid_Bonus\", 70, 0) / 100) * max(1, min(15, 1 + EtcBonus(\"108\" = % RESEARCH EXP) / 100)) * (1 + FarmingStuffs(\"StickerBonus\", 1, 100) / 100) * (1 + 0.25 * Thingies(\"ClamWorkBonus\", 9, 0)) * (1 + 3 * save.Dream[14] / 100) * (1 + Minehead(\"Button_Bonuses\", 0, 0) / 100) * (1 + ArcadeBonus(63 = }x Research XP) / 100) * max(1, RandomEvent(\"KillroyBonuses\", 5, 0)) * max(1, (1 + Companions(52 = Jellofish)) * (1 + Companions(153 = Rift Stalker) + CompLV2(153)) * (1 + 0.5 * CompLV2(54))) * (1 + SushiStuff(\"RoG_BonusQTY\", 0, 0) / 100) * (1 + Holes2(\"Cglunko_upgBon\", 11, 0) / 100) * (1 + Holes2(\"Fountain_BonTOT\", 2, 16) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 0, 0) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 23, 0) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 46, 0) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 54, 0) / 100) * (1 + MenagerieStuff(\"BoostQTY\", 3, 0) / 100) * max(1, RoyalG(\"OutpostROGbon\", 1, 0))",
+  "formula": "return (1 + (FarmingStuffs(\"StickerBonus\", 1, 99) + (cache.DNSM.MealBonusesS.ResearchXP + (Thingies(\"DancingCoralBonus\", 4, 0) + (FarmingStuffs(\"CropSCbonus\", 9, 0) + (ResearchStuff(\"Grid_Bonus\", 50, 0) + (ResearchStuff(\"Grid_Bonus\", 90, 0) + (ResearchStuff(\"Grid_Bonus\", 110, 0) + (ResearchStuff(\"Grid_Bonus\", 112, 2) + (Thingies(\"ZenithMarketBonus\", 8, 0) + (GamingStatType(\"MSA_Bonus\", 10, 0) + (Sailing(\"SlabboBonus\", 7, 0) + (Thingies(\"LoreEpiBon\", 7, 0) + (min(RunCodeOfTypeXforThingY(\"CardLv\", \"w7b1\"), 10) + (min(2 * RunCodeOfTypeXforThingY(\"CardLv\", \"w7b4\"), 15) + (min(50, GetSetBonus(\"PREHISTORIC_SET\", \"Bonus\", 0, 0)) + (ResearchStuff(\"Grid_Bonus\", 94, 2) + (ResearchStuff(\"Grid_Bonus\", 31, 0) + ResearchStuff(\"Grid_Bonus\", 51, 0) + (min(RunCodeOfTypeXforThingY(\"CardLv\", \"w7a11\"), 10) + (min(3 * RunCodeOfTypeXforThingY(\"CardLv\", \"w7b8\"), 20) + (Spelunk(\"ShopUpgBonus\", 63, 0) + (25 * Breeding(\"PetArenaCrucBonus\", \"0\", 2 = +25% RESEARCH EXP GAINS, 0) + (35 * Breeding(\"PetArenaCrucBonus\", \"0\", 8 = 1.50X TOTAL SPELUNKING POW, 0) + (10 * RiftStuff(\"RiftSkillBonus,19\", 0) + 15 * RiftStuff(\"RiftSkillBonus,19\", 3)))))))))))))))))))))))) / 100) * (1 + ResearchStuff(\"Grid_Bonus\", 70, 0) / 100) * max(1, min(15, 1 + EtcBonus(\"108\" = % RESEARCH EXP) / 100)) * (1 + FarmingStuffs(\"StickerBonus\", 1, 100) / 100) * (1 + 10 * RiftStuff(\"RiftSkillBonus,19\", 5) / 100) * (1 + 0.25 * Thingies(\"ClamWorkBonus\", 9, 0)) * (1 + 3 * save.Dream[14] / 100) * (1 + Minehead(\"Button_Bonuses\", 0, 0) / 100) * (1 + ArcadeBonus(63 = }x Research XP) / 100) * max(1, RandomEvent(\"KillroyBonuses\", 5, 0)) * max(1, (1 + Companions(52 = Jellofish)) * (1 + Companions(153 = Rift Stalker) + CompLV2(153)) * (1 + 0.5 * CompLV2(54))) * (1 + SushiStuff(\"RoG_BonusQTY\", 0, 0) / 100) * (1 + Holes2(\"Cglunko_upgBon\", 11, 0) / 100) * (1 + Holes2(\"Fountain_BonTOT\", 2, 16) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 0, 0) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 23, 0) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 46, 0) / 100) * (1 + JellyOperation(\"RoG_BonusQTY\", 54, 0) / 100) * (1 + MenagerieStuff(\"BoostQTY\", 3, 0) / 100) * max(1, RoyalG(\"OutpostROGbon\", 1, 0))",
   "params": [],
   "state": [
    "DNSM",
@@ -13167,7 +13210,7 @@
    "Thingies",
    "getbonus2"
   ],
-  "formula": "return 125 * (1 + Companions(141 = Coralcave Guardian)) * (1 + (Thingies(\"OrbletMarketBonus\", 1, 0) + (SushiStuff(\"RoG_BonusQTY\", 60, 0) + (min(50, cache.DNSM.AlchBubbles.W14) + (ArcadeBonus(70 = +{% Kingdom Resources) + RoyalG(\"ArmoryUpgBonus\", 70, 0))))) / 100) * (1 + RoyalG(\"OutpostPurifyBonus\", 0, 0) * RoyalG(\"isMapPurified\", t, 0) / 100) * (1 + RoyalG(\"SupportCollection\", 0, 0) * RoyalG(\"TotalSupports\", t, 0) / 100) * (1 + RoyalG(\"OutpostLV_Bonuses\", 1, 0) * save.RoyalMaps[floor(t)][1] / 100) * (1 + RoyalG(\"OutpostEXPrank\", t, 2) * RoyalG(\"ArmoryUpgBonus\", 73, 0) / 100) * (1 + RoyalG(\"TotalStatz\", 0, 0) * RoyalG(\"ArmoryUpgBonus\", 18, 0) / 100) * (1 + RoyalG(\"TotalStatz\", 1, 0) * RoyalG(\"ArmoryUpgBonus\", 50, 0) / 100) * (1 + RoyalG(\"TotalStatz\", 2, 0) * RoyalG(\"ArmoryUpgBonus\", 51, 0) / 100) * (1 + floor(max(0, save.Lv0[0] - 1000) / 100) * RoyalG(\"ArmoryUpgBonus\", 52, 0) / 100) * (1 + RoyalG(\"UnitSpecEffect\", 0, 0) * RoyalG(\"TotalUnitsz\", t, 0) / 100) * (1 + (getbonus2(1, 225, -1) + getbonus2(1, 226, -1)) / 100) * max(1, getbonus2(1, 230, -1)) * (1 + RoyalG(\"TotalStatz\", 3, 0) * RoyalG(\"ArmoryUpgBonus\", 53, 0) / 100) * (1 + Thingies(\"ZenithMarketBonus\", 10, 0) / 100) * min(5, 1 + 10 * max(0, round(save.RoyalMaps[floor(t)][0] - 5)) / 100)",
+  "formula": "return 125 * (1 + Companions(141 = Coralcave Guardian)) * (1 + (Thingies(\"OrbletMarketBonus\", 1, 0) + (SushiStuff(\"RoG_BonusQTY\", 60, 0) + (min(50, cache.DNSM.AlchBubbles.W14) + (ArcadeBonus(70 = +{% Kingdom Resources) + RoyalG(\"ArmoryUpgBonus\", 70, 0))))) / 100) * (1 + RoyalG(\"OutpostPurifyBonus\", 0, 0) * RoyalG(\"isMapPurified\", t, 0) / 100) * (1 + RoyalG(\"SupportCollection\", 0, 0) * RoyalG(\"TotalSupports\", t, 0) / 100) * (1 + RoyalG(\"OutpostLV_Bonuses\", 1, 0) * save.RoyalMaps[floor(t)][1] / 100) * (1 + RoyalG(\"OutpostEXPrank\", t, 2) * RoyalG(\"ArmoryUpgBonus\", 73, 0) / 100) * (1 + RoyalG(\"TotalStatz\", 0, 0) * RoyalG(\"ArmoryUpgBonus\", 18, 0) / 100) * (1 + RoyalG(\"TotalStatz\", 1, 0) * RoyalG(\"ArmoryUpgBonus\", 50, 0) / 100) * (1 + RoyalG(\"TotalStatz\", 2, 0) * RoyalG(\"ArmoryUpgBonus\", 51, 0) / 100) * (1 + floor(max(0, save.Lv0[0] - 1000) / 100) * RoyalG(\"ArmoryUpgBonus\", 52, 0) / 100) * (1 + RoyalG(\"UnitSpecEffect\", 0, 0) * RoyalG(\"TotalUnitsz\", t, 0) / 100) * (1 + (getbonus2(1, 225, -1) + getbonus2(1, 226, -1)) / 100) * max(1, getbonus2(1, 230, -1)) * (1 + RoyalG(\"TotalStatz\", 3, 0) * RoyalG(\"ArmoryUpgBonus\", 53, 0) / 100) * (1 + Thingies(\"ZenithMarketBonus\", 10, 0) / 100) * min(5, 1 + 10 * max(0, round(save.RoyalMaps[floor(t)][0] - 6)) / 100)",
   "params": [
    "t"
   ],
@@ -13197,7 +13240,7 @@
  },
  "RoyalG.OutpostUnitSlots": {
   "calls": [],
-  "formula": "return min(9, min(6, 1 + save.RoyalMaps[floor(t)][0]))",
+  "formula": "return min(9, min(7, 1 + save.RoyalMaps[floor(t)][0]))",
   "params": [
    "t"
   ],
@@ -15657,9 +15700,9 @@
    "SkillStats",
    "Spelunk",
    "StampBonus",
-   "Talent"
+   "getbonus2"
   ],
-  "formula": "return (10 + (Spelunk(\"ChapterBonus\", 0, 0) + Spelunk(\"ChapterBonus\", 1, 0))) * max(1, 1 + (SkillStats(\"AllEfficiencies\") - 1) / 20) * (1 + 30 * RiftStuff(\"RiftSkillBonus,18\", 1) / 100) * (1 + Spelunk(\"ShopUpgBonus\", 56, 0) / 100) * (1 + Spelunk(\"ChapterBonus\", 0, 1) / 100) * max(1, Talent(1, 237 = PIT O' PAGES)) * (1 + (StampBonus(\"spelunkeff\") + (CardBonus(98 = +{% Spelunking Efficiency) + (cache.DNSM.AlchVials[\"7spelunkeff\"] + cache.DNSM.AlchBubbles.A11))) / 100)",
+  "formula": "return (10 + (Spelunk(\"ChapterBonus\", 0, 0) + Spelunk(\"ChapterBonus\", 1, 0))) * max(1, 1 + (SkillStats(\"AllEfficiencies\") - 1) / 20) * (1 + 30 * RiftStuff(\"RiftSkillBonus,18\", 1) / 100) * (1 + Spelunk(\"ShopUpgBonus\", 56, 0) / 100) * (1 + Spelunk(\"ChapterBonus\", 0, 1) / 100) * max(1, getbonus2(1, 237, -1)) * (1 + (StampBonus(\"spelunkeff\") + (CardBonus(98 = +{% Spelunking Efficiency) + (cache.DNSM.AlchVials[\"7spelunkeff\"] + cache.DNSM.AlchBubbles.A11))) / 100)",
   "params": [],
   "state": [
    "DNSM"
@@ -15714,9 +15757,10 @@
    "EtcBonus",
    "MainframeBonus",
    "Spelunk",
-   "Talent"
+   "Talent",
+   "getbonus2"
   ],
-  "formula": "return max(2, 40 / (1 + (Talent(1, 637 = ACTION FRENZY) + (EtcBonus(\"61\" = % ALL SKILL SPEED) + (round(MainframeBonus(112) / 20) + (cache.DNSM.AlchVials[\"7spelunkspd\"] + (Spelunk(\"ChapterBonus\", 0, 2) + Talent(2, 237 = PIT O' PAGES)))))) / 100))",
+  "formula": "return max(2, 40 / (1 + (Talent(1, 637 = ACTION FRENZY) + (EtcBonus(\"61\" = % ALL SKILL SPEED) + (round(MainframeBonus(112) / 20) + (cache.DNSM.AlchVials[\"7spelunkspd\"] + (Spelunk(\"ChapterBonus\", 0, 2) + getbonus2(2, 237, -1)))))) / 100))",
   "params": [],
   "state": [
    "DNSM"
@@ -15969,6 +16013,16 @@
    "DNSM"
   ]
  },
+ "Stuff2.GoldCapeVinesOwned": {
+  "calls": [
+   "Thingies"
+  ],
+  "formula": "return round(1 + (save.OptionsListAccount[669] + 3 * Thingies(\"Have_ban_o\", 0, 0)))",
+  "params": [],
+  "state": [
+   "OptionsListAccount"
+  ]
+ },
  "Stuff2.ManicDepthTOT": {
   "calls": [],
   "formula": "cache.DNSM.Stf2_DN = 0\nfor index in range(len(save.Spelunk[1])):\n    cache.DNSM.Stf2_DN += save.Spelunk[47][index]\nreturn round(cache.DNSM.Stf2_DN)",
@@ -16126,7 +16180,7 @@
    "RunCodeOfTypeXforThingY",
    "Spelunk"
   ],
-  "formula": "return (1 + RandomEvent(\"KillroyBonuses\", 4, 0) / 100) * (1 + Spelunk(\"ShopUpgBonus\", 49, 0) / 100) * (1 + cache.DNSM.AlchVials[\"7masta\"] / 100) * (1 + Minehead(\"Button_Bonuses\", 4, 0) / 100) * (1 + Companions(38 = Balloonfish)) * (1 + EtcBonus(\"101\" = % MASTERCLASS DROPS) / 100) * (1 + EtcBonus(\"106\" = % BONUS MC DROPS) / 100) * (1 + min(RunCodeOfTypeXforThingY(\"CardLv\", \"fm_rat\"), 25) / 100)",
+  "formula": "return max(1, RandomEvent(\"KillroyBonuses\", 4, 0)) * (1 + Spelunk(\"ShopUpgBonus\", 49, 0) / 100) * (1 + cache.DNSM.AlchVials[\"7masta\"] / 100) * (1 + Minehead(\"Button_Bonuses\", 4, 0) / 100) * (1 + Companions(38 = Balloonfish)) * (1 + EtcBonus(\"101\" = % MASTERCLASS DROPS) / 100) * (1 + EtcBonus(\"106\" = % BONUS MC DROPS) / 100) * (1 + min(RunCodeOfTypeXforThingY(\"CardLv\", \"fm_rat\"), 25) / 100)",
   "params": [],
   "state": [
    "DNSM"
@@ -16886,7 +16940,7 @@
   "calls": [
    "Summoning"
   ],
-  "formula": "return if str(t) in CustomLists.Research[63] then 25 * Summoning(\"EventShopOwned\", 65, 0) else 0",
+  "formula": "return if str(t) in CustomLists.Research[63 = VaultUpgMaxLV_most] then 25 * Summoning(\"EventShopOwned\", 65, 0) else 0",
   "params": [
    "t"
   ],
@@ -18293,6 +18347,14 @@
  "Thingies.Have_ban_m": {
   "calls": [],
   "formula": "return if save.BundlesReceived.ban_m == 1 then 1 else 0",
+  "params": [],
+  "state": [
+   "BundlesReceived"
+  ]
+ },
+ "Thingies.Have_ban_o": {
+  "calls": [],
+  "formula": "return if save.BundlesReceived.ban_o == 1 then 1 else 0",
   "params": [],
   "state": [
    "BundlesReceived"
@@ -19943,11 +20005,12 @@
    "RiftStuff",
    "Sailing",
    "Summoning",
+   "Thingies",
    "Windwalker",
    "getLOG",
    "getbonus2"
   ],
-  "formula": "return (1 + save.OptionsListAccount[125] * (2 + Sailing(\"ArtifactBonus\", 4, 1)) / 100) * (1 + getbonus2(1, 178, -1) * getLOG(save.OptionsListAccount[138]) / 100) * (1 + (RiftStuff(\"RiftSkillETC\", 3) + Ninja(\"PristineBon\", 15, 0)) / 100) * (1 + Summoning(\"VotingBonusz\", 11, 0) / 100) * (1 + 2 * save.OptionsListAccount[323] * Summoning(\"EventShopOwned\", 4, 0) / 100) * (1 + save.OptionsListAccount[354] * Companions(17 = Biggole Mole) / 100) * (1 + save.OptionsListAccount[364] * Windwalker(\"CompassBonus\", 43, 0) / 100)",
+  "formula": "return (1 + save.OptionsListAccount[125] * (2 + Sailing(\"ArtifactBonus\", 4, 1)) / 100) * (1 + getbonus2(1, 178, -1) * getLOG(save.OptionsListAccount[138]) / 100) * (1 + (RiftStuff(\"RiftSkillETC\", 3) + Ninja(\"PristineBon\", 15, 0)) / 100) * (1 + Summoning(\"VotingBonusz\", 11, 0) / 100) * (1 + 2 * save.OptionsListAccount[323] * Summoning(\"EventShopOwned\", 4, 0) / 100) * (1 + save.OptionsListAccount[354] * Companions(17 = Biggole Mole) / 100) * (1 + save.OptionsListAccount[364] * Windwalker(\"CompassBonus\", 43, 0) / 100) * (1 + save.OptionsListAccount[479] * Thingies(\"LegendPTS_bonus\", 17, 0) / 100)",
   "params": [],
   "state": [
    "OptionsListAccount"

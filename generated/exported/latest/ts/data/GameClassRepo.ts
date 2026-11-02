@@ -63,7 +63,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 5,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 2,
             "name": new GameText("JOURNEYMAN"),
@@ -94,7 +95,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 3,
             "name": new GameText("MAESTRO"),
@@ -125,7 +127,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 4,
             "name": new GameText("VOIDWALKER"),
@@ -156,7 +159,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 5,
             "name": new GameText("INFINILYTE"),
@@ -185,7 +189,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 6,
             "name": new GameText("RAGE_BASICS"),
@@ -214,7 +219,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 5,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 7,
             "name": new GameText("WARRIOR"),
@@ -246,7 +252,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 8,
             "name": new GameText("BARBARIAN"),
@@ -277,7 +284,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 9,
             "name": new GameText("SQUIRE"),
@@ -308,7 +316,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 180,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 10,
             "name": new GameText("BLOOD_BERSERKER"),
@@ -362,7 +371,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 150,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 12,
             "name": new GameText("DIVINE_KNIGHT"),
@@ -416,7 +426,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 800,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 14,
             "name": new GameText("DEATH_BRINGER"),
@@ -466,7 +477,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 800,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 16,
             "name": new GameText("ROYAL_GUARDIAN"),
@@ -537,7 +549,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 5,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 19,
             "name": new GameText("ARCHER"),
@@ -569,7 +582,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 38,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 20,
             "name": new GameText("BOWMAN"),
@@ -600,7 +614,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 21,
             "name": new GameText("HUNTER"),
@@ -631,7 +646,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 170,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 22,
             "name": new GameText("SIEGE_BREAKER"),
@@ -662,7 +678,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 23,
             "name": new GameText("NOPE"),
@@ -693,7 +710,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 24,
             "name": new GameText("NOPE"),
@@ -724,7 +742,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 180,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 25,
             "name": new GameText("BEAST_MASTER"),
@@ -818,7 +837,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 1.4,
                 "x2": 800,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 29,
             "name": new GameText("WIND_WALKER"),
@@ -868,7 +888,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 5,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 31,
             "name": new GameText("MAGE"),
@@ -900,7 +921,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 6,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 32,
             "name": new GameText("WIZARD"),
@@ -931,7 +953,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 0.4,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 33,
             "name": new GameText("SHAMAN"),
@@ -962,7 +985,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 350,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 34,
             "name": new GameText("ELEMENTAL_SORCERER"),
@@ -993,7 +1017,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 35,
             "name": new GameText("SPIRITUAL_MONK"),
@@ -1024,7 +1049,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 180,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 36,
             "name": new GameText("BUBONIC_CONJUROR"),
@@ -1055,7 +1081,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 37,
             "name": new GameText("NOPE"),
@@ -1128,7 +1155,8 @@ export const initGameClassRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 800,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "index": 40,
             "name": new GameText("ARCANE_CULTIST"),

@@ -1,14 +1,17 @@
 # Gallery
 
-16 rules, rewritten from the game bundle.
+19 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
+- [CapevineBonusesSystemON](#capevinebonusessystemon)
+- [CapevineBonusMulti](#capevinebonusmulti)
 - [GalleryBonusMulti](#gallerybonusmulti)
 - [GalleryBonusSystemON](#gallerybonussystemon)
 - [HatrackBonusMulti](#hatrackbonusmulti)
+- [InitializeCapeBonuses](#initializecapebonuses)
 - [InitializeNametagBonuses](#initializenametagbonuses)
 - [InitializePremHatBonuses](#initializepremhatbonuses)
 - [InitializeTrophyBonuses](#initializetrophybonuses)
@@ -24,6 +27,36 @@
 - [PremHatBonusesSystemON](#premhatbonusessystemon)
 
 ---
+
+### CapevineBonusesSystemON
+
+```python
+if save.KillsLeft2Advance[100][0] <= 0 then 1 else 0
+```
+
+**Reads:** `KillsLeft2Advance`  
+
+### CapevineBonusMulti
+
+**Inputs:** `t`
+
+```python
+if Stuff2("GoldCapeVinesOwned", 0, 0) > t or t == 999
+    then 1 + (
+        len(save.Spelunk[54])
+        + Companions(105 = Catherine)
+    ) / 100 else 0.25
+    * (
+        1
+        + (
+            len(save.Spelunk[54])
+            + Companions(105 = Catherine)
+        ) / 100
+    )
+```
+
+**Uses:** `Companions`, `Stuff2`  
+**Reads:** `Spelunk`  
 
 ### GalleryBonusMulti
 
@@ -65,6 +98,66 @@ if save.KillsLeft2Advance[250][0] <= 0 then 1 else 0
 
 **Uses:** `Companions`, `Minehead`, `Summoning`, `SushiStuff`  
 **Reads:** `Spelunk`  
+
+### InitializeCapeBonuses
+
+**Inputs:** `t` (read, then reused as a counter)
+
+```python
+if t != -1:
+    n = cache.DNSM
+    i = cache.DNSM.CapeVineBonTOT is not set
+else:
+    i = true
+if i:
+    n = cache.DNSM
+    s = new StringMap()
+    n.CapeVineBonTOT = s
+    for temp in range(len(save.Spelunk[54])):
+        cache.DNSM.GalleryDN1 = temp
+        n = cache.DNSM
+        s = save.Spelunk[54][temp]
+        n.GalleryDT2 = s
+        for index in range(2):
+            s = save.ItemDefinitionsGET
+            n = str(cache.DNSM.GalleryDT2)
+            if "0" != s[n]["UQ" + round(index + 1) + "txt"]:
+                temp = cache.DNSM.CapeVineBonTOT
+                n = save.ItemDefinitionsGET
+                s = str(cache.DNSM.GalleryDT2)
+                s = str(n[s]["UQ" + round(index + 1) + "txt"])
+                o = cache.DNSM.CapeVineBonTOT
+                u = save.ItemDefinitionsGET
+                n = o[str(u[str(cache.DNSM.GalleryDT2)]["UQ"
+                  + round(index + 1) + "txt"])]
+                o = Gallery(
+                    "CapevineBonusMulti",
+                    cache.DNSM.GalleryDN1, 0
+                )
+                d = save.ItemDefinitionsGET
+                d = n + o * d[str(cache.DNSM.GalleryDT2)]["UQ"
+                  + round(index + 1) + "val"]
+                temp[s] = d
+        cache.DNSM.GalleryDT = "Weapon_Power,STR,AGI,WIS,LUK,Defence"
+        for o in range(len(str(cache.DNSM.GalleryDT).split(","))):
+            temp = cache.DNSM.CapeVineBonTOT
+            n = str(str(cache.DNSM.GalleryDT).split(",")[o])
+            s = cache.DNSM.PremHatBonTOT
+            d = str(str(cache.DNSM.GalleryDT).split(",")[o])
+            d = s[d]
+            u = Gallery(
+                "CapevineBonusMulti",
+                cache.DNSM.GalleryDN1, 0
+            )
+            b = save.ItemDefinitionsGET
+            b = b[str(cache.DNSM.GalleryDT2)]
+            d += u * b[str(str(cache.DNSM.GalleryDT).split(",")[o])]
+            temp[n] = d
+return 1
+```
+
+**Uses:** `Gallery`, `split`  
+**Reads:** `DNSM`, `ItemDefinitionsGET`, `Spelunk`  
 
 ### InitializeNametagBonuses
 

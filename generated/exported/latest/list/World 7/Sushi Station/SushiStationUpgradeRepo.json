@@ -1,6 +1,6 @@
 [
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Sushi Slot",
     "maxLevel": 50,
     "costExponent": 3.5,
@@ -11,7 +11,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Fuel Capacity I",
     "maxLevel": 9999,
     "costExponent": 1.08,
@@ -22,7 +22,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Fuel Capacity II",
     "maxLevel": 9999,
     "costExponent": 1.1,
@@ -30,10 +30,28 @@
     "costMultiplier": 0,
     "description": "+{ max Fuel Capacity, and a unique @ $x Fuel Cap bonus!",
     "displayOrder": 8,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1500, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 1500,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Fuel Capacity III",
     "maxLevel": 9999,
     "costExponent": 1.12,
@@ -41,10 +59,28 @@
     "costMultiplier": 0,
     "description": "+{ max Fuel Capacity, and a unique @ $x Fuel Cap bonus!",
     "displayOrder": 19,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10000, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 10000,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Fuel Capacity IV",
     "maxLevel": 9999,
     "costExponent": 1.13,
@@ -52,10 +88,28 @@
     "costMultiplier": 0,
     "description": "+{ max Fuel Capacity, and a unique @ $x Fuel Cap bonus!",
     "displayOrder": 30,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 50000, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 50000,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Fuel Capacity V",
     "maxLevel": 9999,
     "costExponent": 1.15,
@@ -63,10 +117,19 @@
     "costMultiplier": 0,
     "description": "+{ max Fuel Capacity, and a unique @ $x Fuel Cap bonus!",
     "displayOrder": 40,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Superior Sushi Skillz",
     "maxLevel": 45,
     "costExponent": 3.8,
@@ -74,10 +137,10 @@
     "costMultiplier": 0.2,
     "description": "You can now click the Sushi on your fuel bar to change which sushi you cook, up to Tier $. This also increases fuel cost.",
     "displayOrder": 7,
-    "dollarCurve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Quality Freshness",
     "maxLevel": 25,
     "costExponent": 6.5,
@@ -88,7 +151,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Fastburn Fuel I",
     "maxLevel": 9999,
     "costExponent": 1.1,
@@ -99,7 +162,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Fastburn Fuel II",
     "maxLevel": 9999,
     "costExponent": 1.12,
@@ -107,10 +170,19 @@
     "costMultiplier": 0,
     "description": "+{% faster Fuel generation, and a unique @ $x Fuel Generation multi bonus!",
     "displayOrder": 5,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 750, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 750, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Fastburn Fuel III",
     "maxLevel": 9999,
     "costExponent": 1.14,
@@ -118,10 +190,28 @@
     "costMultiplier": 0,
     "description": "+{% faster Fuel generation, and a unique @ $x Fuel Generation multi bonus!",
     "displayOrder": 18,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5000, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 5000,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Fastburn Fuel IV",
     "maxLevel": 9999,
     "costExponent": 1.16,
@@ -129,10 +219,28 @@
     "costMultiplier": 0,
     "description": "+{% faster Fuel generation, and a unique @ $x Fuel Generation multi bonus!",
     "displayOrder": 27,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25000, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 25000,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Fastburn Fuel V",
     "maxLevel": 9999,
     "costExponent": 1.17,
@@ -140,10 +248,19 @@
     "costMultiplier": 0,
     "description": "+{% faster Fuel generation, and a unique @ $x Fuel Generation multi bonus!",
     "displayOrder": 35,
-    "dollarCurve": {"kind": "add", "per": 0.01, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Seared Knowledge",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -154,7 +271,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Hot Slot",
     "maxLevel": 20,
     "costExponent": 20,
@@ -162,10 +279,19 @@
     "costMultiplier": 0,
     "description": "Adds a new SPECIAL slot for your Sushi Station... the Hot Plate! Sushi on these slots generate $x more Bucks!",
     "displayOrder": 13,
-    "dollarCurve": {"kind": "constant", "per": 0, "base": 1.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 1.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Cold Slot",
     "maxLevel": 8,
     "costExponent": 150,
@@ -173,10 +299,19 @@
     "costMultiplier": 0,
     "description": "Adds a new SPECIAL slot for your Sushi Station... the Cold Plate! Sushi on these slots generate +$ EXP/day for ALL sushi lower tiered than this one!",
     "displayOrder": 34,
-    "dollarCurve": {"kind": "constant", "per": 0, "base": 0.2, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 0.2,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Milktoast Slot",
     "maxLevel": 12,
     "costExponent": 70,
@@ -184,10 +319,19 @@
     "costMultiplier": 0,
     "description": "Adds a new SPECIAL slot for your Sushi Station... the Milktoast Plate! Sushi on these slots generate +$ EXP/day",
     "displayOrder": 24,
-    "dollarCurve": {"kind": "constant", "per": 0, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 1,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Salt Shaker",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -198,7 +342,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Pepper Shaker",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -209,7 +353,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Saffron Shaker",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -220,7 +364,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Shake N' Bake",
     "maxLevel": 10,
     "costExponent": 100,
@@ -231,7 +375,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Bottomless Shakers",
     "maxLevel": 20,
     "costExponent": 12,
@@ -242,7 +386,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Sasaphrax Saffron",
     "maxLevel": 23,
     "costExponent": 11,
@@ -250,10 +394,10 @@
     "costMultiplier": 0,
     "description": "Saffron Shaker now generates $ hour's worth of Bucks, not just 1 hour!",
     "displayOrder": 36,
-    "dollarCurve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {"kind": "add", "per": 1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Charcoal Fireplace",
     "maxLevel": 15,
     "costExponent": 40,
@@ -264,7 +408,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Copper Firelighter",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -275,7 +419,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Potassium Firelighter",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -286,7 +430,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Lithium Firelighter",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -294,10 +438,19 @@
     "costMultiplier": 4,
     "description": "Fireplaces can be changed to pink. Sushi above pink fires generate $x more Knowledge EXP by all methods and means of doing so! Think about it.",
     "displayOrder": 39,
-    "dollarCurve": {"kind": "constant", "per": 0, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 2,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Barium Firelighter",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -305,10 +458,19 @@
     "costMultiplier": 2,
     "description": "Fireplaces can be changed to green. Sushi above green fires generate $x more Bucks.",
     "displayOrder": 25,
-    "dollarCurve": {"kind": "constant", "per": 0, "base": 2.5, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "constant",
+      "per": 0,
+      "base": 2.5,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Overtuned Fuel",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -319,7 +481,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Heat of the East Wind",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -330,7 +492,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Customer Surcharge I",
     "maxLevel": 9999,
     "costExponent": 1.14,
@@ -341,7 +503,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Customer Surcharge II",
     "maxLevel": 9999,
     "costExponent": 1.16,
@@ -352,7 +514,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Customer Surcharge III",
     "maxLevel": 9999,
     "costExponent": 1.17,
@@ -363,7 +525,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Customer Surcharge IV",
     "maxLevel": 9999,
     "costExponent": 1.19,
@@ -374,7 +536,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Customer Surcharge V",
     "maxLevel": 9999,
     "costExponent": 1.2,
@@ -385,7 +547,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Quickpay Fee",
     "maxLevel": 120,
     "costExponent": 2,
@@ -396,7 +558,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Wholesale Pricing",
     "maxLevel": 9999,
     "costExponent": 1.15,
@@ -404,10 +566,19 @@
     "costMultiplier": 0,
     "description": "All upgrades are $% cheaper, now and forever!",
     "displayOrder": 28,
-    "dollarCurve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "2nd Degree Searing",
     "maxLevel": 9999,
     "costExponent": 1.35,
@@ -415,10 +586,10 @@
     "costMultiplier": 0,
     "description": "Newly created Sushi generate +$ exp, instead of just +1 EXP. This is of course multiplied by all knowledge EXP multi's",
     "displayOrder": 31,
-    "dollarCurve": {"kind": "add", "per": 0.1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {"kind": "add", "per": 0.1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "3rd Degree Searing",
     "maxLevel": 9999,
     "costExponent": 1.15,
@@ -429,7 +600,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Combo Meter",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -440,7 +611,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "No Tax on Tips",
     "maxLevel": 9999,
     "costExponent": 1.2,
@@ -451,7 +622,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Hourly Wage Meter",
     "maxLevel": 9999,
     "costExponent": 1.08,
@@ -462,7 +633,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Movement Mittens",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -473,7 +644,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Sushi Tier Vision",
     "maxLevel": 9999,
     "costExponent": 1.2,
@@ -484,7 +655,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Sushi Service Bonuses",
     "maxLevel": 1,
     "costExponent": 1.1,
@@ -495,7 +666,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Rift Guy's Upgrade",
     "maxLevel": 0,
     "costExponent": 1.1,

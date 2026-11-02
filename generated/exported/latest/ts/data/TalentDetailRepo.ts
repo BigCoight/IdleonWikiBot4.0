@@ -17,7 +17,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 0.15,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 0,
             "name": "Health Booster",
@@ -39,7 +40,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 0.1,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 1,
             "name": "Mana Booster",
@@ -61,7 +63,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 2,
             "name": "Experience Booster",
@@ -87,7 +90,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1.8,
                 "x2": 0.2,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 3,
             "name": "Spare Change",
@@ -113,7 +117,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 4,
             "name": "Beginners Luck",
@@ -139,7 +144,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 5,
             "name": "Sharpened Axe",
@@ -165,7 +171,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 6,
             "name": "Gilded Sword",
@@ -191,7 +198,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 7,
             "name": "Kapow!",
@@ -217,7 +225,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 8,
             "name": "Star Player",
@@ -239,7 +248,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 9,
             "name": "Bucklered Up",
@@ -265,7 +275,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 10,
             "name": "Fist of Rage",
@@ -287,7 +298,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 11,
             "name": "Quickness Boots",
@@ -309,7 +321,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 12,
             "name": "Book of the Wise",
@@ -331,7 +344,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 13,
             "name": "Lucky Clover",
@@ -363,7 +377,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 15,
             "name": "Indiana Attack",
@@ -386,7 +401,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(16, <TalentDetailModel>{
@@ -397,7 +413,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.6,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 16,
             "name": "Breakin' The Bank",
@@ -419,7 +436,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 17,
             "name": "Supernova Player",
@@ -441,7 +459,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 18,
             "name": "Two Punch Man",
@@ -464,7 +483,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 3,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(19, <TalentDetailModel>{
@@ -475,7 +495,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 19,
             "name": "Gimme Gimme",
@@ -498,7 +519,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(20, <TalentDetailModel>{
@@ -509,7 +531,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 20,
             "name": "Lucky Hit",
@@ -531,7 +554,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 220,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 21,
             "name": "F'luk'ey Fabrics",
@@ -553,7 +577,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 22,
             "name": "Chaching!",
@@ -575,7 +600,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 23,
             "name": "Lucky Horseshoe",
@@ -597,7 +623,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 24,
             "name": "Curse Of Mr Looty Booty",
@@ -620,7 +647,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(25, <TalentDetailModel>{
@@ -631,7 +659,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 35,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 25,
             "name": "Its Your Birthday!",
@@ -653,7 +682,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 26,
             "name": "Cmon Out Crystals",
@@ -675,7 +705,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 36,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 27,
             "name": "Reroll Pls",
@@ -697,7 +728,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 28,
             "name": "Cards Galore",
@@ -719,7 +751,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 29,
             "name": "Rares Everywhere!",
@@ -741,7 +774,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 30,
             "name": "Coin Toss",
@@ -763,7 +797,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 31,
             "name": "Skillage Damage",
@@ -785,7 +820,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 32,
             "name": "Printer Go Brrr",
@@ -808,7 +844,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 95,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(33, <TalentDetailModel>{
@@ -819,7 +856,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 4,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 33,
             "name": "Triple Jab",
@@ -842,7 +880,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(34, <TalentDetailModel>{
@@ -853,7 +892,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 34,
             "name": "One Step Ahead",
@@ -875,7 +915,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 35,
             "name": "Lucky Charms",
@@ -897,7 +938,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 36,
             "name": "Clever Clover Obols",
@@ -919,7 +961,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 37,
             "name": "Skilliest Statue",
@@ -941,7 +984,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 38,
             "name": "Bliss N Chips",
@@ -964,7 +1008,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(39, <TalentDetailModel>{
@@ -975,7 +1020,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 39,
             "name": "Colloquial Containers",
@@ -997,7 +1043,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 40,
             "name": "Maestro Transfusion",
@@ -1020,7 +1067,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(41, <TalentDetailModel>{
@@ -1031,7 +1079,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 72,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 41,
             "name": "Crystal Countdown",
@@ -1054,7 +1103,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 1,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(42, <TalentDetailModel>{
@@ -1065,7 +1115,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 42,
             "name": "Left Hand of Learning",
@@ -1087,7 +1138,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 43,
             "name": "Right Hand of Action",
@@ -1109,7 +1161,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 44,
             "name": "Jman Was Better",
@@ -1131,7 +1184,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 45,
             "name": "Void Trial Rerun",
@@ -1154,7 +1208,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(46, <TalentDetailModel>{
@@ -1165,7 +1220,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 46,
             "name": "Void Radius",
@@ -1188,7 +1244,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(47, <TalentDetailModel>{
@@ -1199,7 +1256,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 47,
             "name": "Bossing Vain",
@@ -1222,7 +1280,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(48, <TalentDetailModel>{
@@ -1233,7 +1292,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 3,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 48,
             "name": "Quad Jab",
@@ -1256,7 +1316,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(49, <TalentDetailModel>{
@@ -1267,7 +1328,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 49,
             "name": "Enhancement Eclipse",
@@ -1289,7 +1351,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 50,
             "name": "Power Orb",
@@ -1311,7 +1374,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 51,
             "name": "Eternal Str",
@@ -1334,7 +1398,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(52, <TalentDetailModel>{
@@ -1345,7 +1410,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 52,
             "name": "Eternal Agi",
@@ -1368,7 +1434,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(53, <TalentDetailModel>{
@@ -1379,7 +1446,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 53,
             "name": "Eternal Wis",
@@ -1402,7 +1470,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(54, <TalentDetailModel>{
@@ -1413,7 +1482,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 54,
             "name": "Eternal Luk",
@@ -1436,7 +1506,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(55, <TalentDetailModel>{
@@ -1447,7 +1518,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 400,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 55,
             "name": "Exp Cultivation",
@@ -1469,7 +1541,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 56,
             "name": "Voodoo Statufication",
@@ -1491,7 +1564,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 57,
             "name": "Species Epoch",
@@ -1513,7 +1587,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 58,
             "name": "Master Of The System",
@@ -1535,7 +1610,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2.1,
                 "x2": 220,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 59,
             "name": "Blood Marrow",
@@ -1707,7 +1783,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 75,
             "name": "Happy Dude",
@@ -1729,7 +1806,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 76,
             "name": "Knucklebuster",
@@ -1751,7 +1829,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 77,
             "name": "Feather Flight",
@@ -1773,7 +1852,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 78,
             "name": "Extra Bags",
@@ -1795,7 +1875,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 21,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 79,
             "name": "Sleepin' On The Job",
@@ -1817,7 +1898,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 80,
             "name": "Bullseye",
@@ -1843,7 +1925,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 81,
             "name": "STR Summore",
@@ -1895,7 +1978,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 0.02,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 85,
             "name": "Brute Efficiency",
@@ -1917,7 +2001,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 86,
             "name": "Meat Shank",
@@ -1939,7 +2024,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 52,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 87,
             "name": "Critikill",
@@ -1961,7 +2047,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 88,
             "name": "Idle Brawling",
@@ -1983,7 +2070,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 89,
             "name": "Idle Skilling",
@@ -2005,7 +2093,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 90,
             "name": "Power Strike",
@@ -2027,7 +2116,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 91,
             "name": "Whirl",
@@ -2050,7 +2140,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(92, <TalentDetailModel>{
@@ -2061,7 +2152,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.5,
                 "x2": 0.02,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 92,
             "name": "Health Overdrive",
@@ -2083,7 +2175,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 110,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 93,
             "name": "Double Strike",
@@ -2105,7 +2198,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 94,
             "name": "Firmly Grasp It",
@@ -2128,7 +2222,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 4,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(95, <TalentDetailModel>{
@@ -2139,7 +2234,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 95,
             "name": "Strength In Numbers",
@@ -2161,7 +2257,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 96,
             "name": "'str'ess Tested Garb",
@@ -2183,7 +2280,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 97,
             "name": "Carry A Big Stick",
@@ -2205,7 +2303,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 98,
             "name": "Absolute Unit",
@@ -2227,7 +2326,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 55,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 99,
             "name": "Haungry For Gold",
@@ -2249,7 +2349,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 100,
             "name": "Big Pick",
@@ -2271,7 +2372,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 101,
             "name": "Copper Collector",
@@ -2293,7 +2395,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 102,
             "name": "Motherlode Miner",
@@ -2315,7 +2418,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 16,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 103,
             "name": "Tool Proficiency",
@@ -2337,7 +2441,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 104,
             "name": "Tempestuous Emotions",
@@ -2359,7 +2464,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 105,
             "name": "Bear Swipe",
@@ -2382,7 +2488,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(106, <TalentDetailModel>{
@@ -2393,7 +2500,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 106,
             "name": "Axe Hurl",
@@ -2416,7 +2524,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(107, <TalentDetailModel>{
@@ -2427,7 +2536,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 107,
             "name": "Mocking Shout",
@@ -2450,7 +2560,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(108, <TalentDetailModel>{
@@ -2461,7 +2572,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 108,
             "name": "No Pain No Gain",
@@ -2484,7 +2596,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(109, <TalentDetailModel>{
@@ -2495,7 +2608,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 109,
             "name": "Monster Decimator",
@@ -2517,7 +2631,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 33,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 110,
             "name": "Apocalypse Zow",
@@ -2540,7 +2655,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(111, <TalentDetailModel>{
@@ -2551,7 +2667,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 111,
             "name": "Fistful Of Obol",
@@ -2573,7 +2690,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 112,
             "name": "Strongest Statues",
@@ -2595,7 +2713,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 113,
             "name": "Blind Adrenaline",
@@ -2618,7 +2737,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(114, <TalentDetailModel>{
@@ -2629,7 +2749,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 114,
             "name": "Beefy Bottles",
@@ -2651,7 +2772,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 115,
             "name": "Worming Undercover",
@@ -2673,7 +2795,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 116,
             "name": "Bobbin' Bobbers",
@@ -2696,7 +2819,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 3,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(117, <TalentDetailModel>{
@@ -2707,7 +2831,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 117,
             "name": "All Fish Diet",
@@ -2729,7 +2854,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 118,
             "name": "Catching Some Zzz's",
@@ -2751,7 +2877,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 119,
             "name": "Back To Basics",
@@ -2773,7 +2900,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 120,
             "name": "Shockwave Slash",
@@ -2796,7 +2924,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(121, <TalentDetailModel>{
@@ -2807,7 +2936,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 121,
             "name": "Daggerang",
@@ -2830,7 +2960,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(122, <TalentDetailModel>{
@@ -2841,7 +2972,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 122,
             "name": "Bricky Skin",
@@ -2864,7 +2996,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 3,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(123, <TalentDetailModel>{
@@ -2875,7 +3008,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 18,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 123,
             "name": "Mastery Up",
@@ -2897,7 +3031,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 124,
             "name": "Balanced Spirit",
@@ -2920,7 +3055,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 39,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(125, <TalentDetailModel>{
@@ -2931,7 +3067,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 11,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 125,
             "name": "Precision Power",
@@ -2963,7 +3100,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 127,
             "name": "Shieldiest Statues",
@@ -2995,7 +3133,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 129,
             "name": "Blocky Bottles",
@@ -3017,7 +3156,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 8,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 130,
             "name": "Refinery Throttle",
@@ -3039,7 +3179,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 131,
             "name": "Redox Rates",
@@ -3061,7 +3202,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 132,
             "name": "Sharper Saws",
@@ -3083,7 +3225,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 9,
                 "x2": 75,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 133,
             "name": "Super Samples",
@@ -3115,7 +3258,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 7,
                 "x2": 15,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 135,
             "name": "Fired Up",
@@ -3137,7 +3281,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 136,
             "name": "Combustion",
@@ -3160,7 +3305,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 13,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(137, <TalentDetailModel>{
@@ -3171,7 +3317,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 137,
             "name": "Serrated Swipe",
@@ -3194,7 +3341,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(138, <TalentDetailModel>{
@@ -3205,7 +3353,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 250,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 138,
             "name": "Ember Bear",
@@ -3227,7 +3376,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 139,
             "name": "Ferocity Strike",
@@ -3249,7 +3399,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 140,
             "name": "Tough Steaks",
@@ -3271,7 +3422,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 141,
             "name": "Charred Skulls",
@@ -3293,7 +3445,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 142,
             "name": "Skill Strengthen",
@@ -3316,7 +3469,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 2,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(143, <TalentDetailModel>{
@@ -3327,7 +3481,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 143,
             "name": "Overblown Testosterone",
@@ -3350,7 +3505,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(144, <TalentDetailModel>{
@@ -3361,7 +3517,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 144,
             "name": "The Family Guy",
@@ -3383,7 +3540,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 145,
             "name": "Taste Test",
@@ -3405,7 +3563,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 146,
             "name": "Apocalypse Chow",
@@ -3428,7 +3587,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(147, <TalentDetailModel>{
@@ -3439,7 +3599,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 147,
             "name": "Waiting To Cool",
@@ -3461,7 +3622,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 148,
             "name": "Overflowing Ladle",
@@ -3483,7 +3645,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 149,
             "name": "Symbols Of Beyond ~r",
@@ -3655,7 +3818,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 165,
             "name": "Knightly Disciple",
@@ -3677,7 +3841,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 166,
             "name": "Mega Mongorang",
@@ -3700,7 +3865,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(167, <TalentDetailModel>{
@@ -3711,7 +3877,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 167,
             "name": "Divine Intervention",
@@ -3733,7 +3900,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 168,
             "name": "Orb Of Remembrance",
@@ -3755,7 +3923,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 169,
             "name": "Imbued Shockwaves",
@@ -3777,7 +3946,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 7,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 170,
             "name": "Gamer Strength",
@@ -3839,7 +4009,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 175,
             "name": "Undying Passion",
@@ -3861,7 +4032,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 176,
             "name": "1000 Hours Played",
@@ -3883,7 +4055,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 177,
             "name": "Bitty Litty",
@@ -3905,7 +4078,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 150,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 178,
             "name": "King Of The Remembered",
@@ -4087,7 +4261,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 250,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 195,
             "name": "Wraith Form",
@@ -4109,7 +4284,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 196,
             "name": "Grimoire",
@@ -4131,7 +4307,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 197,
             "name": "Sentinel Axes",
@@ -4154,7 +4331,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(198, <TalentDetailModel>{
@@ -4165,7 +4343,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 198,
             "name": "Graveyard Shift",
@@ -4188,7 +4367,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 600,
                 "x2": 120,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(199, <TalentDetailModel>{
@@ -4199,7 +4379,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 199,
             "name": "Detonation",
@@ -4222,7 +4403,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(200, <TalentDetailModel>{
@@ -4233,7 +4415,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 200,
             "name": "Marauder Style",
@@ -4255,7 +4438,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 201,
             "name": "Bulwark Style",
@@ -4277,7 +4461,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 202,
             "name": "Famine O' Fish",
@@ -4300,7 +4485,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 14,
                 "x2": 170,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(203, <TalentDetailModel>{
@@ -4311,7 +4497,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 203,
             "name": "Built Different",
@@ -4333,7 +4520,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 204,
             "name": "Ribbon Winning",
@@ -4355,7 +4543,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 205,
             "name": "Mass Irrigation",
@@ -4377,7 +4566,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 206,
             "name": "Agricultural 'preciation",
@@ -4399,7 +4589,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 207,
             "name": "Dank Ranks",
@@ -4421,7 +4612,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 208,
             "name": "Wraith Overlord",
@@ -4443,7 +4635,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 209,
             "name": "Apocalypse Wow",
@@ -4615,7 +4808,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 225,
             "name": "Castle Convene",
@@ -4637,7 +4831,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 226,
             "name": "Royal Armory",
@@ -4659,7 +4854,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 227,
             "name": "Guardian Disciple",
@@ -4681,7 +4877,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 228,
             "name": "Orb Of Verisimilitude",
@@ -4703,7 +4900,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 150,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 229,
             "name": "Regal Intervention",
@@ -4726,7 +4924,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(230, <TalentDetailModel>{
@@ -4737,7 +4936,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 230,
             "name": "Industrial Politics",
@@ -4759,7 +4959,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 400,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 231,
             "name": "Warbound Politics",
@@ -4781,7 +4982,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1.6,
                 "x2": 400,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 232,
             "name": "Aesthetic Politics",
@@ -4813,7 +5015,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 110,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 234,
             "name": "Lil' Orblets",
@@ -4835,7 +5038,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 235,
             "name": "Amber Hoard",
@@ -4857,7 +5061,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 236,
             "name": "Spelunking Specialty",
@@ -4880,7 +5085,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(237, <TalentDetailModel>{
@@ -4891,7 +5097,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 237,
             "name": "Pit O' Pages",
@@ -4914,7 +5121,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(238, <TalentDetailModel>{
@@ -4925,7 +5133,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 400,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 238,
             "name": "Grand Vein",
@@ -4947,7 +5156,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 500,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 239,
             "name": "Graded Rate",
@@ -5199,7 +5409,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 0.02,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 263,
             "name": "Elusive Efficiency",
@@ -5231,7 +5442,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 265,
             "name": "Focused Soul",
@@ -5253,7 +5465,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 266,
             "name": "Featherweight",
@@ -5275,7 +5488,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 27,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 267,
             "name": "I See You",
@@ -5297,7 +5511,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 268,
             "name": "Idle Shooting",
@@ -5319,7 +5534,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 75,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 269,
             "name": "Broken Time",
@@ -5341,7 +5557,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 270,
             "name": "Piercing Arrow",
@@ -5364,7 +5581,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(271, <TalentDetailModel>{
@@ -5375,7 +5593,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 271,
             "name": "Kung Fu Kick",
@@ -5398,7 +5617,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(272, <TalentDetailModel>{
@@ -5409,7 +5629,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.4,
                 "x2": 0.01,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 272,
             "name": "Hema Overdrive",
@@ -5431,7 +5652,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 273,
             "name": "Strafe",
@@ -5454,7 +5676,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 15,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(274, <TalentDetailModel>{
@@ -5465,7 +5688,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 274,
             "name": "Have Another!",
@@ -5487,7 +5711,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 275,
             "name": "Talented Reinvestor",
@@ -5509,7 +5734,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 276,
             "name": "Garb Of Un'agi'ng Quality",
@@ -5531,7 +5757,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 277,
             "name": "High Polymer Limbs",
@@ -5553,7 +5780,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 278,
             "name": "Sanic Speed",
@@ -5575,7 +5803,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 65,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 279,
             "name": "Robbinghood",
@@ -5597,7 +5826,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 280,
             "name": "Smeltin' Erryday",
@@ -5620,7 +5850,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(281, <TalentDetailModel>{
@@ -5631,7 +5862,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 15,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 281,
             "name": "Acme Anvil",
@@ -5653,7 +5885,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 90,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 282,
             "name": "Yea I Already Know",
@@ -5676,7 +5909,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 10,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(283, <TalentDetailModel>{
@@ -5687,7 +5921,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 75,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 283,
             "name": "Godly Creation",
@@ -5709,7 +5944,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 35,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 284,
             "name": "Veins Of The Infernal",
@@ -5731,7 +5967,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 15,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 285,
             "name": "Homing Arrows",
@@ -5754,7 +5991,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(286, <TalentDetailModel>{
@@ -5765,7 +6003,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 286,
             "name": "Magic Shortbow",
@@ -5788,7 +6027,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(287, <TalentDetailModel>{
@@ -5799,7 +6039,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 287,
             "name": "Flax Instastring",
@@ -5821,7 +6062,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 288,
             "name": "Extendo Rangeo",
@@ -5844,7 +6086,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(289, <TalentDetailModel>{
@@ -5855,7 +6098,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 289,
             "name": "Woah, That Was Fast!",
@@ -5877,7 +6121,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 45,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 290,
             "name": "Speedna",
@@ -5899,7 +6144,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 135,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 291,
             "name": "Shoeful Of Obol",
@@ -5921,7 +6167,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 292,
             "name": "Shwifty Statues",
@@ -5943,7 +6190,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 293,
             "name": "Agi Again",
@@ -5965,7 +6213,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 294,
             "name": "Velocity Vessels",
@@ -5987,7 +6236,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 295,
             "name": "Teleki'net'ic Logs",
@@ -6009,7 +6259,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 296,
             "name": "Briar Patch Runner",
@@ -6031,7 +6282,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 297,
             "name": "Bug Enthusiast",
@@ -6053,7 +6305,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 298,
             "name": "Sunset On The Hives",
@@ -6075,7 +6328,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 299,
             "name": "Previous Points",
@@ -6097,7 +6351,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 300,
             "name": "360 Noscope",
@@ -6119,7 +6374,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 301,
             "name": "Bear Trap",
@@ -6142,7 +6398,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(302, <TalentDetailModel>{
@@ -6153,7 +6410,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 55,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 302,
             "name": "Uwu Rawrrr",
@@ -6175,7 +6433,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 303,
             "name": "Stop Right There",
@@ -6198,7 +6457,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(304, <TalentDetailModel>{
@@ -6209,7 +6469,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 304,
             "name": "Have Another... Again!",
@@ -6231,7 +6492,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 36,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 305,
             "name": "Looty Mc Shooty",
@@ -6263,7 +6525,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 307,
             "name": "Straightshot Statues",
@@ -6295,7 +6558,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 309,
             "name": "Visibility Vessels",
@@ -6317,7 +6581,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 310,
             "name": "Eagle Eye",
@@ -6340,7 +6605,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(311, <TalentDetailModel>{
@@ -6351,7 +6617,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 311,
             "name": "Invasive Species",
@@ -6373,7 +6640,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 312,
             "name": "Shroom Bait",
@@ -6395,7 +6663,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 313,
             "name": "Reflective Eyesight",
@@ -6427,7 +6696,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 315,
             "name": "Ballista",
@@ -6450,7 +6720,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(316, <TalentDetailModel>{
@@ -6461,7 +6732,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 316,
             "name": "Suppressing Fire",
@@ -6484,7 +6756,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 33,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(317, <TalentDetailModel>{
@@ -6495,7 +6768,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 317,
             "name": "Firebomb",
@@ -6518,7 +6792,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(318, <TalentDetailModel>{
@@ -6529,7 +6804,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 5,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 318,
             "name": "Pirate Flag",
@@ -6552,7 +6828,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(319, <TalentDetailModel>{
@@ -6563,7 +6840,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 7,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 319,
             "name": "Plunder Ye Deceased",
@@ -6585,7 +6863,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 7,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 320,
             "name": "Crew Rowing Strength",
@@ -6647,7 +6926,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 85,
                 "x2": 150,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 325,
             "name": "Unending Loot Search",
@@ -6669,7 +6949,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 326,
             "name": "Expertly Sailed",
@@ -6691,7 +6972,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 327,
             "name": "Captain Peptalk",
@@ -6713,7 +6995,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 150,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 328,
             "name": "Archlord Of The Pirates",
@@ -7045,7 +7328,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 360,
             "name": "Cannonball",
@@ -7067,7 +7351,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 361,
             "name": "Boar Rush",
@@ -7090,7 +7375,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(362, <TalentDetailModel>{
@@ -7101,7 +7387,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 7,
                 "x2": 17,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 362,
             "name": "Whale Wallop",
@@ -7124,7 +7411,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(363, <TalentDetailModel>{
@@ -7135,7 +7423,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 13,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 363,
             "name": "Nacho Party",
@@ -7158,7 +7447,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(364, <TalentDetailModel>{
@@ -7169,7 +7459,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 364,
             "name": "Have Yet Anotha One",
@@ -7191,7 +7482,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 365,
             "name": "Animalistic Ferocity",
@@ -7213,7 +7505,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 366,
             "name": "Stacked Skulls",
@@ -7235,7 +7528,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 367,
             "name": "Skill Ambidexterity",
@@ -7258,7 +7552,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 2,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(368, <TalentDetailModel>{
@@ -7269,7 +7564,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 368,
             "name": "Adaptation Revelation",
@@ -7292,7 +7588,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(369, <TalentDetailModel>{
@@ -7313,7 +7610,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 17,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 370,
             "name": "Arena Spirit",
@@ -7336,7 +7634,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(371, <TalentDetailModel>{
@@ -7347,7 +7646,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 371,
             "name": "I Dream Of Peace And Egg",
@@ -7369,7 +7669,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 372,
             "name": "Shining Beacon Of Egg",
@@ -7391,7 +7692,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1.2,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 373,
             "name": "Curviture Of The Paw",
@@ -7413,7 +7715,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 374,
             "name": "Symbols Of Beyond ~g",
@@ -7885,7 +8188,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 250,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 420,
             "name": "Tempest Form",
@@ -7907,7 +8211,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 421,
             "name": "Compass",
@@ -7929,7 +8234,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 175,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 422,
             "name": "Spirit Ballista",
@@ -7951,7 +8257,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 423,
             "name": "Eternal Hunt",
@@ -7973,7 +8280,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 600,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 424,
             "name": "Some Commandments",
@@ -7996,7 +8304,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 250,
                 "x2": 500,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(425, <TalentDetailModel>{
@@ -8007,7 +8316,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 425,
             "name": "Windborne",
@@ -8029,7 +8339,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 426,
             "name": "Elemental Mayhem",
@@ -8052,7 +8363,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(427, <TalentDetailModel>{
@@ -8063,7 +8375,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 427,
             "name": "Pumpin' Power",
@@ -8085,7 +8398,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 428,
             "name": "Unreal Agility",
@@ -8107,7 +8421,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2.5,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 429,
             "name": "Shiny Medallions",
@@ -8129,7 +8444,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 430,
             "name": "Price Recession",
@@ -8151,7 +8467,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 0.1,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 431,
             "name": "Sneaky Skilling",
@@ -8174,7 +8491,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 400,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(432, <TalentDetailModel>{
@@ -8185,7 +8503,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 432,
             "name": "Generational Gemstones",
@@ -8207,7 +8526,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 433,
             "name": "Dustwalker",
@@ -8229,7 +8549,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.05,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 434,
             "name": "Slayer Abominator",
@@ -8351,7 +8672,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 0.02,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 445,
             "name": "Smart Efficiency",
@@ -8373,7 +8695,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 446,
             "name": "Overclocked Energy",
@@ -8395,7 +8718,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 17,
                 "x2": 45,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 447,
             "name": "Farsight",
@@ -8418,7 +8742,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 33,
                 "x2": 45,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(448, <TalentDetailModel>{
@@ -8429,7 +8754,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 448,
             "name": "Idle Casting",
@@ -8451,7 +8777,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 449,
             "name": "Active Afk'Er",
@@ -8473,7 +8800,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 450,
             "name": "Energy Bolt",
@@ -8495,7 +8823,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 451,
             "name": "Mini Fireball",
@@ -8517,7 +8846,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.5,
                 "x2": 0.02,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 452,
             "name": "Mana Overdrive",
@@ -8539,7 +8869,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 453,
             "name": "Teleport",
@@ -8561,7 +8892,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 110,
                 "x2": 25,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 454,
             "name": "You're Next",
@@ -8584,7 +8916,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(455, <TalentDetailModel>{
@@ -8595,7 +8928,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 455,
             "name": "Knowledge Is Power",
@@ -8617,7 +8951,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 456,
             "name": "Unt'wis'ted Robes",
@@ -8639,7 +8974,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 457,
             "name": "Power Overwhelming",
@@ -8661,7 +8997,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 53,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 458,
             "name": "Free Meal",
@@ -8683,7 +9020,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 459,
             "name": "Individual Insight",
@@ -8705,7 +9043,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 10,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 460,
             "name": "Log On Logs",
@@ -8728,7 +9067,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(461, <TalentDetailModel>{
@@ -8739,7 +9079,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 461,
             "name": "Leaf Thief",
@@ -8761,7 +9102,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 462,
             "name": "Deforesting All Doubt",
@@ -8783,7 +9125,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 463,
             "name": "Choppin It Up Ez",
@@ -8806,7 +9149,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5.7,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(464, <TalentDetailModel>{
@@ -8817,7 +9161,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 464,
             "name": "Inner Peace",
@@ -8839,7 +9184,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 465,
             "name": "Ice Shards",
@@ -8861,7 +9207,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 466,
             "name": "Floor Is Lava",
@@ -8884,7 +9231,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(467, <TalentDetailModel>{
@@ -8895,7 +9243,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 467,
             "name": "Tornado",
@@ -8918,7 +9267,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(468, <TalentDetailModel>{
@@ -8929,7 +9279,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 468,
             "name": "Speedy Book",
@@ -8952,7 +9303,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 15,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(469, <TalentDetailModel>{
@@ -8963,7 +9315,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 469,
             "name": "Mana Is Life",
@@ -8986,7 +9339,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(470, <TalentDetailModel>{
@@ -8997,7 +9351,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 470,
             "name": "Paperwork, Great...",
@@ -9029,7 +9384,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 472,
             "name": "Staring Statues",
@@ -9061,7 +9417,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 474,
             "name": "Fuscia Flasks",
@@ -9083,7 +9440,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 475,
             "name": "Charge Syphon",
@@ -9106,7 +9464,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(476, <TalentDetailModel>{
@@ -9117,7 +9476,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 476,
             "name": "Sooouls",
@@ -9139,7 +9499,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 477,
             "name": "Bless Up",
@@ -9161,7 +9522,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 478,
             "name": "Nearby Outlet",
@@ -9193,7 +9555,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 480,
             "name": "Crazy Concoctions",
@@ -9215,7 +9578,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 481,
             "name": "Auspicious Aura",
@@ -9238,7 +9602,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 35,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(482, <TalentDetailModel>{
@@ -9249,7 +9614,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 482,
             "name": "Sizzling Skull",
@@ -9272,7 +9638,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(483, <TalentDetailModel>{
@@ -9283,7 +9650,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 483,
             "name": "Tenteyecle",
@@ -9306,7 +9674,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(484, <TalentDetailModel>{
@@ -9317,7 +9686,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 484,
             "name": "Instant Invincibility",
@@ -9339,7 +9709,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 485,
             "name": "Virile Vials",
@@ -9361,7 +9732,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 135,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 486,
             "name": "Occult Obols",
@@ -9383,7 +9755,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 487,
             "name": "Stupendous Statues",
@@ -9405,7 +9778,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 488,
             "name": "Wis Wumbo",
@@ -9427,7 +9801,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 489,
             "name": "Fantasia Flasks",
@@ -9449,7 +9824,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 490,
             "name": "Cranium Cooking",
@@ -9472,7 +9848,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 2,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(491, <TalentDetailModel>{
@@ -9483,7 +9860,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 491,
             "name": "Busy Brewin'",
@@ -9505,7 +9883,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 492,
             "name": "Bubble Breakthrough",
@@ -9528,7 +9907,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 0.02,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(493, <TalentDetailModel>{
@@ -9539,7 +9919,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 493,
             "name": "Sharing Some Smarts",
@@ -9561,7 +9942,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 494,
             "name": "Earlier Education",
@@ -9583,7 +9965,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 495,
             "name": "Meteor Shower",
@@ -9606,7 +9989,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 7,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(496, <TalentDetailModel>{
@@ -9617,7 +10001,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 496,
             "name": "Lightning Barrage",
@@ -9640,7 +10025,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(497, <TalentDetailModel>{
@@ -9651,7 +10037,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 497,
             "name": "Radiant Chainbolt",
@@ -9674,7 +10061,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 10,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(498, <TalentDetailModel>{
@@ -9685,7 +10073,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 17,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 498,
             "name": "Dimensional Wormhole",
@@ -9708,7 +10097,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(499, <TalentDetailModel>{
@@ -9719,7 +10109,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 75,
                 "x2": 110,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 499,
             "name": "Chaotic Force",
@@ -9741,7 +10132,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 7,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 500,
             "name": "Believer Strength",
@@ -9803,7 +10195,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 505,
             "name": "Polytheism",
@@ -9825,7 +10218,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 506,
             "name": "Shared Beliefs",
@@ -9847,7 +10241,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 507,
             "name": "Gods Chosen Children",
@@ -9869,7 +10264,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1.5,
                 "x2": 150,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 508,
             "name": "Wormhole Emperor",
@@ -10051,7 +10447,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 17,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 525,
             "name": "Chemical Warfare",
@@ -10074,7 +10471,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(526, <TalentDetailModel>{
@@ -10085,7 +10483,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 5,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 526,
             "name": "Flatulent Spirit",
@@ -10108,7 +10507,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 1,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(527, <TalentDetailModel>{
@@ -10119,7 +10519,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 527,
             "name": "Tampered Injection",
@@ -10141,7 +10542,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 280,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 528,
             "name": "Plague Stricken",
@@ -10163,7 +10565,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 529,
             "name": "Raise Dead",
@@ -10185,7 +10588,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 7,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 530,
             "name": "Wired In Power",
@@ -10207,7 +10611,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 531,
             "name": "Memorial Skulls",
@@ -10229,7 +10634,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 532,
             "name": "Skill Wiz",
@@ -10252,7 +10658,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 2,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(533, <TalentDetailModel>{
@@ -10263,7 +10670,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 533,
             "name": "Utmost Intellect",
@@ -10286,7 +10694,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(534, <TalentDetailModel>{
@@ -10307,7 +10716,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 535,
             "name": "Purple Tube",
@@ -10329,7 +10739,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 536,
             "name": "Green Tube",
@@ -10351,7 +10762,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 537,
             "name": "Essence Transferral",
@@ -10373,7 +10785,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 538,
             "name": "Upload Squared",
@@ -10395,7 +10808,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 20,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 539,
             "name": "Symbols Of Beyond ~p",
@@ -10867,7 +11281,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 585,
             "name": "Arcanist Form",
@@ -10889,7 +11304,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 586,
             "name": "Tesseract",
@@ -10911,7 +11327,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 587,
             "name": "Arcane Skulls",
@@ -10933,7 +11350,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 588,
             "name": "Arcane Crystals",
@@ -10955,7 +11373,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 500,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 589,
             "name": "Overwhelming Energy",
@@ -10977,7 +11396,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 590,
             "name": "Ghastly Power",
@@ -11000,7 +11420,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(591, <TalentDetailModel>{
@@ -11011,7 +11432,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 591,
             "name": "Ghoulish Power",
@@ -11034,7 +11456,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(592, <TalentDetailModel>{
@@ -11045,7 +11468,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1.5,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 592,
             "name": "Labotomizer",
@@ -11067,7 +11491,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 593,
             "name": "Individuality",
@@ -11089,7 +11514,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 594,
             "name": "Primo Prisma",
@@ -11111,7 +11537,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 500,
                 "x2": 220,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 595,
             "name": "Essential Essence",
@@ -11133,7 +11560,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 596,
             "name": "Passion Of The Summon",
@@ -11156,7 +11584,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 150,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(597, <TalentDetailModel>{
@@ -11167,7 +11596,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 597,
             "name": "Absolute Stardom",
@@ -11189,7 +11619,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 598,
             "name": "Tachyon Truth",
@@ -11211,7 +11642,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.5,
                 "x2": 250,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 599,
             "name": "Backup Energy",
@@ -11234,7 +11666,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(600, <TalentDetailModel>{
@@ -11395,7 +11828,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 615,
             "name": "Bored To Death",
@@ -11417,7 +11851,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 616,
             "name": "Beginner Best Class",
@@ -11439,7 +11874,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 617,
             "name": "Studious Quester",
@@ -11461,7 +11897,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 618,
             "name": "Quest Chungus",
@@ -11483,7 +11920,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 174,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 619,
             "name": "Crystals 4 Dayys",
@@ -11505,7 +11943,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 620,
             "name": "Will Of The Eldest",
@@ -11527,7 +11966,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 621,
             "name": "Tick Tock",
@@ -11549,7 +11989,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 130,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 622,
             "name": "Stonks!",
@@ -11571,7 +12012,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 623,
             "name": "Roll Da Dice",
@@ -11593,7 +12035,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 624,
             "name": "Attacks On Simmer",
@@ -11615,7 +12058,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.7,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 625,
             "name": "Toilet Paper Postage",
@@ -11637,7 +12081,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 150,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 626,
             "name": "Exp Converter",
@@ -11659,7 +12104,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 66,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 627,
             "name": "Goblet Of Hemoglobin",
@@ -11681,7 +12127,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 628,
             "name": "Cardiovascular!",
@@ -11703,7 +12150,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 75,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 629,
             "name": "Pulsation",
@@ -11725,7 +12173,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 1.7,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 630,
             "name": "Convert Better, Darnit!",
@@ -11747,7 +12196,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 631,
             "name": "Frothy Malk",
@@ -11769,7 +12219,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 632,
             "name": "Just Exp",
@@ -11791,7 +12242,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 633,
             "name": "Milkyway Candies",
@@ -11813,7 +12265,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 634,
             "name": "Telekinetic Storage",
@@ -11835,7 +12288,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 635,
             "name": "Printer Sampling",
@@ -11857,7 +12311,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 250,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 636,
             "name": "Supersource",
@@ -11879,7 +12334,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 637,
             "name": "Action Frenzy",
@@ -11901,7 +12357,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 638,
             "name": "Dungeonic Damage",
@@ -11923,7 +12380,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 639,
             "name": "Shrine Architect",
@@ -11945,7 +12403,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 640,
             "name": "Mega Crit",
@@ -11968,7 +12427,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(641, <TalentDetailModel>{
@@ -11979,7 +12439,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 641,
             "name": "Tiptoe Quickness",
@@ -12002,7 +12463,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             }
         }),
         new TalentDetailBase(642, <TalentDetailModel>{
@@ -12013,7 +12475,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 0.2,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 642,
             "name": "Ubercharged Health",
@@ -12035,7 +12498,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 75,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 643,
             "name": "Coins For Charon",
@@ -12057,7 +12521,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 644,
             "name": "American Tipper",
@@ -12079,7 +12544,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 645,
             "name": "Overaccurate Crit",
@@ -12101,7 +12567,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 646,
             "name": "Ancient Multitool",
@@ -12123,7 +12590,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 647,
             "name": "Statue Metallurgy",
@@ -12155,7 +12623,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 649,
             "name": "Filthy Damage",
@@ -12177,7 +12646,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.75,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 650,
             "name": "Rando Event Looty",
@@ -12199,7 +12669,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 651,
             "name": "Spice Spillage",
@@ -12221,7 +12692,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 652,
             "name": "Stat Overload",
@@ -12243,7 +12715,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0.35,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 653,
             "name": "Dummy Thicc Stats",
@@ -12265,7 +12738,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 654,
             "name": "Monolithialism",
@@ -12287,7 +12761,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 655,
             "name": "Boss Battle Spillover",
@@ -12309,7 +12784,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 656,
             "name": "Dreamer Damage",
@@ -12331,7 +12807,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 657,
             "name": "Cash Money",
@@ -12353,7 +12830,8 @@ export const initTalentDetailRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 658,
             "name": "Quest KAPOW!",

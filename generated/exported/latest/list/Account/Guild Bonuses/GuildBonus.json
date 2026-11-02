@@ -1,6 +1,15 @@
 [
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 700, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 700,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "name": "Guild Gifts",
     "xPos": 194,
     "yPos": 401,
@@ -16,7 +25,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Stat Runes",
     "xPos": 110,
     "yPos": 395,
@@ -32,7 +50,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 70, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 70,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Rucksack",
     "xPos": 115,
     "yPos": 329,
@@ -48,7 +75,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Power of Pow",
     "xPos": 90,
     "yPos": 265,
@@ -64,7 +100,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "REM Fighting",
     "xPos": 98,
     "yPos": 201,
@@ -80,7 +125,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Make or Break",
     "xPos": 98,
     "yPos": 137,
@@ -96,7 +150,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Multi Tool",
     "xPos": 160,
     "yPos": 265,
@@ -112,7 +175,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Sleepy Skiller",
     "xPos": 167,
     "yPos": 201,
@@ -128,7 +200,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 20, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 20,
+      "round": "",
+      "formula": ""
+    },
     "name": "Coin Supercharger",
     "xPos": 167,
     "yPos": 137,
@@ -144,7 +225,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 200, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 200,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Bonus GP for small guilds",
     "xPos": 194,
     "yPos": 335,
@@ -160,7 +250,16 @@
     "membersFrom": 10
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Gold Charm",
     "xPos": 284,
     "yPos": 395,
@@ -176,7 +275,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 120, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 120,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Star Dazzle",
     "xPos": 270,
     "yPos": 329,
@@ -192,7 +300,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "C2 Card Spotter",
     "xPos": 238,
     "yPos": 265,
@@ -208,7 +325,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 16, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 16,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Bestone",
     "xPos": 232,
     "yPos": 201,
@@ -224,7 +350,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 120, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 120,
+      "round": "",
+      "formula": ""
+    },
     "name": "Skilley Skillet",
     "xPos": 232,
     "yPos": 137,
@@ -240,7 +375,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 28, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 28,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Craps",
     "xPos": 305,
     "yPos": 265,
@@ -256,7 +400,16 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 26, "x2": 50, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 26,
+      "x2": 50,
+      "round": "",
+      "formula": ""
+    },
     "name": "Anotha One",
     "xPos": 296,
     "yPos": 201,
@@ -272,7 +425,7 @@
     "membersFrom": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Wait A Minute",
     "xPos": 296,
     "yPos": 137,

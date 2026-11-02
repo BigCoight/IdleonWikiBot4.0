@@ -1,6 +1,6 @@
 [
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Pathfinder",
     "baseCost": 2,
     "costScaling": 1.1,
@@ -17,7 +17,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Elemental Path",
     "baseCost": 30,
     "costScaling": 3.1,
@@ -34,7 +34,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Elemental Vision",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -51,7 +51,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Weapon Drop",
     "baseCost": 14,
     "costScaling": 1.1,
@@ -68,7 +68,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Stone Drop",
     "baseCost": 20,
     "costScaling": 1.1,
@@ -85,7 +85,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Medallion Collection",
     "baseCost": 50,
     "costScaling": 1.1,
@@ -102,7 +102,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Medallion Magnate",
     "baseCost": 8,
     "costScaling": 28,
@@ -119,7 +119,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "The Luck Factor",
     "baseCost": 8,
     "costScaling": 9.6,
@@ -136,7 +136,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Elemental Destruction",
     "baseCost": 8,
     "costScaling": 1.6,
@@ -153,7 +153,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Top of the Mornin'",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -170,7 +170,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Weapon Improvement",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -187,7 +187,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Stone Failsafe",
     "baseCost": 8,
     "costScaling": 1.9,
@@ -204,7 +204,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Ring Drop",
     "baseCost": 40,
     "costScaling": 1.1,
@@ -221,7 +221,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Fighter Path",
     "baseCost": 2,
     "costScaling": 2.9,
@@ -238,7 +238,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage",
     "baseCost": 4,
     "costScaling": 1.12,
@@ -255,7 +255,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Mega Damage",
     "baseCost": 8,
     "costScaling": 1.15,
@@ -272,7 +272,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Crits",
     "baseCost": 8,
     "costScaling": 1.7,
@@ -289,7 +289,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy",
     "baseCost": 5,
     "costScaling": 1.07,
@@ -306,7 +306,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Multishot",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -323,7 +323,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Bullseye",
     "baseCost": 8,
     "costScaling": 1.085,
@@ -340,7 +340,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Maxhit",
     "baseCost": 8,
     "costScaling": 1.35,
@@ -357,7 +357,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Rapidshot",
     "baseCost": 8,
     "costScaling": 1.75,
@@ -374,7 +374,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Stardust Hoarding",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -391,7 +391,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Cooldust Hoarding",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -408,7 +408,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Ultra Damage",
     "baseCost": 8,
     "costScaling": 1.15,
@@ -425,7 +425,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest One Huuuundred and Eighty",
     "baseCost": 8,
     "costScaling": 1.13,
@@ -442,7 +442,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Mastery Destruction",
     "baseCost": 8,
     "costScaling": 1.35,
@@ -459,7 +459,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Survival Path",
     "baseCost": 4,
     "costScaling": 3,
@@ -476,7 +476,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Heartbeat",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -493,7 +493,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Defence",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -510,7 +510,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Moondust Hoarding",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -527,7 +527,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Mountains of Dust",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -544,7 +544,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Reach",
     "baseCost": 8,
     "costScaling": 1.3,
@@ -561,7 +561,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Novadust Discovery",
     "baseCost": 8,
     "costScaling": 1.2,
@@ -578,7 +578,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Solardust Hoarding",
     "baseCost": 8,
     "costScaling": 1.42,
@@ -595,7 +595,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "5 Minute Mile",
     "baseCost": 8,
     "costScaling": 1.15,
@@ -612,7 +612,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Knockoff Compass",
     "baseCost": 8,
     "costScaling": 1.75,
@@ -626,10 +626,19 @@
     "path": 2,
     "description": "All compass upgrades are +$% Cheaper!",
     "group": "Survival",
-    "dollarCurve": {"kind": "cheaper", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    }
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Can't Touch This",
     "baseCost": 8,
     "costScaling": 1.6,
@@ -646,7 +655,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Spire of Dust",
     "baseCost": 8,
     "costScaling": 1.4,
@@ -663,7 +672,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Circle Supremacy",
     "baseCost": 8,
     "costScaling": 1.9,
@@ -680,7 +689,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Nomadic Path",
     "baseCost": 8,
     "costScaling": 2.8,
@@ -697,7 +706,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Jade Coinage",
     "baseCost": 8,
     "costScaling": 1.07,
@@ -714,7 +723,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Critter Culture",
     "baseCost": 8,
     "costScaling": 1.4,
@@ -731,7 +740,16 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.02, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "add",
+      "per": 0.02,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Moon of Print",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -748,7 +766,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Exalted Stamps",
     "baseCost": 95,
     "costScaling": 20,
@@ -765,7 +783,16 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "double", "per": 1, "base": 0, "every": 50, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {
+      "kind": "double",
+      "per": 1,
+      "base": 0,
+      "every": 50,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
     "name": "Moon of Sneak",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -782,7 +809,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Talented Masters",
     "baseCost": 8,
     "costScaling": 1.22,
@@ -799,7 +826,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Magnesium Atom",
     "baseCost": 80,
     "costScaling": 1.1,
@@ -816,7 +843,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Moon of Damage",
     "baseCost": 8,
     "costScaling": 1.06,
@@ -833,7 +860,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "All Knowing Eye",
     "baseCost": 8,
     "costScaling": 1.05,
@@ -850,7 +877,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Atomic Cost Crash",
     "baseCost": 8,
     "costScaling": 1.18,
@@ -867,7 +894,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Moon of Experience",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -884,7 +911,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Opa Opa Opa!",
     "baseCost": 8,
     "costScaling": 2.1,
@@ -901,7 +928,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Atomic Potential",
     "baseCost": 8,
     "costScaling": 1.95,
@@ -918,7 +945,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Pristine Collector",
     "baseCost": 8,
     "costScaling": 1.65,
@@ -935,7 +962,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Monument Homage",
     "baseCost": 8,
     "costScaling": 1.3,
@@ -952,7 +979,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "My Talent is Best Talent",
     "baseCost": 8,
     "costScaling": 1.16,
@@ -969,7 +996,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Moon of Sleep",
     "baseCost": 8,
     "costScaling": 1.4,
@@ -986,7 +1013,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Aluminium Atom",
     "baseCost": 2800,
     "costScaling": 1.1,
@@ -1003,7 +1030,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Villagerz Learnz",
     "baseCost": 8,
     "costScaling": 1.32,
@@ -1020,7 +1047,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1037,7 +1064,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1054,7 +1081,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer III",
     "baseCost": 8,
     "costScaling": 1.21,
@@ -1071,7 +1098,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer IV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1088,7 +1115,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer V",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1105,7 +1132,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer VI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1122,7 +1149,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer VII",
     "baseCost": 8,
     "costScaling": 3.5,
@@ -1139,7 +1166,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer VIII",
     "baseCost": 8,
     "costScaling": 2.1,
@@ -1156,7 +1183,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer IX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1173,7 +1200,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer X",
     "baseCost": 8,
     "costScaling": 1.5,
@@ -1190,7 +1217,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XI",
     "baseCost": 8,
     "costScaling": 5.1,
@@ -1207,7 +1234,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1224,7 +1251,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1241,7 +1268,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XIV",
     "baseCost": 8,
     "costScaling": 1.3,
@@ -1258,7 +1285,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XV",
     "baseCost": 8,
     "costScaling": 1.2,
@@ -1275,7 +1302,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XVI",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -1292,7 +1319,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XVII",
     "baseCost": 8,
     "costScaling": 37,
@@ -1309,7 +1336,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XVIII",
     "baseCost": 8,
     "costScaling": 1.45,
@@ -1326,7 +1353,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XIX",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -1343,7 +1370,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1360,7 +1387,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXI",
     "baseCost": 8,
     "costScaling": 4.65,
@@ -1377,7 +1404,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1394,7 +1421,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXIII",
     "baseCost": 8,
     "costScaling": 1.12,
@@ -1411,7 +1438,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXIV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1428,7 +1455,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXV",
     "baseCost": 8,
     "costScaling": 1.25,
@@ -1445,7 +1472,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXVI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1462,7 +1489,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXVII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1479,7 +1506,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXVIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1496,7 +1523,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 0.1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXIX",
     "baseCost": 8,
     "costScaling": 1.5,
@@ -1513,7 +1540,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1530,7 +1557,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1547,7 +1574,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1564,7 +1591,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1581,7 +1608,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXIV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1598,7 +1625,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1615,7 +1642,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXVI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1632,7 +1659,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXVII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1649,7 +1676,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXVIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1666,7 +1693,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XXXIX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1683,7 +1710,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XL",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1700,7 +1727,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XLI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1717,7 +1744,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XLII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1734,7 +1761,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XLIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1751,7 +1778,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XLIV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1768,7 +1795,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XLV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1785,7 +1812,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Abomination Slayer XLVI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1802,7 +1829,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1819,7 +1846,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Medallion Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1836,7 +1863,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Grass Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1853,7 +1880,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Fire Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1870,7 +1897,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Stone Drops I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1887,7 +1914,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Lucky Drops I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1904,7 +1931,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Ring Drops I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1921,7 +1948,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Stone Drops II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1938,7 +1965,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Wind Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1955,7 +1982,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Lucky Drops II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1972,7 +1999,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Lucky Drops III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -1989,7 +2016,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Ice Weapon Drops",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2006,7 +2033,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Ring Drops II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2023,7 +2050,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage I",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -2040,7 +2067,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy I",
     "baseCost": 8,
     "costScaling": 1.03,
@@ -2057,7 +2084,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage IV",
     "baseCost": 8,
     "costScaling": 1.06,
@@ -2074,7 +2101,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage II",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -2091,7 +2118,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage III",
     "baseCost": 8,
     "costScaling": 1.05,
@@ -2108,7 +2135,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy II",
     "baseCost": 8,
     "costScaling": 1.04,
@@ -2125,7 +2152,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy III",
     "baseCost": 8,
     "costScaling": 1.05,
@@ -2142,7 +2169,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage X",
     "baseCost": 1,
     "costScaling": 1.04,
@@ -2159,7 +2186,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage VII",
     "baseCost": 8,
     "costScaling": 1.09,
@@ -2176,7 +2203,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy V",
     "baseCost": 8,
     "costScaling": 1.07,
@@ -2193,7 +2220,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage V",
     "baseCost": 8,
     "costScaling": 1.07,
@@ -2210,7 +2237,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage VI",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -2227,7 +2254,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy VII",
     "baseCost": 8,
     "costScaling": 1.09,
@@ -2244,7 +2271,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage VIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2261,7 +2288,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy VI",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -2278,7 +2305,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy IV",
     "baseCost": 8,
     "costScaling": 1.06,
@@ -2295,7 +2322,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Damage IX",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2312,7 +2339,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy VIII",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2329,7 +2356,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Defence I",
     "baseCost": 8,
     "costScaling": 1.05,
@@ -2346,7 +2373,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Defence III",
     "baseCost": 8,
     "costScaling": 1.08,
@@ -2363,7 +2390,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "De Dust I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2380,7 +2407,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Health I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2397,7 +2424,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Defence II",
     "baseCost": 8,
     "costScaling": 1.06,
@@ -2414,7 +2441,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "De Dust II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2431,7 +2458,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Defence VI",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2448,7 +2475,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Defence IV",
     "baseCost": 8,
     "costScaling": 1.09,
@@ -2465,7 +2492,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "De Dust III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2482,7 +2509,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Health II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2499,7 +2526,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Accuracy..?",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2516,7 +2543,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "De Dust IV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2533,7 +2560,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Tempest Defence V",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2550,7 +2577,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "De Dust V",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2567,7 +2594,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Sneaky Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2584,7 +2611,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Sneaky Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2601,7 +2628,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Sneaky Sale III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2618,7 +2645,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Printer Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2635,7 +2662,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Damage Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2652,7 +2679,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Printer Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2669,7 +2696,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Damage Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2686,7 +2713,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Damage Sale III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2703,7 +2730,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Snoozer Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2720,7 +2747,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Snoozer Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2737,7 +2764,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Snoozer Sale III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2754,7 +2781,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Experience Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2771,7 +2798,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Experience Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2788,7 +2815,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Experience Sale III",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2805,7 +2832,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Pristine Sale I",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2822,7 +2849,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Experience Sale IV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2839,7 +2866,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Experience Sale V",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2856,7 +2883,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Snoozer Sale IV",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2873,7 +2900,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Pristine Sale II",
     "baseCost": 8,
     "costScaling": 1.1,
@@ -2890,7 +2917,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Worldfinder",
     "baseCost": 2,
     "costScaling": 1.1,
@@ -2907,7 +2934,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Stop Drop and Roll",
     "baseCost": 5000,
     "costScaling": 1.1,
@@ -2924,7 +2951,7 @@
     "dollarCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Grumblo's Guarantee",
     "baseCost": 20000,
     "costScaling": 1.1,

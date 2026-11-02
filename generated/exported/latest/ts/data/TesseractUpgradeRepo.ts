@@ -16,7 +16,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Damage"),
             "baseCost": 8,
@@ -38,7 +39,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Accuracy"),
             "baseCost": 8,
@@ -60,7 +62,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Defence"),
             "baseCost": 9,
@@ -82,7 +85,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("The_Prisma_Bubble_is_Real"),
             "baseCost": 10,
@@ -104,7 +108,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Cataclysm"),
             "baseCost": 1000,
@@ -126,7 +131,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Wand_Drops"),
             "baseCost": 50,
@@ -148,7 +154,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Damage_II"),
             "baseCost": 25,
@@ -170,7 +177,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Tenteyecle_Nostalgia"),
             "baseCost": 50,
@@ -192,7 +200,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Crits"),
             "baseCost": 70,
@@ -214,7 +223,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Accuracy_II"),
             "baseCost": 100,
@@ -236,7 +246,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("World_Ender"),
             "baseCost": 1000,
@@ -258,7 +269,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Defence_II"),
             "baseCost": 150,
@@ -280,7 +292,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Singulon_Hoarding"),
             "baseCost": 200,
@@ -302,7 +315,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcane_Charging"),
             "baseCost": 350,
@@ -324,7 +338,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Supercharge"),
             "baseCost": 500,
@@ -346,7 +361,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Damage_III"),
             "baseCost": 800,
@@ -368,7 +384,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Spheres_of_Gold"),
             "baseCost": 1200,
@@ -390,7 +407,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ripple_in_Spacetime"),
             "baseCost": 1550,
@@ -412,7 +430,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Parallel_Statues"),
             "baseCost": 2000,
@@ -434,7 +453,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Accuracy_III"),
             "baseCost": 3500,
@@ -456,7 +476,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcane_Basics"),
             "baseCost": 10000,
@@ -478,7 +499,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fastcasting"),
             "baseCost": 5800,
@@ -500,7 +522,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_of_All_Trades"),
             "baseCost": 6250,
@@ -522,7 +545,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ring_Drops"),
             "baseCost": 7500,
@@ -544,7 +568,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Cataclysm_II"),
             "baseCost": 8000,
@@ -566,7 +591,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Ethereal_Opals"),
             "baseCost": 8500,
@@ -588,7 +614,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Inviting_a_Plus_One"),
             "baseCost": 5000,
@@ -610,7 +637,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Doubulon_Hoarding"),
             "baseCost": 11000,
@@ -632,7 +660,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Jewel_of_Deadly_Wrath"),
             "baseCost": 50000,
@@ -654,7 +683,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Defence_III"),
             "baseCost": 13900,
@@ -676,7 +706,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Parallel_Golden_Food"),
             "baseCost": 7000,
@@ -698,7 +729,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Cataclysm_III"),
             "baseCost": 14500,
@@ -720,7 +752,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Villager_Indoctrination"),
             "baseCost": 16500,
@@ -742,7 +775,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("My_Talents,_and_Mine_Alone"),
             "baseCost": 9000,
@@ -764,7 +798,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Verdon_Hoarding"),
             "baseCost": 19750,
@@ -786,7 +821,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Jewel_of_the_North_Winds"),
             "baseCost": 200000,
@@ -808,7 +844,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Damage_IV"),
             "baseCost": 14000,
@@ -830,7 +867,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Eternal_Stream"),
             "baseCost": 20000,
@@ -852,7 +890,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Accuracy_IV"),
             "baseCost": 30000,
@@ -874,7 +913,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Fractal_Tesseract"),
             "baseCost": 40000,
@@ -896,7 +936,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Astrology_Cultism"),
             "baseCost": 50000,
@@ -918,7 +959,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Bludon_Hoarding"),
             "baseCost": 57000,
@@ -940,7 +982,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Cataclysm_IV"),
             "baseCost": 63000,
@@ -962,7 +1005,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Jewel_of_Eternal_Energy"),
             "baseCost": 1500000,
@@ -984,7 +1028,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_of_All_Trades_II"),
             "baseCost": 85000,
@@ -1006,7 +1051,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Pinnacle_of_Prisma"),
             "baseCost": 10000,
@@ -1028,7 +1074,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Defence_IV"),
             "baseCost": 120000,
@@ -1050,7 +1097,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Gambit_Grandmaster"),
             "baseCost": 150000,
@@ -1072,7 +1120,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Vicar_of_the_Emperor"),
             "baseCost": 50000,
@@ -1094,7 +1143,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Massivon_Hoarding"),
             "baseCost": 300000,
@@ -1116,7 +1166,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Damage_V"),
             "baseCost": 500000,
@@ -1138,7 +1189,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Drop_Rate_Crossfire"),
             "baseCost": 600000,
@@ -1160,7 +1212,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Accuracy_V"),
             "baseCost": 750000,
@@ -1182,7 +1235,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_Cataclysm_V"),
             "baseCost": 950000,
@@ -1204,7 +1258,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Endless_Reductions"),
             "baseCost": 1200000,
@@ -1226,7 +1281,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Arcanist_of_All_Trades_III"),
             "baseCost": 1500000,
@@ -1248,7 +1304,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Aurion_Hoarding"),
             "baseCost": 2000000,
@@ -1270,7 +1327,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Universe_Talent"),
             "baseCost": 3000000,
@@ -1292,7 +1350,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Beyond_All_Limits"),
             "baseCost": 5000000,
@@ -1314,7 +1373,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
@@ -1336,7 +1396,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
@@ -1358,7 +1419,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,
@@ -1380,7 +1442,8 @@ export const initTesseractUpgradeRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "name": new GameText("Boundless_Energy"),
             "baseCost": 1999999999,

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.24",
+  "from": "1.25",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -795,6 +795,34 @@
     "page": "Data:Divinity Notes",
     "template": "TableNote"
    },
+   "values": {
+    "inputs": [
+     {
+      "name": "allEfficiency",
+      "label": "All Skill Efficiency"
+     },
+     {
+      "name": "miningEfficiency",
+      "label": "Mining Efficiency bubble"
+     },
+     {
+      "name": "choppingEfficiency",
+      "label": "Choppin Efficiency bubble"
+     },
+     {
+      "name": "totalStr",
+      "label": "STR"
+     },
+     {
+      "name": "totalAgi",
+      "label": "AGI"
+     },
+     {
+      "name": "totalWis",
+      "label": "WIS"
+     }
+    ]
+   },
    "rows": [
     {
      "name": "Snehebatu",
@@ -853,7 +881,8 @@
      "blessing_bonus": "+{ All Skill Efficiency",
      "blessing_curve": {
       "kind": "add",
-      "per": 5
+      "per": 5,
+      "formula": "L * 50 * min(1.8, max(0.1, 4 * pow((max(1, allEfficiency + pow((miningEfficiency + choppingEfficiency) / 100, 2) + pow((totalStr + (totalAgi + totalWis)) / 3, 0.5) / 7) + 10000) / max(10 * max(1, allEfficiency + pow((miningEfficiency + choppingEfficiency) / 100, 2) + pow((totalStr + (totalAgi + totalWis)) / 3, 0.5) / 7) + 10, 1) * 0.01, 2)))"
      },
      "blessing_note": "The game's table holds 50 a level; its code scales it by 0.1 to 1.8 by the character's own skill efficiency, lower as efficiency grows. Shown at 0.1, the factor once efficiency is high.",
      "cost_formula": "10000 * pow(2.25, L)",
@@ -1045,6 +1074,34 @@
     "page": "Data:Divinity Notes",
     "template": "TableNote"
    },
+   "values": {
+    "inputs": [
+     {
+      "name": "allEfficiency",
+      "label": "All Skill Efficiency"
+     },
+     {
+      "name": "miningEfficiency",
+      "label": "Mining Efficiency bubble"
+     },
+     {
+      "name": "choppingEfficiency",
+      "label": "Choppin Efficiency bubble"
+     },
+     {
+      "name": "totalStr",
+      "label": "STR"
+     },
+     {
+      "name": "totalAgi",
+      "label": "AGI"
+     },
+     {
+      "name": "totalWis",
+      "label": "WIS"
+     }
+    ]
+   },
    "rows": [
     {
      "name": "Snehebatu",
@@ -1079,7 +1136,8 @@
      "blessing_bonus": "+{ All Skill Efficiency",
      "blessing_curve": {
       "kind": "add",
-      "per": 5
+      "per": 5,
+      "formula": "L * 50 * min(1.8, max(0.1, 4 * pow((max(1, allEfficiency + pow((miningEfficiency + choppingEfficiency) / 100, 2) + pow((totalStr + (totalAgi + totalWis)) / 3, 0.5) / 7) + 10000) / max(10 * max(1, allEfficiency + pow((miningEfficiency + choppingEfficiency) / 100, 2) + pow((totalStr + (totalAgi + totalWis)) / 3, 0.5) / 7) + 10, 1) * 0.01, 2)))"
      },
      "blessing_note": "The game's table holds 50 a level; its code scales it by 0.1 to 1.8 by the character's own skill efficiency, lower as efficiency grows. Shown at 0.1, the factor once efficiency is high.",
      "cost_formula": "10000 * pow(2.25, L)",

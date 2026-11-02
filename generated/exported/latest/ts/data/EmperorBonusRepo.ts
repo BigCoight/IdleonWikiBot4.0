@@ -16,7 +16,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 0,
             "bonus": new GameText("}x_Ninja_Stealth"),
@@ -41,7 +42,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 1,
             "bonus": new GameText("}x_Deathbringer_Extra_Bones"),
@@ -64,7 +66,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 2,
             "bonus": new GameText("$%_cheaper_Farming_Upgrades"),
@@ -87,7 +90,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 3,
             "bonus": new GameText("+{_Opals"),
@@ -105,7 +109,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 4,
             "bonus": new GameText("}x_Windwalker_Extra_Dust"),
@@ -128,7 +133,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 5,
             "bonus": new GameText("+{%_Equinox_Bar_Fill_Rate"),
@@ -148,7 +154,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 6,
             "bonus": new GameText("}x_Arcane_Cultist_Extra_Tachyons"),
@@ -167,7 +174,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 7,
             "bonus": new GameText("}x_Gaming_Bit_gain"),
@@ -187,7 +195,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 8,
             "bonus": new GameText("}x_Summoning_Winner_Bonuses"),
@@ -204,7 +213,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 9,
             "bonus": new GameText("+{%_something_World_7ish"),
@@ -221,7 +231,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 10,
             "bonus": new GameText("+{%_something_World_7ish"),
@@ -238,7 +249,8 @@ export const initEmperorBonusRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "id": 11,
             "bonus": new GameText("+{%_Drop_Rate"),

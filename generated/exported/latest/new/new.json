@@ -1,535 +1,215 @@
 {
-  "against": "1.23b",
-  "version": "1.24",
+  "against": "1.24",
+  "version": "1.25",
   "art": [
     {
-      "key": "2CardsY25.png",
-      "id": "assets/data/2CardsY25.png",
-      "name": "Halloween Grave Card",
-      "picture": "images/2CardsY25.png",
-      "bytes": 1246,
+      "key": "B_c.png",
+      "id": "assets/data/B_c.png",
+      "name": "",
+      "picture": "images/B_c.png",
+      "bytes": 393,
       "note": ""
     },
     {
-      "key": "CardsY25.png",
-      "id": "assets/data/CardsY25.png",
-      "name": "Halloween Grave Card",
-      "picture": "",
-      "bytes": 1081,
-      "note": "1x copy (a family in overrides/layout/scale_families.toml)"
-    },
-    {
-      "key": "EquipmentHats145.png",
-      "id": "assets/data/EquipmentHats145.png",
-      "name": "Witch Hat",
-      "picture": "images/EquipmentHats145.png",
-      "bytes": 1102,
+      "key": "CapeHelpA.png",
+      "id": "assets/data/CapeHelpA.png",
+      "name": "",
+      "picture": "images/CapeHelpA.png",
+      "bytes": 2049,
       "note": ""
     },
     {
-      "key": "EquipmentHats145_x1.png",
-      "id": "assets/data/EquipmentHats145_x1.png",
+      "key": "CapeHelpB.png",
+      "id": "assets/data/CapeHelpB.png",
+      "name": "",
+      "picture": "images/CapeHelpB.png",
+      "bytes": 1072,
+      "note": ""
+    },
+    {
+      "key": "CapeVineBG.png",
+      "id": "assets/data/CapeVineBG.png",
+      "name": "",
+      "picture": "images/CapeVineBG.png",
+      "bytes": 20099,
+      "note": ""
+    },
+    {
+      "key": "CapeVineDeposit.png",
+      "id": "assets/data/CapeVineDeposit.png",
+      "name": "",
+      "picture": "images/CapeVineDeposit.png",
+      "bytes": 3401,
+      "note": ""
+    },
+    {
+      "key": "CapeVineHighlight.png",
+      "id": "assets/data/CapeVineHighlight.png",
+      "name": "",
+      "picture": "images/CapeVineHighlight.png",
+      "bytes": 1611,
+      "note": ""
+    },
+    {
+      "key": "CapeVineInfo.png",
+      "id": "assets/data/CapeVineInfo.png",
+      "name": "",
+      "picture": "images/CapeVineInfo.png",
+      "bytes": 1358,
+      "note": ""
+    },
+    {
+      "key": "CapeVineRope0.png",
+      "id": "assets/data/CapeVineRope0.png",
+      "name": "",
+      "picture": "images/CapeVineRope0.png",
+      "bytes": 313,
+      "note": ""
+    },
+    {
+      "key": "CapeVineRope1.png",
+      "id": "assets/data/CapeVineRope1.png",
+      "name": "",
+      "picture": "images/CapeVineRope1.png",
+      "bytes": 550,
+      "note": ""
+    },
+    {
+      "key": "EquipmentCape23.png",
+      "id": "assets/data/EquipmentCape23.png",
+      "name": "Lovely Balloon",
+      "picture": "images/EquipmentCape23.png",
+      "bytes": 1264,
+      "note": ""
+    },
+    {
+      "key": "EquipmentCape23_x1.png",
+      "id": "assets/data/EquipmentCape23_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 899,
+      "bytes": 1066,
       "note": "1x copy (_x1)"
     },
     {
-      "key": "EquipmentHats146.png",
-      "id": "assets/data/EquipmentHats146.png",
-      "name": "Stiltmole Mask",
-      "picture": "images/EquipmentHats146.png",
-      "bytes": 1183,
-      "note": ""
-    },
-    {
-      "key": "EquipmentHats146_x1.png",
-      "id": "assets/data/EquipmentHats146_x1.png",
+      "key": "M_c.png",
+      "id": "assets/data/M_c.png",
       "name": "",
-      "picture": "",
-      "bytes": 891,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentHats147.png",
-      "id": "assets/data/EquipmentHats147.png",
-      "name": "Warlock Hat",
-      "picture": "images/EquipmentHats147.png",
-      "bytes": 1381,
+      "picture": "images/M_c.png",
+      "bytes": 360,
       "note": ""
     },
     {
-      "key": "EquipmentHats147_x1.png",
-      "id": "assets/data/EquipmentHats147_x1.png",
+      "key": "ban_o.png",
+      "id": "assets/data/ban_o.png",
       "name": "",
-      "picture": "",
-      "bytes": 1143,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentHats148.png",
-      "id": "assets/data/EquipmentHats148.png",
-      "name": "Bronze Tournament Conehead",
-      "picture": "images/EquipmentHats148.png",
-      "bytes": 615,
+      "picture": "images/ban_o.png",
+      "bytes": 49537,
       "note": ""
     },
     {
-      "key": "EquipmentHats148_x1.png",
-      "id": "assets/data/EquipmentHats148_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 477,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentHats149.png",
-      "id": "assets/data/EquipmentHats149.png",
-      "name": "Silver Tournament Conehead",
-      "picture": "images/EquipmentHats149.png",
-      "bytes": 653,
+      "key": "sprite-2-254.png",
+      "id": "assets/graphics/1x/sprite-2-254.png",
+      "name": "Catherine",
+      "picture": "images/sprite-2-254.png",
+      "bytes": 17823,
       "note": ""
     },
     {
-      "key": "EquipmentHats149_x1.png",
-      "id": "assets/data/EquipmentHats149_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 513,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentHats150.png",
-      "id": "assets/data/EquipmentHats150.png",
-      "name": "Gold Tournament Conehead",
-      "picture": "images/EquipmentHats150.png",
-      "bytes": 666,
+      "key": "sprite-574-24.png",
+      "id": "assets/graphics/1x/sprite-574-24.png",
+      "name": "WeaponCape",
+      "picture": "images/sprite-574-24.png",
+      "bytes": 4052,
       "note": ""
     },
     {
-      "key": "EquipmentHats150_x1.png",
-      "id": "assets/data/EquipmentHats150_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 498,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentNametag44.png",
-      "id": "assets/data/EquipmentNametag44.png",
-      "name": "Spooky Scary Nametag",
-      "picture": "images/EquipmentNametag44.png",
-      "bytes": 1069,
-      "note": ""
-    },
-    {
-      "key": "EquipmentNametag44_x1.png",
-      "id": "assets/data/EquipmentNametag44_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 929,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentNametagReplica44.png",
-      "id": "assets/data/EquipmentNametagReplica44.png",
-      "name": "Spooky Scary Nametag",
-      "picture": "images/EquipmentNametagReplica44.png",
-      "bytes": 1069,
-      "note": ""
-    },
-    {
-      "key": "EquipmentNametagReplica44_x1.png",
-      "id": "assets/data/EquipmentNametagReplica44_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 929,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EventShopBuy58.png",
-      "id": "assets/data/EventShopBuy58.png",
-      "name": "",
-      "picture": "images/EventShopBuy58.png",
-      "bytes": 1328,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy59.png",
-      "id": "assets/data/EventShopBuy59.png",
-      "name": "",
-      "picture": "images/EventShopBuy59.png",
-      "bytes": 1338,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy60.png",
-      "id": "assets/data/EventShopBuy60.png",
-      "name": "",
-      "picture": "images/EventShopBuy60.png",
-      "bytes": 1390,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy61.png",
-      "id": "assets/data/EventShopBuy61.png",
-      "name": "",
-      "picture": "images/EventShopBuy61.png",
-      "bytes": 1166,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy62.png",
-      "id": "assets/data/EventShopBuy62.png",
-      "name": "",
-      "picture": "images/EventShopBuy62.png",
-      "bytes": 1412,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy63.png",
-      "id": "assets/data/EventShopBuy63.png",
-      "name": "",
-      "picture": "images/EventShopBuy63.png",
-      "bytes": 1462,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy64.png",
-      "id": "assets/data/EventShopBuy64.png",
-      "name": "",
-      "picture": "images/EventShopBuy64.png",
-      "bytes": 1291,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy65.png",
-      "id": "assets/data/EventShopBuy65.png",
-      "name": "",
-      "picture": "images/EventShopBuy65.png",
-      "bytes": 1191,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy66.png",
-      "id": "assets/data/EventShopBuy66.png",
-      "name": "",
-      "picture": "images/EventShopBuy66.png",
-      "bytes": 991,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy67.png",
-      "id": "assets/data/EventShopBuy67.png",
-      "name": "",
-      "picture": "images/EventShopBuy67.png",
-      "bytes": 1215,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy68.png",
-      "id": "assets/data/EventShopBuy68.png",
-      "name": "",
-      "picture": "images/EventShopBuy68.png",
-      "bytes": 106,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy69.png",
-      "id": "assets/data/EventShopBuy69.png",
-      "name": "",
-      "picture": "images/EventShopBuy69.png",
-      "bytes": 106,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy70.png",
-      "id": "assets/data/EventShopBuy70.png",
-      "name": "",
-      "picture": "images/EventShopBuy70.png",
-      "bytes": 106,
-      "note": ""
-    },
-    {
-      "key": "EventShopBuy71.png",
-      "id": "assets/data/EventShopBuy71.png",
-      "name": "",
-      "picture": "images/EventShopBuy71.png",
-      "bytes": 106,
-      "note": ""
-    },
-    {
-      "key": "NametagLeft_44.png",
-      "id": "assets/data/NametagLeft_44.png",
-      "name": "",
-      "picture": "images/NametagLeft_44.png",
-      "bytes": 941,
-      "note": ""
-    },
-    {
-      "key": "NametagMiddle_44.png",
-      "id": "assets/data/NametagMiddle_44.png",
-      "name": "",
-      "picture": "images/NametagMiddle_44.png",
-      "bytes": 233,
-      "note": ""
-    },
-    {
-      "key": "NametagRight_44.png",
-      "id": "assets/data/NametagRight_44.png",
-      "name": "",
-      "picture": "images/NametagRight_44.png",
-      "bytes": 918,
-      "note": ""
-    },
-    {
-      "key": "Plat144_2.png",
-      "id": "assets/data/Plat144_2.png",
-      "name": "",
-      "picture": "images/Plat144_2.png",
-      "bytes": 18312,
-      "note": ""
-    },
-    {
-      "key": "TournyMatchBG3_0.png",
-      "id": "assets/data/TournyMatchBG3_0.png",
-      "name": "",
-      "picture": "images/TournyMatchBG3_0.png",
-      "bytes": 21759,
-      "note": ""
-    },
-    {
-      "key": "TournyMatchBG3_1.png",
-      "id": "assets/data/TournyMatchBG3_1.png",
-      "name": "",
-      "picture": "images/TournyMatchBG3_1.png",
-      "bytes": 17764,
-      "note": ""
-    },
-    {
-      "key": "TournyMatchBG4_0.png",
-      "id": "assets/data/TournyMatchBG4_0.png",
-      "name": "",
-      "picture": "images/TournyMatchBG4_0.png",
-      "bytes": 21759,
-      "note": ""
-    },
-    {
-      "key": "TournyMatchBG4_1.png",
-      "id": "assets/data/TournyMatchBG4_1.png",
-      "name": "",
-      "picture": "images/TournyMatchBG4_1.png",
-      "bytes": 17764,
-      "note": ""
-    },
-    {
-      "key": "ban_n.png",
-      "id": "assets/data/ban_n.png",
-      "name": "",
-      "picture": "images/ban_n.png",
-      "bytes": 57252,
-      "note": ""
-    },
-    {
-      "key": "fallEvent2.png",
-      "id": "assets/data/fallEvent2.png",
-      "name": "Halloween Grave",
-      "picture": "images/fallEvent2.png",
-      "bytes": 5283,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-252.png",
-      "id": "assets/graphics/1x/sprite-2-252.png",
-      "name": "Monster",
-      "picture": "images/sprite-2-252.png",
-      "bytes": 81878,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-253.png",
-      "id": "assets/graphics/1x/sprite-2-253.png",
-      "name": "Guppy",
-      "picture": "images/sprite-2-253.png",
-      "bytes": 78813,
+      "key": "sprite-673-63.png",
+      "id": "assets/graphics/1x/sprite-673-63.png",
+      "name": "Scenery3",
+      "picture": "images/sprite-673-63.png",
+      "bytes": 8567,
       "note": ""
     }
   ],
   "sheets": [
     {
-      "key": "sprite-2-253.png",
-      "name": "Guppy",
-      "animations": 3
+      "key": "sprite-2-254.png",
+      "name": "Catherine",
+      "animations": 0
     }
   ],
   "rules": [
-    "MenagerieStuff.OmniJadeDailyLVs",
-    "RunCodeOfType.Event_CritterTown",
-    "RunCodeOfType.Event_NPCtype",
-    "Summoning.VaultUpgMaxLV_most"
+    "Gallery.CapevineBonusMulti",
+    "Gallery.CapevineBonusesSystemON",
+    "Gallery.InitializeCapeBonuses",
+    "Stuff2.GoldCapeVinesOwned",
+    "Thingies.Have_ban_o"
   ],
   "functions": [],
   "rows": {
     "Limited Specials History": [
-      "6a2fb3bbae93"
+      "1.24"
     ],
     "Companion": [
-      "Guppy  (w7c3)"
-    ],
-    "Card": [
-      "Halloween Grave Card  (Y25)"
+      "Catherine  (cathie)"
     ],
     "Enemy": [
-      "Guppy  (w7c3)",
-      "Halloween Grave  (fallEvent2)"
-    ],
-    "Monster Drop": [
-      "Guppy  (w7c3)",
-      "Halloween Grave  (fallEvent2)"
+      "Catherine  (cathie)"
     ],
     "Monster": [
-      "w7c3",
-      "fallEvent2"
-    ],
-    "Event Shop Upgrade": [
-      "Big Clot",
-      "Ivory Locket",
-      "Meatmaxxing",
-      "Smol Pouch",
-      "A North Star",
-      "Organic Label",
-      "Extra Lumi",
-      "Menagerie Shell",
-      "Graduate Thesis",
-      "Gilded Awnings",
-      "Full Kitchen Simmer",
-      "Slot of Friendship"
-    ],
-    "Event Box Facts": [
-      "Quest79:70",
-      "Quest79:71",
-      "Quest79:72",
-      "Quest79:73",
-      "Quest79:74",
-      "Quest79:75",
-      "Quest79:76",
-      "Quest79:77",
-      "Quest79:78",
-      "Quest79:79",
-      "Quest79:80",
-      "Quest79:81"
+      "cathie"
     ],
     "Event Pet History": [
-      "pet 6a2fb3bbae93"
-    ],
-    "Event Shop History": [
-      "56",
-      "57",
-      "59",
-      "60",
-      "61",
-      "62",
-      "63",
-      "64",
-      "65",
-      "66",
-      "67"
+      "pet 1.24"
     ],
     "Scene Picture": [
-      "0:Wheelz"
-    ],
-    "Det Drops": [
-      "Witch Hat  (EquipmentHats145)",
-      "Stiltmole Mask  (EquipmentHats146)",
-      "Halloween Pumpkin  (EquipmentHats36)"
-    ],
-    "Etc Bonus": [
-      "108"
+      "150:Hatrack2"
     ],
     "Item Code Grant": [
-      "Warlock Hat  (EquipmentHats147)",
-      "Spooky Scary Nametag  (EquipmentNametag44)",
-      "Falloween Nametag  (EquipmentNametag9)",
-      "Half Finished Research Papers  (Quest115)",
-      "Halloween Treat  (Quest79)"
+      "Lovely Balloon  (EquipmentCape23)"
     ],
     "Item Detail": [
-      "Spooky Scary Nametag  (EquipmentNametag44)",
-      "Spooky Scary Nametag  (EquipmentNametagReplica44)",
-      "Witch Hat  (EquipmentHats145)",
-      "Stiltmole Mask  (EquipmentHats146)",
-      "Warlock Hat  (EquipmentHats147)",
-      "Bronze Tournament Conehead  (EquipmentHats148)",
-      "Silver Tournament Conehead  (EquipmentHats149)",
-      "Gold Tournament Conehead  (EquipmentHats150)",
-      "CardsY25"
+      "Lovely Balloon  (EquipmentCape23)"
+    ],
+    "Item": [
+      "Lovely Balloon  (EquipmentCape23)"
     ],
     "Item Source": [
-      "Halloween Grave Card  (CardsY25)",
-      "Witch Hat  (EquipmentHats145)",
-      "Stiltmole Mask  (EquipmentHats146)",
-      "Warlock Hat  (EquipmentHats147)",
-      "Halloween Pumpkin  (EquipmentHats36)",
-      "Spooky Scary Nametag  (EquipmentNametag44)",
-      "GemQ19",
-      "RibbonBig16"
+      "Lovely Balloon  (EquipmentCape23)"
     ],
     "Specific Item": [
-      "Spooky Scary Nametag  (EquipmentNametag44)",
-      "Spooky Scary Nametag  (EquipmentNametagReplica44)",
-      "Witch Hat  (EquipmentHats145)",
-      "Stiltmole Mask  (EquipmentHats146)",
-      "Warlock Hat  (EquipmentHats147)",
-      "Bronze Tournament Conehead  (EquipmentHats148)",
-      "Silver Tournament Conehead  (EquipmentHats149)",
-      "Gold Tournament Conehead  (EquipmentHats150)",
-      "Halloween Grave Card  (CardsY25)"
-    ],
-    "Timely Source": [
-      "EventBox:Quest79:EquipmentHats146",
-      "EventBox:Quest79:EquipmentHats36",
-      "EventBox:Quest79:CardsY25",
-      "EventBox:Quest79:EquipmentHats145",
-      "EventMinigame::EquipmentNametag44",
-      "EventMinigame::Quest115",
-      "EventMinigame::EquipmentNametag9"
-    ],
-    "Dialogue Line": [
-      "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:2",
-      "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:3"
+      "Lovely Balloon  (EquipmentCape23)"
     ],
     "Stat Bonus": [
-      "MenagerieStuff.OmniJadeDailyLVs",
-      "Summoning.VaultUpgMaxLV_most"
+      "Gallery.CapevineBonusMulti"
     ],
-    "Tournament Raid Loot": [
-      "2:w7c3"
+    "Server Var": [
+      "iOS_DisGS"
     ],
     "Display Name": [
-      "Spooky Scary Nametag  (item:EquipmentNametag44)",
-      "Spooky Scary Nametag  (item:EquipmentNametagReplica44)",
-      "Witch Hat  (item:EquipmentHats145)",
-      "Stiltmole Mask  (item:EquipmentHats146)",
-      "Warlock Hat  (item:EquipmentHats147)",
-      "Bronze Tournament Conehead  (item:EquipmentHats148)",
-      "Silver Tournament Conehead  (item:EquipmentHats149)",
-      "Gold Tournament Conehead  (item:EquipmentHats150)",
-      "Guppy  (monster:w7c3)",
-      "Halloween Grave  (monster:fallEvent2)",
-      "Halloween Grave Card  (card:Y25)",
-      "Halloween Grave Card  (item:CardsY25)"
+      "Lovely Balloon  (item:EquipmentCape23)",
+      "Catherine  (monster:cathie)"
     ],
     "Font Glyph": [
-      "628:32423",
-      "628:32434",
-      "628:32435",
-      "750:47215"
+      "259:35584",
+      "558:23481",
+      "726:20301",
+      "784:26797",
+      "784:26799"
+    ],
+    "Rift Skill Mastery Facts": [
+      "19:0",
+      "19:1",
+      "19:2",
+      "19:3",
+      "19:4",
+      "19:5",
+      "19:6"
     ],
     "Slab Item Order": [
-      "Witch Hat  (EquipmentHats145)",
-      "Stiltmole Mask  (EquipmentHats146)",
-      "Warlock Hat  (EquipmentHats147)",
-      "Spooky Scary Nametag  (EquipmentNametag44)"
+      "Lovely Balloon  (EquipmentCape23)",
+      "Funny 2hr Feather  (GemP37)",
+      "Funny 2hr Slice  (Quest112)"
     ]
   },
   "sections": [],

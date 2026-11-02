@@ -17,7 +17,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Base Damage"),
             "scaling": {
@@ -38,7 +39,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Base Defence"),
             "scaling": {
@@ -59,7 +61,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Total Accuracy"),
             "scaling": {
@@ -80,7 +83,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Mining EXP gain"),
             "scaling": {
@@ -101,7 +105,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Fishing EXP gain"),
             "scaling": {
@@ -122,7 +127,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Sample Size"),
             "scaling": {
@@ -143,7 +149,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 4,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% AFK Gains Rate"),
             "scaling": {
@@ -164,7 +171,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Cap for all Liquids"),
             "scaling": {
@@ -185,7 +193,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Multikill per Tier"),
             "scaling": {
@@ -206,7 +215,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Catching EXP gain"),
             "scaling": {
@@ -227,7 +237,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Cash from Mobs"),
             "scaling": {
@@ -248,7 +259,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Cash from Mobs"),
             "scaling": {
@@ -269,7 +281,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Class EXP gain"),
             "scaling": {
@@ -290,7 +303,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Shiny Chance"),
             "scaling": {
@@ -311,7 +325,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Trapping EXP"),
             "scaling": {
@@ -332,7 +347,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Starting TD Pts"),
             "scaling": {
@@ -353,7 +369,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 1,
                 "x2": 10,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Tab 1 Talent Pt"),
             "scaling": {
@@ -374,7 +391,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Weapon Power"),
             "scaling": {
@@ -395,7 +413,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Skill EXP gain"),
             "scaling": {
@@ -416,7 +435,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Base STR"),
             "scaling": {
@@ -437,7 +457,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Base AGI"),
             "scaling": {
@@ -458,7 +479,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Base WIS"),
             "scaling": {
@@ -479,7 +501,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{ Base LUK"),
             "scaling": {
@@ -500,7 +523,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Trapping Critters"),
             "scaling": {
@@ -521,7 +545,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Worship Souls"),
             "scaling": {
@@ -542,7 +567,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Refinery Speed"),
             "scaling": {
@@ -563,7 +589,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Forge Capacity"),
             "scaling": {
@@ -584,7 +611,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Drop Rate"),
             "scaling": {
@@ -605,7 +633,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Cooking Speed"),
             "scaling": {
@@ -626,7 +655,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Lab EXP gain"),
             "scaling": {
@@ -647,7 +677,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Breed Mob DMG"),
             "scaling": {
@@ -668,7 +699,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Nugget Regen"),
             "scaling": {
@@ -689,7 +721,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Artifact Find"),
             "scaling": {
@@ -710,7 +743,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Sailing Loot"),
             "scaling": {
@@ -731,7 +765,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% W Ess gain"),
             "scaling": {
@@ -752,7 +787,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Jade gain"),
             "scaling": {
@@ -773,7 +809,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Farming EXP"),
             "scaling": {
@@ -794,7 +831,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Divinity EXP"),
             "scaling": {
@@ -815,7 +853,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Villager XP multi"),
             "scaling": {
@@ -836,7 +875,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Gold Ball Gain"),
             "scaling": {
@@ -857,7 +897,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Deathbringer Bones"),
             "scaling": {
@@ -878,7 +919,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Equinox Fill Rate"),
             "scaling": {
@@ -899,7 +941,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Monument AFK"),
             "scaling": {
@@ -920,7 +963,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Sigil EXP gains"),
             "scaling": {
@@ -941,7 +985,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Construction Build"),
             "scaling": {
@@ -962,7 +1007,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Burger"),
             "scaling": {
@@ -983,7 +1029,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Total Damage"),
             "scaling": {
@@ -1004,7 +1051,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Windwalker Dust"),
             "scaling": {
@@ -1025,7 +1073,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Medallion Chance"),
             "scaling": {
@@ -1046,7 +1095,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Breedability Rate"),
             "scaling": {
@@ -1067,7 +1117,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Arcane Tachyons"),
             "scaling": {
@@ -1088,7 +1139,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Emperor Bonuses"),
             "scaling": {
@@ -1109,7 +1161,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Sneaking XP multi"),
             "scaling": {
@@ -1130,7 +1183,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Summon XP multi"),
             "scaling": {
@@ -1151,7 +1205,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Prisma Bonuses"),
             "scaling": {
@@ -1172,7 +1227,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Spelunking Amber"),
             "scaling": {
@@ -1193,7 +1249,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Spelunk XP multi"),
             "scaling": {
@@ -1214,7 +1271,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Daily Coral"),
             "scaling": {
@@ -1235,7 +1293,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Palette Luck"),
             "scaling": {
@@ -1256,7 +1315,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Meritocracy Bonus"),
             "scaling": {
@@ -1277,7 +1337,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Class XP multi"),
             "scaling": {
@@ -1298,7 +1359,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Kruk Bubble LVs"),
             "scaling": {
@@ -1319,7 +1381,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Minehead Currency"),
             "scaling": {
@@ -1340,7 +1403,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Research XP"),
             "scaling": {
@@ -1361,7 +1425,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Megacrop Chance"),
             "scaling": {
@@ -1382,7 +1447,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% New Crown Chance"),
             "scaling": {
@@ -1403,7 +1469,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Artifact Find"),
             "scaling": {
@@ -1424,7 +1491,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Sushi Bucks"),
             "scaling": {
@@ -1445,7 +1513,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Fountain Speed"),
             "scaling": {
@@ -1466,7 +1535,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Cook Mastery EXP"),
             "scaling": {
@@ -1487,7 +1557,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 6,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Kingdom Resources"),
             "scaling": {
@@ -1508,7 +1579,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("+{% Marble Drop Rate"),
             "scaling": {
@@ -1529,7 +1601,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x Jelly Bloodcells"),
             "scaling": {
@@ -1550,7 +1623,8 @@ export const initArcadeBonus = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "effect": new GameText("}x hourly Lumi Gain"),
             "scaling": {

@@ -26,7 +26,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 5, "round": ""},
+    "bonusCurve": {
+      "kind": "intervalAdd",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1,
+      "x2": 5,
+      "round": "",
+      "formula": ""
+    },
     "index": 2,
     "name": "JOURNEYMAN",
     "familyBonus": "+{ TOTAL LUK",
@@ -39,7 +48,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 6, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 6,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 3,
     "name": "MAESTRO",
     "familyBonus": "+{% PRINTER SAMPLE SIZE",
@@ -52,7 +70,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 250, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 250,
+      "round": "",
+      "formula": ""
+    },
     "index": 4,
     "name": "VOIDWALKER",
     "familyBonus": "+{% FIGHTING AFK GAINS",
@@ -65,7 +92,7 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "index": 5,
     "name": "INFINILYTE",
     "familyBonus": "INFINILYTE",
@@ -78,7 +105,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 250, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 250,
+      "round": "",
+      "formula": ""
+    },
     "index": 6,
     "name": "RAGE BASICS",
     "familyBonus": "NO FAMILY BONUS",
@@ -91,7 +127,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 5, "round": ""},
+    "bonusCurve": {
+      "kind": "intervalAdd",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1,
+      "x2": 5,
+      "round": "",
+      "formula": ""
+    },
     "index": 7,
     "name": "WARRIOR",
     "familyBonus": "+{ TOTAL STR",
@@ -104,7 +149,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 8,
     "name": "BARBARIAN",
     "familyBonus": "+{ WEAPON POWER",
@@ -117,7 +171,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 40, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 9,
     "name": "SQUIRE",
     "familyBonus": "+{% TOTAL HP",
@@ -130,7 +193,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 180, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 180,
+      "round": "",
+      "formula": ""
+    },
     "index": 10,
     "name": "BLOOD BERSERKER",
     "familyBonus": "+{% TOTAL DAMAGE",
@@ -156,7 +228,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 50, "x2": 150, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 150,
+      "round": "",
+      "formula": ""
+    },
     "index": 12,
     "name": "DIVINE KNIGHT",
     "familyBonus": "+{% Refinery Speed",
@@ -182,7 +263,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 60, "x2": 800, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 800,
+      "round": "",
+      "formula": ""
+    },
     "index": 14,
     "name": "DEATH BRINGER",
     "familyBonus": "+{% KILL PER KILL",
@@ -208,7 +298,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 10, "x2": 800, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 800,
+      "round": "",
+      "formula": ""
+    },
     "index": 16,
     "name": "ROYAL GUARDIAN",
     "familyBonus": "+{% DROP RATE MULTIPLIER",
@@ -247,7 +346,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 5, "round": ""},
+    "bonusCurve": {
+      "kind": "intervalAdd",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1,
+      "x2": 5,
+      "round": "",
+      "formula": ""
+    },
     "index": 19,
     "name": "ARCHER",
     "familyBonus": "+{ TOTAL AGI",
@@ -260,7 +368,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 38, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 38,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 20,
     "name": "BOWMAN",
     "familyBonus": "+{% EXP WHEN FIGHT MONSTERS ACTIVELY",
@@ -273,7 +390,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 30, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 21,
     "name": "HUNTER",
     "familyBonus": "+{% EFFICIENCY FOR ALL SKILLS",
@@ -286,7 +412,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 170, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 170,
+      "round": "",
+      "formula": ""
+    },
     "index": 22,
     "name": "SIEGE BREAKER",
     "familyBonus": "+{% FASTER MINIMUM BOAT TRAVEL TIME",
@@ -299,7 +434,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 23,
     "name": "NOPE",
     "familyBonus": "MAYHEIM",
@@ -312,7 +456,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 24,
     "name": "NOPE",
     "familyBonus": "WIND WALKER",
@@ -325,7 +478,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 180, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 180,
+      "round": "",
+      "formula": ""
+    },
     "index": 25,
     "name": "BEAST MASTER",
     "familyBonus": "+{% ALL SKILL AFK GAINS",
@@ -377,7 +539,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 1.4, "x2": 800, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1.4,
+      "x2": 800,
+      "round": "",
+      "formula": ""
+    },
     "index": 29,
     "name": "WIND WALKER",
     "familyBonus": "{千 COINS FROM MOBS",
@@ -403,7 +574,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 5, "round": ""},
+    "bonusCurve": {
+      "kind": "intervalAdd",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1,
+      "x2": 5,
+      "round": "",
+      "formula": ""
+    },
     "index": 31,
     "name": "MAGE",
     "familyBonus": "+{ TOTAL WIS",
@@ -416,7 +596,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "intervalAdd", "per": 0, "base": 0, "every": 0, "x1": 1, "x2": 6, "round": ""},
+    "bonusCurve": {
+      "kind": "intervalAdd",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1,
+      "x2": 6,
+      "round": "",
+      "formula": ""
+    },
     "index": 32,
     "name": "WIZARD",
     "familyBonus": "+{ STAR TAB TALENT POINTS",
@@ -429,7 +618,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decayMulti", "per": 0, "base": 0, "every": 0, "x1": 0.4, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decayMulti",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 0.4,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 33,
     "name": "SHAMAN",
     "familyBonus": "{千@HIGHER BONUSES FROM GOLDEN FOODS",
@@ -442,7 +640,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 20, "x2": 350, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 350,
+      "round": "",
+      "formula": ""
+    },
     "index": 34,
     "name": "ELEMENTAL SORCERER",
     "familyBonus": "+{ LV FOR ALL TALENTS ABOVE LV 1",
@@ -455,7 +662,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 35,
     "name": "SPIRITUAL MONK",
     "familyBonus": "SPIRITUAL MONK",
@@ -468,7 +684,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 5, "x2": 180, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 180,
+      "round": "",
+      "formula": ""
+    },
     "index": 36,
     "name": "BUBONIC CONJUROR",
     "familyBonus": "+{% ALL STAT. STR, AGI, WIS, LUK.",
@@ -481,7 +706,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 25, "x2": 100, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
     "index": 37,
     "name": "NOPE",
     "familyBonus": "FILLER",
@@ -520,7 +754,16 @@
     "secondCurve": null
   },
   {
-    "bonusCurve": {"kind": "decay", "per": 0, "base": 0, "every": 0, "x1": 12, "x2": 800, "round": ""},
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 12,
+      "x2": 800,
+      "round": "",
+      "formula": ""
+    },
     "index": 40,
     "name": "ARCANE CULTIST",
     "familyBonus": "+{% TOTAL DMG MULTIPLIER",

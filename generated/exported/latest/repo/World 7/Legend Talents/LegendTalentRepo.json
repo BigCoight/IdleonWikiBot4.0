@@ -1,6 +1,6 @@
 {
   "Coral Restoration": {
-    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Coral Restoration",
     "maxLevel": 2,
     "bonusValue": 30,
@@ -12,7 +12,7 @@
     "dollarCurve": null
   },
   "Greatest Drop Party Ever": {
-    "bonusCurve": {"kind": "add", "per": 500, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 500, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Greatest Drop Party Ever",
     "maxLevel": 4,
     "bonusValue": 500,
@@ -24,7 +24,7 @@
     "dollarCurve": null
   },
   "Double Aint Enough": {
-    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Double Aint Enough",
     "maxLevel": 3,
     "bonusValue": 100,
@@ -33,10 +33,10 @@
     "description": "''2x Statue and Gold Food drops'' now drop in bundles of $x instead!",
     "position": 5,
     "menagerieUnlock": null,
-    "dollarCurve": {"kind": "add", "per": 1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": ""}
+    "dollarCurve": {"kind": "add", "per": 1, "base": 2, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
   },
   "Extended Database": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Extended Database",
     "maxLevel": 3,
     "bonusValue": 10,
@@ -48,7 +48,7 @@
     "dollarCurve": null
   },
   "Familiar Firesale": {
-    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 40, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Familiar Firesale",
     "maxLevel": 2,
     "bonusValue": 40,
@@ -60,7 +60,7 @@
     "dollarCurve": null
   },
   "Kruk be Bubblin'": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Kruk be Bubblin'",
     "maxLevel": 5,
     "bonusValue": 10,
@@ -72,7 +72,7 @@
     "dollarCurve": null
   },
   "The Charms got Rizz": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "The Charms got Rizz",
     "maxLevel": 2,
     "bonusValue": 25,
@@ -84,7 +84,7 @@
     "dollarCurve": null
   },
   "Super Duper Talents": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Super Duper Talents",
     "maxLevel": 5,
     "bonusValue": 10,
@@ -96,7 +96,7 @@
     "dollarCurve": null
   },
   "Buy One Get One Free": {
-    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Buy One Get One Free",
     "maxLevel": 2,
     "bonusValue": 100,
@@ -108,7 +108,7 @@
     "dollarCurve": null
   },
   "Superb Gallerium": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Superb Gallerium",
     "maxLevel": 2,
     "bonusValue": 2,
@@ -120,7 +120,7 @@
     "dollarCurve": null
   },
   "Picasso Gaming": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Picasso Gaming",
     "maxLevel": 5,
     "bonusValue": 25,
@@ -132,7 +132,7 @@
     "dollarCurve": null
   },
   "Davey Jones Returns": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Davey Jones Returns",
     "maxLevel": 4,
     "bonusValue": 15,
@@ -144,7 +144,7 @@
     "dollarCurve": null
   },
   "Opa Opal Style": {
-    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Opa Opal Style",
     "maxLevel": 3,
     "bonusValue": 100,
@@ -156,7 +156,7 @@
     "dollarCurve": null
   },
   "Blue Ribbon Certification": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Blue Ribbon Certification",
     "maxLevel": 4,
     "bonusValue": 1,
@@ -168,7 +168,7 @@
     "dollarCurve": null
   },
   "Recycled Particle Upgrades": {
-    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Recycled Particle Upgrades",
     "maxLevel": 1,
     "bonusValue": 100,
@@ -180,7 +180,7 @@
     "dollarCurve": null
   },
   "Reduced Jail Sentence": {
-    "bonusCurve": {"kind": "add", "per": 150, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 150, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Reduced Jail Sentence",
     "maxLevel": 2,
     "bonusValue": 150,
@@ -192,7 +192,7 @@
     "dollarCurve": null
   },
   "Thanatos's Teachings": {
-    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Thanatos's Teachings",
     "maxLevel": 2,
     "bonusValue": 200,
@@ -204,7 +204,7 @@
     "dollarCurve": null
   },
   "Yet Another Printer Multi": {
-    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Yet Another Printer Multi",
     "maxLevel": 2,
     "bonusValue": 5,
@@ -216,7 +216,7 @@
     "dollarCurve": null
   },
   "Cog Lover": {
-    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Cog Lover",
     "maxLevel": 2,
     "bonusValue": 2,
@@ -228,7 +228,7 @@
     "dollarCurve": null
   },
   "More Soot More Salt": {
-    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "More Soot More Salt",
     "maxLevel": 2,
     "bonusValue": 75,
@@ -240,7 +240,7 @@
     "dollarCurve": null
   },
   "Skillium Fancyson": {
-    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Skillium Fancyson",
     "maxLevel": 4,
     "bonusValue": 75,
@@ -252,7 +252,7 @@
     "dollarCurve": null
   },
   "Flopping a Full House": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Flopping a Full House",
     "maxLevel": 5,
     "bonusValue": 15,
@@ -264,7 +264,7 @@
     "dollarCurve": null
   },
   "Democracy FTW": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Democracy FTW",
     "maxLevel": 1,
     "bonusValue": 25,
@@ -276,7 +276,7 @@
     "dollarCurve": null
   },
   "Daily Shopping Spree": {
-    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Daily Shopping Spree",
     "maxLevel": 3,
     "bonusValue": 8,
@@ -288,7 +288,7 @@
     "dollarCurve": null
   },
   "May the Best Man Win": {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "May the Best Man Win",
     "maxLevel": 1,
     "bonusValue": 20,
@@ -300,7 +300,7 @@
     "dollarCurve": null
   },
   "Midusian Appetite": {
-    "bonusCurve": {"kind": "add", "per": 500, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 500, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Midusian Appetite",
     "maxLevel": 3,
     "bonusValue": 500,
@@ -312,7 +312,7 @@
     "dollarCurve": null
   },
   "Furry Friends Forever": {
-    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 200, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Furry Friends Forever",
     "maxLevel": 2,
     "bonusValue": 200,
@@ -324,7 +324,7 @@
     "dollarCurve": null
   },
   "Best Story Ever Told": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Best Story Ever Told",
     "maxLevel": 3,
     "bonusValue": 50,
@@ -336,7 +336,7 @@
     "dollarCurve": null
   },
   "+1 Slab": {
-    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "+1 Slab",
     "maxLevel": 2,
     "bonusValue": 15,
@@ -348,7 +348,7 @@
     "dollarCurve": null
   },
   "Whats in your Jar?": {
-    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Whats in your Jar?",
     "maxLevel": 2,
     "bonusValue": 20,
@@ -360,7 +360,7 @@
     "dollarCurve": null
   },
   "Lightning Fast Naps": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Lightning Fast Naps",
     "maxLevel": 2,
     "bonusValue": 25,
@@ -372,7 +372,7 @@
     "dollarCurve": null
   },
   "Big Sig Fig": {
-    "bonusCurve": {"kind": "add", "per": 150, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 150, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Big Sig Fig",
     "maxLevel": 3,
     "bonusValue": 150,
@@ -384,7 +384,7 @@
     "dollarCurve": null
   },
   "Purebred Eggs": {
-    "bonusCurve": {"kind": "add", "per": 900, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 900, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Purebred Eggs",
     "maxLevel": 1,
     "bonusValue": 900,
@@ -396,7 +396,7 @@
     "dollarCurve": null
   },
   "Inevitable Builder": {
-    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Inevitable Builder",
     "maxLevel": 2,
     "bonusValue": 75,
@@ -408,7 +408,7 @@
     "dollarCurve": null
   },
   "Blessed Be Thy Luck": {
-    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Blessed Be Thy Luck",
     "maxLevel": 2,
     "bonusValue": 100,
@@ -420,7 +420,7 @@
     "dollarCurve": null
   },
   "Obsolete No More": {
-    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Obsolete No More",
     "maxLevel": 1,
     "bonusValue": 25,
@@ -432,7 +432,7 @@
     "dollarCurve": null
   },
   "Wowa Woowa": {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Wowa Woowa",
     "maxLevel": 5,
     "bonusValue": 3,
@@ -444,7 +444,7 @@
     "dollarCurve": null
   },
   "6 O'Clock Crystals": {
-    "bonusCurve": {"kind": "add", "per": 300, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 300, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "6 O'Clock Crystals",
     "maxLevel": 1,
     "bonusValue": 300,
@@ -456,7 +456,7 @@
     "dollarCurve": null
   },
   "Shrine World Order Bill": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Shrine World Order Bill",
     "maxLevel": 1,
     "bonusValue": 1,
@@ -468,7 +468,7 @@
     "dollarCurve": null
   },
   "Super Talent Points": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Super Talent Points",
     "maxLevel": 1,
     "bonusValue": 1,
@@ -480,7 +480,7 @@
     "dollarCurve": null
   },
   "Minehead My Beloved": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Minehead My Beloved",
     "maxLevel": 6,
     "bonusValue": 50,
@@ -492,7 +492,7 @@
     "dollarCurve": null
   },
   "Two Time Jelly Operation": {
-    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": ""},
+    "bonusCurve": {"kind": "add", "per": 50, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Two Time Jelly Operation",
     "maxLevel": 6,
     "bonusValue": 50,

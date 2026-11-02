@@ -19,7 +19,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 0,
@@ -54,7 +55,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 1,
@@ -89,7 +91,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 2,
@@ -124,7 +127,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 3,
@@ -159,7 +163,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 80,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 4,
@@ -194,7 +199,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 5,
@@ -229,7 +235,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 6,
@@ -264,7 +271,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 65,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 7,
@@ -299,7 +307,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 8,
@@ -334,7 +343,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 35,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 9,
@@ -369,7 +379,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 10,
@@ -404,7 +415,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 11,
@@ -439,7 +451,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 12,
@@ -474,7 +487,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 13,
@@ -509,7 +523,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 12,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 14,
@@ -544,7 +559,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 18,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 15,
@@ -579,7 +595,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 1.4,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 16,
@@ -614,7 +631,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 17,
@@ -649,7 +667,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 80,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 18,
@@ -684,7 +703,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 19,
@@ -719,7 +739,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 20,
@@ -754,7 +775,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 21,
@@ -789,7 +811,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 22,
@@ -824,7 +847,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 23,
@@ -859,7 +883,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 23,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 24,
@@ -894,7 +919,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 25,
@@ -929,7 +955,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 26,
@@ -964,7 +991,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 2.5,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 27,
@@ -999,7 +1027,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 28,
@@ -1034,7 +1063,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 29,
@@ -1069,7 +1099,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 130,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 30,
@@ -1104,7 +1135,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 4000,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 31,
@@ -1139,7 +1171,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 500,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 32,
@@ -1174,7 +1207,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 33,
@@ -1209,7 +1243,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Power Cauldron",
             "index": 34,
@@ -1244,7 +1279,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 0,
@@ -1279,7 +1315,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 1,
@@ -1314,7 +1351,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 2,
@@ -1349,7 +1387,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 3,
@@ -1384,7 +1423,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 4,
@@ -1419,7 +1459,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 5,
@@ -1454,7 +1495,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 65,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 6,
@@ -1489,7 +1531,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 7,
@@ -1524,7 +1567,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 8,
@@ -1559,7 +1603,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 7,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 9,
@@ -1594,7 +1639,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 10,
@@ -1629,7 +1675,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 11,
@@ -1664,7 +1711,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 12,
@@ -1699,7 +1747,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 13,
@@ -1734,7 +1783,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 12,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 14,
@@ -1769,7 +1819,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 18,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 15,
@@ -1804,7 +1855,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 1.4,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 16,
@@ -1839,7 +1891,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 17,
@@ -1874,7 +1927,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 70,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 18,
@@ -1909,7 +1963,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 19,
@@ -1944,7 +1999,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 20,
@@ -1979,7 +2035,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 21,
@@ -2014,7 +2071,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 16,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 22,
@@ -2049,7 +2107,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 23,
@@ -2084,7 +2143,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 23,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 24,
@@ -2119,7 +2179,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 25,
@@ -2154,7 +2215,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 26,
@@ -2189,7 +2251,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 27,
@@ -2224,7 +2287,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 2.5,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 28,
@@ -2259,7 +2323,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 10,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 29,
@@ -2294,7 +2359,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 400,
                 "x2": 150,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 30,
@@ -2329,7 +2395,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 4000,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 31,
@@ -2364,7 +2431,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 200,
                 "x2": 500,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 32,
@@ -2399,7 +2467,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 33,
@@ -2434,7 +2503,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Quicc Cauldron",
             "index": 34,
@@ -2469,7 +2539,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 0,
@@ -2504,7 +2575,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 2,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 1,
@@ -2539,7 +2611,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 2,
@@ -2574,7 +2647,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 3,
@@ -2609,7 +2683,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 4,
@@ -2644,7 +2719,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 5,
@@ -2679,7 +2755,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 65,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 6,
@@ -2714,7 +2791,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 7,
@@ -2749,7 +2827,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 8,
@@ -2784,7 +2863,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 9,
@@ -2819,7 +2899,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 10,
@@ -2854,7 +2935,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 2.4,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 11,
@@ -2889,7 +2971,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 12,
@@ -2924,7 +3007,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 13,
@@ -2959,7 +3043,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 12,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 14,
@@ -2994,7 +3079,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 18,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 15,
@@ -3029,7 +3115,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 1.4,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 16,
@@ -3064,7 +3151,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 17,
@@ -3099,7 +3187,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 18,
@@ -3134,7 +3223,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 19,
@@ -3169,7 +3259,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 20,
@@ -3204,7 +3295,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 21,
@@ -3239,7 +3331,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 300,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 22,
@@ -3274,7 +3367,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 23,
@@ -3309,7 +3403,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 23,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 24,
@@ -3344,7 +3439,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 25,
@@ -3379,7 +3475,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 3,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 26,
@@ -3414,7 +3511,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 27,
@@ -3449,7 +3547,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 2.5,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 28,
@@ -3484,7 +3583,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 29,
@@ -3519,7 +3619,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 8,
                 "x2": 200,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 30,
@@ -3554,7 +3655,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 4000,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 31,
@@ -3589,7 +3691,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 250,
                 "x2": 500,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 32,
@@ -3624,7 +3727,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 33,
@@ -3659,7 +3763,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "High-IQ Cauldron",
             "index": 34,
@@ -3694,7 +3799,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 0,
@@ -3729,7 +3835,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 1,
@@ -3764,7 +3871,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 25,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 2,
@@ -3799,7 +3907,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 3,
@@ -3834,7 +3943,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 1.5,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 4,
@@ -3869,7 +3979,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 5,
@@ -3904,7 +4015,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 6,
@@ -3939,7 +4051,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 7,
@@ -3974,7 +4087,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 8,
@@ -4009,7 +4123,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 120,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 9,
@@ -4044,7 +4159,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 10,
@@ -4079,7 +4195,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 12,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 11,
@@ -4114,7 +4231,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 60,
                 "x2": 30,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 12,
@@ -4149,7 +4267,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 13,
@@ -4184,7 +4303,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 12,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 14,
@@ -4219,7 +4339,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 90,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 15,
@@ -4254,7 +4375,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 16,
@@ -4289,7 +4411,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0.3,
                 "x2": 13,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 17,
@@ -4324,7 +4447,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 18,
@@ -4359,7 +4483,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 15,
                 "x2": 50,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 19,
@@ -4394,7 +4519,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 135,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 20,
@@ -4429,7 +4555,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0.5,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 21,
@@ -4464,7 +4591,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 22,
@@ -4499,7 +4627,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 23,
@@ -4534,7 +4663,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 14,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 24,
@@ -4569,7 +4699,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 25,
@@ -4604,7 +4735,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 26,
@@ -4639,7 +4771,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 100,
                 "x2": 70,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 27,
@@ -4674,7 +4807,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0.3,
                 "x2": 60,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 28,
@@ -4709,7 +4843,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 29,
@@ -4744,7 +4879,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 20,
                 "x2": 100,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 30,
@@ -4779,7 +4915,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 40,
                 "x2": 300,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 31,
@@ -4814,7 +4951,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 5,
                 "x2": 500,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 32,
@@ -4849,7 +4987,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 33,
@@ -4884,7 +5023,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 99,
                 "x2": 40,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Kazam Cauldron",
             "index": 34,
@@ -4919,7 +5059,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 0,
@@ -4954,7 +5095,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 1,
@@ -4989,7 +5131,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 2,
@@ -5024,7 +5167,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 3,
@@ -5059,7 +5203,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 4,
@@ -5094,7 +5239,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 5,
@@ -5129,7 +5275,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 6,
@@ -5164,7 +5311,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 7,
@@ -5199,7 +5347,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 8,
@@ -5234,7 +5383,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 9,
@@ -5269,7 +5419,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 10,
@@ -5304,7 +5455,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 11,
@@ -5339,7 +5491,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 12,
@@ -5374,7 +5527,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 13,
@@ -5409,7 +5563,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 14,
@@ -5444,7 +5599,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 15,
@@ -5479,7 +5635,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 16,
@@ -5514,7 +5671,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 17,
@@ -5549,7 +5707,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 30,
                 "x2": 7,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 18,
@@ -5584,7 +5743,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 19,
@@ -5619,7 +5779,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 20,
@@ -5654,7 +5815,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 21,
@@ -5689,7 +5851,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 22,
@@ -5724,7 +5887,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 23,
@@ -5759,7 +5923,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 24,
@@ -5794,7 +5959,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 25,
@@ -5829,7 +5995,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 26,
@@ -5864,7 +6031,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 27,
@@ -5899,7 +6067,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 28,
@@ -5934,7 +6103,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 29,
@@ -5969,7 +6139,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 30,
@@ -6004,7 +6175,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 31,
@@ -6039,7 +6211,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 32,
@@ -6074,7 +6247,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 33,
@@ -6109,7 +6283,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 34,
@@ -6144,7 +6319,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 35,
@@ -6179,7 +6355,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 36,
@@ -6214,7 +6391,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 37,
@@ -6249,7 +6427,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 38,
@@ -6284,7 +6463,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 39,
@@ -6319,7 +6499,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 40,
@@ -6354,7 +6535,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 41,
@@ -6389,7 +6571,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 42,
@@ -6424,7 +6607,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 43,
@@ -6459,7 +6643,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 44,
@@ -6494,7 +6679,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 45,
@@ -6529,7 +6715,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 46,
@@ -6564,7 +6751,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 47,
@@ -6599,7 +6787,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 50,
                 "x2": 7,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 48,
@@ -6634,7 +6823,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 49,
@@ -6669,7 +6859,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 50,
@@ -6704,7 +6895,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 51,
@@ -6739,7 +6931,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 52,
@@ -6774,7 +6967,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 53,
@@ -6809,7 +7003,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 54,
@@ -6844,7 +7039,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 55,
@@ -6879,7 +7075,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 56,
@@ -6914,7 +7111,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 57,
@@ -6949,7 +7147,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 58,
@@ -6984,7 +7183,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 59,
@@ -7019,7 +7219,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 60,
@@ -7054,7 +7255,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 61,
@@ -7089,7 +7291,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 62,
@@ -7124,7 +7327,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 63,
@@ -7159,7 +7363,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 64,
@@ -7194,7 +7399,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 65,
@@ -7229,7 +7435,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 66,
@@ -7264,7 +7471,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 67,
@@ -7299,7 +7507,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 68,
@@ -7334,7 +7543,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 69,
@@ -7369,7 +7579,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 70,
@@ -7404,7 +7615,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 71,
@@ -7439,7 +7651,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 72,
@@ -7474,7 +7687,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 73,
@@ -7509,7 +7723,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 74,
@@ -7544,7 +7759,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 75,
@@ -7579,7 +7795,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 76,
@@ -7614,7 +7831,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 77,
@@ -7649,7 +7867,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 78,
@@ -7684,7 +7903,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 79,
@@ -7719,7 +7939,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 80,
@@ -7754,7 +7975,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 81,
@@ -7789,7 +8011,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 82,
@@ -7824,7 +8047,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 83,
@@ -7859,7 +8083,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 84,
@@ -7894,7 +8119,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 85,
@@ -7929,7 +8155,8 @@ export const initAlchemyBubbleRepo = () => {
                 "every": 0,
                 "x1": 0,
                 "x2": 0,
-                "round": ""
+                "round": "",
+                "formula": ""
             },
             "cauldron": "Vials",
             "index": 86,

@@ -5,5 +5,6 @@ export interface LevelCurveModel {
     every?: number,
     x1?: number,
     x2?: number,
-    round?: string
+    round?: string,
+    formula?: string
 }
