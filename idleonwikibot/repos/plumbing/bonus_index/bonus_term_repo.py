@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.core.bonuses.code_lists import code_lists
-from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
+    STAT_FORMULAS,
+    StatFormulasRecord,
+    StatRule,
+)
 from idleonwikibot.models.overrides.names.bonus_terms import (
     BonusTermsFile,
 )
@@ -27,10 +31,11 @@ class BonusTermRepo(Repository[BonusTerm]):
 
     def build(self) -> None:
         held = override_file(BonusTermsFile)
-        branches, readers = self._branches(), _readers()
+        record, readers = self.fact(STAT_FORMULAS), _readers()
         for at, source in enumerate(held.source):
             if self._shown(f"source {at}", source.evidence):
-                lists = branches.get(f"{source.call}.{source.dispatch or source.call}", frozenset())
+                rule = _rule(record, source.call, source.dispatch or source.call)
+                lists = code_lists(rule.code) if rule is not None else frozenset[str]()
                 # A term reading its rows through another list (a stamp's key in StampBonusIndex, its row
                 # an item) is not shown by its list alone, and stays the file's until its model reads it.
                 read = bool(lists) and source.repository in {name for one in lists for name in readers.get(one, ())}
@@ -42,13 +47,10 @@ class BonusTermRepo(Repository[BonusTerm]):
             self.version.problem(f"bonus_terms {key}: needs evidence")
         return bool(evidence)
 
-    def _branches(self) -> dict[str, frozenset[str]]:
-        """The lists each branch of the stat formulas' blocks reads, by the branch's rule (``Holes.CosmoBonusQTY``)."""
-        record = self.fact(STAT_FORMULAS)
-        if record is None:
-            return {}
-        return {f"{block}.{key}": code_lists(rule.code) for block, branches in record.blocks.items()
-                for key, rule in branches.items()}
+
+def _rule(record: StatFormulasRecord | None, call: str, key: str) -> StatRule | None:
+    """The branch the term's call runs; none for a table or save term, or a build without the fact."""
+    return record.rule(call, key) if record is not None and call else None
 
 
 def _readers() -> dict[str, set[str]]:

@@ -9,6 +9,7 @@ from typing import Any
 from pydantic import BaseModel
 
 from idleonwikibot.core.bonuses.terms import Term, code_percent, code_terms, rule_code
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import rule_of
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,6 +30,8 @@ class Formulas:
 
     rules: dict[str, Mapping[str, Any]]
     refused: dict[str, str] = field(default_factory=dict)
+    #: Each block that hands a key it has no branch for on to another block (``Holes`` to ``Holes2``).
+    hands_on: dict[str, str] = field(default_factory=dict)
     _terms: dict[str, list[Term]] = field(default_factory=dict, repr=False)
 
     @classmethod
@@ -37,7 +40,7 @@ class Formulas:
         for block, branches in record["blocks"].items():
             for key, rule in branches.items():
                 rules[f"{block}.{key}"] = rule
-        return cls(rules=rules, refused=dict(record.get("refused", {})))
+        return cls(rules=rules, refused=dict(record.get("refused", {})), hands_on=dict(record.get("hands_on", {})))
 
     @classmethod
     def read(cls, *records: BaseModel | None) -> Formulas:
@@ -54,7 +57,13 @@ class Formulas:
             blocks = {rule.partition(".")[0] for rule in one.rules}
             out.rules = {rule: code for rule, code in out.rules.items() if rule.partition(".")[0] not in blocks} | one.rules
             out.refused |= one.refused
+            out.hands_on |= one.hands_on
         return out
+
+    def rule_of(self, block: str, key: str) -> str | None:
+        """The stored rule a call of ``block`` with ``key`` runs (``Holes.GambitBonuses`` is
+        ``Holes2.GambitBonuses``, `hands_on`), or None."""
+        return rule_of(self.rules, self.hands_on, block, key)
 
     def block(self, name: str) -> list[str]:
         """The rules of the block ``name`` (``TotalStats.STR``, ... for ``TotalStats``)."""
@@ -86,8 +95,8 @@ class Formulas:
         if term.kind != "call":
             return None
         if term.args and isinstance(term.args[0], str):
-            key = f"{term.name}.{term.args[0]}"
-            if key in self.rules:
+            key = self.rule_of(term.name, term.args[0])
+            if key is not None:
                 return key
         if term.args and isinstance(term.args[0], int | float) and not isinstance(term.args[0], bool):
             # A block chosen by a number: ExpMulti(5) is the rule ExpMulti.5.

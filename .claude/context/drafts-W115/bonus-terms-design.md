@@ -104,3 +104,18 @@ Following that ruling, two more items, not yet put to the maintainer:
 
 The 42 "Not yet read from the game" rows (the wiki agent's list) wait on this: each needs a source, and the file may not grow (ruled the same day: fact-built sources first).
 
+
+### After widening (1.24 scratch build, 2026-11-02)
+
+`stat_formulas` reads the 72 blocks and every block they call, to the last call (144 blocks, 1,679 rules, 32 refused branches). A block that passes its own parameters on to one other block is in `hands_on` (`Holes` to `Holes2`, `Summoning` to `Summoning2`, `SkillStats` to `skillstats2`, and three more); `Formulas.rule_of` follows it.
+
+| Sources | Before | After |
+| --- | --- | --- |
+| code and file agree | 42 | 50 |
+| the code's list differs from the file's key | 3 | 3 (`Divinity.Bonus_Minor`/`_MAJOR`, `FarmingStuffs.ExoticBonusQTY`) |
+| branch read, no list a repository reads | 41 | 61 |
+| no branch | 35 | 7 (computed or argument-chosen keys: `ArbitraryCode` by prefix, `GetSetBonus`, `GoldFoodBonuses`, `RiftStuff`, `FoodBonuses` x2; `GetTalentNumberNoTalentTome` is called only from a screen) |
+
+Most of the 61 are whole blocks whose list is read through a `DNSM` table or another block (`GetTalentNumber`, `CardBonusREAL`, `MealBonus`, `Companions`).
+
+Proof: no grant leaves any stat. The stats gain the terms of the newly read blocks: the AFK gains up to 40 each, plus `SkillStats` keys that hand on to `skillstats2`. 16 unnamed rules are new stats (`FishingToolkit.D1`–`D3`, `TowerStats.damage`, `Stuff2.TotalOpalsEarned` …). Of the ten pages, only Bonuses changes: +36 rows, ~38 changed, 1 gone. Fishing items gain their Depth misc stat (`EtcBonuses('12')`–`'14'`), and their worn stats move to "(Stats)". Carbon splits into (1)/(2): its old row has no text and the new one does.
