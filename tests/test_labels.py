@@ -10,9 +10,11 @@ import pytest
 
 from idleonwikibot.core.store.labels import (
     InvalidLabel,
+    before_renumbering_series,
     check,
     next_label,
     parse,
+    stated_form,
     suffixes,
 )
 
@@ -30,6 +32,9 @@ class TestTheShape:
             "O2.41b",
             "2021-04-02",
             "2021-04-02a",
+            "0.1.13",
+            "0.1.57b",
+            "0.1.561a",
         ],
     )
     def test_a_release_or_a_lettered_build_is_a_label(self, label: str) -> None:
@@ -46,6 +51,8 @@ class TestTheShape:
             "o1.91",  # the series prefix is a capital
             "2021-4-2",  # a date is written in full
             "O2021-04-02",  # a date is not in either series
+            "O0.1.57",  # an early-access name carries no series prefix
+            "0.1.57B",  # nor a capital letter
             "",
         ],
     )
@@ -69,7 +76,19 @@ class TestTheShape:
         assert parse("O1.91b") == ("O1.91", "b")
         assert parse("2021-04-02a") == ("2021-04-02", "a")
         assert parse("1.20") == ("1.20", "")
+        assert parse("0.1.57b") == ("0.1.57", "b")
         assert parse("nonsense") is None
+
+    def test_an_early_access_name_states_the_version_after_its_zero(self) -> None:
+        assert stated_form("0.1.57") == "1.57"
+        assert stated_form("O1.91") == "1.91"
+        assert stated_form("1.20") == "1.20"
+
+    def test_early_access_and_dated_releases_come_before_the_renumbering(self) -> None:
+        assert before_renumbering_series("0.1.57")
+        assert before_renumbering_series("O1.91")
+        assert before_renumbering_series("2021-04-02")
+        assert not before_renumbering_series("1.20")
 
 
 class TestWhatComesNext:

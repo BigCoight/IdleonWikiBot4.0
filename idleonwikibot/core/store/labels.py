@@ -18,12 +18,14 @@ every build after it takes the next one -- `a`, `b`, `c`.
 1.20b   the hotfix after that
 ```
 
-Two other kinds of release take the same letters:
+Three other kinds of release take the same letters:
 
 ```
 O1.91        a build published before the renumbering, which states 1.91
 2021-04-02   a build that states no version, by its UTC publication date
 2021-04-02a  a second build published that day
+0.1.57b      an early-access build by the wiki's name for it, `0.` and the
+             version it states or the wiki gives it (`O1.57` -> `0.1.57`)
 ```
 
 The game was renumbered on 6 November 2025 and its new series restarted at
@@ -57,8 +59,12 @@ from collections.abc import Iterable
 #: The prefix an old-series release carries: `O1.91`.
 OLD_SERIES = "O"
 
-#: What a release may be: `1.20`, `O1.91`, or a date, `2021-04-02`.
-RELEASE = re.compile(rf"{OLD_SERIES}?\d+\.\d+|\d{{4}}-\d{{2}}-\d{{2}}")
+#: The prefix an early-access release carries: `0.1.57`, the wiki's name for a
+#: build stating `1.57` before the renumbering.
+EARLY_ACCESS = "0."
+
+#: What a release may be: `1.20`, `O1.91`, `0.1.57`, or a date, `2021-04-02`.
+RELEASE = re.compile(rf"{OLD_SERIES}?\d+\.\d+|0\.\d+\.\d+|\d{{4}}-\d{{2}}-\d{{2}}")
 
 #: A release, then a single lower-case letter or none: `1.20a`, `2021-04-02b`.
 LABEL = re.compile(rf"^({RELEASE.pattern})([a-z]?)$")
@@ -79,6 +85,21 @@ def parse(label: str) -> tuple[str, str] | None:
     return (match.group(1), match.group(2)) if match else None
 
 
+def before_renumbering_series(release: str) -> bool:
+    """Whether a release is named in a series before the renumbering: `O1.91`,
+    `0.1.57` or a date. The date alone does not say which side of the
+    renumbering it fell; :func:`core.store.sweep.before_renumbering` asks that."""
+    return release.startswith((OLD_SERIES, EARLY_ACCESS)) or "-" in release
+
+
+def stated_form(release: str) -> str:
+    """The version a release's build (or a lettered label's) states about itself: `1.91` for `O1.91`
+    and for `0.1.91`, the release itself otherwise."""
+    if release.startswith(EARLY_ACCESS) and release.count(".") == 2:
+        return release.removeprefix(EARLY_ACCESS)
+    return release.removeprefix(OLD_SERIES)
+
+
 def check(label: str) -> str:
     """The label, or a refusal saying what is wrong with it.
 
@@ -91,7 +112,7 @@ def check(label: str) -> str:
         return label
     raise InvalidLabel(
         f"{label!r} is not a capture label. A label is a release like `1.20`, "
-        f"`O1.91` or `2021-04-02`, and the builds after the first take a single "
+        f"`O1.91`, `0.1.57` or `2021-04-02`, and the builds after the first take a single "
         f"lower-case letter -- `1.20a`, `1.20b`. The hash is what identifies a "
         f"capture; this is what people call it."
     )
@@ -122,8 +143,8 @@ def next_label(existing: Iterable[str], release: str) -> str:
     if not RELEASE.fullmatch(release):
         raise InvalidLabel(
             f"{release!r} is not a release. A release is `<major>.<minor>`, "
-            f"like `1.20`, optionally prefixed `{OLD_SERIES}`, or a date like "
-            f"`2021-04-02`, with no letter on it."
+            f"like `1.20`, optionally prefixed `{OLD_SERIES}`, an early-access "
+            f"`0.1.57`, or a date like `2021-04-02`, with no letter on it."
         )
     used = suffixes(existing, release)
     if not used:

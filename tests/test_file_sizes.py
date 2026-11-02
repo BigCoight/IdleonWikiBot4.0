@@ -57,7 +57,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/logic/values.py": 652,
     "idleonwikibot/core/naming/subjects/save_slots.py": 428,
     "idleonwikibot/core/naming/verdicts.py": 410,
-    "idleonwikibot/core/store/capture.py": 475,
+    "idleonwikibot/core/store/capture.py": 474,
     "idleonwikibot/core/store/new.py": 512,
     "idleonwikibot/core/store/release.py": 579,
     "idleonwikibot/core/store/report.py": 559,
