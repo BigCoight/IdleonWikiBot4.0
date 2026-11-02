@@ -8,12 +8,14 @@ from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts.enemies.omega_ball_drop import OMEGA_BALL_DROP
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
 from idleonwikibot.models._core.plain_values import Texts, values_by_position
+from idleonwikibot.models.items.obol_item import ObolItem
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import MenagerieUnlock
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
+from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules import (
     INPUTS,
     UNLOCKS,
@@ -51,6 +53,8 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
     research_lists = Section(Texts, "Research")
     place = Place("Luminous Menagerie")
     source = "derived"
+
+    item_rows: SpecificItemRepo
 
     def build(self) -> None:
         section = values_by_position(self.research_lists)
@@ -117,6 +121,27 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
             return None
         found = re.search(r'"UnlockOwned",\s*(\d+)', expression(rules, "ScurgeUnlocked"))
         return self.by_key.get(found.group(1)) if found else None
+
+    def multiplied_obol_stats(self) -> list[str]:
+        """The stats an obol carries that the Obol MISC multiplier reaches, in the order the wiki lists them.
+
+        The game multiplies every stat its total reads except the four primary stats
+        (``TotalStats``'s last branch); an obol holds Weapon Power, Defence and its skill's power.
+        """
+        obols: list[ObolItem] = []
+        for one in self.item_rows.as_list:
+            match one:
+                case ObolItem():
+                    obols.append(one)
+                case _:
+                    continue
+        skills = sorted({str(one.skill) for one in obols if one.skill and float(one.skill_power) > 0})
+        stats = {
+            "Weapon Power": any(float(one.weapon_power) > 0 for one in obols),
+            "Defence": any(float(one.defence) > 0 for one in obols),
+            **{f"{skill} Power": True for skill in skills},
+        }
+        return [name for name, held in stats.items() if held]
 
     def omega_chance_formula(self) -> str | None:
         """The chance a mob drops an Omega Arcade Ball, before Drop Rarity, as a formula of the

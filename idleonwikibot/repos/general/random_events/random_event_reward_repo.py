@@ -9,12 +9,16 @@ from idleonwikibot.models.general.random_events.random_event_reward import (
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry naming each event's boss, by its name in
 #: `overrides/tables/randolist.toml`. The game reads each event's items from the
 #: entry `1 + event` places after it.
 BOSSES = "signature_item_bosses"
+
+#: The `RANDOlist` entry naming the two dungeon currencies an item is held to use: credits, then flurbos.
+CURRENCIES = "items_hold_to_use_all"
 
 
 class RandomEventRewardRepo(Repository[RandomEventReward]):
@@ -27,13 +31,25 @@ class RandomEventRewardRepo(Repository[RandomEventReward]):
     """
 
     randolist: RandoListRepo
+    drops: MonsterDropRepo
     odds_of = Value(FiguresByKey, "RandoMap")
     place = Place("Random Events")
+
+    def currencies(self, boss: str, credit: str, flurbo: str) -> dict[str, float]:
+        """The boss's chance and quantity of the credit and the flurbo its kill drops, where it drops them."""
+        table = self.drops.get(boss)
+        held = {drop.item: drop for drop in table.drops} if table is not None else {}
+        out: dict[str, float] = {}
+        for field, item in (("credit", credit), ("flurbo", flurbo)):
+            if item in held:
+                out |= {f"{field}_chance": float(held[item].chance), f"{field}_quantity": float(held[item].quantity)}
+        return out
 
     def build(self) -> None:
         odds = self.odds_of.values
         bosses = self.randolist.require(BOSSES)
         seen: set[str] = set()
+        credit, flurbo = self.randolist.elements(CURRENCIES)[:2]
         for event, boss in enumerate(bosses.elements):
             where = bosses.index + 1 + event
             if where >= len(self.randolist):
@@ -51,7 +67,8 @@ class RandomEventRewardRepo(Repository[RandomEventReward]):
                     continue
                 try:
                     entry = RandomEventReward(
-                        item=item, one_in=whole_of(odds[item]), event=event, boss=boss
+                        item=item, one_in=whole_of(odds[item]), event=event, boss=boss,
+                        **self.currencies(boss, credit, flurbo),
                     )
                 except ValueError as error:
                     self.version.problem(f"RandoMap[{item!r}]: {error}")

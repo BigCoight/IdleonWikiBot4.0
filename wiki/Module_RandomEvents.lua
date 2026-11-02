@@ -35,6 +35,16 @@ layout.events = {
             },
             sep = ', ',
         },
+        {
+            kind = 'chance', head = 'Dungeon Credits (Base Chance)', id = 'credits', field = 'credit_chance',
+            empty = '&mdash;',
+            ['then'] = { { kind = 'number', field = 'credit_quantity', before = ' &times; ' } },
+        },
+        {
+            kind = 'chance', head = 'Flurbos (Base Chance)', id = 'flurbos', field = 'flurbo_chance',
+            empty = '&mdash;',
+            ['then'] = { { kind = 'number', field = 'flurbo_quantity', before = ' &times; ' } },
+        },
         { kind = 'note', head = 'Task', id = 'task' },
     },
 }

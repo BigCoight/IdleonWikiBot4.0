@@ -544,7 +544,7 @@
 "untyped read" = 2
 
 ["subjects"."subjects/world_3/atom_collider/atom_collider.py"]
-"formula" = 6
+"formula" = 4
 "game code" = 10
 "game table" = 1
 "lambda" = 1
@@ -594,7 +594,7 @@
 ["subjects"."subjects/world_3/worship/worship.py"]
 "formula" = 6
 "lambda" = 1
-"lookup" = 12
+"lookup" = 10
 "method" = 15
 "rounding" = 2
 "untyped read" = 1

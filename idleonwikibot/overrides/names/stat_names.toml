@@ -635,6 +635,14 @@ rule = "Gallery.GalleryBonusMulti"
 name = "Gallery Bonus Multi"
 
 [[stat]]
+rule = "Gallery.PodiumsOwned"
+name = "Gallery Slots"
+
+[[stat]]
+rule = "Gallery.PodiumsOwned_Lv2"
+name = "Gallery Slot Tiers"
+
+[[stat]]
 rule = "Thingies.ReefDayGains"
 name = "Daily Coral"
 

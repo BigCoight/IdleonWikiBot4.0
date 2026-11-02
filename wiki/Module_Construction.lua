@@ -279,13 +279,22 @@ local function startBonus(start)
         return ''
     end
     local square, jelly = start.square, start.jelly
+    -- The unlock raises either the number of climbs or the tier a cog may reach, by build.
+    local climbs, ceiling = num(start.climbs) .. ' climbs', 'T' .. num(start.tierCap + 1)
+    if start.unlockRaises == 'climbs' then
+        climbs = climbs .. ' (one more with the Menagerie unlock above)'
+    elseif start.unlockRaises == 'cap' then
+        ceiling = ceiling .. ' (T' .. num(start.tierCap + 2) .. ' with the Menagerie unlock above)'
+    end
     local lines = {
         "'''Start bonus.''' A new Tiny Cog's tier is rolled as <code>Start = floor(min(" .. num(start.startCap) ..
             ', random + Bonus ÷ 100))</code> tiers above T1, then one tier more for each climb: up to ' ..
-            num(start.climbs) .. ' climbs (one more with the Menagerie unlock above), each taken at ' ..
-            num(start.climbChance * 100) .. '% and ending at the first miss, to at most T' .. num(start.tierCap + 1) ..
+            climbs .. ', each taken at ' ..
+            num(start.climbChance * 100) .. '% and ending at the first miss, to at most ' .. ceiling ..
             '. At ' .. num(start.startCap * 100) .. '% or more every cog starts at T' .. num(start.startCap + 1) ..
-            ', which the last column shows; there the unlock changes no chance.',
+            ', which the last column shows' ..
+            (start.unlockRaises == 'cap' and ' with the unlock owned: without a start bonus no cog passes T' ..
+                num(start.climbs + 1) .. ', so the unlock matters only with one' or '') .. '.',
         '',
         'The start bonus adds:',
         "* [[Research]] square ''" .. square.name .. "'': +" .. num(square.perLevel) .. '% per level, up to level ' ..
