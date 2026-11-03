@@ -106,6 +106,8 @@ function p.capes(frame)
     local r, rows = rules(), capes()
     local multi = multiplier(r)
     local out = {
+        -- One container computing on load: the inputs and every cell reading them.
+        '<div class="gtc-container" data-calculator-refresh-on-load="true">',
         inputs(r, #rows),
         '{| class="wikitable sortable gt-cape-vine" style="text-align:center"',
         '! Cape',
@@ -126,6 +128,7 @@ function p.capes(frame)
         out[#out + 1] = '| style="text-align:left" | ' .. (#bonuses > 0 and table.concat(bonuses, '<br>') or '&ndash;')
     end
     out[#out + 1] = '|}'
+    out[#out + 1] = '</div>'
     return frame:preprocess(table.concat(out, '\n'))
 end
 
