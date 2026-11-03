@@ -48,6 +48,7 @@ class Action(StrEnum):
     DUPLICATE = "skip: the wiki holds these bytes"
     EMBARGOED = "skip: embargoed"
     UNMATCHED = "skip: no single asset"
+    NOT_SENT = "skip: not sent"
 
 
 class EmbargoUnaccounted(Exception):
@@ -68,6 +69,8 @@ class Candidate:
     names: tuple[str, ...] = ()
     #: Why no asset matched, where none did.
     problem: str = ""
+    #: Why a rule keeps the file off the wiki, where one does.
+    held: str = ""
 
     @property
     def data(self) -> bytes:
@@ -234,8 +237,11 @@ def plan(
         new_versions: Names the maintainer gave a go to replace, one by one.
             Any other existing file is left alone.
     """
-    judged = []
+    judged: list[FilePlan] = []
     for candidate in candidates:
+        if candidate.held:
+            judged.append(FilePlan(candidate, Action.NOT_SENT, candidate.held))
+            continue
         if candidate.path is None:
             judged.append(FilePlan(candidate, Action.UNMATCHED, candidate.problem))
             continue

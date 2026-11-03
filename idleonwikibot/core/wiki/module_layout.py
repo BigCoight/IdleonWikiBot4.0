@@ -16,6 +16,7 @@ import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.part import Part
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
@@ -36,27 +37,32 @@ RESERVED = frozenset({
 })
 
 
-def layouts(built: Subject) -> dict[str, dict[str, Any]]:
+def layouts(built: Subject) -> dict[str, dict[str, Json]]:
     """Each table's layout: its declaration without the data, in the module's names.
 
     A box's formulas are data: each output reads its formula from the table's
     values (``{ value = 'exp_to_next_lv' }``), which the data page publishes.
     """
-    out = {}
+    out: dict[str, dict[str, Json]] = {}
     for name, table in built.tables().items():
         declared = built.declare(name, table)
-        layout = {SNAKE.get(key, key): value for key, value in declared.items() if key not in DATA}
+        layout: dict[str, Json] = {SNAKE.get(key, key): value for key, value in declared.items() if key not in DATA}
         box = layout.get("at_level")
-        if box:
-            layout["at_level"] = box | {"outputs": [[one[0], {"value": value_name(one[0])}, *one[2:]]
-                                                    for one in box["outputs"]]}
+        if isinstance(box, dict) and isinstance(outputs := box.get("outputs"), list):
+            filled: list[Json] = [[one[0], {"value": value_name(one[0])}, *one[2:]]
+                                  for one in outputs if isinstance(one, list) and one and isinstance(one[0], str)]
+            layout["at_level"] = {**box, "outputs": filled}
         # What the declaration works out from the rows is read from the values.
-        computed = declared.get("values", {})
-        for column in layout.get("columns", []):
+        values = declared.get("values")
+        computed: set[str] = set(values) if isinstance(values, dict) else set()
+        columns = layout.get("columns")
+        for column in columns if isinstance(columns, list) else []:
+            if not isinstance(column, dict):
+                continue
             if f"{column.get('id')}_head" in computed:
-                column["head"] = {"value": f"{column['id']}_head"}
+                column["head"] = {"value": f"{column.get('id')}_head"}
             if column.get("kind") == "spread" and f"{column.get('id')}_heads" in computed:
-                column["heads"] = {"value": f"{column['id']}_heads"}
+                column["heads"] = {"value": f"{column.get('id')}_heads"}
         for option in ("head_rows", "intro", "footer"):
             if option in computed and option in layout:
                 layout[option] = {"value": option}
