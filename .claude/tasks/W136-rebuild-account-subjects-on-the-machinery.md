@@ -16,7 +16,7 @@ Merge `task-W115b` into your branch whenever it moves; never `main`, and never y
 
 ## Scope
 
-Step 3 of W115 for account, all systems, plumbing and the card pack: `subjects/account/**`, `subjects/all_systems/**` (Bonuses excepted: it is a signed-off pilot), `subjects/plumbing/**`, `subjects/card_pack.py`. About ~85 list entries today. Six other sessions rebuild the other areas at the same time (W137, W138, W139, W140, W141, W142); touch no subject outside your scope. A repository, model or library piece another area may also want is built shared, once, and named in your log's **Likely needed elsewhere**.
+Step 3 of W115 for account, all systems, plumbing and the card pack: `subjects/account/**`, `subjects/all_systems/**` (Bonuses excepted: it is a signed-off pilot), `subjects/plumbing/**`, `subjects/card_pack.py`. About ~85 list entries today. The areas run one at a time, each merged back before the next starts (W136-W142); touch no subject outside your scope. A repository, model or library piece another area may also want is built shared, once, and named in your log's **Likely needed elsewhere**.
 
 ## Read first
 
@@ -30,7 +30,7 @@ Per subject, one commit each: game data through repositories (declared sections,
 
 - A value the game holds is read from it (a shape, a rules fact, a rule run); one no fact reads yet is `pending(..., why="fact: ...")`, and `pending_constants` may not rise across your branch.
 - Display scalings of percents go through `Percent` (`to_fraction`, `of_fraction`, `to_factor`).
-- The list files (`tests/*_cases.toml`, `core/tools/checks/ratchets.toml`, `tests/test_file_sizes.py`) are shared with six other branches: remove or lower only your files' rows, keep each edit to its own lines, and never reorder or reformat a list.
+- The list files (`tests/*_cases.toml`, `core/tools/checks/ratchets.toml`, `tests/test_file_sizes.py`) are shared with the other areas' branches: remove or lower only your files' rows, keep each edit to its own lines, and never reorder or reformat a list.
 - Main's `generated/` builds hold stale `arcade_bonus_rule`, `arcade_cost_rule`, `buff_cavern_rules`, `rule_calls` and `stat_formulas` records until the pilots merge; they reach only the pilots, not your subjects.
 
 ## Done when
