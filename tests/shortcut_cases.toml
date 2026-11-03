@@ -292,13 +292,6 @@
 "rounding" = 4
 "untyped read" = 12
 
-["subjects"."subjects/items/skeleton_key.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 2
-"rounding" = 2
-"untyped read" = 1
-
 ["subjects"."subjects/npcs/npc.py"]
 "formula" = 1
 "lambda" = 1

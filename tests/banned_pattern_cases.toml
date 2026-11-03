@@ -817,7 +817,6 @@
 "subjects/items/item.py" = 3
 "subjects/items/item_extras.py" = 10
 "subjects/items/item_source.py" = 9
-"subjects/items/skeleton_key.py" = 3
 "subjects/npcs/npc.py" = 5
 "subjects/npcs/npc_dialogue.py" = 5
 "subjects/plumbing/text/glyphs.py" = 5

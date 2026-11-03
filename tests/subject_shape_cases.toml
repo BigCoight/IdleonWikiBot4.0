@@ -145,12 +145,6 @@
 ["subjects/items/item_source.py"]
 "validation" = 2
 
-["subjects/items/skeleton_key.py"]
-"cast" = 4
-"regex" = 1
-"string rows" = 1
-"validation" = 2
-
 ["subjects/npcs/npc.py"]
 "cast" = 1
 

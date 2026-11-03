@@ -15,6 +15,7 @@ from pydantic import Field
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.plain_values import whole_or_none
+from idleonwikibot.models._core.stepped_draw import SteppedDraw
 from idleonwikibot.models.account.guild_bonuses.roll_outcome import (
     AccountSetting as SetSlot,
 )
@@ -37,12 +38,14 @@ class ItemFamily(Model):
 
 
 class RolledNumber(Model):
-    """A number drawn between two literals, or one the code computes."""
+    """A number drawn between two literals, or one the code computes: kept as its text, and where it is an
+    amount stepped by a power of a uniform draw, as that draw's four numbers (`SteppedDraw`)."""
 
     random: str | None = None
     low: int | float | None = None
     high: int | float | None = None
     computed: str | None = None
+    stepped: SteppedDraw | None = None
 
 
 class Draw(Model):
@@ -170,3 +173,8 @@ def outcome_fields(leaf: RollLeaf) -> OutcomeFields:
     elif isinstance(quantity, RolledNumber) and quantity.computed is not None:
         fields["quantity_computed"] = quantity.computed
     return fields
+
+
+def stepped_quantity(leaf: RollLeaf) -> SteppedDraw | None:
+    """The leaf's quantity where the code steps it by a power of a uniform draw (`SteppedDraw`)."""
+    return leaf.quantity.stepped if isinstance(leaf.quantity, RolledNumber) else None

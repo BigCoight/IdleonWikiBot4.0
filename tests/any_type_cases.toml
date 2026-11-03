@@ -3861,10 +3861,6 @@
 "explicit-any" = 8
 "misc" = 72
 
-["idleonwikibot/subjects/items/skeleton_key.py"]
-"explicit-any" = 2
-"misc" = 25
-
 ["idleonwikibot/subjects/npcs/npc.py"]
 "explicit-any" = 4
 "misc" = 34

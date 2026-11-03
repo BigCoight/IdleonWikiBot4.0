@@ -16,6 +16,9 @@ from idleonwikibot.models.items.item_detail import ItemDetail as ItemDetail
 from idleonwikibot.models.items.item_equip_note import ItemEquipNote as ItemEquipNote
 from idleonwikibot.models.items.item_source import ItemSources as ItemSources
 from idleonwikibot.models.items.item_use_outcome import ItemUseOutcome as ItemUseOutcome
+from idleonwikibot.models.items.skeleton_key_prize import (
+    SkeletonKeyPrize as SkeletonKeyPrize,
+)
 from idleonwikibot.models.items.storage_order import StorageOrder as StorageOrder
 from idleonwikibot.models.items.timely_source import TimelySource as TimelySource
 from idleonwikibot.models.items.uses import ItemUseEntry as ItemUseEntry
@@ -43,6 +46,9 @@ from idleonwikibot.repos.items.item_use_entry_repo import (
 )
 from idleonwikibot.repos.items.item_use_outcome_repo import (
     ItemUseOutcomeRepo as ItemUseOutcomeRepo,
+)
+from idleonwikibot.repos.items.skeleton_key_prize_repo import (
+    SkeletonKeyPrizeRepo as SkeletonKeyPrizeRepo,
 )
 from idleonwikibot.repos.items.specific_item_repo import (
     SpecificItemRepo as SpecificItemRepo,

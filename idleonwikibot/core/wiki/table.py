@@ -351,7 +351,8 @@ class Table[R: PageRow = Mapping[str, Json]]:
         ``order`` or ``names``, or a repository with no row model (a `Shown` row adds display columns to it),
         columns or fields of the table's own."""
         own_row = self.row is not None and not self.row.shown
-        plain = not isinstance(self.rows, Sampled) and not (own_row or self.columns or self.fields or self.computed or self.files)
+        plain = not isinstance(self.rows, Sampled) and not (own_row or self.columns or self.fields or self.computed
+                                                            or (self.files and self.row is None))
         return isinstance(self.rows, Sampled) or plain or bool(self.where or self.order or self.names)
 
     def renamed(self, row: dict[str, Json]) -> dict[str, Json]:
