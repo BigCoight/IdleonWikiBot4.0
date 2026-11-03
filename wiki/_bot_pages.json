@@ -6762,6 +6762,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/1.25/Changes/Armory-notes",
+  "revid": 107479,
+  "summary": "Sandbox pass: 1.25 armory-notes",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/1.25/Changes/Changelog",
   "revid": 107038,
   "summary": "Sandbox pass: 1.25 changelog",
@@ -6795,6 +6801,18 @@
   "title": "User:BigCoight/sandbox/1.25/Module:Changelog/builds.json (laid out)",
   "revid": 107036,
   "summary": "Sandbox pass: 1.25 changelog",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:RoyalArmory",
+  "revid": 107478,
+  "summary": "Sandbox pass: 1.25 armory-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:RoyalArmory/data.json (laid out)",
+  "revid": 107477,
+  "summary": "Sandbox pass: 1.25 armory-notes",
   "how": "created by the bot"
  },
  {

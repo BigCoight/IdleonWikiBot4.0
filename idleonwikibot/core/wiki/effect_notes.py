@@ -15,18 +15,20 @@ from idleonwikibot.core.bonuses.text_effect import (
     ALL_STATS,
     CAPPED,
     EXTRA,
+    MISROUTED,
     MULTIPLIER,
     PART,
     SCALED,
     SUMMED,
     UNREAD,
     Mismatch,
+    armory_reads,
     judgements,
     term_names,
     vault_reads,
 )
 from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
+from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, VaultUpgrade
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
 from idleonwikibot.repos._core.overrides import load
@@ -64,6 +66,10 @@ def mismatch_note(found: Mismatch) -> str:
         steps = [f"{more:g} more a level past level {past:g}" for more, past in zip(found.values[::2], found.values[1::2],
                                                                                    strict=True)]
         return f"The game's text gives one amount a level; its code also adds {listed(steps)}."
+    if found.kind == MISROUTED:
+        at, length = found.values
+        return (f"The game's code never applies this upgrade: it reads the Spelunking shop's upgrade {at:g} in its "
+                f"place, and the shop has only {length:g}, so the read is always 0.")
     raise ValueError(f"no note for a {found.kind!r} mismatch")
 
 
@@ -160,3 +166,16 @@ def vault_notes(upgrades: Sequence[object], stats: Iterable[StatBonus]) -> list[
             continue
         notes[int(found.key)].append(mismatch_note(found))
     return [" ".join(held) or None for held in notes]
+
+
+def armory_notes(upgrades: Sequence[object]) -> list[str | None]:
+    """Each Armory upgrade's generated note, in the table's order, where the code reads it only through another list
+    (:func:`core.bonuses.text_effect.armory_reads`); None on a build without the reads, or where a
+    person judged the text to agree (``overrides/names/text_effect.toml``)."""
+    armory = {at: one for at, one in enumerate(upgrades) if isinstance(one, ArmoryUpgrade)}
+    agreed = [one for one in judgements() if one.kind == "agrees"]
+    notes: list[str | None] = [None for _ in upgrades]
+    for found in armory_reads(armory):
+        if not any(one.covers(found) for one in agreed):
+            notes[int(found.key)] = mismatch_note(found)
+    return notes

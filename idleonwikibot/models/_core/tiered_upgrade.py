@@ -104,6 +104,12 @@ class ArmoryUpgrade(TieredUpgrade):
     shelf_cost_type: Count | None = None
     #: The total upgrades bought at which the shelf holding this upgrade opens.
     shelf_requires: Count | None = None
+    #: Whether the code reads this upgrade at a written index, by its bonus or its
+    #: level (``royal_armory_reads``); None on a build without the fact.
+    read: bool | None = None
+    #: The Spelunking shop's number of upgrades, where code that reads the Armory
+    #: reads the shop upgrade of this row's index (``spelunking_shop_reads``); else None.
+    shop_read: int | None = None
 
 
 class GrimoireUpgrade(TieredUpgrade):

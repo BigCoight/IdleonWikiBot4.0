@@ -38,6 +38,11 @@ The vault's upgrades are also judged from where the code reads each one
 read at a part of its value (``.4 * VaultUpgBonus(10)``), one summed as above,
 and one whose bonus grows past some levels by more than its one amount.
 
+The Royal Armory's upgrades are judged by a read routed through another list
+(:func:`armory_reads`): an upgrade no written read names, whose index the code
+reads in the Spelunking shop's list past that list's end, in a place that also
+reads the Armory. That read is always 0, so the upgrade never applies.
+
 Other readings (``{%`` against an own multiplier, the stat a text names) are
 left out: the stacking kind cannot tell a scaling term from a missing ``/100``.
 
@@ -58,7 +63,7 @@ from idleonwikibot.core.bonuses.scales import term_scales
 from idleonwikibot.core.bonuses.stacking import term_stacking
 from idleonwikibot.core.bonuses.terms import Term
 from idleonwikibot.core.bonuses.vocabulary import FORMS, FOUR, MULTIPLIES
-from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
+from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, VaultUpgrade
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus, StatBonusGrant
 from idleonwikibot.models.world_5.divinity.divinity_god import DivinityGod
 from idleonwikibot.models.world_5.sailing.artifacts.sailing_artifact import (
@@ -75,6 +80,7 @@ SUMMED = "own multiplier summed with others"
 UNREAD = "read nowhere"
 PART = "read at a part of its value"
 EXTRA = "more a level past some levels"
+MISROUTED = "read through another list"
 #: The value shown as its own ``1 + v/100`` multiplier.
 SAYS_TIMES = re.compile(r"\}\s?x")
 #: The value shown as a multiplier; not ``}x`` and not ``1.{x``.
@@ -107,7 +113,7 @@ class Mismatch:
     def render(self) -> str:
         if self.kind in (ALL_STATS, SUMMED):
             where = f"reaches {', '.join(self.reaches) or 'none of them'}"
-        elif self.kind in (CAPPED, SCALED, PART, EXTRA):
+        elif self.kind in (CAPPED, SCALED, PART, EXTRA, MISROUTED):
             where = f"read as {', '.join(f'{one:g}' for one in self.values)}"
         else:
             where = f"read in {', '.join(self.stats)}"
@@ -225,6 +231,22 @@ def _summed(code: str, term: Term, names: Mapping[str, str]) -> list[str]:
         return []
     return [names.get(str(other), "") for other, ways in stacking.items()
             if other != term and any(way.group in groups for way in ways)]
+
+
+def armory_reads(upgrades: Mapping[int, ArmoryUpgrade]) -> list[Mismatch]:
+    """Every Armory upgrade, by its row, that the code reads only through the Spelunking shop's list.
+
+    The upgrade has no written read of its own (:attr:`ArmoryUpgrade.read`), and code
+    that reads the Armory reads the shop upgrade of the same index, past the shop's
+    end (:attr:`ArmoryUpgrade.shop_read`). Each carries the index and the shop's length.
+    """
+    found: list[Mismatch] = []
+    for at, one in upgrades.items():
+        if one.read is not False or one.shop_read is None or at < one.shop_read:
+            continue
+        row = ("ArmoryUpgradeRepo", str(at), str(one.name), str(one.description), ())
+        found.append(Mismatch(MISROUTED, *row, values=(at, one.shop_read)))
+    return found
 
 
 def claimed_multiplier(artifact: SailingArtifact) -> int:

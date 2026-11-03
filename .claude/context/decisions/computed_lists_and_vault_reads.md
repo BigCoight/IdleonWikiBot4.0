@@ -22,3 +22,10 @@ Rulings of 2026-11-03, the maintainer's answers to the question round.
 - **A grant's scale.** The flow records the literal a term is multiplied by
   (`scale`); a vault read at a part of its value is noted with the part. No
   note says what a bonus is not tied to: no fact checks it.
+- **A read routed through another list.** A Royal Armory upgrade no written read
+  names (`royal_armory_reads`: `ArmoryUpgBonus(n)` and `RoyalG[2][n]`), whose
+  index the code reads in the Spelunking shop's list (`spelunking_shop_reads`)
+  past that list's end, in a place that also reads the Armory, never applies;
+  its row carries a generated note naming the shop read and the shop's length.
+  An absence alone is no note: the Militias and the unlock rows are read by a
+  computed index. Measured on 1.25: upgrade 77 (shelf 60), shop of 68.
