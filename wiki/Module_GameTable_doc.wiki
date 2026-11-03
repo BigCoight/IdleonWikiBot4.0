@@ -264,7 +264,7 @@ A column is a Lua table. These work on every kind:
 |-
 | <code>chip</code> || On a card: <code>'small'</code> for a chip under the name, <code>'big'</code> for a line at the card's foot.
 |-
-| <code>card</code> || The column's place on a card: <code>'head'</code> (the picture, then the name with its level box), <code>'body'</code> (the text), <code>'fields'</code> (a labelled line each, label left, value right) or <code>'foot'</code> (labelled, at the card's bottom, so the feet of a row of cards line up). Once one column names a place, every other takes its role's: a picture or the name the head, <code>'long'</code> the body, any other the fields.
+| <code>card</code> || The column's place on a card: <code>'head'</code> (the picture, then the name with its level box), <code>'chips'</code> (a labelled chip under the name, two to a line), <code>'body'</code> (the text), <code>'fields'</code> (a labelled line each, label left, value right) or <code>'foot'</code> (labelled, at the card's bottom, so the feet of a row of cards line up). Once one column names a place, every other takes its role's: a picture or the name the head, <code>'long'</code> the body, any other the fields.
 |-
 | <code>cardLabel</code> || The column's label on a card, where its heading is a picture or blank: <code>cardLabel = 'Max level'</code>.
 |-

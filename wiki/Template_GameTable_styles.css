@@ -1283,27 +1283,6 @@ table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-chips .gt-cell-label {
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-chips .gt-cell-value:not(.gt-marked) {
 	font-weight: bold;
 }
-table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
-	display: flex;
-	flex-wrap: wrap;
-	align-content: flex-start;
-	align-items: center;
-	column-gap: 6px;
-}
-table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td {
-	flex: 1 0 100%;
-}
-table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td.gt-slot-head.gt-img {
-	flex: 0 0 auto;
-}
-table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
-	flex: 1 1 calc(100% - 64px);
-	min-width: 0;
-	padding-left: 0;
-}
-table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td.gt-slot-chips {
-	flex: 0 1 auto;
-}
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-none,
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-empty {
 	display: none;
@@ -1447,27 +1426,6 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-chips .gt-cell-label 
 }
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-chips .gt-cell-value:not(.gt-marked) {
 	font-weight: bold;
-}
-table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
-	display: flex;
-	flex-wrap: wrap;
-	align-content: flex-start;
-	align-items: center;
-	column-gap: 6px;
-}
-table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td {
-	flex: 1 0 100%;
-}
-table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td.gt-slot-head.gt-img {
-	flex: 0 0 auto;
-}
-table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
-	flex: 1 1 calc(100% - 64px);
-	min-width: 0;
-	padding-left: 0;
-}
-table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td.gt-slot-chips {
-	flex: 0 1 auto;
 }
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-none,
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-empty {
