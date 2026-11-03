@@ -138,6 +138,9 @@
  "test_harness": [
   "1.23"
  ],
+ "test_hat_rack": [
+  "1.25"
+ ],
  "test_item_bonus_text": [
   "1.22"
  ],

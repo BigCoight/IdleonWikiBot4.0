@@ -6,10 +6,8 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world_4.cape_vine.cape_vine_cape_repo import (
-    STATS,
-    CapeVineCapeRepo,
-)
+from idleonwikibot.repos.items.stand_item_repo import STATS
+from idleonwikibot.repos.world_4.cape_vine.cape_vine_cape_repo import CapeVineCapeRepo
 from idleonwikibot.repos.world_4.cape_vine.cape_vine_rules_facts import CapeVineRulesFacts
 
 
