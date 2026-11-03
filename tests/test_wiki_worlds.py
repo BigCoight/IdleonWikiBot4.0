@@ -48,17 +48,17 @@ def test_reads_the_monsters_a_maps_code_spawns(cut: Callable[..., Version]) -> N
     assert (105, "mini3a") in spawned
 
 
-def test_draws_pictures_the_code_makes(cut: Callable[..., Version]) -> None:
-    areas = _areas(cut())
-    sprites = [one["sprite"] for one in areas["Deepwater Docks"] if one["kind"] == "sprite"]
-    assert {"Raft", "IslandBoard"} <= set(sprites)
-    portals = [one["world"] for one in areas["Blunder Hills"] if one["kind"] == "portal"]
-    assert portals == ["Yum-Yum Desert"]
+def test_a_portal_leads_to_its_world_s_heading(cut: Callable[..., Version]) -> None:
+    portals = [one for one in _areas(cut())["Blunder Hills"] if one["kind"] == "portal"]
+    assert [(one["world"], one["section"]) for one in portals] == [("Yum-Yum Desert", "World 2 - Yum-Yum Desert")]
 
 
-def test_a_feature_carries_the_wiki_s_picture_where_the_rule_names_another(cut: Callable[..., Version]) -> None:
+def test_a_feature_carries_the_wiki_s_picture_and_name_where_the_rule_names_another(cut: Callable[..., Version]) -> None:
     build = cut()
     areas = {one["name"]: one for one in worlds._payload(Source.for_version(build), build.version)["areas"]}
-    furnace = next(one for one in areas["Blunder Hills"]["features"] if one.get("sprite") == "Furnace")
-    assert (furnace["file"], furnace["link"]) == ("Forge.gif", "Forging")
-    assert sum("file" in one or "noPicture" in one for area in areas.values() for one in area["features"]) == 130
+    marble = next(one for one in areas["Blunder Hills"]["features"] if one.get("name") == "Town Marble")
+    assert (marble["file"], marble["link"]) == ("Town Marble.gif", "Statues")
+    portal = next(one for one in areas["Blunder Hills"]["features"] if one["kind"] == "portal")
+    assert portal["label"] == "Desert Portal"
+    assert sum("file" in one or "noPicture" in one or "label" in one
+               for area in areas.values() for one in area["features"]) == 48

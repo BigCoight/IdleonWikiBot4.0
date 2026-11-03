@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from contextvars import ContextVar
-from typing import Self
+from typing import Self, TypeIs
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -54,7 +54,7 @@ class Row[S: BaseModel = BaseModel](BaseModel):
             nested = _nested_row(cls.model_fields[name])
             if nested is None:
                 return value
-            if isinstance(value, list):
+            if _is_entries(value):
                 return [nested.of(_source_row(one), source) for one in value]
             return nested.of(_source_row(value), source)
 
@@ -65,10 +65,9 @@ class Row[S: BaseModel = BaseModel](BaseModel):
         return published_model(self, item_name)
 
 
-class Shown(Row[BaseModel]):
-    """Columns derived for display over a repository's row: the row is published as it stands, then
-    these fields after it. Its ``of`` derives them from the row (narrowed to its model inside); it
-    repeats none of the row's."""
+class Shown[S: BaseModel = BaseModel](Row[S]):
+    """Columns derived for display over a repository's row (``S``): the row is published as it stands,
+    then these fields after it. Its ``of`` derives them from the row; it repeats none of the row's."""
 
 
 def published(one: BaseModel, shown: type[Shown] | None, source: Source) -> dict[str, Json]:
@@ -93,9 +92,21 @@ def published_model(model: BaseModel, item_name: Callable[[str], str]) -> dict[s
 def _nested_row(info: FieldInfo) -> type[Row] | None:
     """The row model a field holds, alone or in a list."""
     for one in held_types(info):
-        if isinstance(one, type) and issubclass(one, Row):
+        if _is_row_model(one):
             return one
     return None
+
+
+def _is_row_model(one: object) -> TypeIs[type[Row]]:
+    return isinstance(one, type) and issubclass(one, Row)
+
+
+def _is_entries(value: object) -> TypeIs[list[object] | tuple[object, ...]]:
+    return isinstance(value, (list, tuple))
+
+
+def _is_mapping(value: object) -> TypeIs[Mapping[object, object]]:
+    return isinstance(value, Mapping)
 
 
 def _source_row(value: object) -> Model:
@@ -122,7 +133,7 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
         return item_name(value)
     if isinstance(value, Currency):
         return value.published_as(item_name)
-    if isinstance(value, (list, tuple)):
+    if _is_entries(value):
         return [_published(one, item_name) for one in value]
     return _plain(value)
 
@@ -137,8 +148,8 @@ def _plain(value: object) -> Json:
         return value
     if isinstance(value, PerLevel):
         return _plain(value.published())
-    if isinstance(value, Mapping):
+    if _is_mapping(value):
         return {str(key): _plain(one) for key, one in value.items()}
-    if isinstance(value, (list, tuple)):
+    if _is_entries(value):
         return [_plain(one) for one in value]
     raise TypeError(f"Object of type {type(value).__name__} is not JSON serializable")

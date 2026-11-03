@@ -456,7 +456,6 @@
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/cards/card_packs/card_pack.py" = 1
 "subjects/enemies/enemy.py" = 2
-"subjects/general/maps/worlds.py" = 1
 "subjects/items/item_extras.py" = 1
 "subjects/items/item_source.py" = 3
 "subjects/npcs/npc.py" = 5
@@ -873,7 +872,7 @@
 "subjects/events/page.py" = 12
 "subjects/general/maps/area.py" = 10
 "subjects/general/maps/portal_requirements.py" = 7
-"subjects/general/maps/worlds.py" = 17
+"subjects/general/maps/worlds.py" = 12
 "subjects/general/random_events/random_events.py" = 4
 "subjects/general/skills/skilling.py" = 12
 "subjects/items/equipment_sets/set_bonuses.py" = 5
@@ -1052,7 +1051,6 @@
 "subjects/account/pets/event_pets.py" = 1
 "subjects/all_systems/bonus_list.py" = 1
 "subjects/enemies/enemy_places.py" = 4
-"subjects/general/maps/worlds.py" = 1
 "subjects/items/item_source.py" = 2
 "subjects/talents/talent.py" = 2
 

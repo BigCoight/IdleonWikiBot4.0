@@ -7,7 +7,8 @@
 -- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
 -- Module:GameTable/doc lists the helpers.
 -- A row's name, page and picture come from the data: its kind's rule, or the
--- wiki's own name and page the data carries (`label`, `page`). The wiki's own
+-- wiki's own name and page the data carries (`label`, `page`); an area's
+-- stations are the `stations` rows of its map. The wiki's own
 -- description of a row lives on Data:Worlds Notes (see Template:TableNote), read
 -- once per page through Module:Worlds/Notes: the page calls this once per area,
 -- and a notes page read on every call runs past the time scripts are allowed.
@@ -69,6 +70,19 @@ local function areas()
     byName = {}
     for _, one in ipairs(T.rows('Worlds', 'areas')) do byName[one.name] = one end
     return byName
+end
+
+-- Each map's stations (what a player clicks on it), by map.
+local byMap
+local function stations(map)
+    if not byMap then
+        byMap = {}
+        for _, one in ipairs(T.rows('Worlds', 'stations')) do
+            byMap[one.map] = byMap[one.map] or {}
+            table.insert(byMap[one.map], one)
+        end
+    end
+    return byMap[map] or {}
 end
 
 -- A table's notes from a parsed notes page, by row: `{ ['Area/Thing'] = args }`.
@@ -146,11 +160,31 @@ local function row(cells)
     return '|-\n|' .. cells.img .. '\n|' .. name .. '\n|' .. (cells.info or '')
 end
 
--- One area's features in the data's order, then its totems.
+-- One area's features in the data's order, then its stations, then its totems. An NPC's
+-- station gives the NPC its page; a station drawn elsewhere (a shop: the vendor row) is no row.
 local function features(area, worshipNotes)
     local one = areas()[area]
     local out = {}
-    for _, feature in ipairs(one and one.features or {}) do out[#out + 1] = feature end
+    local npcPage, seen = {}, {}
+    for _, station in ipairs(one and stations(one.map) or {}) do
+        if station.npc then npcPage[station.picture] = npcPage[station.picture] or station.page end
+    end
+    for _, feature in ipairs(one and one.features or {}) do
+        if feature.kind == 'npc' and not feature.page and npcPage[feature.id] then
+            local copy = {}
+            for field, value in pairs(feature) do copy[field] = value end
+            copy.page = npcPage[feature.id]
+            feature = copy
+        end
+        out[#out + 1] = feature
+    end
+    for _, station in ipairs(one and stations(one.map) or {}) do
+        if not station.npc and not station.elsewhere and not seen[station.picture] then
+            seen[station.picture] = true
+            out[#out + 1] = { kind = 'sprite', sprite = station.picture, name = station.name, page = station.page,
+                unnamed = station.unnamed, file = station.file, link = station.link, noPicture = station.noPicture }
+        end
+    end
     for _, totem in ipairs(totems(area, worshipNotes)) do out[#out + 1] = totem end
     return out
 end

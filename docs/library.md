@@ -16,6 +16,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `file_stem` (`core.text`): ``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix
 - `nth` (`core.text`): ``values[index]``, or ``None`` past the end
 - `mention` (`core.text`): The first of ``texts`` that names ``name``, and how it words it: its position, and as many of its words as ``name`` has from where ``name``'s first word stands (``Jelly Operator`` in "Boosts your Jelly Operator Bloodcell gain" for ``Jelly Operation``)
+- `words` (`core.text`): ``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``, ``Research_Desk`` ``Research Desk``)
 
 ## Numbers and words on a page
 

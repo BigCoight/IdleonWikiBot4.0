@@ -1292,10 +1292,6 @@
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
-["idleonwikibot/core/wiki/row.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownVariableType" = 3
-
 ["idleonwikibot/core/wiki/row_patterns.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownVariableType" = 3

@@ -19,7 +19,8 @@
 #             file `asset_files.toml` finds by its bytes.
 #   link      the page the picture links to, where it links (optional).
 #
-# EVIDENCE: each is the picture Data:Worlds Notes drew for the feature on 2026-10-14, moved here.
+# EVIDENCE: each is the picture Data:Worlds Notes drew for the feature on 2026-10-14, moved here; the
+# Hat Rack's and the Cape Vine's are the stand animations uploaded under those names on 2026-11-03.
 
 [[picture]]
 area = "Blunder Hills"
@@ -124,7 +125,7 @@ file = "Platinum Node.png"
 
 [[picture]]
 area = "YumYum Grotto"
-feature = "DesFurn"
+feature = "DesAnv"
 file = "Alchemy Cauldron.gif"
 link = "Alchemy"
 
@@ -549,3 +550,15 @@ area = "YumYum Islands"
 feature = "Medium Fish"
 none = true
 
+
+[[picture]]
+area = "Frostbite Towndra"
+feature = "Hatrack"
+file = "Hat Rack.gif"
+link = "Hat Rack"
+
+[[picture]]
+area = "Outer World Town"
+feature = "Hatrack2"
+file = "Cape Vine.gif"
+link = "Cape Vine"
