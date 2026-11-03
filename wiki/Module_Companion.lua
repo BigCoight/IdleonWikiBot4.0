@@ -150,7 +150,7 @@ function p.table(frame)
             local note = notes.get('Companions', c.name) or {}
             local image = set(note.image) and note.image or (c.name .. ' Idle.gif')
             local colour = colourOf(c, note)
-            rows[#rows + 1] = { key = c.name, line = colour and ('style="background-color:' .. colour .. ';"'), cells = {
+            rows[#rows + 1] = { key = c.name, line = colour and ('class="gt-tint" style="--gt-row:' .. colour .. ';"'), cells = {
                 picture = '[[File:' .. image .. '|90px|link=]]',
                 name = c.name,
                 chances = chances(c),
