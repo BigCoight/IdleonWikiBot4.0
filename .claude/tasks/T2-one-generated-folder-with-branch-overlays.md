@@ -47,7 +47,28 @@ W121 re-derived all 228 builds into its own worktree (44 GB), while main's cache
 - **TypeScript is written for the newest build only** (the maintainer). `export`, re-derive and output-compare write no `ts/` for any other build: the default turns, not a flag each caller remembers. The `ts/` already in older builds' exports and cache entries is removed by the rule that names them.
 - An entry keeps only what its readers need: no search index unless a reader needs one. Check `core/store/rederive.py` and every reader of the entry first.
 - Entries live once, in the shared cache. A branch that re-derives with the same format and renderer versions writes to the shared cache, since the stamp makes the entry the same whichever branch built it. Only an entry with a different stamp goes to the overlay.
+- **Compressed, and each thing kept once.** Measured on one build:
+  - `data.json` is 20.5 MB, every repository's rows as indented JSON, and gzips to 1.3 MB.
+  - `exported/` (without the index) is 39.5 MB and gzips to 2.8 MB; it holds the same rows again, one file per repository.
+  - `sections/` is 11 MB and gzips to 1.2 MB.
+
+  So each build's text is about 73 MB that gzips to about 5.7 MB. Rules:
+  - The cache keeps one copy of the rows. Choose `data.json` or `exported/` by what readers use.
+  - It is stored gzipped (`.json.gz`), read through one opener in `core/store`. A guard test fails a reader that opens an entry file directly.
+  - `find.sqlite` (69 MB) is built only for the build the app is searching, on demand, and is never cached per build.
+
+  Target: a cached build at about 6 MB, all 228 in about 1.5 GB instead of 44 GB. Apply the same to main's `generated/sections` and `exported` where only the bot reads them. Keep `exported/latest`, tracked and readable, as plain JSON.
 - The `.building-*` leftovers of interrupted runs (four in main's cache today) are removed by the rule that names them, never by a directory sweep.
+
+## Order, and nothing re-derived
+
+- **Part A, now:** the one shared folder read in place, branch overlays, TypeScript for the newest build only, the search index built when needed, and compressed `sections`/`exported` on main.
+- **Part B, after W121 merges:** compressed cache entries kept once. W121 is rewriting the re-derived cache's stamp (a fingerprint per stage instead of one code digest) in `core/store/`. Part B builds on W121's stamp, never beside it. Until W121 is on main, Part B is the only piece of this task that waits.
+- **Nothing is re-extracted or re-derived.** Existing entries and folders are converted where they stand: their JSON gzipped, `ts/` and `find.sqlite` removed, and the stamp carried over unchanged, since the content is the same. A converted entry is checked against its source before the original is removed. The 228 builds W121 re-derived (in `wt-W121`, moving to main after W121 merges) are converted, not rebuilt.
+
+## The newest build stays as it is (the maintainer)
+
+The newest build is never compacted or cached. Its `sections/`, `exported/<version>/` and `exported/latest/` stay plain, uncompressed JSON, with TypeScript and the search index, exactly as today. `latest/` stays tracked. Compression, removing TypeScript and the on-demand index apply only to older builds. When a new build arrives, the one it replaces becomes an older build and is compacted then.
 
 ## Acceptance
 
