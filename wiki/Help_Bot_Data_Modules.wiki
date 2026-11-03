@@ -59,15 +59,32 @@ Every mob card now reads ''Shiny Bonus · Faster Shiny Mob Lv Up Rate''.
 </syntaxhighlight>
 
 == Example 3: cards or a table ==
-GameTable chooses cards or a table from what a table holds. To choose yourself, add <code>form</code>: <code>'table'</code>, <code>'upgrade'</code> (cards) or <code>'numbers'</code> (number cards).
+Every list is one table that a reader can show as a table or as cards, with the ''Table / Cards'' switch above it; the reader's choice is remembered. <code>view</code> says which look it opens in, and whether it has the switch at all:
+* <code>'cards'</code> or <code>'table'</code>: opens as that look, with the switch.
+* <code>'cards only'</code> or <code>'table only'</code>: that look alone, with no switch.
 <syntaxhighlight lang="lua">
 layout.hearts = {
     caption = 'Breedability',
-    form = 'table',
+    view = 'cards',
     ...
 }
 </syntaxhighlight>
-One page can ask for another form without changing the module: <code><nowiki>{{#invoke:Breeding|hearts|style=upgrade}}</nowiki></code>.
+Without a <code>view</code>, GameTable picks from what the list holds: most lists open as cards on a phone and as a table on a wider screen; a short or plain list always opens as a table. One page can ask for another look without changing the module: <code><nowiki>{{#invoke:Breeding|hearts|layout=table only}}</nowiki></code>.
+
+=== Where each column goes on a card ===
+Give a column a <code>card</code> to place it on the card:
+* <code>'head'</code>: the picture, then the name, with the level box at the card's top right;
+* <code>'chips'</code>: a small labelled chip under the name, as many to a line as fit;
+* <code>'body'</code>: running text;
+* <code>'fields'</code>: a labelled line, the label on the left and the value on the right;
+* <code>'foot'</code>: a labelled line at the bottom of the card, so the feet of a row of cards line up (a card with chips draws it right after its content).
+Once one column has a <code>card</code>, the others follow their kind: a picture or the name goes in the head, long text in the body, anything else in the fields. Where a column's heading is a picture or blank, <code>cardLabel</code> gives its label on the card. The table look does not change.
+<syntaxhighlight lang="lua">
+{ kind = 'picture', head = 'Upgrade', field = 'upgrade_file', card = 'head' },
+{ kind = 'amount', head = 'Max Lv', field = 'max', card = 'chips', cardLabel = 'Max level' },
+{ kind = 'text', head = 'Description', field = 'description', card = 'body' },
+{ kind = 'amount', head = '{{Icons|Event Point|18}}', field = 'price', card = 'foot', cardLabel = 'Price' },
+</syntaxhighlight>
 
 == Example 4: words around a value ==
 <code>before</code> and <code>after</code> put text either side of a value; <code>bold</code>, <code>italic</code> and <code>small</code> wrap it. When the row has no value, the words go too.
