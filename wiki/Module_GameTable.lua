@@ -1030,8 +1030,9 @@ end
 ---                       row of its own before <row>
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`; `row` is written on the row's own |- line.
--- The looks a swappable list can open in.
-local VIEWS = { cards = true, table = true }
+-- The looks a list can take: cards or table open as that look with the Table /
+-- Cards switch; cards only or table only draw that look alone, with no switch.
+local VIEWS = { cards = true, table = true, ['cards only'] = true, ['table only'] = true }
 
 function p.draw(frame, spec)
     -- An article's collapsed= on any module's call: any value but no starts the
@@ -1076,18 +1077,27 @@ function p.draw(frame, spec)
     spec.levels, spec.anyLevel = levelNames(frame, spec)
     local drawn
     -- Every list is one table a reader can show as cards (gt-swap, the GameTableLayout
-    -- gadget). The look it opens in: the invoke's layout=cards or layout=table, over
-    -- the layout's view; without either, the number and upgrade forms start as cards
-    -- on a narrow screen and the table form as a table (gt-as-table) at every width.
-    -- The reader's own choice in the gadget stands over all of them.
-    local view = frame.args and frame.args.layout
+    -- gadget). The look it opens in: the invoke's layout=, over the layout's view;
+    -- without either, the number and upgrade forms start as cards on a narrow screen
+    -- and the table form as a table (gt-as-table) at every width. The reader's own
+    -- choice in the gadget stands over all of them. layout=cards only or table only
+    -- draws that look alone, with no switch.
+    local view = frame.args and frame.args.layout and mw.text.trim(frame.args.layout)
     if not VIEWS[view] then view = spec.view end
     if not VIEWS[view] then view = form == 'table' and 'table' or nil end
-    drawn = drawTable(frame, spec, role, title, filled, true)
-    drawn = (drawn:gsub(' gt%-ncards', ' gt-ncards gt-swap' .. (view and (' gt-as-' .. view) or ''), 1))
+    local only = view and view:match('^(%a+) only$')
+    if only == 'table' then
+        drawn = drawTable(frame, spec, role, title, filled, false)
+    elseif only == 'cards' then
+        drawn = drawTable(frame, spec, role, title, filled, true)
+        drawn = (drawn:gsub(' gt%-ncards', ' gt-ncards gt-as-cards', 1))
+    else
+        drawn = drawTable(frame, spec, role, title, filled, true)
+        drawn = (drawn:gsub(' gt%-ncards', ' gt-ncards gt-swap' .. (view and (' gt-as-' .. view) or ''), 1))
+    end
     -- A table's box is as wide as the table; cards fill the width.
     if box then
-        if view ~= 'cards' and form ~= 'upgrade' and form ~= 'numbers' then box.class = 'gt-section-fit' end
+        if (only or view) ~= 'cards' and form ~= 'upgrade' and form ~= 'numbers' then box.class = 'gt-section-fit' end
         drawn = p.sectionStart(box) .. drawn .. p.sectionEnd()
     end
     local out = { frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }), drawn }
