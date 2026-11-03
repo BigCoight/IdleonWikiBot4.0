@@ -91,23 +91,6 @@
 "cast" = 21
 "string rows" = 3
 
-["subjects/enemies/enemy.py"]
-"cast" = 13
-
-["subjects/enemies/enemy_drops.py"]
-"cast" = 20
-
-["subjects/enemies/enemy_places.py"]
-"cast" = 3
-"validation" = 4
-
-["subjects/enemies/enemy_stats.py"]
-"cast" = 5
-
-["subjects/enemies/masterclass_drops.py"]
-"cast" = 3
-"string rows" = 1
-
 ["subjects/events/birthday_card.py"]
 "string rows" = 2
 

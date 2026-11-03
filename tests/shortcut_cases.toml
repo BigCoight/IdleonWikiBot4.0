@@ -179,40 +179,6 @@
 "rounding" = 19
 "untyped read" = 7
 
-["subjects"."subjects/enemies/enemy.py"]
-"formula" = 3
-"lookup" = 20
-"method" = 3
-"rounding" = 15
-"untyped read" = 14
-
-["subjects"."subjects/enemies/enemy_drops.py"]
-"formula" = 3
-"lookup" = 6
-"method" = 9
-"rounding" = 2
-"untyped read" = 13
-
-["subjects"."subjects/enemies/enemy_places.py"]
-"formula" = 2
-"lookup" = 7
-"method" = 7
-"rounding" = 2
-"untyped read" = 14
-
-["subjects"."subjects/enemies/enemy_stats.py"]
-"formula" = 2
-"lookup" = 7
-"method" = 3
-"rounding" = 5
-"untyped read" = 1
-
-["subjects"."subjects/enemies/masterclass_drops.py"]
-"lookup" = 2
-"method" = 3
-"rounding" = 1
-"untyped read" = 2
-
 ["subjects"."subjects/events/birthday_card.py"]
 "lookup" = 3
 "method" = 4
@@ -287,10 +253,10 @@
 ["subjects"."subjects/items/item_source.py"]
 "formula" = 6
 "lambda" = 1
-"lookup" = 12
-"method" = 11
+"lookup" = 11
+"method" = 10
 "rounding" = 4
-"untyped read" = 12
+"untyped read" = 8
 
 ["subjects"."subjects/npcs/npc.py"]
 "formula" = 1

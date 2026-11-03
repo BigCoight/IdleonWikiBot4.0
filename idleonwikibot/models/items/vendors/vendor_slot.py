@@ -23,3 +23,4 @@ class VendorSlot(Model):
 
     class Meta:
         match_on = "slot"
+        show = ("slot",)

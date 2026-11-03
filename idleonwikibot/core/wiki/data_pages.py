@@ -40,7 +40,6 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing, Subject, discover
 from idleonwikibot.repos._core.reads import Reads, recording
-from idleonwikibot.subjects.enemies import enemy
 from idleonwikibot.subjects.items import item, item_extras, item_source
 from idleonwikibot.subjects.npcs import npc, npc_dialogue, quest
 from idleonwikibot.subjects.world_1.anvil import item_recipe
@@ -89,7 +88,6 @@ BUILDERS: tuple[Callable[[Source, str], DataPage], ...] = (
     item_source.item_source_data,
     item_recipe.item_recipe_data,
     item_extras.item_extras_data,
-    enemy.enemy_data,
 )
 
 

@@ -19,3 +19,4 @@ class SkeletonKeyPrize(Model):
 
     class Meta:
         match_on = "position"
+        show = ("position", "account_slot")

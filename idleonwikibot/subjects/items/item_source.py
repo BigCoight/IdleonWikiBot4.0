@@ -14,9 +14,9 @@ from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import load, placeholder_names
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
+from idleonwikibot.views.enemies.enemy_articles import EnemyArticleRepo
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("Items")
@@ -43,14 +43,6 @@ SOURCE_FIELDS: tuple[str, ...] = (
 )
 
 
-def _skill_drops() -> dict[str, tuple[str, str]]:
-    """The game's `afkType` to the wiki's page and label for that skill."""
-    return {
-        str(one["afk_type"]): (str(one["page"]), str(one["label"]))
-        for one in load("skill_drops")["skill"]
-    }
-
-
 def _skilling(source: Source, one: Any) -> tuple[str, str] | None:
     """The page and label a skilling node's drops link to, or None.
 
@@ -68,10 +60,10 @@ def _skilling(source: Source, one: Any) -> tuple[str, str] | None:
     """
     if one.kind != SourceKind.Drop or not one.reference:
         return None
-    enemy = source.repo(EnemyRepo).get(one.reference)
-    if enemy is None or enemy.details is None:
+    article = source.repo(EnemyArticleRepo).get(one.reference)
+    if article is None or article.skill_page is None or article.skill_label is None:
         return None
-    return _skill_drops().get(str(enemy.details.afk_type))
+    return article.skill_page, article.skill_label
 
 
 def _source_name(source: Source, one: Any) -> str:

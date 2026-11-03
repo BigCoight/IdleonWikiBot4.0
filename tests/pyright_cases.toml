@@ -1980,12 +1980,6 @@
 "reportUnknownMemberType" = 7
 "reportUnknownVariableType" = 8
 
-["idleonwikibot/subjects/enemies/enemy.py"]
-"reportUnknownVariableType" = 1
-
-["idleonwikibot/subjects/enemies/enemy_places.py"]
-"reportUnusedVariable" = 1
-
 ["idleonwikibot/subjects/events/box_text.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 9

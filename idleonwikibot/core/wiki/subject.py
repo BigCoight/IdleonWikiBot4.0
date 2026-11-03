@@ -46,7 +46,7 @@ from types import ModuleType
 from typing import ClassVar, Protocol, runtime_checkable
 
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki.blocks import Keyed, Values, rows_from, values_table
+from idleonwikibot.core.wiki.blocks import Keyed, Values, rows_from, values_tables
 from idleonwikibot.core.wiki.curves import PerLevel
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
@@ -175,11 +175,10 @@ class Subject(_Checks):
                 out[name] = rows
                 generated |= block.counted(self.source, rows)
             else:
-                out[name] = block.published(self.source)
+                out[block.under or name] = block.published(self.source)
         out |= self.module_keys()
         declared: dict[str, Json] = {name: self.declare(name, table) for name, table in self.tables().items()}
-        if self.page_values():
-            declared["values"] = values_table(self.source, self.page_values())
+        declared |= values_tables(self.source, self.page_values())
         if declared:
             out["_tables"] = declared
         return out
