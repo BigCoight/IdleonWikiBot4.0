@@ -22,6 +22,14 @@ The maintainer, 2026-11-03: [[Worlds]] World 4 needs the Cape Vine; the wiki has
 3. **Worlds rows:** notes on [[Data:Worlds Notes]] for `Frostbite Towndra/Hatrack` (Hat Rack) and `Outer World Town/Hatrack2` (Cape Vine), linking their pages; the two stand sprites uploaded under the wiki's naming with `wiki-files` if the wiki lacks them, or `img=-` until they are.
 4. Sandbox pass (Worlds World 3 and 4 sections, the new page) at 375 px and desktop, a red/green change list, then the maintainer's go for each write.
 
+## Added 2026-11-03: every station from the game, with a prompt for its note (the maintainer)
+
+"The data should enter the worlds page, with a prompt to add a note for it. These things should be pulled from game data." A station (a `sprite` feature) is drawn from the game's data whether or not a note names it. That covers every unnamed station on Worlds, not just these two.
+- **Its row comes from the game:** the sprite's own picture (found by SHA-1, or uploaded under the wiki's naming), and a name read from the game where one exists (the scene's event or interaction text, e.g. `SceneEvents` naming "Cape Vine"). Otherwise the sprite's name, spaced.
+- **A station no note names** shows a visible prompt to add one, and is listed by `Module:Worlds` `p.problems` (and in a maintenance category) so editors can find it. A note still replaces the game's name, picture and info.
+- `hide` stays the only way to leave a station out.
+- Built on the live `Module:Worlds`, sandboxed and saved once with a go. Check every area at 375 px for stations that appear for the first time.
+
 ## Acceptance
 
 Worlds shows the Hat Rack in Frostbite Towndra and the Cape Vine in Outer World Town; [[Hat Rack]] stands from the game's values with its notes page empty; nothing typed without its check. **CHECK, DON'T RECALL.**
