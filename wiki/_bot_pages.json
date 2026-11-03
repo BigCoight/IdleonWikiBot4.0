@@ -6481,8 +6481,8 @@
  },
  {
   "title": "Module:Worlds/sandbox",
-  "revid": 104288,
-  "summary": "Sandbox: draft module and data for review",
+  "revid": 107514,
+  "summary": "Sandbox: Module:Worlds drawing every station from the data",
   "how": "created by the bot"
  },
  {
@@ -7788,6 +7788,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Module:Worlds/sandbox",
+  "revid": 107512,
+  "summary": "Sandbox draft: Module:Worlds/sandbox",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Notes From The Game/Caverns Notes",
   "revid": 104044,
   "summary": "Sandbox: the Caverns notes page as the change leaves it",
@@ -8344,6 +8350,12 @@
   "revid": 100404,
   "summary": "W24 draft for review: per-level fills (sandbox; no live page changes)",
   "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Worlds",
+  "revid": 107513,
+  "summary": "Sandbox draft: Worlds",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/ZenithMarket",

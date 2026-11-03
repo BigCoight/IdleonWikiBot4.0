@@ -43,9 +43,8 @@ local NOTES = 'Module:Worlds/Notes'
 
 -- What a station no note names shows in place of its description, by its note's key.
 local function prompt(key)
-    return '<span class="error">No note names this station: add <code>' ..
-        mw.text.nowiki('{{TableNote|features|' .. key .. '|name=…|info=…}}') ..
-        '</code> to [[Data:Worlds Notes]].</span>[[Category:Worlds stations without a note]]'
+    return '<span class="error">No note names this station: add one for <code style="overflow-wrap:anywhere">' ..
+        mw.text.nowiki(key) .. '</code> on [[Data:Worlds Notes]].</span>[[Category:Worlds stations without a note]]'
 end
 
 -- A node's picture and link by its skill; `%s` is the node's name.
