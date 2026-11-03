@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 import cuts
 import pytest
 
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT, SHARED_GENERATED_ROOT
 from idleonwikibot.repos._core.version import Version
 
@@ -102,7 +103,7 @@ def extracted() -> Callable[[str], Version]:
         from builds_held import MANIFEST, missing_sections
 
         directory = SECTIONS / label
-        if not (directory / MANIFEST).is_file():
+        if not generated_files.exists(directory / MANIFEST):
             # Not `directory.is_dir()`: a directory that exists and is half
             # written passes that, and the tests then run against data that is
             # not there and fail as though the data were wrong -- the opposite
@@ -335,7 +336,7 @@ def real_decipherer() -> Decipherer:
     from idleonwikibot.core.store.archive import Archive
 
     corpus = real_corpus()
-    if not (SECTIONS / corpus / MANIFEST).is_file():
+    if not generated_files.exists(SECTIONS / corpus / MANIFEST):
         # Which of the two is missing, decided before the parse rather than out
         # of whatever the constructor raised. A fresh worktree lacks the
         # sections and a machine without the game lacks the bundle; one command
