@@ -165,6 +165,8 @@ local function bonus(frame, row)
         out = out .. (out ~= '' and '<br>' or '') ..
             '<small>' .. table.concat(small, '<br>') .. '</small>'
     end
+    -- The bot's generated note where the code never applies the upgrade as its text says.
+    if row.effectNote then out = out .. (out ~= '' and '<br>' or '') .. '<small>' .. row.effectNote .. '</small>' end
     if row.units then out = out .. '\n' .. units(frame, row.units) end
     if row.commandRanks then out = out .. '\n' .. commandRanks(frame, row.commandRanks) end
     if row.marbles then out = out .. '\n' .. marbles(frame, row.marbles, row.marbleNote) end
