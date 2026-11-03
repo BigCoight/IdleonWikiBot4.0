@@ -816,8 +816,10 @@ local function drawTable(frame, spec, role, title, filled, cards)
                 if level and shared then attr = (attr and (attr .. ' ') or '') .. 'data-gt-level="' .. level .. '"' end
                 if cards and column.id ~= title and role[column.id] ~= 'image' then
                     if plain(cell) == '' then cell = '&mdash;' end
+                    -- A value writing its own bold (gt-marked) keeps its own weights.
                     cell = '<span class="gt-cell-label">' .. labels[column.id] .. '</span>' ..
-                        '<span class="gt-cell-value">' .. cell .. '</span>'
+                        '<span class="gt-cell-value' .. (cell:find("'''", 1, true) and ' gt-marked' or '') .. '">' ..
+                        cell .. '</span>'
                 end
                 waiting[#waiting + 1] = (attr and (attr .. ' |') or '') .. cell
             end

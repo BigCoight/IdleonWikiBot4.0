@@ -1139,7 +1139,8 @@ table.gt-table th.headerSort::after {
 /* Cards placed by slot (gt-slots: the table's columns name their card slots). A card is a
    grid: the head (the picture, then the name with its level box at the card's top right),
    the body (the text), the fields (a labelled line each, label left, value right), and the
-   foot, pinned to the card's bottom so the feet of a row of cards line up, in that order
+   foot (the value beside its label), pinned to the card's bottom so the feet of a row of
+   cards line up, in that order
    whatever the columns' order. Rows 1-24 hold
    the head, body and fields; row 25 takes the card's spare height and holds the foot at
    its bottom. */
@@ -1220,6 +1221,17 @@ table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-foot .gt-cell-label {
 	font-weight: normal;
 	text-align: left;
 	white-space: nowrap;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-fields .gt-cell-value,
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-foot .gt-cell-value {
+	font-weight: bold;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td .gt-cell-value.gt-marked {
+	font-weight: normal;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-slot-foot,
+table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-slot-foot.gt-num {
+	justify-content: flex-start;
 }
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-head .gt-cell-label,
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-body .gt-cell-label {
@@ -1308,6 +1320,17 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-foot .gt-cell-label {
 	font-weight: normal;
 	text-align: left;
 	white-space: nowrap;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-fields .gt-cell-value,
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-foot .gt-cell-value {
+	font-weight: bold;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td .gt-cell-value.gt-marked {
+	font-weight: normal;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-slot-foot,
+table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-slot-foot.gt-num {
+	justify-content: flex-start;
 }
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-head .gt-cell-label,
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-body .gt-cell-label {
