@@ -19,6 +19,7 @@ rule refuses is reported, naming the term.
 
 from __future__ import annotations
 
+import inspect
 import math
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
@@ -153,7 +154,7 @@ class Declared[T: Model](Repository[T]):
     def wire(kind: type, over: type | None) -> None:
         """Annotate ``kind``'s source as its declaration names it, so the loader builds it first."""
         if over is not None:
-            kind.__annotations__ = {**vars(kind).get("__annotations__", {}), OVER: over}
+            kind.__annotations__ = {**inspect.get_annotations(kind), OVER: over}  # its own, never a base's
 
     @staticmethod
     def fields(row: Model, args: tuple[str, ...]) -> list[float | str]:

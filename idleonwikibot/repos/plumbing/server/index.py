@@ -5,6 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models.plumbing.server.leaderboard_history import (
     LeaderboardHistory as LeaderboardHistory,
 )
+from idleonwikibot.models.plumbing.server.pet_mart_gem_day import (
+    PetMartGemDay as PetMartGemDay,
+)
 from idleonwikibot.models.plumbing.server.server_var import ServerVar as ServerVar
 from idleonwikibot.models.plumbing.server.server_var_reading import (
     ServerVarReading as ServerVarReading,
@@ -41,6 +44,9 @@ from idleonwikibot.models.plumbing.server.tournament_shop_item import (
 )
 from idleonwikibot.repos.plumbing.server.leaderboard_history_repo import (
     LeaderboardHistoryRepo as LeaderboardHistoryRepo,
+)
+from idleonwikibot.repos.plumbing.server.pet_mart_gem_history_repo import (
+    PetMartGemHistoryRepo as PetMartGemHistoryRepo,
 )
 from idleonwikibot.repos.plumbing.server.server_var_history_repo import (
     ServerVarHistoryRepo as ServerVarHistoryRepo,
