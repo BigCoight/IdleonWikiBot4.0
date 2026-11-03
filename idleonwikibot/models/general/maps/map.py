@@ -54,6 +54,9 @@ class Map(Model):
     transitions: list[MapTransition] = []
     #: The interface nodes the map's NPCs sit on.
     npc_nodes: list[int] = []
+    #: The side rooms this map's exits lead into, by name: maps whose every exit names no
+    #: map, because the game sends the player back where they came from.
+    side_rooms: list[DisplayText] = []
 
     class Meta:
         match_on = "internal_name"

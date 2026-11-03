@@ -13,14 +13,16 @@ this order:
 - **boss** (`BossRulesFacts`, `BossDetailRepo`, `MonsterRepo`): the world boss
   fought on the map, by its display name.
 - **critter** (`TrappingCritterRepo`): every trapping critter of the map.
-- **miniboss** and **enemy** (`SceneMonsterRepo`, `MonsterRepo`): every monster
+- **miniboss** and **enemy** (`SceneMonsterRepo`, `MonsterRepo`): every fishing spot
+  the map's own code places, as an enemy row like a fishing map's own; and every monster
   the map's own code spawns that fights: a miniboss where the game marks it one
   (``SpecialType`` ``a``), an enemy where it moves. Left out: the map's own enemy,
   a monster that is some map's enemy, skilling nodes, critters, a boss's part, a
   monster that stands still (a nest, a rune), and one named ``Error``.
 - **vendor** (`VendorRepo`): the map has a vendor.
 - **portal** (`MapRepo`): an exit into another world, by the world it leads to, with the
-  heading the Worlds page gives that world (``section``).
+  heading the Worlds page gives that world (``section``); and an exit into a side room
+  (`Map.side_rooms`), by the room's name, its own heading (``area``).
 
 The **stations** table (`MapStationRepo`, `StationPicture`) holds what a player clicks on each map:
 its name from its click, its NPC where it is one's (an NPC row's ``id`` is its picture), and the wiki
@@ -86,6 +88,8 @@ PLACEHOLDER = "Error"
 MINIBOSS = "a"
 #: The AFK type of a monster that fights.
 FIGHTING = "FIGHTING"
+#: The AFK type of a fishing spot.
+FISHING = "FISHING"
 
 
 def _spawned(source: Source, monsters: Any, nodes: list[Any], critters: list[Any]) -> dict[int, list[dict[str, Any]]]:
@@ -95,6 +99,9 @@ def _spawned(source: Source, monsters: Any, nodes: list[Any], critters: list[Any
     out: dict[int, list[dict[str, Any]]] = {}
     for one in source.repo(SceneMonsterRepo).as_list:
         monster = monsters.get(one.monster)
+        if monster is not None and monster.afk_type == FISHING:
+            out.setdefault(int(one.map), []).append({"kind": "enemy", "name": spaced(monster.name).strip()})
+            continue
         if one.monster in skip or monster is None or spaced(monster.name).strip() == PLACEHOLDER or monster.afk_type != FIGHTING:
             continue
         miniboss = monster.special_type == MINIBOSS
@@ -125,7 +132,7 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
     out += [{"kind": "node", "name": spaced(node.name).strip(), "skill": node.skill, "drop": source.item_name(str(node.id))}
             for node in here]
     out += [{"kind": "boss", "name": boss} for boss in bosses.get(int(one.id), [])]
-    out += spawned
+    out += [feature for feature in spawned if feature not in out]
     out += [{"kind": "critter", "name": spaced(critter.display_name or critter.internal_name).strip(), "item": str(critter.internal_name)}
             for critter in critters if int(critter.map_index) == int(one.id)]
     if int(one.id) in vendors:
@@ -134,6 +141,8 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
         world = worlds_by_scene.get(transition.scene)
         if world and world != str(one.world) and all(f.get("world") != world for f in out):
             out.append({"kind": "portal", "name": world, "world": world, "section": world_section(world)})
+    out += [{"kind": "portal", "name": spaced(room).strip(), "area": spaced(room).strip(), "section": spaced(room).strip()}
+            for room in dict.fromkeys(one.side_rooms)]
     return out
 
 
