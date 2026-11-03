@@ -1,0 +1,67 @@
+"""The rows of ``overrides/wiki/world_feature_names``, typed."""
+
+from __future__ import annotations
+
+from typing import ClassVar
+
+from idleonwikibot.models._core.override_row import OverrideFile, OverrideRow
+
+
+class WorldFeatureNamesStation(OverrideRow):
+    """A row of ``[[station]]``: the wiki's name and page for the stations it matches."""
+
+    name: str
+    page: str | None = None
+    menu: float | None = None
+    menu2: float | None = None
+    handler: str | None = None
+    picture: str | None = None
+    area: str | None = None
+    elsewhere: str | None = None
+    unread: bool = False
+
+    def matches(self, area: str, picture: str, handler: str | None, menu: float | None, menu2: float | None) -> bool:
+        """Whether every field this entry gives is the station's."""
+        given = ((self.area, area), (self.picture, picture), (self.handler, handler), (self.menu, menu), (self.menu2, menu2))
+        return all(mine is None or mine == theirs for mine, theirs in given)
+
+    @property
+    def given(self) -> tuple[int, bool]:
+        """How closely the entry names a station: how many fields it gives, an area's own first."""
+        return sum(one is not None for one in (self.area, self.picture, self.handler, self.menu, self.menu2)), self.area is not None
+
+
+class WorldFeatureNamesFeature(OverrideRow):
+    """A row of ``[[feature]]``: the wiki's name and page for one area's row of another kind."""
+
+    area: str
+    feature: str
+    name: str
+    page: str | None = None
+
+
+class WorldFeatureNamesFile(OverrideFile):
+    """``overrides/wiki/world_feature_names``."""
+
+    stem: ClassVar[str] = "world_feature_names"
+
+    station: list[WorldFeatureNamesStation] = []
+    feature: list[WorldFeatureNamesFeature] = []
+
+    def named(self, area: str, picture: str, handler: str | None = None, menu: float | None = None,
+              menu2: float | None = None) -> WorldFeatureNamesStation | None:
+        """The entry naming a station: of those it matches, the one giving most fields."""
+        best: WorldFeatureNamesStation | None = None
+        for one in self.station:
+            if one.matches(area, picture, handler, menu, menu2) and (best is None or one.given > best.given):
+                best = one
+        return best
+
+    @property
+    def unread(self) -> list[WorldFeatureNamesStation]:
+        """The stations whose click no click fact reads yet."""
+        return [one for one in self.station if one.unread]
+
+    def feature_named(self, area: str, key: str) -> WorldFeatureNamesFeature | None:
+        """The entry naming an area's row of another kind, by the row's key."""
+        return next((one for one in self.feature if one.area == area and one.feature == key), None)

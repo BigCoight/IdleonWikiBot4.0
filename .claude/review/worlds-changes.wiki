@@ -1,0 +1,91 @@
+Changes to [[Worlds]] when the new [[Module:Worlds]] and its data are saved. Green rows are new; changed rows show the old and new description. No row of the live page is lost.
+
+* Every station (what a player clicks on a map) is drawn, named and linked by the menu it opens. One the wiki has no name for yet shows under its click's name, marked in red, and is listed in [[:Category:Worlds stations without a wiki name]].
+* Every portal into another world is drawn, linking that world's section.
+* A row's name, link and picture come from the game: [[Data:Worlds Notes]] keeps descriptions, jump targets and hiding only (a cleaned copy is ready for it).
+
+; Blunder Hills
+: <span style="color:#1a7f37">+ Statue — No wiki name for this station yet. (no picture yet)</span>
+; Valley Of The Beans
+: <span style="color:#1a7f37">+ Hoops Shop — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Ahoops Blob — No wiki name for this station yet. (no picture yet)</span>
+; Winding Willows
+: <span style="color:#1a7f37">+ darts — No wiki name for this station yet. (no picture yet)</span>
+; Encroaching Forest Villas
+: <span style="color:#1a7f37">+ Door — No wiki name for this station yet. (no picture yet)</span>
+; Slip Slidy Ledges
+: <span style="color:#1a7f37">+ [[Forge|Forge]] (no picture yet)</span>
+; YumYum Grotto
+: <span style="color:#1a7f37">+ [[#World 3 - Frostbite Tundra|Frostbite Tundra Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ [[#World 1 - Blunder Hills|Blunder Hills Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ Obols — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#cf222e">~ Alchemy Cauldron: description "Alchemy Interface" moves to the cauldron's new key (YumYum Grotto/DesAnv) in the notes cleanup</span>
+; Deepwater Docks
+: <span style="color:#1a7f37">+ Bottle — No wiki name for this station yet. (no picture yet)</span>
+; Djonnuttown
+: <span style="color:#1a7f37">+ Door — No wiki name for this station yet. (no picture yet)</span>
+; Frostbite Towndra
+: <span style="color:#1a7f37">+ [[#World 4 - Hyperion Nebula|Hyperion Nebula Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ [[#World 2 - Yum-Yum Desert|Yum-Yum Desert Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ [[Hat Rack|Hat Rack]]</span>
+: <span style="color:#1a7f37">+ Lil C — No wiki name for this station yet. (no picture yet)</span>
+; Crystal Basecamp
+: <span style="color:#1a7f37">+ Boss Door — No wiki name for this station yet. (no picture yet)</span>
+; Equinox Valley
+: <span style="color:#1a7f37">+ Summz — No wiki name for this station yet. (no picture yet)</span>
+; Outer World Town
+: <span style="color:#1a7f37">+ [[#World 3 - Frostbite Tundra|Frostbite Tundra Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ [[#World 5 - Smolderin' Plateau|Smolderin' Plateau Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ [[Cape Vine|Cape Vine]]</span>
+; Jelly Cube Bridge
+: <span style="color:#1a7f37">+ Summz — No wiki name for this station yet. (no picture yet)</span>
+; Enclave of Eyes
+: <span style="color:#1a7f37">+ Boss Door — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Deadeyz — No wiki name for this station yet. (no picture yet)</span>
+; The Rift
+: <span style="color:#1a7f37">+ Rift Bonus — No wiki name for this station yet. (no picture yet)</span>
+; Magma Rivertown
+: <span style="color:#1a7f37">+ [[#World 4 - Hyperion Nebula|Hyperion Nebula Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ [[#World 6 - Spirited Valley|Spirited Valley Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ Blob G Convert T — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Coral Boi — No wiki name for this station yet. (no picture yet)</span>
+; Miner Mole Outskirts
+: <span style="color:#1a7f37">+ Boss Door — No wiki name for this station yet. (no picture yet)</span>
+; Crawly Catacombs
+: <span style="color:#1a7f37">+ Summz — No wiki name for this station yet. (no picture yet)</span>
+; Spirit Village
+: <span style="color:#1a7f37">+ [[#World 5 - Smolderin' Plateau|Smolderin' Plateau Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ [[#World 7 - Shimmerfin Deep|Shimmerfin Deep Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ Garden Market — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Garden Trowel — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Blob G Convert T — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Emporium — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Toucan3 — No wiki name for this station yet. (no picture yet)</span>
+; Bamboo Laboredge
+: <span style="color:#1a7f37">+ Summz — No wiki name for this station yet. (no picture yet)</span>
+; Lightway Path
+: <span style="color:#1a7f37">+ Summz — No wiki name for this station yet. (no picture yet)</span>
+; Yolkrock Basin
+: <span style="color:#1a7f37">+ Summz — No wiki name for this station yet. (no picture yet)</span>
+; Emperor's Castle Doorstep
+: <span style="color:#1a7f37">+ On Region — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Summz — No wiki name for this station yet. (no picture yet)</span>
+; Shimmerfin Grove
+: <span style="color:#1a7f37">+ [[#World 6 - Spirited Valley|Spirited Valley Portal]] (no picture yet)</span>
+: <span style="color:#1a7f37">+ coralreef — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Research Desk — No wiki name for this station yet. (no picture yet)</span>
+: <span style="color:#1a7f37">+ Lil Menagerie — No wiki name for this station yet. (no picture yet)</span>
+; Barnacle Curb
+: <span style="color:#1a7f37">+ Coral Red — No wiki name for this station yet. (no picture yet)</span>
+; Balloon Bay
+: <span style="color:#1a7f37">+ Coral Boi — No wiki name for this station yet. (no picture yet)</span>
+; Middle of Nowhere
+: <span style="color:#1a7f37">+ Construb — No wiki name for this station yet. (no picture yet)</span>
+; Pirate Upper Deck
+: <span style="color:#1a7f37">+ clicknotice2 Copy — No wiki name for this station yet. (no picture yet)</span>
+; Sushi Perimeter
+: <span style="color:#1a7f37">+ Node — No wiki name for this station yet. (no picture yet)</span>
+; Jellofish Fields
+: <span style="color:#1a7f37">+ Node — No wiki name for this station yet. (no picture yet)</span>
+; Trench Precipice
+: <span style="color:#1a7f37">+ Button G — No wiki name for this station yet. (no picture yet)</span>

@@ -1,0 +1,243 @@
+-- Draws what the game places in each area of the Worlds page, from the data
+-- IdleonWikiBot publishes.
+--
+-- The data lives in the tables of Module:Worlds/data.json, which IdleonWikiBot
+-- writes from the game's own files: the rows, read with T.rows and T.values. Do
+-- not edit that page: the next run replaces it. This module is the wiki's, and
+-- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+-- Module:GameTable/doc lists the helpers.
+-- A row's name, page and picture come from the data: its kind's rule, or the
+-- wiki's own name and page the data carries (`label`, `page`). The wiki's own
+-- description of a row lives on Data:Worlds Notes (see Template:TableNote), read
+-- once per page through Module:Worlds/Notes: the page calls this once per area,
+-- and a notes page read on every call runs past the time scripts are allowed.
+--
+-- p.area      Area=: one area's rows, inside the table {{AreaSection}} opens
+-- p.problems  the notes on Data:Worlds Notes that match no row or set what the
+--             data gives, and the stations the wiki has no name for, once per page
+--
+-- A row follows its kind's rule:
+--   enemy    [[File:<Name> Idle.gif]]  [[<Name>]]                     Enemy
+--   npc      [[File:<Name>.gif]]       [[<Name>]]                     NPC
+--   node     the skill's picture       [[<Skill>|<Name> (<Skill>)]]   Source for <item>
+--   miniboss [[File:<Name> Idle.gif]]  [[<Name>]]                     Miniboss
+--   boss     [[File:<Name> (boss).png]] [[<Name>]]                    World Boss
+--   critter  [[File:<Name>.png]]       [[Trapping|<Name> (Trapping)]] Source for <critter>
+--   vendor   [[File:<Area> Vendor.gif]] [[Vendors#<Area>|<Area> Vendor]] Vendor
+--   totem    [[File:<Totem> Totem.gif]] [[Worship|<Totem>]]           Worship Totem
+--   portal   the data's picture        [[#<World section>|<World> Portal]]
+--   sprite   the data's picture        [[<page>|<name>]]              (a station: what a player clicks)
+-- A row the data gives a `label` is named [[<page>|<label>]] (the label alone
+-- with no page); an NPC the data gives a `page` links there. A station the wiki
+-- has no name for yet (`unnamed`) is drawn under the game's name for its click,
+-- joins Category:Worlds stations without a wiki name, and is listed by
+-- p.problems. A note gives a row's `info` (its description), `anchor` (a jump
+-- target) and `hide` (leave the row out) only.
+
+local worship = mw.loadJsonData('Module:Worship/data.json')
+local Area = require('Module:Area')
+
+local T = require('Module:GameTable')
+local p = T.subject('Worlds', {})
+
+-- Data:Worlds Notes and Data:Worship Notes, parsed once per page.
+local NOTES = 'Module:Worlds/Notes'
+
+-- What a note may set; any other field is listed by p.problems.
+local NOTED = { info = true, anchor = true, hide = true }
+
+-- What a station the wiki has no name for shows in place of its description.
+local UNNAMED = '<span class="error">No wiki name for this station yet.</span>[[Category:Worlds stations without a wiki name]]'
+
+-- `name` linked to `page`, or `name` alone where there is no page.
+local function linked(page, name)
+    return page and ('[[' .. page .. '|' .. name .. ']]') or name
+end
+
+-- A node's picture and link by its skill; `%s` is the node's name.
+local SKILLS = {
+    MINING = { file = '%s Node.png', page = 'Mining', label = '%s Vein (Mining)' },
+    CHOPPIN = { file = '%s.png', page = 'Choppin', label = '%s (Choppin)' },
+    CATCHING = { file = '%s.png', page = 'Catching', label = '%s (Catching)' },
+    FISHING = { file = '%s.png', page = 'Fishing', label = '%s (Fishing)' },
+    SPELUNKING = { file = '%s.png', page = 'Spelunking#Cave Nodes', label = '%s (Spelunking)' },
+}
+
+local byName
+local function areas()
+    if byName then return byName end
+    byName = {}
+    for _, one in ipairs(T.rows('Worlds', 'areas')) do byName[one.name] = one end
+    return byName
+end
+
+-- A table's notes from a parsed notes page, by row: `{ ['Area/Thing'] = args }`.
+local function byRow(read, tableName)
+    local out = {}
+    for _, one in ipairs(read.notes) do
+        if one.args[1] == tableName and one.args[2] then out[one.args[2]] = one.args end
+    end
+    return out
+end
+
+local function loaded()
+    local read = mw.loadData(NOTES)
+    return byRow(read.worlds, 'features'), byRow(read.worship, 'totems'), read.worlds
+end
+
+-- Totem n of Module:Worship, named on Data:Worship Notes, by its area.
+local function totems(area, worshipNotes)
+    local out = {}
+    for at, one in ipairs(worship.totems) do
+        if one.area == area then
+            local named = (worshipNotes[tostring(at)] or {}).totem
+            local game = one.name ~= nil and one.name ~= '' and one.name or nil
+            out[#out + 1] = { kind = 'totem', name = named or game or ('Totem ' .. at), soul = one.soul,
+                file = not named and one.file or nil }
+        end
+    end
+    return out
+end
+
+-- A feature's row by its kind's rule, with its key on Data:Worlds Notes; defined below.
+local byKind
+
+-- A feature's key on Data:Worlds Notes, and its row: its kind's rule, named by the data's label.
+local function byRule(area, one)
+    local key, cells = byKind(area, one)
+    if cells and one.label then cells.name = linked(one.page, one.label) end
+    return key, cells
+end
+
+function byKind(area, one)
+    local name = one.name
+    if one.kind == 'enemy' then
+        return name, { img = '[[File:' .. name .. ' Idle.gif|link=' .. name .. ']]', name = '[[' .. name .. ']]', info = 'Enemy' }
+    elseif one.kind == 'npc' then
+        return name, { img = '[[File:' .. name .. '.gif]]', name = linked(one.page or name, name), info = 'NPC' }
+    elseif one.kind == 'node' then
+        local skill = SKILLS[one.skill] or { file = '%s.png', page = one.skill, label = '%s' }
+        return name, { img = '[[File:' .. string.format(skill.file, name) .. ']]',
+            name = '[[' .. skill.page .. '|' .. string.format(skill.label, name) .. ']]',
+            info = 'Source for {{ItemDisplay|' .. one.drop .. '}}' }
+    elseif one.kind == 'miniboss' then
+        return name, { img = '[[File:' .. name .. ' Idle.gif|link=' .. name .. ']]', name = '[[' .. name .. ']]', info = 'Miniboss' }
+    elseif one.kind == 'boss' then
+        return name, { img = '[[File:' .. name .. ' (boss).png|link=' .. name .. ']]', name = '[[' .. name .. ']]', info = 'World Boss' }
+    elseif one.kind == 'critter' then
+        return name, { img = '[[File:' .. name .. '.png|link=Trapping]]', name = '[[Trapping|' .. name .. ' (Trapping)]]',
+            info = 'Source for {{ItemDisplay|' .. name .. '}}' }
+    elseif one.kind == 'portal' then
+        return 'portal ' .. name, { img = '', name = linked('#' .. (one.section or name), name .. ' Portal'), info = '' }
+    elseif one.kind == 'vendor' then
+        return 'vendor', { img = '[[File:' .. area .. ' Vendor.gif]]',
+            name = '[[Vendors#' .. area .. '|' .. area .. ' Vendor]]', info = 'Vendor' }
+    elseif one.kind == 'totem' then
+        return name, { img = '[[File:' .. (one.file or (name .. ' Totem.gif')) .. ']]', name = '[[Worship|' .. name .. ']]',
+            info = '[[Worship]] Totem (Tower Defence)<br>Source for {{ItemDisplay|' .. one.soul .. '}}' }
+    elseif one.kind == 'sprite' then
+        return one.sprite, { img = '', name = linked(one.page, one.name), info = one.unnamed and UNNAMED or '' }
+    end
+    return one.sprite, nil
+end
+
+local function row(cells)
+    local name = cells.anchor and ('<span id="' .. cells.anchor .. '">' .. cells.name .. '</span>') or cells.name
+    return '|-\n|' .. cells.img .. '\n|' .. name .. '\n|' .. (cells.info or '')
+end
+
+-- One area's features in the data's order, then its totems.
+local function features(area, worshipNotes)
+    local one = areas()[area]
+    local out = {}
+    for _, feature in ipairs(one and one.features or {}) do out[#out + 1] = feature end
+    for _, totem in ipairs(totems(area, worshipNotes)) do out[#out + 1] = totem end
+    return out
+end
+
+-- One area's rows.
+local function rows(area, notes, worshipNotes)
+    local out = {}
+    for _, feature in ipairs(features(area, worshipNotes)) do
+        local key, cells = byRule(area, feature)
+        -- The wiki's picture where the rule names another file or none (the data's file, link, noPicture).
+        if feature.file or feature.noPicture then
+            cells = cells or {}
+            cells.img = feature.noPicture and '' or
+                ('[[File:' .. feature.file .. (feature.link and ('|link=' .. feature.link) or '') .. ']]')
+        end
+        local note = notes[area .. '/' .. key] or {}
+        if note.hide == nil or note.hide == '' then
+            cells = cells or {}
+            for _, field in ipairs({ 'info', 'anchor' }) do
+                if note[field] and note[field] ~= '' then cells[field] = note[field] end
+            end
+            if cells.name and cells.img then out[#out + 1] = row(cells) end
+        end
+    end
+    return out
+end
+
+-- The characters each area's entrance waits for: a locked map's first exit
+-- (Module:PortalRequirements' `characters`) leads to its `characters_to`, or to
+-- its one exit. An exit back to the map itself leads nowhere and is no lock.
+local locked
+local function locks()
+    if locked then return locked end
+    locked = {}
+    for _, one in ipairs(T.rows('PortalRequirements', 'world')) do
+        local count = tonumber(one.characters)
+        local leads = {}
+        for _, lead in ipairs(one.leads or {}) do leads[#leads + 1] = lead end
+        local to = one.characters_to or (#leads == 1 and leads[1]) or nil
+        if count and count > 1 and to and to ~= one.area then locked[to] = count end
+    end
+    return locked
+end
+
+function p.area(frame)
+    local asked = mw.text.trim(frame.args.Area or '')
+    local found = Area.find(asked)
+    local area = found and found.name or asked
+    local notes, worshipNotes = loaded()
+    local out = rows(area, notes, worshipNotes)
+    local count = locks()[area]
+    if count then
+        out[#out + 1] = "|-\n|colspan='3'|Portal Requirement must be met on the previous map with {{Numdisplay|" ..
+            count .. "}} characters to enter this map"
+    end
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The notes that match no row of any area, and the lines the notes page could
+-- not read, once per page.
+function p.problems(frame)
+    local notes, worshipNotes, read = loaded()
+    local known = {}
+    local out = {}
+    for _, one in ipairs(T.rows('Worlds', 'areas')) do
+        for _, feature in ipairs(features(one.name, worshipNotes)) do
+            local key = one.name .. '/' .. (byRule(one.name, feature))
+            known[key] = true
+            if feature.unnamed then
+                out[#out + 1] = '<span class="error">Worlds: no wiki name for the station ' .. key .. '</span>'
+            end
+        end
+    end
+    for _, line in ipairs(read.problems) do out[#out + 1] = '<span class="error">Data:Worlds Notes, ' .. line .. '</span>' end
+    for key in pairs(notes) do
+        if not known[key] then
+            out[#out + 1] = '<span class="error">Data:Worlds Notes: TableNote features|' .. key .. ' matches no row</span>'
+        end
+        for field in pairs(notes[key]) do
+            if type(field) == 'string' and not NOTED[field] then
+                out[#out + 1] = '<span class="error">Data:Worlds Notes: TableNote features|' .. key .. ' sets ' ..
+                    field .. ', which the data gives</span>'
+            end
+        end
+    end
+    table.sort(out)
+    return table.concat(out, '<br>')
+end
+
+return p

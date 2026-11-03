@@ -1,0 +1,64 @@
+"""The stations on the Worlds tables: what a player clicks on each map, named as the wiki names it."""
+
+from __future__ import annotations
+
+from idleonwikibot.core.text import words
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.overrides.wiki.world_feature_names import (
+    WorldFeatureNamesFile,
+    WorldFeatureNamesStation,
+)
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.general.maps import worlds
+from idleonwikibot.subjects.general.maps.stations import Feature, stations
+
+
+def _sprites(version: Version) -> dict[tuple[str, str], Feature]:
+    found = stations(Source.for_version(version)).features
+    return {(area, str(one["sprite"])): one for area, held in found.items() for one in held}
+
+
+def _name(entry: WorldFeatureNamesStation | None) -> str | None:
+    return entry.name if entry is not None else None
+
+
+def test_a_handler_s_name_reads_as_words() -> None:
+    assert [words(one) for one in ("HatRack", "gamingPC", "LAB", "Research_Desk", "BlobGConvertT")] == [
+        "Hat Rack", "gaming PC", "LAB", "Research Desk", "Blob G Convert T"]
+
+
+def test_the_entry_giving_most_fields_names_a_station_an_area_s_own_first() -> None:
+    names = WorldFeatureNamesFile(station=[
+        WorldFeatureNamesStation(menu=1, menu2=4, name="Shop", elsewhere="the vendor row"),
+        WorldFeatureNamesStation(area="Spirit Village", picture="W6shop", name="Jade Emporium"),
+        WorldFeatureNamesStation(menu=1, menu2=6, handler="_event_Chest", name="Storage Chest"),
+        WorldFeatureNamesStation(menu=1, menu2=6, name="Chest")])
+    assert _name(names.named("Spirit Village", "W6shop", "_event_Shop", 1, 4)) == "Jade Emporium"
+    assert _name(names.named("Faraway Piers", "FishShoppe", "_event_Shop", 1, 4)) == "Shop"
+    assert _name(names.named("Blunder Hills", "Chest", "_event_Chest", 1, 6)) == "Storage Chest"
+    assert _name(names.named("Heaty Hole", "Chest", "_event_StorageCHEST", 1, 6)) == "Chest"
+    assert names.named("Blunder Hills", "Chest", None, 0, 6) is None
+
+
+def test_a_station_takes_the_wiki_s_name_and_page_for_the_menu_it_opens(cut_build: Version) -> None:
+    sprites = _sprites(cut_build)
+    assert (sprites[("Frostbite Towndra", "Hatrack")]["name"], sprites[("Frostbite Towndra", "Hatrack")]["page"]) == (
+        "Hat Rack", "Hat Rack")
+    assert sprites[("Outer World Town", "Hatrack2")]["page"] == "Cape Vine"
+    assert sprites[("Heaty Hole", "Chest")]["name"] == "Crypt of Snakenhotep"
+
+
+def test_a_station_the_wiki_has_no_name_for_is_named_by_its_click_and_marked(cut_build: Version) -> None:
+    research = _sprites(cut_build)[("Shimmerfin Grove", "Research_Desk")]
+    assert (research["name"], research.get("unnamed")) == ("Research Desk", True)
+
+
+def test_a_shop_is_the_vendor_row_and_a_picture_no_click_reaches_is_no_row(cut_build: Version) -> None:
+    sprites = _sprites(cut_build)
+    assert ("Faraway Piers", "FishShoppe") not in sprites
+    assert all(not key[1].isdigit() for key in sprites)
+    assert ("Deepwater Docks", "Raft") in sprites
+
+
+def test_every_name_the_wiki_keeps_names_something_of_the_build(cut_build: Version) -> None:
+    assert worlds.world_name_claims(cut_build) == []

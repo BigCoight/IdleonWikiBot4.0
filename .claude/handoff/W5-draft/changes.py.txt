@@ -1,0 +1,35 @@
+import re,sys,html
+art=open(sys.argv[3],encoding='utf-8').read()
+areas=re.findall(r'\{\{AreaSection\|Area=([^}|]+)',art)
+def tables(path):
+    s=open(path,encoding='utf-8').read()
+    out=[]
+    for tb in re.findall(r'<table[^>]*>(.*?)</table>',s,re.S):
+        rows=[]
+        for tr in re.findall(r'<tr[^>]*>(.*?)</tr>',tb,re.S):
+            cells=re.findall(r'<td[^>]*>(.*?)</td>',tr,re.S)
+            if not cells: continue
+            def txt(c):
+                links=re.findall(r'<a [^>]*href="([^"]*)"',c)
+                imgs=re.findall(r'<img [^>]*alt="([^"]*)"',c)
+                t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>','',c))).strip()
+                return t,(imgs[0] if imgs else ''),(html.unescape(links[-1]).split('/wiki/')[-1] if links else '')
+            c=[txt(x) for x in cells]
+            if len(c)>=2: rows.append((c[1][0],c[1][2],'pic' if (c[0][1] or c[0][2]) else 'no pic',c[2][0][:70] if len(c)>2 else ''))
+        if rows: out.append(rows)
+    return out
+A=tables(sys.argv[1]); B=tables(sys.argv[2])
+print(len(A),len(B),len(areas))
+lines=[]
+for i,area in enumerate(areas):
+    a=A[i] if i<len(A) else []; b=B[i] if i<len(B) else []
+    an={r[0]:r for r in a}; bn={r[0]:r for r in b}
+    gone=[r for r in a if r[0] not in bn]; new=[r for r in b if r[0] not in an]
+    chg=[(an[k],bn[k]) for k in an if k in bn and an[k]!=bn[k]]
+    if gone or new or chg:
+        lines.append(f'== {area}')
+        for r in gone: lines.append(f'  - {r[0]} [{r[1]}] ({r[2]})')
+        for r in new: lines.append(f'  + {r[0]} [{r[1]}] ({r[2]}) {r[3]}')
+        for x,y in chg: lines.append(f'  ~ {x[0]}: link {x[1]}->{y[1]}, {x[2]}->{y[2]}, info {x[3][:30]!r}->{y[3][:30]!r}')
+open(sys.argv[4],'w',encoding='utf-8').write('\n'.join(lines))
+print(sum(1 for l in lines if l.startswith('  -')),'gone',sum(1 for l in lines if l.startswith('  +')),'new',sum(1 for l in lines if l.startswith('  ~')),'changed')
