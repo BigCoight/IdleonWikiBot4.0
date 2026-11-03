@@ -3258,6 +3258,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:CapeVine",
+  "revid": 107427,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CapeVine/data.json",
+  "revid": 107428,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:CardPack/doc",
   "revid": 103467,
   "summary": "What this module is, and where its help is",
@@ -4788,6 +4800,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:EventShop/sandbox",
+  "revid": 107391,
+  "summary": "Card slots: draft for review (cards placed by slot, a default view per table)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Events/sandbox",
+  "revid": 107390,
+  "summary": "Card slots: draft for review (cards placed by slot, a default view per table)",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Farming/doc",
   "revid": 103666,
   "summary": "What this module is, and where its help is",
@@ -6127,8 +6151,8 @@
  },
  {
   "title": "Module:RoyalArmory/sandbox",
-  "revid": 106819,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107392,
+  "summary": "Card slots: draft for review (cards placed by slot, a default view per table)",
   "how": "created by the bot"
  },
  {
@@ -7014,6 +7038,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Cape Vine",
+  "revid": 107429,
+  "summary": "Sandbox draft: Cape Vine",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Card Chances",
   "revid": 104194,
   "summary": "Card drop chances and source rows, before and after",
@@ -7023,6 +7053,42 @@
   "title": "User:BigCoight/sandbox/Card layouts",
   "revid": 106944,
   "summary": "Sandbox: card and table layouts test",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card slots/Changes",
+  "revid": 107397,
+  "summary": "Sandbox draft: Card slots/Changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card slots/Event Shop",
+  "revid": 107394,
+  "summary": "Sandbox draft: Card slots/Event Shop",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card slots/Event Shop on an event page",
+  "revid": 107393,
+  "summary": "Sandbox draft: Card slots/Event Shop on an event page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card slots/Royal Armory",
+  "revid": 107395,
+  "summary": "Sandbox draft: Card slots/Royal Armory",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card slots/Royal Armory free chips",
+  "revid": 107412,
+  "summary": "Sandbox draft: Card slots/Royal Armory free chips",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card slots/Spelunking Shop",
+  "revid": 107396,
+  "summary": "Sandbox draft: Card slots/Spelunking Shop",
   "how": "created by the bot"
  },
  {

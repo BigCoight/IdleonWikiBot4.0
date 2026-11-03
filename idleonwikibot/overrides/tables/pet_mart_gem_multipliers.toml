@@ -1,0 +1,16 @@
+# CHECKED BY: `PetMartGemHistoryRepo` on every update: a period refuses where it overlaps another, runs backwards, or a recorded day's `GemPM_x` disagrees with it.
+#
+# The Pet Mart's free gem multiplier (`GemPM_x`) on days before the server
+# recording kept it.
+#
+# The day's amount is the game's own rule run at the shop day, times `GemPM_x`
+# (`Stuff2("GemRewardfromPetMart", day)`). A recorded day uses the multiplier
+# its line holds. A day neither recorded nor listed here uses the multiplier
+# the server holds now, and its row says so.
+#
+# WRITTEN BY CODE: no.
+#
+#   [[period]]
+#   first = 120         # the first shop day of the event
+#   last  = 126         # its last shop day
+#   multiplier = 3      # GemPM_x those days

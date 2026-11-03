@@ -60,7 +60,7 @@ systems = ["Atom Collider", "Bubba", "Construction", "Equinox", "Pen Pals", "Tra
 [[area]]
 name = "World 4"
 title = "Hyperion Nebula"
-systems = ["Breeding", "Cooking", "Laboratory", "Rift", "Tome Epilogue"]
+systems = ["Breeding", "Cape Vine", "Cooking", "Laboratory", "Rift", "Tome Epilogue"]
 [area.subsystems]
 "Breeding" = ["Breeding Upgrades", "Pet Arena", "Shiny Pets"]
 "Cooking" = ["Meals", "Cooking Mastery"]

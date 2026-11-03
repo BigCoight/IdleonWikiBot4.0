@@ -210,9 +210,11 @@ def _new_art(wiki: Wiki, images: files.ImageIndex, label: str, sections: Path,
     )
     for problem in found.problems:
         print(f"  PROBLEM {problem}")
+    cut = [files.Candidate(path.name, path, source, names=(path.name,))
+           for source, path in new_art.animations(label, exported, images)]
     return [images.asset(one.asset, one.name) if one.name
             else files.Candidate(one.asset.rsplit("/", 1)[-1], None, one.asset, held=one.why)
-            for one in found.judged]
+            for one in found.judged] + cut
 
 
 def _candidate(index: files.ImageIndex, mapped: dict[str, str], given: str) -> files.Candidate:

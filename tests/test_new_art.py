@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
+from pathlib import Path
 
 from idleonwikibot.core.wiki import new_art
+from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.core.wiki.picture_index import PictureIndex, Rule
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
@@ -77,3 +80,22 @@ def test_the_hand_kept_file_names_only_assets_of_the_newest_build(newest: Callab
     found = new_art.judge([], dict(assets.items()), {}, WikiFiles({}), PictureIndex({}), {},
                           override_file(RowPicturesFile).new_art)
     assert found.problems == []
+
+
+def test_a_new_sheet_brings_its_animations_and_a_companion_only_its_idle_one(tmp_path: Path) -> None:
+    images = tmp_path / "1.25" / "images"
+    for folder, name in (("Enemies/Sprites/Companion", "Cat"), ("Enemies/Sprites/Rift", "Frog")):
+        (images / folder).mkdir(parents=True)
+        for one in (f"{name}.png", f"{name} Idle.gif", f"{name} Walking.gif"):
+            (images / folder / one).write_bytes(b"x")
+    written: dict[str, dict[str, str]] = {"written": {
+        "assets/graphics/1x/sprite-2-1.png": "Enemies/Sprites/Companion/Cat.png",
+        "assets/graphics/1x/sprite-2-2.png": "Enemies/Sprites/Rift/Frog.png"}}
+    arrived: dict[str, list[dict[str, str]]] = {
+        "art": [{"key": f"sprite-2-{n}.png", "id": f"assets/graphics/1x/sprite-2-{n}.png", "picture": "x"} for n in (1, 2)],
+        "sheets": [{"key": "sprite-2-1.png"}, {"key": "sprite-2-2.png"}]}
+    (images / "_index.json").write_text(json.dumps(written), encoding="utf-8")
+    (tmp_path / "1.25" / "new").mkdir()
+    (tmp_path / "1.25" / "new" / "new.json").write_text(json.dumps(arrived), encoding="utf-8")
+    found = new_art.animations("1.25", tmp_path, ImageIndex(images))
+    assert sorted(path.name for _source, path in found) == ["Cat Idle.gif", "Frog Idle.gif", "Frog Walking.gif"]

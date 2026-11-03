@@ -45,8 +45,8 @@ LEVEL_UPS = ("LI", "LB", "LA")
 TOURNAMENT_KEPT = {"T": "t", "RD": "rd", "R": "r", "P": "p", "RR": "rr", "RL": "rl"}
 
 #: The server variables kept: the season's number, its end (seconds since
-#: 1970, UTC) and the division points.
-VARS_KEPT = {"tgt_season": "season", "tgt_EoS": "eos", "tgt_req": "req"}
+#: 1970, UTC), the division points, and the Pet Mart's free gem multiplier.
+VARS_KEPT = {"tgt_season": "season", "tgt_EoS": "eos", "tgt_req": "req", "GemPM_x": "gem_pm"}
 
 
 class RecordRefused(Exception):

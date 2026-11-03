@@ -1,0 +1,14 @@
+The '''Cape Vine''' holds capes in [[World 4]]. Its bonuses turn on once the portal out of {{Area|{{#invoke:CapeVine|value|unlockMapName}}}} is opened.
+
+Each cape deposited gives its stats and bonuses times the vine's multiplier: '''1 + (capes deposited + {{#invoke:CapeVine|value|companionName}}'s bonus) / {{#invoke:CapeVine|value|vine.per}}''' for a cape on a golden vine, and {{#invoke:CapeVine|value|vine.plain}} times that for any other. [[Pets|{{#invoke:CapeVine|value|companionName}}]], a companion, adds {{#invoke:CapeVine|value|companionBonus}}, or {{#invoke:CapeVine|value|companionLevelled}} once levelled.
+
+Every account starts with {{#invoke:CapeVine|value|vine.goldenStart}} golden vine. The [[Gem Shop]] pack adds {{#invoke:CapeVine|value|vine.bundleVines}}, and each one bought asks a class level of {{#invoke:CapeVine|value|vine.levelBase}}, {{#invoke:CapeVine|value|vine.levelStep}} more for each bought before it.
+
+A cape is deposited on its own when found, except {{#invoke:CapeVine|byHand}}, which is deposited from the inventory.
+
+== Capes ==
+Tick what your account has, and type the capes deposited over the table: each cell then shows its value at your multiplier.
+
+{{GameCalculator|id=cvCompanion|type=checkbox|value={{#invoke:CapeVine|value|companionBonus}}}} {{#invoke:CapeVine|value|companionName}} &nbsp; {{GameCalculator|id=cvCompanionLevelled|type=checkbox|value={{#invoke:CapeVine|value|companionLevelled}}}} {{#invoke:CapeVine|value|companionName}} levelled &nbsp; {{GameCalculator|id=cvGolden|type=checkbox|value=1}} Golden vine
+
+{{#invoke:CapeVine|capes}}
