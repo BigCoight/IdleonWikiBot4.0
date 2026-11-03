@@ -11,7 +11,9 @@ branches the rule calls. :class:`Environment` answers each kind:
 - **scratch**: an attribute the game recomputes (``DNSM``) is a map each run starts empty, shared with
   the rules it calls, as the game shares it;
 - **call**: another rule runs its stored branch with the call's arguments;
-- **engine**: the profile's value (the scene a finished tutorial leaves the player in);
+- **engine**: the profile's value (the scene a finished tutorial leaves the player in); the seeded
+  generator, ``makeRandom(seed)`` then ``getRandom()``, runs with the build's own constants
+  (:attr:`Build.rng`);
 - **input**: a term the fact declares a page input reads the value the page passes.
 
 Anything else is refused by name (:class:`RuleRefused`).
@@ -42,6 +44,7 @@ from idleonwikibot.core.logic.run_rule import (
     parsed_statements,
     term_name,
 )
+from idleonwikibot.core.logic.seeded_random import RandConstants, SeededRandom
 from idleonwikibot.overrides.constants import bot_parameter
 
 #: The game attribute whose ``h`` map holds the build's sections.
@@ -63,6 +66,9 @@ LOOP_LIMIT = bot_parameter(100_000, why="a guard against a loop that never ends;
 
 #: The characters of a rule's code a refusal quotes.
 QUOTED = bot_parameter(80, why="enough of the code to find it, short enough for a problem line")
+
+#: The engine's seeded generator: the call that seeds it and the call that draws from it.
+SEED, DRAW = "makeRandom", "getRandom"
 
 #: The engine's current scene, as a rule names it.
 SCENE = "engine.getCurrentSceneName()"
@@ -105,6 +111,8 @@ class Build:
     #: The fresh-account values this build holds, by term (``DoOnceREAL`` after the one-time
     #: updates, the scene a finished tutorial leaves): before the profile's own table.
     profile: Mapping[str, GameValue] = field(default_factory=dict)
+    #: The seeded generator's constants (the ``seeded_random`` fact); None refuses a seeded draw.
+    rng: RandConstants | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -187,6 +195,8 @@ class EnvironmentRunner(RuleRunner):
         self.environment = environment
         #: The game's scratch maps, shared with every rule this run calls.
         self.scratch = scratch if scratch is not None else {}
+        #: The generator ``makeRandom`` seeded in this run.
+        self.rng: SeededRandom | None = None
 
     def _exec(self, node: Node) -> GameValue | Unreturned:
         """As the rule runner, with ``for`` loops: a rule that sums a table walks it."""
@@ -286,12 +296,29 @@ class EnvironmentRunner(RuleRunner):
                 return self.attribute(self._attribute_name(node), node)
             if method.startswith(BLOCK):
                 return self._run_call(node, method[len(BLOCK):])
+            if receiver.type == "identifier" and len(nodes.own_text(receiver)) <= MODULE_ALIAS and method in {SEED, DRAW}:
+                return self._seeded(method, node)
             if receiver.type == "identifier" and len(nodes.own_text(receiver)) <= MODULE_ALIAS and receiver.parent == callee:
                 engine = self._engine(node)
                 if engine is not None:
                     return engine
         called: GameValue = super()._eval_call_expression(node)
         return called
+
+    def _seeded(self, method: str, node: Node) -> GameValue:
+        """``makeRandom(seed)`` seeds this run's generator; ``getRandom()`` is its next draw."""
+        constants = self.environment.build.rng
+        if constants is None:
+            raise RuleRefused(f"`{nodes.own_text(node)[:QUOTED]}` draws from a generator this build's facts lack")
+        if method == SEED:
+            seed = self.evaluate(self._field(node, "arguments").named_children[0])
+            if not isinstance(seed, int | float):
+                raise RuleRefused(f"`{nodes.own_text(node)[:QUOTED]}` seeds with {seed!r}, not a number")
+            self.rng = SeededRandom(constants, int(seed))
+            return None
+        if self.rng is None:
+            raise RuleRefused(f"`{nodes.own_text(node)[:QUOTED]}` draws before any `{SEED}`")
+        return self.rng.rand()
 
     def _attribute_name(self, node: Node) -> str:
         arguments = self._field(node, "arguments").named_children

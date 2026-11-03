@@ -59,9 +59,9 @@ def layouts(built: Subject) -> dict[str, dict[str, Json]]:
             if not isinstance(column, dict):
                 continue
             if f"{column.get('id')}_head" in computed:
-                column["head"] = {"value": f"{column['id']}_head"}
+                column["head"] = {"value": f"{column.get('id')}_head"}
             if column.get("kind") == "spread" and f"{column.get('id')}_heads" in computed:
-                column["heads"] = {"value": f"{column['id']}_heads"}
+                column["heads"] = {"value": f"{column.get('id')}_heads"}
         for option in ("head_rows", "intro", "footer"):
             if option in computed and option in layout:
                 layout[option] = {"value": option}

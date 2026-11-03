@@ -38,7 +38,7 @@ from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.row_paths import cased, filled
+from idleonwikibot.repos._core.row_paths import blanks, cased, filled
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos._core.view import View
 
@@ -92,9 +92,12 @@ class Rule:
     rows: dict[str, str] = field(default_factory=dict)
 
     def names(self, row: Mapping[str, Json], place: int) -> list[str]:
-        """The wiki files a row's picture could be, in the order the rule prefers them."""
+        """The wiki files a row's picture could be, in the order the rule prefers them;
+        a pattern naming a field the row leaves blank gives none."""
         found: list[str] = []
         for pattern in self.picture.split("|"):
+            if blanks(pattern, row):
+                continue
             name = filled(pattern.strip(), row, place, words=self.words)
             stem, dot, suffix = name.rpartition(".")
             if self.case == "title" and dot:
@@ -113,19 +116,6 @@ class Rule:
 
 
 @cache
-def rules() -> dict[str, Rule]:
-    """Each repository's rule, by class name.
-
-    Raises:
-        pydantic.ValidationError: If a rule names a field a rule does not take.
-    """
-    return {
-        repository: Rule(repository, asset=one.asset, picture=one.picture, item=one.item, renamed=one.renamed,
-                         none=one.none, owner=one.owner, case=one.case, words=one.words, rows=one.rows)
-        for repository, one in override_file(RowPicturesFile).repository.items()
-    }
-
-
 def loose(name: str) -> str:
     """A file name with case and everything but letters and digits dropped."""
     return re.sub(r"[^a-z0-9]", "", name.lower())
@@ -149,6 +139,7 @@ class WikiFiles:
         self._loose = dict(found)
         self._sha1 = {name: sha for sha, held in self.by_sha1.items() for name in held}
 
+
     def held(self, name: str) -> str:
         """The file ``name`` stands for on the wiki, or ``""``: itself, or the one
         file it differs from only in case or punctuation."""
@@ -164,6 +155,21 @@ class WikiFiles:
     def with_bytes(self, sha1: str) -> tuple[str, ...]:
         """The wiki files holding these bytes, by name."""
         return self.by_sha1.get(sha1, ())
+
+
+def rules() -> dict[str, Rule]:
+    """Each repository's rule, by class name.
+
+    Raises:
+        pydantic.ValidationError: If a rule names a field a rule does not take.
+    """
+    return {
+        repository: Rule(repository, asset=one.asset, picture=one.picture, item=one.item, renamed=one.renamed,
+                         none=one.none, owner=one.owner, case=one.case, words=one.words, rows=one.rows)
+        for repository, one in override_file(RowPicturesFile).repository.items()
+    }
+
+
 
 
 @dataclass(frozen=True)

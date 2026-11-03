@@ -5,6 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from idleonwikibot.facts.world_6.royal_armory.armory_fills import ARMORY_FILLS
+from idleonwikibot.facts.world_6.royal_armory.royal_armory_reads import ROYAL_ARMORY_READS
+from idleonwikibot.facts.world_7.spelunking.spelunking_shop.spelunking_shop_reads import (
+    SPELUNKING_SHOP_READS,
+)
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
@@ -29,13 +33,17 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
     """
 
     armory_rows = Section(Texts, "ArmoryUpg")
+    shop_upgrades = Section(Texts, "SpelunkUpg")
     shelf_order = Section(Texts, "Research", entry=SHELF_ORDER, one=True, optional=True)
-    sections = ("ArmoryUpg", "Research")
+    sections = ("ArmoryUpg", "Research", "SpelunkUpg")
+    facts_optional = True
     columns_from = "ArmoryUpg"
     place = Place("Royal Armory")
     row_model: type[TieredUpgrade] = ArmoryUpgrade
 
     def build(self) -> None:
+        self._reads = self.fact(ROYAL_ARMORY_READS)
+        self._shop = self.fact(SPELUNKING_SHOP_READS)
         self._shelves = self._read_shelves()
         super().build()
         self._dollar_curves()
@@ -91,6 +99,19 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
         return shelves
 
     def placed(self, index: int) -> dict[str, Any]:
+        """The shelf holding row ``index``'s upgrade, and whether the code reads it."""
+        return {**self._shelf_of(index), **self._read_of(index)}
+
+    def _read_of(self, index: int) -> dict[str, object]:
+        """Whether a written read names row ``index``, and the shop's length where code
+        that reads the Armory reads the Spelunking shop upgrade of the same index."""
+        own, shop = self._reads, self._shop
+        if own is None or shop is None:
+            return {}
+        routed = set(shop.reads.get(str(index), [])) & set(own.places)
+        return {"read": index in own.read, "shop_read": len(self.shop_upgrades) if routed else None}
+
+    def _shelf_of(self, index: int) -> dict[str, object]:
         """The shelf holding row ``index``'s upgrade, read where the game reads it."""
         shelf = self._shelves.get(index)
         if shelf is None:

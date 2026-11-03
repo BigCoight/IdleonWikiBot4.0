@@ -1,4 +1,4 @@
-"""Reading the wiki: page text, many pages at once, Cargo rows, revisions, what embeds a page, and a text search.
+"""Reading the wiki: page text, many pages at once, Cargo rows, revisions, what embeds a page, a text search and the file list.
 
 Part of :class:`~idleonwikibot.core.wiki.client.Wiki`, kept in its own module.
 """
@@ -11,6 +11,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.errors import WikiError as WikiError
 from idleonwikibot.core.wiki.wiki_calls import WikiCalls
+from idleonwikibot.models._core.types import spaced
 
 
 class ReadCalls(WikiCalls):
@@ -103,23 +104,7 @@ class ReadCalls(WikiCalls):
             The titles, in the wiki's order. Empty where nothing stores from it,
             which is the ordinary case for a module that only draws.
         """
-        found: list[str] = []
-        cont: str | None = None
-        while True:
-            asked = {
-                "action": "query",
-                "list": "embeddedin",
-                "eititle": module,
-                "einamespace": DATA_NAMESPACE,
-                "eilimit": "500",
-            }
-            if cont:
-                asked["eicontinue"] = cont
-            body = self._call(asked)
-            found += [one["title"] for one in body["query"]["embeddedin"]]
-            cont = body.get("continue", {}).get("eicontinue")
-            if not cont:
-                return found
+        return self.embedded_in(module, DATA_NAMESPACE)
 
     def revisions(self, titles: Sequence[str]) -> dict[str, Revision | None]:
         """The newest revision of each page: its id, its author and its text.
@@ -165,24 +150,10 @@ class ReadCalls(WikiCalls):
 
     def embedded_in(self, title: str, namespace: str | None = None) -> list[str]:
         """Every page that transcludes this one, or loads it as data."""
-        found: list[str] = []
-        cont: str | None = None
-        while True:
-            asked = {
-                "action": "query",
-                "list": "embeddedin",
-                "eititle": title,
-                "eilimit": "500",
-            }
-            if namespace is not None:
-                asked["einamespace"] = namespace
-            if cont:
-                asked["eicontinue"] = cont
-            body = self._call(asked)
-            found += [one["title"] for one in body["query"]["embeddedin"]]
-            cont = body.get("continue", {}).get("eicontinue")
-            if not cont:
-                return found
+        asked = {"list": "embeddedin", "eititle": title, "eilimit": "500"}
+        if namespace is not None:
+            asked["einamespace"] = namespace
+        return [str(one["title"]) for one in self._listed(asked)]
 
     def search_text(self, word: str, namespaces: str) -> list[str]:
         """Titles whose text holds a word, in the given namespaces (``10|828``)."""
@@ -204,6 +175,16 @@ class ReadCalls(WikiCalls):
             if "continue" not in body:
                 return found
             offset = int(body["continue"]["sroffset"])
+
+    def file_list(self) -> list[tuple[str, str]]:
+        """Every file the wiki holds, as (name, SHA-1), the name as its title writes it."""
+        return [(spaced(str(one["name"])), str(one["sha1"]))
+                for one in self._listed({"list": "allimages", "ailimit": "500", "aiprop": "sha1"})]
+
+    def file_redirects(self) -> list[str]:
+        """Every ``File:`` redirect, by name without the namespace."""
+        return [str(one["title"]).partition(":")[2] for one in self._listed(
+            {"list": "allpages", "apnamespace": "6", "apfilterredir": "redirects", "aplimit": "500"})]
 
 
 #: Sent on every call. A wiki asks bots to say who they are and where to

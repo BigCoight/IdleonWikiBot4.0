@@ -14,7 +14,7 @@ from pathlib import Path
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import wiki_names
-from idleonwikibot.repos._core.row_paths import cased, filled
+from idleonwikibot.repos._core.row_paths import blanks, cased, filled
 from idleonwikibot.views.picture_index import (
     EXTENSIONS,
     INDEX,
@@ -99,6 +99,10 @@ def _entry(rule: Rule, key: str, row: Mapping[str, Json], place: int, game: Mapp
         held = wiki.held(name)
         if held:
             return {"file": held, "by": "name"}
+    if rule.picture and not wanted:
+        empty = sorted({one for pattern in rule.picture.split("|") for one in blanks(pattern, row)})
+        return {"none": f"its picture is named by {', '.join(empty)}, which the row leaves blank",
+                **({"sprite": sprite} if sprite else {})}
     return {key: value for key, value in (("want", wanted[0] if wanted else ""), ("sprite", sprite)) if value}
 
 

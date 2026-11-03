@@ -37,6 +37,8 @@ The first name is the subject, the second the table. A call can add these option
 |-
 | <code>style=table</code> || Draws it as a table; <code>style=upgrade</code> as cards; <code>style=numbers</code> as number cards.
 |-
+| <code>layout=cards</code> || Opens the list as cards; <code>layout=table</code> as a table. A reader's own choice with the Table / Cards switch stands over it. <code>layout=cards only</code> or <code>layout=table only</code> draws that look alone, with no switch.
+|-
 | <code>&lt;field&gt;=&lt;value&gt;</code> || Keeps only the rows whose field holds that value: <code>world=3</code>. Where the data page lists the field under <code>filters</code>, a list keeps every row holding any value in it, in the list's order: <code>world=1,3</code>.
 |-
 | <code>from=</code>, <code>to=</code> || Keep the rows whose <code>range</code> field is between the two numbers.
@@ -103,6 +105,8 @@ A table's layout is a Lua table of these options. Only <code>columns</code> is n
 | <code>caption_anchor = true</code> || A page's <code>caption=</code> is also an anchor other pages can link to.
 |-
 | <code>form</code> || <code>'table'</code>, <code>'upgrade'</code> (cards), <code>'numbers'</code> (number cards) or <code>'text'</code> (a paragraph per row). Without it, GameTable picks one from the content.
+|-
+| <code>view</code> || <code>'cards'</code> or <code>'table'</code>: the look the list opens in, under an article's <code>layout=</code> and a reader's own choice; <code>'cards only'</code> or <code>'table only'</code> for that look alone, with no switch.
 |-
 | <code>collapsible = true</code> || The table can be folded.
 |-
@@ -259,6 +263,10 @@ A column is a Lua table. These work on every kind:
 | <code>role</code> || How a card treats the column: <code>'image'</code>, <code>'long'</code> (the card's text), <code>'plain'</code> or <code>'number'</code>.
 |-
 | <code>chip</code> || On a card: <code>'small'</code> for a chip under the name, <code>'big'</code> for a line at the card's foot.
+|-
+| <code>card</code> || The column's place on a card: <code>'head'</code> (the picture, then the name with its level box), <code>'chips'</code> (a labelled chip under the name, as many to a line as fit; a card with chips draws its foot right after its content), <code>'body'</code> (the text), <code>'fields'</code> (a labelled line each, label left, value right) or <code>'foot'</code> (labelled, at the card's bottom, so the feet of a row of cards line up). Once one column names a place, every other takes its role's: a picture or the name the head, <code>'long'</code> the body, any other the fields.
+|-
+| <code>cardLabel</code> || The column's label on a card, where its heading is a picture or blank: <code>cardLabel = 'Max level'</code>.
 |-
 | <code>align</code> || <code>'center'</code>, <code>'left'</code> or <code>'right'</code>.
 |-
@@ -443,7 +451,7 @@ Editors write the same with {{tl|Tab Box}}, {{tl|Tab Box/Tab}} and {{tl|Tab Box/
 |-
 | <code>T.notes(page, template)</code> || A reader of a notes page: <code>get(table, row)</code> returns a note's arguments; <code>problems(table)</code> returns error lines for notes that match no row.
 |-
-| <code>T.draw(frame, spec)</code> || A table or cards from ready cells: <code>spec</code> holds <code>name</code>, <code>caption</code>, <code>class</code>, <code>form</code>, <code>columns</code> (<code>{ id, head, align, role, chip }</code>), <code>rows</code> (<code>{ key, cells }</code>, or <code>{ raw }</code> for a row written as it stands), <code>notes</code>, <code>perRow</code>, <code>head</code>, <code>style</code>.
+| <code>T.draw(frame, spec)</code> || A table or cards from ready cells: <code>spec</code> holds <code>name</code>, <code>caption</code>, <code>class</code>, <code>form</code>, <code>columns</code> (<code>{ id, head, align, role, chip, card, cardLabel }</code>), <code>rows</code> (<code>{ key, cells }</code>, or <code>{ raw }</code> for a row written as it stands), <code>notes</code>, <code>perRow</code>, <code>head</code>, <code>style</code>, <code>view</code>.
 |-
 | <code>T.cards(frame, spec)</code> || A board: <code>spec</code> holds <code>id</code>, <code>columns</code>, <code>caption</code>, <code>compact</code>, and <code>cards</code> (<code>{ row, column, body, half, label, style }</code>).
 |-

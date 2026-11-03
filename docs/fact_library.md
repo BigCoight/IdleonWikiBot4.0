@@ -291,6 +291,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Written` (`facts.shapes.written`): Code as the bundle writes it, spacing collapsed and brackets around one name dropped, with each part matching a pattern of ``names`` written as its template, filled with what the part's holes read
 - class `Loop` (`facts.shapes.written`): The ``for`` loop whose body this hole is, written as a statement a rule runs: ``for(<counter's start>;<test>;<step>){<body>}``, the initializer cut to the assignment that starts its counter (the minifier folds earlier statements into it)
 - class `WrittenNumber` (`facts.shapes.written`): A number literal as the bundle writes it: whole where written whole (``10`` reads 10), a float otherwise (``3e3`` reads 3000.0), as the extraction reads literals
+- class `Expression` (`facts.shapes.written`): The largest expression holding the code, as the bundle writes it: no longer than ``limit`` bytes, and never past the statement or function it is in
 - `facts.shapes.one`: a shape one fact uses, by that fact's name; not shared
 
 ## Rules and formulas

@@ -26,9 +26,10 @@ from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import asset_files, shared_names
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.wiki_file_list import wiki_files
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.views import picture_index, picture_index_build
+from idleonwikibot.views import picture_index_build
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -62,7 +63,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _directory, resolved = sections_for(Archive(args.archive_root), args.version, args.sections_root)
         game = asset_files.game_hashes(resolved.label, args.exported_root)
-        wiki = picture_index.WikiFiles(*Wiki(api_for(args.api)).held_files())
+        wiki = wiki_files(Wiki(api_for(args.api)))
     except (MissingArtefact, NotExtracted, FileNotFoundError, WikiError) as error:
         return fail(error)
     unbuilt: list[str] = []

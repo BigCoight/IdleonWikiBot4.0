@@ -13,6 +13,7 @@ from tree_sitter import Node
 
 from idleonwikibot.core.logic.canonical import Canon, text
 from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType
+from idleonwikibot.facts.shapes.inside import Around
 
 #: The operators a formula may hold.
 ARITHMETIC = frozenset({"+", "-", "*", "/"})
@@ -298,3 +299,21 @@ class WrittenNumber:
 
     def describe(self) -> str:
         return "a number, as written"
+
+
+@dataclass(frozen=True, slots=True)
+class Expression(Around):
+    """The largest expression holding the code, as the bundle writes it: no longer
+    than ``limit`` bytes, and never past the statement or function it is in."""
+
+    limit: int = 4000
+
+    def read_in(self, node: Canon, source: bytes, root: Node) -> str:
+        # Imported here: the anchors read holes, which read this module.
+        from idleonwikibot.facts.shapes.anchors import around
+
+        at = root.descendant_for_byte_range(node.start, node.end)
+        if at is None:
+            raise HoleRefused(f"`{text(node)[:60]}` is not in the bundle's tree")
+        held = around(at, self.limit)
+        return source[held.start_byte : held.end_byte].decode("utf-8", "replace")

@@ -20,6 +20,7 @@ from idleonwikibot.core.bonuses.resolve import (
     Source,
     bonus_terms,
 )
+from idleonwikibot.core.bonuses.scales import term_scales
 from idleonwikibot.core.bonuses.stacking import Stacking, field_stacking, term_stacking
 from idleonwikibot.core.bonuses.terms import Term
 from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS, Working
@@ -28,6 +29,7 @@ from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
     STAT_FORMULAS,
     StatFormulasRecord,
 )
+from idleonwikibot.facts.talents.talent_computed_lists import TALENT_COMPUTED_LISTS
 from idleonwikibot.models._core.exported_data import exported_dump
 from idleonwikibot.models.items.worn_stat import WORN_TOTAL, WornStat
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import (
@@ -66,6 +68,11 @@ def worn_mismatch(record: StatFormulasRecord) -> list[str]:
     formulas = Formulas.read(record)
     reads = {rule for rule in formulas.block("TotalStats") if field_stacking(formulas.code(rule), WORN_TOTAL)}
     return sorted(reads ^ {stat.rule for stat in WornStat})
+
+
+#: The tables whose rows hold computed lists, each with the fact that reads every list's length:
+#: a read past a list's end reads a slot the code never fills, and is no source.
+COMPUTED_LISTS = {"CalcTalentMAP": TALENT_COMPUTED_LISTS}
 
 
 @dataclass(frozen=True, slots=True)
@@ -126,6 +133,12 @@ class StatBonusRepo(Repository[StatBonus]):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
         names = stat_names()
         direct: dict[str, _Direct] = {}
+        self._lengths: dict[str, dict[str, int]] = {}
+        for table, fact in COMPUTED_LISTS.items():
+            lists = self.fact(fact)
+            if lists is None:
+                self.version.problem(f"{fact.name} was not read: reads of {table} past a list's end are kept")
+            self._lengths[table] = dict(lists.lengths) if lists is not None else {}
 
         def own(rule: str) -> _Direct:
             if rule not in direct:
@@ -267,8 +280,10 @@ class StatBonusRepo(Repository[StatBonus]):
         unresolved: list[StatBonusTerm] = []
         stored: list[StatBonusGrant] = []
         percent = formulas.percent(rule)
-        found = rule_places(formulas.code(rule))
-        stacking = {str(term): ways for term, ways in term_stacking(formulas.code(rule)).items()}
+        code = formulas.code(rule)
+        found = rule_places(code)
+        stacking = {str(term): ways for term, ways in term_stacking(code).items()}
+        scales = {str(term): next(iter(read)) for term, read in term_scales(code).items() if len(read) == 1}
 
         def stacking_of(term: str) -> set[Stacking]:
             return stacking.get(term, set())
@@ -296,18 +311,20 @@ class StatBonusRepo(Repository[StatBonus]):
                     stored.extend(self._grant(term, row, resolver, False).stored_in(into)
                                   for row in resolver.rows(term, rule)[1])
                 continue
-            found_source, rows = resolver.rows(term, rule)
+            found_source, read = resolver.rows(term, rule)
+            rows = [one for one in read if not self._past_end(term, one)]
             ways = _stacks(stacking.get(str(term), set()), rule)["stacks"]
             if found_source is None:
                 unresolved.append(StatBonusTerm(term=str(term), reason="no source", stacks=ways))
             elif not rows:
-                reason = "computed key" if found_source.key_of(term) is None else "no row"
+                reason = "past the list's end" if read else "computed key" if found_source.key_of(term) is None else "no row"
                 unresolved.append(StatBonusTerm(term=str(term), reason=reason, stacks=ways))
             else:
                 aimed = found.targets.get(term, "")
                 stacks = _stacks(stacking.get(str(term), set()), rule)
+                scale = scales.get(str(term), 1.0)
                 for where in wheres(term):
-                    grants.extend(self._grant(term, row, resolver, term in percent).placed(where, aimed, **stacks)
+                    grants.extend(self._grant(term, row, resolver, term in percent).placed(where, aimed, scale=scale, **stacks)
                                   for row in rows)
         for stat in WornStat:
             if stat.rule == rule:
@@ -325,6 +342,12 @@ class StatBonusRepo(Repository[StatBonus]):
         return [StatBonusGrant(repository=ItemRepo.__name__, key=key, name=held.render() if (held := self.item_rows.get(key)) else key,
                                term=f"{WORN_TOTAL}[{stat}]", text="", equipment=stat.label, **stacks)
                 for key, worn in self.worn.items() if stat in worn.amounts]
+
+    def _past_end(self, term: Term, row: BonusKey) -> bool:
+        """Whether ``term`` reads ``row``'s computed list at an index past the list's end
+        (``CalcTalentMAP[42][9]`` on a list of 9)."""
+        length = self._lengths.get(term.name, {}).get(row.key) if term.kind == "table" else None
+        return length is not None and len(term.args) > 1 and term.args[1] not in range(length)
 
     @staticmethod
     def _grant(term: Term, row: BonusKey, resolver: Resolver, percent: bool) -> StatBonusGrant:

@@ -153,7 +153,7 @@ class Declared[T: Model](Repository[T]):
     def wire(kind: type, over: type | None) -> None:
         """Annotate ``kind``'s source as its declaration names it, so the loader builds it first."""
         if over is not None:
-            kind.__annotations__ = {**kind.__annotations__, OVER: over}
+            kind.__annotations__ = {**vars(kind).get("__annotations__", {}), OVER: over}
 
     @staticmethod
     def fields(row: Model, args: tuple[str, ...]) -> list[float | str]:

@@ -105,6 +105,12 @@ class ArmoryUpgrade(TieredUpgrade):
     shelf_cost_type: Count | None = None
     #: The total upgrades bought at which the shelf holding this upgrade opens.
     shelf_requires: Count | None = None
+    #: Whether the code reads this upgrade at a written index, by its bonus or its
+    #: level (``royal_armory_reads``); None on a build without the fact.
+    read: bool | None = None
+    #: The Spelunking shop's number of upgrades, where code that reads the Armory
+    #: reads the shop upgrade of this row's index (``spelunking_shop_reads``); else None.
+    shop_read: int | None = None
 
 
 class GrimoireUpgrade(TieredUpgrade):
@@ -159,6 +165,10 @@ class VaultUpgrade(TieredUpgrade):
     #: class where it depends on the player's class (Beginner, Warrior, Archer,
     #: Mage); ``None`` where it writes none (``facts.account.upgrade_vault.upgrade_vault_hints``).
     hints: list[DisplayText] | None = None
+    #: The expressions the game's code reads this upgrade's bonus in, as the bundle writes them
+    #: (``facts.account.upgrade_vault.upgrade_vault_reads``): empty where no code reads it;
+    #: ``None`` on a build without the fact.
+    reads: list[str] | None = None
 
     class Meta:
         width = 11

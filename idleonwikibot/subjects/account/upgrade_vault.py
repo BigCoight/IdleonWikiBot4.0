@@ -6,7 +6,9 @@
   a formula on ``L`` (``costFormula``, in the calculator gadget's language) and
   the total cost summed from it, and from the game's code the Vault Mastery
   that boosts it, any extra levels its bonus has, and the hint its screen
-  writes under it when tapped (``hints``: one, or one per class).
+  writes under it when tapped (``hints``: one, or one per class), and a
+  generated note where the code's effect differs from the text
+  (``effect_note``, :func:`core.bonuses.text_effect.vault_reads`).
   ``raised_by`` lists what can raise its max level past its own: Glimbo's
   trades (with what boosts each trade), the bundle and the Event Shop item of
   ``VaultUpgMaxLV_most``, each with the levels it adds.
@@ -27,6 +29,7 @@ from typing import Any
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.cost_formula import level_plus, total
+from idleonwikibot.core.wiki.effect_notes import vault_notes
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
@@ -41,6 +44,7 @@ from idleonwikibot.repos.account.upgrade_vault.vault_most_upgrade_repo import (
     VaultMostUpgradeRepo,
 )
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
+from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
 from idleonwikibot.repos.plumbing.rules.vault_most_facts import VaultMostFacts
 from idleonwikibot.repos.world_7.minehead.minehead_glimbo_trade_repo import (
@@ -66,11 +70,6 @@ def total_cost(one: VaultUpgrade) -> float | None:
     """Every level's cost summed, before discounts: :func:`cost_formula` from 0 to its own most."""
     formula = cost_formula(one)
     return total(formula, 0, int(one.max_level)) if formula else None
-
-
-def total_cost_to(formula: str, most: int) -> float:
-    """Every level's cost from 0 to ``most``, before discounts."""
-    return total(formula, 0, most)
 
 
 #: Mining Payday's running total, the bonus times the power of ten of ores mined, as the table says it.
@@ -117,6 +116,12 @@ def _most_upgrades(source: Source) -> set[int]:
 def _traded(source: Source) -> dict[int, bool]:
     """Each upgrade Glimbo trades for, and whether its trades are boosted."""
     return {one.vault_upgrade: bool(one.vault_raise_boosted) for one in source.repo(MineheadGlimboTradeRepo).as_list}
+
+
+def _bundle_name(source: Source, rule: VaultMax) -> str:
+    """The bundle that raises vault max levels, by the companion it gives, else the game's bundle key."""
+    bundle = next((one for one in source.repo(CompanionRepo).as_list if one.bundle == rule.bundle), None)
+    return f"{bundle.display_name} bundle" if bundle else rule.bundle
 
 
 def _bundled(rule: VaultMax, traded: bool, own: int) -> bool:
@@ -176,9 +181,8 @@ class UpgradeVault(Subject):
         rule = _vault_rule(self.source)
         if rule is None:
             return {}
-        bundle = next((one for one in self.source.repo(CompanionRepo).as_list if one.bundle == rule.bundle), None)
         sources: list[dict[str, Any]] = [{
-            "name": f"{bundle.display_name} bundle" if bundle else rule.bundle, "system": "Gem Shop", "page": "Gem Shop",
+            "name": _bundle_name(self.source, rule), "system": "Gem Shop", "page": "Gem Shop",
             "fixed": rule.bundle_adds, "most": rule.bundle_adds,
         }, {"name": "Glimbo's trades", "system": "Upgrade Vault", "page": "Upgrade Vault",
             "perLevel": 1, "per": "trade", "most": None}]
@@ -220,8 +224,7 @@ class UpgradeVault(Subject):
             out.append({"name": "Glimbo's trades", "page": "Glimbo's Swap Meet", "adds": 1, "per": "trade",
                         "with": more if traded[at] else None})
         if _bundled(rule, at in traded, own):
-            bundle = next((one for one in self.source.repo(CompanionRepo).as_list if one.bundle == rule.bundle), None)
-            out.append({"name": f"{bundle.display_name} bundle" if bundle else rule.bundle, "page": "Gem Shop",
+            out.append({"name": _bundle_name(self.source, rule), "page": "Gem Shop",
                         "adds": rule.bundle_adds})
         if most is not None and at in _most_upgrades(self.source):
             item = next((entry for term, entry in boosters.items() if _shop_item(term) == most.shop), None)
@@ -231,14 +234,16 @@ class UpgradeVault(Subject):
 
     def upgrade_rows(self) -> list[dict[str, Any]]:
         out = []
-        for at, one in enumerate(self.source.repo(VaultUpgradeRepo).as_list):
+        upgrades = self.source.repo(VaultUpgradeRepo).as_list
+        notes = vault_notes(upgrades, self.source.repo(StatBonusRepo).as_list)
+        for at, one in enumerate(upgrades):
             if not isinstance(one, VaultUpgrade):
                 continue
             name = spaced(one.name)
             second = _without_saved(spaced(one.description_2) if one.description_2 is not None else "")
             most = _raised_max(self.source, at, int(one.max_level))
             formula = cost_formula(one)
-            total = None if most is None or not formula else total_cost_to(formula, most)
+            summed = None if most is None or not formula else total(formula, 0, most)
             out.append({
                 # A name ending in $ has the player's count drawn in its place (- 1M ores mined).
                 "name": name, "shown": name.replace("$", "").strip(),
@@ -246,10 +251,11 @@ class UpgradeVault(Subject):
                 "second": second if re.search(r"[A-Za-z0-9]", second) else None,
                 "per_level": one.value, "extras": _extras(one), "max_level": most, "own_max_level": one.max_level,
                 "cost_formula": cost_formula(one), "base_cost": one.base_cost, "cost_scaling": one.cost_scaling,
-                "total_cost": total,
+                "total_cost": summed,
                 "raised_by": self._raised_by(at, int(one.max_level)),
                 "requires": one.unlock_requirement or None, "mastery": one.mastery,
                 "hints": [spaced(hint) for hint in one.hints] if one.hints else None,
+                "effect_note": notes[at],
             })
         return out
 

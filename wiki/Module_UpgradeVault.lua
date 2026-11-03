@@ -143,7 +143,7 @@ layout.upgrades = {
             field = 'hints',
             each = { kind = 'text' },
         },
-        { kind = 'note', head = 'Notes', id = 'note' },
+        { kind = 'text', head = 'Notes', id = 'note', field = 'effect_note' },
     },
 }
 

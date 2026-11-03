@@ -113,9 +113,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `index_number` (`core.wiki.files`): A row's number, as its picture is named: its index
 - class `MissingIndex` (`views.picture_index`): A build has no picture index yet
 - class `Rule` (`views.picture_index`): How one repository's rows are pictured (``row_pictures.toml``)
-- `rules` (`views.picture_index`): Each repository's rule, by class name
 - `loose` (`views.picture_index`): A file name with case and everything but letters and digits dropped
 - class `WikiFiles` (`views.picture_index`): The files the wiki holds: each SHA-1 to the files holding those bytes, and file redirects
+- `rules` (`views.picture_index`): Each repository's rule, by class name
 - class `RowPicture` (`views.picture_index`): A row's picture: a file the wiki holds, or an item drawn by ``{{ItemDisplay}}``
 - class `PictureIndex` (`views.picture_index`): A build's index, as ``wiki-pictures`` wrote it
 - `forget_loaded` (`views.picture_index`): Drop the indexes read so far: a build's index was written anew

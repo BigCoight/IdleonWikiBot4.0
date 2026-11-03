@@ -559,6 +559,33 @@ local function rawText(raw)
     return headText(text)
 end
 
+-- A column's card slot: where the card look places its cell. `card = 'head'`
+-- (the picture, then the name with its level box), 'chips' (a labelled chip
+-- each, under the name), 'body' (running text), 'fields' (a labelled line
+-- each) or 'foot' (labelled, pinned to the card's bottom, so the feet of a row
+-- of cards line up). A table places its cards by
+-- slot once any column names one (gt-slots); a column naming none then takes
+-- its role's: a picture or the name the head, running text the body, any
+-- other the fields. A table naming none keeps the card look's own placement.
+local SLOTS = { head = true, chips = true, body = true, fields = true, foot = true }
+
+-- Whether a table places its cards by slot, and whether any column is a chip.
+local function slotted(spec)
+    local any, chips = false, false
+    for _, column in ipairs(spec.columns) do
+        if SLOTS[column.card] then any = true end
+        if column.card == 'chips' then chips = true end
+    end
+    return any, chips
+end
+
+local function slotOf(column, role, title)
+    if SLOTS[column.card] then return column.card end
+    if column.id == title or role[column.id] == 'image' then return 'head' end
+    if role[column.id] == 'long' then return 'body' end
+    return 'fields'
+end
+
 local function cellClass(column, role, title)
     local classes = {}
     if column.id == title then classes[#classes + 1] = 'gt-title' end
@@ -662,19 +689,22 @@ local function hook(spec, id)
 end
 
 -- A raw row as the card look reads it, part by part (a group's heading of two
--- rows is one raw row): one heading across the table is a group heading
--- (gt-group); a heading a column is a sub-heading (gt-subhead), whose words
--- become the labels of the rows under it; any other row is left as it is.
+-- rows is one raw row): one cell across the table, a heading (!) or a plain
+-- cell (|), is a group heading (gt-group); a heading a column is a sub-heading
+-- (gt-subhead), whose words become the labels of the rows under it; any other
+-- row is left as it is.
 local function rawLines(raw, columns, labels)
     local out = {}
     for part in (raw .. '\n|-\n'):gmatch('(.-)\n|%-\n') do
         local class
-        if part:sub(1, 1) == '!' then
+        local first = part:sub(1, 1)
+        if first == '!' or first == '|' then
+            local bar = first .. first
             local cells = {}
-            for cell in (part:sub(2):gsub('\n!', '!!') .. '!!'):gmatch('(.-)!!') do cells[#cells + 1] = cell end
+            for cell in (part:sub(2):gsub('\n' .. first, bar) .. bar):gmatch('(.-)' .. bar) do cells[#cells + 1] = cell end
             if #cells == 1 then
                 class = 'gt-group'
-            elseif #cells == #columns and not part:find('colspan', 1, true) then
+            elseif first == '!' and #cells == #columns and not part:find('colspan', 1, true) then
                 class = 'gt-subhead'
                 for at, column in ipairs(columns) do labels[column.id] = headText(cells[at]) end
             end
@@ -687,7 +717,10 @@ end
 
 local function drawTable(frame, spec, role, title, filled, cards)
     local levels, anyLevel = spec.levels or {}, spec.anyLevel
+    local slots, chips = false, false
+    if cards then slots, chips = slotted(spec) end
     local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') ..
+        (slots and ' gt-slots' or '') .. (chips and ' gt-has-chips' or '') ..
         (spec.subjectClasses and (' ' .. spec.subjectClasses) or '') ..
         (anyLevel and ' gtc-container' or '') .. '"' ..
         (spec.style and (' style="' .. spec.style .. '"') or '') .. (spec.attrs and (' ' .. spec.attrs) or '') }
@@ -730,12 +763,13 @@ local function drawTable(frame, spec, role, title, filled, cards)
         out[#out + 1] = '| ' .. table.concat(waiting, '\n| ')
         waiting, count = {}, 0
     end
-    -- A column's label on a number card: the head over it, or for a column
-    -- sitting under the one before it, that head.
+    -- A column's label on a card: its cardLabel (for a head that is a picture
+    -- or blank), the head over it, or for a column sitting under the one
+    -- before it, that head.
     local labels, last = {}, ''
     for _, column in ipairs(spec.columns) do
         if column.head then last = headText(column.head) end
-        labels[column.id] = last
+        labels[column.id] = column.cardLabel or last
     end
     for _, row in ipairs(spec.rows) do
         if row.raw then
@@ -777,6 +811,7 @@ local function drawTable(frame, spec, role, title, filled, cards)
                 end
                 local attr = attrs[column.id] or (column.align and ('align="' .. column.align .. '"'))
                 local class = cellClass(column, role, title) .. hook(spec, column.id)
+                if slots then class = class .. ' gt-slot-' .. slotOf(column, role, title) end
                 if cards and not filled[column.id] then class = class .. ' gt-none' end
                 -- A field this row has no value for: no chip in the card look (gt-empty).
                 if cards and column.id ~= title and role[column.id] ~= 'image' and plain(cell) == '' then class = class .. ' gt-empty' end
@@ -786,8 +821,10 @@ local function drawTable(frame, spec, role, title, filled, cards)
                 if level and shared then attr = (attr and (attr .. ' ') or '') .. 'data-gt-level="' .. level .. '"' end
                 if cards and column.id ~= title and role[column.id] ~= 'image' then
                     if plain(cell) == '' then cell = '&mdash;' end
+                    -- A value writing its own bold (gt-marked) keeps its own weights.
                     cell = '<span class="gt-cell-label">' .. labels[column.id] .. '</span>' ..
-                        '<span class="gt-cell-value">' .. cell .. '</span>'
+                        '<span class="gt-cell-value' .. (cell:find("'''", 1, true) and ' gt-marked' or '') .. '">' ..
+                        cell .. '</span>'
                 end
                 waiting[#waiting + 1] = (attr and (attr .. ' |') or '') .. cell
             end
@@ -993,6 +1030,10 @@ end
 ---                       row of its own before <row>
 --- A note's argument named after a column replaces that cell; `note` fills a
 --- column whose id is `note`; `row` is written on the row's own |- line.
+-- The looks a list can take: cards or table open as that look with the Table /
+-- Cards switch; cards only or table only draw that look alone, with no switch.
+local VIEWS = { cards = true, table = true, ['cards only'] = true, ['table only'] = true }
+
 function p.draw(frame, spec)
     -- An article's collapsed= on any module's call: any value but no starts the
     -- table folded; no leaves it open.
@@ -1036,13 +1077,27 @@ function p.draw(frame, spec)
     spec.levels, spec.anyLevel = levelNames(frame, spec)
     local drawn
     -- Every list is one table a reader can show as cards (gt-swap, the GameTableLayout
-    -- gadget): the number and upgrade forms start as cards on a narrow screen, the table
-    -- form starts as a table (gt-as-table) at every width.
-    drawn = drawTable(frame, spec, role, title, filled, true)
-    drawn = (drawn:gsub(' gt%-ncards', ' gt-ncards gt-swap' .. (form == 'table' and ' gt-as-table' or ''), 1))
+    -- gadget). The look it opens in: the invoke's layout=, over the layout's view;
+    -- without either, the number and upgrade forms start as cards on a narrow screen
+    -- and the table form as a table (gt-as-table) at every width. The reader's own
+    -- choice in the gadget stands over all of them. layout=cards only or table only
+    -- draws that look alone, with no switch.
+    local view = frame.args and frame.args.layout and mw.text.trim(frame.args.layout)
+    if not VIEWS[view] then view = spec.view end
+    if not VIEWS[view] then view = form == 'table' and 'table' or nil end
+    local only = view and view:match('^(%a+) only$')
+    if only == 'table' then
+        drawn = drawTable(frame, spec, role, title, filled, false)
+    elseif only == 'cards' then
+        drawn = drawTable(frame, spec, role, title, filled, true)
+        drawn = (drawn:gsub(' gt%-ncards', ' gt-ncards gt-as-cards', 1))
+    else
+        drawn = drawTable(frame, spec, role, title, filled, true)
+        drawn = (drawn:gsub(' gt%-ncards', ' gt-ncards gt-swap' .. (view and (' gt-as-' .. view) or ''), 1))
+    end
     -- A table's box is as wide as the table; cards fill the width.
     if box then
-        if form ~= 'upgrade' and form ~= 'numbers' then box.class = 'gt-section-fit' end
+        if (only or view) ~= 'cards' and form ~= 'upgrade' and form ~= 'numbers' then box.class = 'gt-section-fit' end
         drawn = p.sectionStart(box) .. drawn .. p.sectionEnd()
     end
     local out = { frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }), drawn }
@@ -1830,7 +1885,8 @@ local function declaredColumns(declared, wanted)
                 local id = base .. at
                 if not wanted or wanted[base] or wanted[id] then
                     columns[#columns + 1] = { id = id, head = head, align = column.align, role = column.role,
-                        chip = column.chip, trim = column.trim, cell = column.cell }
+                        chip = column.chip, trim = column.trim, cell = column.cell, card = column.card,
+                        cardLabel = column.cardLabel }
                     makers[#makers + 1] = { id = id, draw = function(row)
                         local list = row[column.field]
                         local entry = list and list[at]
@@ -1847,7 +1903,8 @@ local function declaredColumns(declared, wanted)
             local id = column.id or column.field
             if not wanted or wanted[id] then
                 columns[#columns + 1] = { id = id, head = column.head, role = column.role, chip = column.chip,
-                    align = column.align, cell = column.cell, trim = column.trim }
+                    align = column.align, cell = column.cell, trim = column.trim, card = column.card,
+                    cardLabel = column.cardLabel }
                 makers[#makers + 1] = { id = id, draw = function(row) return drawPart(column, row) or '' end }
             end
         end
@@ -1857,7 +1914,7 @@ end
 
 -- The #invoke's options that are not a filter on a field.
 local RESERVED = { caption = true, style = true, collapsed = true, columns = true, level = true, id = true,
-    class = true, from = true, to = true, also = true }
+    class = true, from = true, to = true, also = true, layout = true }
 
 -- Whether a row passes the #invoke's filters: <field>=<value>, by the value as
 -- text; and, where the table names a range field, from= and to= by number. A
@@ -2207,7 +2264,7 @@ local function drawDeclared(frame, args, name, declared, only)
     local drawn = p.draw(frame, { name = name, caption = caption, class = class, form = declared.form, title = declared.title, head = declared.head,
         perRow = declared.per_row, across = declared.across, wide = declared.wide, style = declared.style,
         attrs = declared.attrs, level = declared.level, notes = notes, rows = rows, columns = columns,
-        card = declared.card, hooks = declared.hooks, subjectClasses = declared.subjectClasses })
+        card = declared.card, hooks = declared.hooks, subjectClasses = declared.subjectClasses, view = declared.view })
     -- Wikitext around the table: an intro before it, a footer after it in
     -- italics, small, or as its lines stand (a list). A {field} in either is
     -- filled from the first row drawn, and a line whose fields are all empty is

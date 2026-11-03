@@ -45,6 +45,13 @@ def cased(text: str) -> str:
                     for word in spaced(text).split())
 
 
+def blanks(pattern: str, row: Mapping[str, Json], slot: int | None = None) -> list[str]:
+    """The fields ``pattern`` names that the row leaves without a value: a name
+    filled without them is not the row's name."""
+    names = [part.partition("}")[0].removesuffix("+1") for part in pattern.split("{")[1:]]
+    return [name for name in names if not name.startswith("#") and not filled(f"{{{name}}}", row, 0, slot)]
+
+
 def filled(pattern: str, row: Mapping[str, Json], place: int, slot: int | None = None,
            words: Mapping[str, Mapping[str, str]] | None = None) -> str:
     """``pattern`` with ``{field}`` from the row (``[]`` the slot's entry; a

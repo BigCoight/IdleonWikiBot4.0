@@ -57,6 +57,7 @@ FILES_IN: dict[str, tuple[str, ...]] = {
         "colosseums",
         "companion_groups",
         "flurbo_keychains",
+        "pet_mart_gem_multipliers",
         "drop_inserts",
         "dungeon_traits",
         "enemy_tables",

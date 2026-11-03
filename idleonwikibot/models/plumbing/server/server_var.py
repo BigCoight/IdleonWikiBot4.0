@@ -31,6 +31,10 @@ class ServerVar(Model):
     taken: str
     updated: str | None = None
 
+    def number(self) -> float | None:
+        """The value where it is a number, as ``getServerVarLoad`` reads one; None for a text or a list."""
+        return float(self.value) if isinstance(self.value, int | float) else None
+
 
 def server_value(value: Json) -> ServerValue:
     """``value`` as :attr:`ServerVar.value` reads it.

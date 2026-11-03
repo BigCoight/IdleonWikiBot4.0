@@ -16,6 +16,7 @@ from idleonwikibot.core.wiki.rule_pricing import priced
 from idleonwikibot.facts._core.rules import RuleCalls
 from idleonwikibot.facts.plumbing.rules.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS, CalledRules
+from idleonwikibot.facts.plumbing.rules.seeded_random import SEEDED_RANDOM
 from idleonwikibot.models._core.rule_price import RuleTested
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared import Answered, AnsweredRepo
@@ -31,6 +32,8 @@ var Q={};
 Q._customBlock_Shop=function(e,t,i){return "Cost"==e?100==a.engine.getGameAttribute("Up")[0|t]?7:Math.round(Math.max(.6,1-k._customBlock_StampBonusOfTypeX("Ballz")/100)*(t+1)*(c.asNumber(a.engine.getGameAttribute("Up")[0|t])+1)):0};
 Q._customBlock_Lamp=function(e,t,i){return "Bonus"==e?99==t?25*c.asNumber(a.engine.getGameAttribute("Up")[1][7]):(a.engine.getGameAttribute("DNSM").h.T="25,10;15,40",c.asNumber((""+(""+h.string(a.engine.getGameAttribute("DNSM").h.T)).split(";")[0|t]).split(",")[0|i])*c.asNumber(a.engine.getGameAttribute("Up")[1][0|Math.min(11,Math.round(4+2*t))])):0};
 Q.load=function(){395>a.engine.getGameAttribute("DoOnceREAL")&&(a.engine.gameAttributes.h.DoOnceREAL=395.1)};
+var Rand=function(e){this.init(e)};
+Rand.prototype={hash:function(e,t){return null==t&&(t=5381),e=a.engine._mul(e,-862048943),t^=e=a.engine._mul(e<<15|e>>>17,461845907),t=a.engine._mul(t<<13|t>>>19,5)+-430675100,t=a.engine._mul(t^t>>16,-2048144789),(t=a.engine._mul(t^t>>13,-1028477387))^t>>16},init:function(e){this.seed=e;this.seed2=this.hash(e);0==this.seed&&(this.seed=1);0==this.seed2&&(this.seed2=1)},rand:function(){return this.seed=(65535&this.seed)*36969+(this.seed>>16),this.seed2=(65535&this.seed2)*18000+(this.seed2>>16),(1073741823&(this.seed<<16)+this.seed2)%10007/10007}};
 """
 
 SHOP = rules_fact("test_level_shop", "Shop", ("Cost",), "the test's shop",
@@ -47,7 +50,7 @@ class MakesBuild(Protocol):
 
 
 def _facts() -> dict[str, Json]:
-    got, failed = read_facts(parse(BUNDLE), BUNDLE, cast(tuple[Fact[BaseModel], ...], (SHOP, LAMP, ONE_TIME_UPDATES, CALLS)))
+    got, failed = read_facts(parse(BUNDLE), BUNDLE, cast(tuple[Fact[BaseModel], ...], (SHOP, LAMP, ONE_TIME_UPDATES, SEEDED_RANDOM, CALLS)))
     assert not failed, failed
     return got
 

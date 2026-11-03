@@ -208,3 +208,15 @@ def test_an_item_named_by_the_wiki_is_drawn_by_that_name(monkeypatch: pytest.Mon
     rows = {"ItemRepo": {"Hat1": {"displayName": "Twin Hat"}, "Hat2": {"displayName": "Twin Hat"}}}
     found = pi.build(rows, {}, WikiFiles({}), rules).rows["ItemRepo"]
     assert found == {"Hat1": {"item": "Twin Hat"}, "Hat2": {"item": "Twin Hat (Event)"}}
+
+
+def test_a_row_leaving_its_picture_field_blank_is_given_no_name() -> None:
+    armory = Rule("ArmoryUpgradeRepo", asset="RAupg{#i}", picture="Royal Armory Upgrade {shelf+1}.png")
+    shelved: dict[str, Json] = {"shelf": 3}
+    unshelved: dict[str, Json] = {"shelf": None}
+    assert armory.names(shelved, 54) == ["Royal Armory Upgrade 4.png"]
+    assert armory.names(unshelved, 54) == []
+    rows: dict[str, dict[str, dict[str, Json]]] = {"ArmoryUpgradeRepo": {"Guardian Loyalty": unshelved}}
+    out = pi.build(rows, {"assets/data/RAupg0.png": "new"}, WIKI, {"ArmoryUpgradeRepo": armory})
+    entry = out.rows["ArmoryUpgradeRepo"]["Guardian Loyalty"]
+    assert "want" not in entry and "shelf" in entry["none"]

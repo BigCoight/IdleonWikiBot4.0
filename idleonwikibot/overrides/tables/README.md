@@ -2,7 +2,7 @@
 
 A file here claims the game ships no data for this, so a person wrote it down; the bundle can contradict it.
 
-22 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+23 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ A file here claims the game ships no data for this, so a person wrote it down; t
 | `item_tables.toml` | Names the game does not write down, but which its item data indexes into. | `repos/_core/overrides/tables.py` | no | NOT CHECKABLE: these are names for positions the game stores as numbers and never spells; nothing in the build can contradict them. |
 | `killroy_room_upgrades.toml` | Killroy's room upgrades: what each is called, the wiki's picture of it, and what the terms of its formula stand for. | `repos/world_2/killroy/killroy_room_upgrade_facts.py` | no | CHECKED BY: `KillroyRoomUpgradeFacts`, which refuses a slot the code does not read and lists a read slot with no entry as a problem. |
 | `npc_heads.toml` | What the wiki knows about an NPC that the game does not say. | `repos/npcs/npc_head_repo.py` | no | NOT CHECKABLE: what the wiki knows about an NPC (location, type, maiden names, star signs); the game ships none of it. |
+| `pet_mart_gem_multipliers.toml` | The Pet Mart's free gem multiplier (`GemPM_x`) on days before the server recording kept it. | `repos/plumbing/server/pet_mart_gem_history_repo.py` | no | CHECKED BY: `PetMartGemHistoryRepo` on every update: a period refuses where it overlaps another, runs backwards, or a recorded day's `GemPM_x` disagrees with it. |
 | `ported_rules.toml` | Rules whose numbers the bot copied into Python (the Caverns' curves and grids, the boat upgrades' prices, the ships' loot and speed). A rule appears here with the text its copy depends on; a build whose rule no longer contains that text is listed on update-checklist before the old numbers reach the wiki. | `core/tools/checks/health.py`, `core/wiki/ported_rules.py` | no | CHECKED BY: `core.wiki.ported_rules`, on every update: the game's text of each rule the bot ports by hand. |
 | `post_offices.toml` | The six post office boxes, in the order `PostOfficePossibleOrders` lays their groups out. | `repos/world_2/post_office/post_office_order_repo.py` | no | CHECKED BY: `PostOfficeOrderRepo` on every run: the boxes named against the groups of `PostOfficePossibleOrders`. |
 | `randolist.toml` | Names for the entries of the RANDOlist section. | `repos/plumbing/game_lists/rando_list_repo.py` | no | CHECKED BY: `RandoListRepo`: each named entry is matched against its sample, and a moved entry is reported. |

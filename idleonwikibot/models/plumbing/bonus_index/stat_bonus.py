@@ -78,6 +78,9 @@ class StatBonusGrant(Model):
     group: str = ""
     #: Its factor divides the stat rather than multiplying it.
     divides: bool = False
+    #: The number the formula multiplies the term by where it reads it: 0.4 for
+    #: ``.4 * VaultUpgBonus(10)``. 1 where none, or where its places differ.
+    scale: float = 1.0
 
     @property
     def bonus(self) -> BonusKey:
@@ -111,10 +114,12 @@ class StatBonusGrant(Model):
                                        "where": where or self.where, "target": target or self.target}
         return self.model_copy(update=changed)
 
-    def placed(self, where: str, target: str, stacks: list[str], group: str, divides: bool) -> StatBonusGrant:
-        """The grant where its term counts, the monsters it counts against, and how it stacks there."""
+    def placed(self, where: str, target: str, stacks: list[str], group: str, divides: bool,
+               scale: float = 1.0) -> StatBonusGrant:
+        """The grant where its term counts, the monsters it counts against, how it stacks there, and the number
+        the formula multiplies it by."""
         changed: dict[str, object] = {"where": where, "target": target, "stacks": stacks, "group": group,
-                                       "divides": divides}
+                                       "divides": divides, "scale": scale}
         return self.model_copy(update=changed)
 
     def stored_in(self, into: str) -> StatBonusGrant:
