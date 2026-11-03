@@ -10,8 +10,10 @@ Two kinds of behaviour bind a click:
   The handler walks the player to the spot, then opens a menu by setting ``MenuType`` and
   ``MenuType2`` (``MenuType = 1, MenuType2 = 14``); a handler that opens none (a portal, a walk)
   sets neither.
-- **An actor type's behaviour** (``scripts.ActorEvents_<type>``) tests the clicked actor's picture
-  in its ``_event_press`` and ``_event_release`` handlers, by an ``if``, a ``?:`` or an ``&&``::
+- **An actor type's behaviour** (``scripts.ActorEvents_<type>``) binds handlers to the mouse in
+  ``init`` (``this.addListener(c.engine.whenMouseReleased, w(this, this._event_release))``, or the
+  actor's own ``whenMousedOver``) and tests the clicked actor's picture in them, by an ``if``, a
+  ``?:`` or an ``&&``::
 
       if ("Vote" == this.actor.getAnimation()) ... MenuType2 = 66 ...
       else if ("Owl" == this.actor.getAnimation()) ...
@@ -41,10 +43,10 @@ from idleonwikibot.core.extract.nodes import field, operator, unwrapped, walk
 from idleonwikibot.core.extract.scene_code.common import ACTOR_PREFIX, SCENE_PREFIX
 from idleonwikibot.facts.shapes.scenes import acts_in_order, called, property_of
 
-#: The handler a map binds a region to, and the one an actor type's click runs.
+#: The event a map binds a region's click to.
 REGION_EVENT = "whenMousedOver"
-#: The handlers an actor type's click runs: on the press and on the release.
-CLICK_HANDLERS = ("_event_press", "_event_release")
+#: What the name of every event an actor type binds a click handler to begins with.
+MOUSE_EVENT = "whenMouse"
 #: The game attributes a click opens a menu by, and the object they are set on.
 MENUS = ("MenuType", "MenuType2")
 ATTRIBUTES = "gameAttributes.h"
@@ -76,17 +78,34 @@ def _menu(node: Node, source: bytes) -> dict[str, Json]:
     return {"menu": menu.get("MenuType"), "menu2": menu.get("MenuType2")}
 
 
-def _region(listener: Node, source: bytes) -> tuple[int, str] | None:
-    """``(region, handler)`` where ``listener`` is ``addListener(getRegion(N).whenMousedOver, w(this, this.<handler>))``."""
-    name, arguments = called(listener, source)
-    if name != "addListener" or len(arguments) != 2 or property_of(arguments[0], source) != REGION_EVENT:
+def _listener(act: Node, source: bytes) -> tuple[Node, str, str] | None:
+    """``(what the event is on, the event, the handler)`` where ``act`` is
+    ``addListener(<on>.<event>, w(this, this.<handler>))``."""
+    name, arguments = called(act, source)
+    if name != "addListener" or len(arguments) != 2:
         return None
-    region_call = arguments[0].child_by_field_name("object")
-    region_name, region = called(region_call, source) if region_call is not None else ("", [])
+    on = arguments[0].child_by_field_name("object")
     _wrap, wrapped = called(arguments[1], source)
-    if region_name != "getRegion" or len(region) != 1 or region[0].type != "number" or len(wrapped) != 2:
+    if on is None or len(wrapped) != 2:
         return None
-    return int(literal(region[0], source) or 0), property_of(wrapped[1], source)
+    return on, property_of(arguments[0], source), property_of(wrapped[1], source)
+
+
+def _region(act: Node, source: bytes) -> tuple[int, str] | None:
+    """``(region, handler)`` where ``act`` is ``addListener(getRegion(N).whenMousedOver, w(this, this.<handler>))``."""
+    found = _listener(act, source)
+    if found is None or found[1] != REGION_EVENT:
+        return None
+    region_name, region = called(found[0], source)
+    if region_name != "getRegion" or len(region) != 1 or region[0].type != "number":
+        return None
+    return int(literal(region[0], source) or 0), found[2]
+
+
+def _mouse_handlers(init: Node, source: bytes) -> list[str]:
+    """The handlers ``init`` binds to a mouse event, in the order it binds them."""
+    return [found[2] for act in acts_in_order(init) if (found := _listener(act, source)) is not None
+            and found[1].startswith(MOUSE_EVENT)]
 
 
 def _scene_clicks(prototype: Node, source: bytes) -> list[Json]:
@@ -125,8 +144,10 @@ def _branch(node: Node) -> tuple[Node, Node] | None:
 
 def _actor_clicks(prototype: Node, source: bytes) -> dict[str, Json]:
     handlers = methods(prototype, source)
+    init = handlers.get("init")
+    bound = _mouse_handlers(init, source) if init is not None else []
     found: dict[str, Json] = {}
-    for one in (node for name in CLICK_HANDLERS if name in handlers for node in walk(handlers[name])):
+    for one in (node for name in dict.fromkeys(bound, True) if name in handlers for node in walk(handlers[name])):
         branch = _branch(one)
         if branch is None:
             continue
