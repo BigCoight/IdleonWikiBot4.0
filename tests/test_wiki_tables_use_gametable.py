@@ -1,7 +1,7 @@
-"""Every table a wiki module draws goes through Module:GameTable.
+"""Every table a wiki module or template draws goes through Module:GameTable.
 
-A module that writes `{|` wikitext or `mw.html.create('table')` itself skips
-GameTable's layout, card view, pictures, notes and calculator cells. The modules
+A module or template that writes `{|` wikitext or `mw.html.create('table')` itself skips
+GameTable's layout, card view, pictures, notes and calculator cells. The pages
 below drew their own before this check; the list only shrinks, and a count may
 only fall.
 """
@@ -15,13 +15,16 @@ pytestmark = pytest.mark.guard
 
 WIKI = Path(__file__).resolve().parent.parent / "wiki"
 
-OWN_TABLE = re.compile(r"""['"]\{\||\{\|\s|mw\.html\.create\(\s*['"]table""")
+OWN_TABLE = re.compile(r"""\{\||mw\.html\.create\(\s*['"]table""")
+DOCUMENTATION = re.compile(r"<noinclude>.*?(</noinclude>|$)", re.S)
+LUA_COMMENT = re.compile(r"--.*")
 
-# Module page mirror -> tables it still draws by hand.
+# Module or template mirror -> tables it still draws by hand (Module_GameTable.lua
+# is the library itself; comments and a template's documentation are not counted).
 DRAWS_ITS_OWN = {
-    "Module_GameTable.lua": 2,  # the library itself
     "Module_Changelog.lua": 1,
     "Module_FriendBonuses.lua": 1,
+    "Module_GameTable.lua": 1,
     "Module_ItemLookup.lua": 1,
     "Module_ItemRecipeTable.lua": 1,
     "Module_ItemSources.lua": 1,
@@ -29,13 +32,26 @@ DRAWS_ITS_OWN = {
     "Module_Spelunking.lua": 1,
     "Module_Summoning.lua": 1,
     "Module_Talent.lua": 2,
+    "Template_AreaSection.wiki": 1,
+    "Template_CompanionTable.wiki": 1,
+    "Template_GemShopTable.wiki": 1,
+    "Template_ItemDropHead.wiki": 1,
+    "Template_ItemRecipeTabs.wiki": 2,
+    "Template_PortalRequirementsTable_head.wiki": 1,
+    "Template_SpelunkingBossTable.wiki": 1,
+    "Template_SpelunkingHaulTable.wiki": 1,
+    "Template_SpelunkingShopTable_Row.wiki": 1,
+    "Template_TomeTable.wiki": 1,
 }
 
 
 def _own_tables() -> dict[str, int]:
     counts: dict[str, int] = {}
-    for path in sorted(WIKI.glob("Module_*.lua")):
-        found = sum(1 for _ in OWN_TABLE.finditer(path.read_text(encoding="utf-8")))
+    for path in sorted(WIKI.glob("Module_*.lua")) + sorted(WIKI.glob("Template_*.wiki")):
+        text = path.read_text(encoding="utf-8")
+        comments = DOCUMENTATION if path.suffix == ".wiki" else LUA_COMMENT
+        text = comments.sub("", text)
+        found = sum(1 for _ in OWN_TABLE.finditer(text))
         if found:
             counts[path.name] = found
     return counts
