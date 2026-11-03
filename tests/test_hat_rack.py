@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
@@ -42,3 +43,11 @@ def test_the_rules_join_the_unlock_map_and_the_count_s_terms(cut: Callable[[], V
 def test_the_page_publishes_the_hats_and_the_rules() -> None:
     assert list(HatRack.tables()) == ["hats"]
     assert list(HatRack.page_values()) == ["rules"]
+
+
+def test_a_hat_is_published_by_the_wiki_s_name_for_it(cut: Callable[[], Version]) -> None:
+    source = Source.for_version(build := cut())
+    page = json.dumps(HatRack(source, build.version).payload())
+    renamed = source.repo(HatRackHatRepo).require("EquipmentHats145")
+    assert source.item_name("EquipmentHats145") != renamed.display_name
+    assert f'"item": {json.dumps(source.item_name("EquipmentHats145"))}' in page

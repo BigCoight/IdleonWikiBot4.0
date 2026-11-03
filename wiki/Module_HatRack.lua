@@ -63,8 +63,7 @@ layout.hats = {
         hint = 'Until a box is ticked or a number typed, each cell shows the hat\'s own value.',
     },
     columns = {
-        { kind = 'picture', head = 'Hat', id = 'picture', field = 'picture_file', size = 36,
-            ['then'] = { { kind = 'link', field = 'display_name', before = ' ' } } },
+        { kind = 'item', head = 'Hat', id = 'hat', field = 'item' },
         scaled('Weapon Power', 'weapon_power'),
         scaled('STR', 'strength'),
         scaled('AGI', 'agility'),

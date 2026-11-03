@@ -12,6 +12,7 @@ from idleonwikibot.models._core.definition import (
     bonus_words,
 )
 from idleonwikibot.models._core.plain_values import Document
+from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.models.items.stand_item import StandBonus, StandItem
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import keyed_rows_of
@@ -72,7 +73,7 @@ def _item(name: str, equip: EquipBlock, *, auto: bool) -> StandItem:
     if second:
         slots.append(StandBonus(value=equip.uq2_value, words=bonus_words(equip.uq2_text)))
     return StandItem(
-        item=name,
+        item=ItemId(name),
         weapon_power=equip.weapon_power, strength=equip.strength, agility=equip.agility,
         wisdom=equip.wisdom, luck=equip.luck, defence=equip.defence,
         bonus1_value=slots[0].value if first else None, bonus1_words=slots[0].words if first else None,

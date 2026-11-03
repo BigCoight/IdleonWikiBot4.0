@@ -22,9 +22,10 @@ this order:
 - **portal** (`MapRepo`): an exit into another world, by the world it leads to.
 - **sprite** (`MapLayoutRepo`, `ScenePictureRepo`): every other actor's picture
   -- the first animation of each actor the layout places, then each picture the
-  map's own code gives an actor (``Doggy``, ``Raft``) -- once each. The game has
-  no display name for these; ``Module:Worlds`` draws one only where
-  ``Data:Worlds Notes`` names it.
+  map's own code gives an actor (``Doggy``, ``Raft``) -- once each, with the
+  picture's name spaced (``Hatrack2`` is ``Hatrack2``, ``Research_Desk``
+  ``Research Desk``): the game has no display name for these. ``Module:Worlds``
+  draws each, with a prompt for a note where ``Data:Worlds Notes`` names none.
 
 Worship totems are ``Module:Worship``'s, which ``Module:Worlds`` reads by area.
 
@@ -146,7 +147,7 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
     for anim in placed + pictures:
         if anim and not anim.isdigit() and anim not in npc_names and anim not in seen:
             seen.add(anim)
-            out.append({"kind": "sprite", "sprite": anim})
+            out.append({"kind": "sprite", "sprite": anim, "name": spaced(anim).strip()})
     return out
 
 

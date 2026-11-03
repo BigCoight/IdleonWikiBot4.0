@@ -77,6 +77,7 @@ from idleonwikibot.core.wiki.table import (
     Tabs,
 )
 from idleonwikibot.models._core.field_reads import is_class, is_model, own_attributes
+from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import Place
 
@@ -185,7 +186,8 @@ class Subject(_Checks):
         )
 
     def read(self, row: Drawn, name: str) -> object:
-        """A field of a row: this subject's method of that name, else the row's own.
+        """A field of a row: this subject's method of that name, else the row's own; an item's
+        id (`ItemId`) as the item's name on the wiki.
 
         Raises:
             UnknownField: Naming the field, when neither has it. A column that
@@ -201,7 +203,7 @@ class Subject(_Checks):
                 return row[name]
         elif hasattr(row, name):
             found: object = getattr(row, name)
-            return found
+            return self.source.item_name(found) if isinstance(found, ItemId) else found
         raise UnknownField(f"{type(self).__name__}: no method or row field {name!r} ({type(row).__name__})")
 
     def rows_of(self, table: Declared) -> list[Drawn]:
@@ -238,7 +240,8 @@ class Subject(_Checks):
         if table.columns:
             return [table.row.of(one, self.source) for one in found] if table.row is not None else [*found]
         row: object = table.row
-        shown = next((one for one in _shown_rows() if one is row), None)
+        # A row model adding display columns over the source's row: a subclass of Shown.
+        shown = row if is_class(row) and issubclass(row, Shown) and row is not Shown else None
         return [table.renamed(published(one, shown, self.source)) for one in found]
 
 
@@ -312,14 +315,3 @@ def _drawn(one: object, method: str) -> Drawn:
     if isinstance(one, Mapping):
         return one
     raise TypeError(f"{method} makes a {type(one).__name__}, not a row")
-
-
-def _shown_rows() -> list[type[Shown]]:
-    """Every row model adding display columns over a source's row."""
-    found: list[type[Shown]] = []
-    stack = [*Shown.__subclasses__()]
-    while stack:
-        one = stack.pop()
-        found.append(one)
-        stack += one.__subclasses__()
-    return found

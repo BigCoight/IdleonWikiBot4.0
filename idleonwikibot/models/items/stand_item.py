@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Count, Numeric
+from idleonwikibot.models._core.types import Count, ItemId, Numeric
 
 
 class StandBonus(Model):
@@ -21,7 +21,7 @@ class StandItem(Model):
     none where the slot is empty; ``bonuses`` holds the same slots as a list, empty ones left out.
     """
 
-    item: str
+    item: ItemId
     #: The item's name, resolved from the item table.
     display_name: str = ""
     weapon_power: Count

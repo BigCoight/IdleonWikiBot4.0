@@ -22,8 +22,7 @@ class HatRack(Subject):
 
     hats = Table(
         HatRackHatRepo, key="item",
-        fields=("display_name", "weapon_power", "strength", "agility", "wisdom", "luck", "defence",
+        fields=("weapon_power", "strength", "agility", "wisdom", "luck", "defence",
                 "bonus1_value", "bonus1_words", "bonus2_value", "bonus2_words"),
-        files={"picture_file": "{display_name}.png"},
     )
     rules = Values(HatRackRulesView)
