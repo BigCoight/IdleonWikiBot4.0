@@ -15,8 +15,13 @@ from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.items.vendors.vendor_buy_price import VENDOR_BUY_PRICE
+from idleonwikibot.models.overrides.wiki.vendor_pictures import (
+    VendorPicturesFile,
+    VendorPicturesShop,
+)
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.items.vendors.vendors import Vendors, vendor_file
+from idleonwikibot.repos.items.vendors.vendor_slot_repo import VendorSlotRepo
+from idleonwikibot.subjects.items.vendors.vendors import VendorPictured, Vendors
 
 SELL = 'c.asNumber(a.engine.getGameAttribute("ItemDefinitionsGET").h[t].h.sellPrice)'
 
@@ -33,11 +38,6 @@ def test_another_rule_is_refused() -> None:
         VENDOR_BUY_PRICE.read(parse(source).root_node, source)
 
 
-def test_a_vendor_picture_is_the_wikis_file() -> None:
-    assert vendor_file("Blunder Hills") == "Blunder Hills Vend.gif"
-    assert vendor_file("Magma Rivertown") == "Magma Rivertown Vendor.gif"
-
-
 def test_shops(cut: Callable[..., Version]) -> None:
     rows = json.loads(Vendors(Source.for_version(build := cut()), build.version).page().text)["_tables"]["shop"]["rows"]
     counts: dict[str, int] = {}
@@ -48,3 +48,14 @@ def test_shops(cut: Callable[..., Version]) -> None:
     assert list(counts)[2] == "YumYum Grotto"
     first = rows[0]
     assert (first["item"], first["price"], first["stock"], first["number"]) == ("Nomwich", 8, 750, 1)
+    # Each shop's vendor is pictured by the wiki's file for it, ``vendor_pictures.toml``'s.
+    source = Source.for_version(build)
+    pictured = {str(one.shop): VendorPictured.of(one, source).vendor_file for one in source.repo(VendorSlotRepo).as_list}
+    assert (pictured["Blunder Hills"], pictured["Magma Rivertown"]) == ("Blunder Hills Vend.gif", "Magma Rivertown Vendor.gif")
+
+
+def test_a_shop_the_wiki_has_not_pictured_is_refused() -> None:
+    held = VendorPicturesFile(shop=[VendorPicturesShop(shop="Blunder Hills", file="Blunder Hills Vend.gif")])
+    assert held.file_of("Blunder Hills") == "Blunder Hills Vend.gif"
+    with pytest.raises(LookupError, match="Spirit Village"):
+        held.file_of("Spirit Village")

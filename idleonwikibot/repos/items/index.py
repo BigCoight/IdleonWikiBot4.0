@@ -18,6 +18,7 @@ from idleonwikibot.models.items.item_source import ItemSources as ItemSources
 from idleonwikibot.models.items.item_use_outcome import ItemUseOutcome as ItemUseOutcome
 from idleonwikibot.models.items.storage_order import StorageOrder as StorageOrder
 from idleonwikibot.models.items.timely_source import TimelySource as TimelySource
+from idleonwikibot.models.items.uses import ItemUseEntry as ItemUseEntry
 from idleonwikibot.models.items.uses import ItemUses as ItemUses
 from idleonwikibot.models.items.worn_item import WornItem as WornItem
 from idleonwikibot.repos.items.carry_capacity_repo import (
@@ -37,6 +38,9 @@ from idleonwikibot.repos.items.item_equip_note_repo import (
 from idleonwikibot.repos.items.item_repo import ItemRepo as ItemRepo
 from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo as ItemSourceRepo
 from idleonwikibot.repos.items.item_usage_repo import ItemUsageRepo as ItemUsageRepo
+from idleonwikibot.repos.items.item_use_entry_repo import (
+    ItemUseEntryRepo as ItemUseEntryRepo,
+)
 from idleonwikibot.repos.items.item_use_outcome_repo import (
     ItemUseOutcomeRepo as ItemUseOutcomeRepo,
 )

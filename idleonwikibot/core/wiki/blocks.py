@@ -100,7 +100,7 @@ class Keyed[R: Model = Model]:
 
     def published(self, source: Source) -> dict[str, Json]:
         dropped = {to_camel(one) for one in self.hidden}
-        rows = [{name: value for name, value in _page_row(one, self.row, source).items() if name not in dropped}
+        rows = [{name: value for name, value in page_row(one, self.row, source).items() if name not in dropped}
                 for one in rows_from(source, self.rows, order=self.order)]
         if self.key is not None:
             return _keyed(rows, self.key)
@@ -146,7 +146,7 @@ class Values:
     one: bool = False
 
     def published(self, source: Source) -> Json:
-        rows = [_page_row(one, self.row, source) for one in rows_from(source, self.rows, self.where, self.order)]
+        rows = [page_row(one, self.row, source) for one in rows_from(source, self.rows, self.where, self.order)]
         if self.one:
             return _only(rows, self.rows)
         if self.key is not None:
@@ -178,7 +178,7 @@ def values_table(source: Source, blocks: dict[str, Values]) -> dict[str, Json]:
     return {"key": "key", "values": out, "rows": [], "fields": []}
 
 
-def _page_row[R: BaseModel](one: R, row: ShownOf[R] | None, source: Source) -> dict[str, Json]:
+def page_row[R: BaseModel](one: R, row: ShownOf[R] | None, source: Source) -> dict[str, Json]:
     """A row as the page carries it: published, each value as the page writes it (whole numbers whole)."""
     return {name: _page_value(value) for name, value in published(one, row, source).items()}
 

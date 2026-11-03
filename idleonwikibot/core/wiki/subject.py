@@ -50,6 +50,7 @@ from idleonwikibot.core.wiki.blocks import Keyed, Values, rows_from, values_tabl
 from idleonwikibot.core.wiki.curves import PerLevel
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
+from idleonwikibot.core.wiki.listed import Listed
 from idleonwikibot.core.wiki.part import (
     UnknownField,
 )
@@ -149,10 +150,10 @@ class Subject(_Checks):
         return found
 
     @classmethod
-    def keyed(cls) -> dict[str, Keyed]:
-        """Every keyed map the subject declares, in the order written."""
+    def blocks(cls) -> dict[str, Keyed | Listed]:
+        """Every keyed map and top-level list the subject declares, in the order written."""
         return {name: value for klass in reversed(cls.__mro__) for name, value in own_attributes(klass).items()
-                if isinstance(value, Keyed)}
+                if isinstance(value, (Keyed, Listed))}
 
     @classmethod
     def page_values(cls) -> dict[str, Values]:
@@ -166,8 +167,15 @@ class Subject(_Checks):
 
     def payload(self) -> dict[str, Json]:
         """The data page's content."""
-        out: dict[str, Json] = {"_generated": {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}}
-        out |= {name: keyed.published(self.source) for name, keyed in self.keyed().items()}
+        generated: dict[str, Json] = {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}
+        out: dict[str, Json] = {"_generated": generated}
+        for name, block in self.blocks().items():
+            if isinstance(block, Listed):
+                rows = block.published(self.source)
+                out[name] = rows
+                generated |= block.counted(self.source, rows)
+            else:
+                out[name] = block.published(self.source)
         out |= self.module_keys()
         declared: dict[str, Json] = {name: self.declare(name, table) for name, table in self.tables().items()}
         if self.page_values():

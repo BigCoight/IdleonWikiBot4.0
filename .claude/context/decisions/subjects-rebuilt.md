@@ -160,3 +160,10 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 ## One Rule for the rule kinds (the maintainer, 2026-11-03)
 
 - `Priced`, `Stepped`, `Tested`, `At` and `Summed` fold into one `Rule(fact, rule, over=…, args=…, arguments=…, shown=…, mode=Mode.…, field=…)`. `Mode` names what the page input does: `PRICED` (none), `AT` (at the row's `field`), `SUMMED` (summed from 0 to the row's `field`), `TESTED` (each value the code tests it equal to), `STEPPED` (a save slot at a step, `field` the slot). One field name, `field`, serves every mode. The old names point on until their 29 uses are converted.
+
+## The rollout's first area: enemies and items (the maintainer, 2026-11-03)
+
+- **A key may move within a row where the parsed page is equal.** A `Shown` column and a joined field come after the repository's own fields, so a page whose wiki column sat mid-row keeps every key and value with that key last (Vendors' `vendor_file`). The proof shows only that move.
+- **Wiki shaping one page reads is a `Shown.of` in that page's subject**, calling the library and the override files; a view is for shaping several pages read. Game shaping is a repository's.
+- **A top-level list of rows is one library block, `d.Listed`**, its count under `_generated`: the Cargo pages (`Item`, `ItemSource`, `ItemUses`, `ItemExtras`, `Enemy`) become declared subjects with byte-identical output.
+- **A roll the game draws by a formula is read by its fact's shape**: the `item_uses` roll leaf gives a stepped amount's base, ratio, scale and power, with its check; no subject reads game code with a regex.

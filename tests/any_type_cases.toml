@@ -3849,10 +3849,6 @@
 "explicit-any" = 11
 "misc" = 30
 
-["idleonwikibot/subjects/items/equipment_sets/set_bonuses.py"]
-"explicit-any" = 4
-"misc" = 33
-
 ["idleonwikibot/subjects/items/item.py"]
 "explicit-any" = 2
 "misc" = 13
@@ -3865,17 +3861,9 @@
 "explicit-any" = 8
 "misc" = 72
 
-["idleonwikibot/subjects/items/item_uses.py"]
-"explicit-any" = 2
-"misc" = 8
-
 ["idleonwikibot/subjects/items/skeleton_key.py"]
 "explicit-any" = 2
 "misc" = 25
-
-["idleonwikibot/subjects/items/vendors/vendors.py"]
-"explicit-any" = 1
-"misc" = 3
 
 ["idleonwikibot/subjects/npcs/npc.py"]
 "explicit-any" = 4

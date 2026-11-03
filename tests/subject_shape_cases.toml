@@ -139,10 +139,6 @@
 ["subjects/general/skills/skilling.py"]
 "string rows" = 3
 
-["subjects/items/equipment_sets/set_bonuses.py"]
-"cast" = 1
-"string rows" = 1
-
 ["subjects/items/item.py"]
 "cast" = 1
 
@@ -154,10 +150,6 @@
 "regex" = 1
 "string rows" = 1
 "validation" = 2
-
-["subjects/items/vendors/vendors.py"]
-"cast" = 3
-"string rows" = 1
 
 ["subjects/npcs/npc.py"]
 "cast" = 1

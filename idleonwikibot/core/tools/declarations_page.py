@@ -13,6 +13,7 @@ import re
 from typing import Protocol
 
 from idleonwikibot.core.wiki.blocks import Keyed, Values
+from idleonwikibot.core.wiki.listed import Listed
 from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.sampled import Sampled, page_rows
 from idleonwikibot.core.wiki.table import Table
@@ -42,7 +43,7 @@ JOBS: dict[str, tuple[Kind, ...]] = {
     "Run a rule": (Rule, Mode, SteppedRepo, Answered),
     "Join": (Combined, Join, JoinedView),
     "Group": (Grouped, GroupedRepo),
-    "Publish a page": (Table, Keyed, Values, Shown, Sampled, page_rows),
+    "Publish a page": (Table, Keyed, Listed, Values, Shown, Sampled, page_rows),
 }
 #: The parts every kind's docstring states, in order.
 PARTS = ("Reads", "Gives", "Use when", "Not when", "Example")

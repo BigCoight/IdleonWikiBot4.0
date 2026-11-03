@@ -271,13 +271,6 @@
 "method" = 10
 "untyped read" = 5
 
-["subjects"."subjects/items/equipment_sets/set_bonuses.py"]
-"formula" = 1
-"lambda" = 1
-"lookup" = 1
-"method" = 3
-"untyped read" = 2
-
 ["subjects"."subjects/items/item.py"]
 "formula" = 2
 "lookup" = 3
@@ -299,25 +292,12 @@
 "rounding" = 4
 "untyped read" = 12
 
-["subjects"."subjects/items/item_uses.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 1
-"untyped read" = 2
-
 ["subjects"."subjects/items/skeleton_key.py"]
 "formula" = 2
 "lookup" = 3
 "method" = 2
 "rounding" = 2
 "untyped read" = 1
-
-["subjects"."subjects/items/vendors/vendors.py"]
-"formula" = 2
-"lookup" = 8
-"method" = 2
-"rounding" = 2
-"untyped read" = 2
 
 ["subjects"."subjects/npcs/npc.py"]
 "formula" = 1

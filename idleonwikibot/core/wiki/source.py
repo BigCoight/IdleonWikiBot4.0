@@ -211,3 +211,8 @@ class Source:
         talents = self.repo(TalentRepo)
         found = talents.get(str(index))
         return str(found.name) if found is not None else UNRESOLVED
+
+    def quest_key(self, key: str) -> str:
+        """A quest's key, ``<NPC>: <quest>``, with the NPC named by the title of its page."""
+        npc, _, quest = key.partition(": ")
+        return f"{self.npc_name(npc)}: {quest}"

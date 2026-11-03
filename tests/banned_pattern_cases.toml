@@ -52,7 +52,6 @@
 "subjects/enemies/enemy_drops.py" = 1
 "subjects/general/random_events/random_events.py" = 1
 "subjects/general/skills/skilling.py" = 1
-"subjects/items/equipment_sets/set_bonuses.py" = 1
 "subjects/npcs/npc_dialogue.py" = 1
 "subjects/talents/classes/classes.py" = 3
 "subjects/talents/talent.py" = 4
@@ -71,7 +70,6 @@
 "core/wiki/columns.py" = 2
 
 ["world name"]
-"subjects/items/vendors/vendors.py" = 1
 
 ["whole or float"]
 "core/bonuses/terms.py" = 1
@@ -518,7 +516,6 @@
 "subjects/enemies/enemy.py" = 1
 "subjects/enemies/masterclass_drops.py" = 1
 "subjects/events/page.py" = 1
-"subjects/items/vendors/vendors.py" = 1
 "subjects/npcs/npc.py" = 6
 "subjects/talents/talent_book_library/talent_book_library.py" = 1
 "subjects/world_1/dungeons/dungeon.py" = 1
@@ -551,7 +548,7 @@
 "core/app/views/data.py" = 2
 "core/app/views/review.py" = 5
 "core/app/work_routes.py" = 6
-"core/bonuses/resolve.py" = 7
+"core/bonuses/resolve.py" = 3
 "core/cli/progress.py" = 2
 "core/cli/wiki_changes.py" = 2
 "core/cli/wiki_history_calls.py" = 2
@@ -817,13 +814,10 @@
 "subjects/general/maps/worlds.py" = 17
 "subjects/general/random_events/random_events.py" = 4
 "subjects/general/skills/skilling.py" = 12
-"subjects/items/equipment_sets/set_bonuses.py" = 5
 "subjects/items/item.py" = 3
 "subjects/items/item_extras.py" = 10
 "subjects/items/item_source.py" = 9
-"subjects/items/item_uses.py" = 3
 "subjects/items/skeleton_key.py" = 3
-"subjects/items/vendors/vendors.py" = 2
 "subjects/npcs/npc.py" = 5
 "subjects/npcs/npc_dialogue.py" = 5
 "subjects/plumbing/text/glyphs.py" = 5
@@ -997,7 +991,7 @@
 "models/world_7/spelunking/discovery.py" = 4
 "models/world_7/spelunking/spelunking_lore/chapter.py" = 2
 "repos/_core/overrides/__init__.py" = 2
-"repos/_core/overrides/loader.py" = 19
+"repos/_core/overrides/loader.py" = 2
 "repos/_core/overrides/names.py" = 1
 "repos/_core/overrides/sections.py" = 1
 "repos/_core/overrides/tables.py" = 2
