@@ -797,6 +797,12 @@ table.gt-ncards.gt-as-cards > tbody > tr.gt-headrow > th {
 .gt-section.gt-section-fit .mw-collapsible-content > .content-table-wrapper > .content-table > table {
 	width: auto;
 }
+/* A table fills its box: a box wider than its table (a long title) leaves no empty strip
+   beside it. */
+.gt-section .gt-scroll > table.gt-table,
+.gt-section .mw-collapsible-content > table.gt-table {
+	min-width: 100%;
+}
 /* A folded table box keeps its open width: the table is still laid out,
    invisible and of no height, so the head does not change width as it opens
    and closes. On a phone a table box is always full width. A table's sticky
