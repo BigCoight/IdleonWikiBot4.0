@@ -8,18 +8,23 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.repos._core import overrides
+from idleonwikibot.repos._core.overrides.loader import folders_under
 
 
-def test_every_override_file_is_declared() -> None:
-    # A file nobody declared in `FOLDER_OF` cannot be loaded at all, so it would
-    # sit in the tree looking like data and be read by nothing. The check runs
-    # the other way too: a stem declared with no file behind it is a typo that
-    # only shows up when whichever tool needs it next is run.
-    on_disk = {
-        path.parent.name if path.parent.parent.name != "overrides" else path.stem
-        for path in overrides.loader.OVERRIDES_DIR.rglob("*.toml")
-    }
-    assert on_disk == set(overrides.FOLDER_OF)
+def test_a_stem_s_folder_is_the_one_its_file_is_in(tmp_path: Path) -> None:
+    (tmp_path / "wiki").mkdir()
+    (tmp_path / "tables").mkdir()
+    (tmp_path / "wiki" / "world_titles.toml").write_text("", encoding="utf-8")
+    (tmp_path / "tables" / "section_indexes").mkdir()
+    assert folders_under(tmp_path) == {"world_titles": "wiki", "section_indexes": "tables"}
+
+
+def test_a_stem_two_folders_hold_is_refused(tmp_path: Path) -> None:
+    for folder in ("names", "tables"):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / "glyphs.toml").write_text("", encoding="utf-8")
+    with pytest.raises(ValueError, match="glyphs"):
+        folders_under(tmp_path)
 
 
 def test_a_stem_nobody_declared_is_refused_rather_than_searched_for() -> None:

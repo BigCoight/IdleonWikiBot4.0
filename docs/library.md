@@ -155,6 +155,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 ## Overrides
 
+- `folders_under` (`repos._core.overrides.loader`): Each stem's folder under ``root``: where its file (or, for a split stem, its directory) is
 - `path_of` (`repos._core.overrides.loader`): Where the override file or directory with this stem lives
 - `load` (`repos._core.overrides.loader`): Read one override file, or one directory of them as if it were a file
 

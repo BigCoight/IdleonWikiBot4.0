@@ -12,107 +12,36 @@ from idleonwikibot import paths
 OVERRIDES_DIR = paths.OVERRIDES_DIR
 
 
-#: Which folder under ``overrides/`` holds each file, by stem. The only place
-#: that says so: a reader passes a stem and never a path, so a file moves
-#: between folders here and nowhere else.
-#:
-#: A stem missing from this map is refused rather than searched for. The folders
-#: mean different things -- an entry in ``names/`` needs evidence and one in
-#: ``layout/`` does not -- so a file that could be in any of them is a file
-#: nobody has decided about.
-FOLDER_OF: dict[str, str] = {
-    # names/ -- this thing is identified as X, and the identification needs evidence.
-    "asset_families": "names",
-    "not_data": "names",
-    "bonus_fields": "names",
-    "bonus_terms": "names",
-    "unread_bonuses": "names",
-    "kill_time": "names",
-    "text_effect": "names",
-    "code_grants": "names",
-    "export_differences": "names",
-    "item_routes": "names",
-    "logic_ids": "names",
-    "rule_directions": "names",
-    "logic_inputs": "names",
-    "logic_kinds": "names",
-    "logic_names": "names",
-    "port_map": "names",
-    "renamed": "names",
-    "repo_identity": "names",
-    "royal_statue_names": "names",
-    "arcade_buckets": "names",
-    "arcade_currencies": "names",
-    "worship_totem_names": "names",
-    "save_containers": "names",
-    "save_indexes": "names",
-    "section_indexes": "names",
-    "named_bonuses": "names",
-    "stat_names": "names",
-    # tables/ -- the game ships no data for this, so a person wrote it down.
-    "cauldrons": "tables",
-    "colosseums": "tables",
-    "companion_groups": "tables",
-    "flurbo_keychains": "tables",
-    "pet_mart_gem_multipliers": "tables",
-    "drop_inserts": "tables",
-    "dungeon_traits": "tables",
-    "enemy_tables": "tables",
-    "gem_shop": "tables",
-    "hole_tables": "tables",
-    "item_tables": "tables",
-    "killroy_room_upgrades": "tables",
-    "npc_heads": "tables",
-    "ported_rules": "tables",
-    "post_offices": "tables",
-    "randolist": "tables",
-    "randolisto2": "tables",
-    "sailing_islands": "tables",
-    "skill_drops": "tables",
-    "enemy_pages": "tables",
-    "readouts": "tables",
-    "spelunking_amber": "tables",
-    "talent_names": "wiki",
-    "written_questions": "tables",
-    # sprites/ -- which sheet is which monster, and how it is cut.
-    "sprite_grids": "sprites",
-    "sprite_groups": "sprites",
-    "sprite_sheets": "sprites",
-    # layout/ -- you would rather look for these in one place. No evidence needed.
-    "asset_groups": "layout",
-    "changelog_pages": "layout",
-    "changelog_systems": "layout",
-    "places": "layout",
-    "placeholders": "layout",
-    "scale_families": "layout",
-    # archive/ -- what a build is called.
-    "versions": "archive",
-    # wiki/ -- how the wiki writes something this project already holds.
-    "animation_files": "wiki",
-    "asset_files": "wiki",
-    "doubled_pictures": "wiki",
-    "shop_cuts": "wiki",
-    "row_pictures": "wiki",
-    "bonus_systems": "wiki",
-    "embargoes": "wiki",
-    "event_editions": "wiki",
-    "arcade_rotations": "wiki",
-    "talent_enhancement_marks": "wiki",
-    "talent_pictures": "wiki",
-    "table_pictures": "wiki",
-    "world_feature_pictures": "wiki",
-    "world_titles": "wiki",
-    "glyphs": "wiki",
-    "number_templates": "wiki",
-    "source_names": "wiki",
-    "wiki_prose": "wiki",
-}
-
-
 #: Stems held as a directory of files, one per container or section, rather than
 #: as a single file. Both are large enough that a regeneration rewriting the
 #: whole thing puts five hand-worked entries at risk.
 SPLIT_STEMS = frozenset({"save_indexes", "section_indexes"})
+
+
+def folders_under(root: Path) -> dict[str, str]:
+    """Each stem's folder under ``root``: where its file (or, for a split stem, its directory) is.
+
+    Raises:
+        ValueError: If two folders hold a file of the same stem: the folders mean different
+            things (an entry in ``names/`` needs evidence, one in ``layout/`` does not), so a
+            stem in two of them is a file nobody has decided about.
+    """
+    found: dict[str, str] = {}
+    for folder in sorted(one for one in root.iterdir() if one.is_dir() and not one.name.startswith(("_", "."))):
+        held = [one.stem for one in folder.glob("*.toml")] + [one.name for one in folder.iterdir() if one.name in SPLIT_STEMS]
+        for stem in held:
+            if stem in found:
+                raise ValueError(f"overrides: {stem} is in both {found[stem]}/ and {folder.name}/")
+            found[stem] = folder.name
+    return found
+
+
+#: Which folder under ``overrides/`` holds each file, by stem: the folder its file is in. A reader
+#: passes a stem and never a path, so a file moves between folders by moving it, and nowhere else.
+#: A stem no folder holds is refused rather than guessed at.
+FOLDER_OF: dict[str, str] = folders_under(OVERRIDES_DIR)
+
+
 
 
 #: A name that has been checked by a person and may be printed in the
@@ -173,9 +102,8 @@ def path_of(name: str) -> Path:
         name: File stem, e.g. ``"placeholders"``.
 
     Raises:
-        KeyError: If the stem is not in :data:`FOLDER_OF`. A new override file
-            is declared there, in the folder whose kind of claim it makes; being
-            searched for instead would let a file land anywhere and still load.
+        KeyError: If no folder holds a file of this stem. A new override file is
+            put in the folder whose kind of claim it makes.
     """
     folder = FOLDER_OF[name]
     if name in SPLIT_STEMS:

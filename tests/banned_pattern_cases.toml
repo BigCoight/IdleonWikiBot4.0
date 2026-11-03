@@ -1076,7 +1076,6 @@
 "models/world_7/spelunking/spelunking_lore/chapter.py" = 2
 "repos/_core/earlier_values.py" = 1
 "repos/_core/overrides/__init__.py" = 2
-"repos/_core/overrides/loader.py" = 19
 "repos/_core/overrides/names.py" = 1
 "repos/_core/overrides/sections.py" = 1
 "repos/_core/overrides/tables.py" = 2
