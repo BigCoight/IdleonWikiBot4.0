@@ -47,6 +47,17 @@ W121 re-derived all 228 builds into its own worktree (44 GB), while main's cache
 - **TypeScript is written for the newest build only** (the maintainer). `export`, re-derive and output-compare write no `ts/` for any other build: the default turns, not a flag each caller remembers. The `ts/` already in older builds' exports and cache entries is removed by the rule that names them.
 - An entry keeps only what its readers need: no search index unless a reader needs one. Check `core/store/rederive.py` and every reader of the entry first.
 - Entries live once, in the shared cache. A branch that re-derives with the same format and renderer versions writes to the shared cache, since the stamp makes the entry the same whichever branch built it. Only an entry with a different stamp goes to the overlay.
+- **Compressed, and each thing kept once.** Measured on one build:
+  - `data.json` is 20.5 MB, every repository's rows as indented JSON, and gzips to 1.3 MB.
+  - `exported/` (without the index) is 39.5 MB and gzips to 2.8 MB; it holds the same rows again, one file per repository.
+  - `sections/` is 11 MB and gzips to 1.2 MB.
+
+  So each build's text is about 73 MB that gzips to about 5.7 MB. Rules:
+  - The cache keeps one copy of the rows. Choose `data.json` or `exported/` by what readers use.
+  - It is stored gzipped (`.json.gz`), read through one opener in `core/store`. A guard test fails a reader that opens an entry file directly.
+  - `find.sqlite` (69 MB) is built only for the build the app is searching, on demand, and is never cached per build.
+
+  Target: a cached build at about 6 MB, all 228 in about 1.5 GB instead of 44 GB. Apply the same to main's `generated/sections` and `exported` where only the bot reads them. Keep `exported/latest`, tracked and readable, as plain JSON.
 - The `.building-*` leftovers of interrupted runs (four in main's cache today) are removed by the rule that names them, never by a directory sweep.
 
 ## Acceptance
