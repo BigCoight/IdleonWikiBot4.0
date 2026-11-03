@@ -127,6 +127,54 @@
 	margin: 0;
 }
 
+/* A picture in a table cell keeps its own width. The site's stylesheet caps a
+   linked picture in a table at 100% (!important), and in a column sized by its
+   content that counts the picture as no width at all, so a narrow screen
+   squeezes a picture column to a sliver. The table view only: a card keeps the
+   cap, so a picture never spills past its card. */
+table.gt-table:not(.gt-ncards) td img,
+table.gt-ncards.gt-as-table td img {
+	max-width: none !important;
+}
+
+@media screen and (min-width: 851px) {
+	table.gt-ncards:not(.gt-as-cards) td img {
+		max-width: none !important;
+	}
+}
+
+/* A row with its own colour: class gt-tint on the row, the colour in --gt-row. In the
+   table look every cell takes it over the table's ground, so a pinned cell stays solid
+   while the rest scrolls under it. A card keeps its own ground, with the colour on its
+   border and behind its picture. */
+table.gt-table:not(.gt-ncards) > tbody > tr.gt-tint > td,
+table.gt-ncards.gt-as-table > tbody > tr.gt-tint > td {
+	background: linear-gradient(var(--gt-row), var(--gt-row)), var(--base-2);
+}
+table.gt-ncards.gt-as-cards > tbody > tr.gt-tint {
+	border: 1px solid var(--gt-row);
+}
+table.gt-ncards.gt-as-cards > tbody > tr.gt-tint > td.gt-img {
+	background: var(--gt-row);
+	border-radius: 3px;
+}
+
+@media screen and (min-width: 851px) {
+	table.gt-ncards:not(.gt-as-cards) > tbody > tr.gt-tint > td {
+		background: linear-gradient(var(--gt-row), var(--gt-row)), var(--base-2);
+	}
+}
+
+@media screen and (max-width: 850px) {
+	table.gt-ncards:not(.gt-as-table) > tbody > tr.gt-tint {
+		border: 1px solid var(--gt-row);
+	}
+	table.gt-ncards:not(.gt-as-table) > tbody > tr.gt-tint > td.gt-img {
+		background: var(--gt-row);
+		border-radius: 3px;
+	}
+}
+
 .gt-table th {
 	white-space: normal;
 	vertical-align: bottom;
@@ -674,6 +722,9 @@ table.gt-ncards.gt-as-cards > tbody > tr.gt-headrow > th {
 	font-size: 0.85em;
 	opacity: 0.7;
 	cursor: pointer;
+	/* Above the list it floats beside: a list drawn as cards would take its clicks. */
+	position: relative;
+	z-index: 2;
 }
 /* Inside the [Collapse] bar, on its right just before the arrow: the bar is a flex row
    whose arrow (::after) takes the free space, so the switch takes it instead. */
