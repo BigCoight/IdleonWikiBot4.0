@@ -1138,7 +1138,7 @@ table.gt-table th.headerSort::after {
 
 /* Cards placed by slot (gt-slots: the table's columns name their card slots). A card is a
    grid: the head (the picture, then the name with its level box at the card's top right),
-   the chips (a labelled chip each, two to a line),
+   the chips (a labelled chip each, two to a line, each as wide as its words),
    the body (the text), the fields (a labelled line each, label left, value right), and the
    foot (the value beside its label), pinned to the card's bottom so the feet of a row of
    cards line up, in that order
@@ -1265,6 +1265,12 @@ table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-slot-chips.gt-num
 	grid-column: span 1;
 	order: 1;
 	align-self: start;
+	justify-self: start;
+	max-width: 100%;
+	min-width: 0;
+	flex-wrap: wrap;
+	column-gap: 6px;
+	row-gap: 0;
 	justify-content: flex-start;
 	gap: 6px;
 	margin: 0 0 4px;
@@ -1278,7 +1284,12 @@ table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-slot-chips.gt-num
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-chips .gt-cell-label {
 	display: inline;
 	font-weight: normal;
-	white-space: nowrap;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-chips .gt-cell-label,
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-chips .gt-cell-value {
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-chips .gt-cell-value:not(.gt-marked) {
 	font-weight: bold;
@@ -1409,6 +1420,12 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-slot-chips.
 	grid-column: span 1;
 	order: 1;
 	align-self: start;
+	justify-self: start;
+	max-width: 100%;
+	min-width: 0;
+	flex-wrap: wrap;
+	column-gap: 6px;
+	row-gap: 0;
 	justify-content: flex-start;
 	gap: 6px;
 	margin: 0 0 4px;
@@ -1422,7 +1439,12 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-slot-chips.
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-chips .gt-cell-label {
 	display: inline;
 	font-weight: normal;
-	white-space: nowrap;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-chips .gt-cell-label,
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-chips .gt-cell-value {
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-chips .gt-cell-value:not(.gt-marked) {
 	font-weight: bold;
