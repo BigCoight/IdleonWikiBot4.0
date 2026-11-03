@@ -30,6 +30,25 @@ The maintainer, 2026-11-03: IdleonWork reached about 127 GB. Main's `generated/`
    - `.claude/WORKER.md`: a worktree has no `generated/` of its own; its runs fill its overlay.
    - Remove a worktree's own `generated/` only after the code reads main's. That removal is listed by path in the change note and done at merge with the maintainer's go, never in bulk.
 
+## Added 2026-11-03: the re-derived cache, kept once and lean (the maintainer)
+
+A build's game data is about 20 MB, but its `generated/cache/rederived/<hash>/` entry is about 178 MB:
+
+| Part | Size |
+| --- | --- |
+| `find.sqlite` | 69 MB |
+| TypeScript exports | 34 MB |
+| `data.json` | 21 MB |
+| exported JSON, Markdown, assets and rules | ~40 MB |
+| `sections/` | 12 MB |
+
+W121 re-derived all 228 builds into its own worktree (44 GB), while main's cache holds 19. The format version (20) is unchanged; the history pages simply need every build.
+
+- **TypeScript is written for the newest build only** (the maintainer). `export`, re-derive and output-compare write no `ts/` for any other build: the default turns, not a flag each caller remembers. The `ts/` already in older builds' exports and cache entries is removed by the rule that names them.
+- An entry keeps only what its readers need: no search index unless a reader needs one. Check `core/store/rederive.py` and every reader of the entry first.
+- Entries live once, in the shared cache. A branch that re-derives with the same format and renderer versions writes to the shared cache, since the stamp makes the entry the same whichever branch built it. Only an entry with a different stamp goes to the overlay.
+- The `.building-*` leftovers of interrupted runs (four in main's cache today) are removed by the rule that names them, never by a directory sweep.
+
 ## Acceptance
 
 - A fresh worktree runs the pages and tests without building a `generated/` of its own.
