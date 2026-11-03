@@ -10,6 +10,8 @@
  * table's own (jquery.tablesorter) in both looks: in cards, the heading row is a sort bar.
  * In the table look the picture and name columns stay in view while the rest scrolls sideways
  * (gt-stick, each with its left edge set here from the widths of the pinned columns before it).
+ * A pinned cell is opaque: it takes the colour behind it from the stylesheet, read again whenever the
+ * theme changes (theme-dark / theme-light on the body), so it follows the theme switch without a reload.
  */
 ( function () {
 	'use strict';
@@ -79,7 +81,9 @@
 					cell.classList.add( 'gt-stick' );
 					cell.style.left = left + 'px';
 					if ( !cell.style.backgroundColor ) {
+						// Marked as painted here, so a theme change reads it again; a page's own colour stays.
 						cell.style.backgroundColor = backgroundOf( cell );
+						cell.setAttribute( 'data-gt-painted', '1' );
 					}
 					widest = Math.max( widest, cell.getBoundingClientRect().width );
 				}
@@ -178,4 +182,22 @@
 	window.addEventListener( 'resize', function () {
 		document.querySelectorAll( 'table.gt-swap.gt-as-table' ).forEach( pin );
 	} );
+
+	/** The body's theme classes: what the theme switch changes. */
+	function themeOf() {
+		return ( document.body.className.match( /\btheme-\S+/g ) || [] ).join( ' ' );
+	}
+
+	var theme = themeOf();
+	new MutationObserver( function () {
+		if ( themeOf() === theme ) {
+			return;
+		}
+		theme = themeOf();
+		document.querySelectorAll( 'table.gt-swap [data-gt-painted]' ).forEach( function ( cell ) {
+			cell.style.backgroundColor = '';
+			cell.removeAttribute( 'data-gt-painted' );
+		} );
+		document.querySelectorAll( 'table.gt-swap.gt-as-table' ).forEach( pin );
+	} ).observe( document.body, { attributes: true, attributeFilter: [ 'class' ] } );
 }() );

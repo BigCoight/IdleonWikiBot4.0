@@ -80,8 +80,9 @@ def test_the_atoms_cost_to_the_cap_the_game_computes(cut: Callable[..., Version]
     # The first 11 are open from the start; a heading before the rest names what opens each, in turn.
     assert [one["opened"] for one in rows].count("first") == 11
     heading = rows[11]["opens_heading"]
-    assert [heading.index(one) for one in ("Compass", "Jelly Operation", "Minehead", "Sushi Station")] == sorted(
-        heading.index(one) for one in ("Compass", "Jelly Operation", "Minehead", "Sushi Station"))
+    # In the order of the atom each goes with: Magnesium, Aluminium, Silicon, Phosphorus, Sulfur.
+    assert [heading.index(one) for one in ("Compass", "Minehead", "Sushi Station", "Jelly Operator")] == sorted(
+        heading.index(one) for one in ("Compass", "Minehead", "Sushi Station", "Jelly Operator"))
     hydrogen = {"totalCost": total(rows[0]["cost_formula"], 0, 70)}
     # Until a level is typed the page shows the cost of level 1: (2 + 0) * 1.35 ** 0.
     assert rows[0]["first_cost"] == 2
@@ -201,8 +202,11 @@ def test_the_menagerie_unlock_adds_a_climb_and_a_tier(cut: Callable[..., Version
     assert tiers[0]["unlock_text"] == "Boost the Max Tiny Cog Tier to T11"
 
 
-def test_the_collider_opens_one_atom_for_the_luminous_menagerie(cut: Callable[..., Version]) -> None:
+def test_the_collider_names_each_source_in_its_atom_s_order(cut: Callable[..., Version]) -> None:
     atoms = json.loads(AtomCollider(Source.for_version(build := cut(1)), build.version).page().text)["_tables"]["atoms"]
     heading = next(one["opens_heading"] for one in expanded(atoms) if one["opens_heading"])
-    # The block the game opens it with is MenagerieStuff; the page it is explained on is the Menagerie's.
-    assert "[[Luminous Menagerie]]" in heading and "MenagerieStuff" not in heading
+    # The game's blocks are JellyOperation and MenagerieStuff; each atom's text names its source.
+    assert heading.endswith(
+        "[[Wind Walker#Compass|Compass]] (Magnesium Atom), [[Wind Walker#Compass|Compass]] (Aluminium Atom),"
+        " [[Minehead]], [[Sushi Station]], [[Jelly Operator]] and [[Luminous Menagerie]]"
+    )
