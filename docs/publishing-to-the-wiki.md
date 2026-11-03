@@ -469,6 +469,7 @@ sends nothing.
 | `Module:Worlds/data.json` | none: drawn from the JSON |
 | `Module:Worship/data.json` | none: drawn from the JSON |
 | `Module:ZenithMarket/data.json` | none: drawn from the JSON |
+| `Module:CapeVine/data.json` | none: drawn from the JSON |
 
 **A data page can fill more than one table.** Spelunking fills seven, because a
 rock, a tunnel, a shop upgrade, an elixir, a drop, an amber tier and a chapter

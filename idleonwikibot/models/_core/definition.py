@@ -127,10 +127,15 @@ def _misc(value: float, text: str) -> str:
     """
     if text == NO_BONUS:
         return ""
+    return f"{value:g}{bonus_words(text)}"
+
+
+def bonus_words(text: str) -> str:
+    """A bonus slot's text as it follows its value: ``%_ALL_AFK_GAIN`` is ``% All Afk Gain``, ``_BASE_DAMAGE`` `` Base Damage``."""
     words = text.replace("_", " ")
     space = " " if words.startswith(" ") else ""
     shown = " ".join(one.upper() if one.upper() in KEPT_CAPITALS else one for one in string.capwords(words).split(" "))
-    return f"{value:g}{space}{shown}"
+    return f"{space}{shown}"
 
 
 class DescriptionBlock(Model):
