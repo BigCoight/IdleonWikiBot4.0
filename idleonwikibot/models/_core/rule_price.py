@@ -26,6 +26,21 @@ class RulePrice(Model):
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} in {self.input}"
 
 
+class RuleFormula(Model):
+    """A row whose rule a page writes whole as formula text, every term the page sets by its name
+    (`core.wiki.rule_notation.RuleNotation`).
+
+    Named, not held, as a `RulePrice` is: the fact by its name and the branch, with the row's arguments.
+    """
+
+    fact: str
+    rule: str
+    arguments: list[float | str]
+
+    def render(self) -> str:
+        return f"{self.fact}.{self.rule}{tuple(self.arguments)}"
+
+
 class RuleStep(Model):
     """A row's rule run with one save slot at a step (the well's opals bought, a villager's level).
 

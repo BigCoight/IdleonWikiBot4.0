@@ -23,6 +23,8 @@ from idleonwikibot.core.logic.rule_environment import (
 from idleonwikibot.facts.plumbing.rules.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS
 from idleonwikibot.facts.plumbing.rules.seeded_random import SEEDED_RANDOM
+from idleonwikibot.models.plumbing.server.server_documents import VARS, ServerReading
+from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.overrides.saves import named_slot, save_verdicts
 from idleonwikibot.repos._core.version import Version
 
@@ -53,9 +55,19 @@ def environment(repository: ReadsFacts, slots: Mapping[str, int] | None = None) 
         scratch=frozenset(name for name, verdict in save_verdicts().items() if verdict.verdict == CACHE),
         profile=build_profile(None if updates is None else updates.after_load, scenes),
         rng=repository.fact(SEEDED_RANDOM),
+        server=server_numbers(version),
     )
     called = repository.fact(RULE_CALLS)
     return Environment(build, calls={} if called is None else called.calls, slots=named_slots(slots or {}))
+
+
+def server_numbers(version: Version) -> dict[str, GameValue]:
+    """The server's numeric variables for ``version`` by name, as ``getServerVarLoad`` reads them; none
+    where the build has no server pass."""
+    if not version.has_section(VARS):
+        return {}
+    fields = value_of(version, ServerReading, VARS).fields
+    return {name: value for name, value in fields.items() if isinstance(value, int | float) and not isinstance(value, bool)}
 
 
 def named_slots(slots: Mapping[str, int]) -> dict[tuple[str, Path], GameValue]:

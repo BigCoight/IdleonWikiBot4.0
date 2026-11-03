@@ -12,6 +12,11 @@
         ? 1 + (Spelunk[54].length + Companions(105)) / 100
         : .25 * (1 + (Spelunk[54].length + Companions(105)) / 100)
 
+The bonus slots add into ``CapeVineBonTOT``; each stat is set there from another total, so only
+the last deposited cape's stats count::
+
+    CapeVineBonTOT[stat] = PremHatBonTOT[stat] + CapevineBonusMulti(slot) * cape[stat]
+
 ``Stuff2("GoldCapeVinesOwned")`` is ``round(1 + OptionsListAccount[669] + 3 * Thingies("Have_ban_o"))``;
 the screen sells the next golden vine at class level ``1000 + 500 * OptionsListAccount[669]``,
 and deposits every cape found that is not in the inventory, but one, on opening::
@@ -24,7 +29,7 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Int, Number, Text
+from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models.world_4.cape_vine.cape_vine_rules import CapeVineRules
@@ -60,7 +65,8 @@ CAPE_VINE_RULES = Fact(
             pieces=("round($goldenStart + (OptionsListAccount[$boughtSlot] + $bundleVines * Thingies($have, 0, 0)))",),
             holes={"goldenStart": Int(), "boughtSlot": Int(), "bundleVines": Int(), "have": Text(prefix=HAVE)})),
         "stats": InBranch("Gallery", "InitializeCapeBonuses", Pieces(
-            pieces=("DNSM.h.GalleryDT = $stats",), holes={"stats": Text()})),
+            pieces=("DNSM.h.GalleryDT = $stats", "d = $statStart.h[d]", "$total.h[n] = d"),
+            holes={"stats": Text(), "total": Code(), "statStart": Code()})),
         "screen": Pieces(
             anchor=Literal("Reach_class_Lv._"),
             pieces=('"Reach_class_Lv._" + round(round($levelBase + $levelStep * OptionsListAccount[$_]))',),

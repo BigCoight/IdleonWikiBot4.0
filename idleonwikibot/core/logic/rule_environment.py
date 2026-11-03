@@ -11,9 +11,8 @@ branches the rule calls. :class:`Environment` answers each kind:
 - **scratch**: an attribute the game recomputes (``DNSM``) is a map each run starts empty, shared with
   the rules it calls, as the game shares it;
 - **call**: another rule runs its stored branch with the call's arguments;
-- **engine**: the profile's value (the scene a finished tutorial leaves the player in); the seeded
-  generator, ``makeRandom(seed)`` then ``getRandom()``, runs with the build's own constants
-  (:attr:`Build.rng`);
+- **engine**: the profile's value (the scene a finished tutorial leaves the player in); the seeded generator,
+  ``makeRandom(seed)`` then ``getRandom()``, runs with the build's own constants (:attr:`Build.rng`);
 - **input**: a term the fact declares a page input reads the value the page passes.
 
 Anything else is refused by name (:class:`RuleRefused`).
@@ -70,11 +69,11 @@ QUOTED = bot_parameter(80, why="enough of the code to find it, short enough for 
 #: The engine's seeded generator: the call that seeds it and the call that draws from it.
 SEED, DRAW = "makeRandom", "getRandom"
 
-#: The engine's current scene, as a rule names it.
-SCENE = "engine.getCurrentSceneName()"
+#: The engine's current scene as a rule names it; what a tutorial scene's name holds (the profile has done it).
+SCENE, TUTORIAL = "engine.getCurrentSceneName()", "Tutorial"
 
-#: What a tutorial scene's name holds; the profile's account has finished it.
-TUTORIAL = "Tutorial"
+#: What the rule runner puts before a server variable's name (``server.Dungeon_CredMulti``).
+SERVER = "server."
 
 
 def build_profile(after_load: float | None, scenes: Sequence[str]) -> dict[str, GameValue]:
@@ -113,6 +112,8 @@ class Build:
     profile: Mapping[str, GameValue] = field(default_factory=dict)
     #: The seeded generator's constants (the ``seeded_random`` fact); None refuses a seeded draw.
     rng: RandConstants | None = None
+    #: The server's variables by name as the build's server pass recorded them; a name it did not record refuses.
+    server: Mapping[str, GameValue] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
@@ -330,6 +331,11 @@ class EnvironmentRunner(RuleRunner):
     def _engine(self, node: Node) -> GameValue:
         """The engine's own state a call reads, from the profile; None for a call the evaluator runs."""
         name = term_name(node)
+        if name is not None and name.startswith(SERVER):
+            held = self.environment.build.server
+            if name.removeprefix(SERVER) not in held:
+                raise RuleRefused(f"`{name}` is a server variable the build's server pass did not record")
+            return _held(held[name.removeprefix(SERVER)])
         if name is None or not name.startswith("engine."):
             return None
         found, value = self.environment.profile(name)

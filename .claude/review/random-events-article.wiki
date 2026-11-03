@@ -1,0 +1,53 @@
+Added in Version 1.73 is the chance for random events to appear.
+
+* Every hour there is a 21.3% chance for a Random Event to appear. A teleport option box will appear.
+* A player can only complete 1 Random Event each day according to their personal reset timer. 
+* Random Event bosses killed on player's personal [[Island_Expeditions|Rando Island]] do not count into the daily limits.
+* If the player has already done the event today, then the teleport option will not appear.
+* Upon killing, the loot can be rolled for either once or twice. 
+* The player can team up with others before starting the event (for fight events then the first attack counts as starting it), which will increase the difficulty to complete as well as apply up to 50% chance for second loot roll based on how many members are in the team. Random Events can be completed Solo as well.
+* The chance for second loot roll can also be increased by +20% with [[Stamps#Bribes|Loot Table Tampering Bribe]] and by buying [[Island_Expeditions|+5% LOOT to all Random Events on Rando Island]]. Once those two bonuses add up to more than 50%, the required party size for guaranteed double loot decreases.
+
+== Possible Events ==
+A boss's dropped [[Dungeon Credits]] are multiplied when picked up by <code>{{#invoke:RandomEvents|multiplier|Dungeon Credits}}</code>, and its flurbos by <code>{{#invoke:RandomEvents|multiplier|Dungeon Credits Flurbo Edition}}</code>; the fraction left over is rounded up with that chance.
+
+{{#invoke:RandomEvents|events}}
+
+==Additional Rewards==
+These rewards can be gotten for completing the any of the Random Events. The chances are independent from each other except where indicated.
+{| class='wikitable'
+!Item !! Chance !! Notes
+|-
+|{{ItemDisplay|Black Pearl}}||rowspan=2|12%||rowspan=2|Only one or the other
+|-
+|{{ItemDisplay|Holy Pearl}}
+|-
+|{{ItemDisplay|Small Experience Balloon}}||rowspan=2|30%||rowspan=2|Only one or the other
+|-
+|{{ItemDisplay|Medium Experience Balloon}}
+|-
+|{{ItemDisplay|Dungeon Loot Dice}} x1~3||40%||
+|-
+|{{ItemDisplay|Gold Food Coupon}} x1~3||40%||
+|-
+|Random [[Statues|Statue]] x5~20||20%||A random statue.
+* World 1+: Power, Speed, Mining, Feasty, Health, or Kachow.
+* World 2+: Lumberbob, Thicc Skin, Oceanman, Ol Reliable, Exp Book, Anvil.
+* World 3: Cauldron, Beholder, Bullseye, Box, Twosoul, EhExPee.
+|-
+|{{ItemDisplay|Gold Food Coupon}} x1~3||40%|| Yes, it's there twice.
+|-
+|Random [[Statues|Statue]] x5~20||20%|| Yes, it's there twice.
+|-
+|{{ItemDisplay|Glass Shard}} x1~3||50%|| World 2 only.
+|-
+|{{ItemDisplay|Yellow Snowflake}} x1~3||rowspan=3|50%||rowspan=3|World 3 only. 
+After successfully rolling for the 50% you'll get one with the following chance:
+* Yellow Snowflake:  33%
+* Ice Age 3:  21.8%
+* Black Lense:  45.2%
+|-
+|{{ItemDisplay|Ice Age 3}} x1~3
+|-
+|{{ItemDisplay|Black Lense}} x1~3
+|}

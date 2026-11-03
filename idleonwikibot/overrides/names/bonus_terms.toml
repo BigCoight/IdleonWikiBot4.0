@@ -142,6 +142,18 @@ normalise = "misc"
 evidence = "A keychain's definition holds no misc text of its own (UQ1txt \"0\"): calcEtcBonuses reads the equipped copy's rolled UQ1txt/UQ2txt instead, drawn from the DungKEYCHAINS rows of its tier (DungeonKeychainBonusRepo). EtcBonuses(\"52\") (AGI) counts Dumbphone Chain's \"Agi\"."
 
 [[source]]
+call = "EtcBonuses"
+key = 0
+repository = "CapeVineCapeRepo"
+match = "bonuses[].bonus"
+text = "#match"
+via_repository = "EtcBonusRepo"
+via_match = "id"
+via_value = "bonus"
+normalise = "misc"
+evidence = "TotalStats(\"calcEtcBonuses\") adds every key of DNSM.CapeVineBonTOT into TotalStatsETCmap; Gallery(\"InitializeCapeBonuses\") keys it by each deposited cape's UQ1txt/UQ2txt, its UQ value times CapevineBonusMulti."
+
+[[source]]
 call = "CardBonusREAL"
 key = 0
 repository = "CardRepo"

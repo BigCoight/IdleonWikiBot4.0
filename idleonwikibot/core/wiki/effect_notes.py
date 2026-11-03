@@ -8,7 +8,9 @@ is written from data, never by hand, so it follows the game from build to build.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
-from typing import Any
+from typing import Any, Self
+
+from pydantic import BaseModel
 
 from idleonwikibot.core.bonuses.text_effect import (
     ALL_CHARACTERS,
@@ -27,8 +29,12 @@ from idleonwikibot.core.bonuses.text_effect import (
     term_names,
     vault_reads,
 )
+from idleonwikibot.core.wiki.row import Shown
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import listed
+from idleonwikibot.models._core.last_only import LastOnlyStats
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, VaultUpgrade
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
 from idleonwikibot.repos._core.overrides import load
@@ -116,6 +122,24 @@ def kill_time_notes(fact: KillTime, texts: Mapping[int, str]) -> dict[int, str]:
             f" {said}. Only {listed(callers[one] for one in fact.callers)} counts, not AFK kills."
         )
     return notes
+
+
+def last_only_note(stats: Sequence[str]) -> str:
+    """The note for a store whose code sets each entry's ``stats`` in turn where the game's text adds them."""
+    return (f"The game's code counts only the last one's {listed(spaced(stat) for stat in stats)}: each sets "
+            "them anew rather than adding to the one before. The other bonuses add up.")
+
+
+class LastOnlyNote(Shown):
+    """A `LastOnlyStats` row's :func:`last_only_note`; none where its stats add up."""
+
+    last_only_note: str | None = None
+
+    @classmethod
+    def of(cls, one: BaseModel, source: Source, **given: object) -> Self:
+        if not isinstance(one, LastOnlyStats):
+            raise TypeError(f"LastOnlyNote reads a LastOnlyStats row, not {type(one).__name__}")
+        return cls(last_only_note=last_only_note(one.last_only)) if one.last_only else cls()
 
 
 def readout_note(shows: str) -> str:

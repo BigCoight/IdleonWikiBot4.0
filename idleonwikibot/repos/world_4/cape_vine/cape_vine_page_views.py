@@ -6,7 +6,7 @@ Built for the build being sent, never exported; a View's row sits with it.
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.last_only import LastOnlyStats
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_4.cape_vine.cape_vine_rules import CapeVineRules
 from idleonwikibot.repos._core.places import Place
@@ -16,9 +16,9 @@ from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_4.cape_vine.cape_vine_rules_facts import CapeVineRulesFacts
 
 
-class CapeVinePageRules(Model):
+class CapeVinePageRules(LastOnlyStats):
     """The vine's rules, with the name the game shows for its ``unlock_map``, and its ``companion``'s
-    name and what it adds to the count: ``companion_bonus`` owned, ``companion_levelled`` levelled."""
+    name and what it adds to the count: ``companion_bonus`` owned, ``companion_levelled`` levelled; ``last_only`` the stats only the last deposited cape gives."""
 
     vine: CapeVineRules
     unlock_map_name: str
@@ -50,4 +50,5 @@ class CapeVineRulesView(View[CapeVinePageRules]):
                 return
             self.add(self.vine.key, CapeVinePageRules(
                 vine=one, unlock_map_name=str(maps[one.unlock_map].name), companion_name=str(pet.display_name),
-                companion_bonus=pet.bonus, companion_levelled=pet.bonus2))
+                companion_bonus=pet.bonus, companion_levelled=pet.bonus2,
+                last_only=[] if one.stats_add_up else one.stats))
