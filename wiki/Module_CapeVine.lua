@@ -6,7 +6,11 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- {{#invoke:CapeVine|rules}}  how the vine's multiplier is worked out, from the rules row.
+-- {{#invoke:CapeVine|value|<field>}}  one value of the rules row, for the article's own text:
+--                             unlockMapName, companionName, companionBonus, companionLevelled,
+--                             or a rule term as vine.<term> (vine.per, vine.plain, vine.goldenStart,
+--                             vine.bundleVines, vine.levelBase, vine.levelStep).
+-- {{#invoke:CapeVine|byHand}} the capes the vine does not take on its own, linked.
 -- {{#invoke:CapeVine|capes}}  the calculator (capes deposited, Catherine, golden vine)
 --                             over a table of every cape the vine takes: each stat and
 --                             bonus as the cape holds it, and under it at the multiplier.
@@ -31,8 +35,8 @@ local function capes()
     return values.capes
 end
 
--- The names of the capes the vine does not take on its own when found.
-local function deposited()
+-- The capes the vine does not take on its own when found, linked.
+function p.byHand()
     local out = {}
     for _, cape in ipairs(capes()) do
         if not cape.autoDeposit then out[#out + 1] = '[[' .. cape.displayName .. ']]' end
@@ -40,20 +44,17 @@ local function deposited()
     return mw.text.listToText(out)
 end
 
-function p.rules(frame)
-    local r = rules()
-    return frame:preprocess(table.concat({
-        "The Cape Vine's bonuses turn on once the portal out of " .. T.area(r.unlockMapName) .. ' is opened. ',
-        'Each cape deposited gives its stats and bonuses times the vine\'s multiplier: ',
-        "'''1 + (capes deposited + " .. r.companionName .. "'s bonus) / " .. r.vine.per .. "''' ",
-        'for a cape on a golden vine, and ' .. r.vine.plain .. ' times that for any other. ',
-        '[[Pets|' .. r.companionName .. ']], a companion, adds ' .. r.companionBonus .. ', or ' ..
-            r.companionLevelled .. ' once levelled.',
-        '\n\nEvery account starts with ' .. r.vine.goldenStart .. ' golden vine; the [[Gem Shop]] pack adds ' ..
-            r.vine.bundleVines .. ', and each one bought asks a class level of {{Numdisplay|' .. r.vine.levelBase ..
-            '}}, ' .. r.vine.levelStep .. ' more for each bought before it.',
-        '\n\nA cape is deposited on its own when found, except ' .. deposited() .. ', which is deposited from the inventory.',
-    }))
+-- One of the rules row's values, for the page's own text: a field ('companionName'), or a
+-- rule term under 'vine.' ('vine.per').
+function p.value(frame)
+    local held = rules()
+    for step in mw.text.gsplit(mw.text.trim(frame.args[1] or ''), '.', true) do
+        held = type(held) == 'table' and held[step] or nil
+    end
+    if held == nil then
+        return '<strong class="error">CapeVine: no value ' .. mw.text.nowiki(frame.args[1] or '') .. '</strong>'
+    end
+    return tostring(held)
 end
 
 local FIELD = 'font:inherit;font-weight:bold;color:inherit;background-color:var(--base-1);' ..
