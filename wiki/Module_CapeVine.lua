@@ -23,12 +23,27 @@ local SUBJECT = 'CapeVine'
 local rules = T.values(SUBJECT, 'values').rules[1]
 local vine = rules.vine
 
+-- The capes deposited, `count` the box: an empty box counts 0 once a checkbox is ticked, and
+-- nothing set at all leaves it unset (0/0), so the cells keep the capes' own values.
+local function deposited(count)
+    return 'coalesce(' .. count .. ', ifzero(cvCompanion + cvCompanionLevelled + cvGolden, 0/0, 0))'
+end
+
 -- The vine's multiplier in the gadget's language, `count` the capes deposited: the page's
 -- checkboxes add the companion's bonus and choose a golden vine's whole multiplier.
 local function multiplier(count)
-    return '(1 + (' .. count .. ' + max(cvCompanion, cvCompanionLevelled)) / ' .. vine.per ..
+    return '(1 + (' .. deposited(count) .. ' + max(cvCompanion, cvCompanionLevelled)) / ' .. vine.per ..
         ') * ifzero(cvGolden, ' .. vine.plain .. ', 1)'
 end
+
+-- The multiplier as a reader reads it: shown until anything is set, and on hover after.
+local IN_WORDS = '(1 + {' .. 1 / vine.per .. ' per cape}) × ' .. vine.plain .. ', × 1 on a golden vine'
+
+-- The multiplier, a page field of its own: a box output (atlevel) is unset while the box is
+-- empty, and this one also answers the checkboxes alone.
+local MULTIPLIER = "'''Multiplier:''' <span class=\"gtc-field\" id=\"gtc-field-cvMultiplier\" data-calculator-type=\"plain\"" ..
+    ' data-calculator-formula="' .. mw.text.encode(multiplier('atcapeVine')) .. '" data-calculator-format="game"' ..
+    ' data-calculator-note="' .. mw.text.encode(IN_WORDS) .. '">' .. mw.text.nowiki(IN_WORDS) .. '</span>'
 
 -- A value at the vine's multiplier, by the capes deposited the box above the table holds.
 local function scaled(head, field, after)
@@ -42,8 +57,9 @@ layout.capes = {
     caption = 'Capes',
     at_level = {
         name = 'capeVine', label = 'Capes deposited', least = 0, page = true,
-        outputs = { { 'Multiplier', multiplier('L') } },
-        hint = 'Until a number is typed, each cell shows the cape\'s own value.',
+        outputs = {},
+        intro = MULTIPLIER,
+        hint ='Until a box is ticked or a number typed, each cell shows the cape\'s own value.',
     },
     columns = {
         { kind = 'picture', head = 'Cape', id = 'picture', field = 'picture_file', size = 36,
