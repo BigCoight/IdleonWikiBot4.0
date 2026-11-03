@@ -1,4 +1,4 @@
-"""The bot's own string helpers: names the code makes, not the game's text.
+"""The bot's own string helpers: names the code makes, and names found in text handed in.
 
 Game text goes through :class:`idleonwikibot.models._core.types.GameText` and
 :func:`~idleonwikibot.models._core.types.spaced`; nothing here reads the game.
@@ -23,3 +23,18 @@ def file_stem(identifier: str) -> str:
 def nth[T](values: Sequence[T], index: int) -> T | None:
     """``values[index]``, or ``None`` past the end."""
     return values[index] if index < len(values) else None
+
+
+def mention(texts: Sequence[str], name: str) -> tuple[int, str] | None:
+    """The first of ``texts`` that names ``name``, and how it words it: its position, and as
+    many of its words as ``name`` has from where ``name``'s first word stands (``Jelly
+    Operator`` in "Boosts your Jelly Operator Bloodcell gain" for ``Jelly Operation``).
+    ``None`` where none names it.
+    """
+    first, count = name.split()[0], len(name.split())
+    for at, text in enumerate(texts):
+        words = [word.strip(".,!?'") for word in text.split()]
+        if first in words:
+            start = words.index(first)
+            return at, " ".join(words[start:start + count])
+    return None
