@@ -1168,7 +1168,7 @@ table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-num {
 	border-radius: 0;
 	background: none;
 	font-size: 0.9em;
-	font-weight: bold;
+	font-weight: normal;
 	line-height: 1.4;
 	text-align: right;
 }
@@ -1256,7 +1256,7 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-num {
 	border-radius: 0;
 	background: none;
 	font-size: 0.9em;
-	font-weight: bold;
+	font-weight: normal;
 	line-height: 1.4;
 	text-align: right;
 }
