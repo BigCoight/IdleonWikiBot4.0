@@ -66,6 +66,10 @@ W121 re-derived all 228 builds into its own worktree (44 GB), while main's cache
 - **Part B, after W121 merges:** compressed cache entries kept once. W121 is rewriting the re-derived cache's stamp (a fingerprint per stage instead of one code digest) in `core/store/`. Part B builds on W121's stamp, never beside it. Until W121 is on main, Part B is the only piece of this task that waits.
 - **Nothing is re-extracted or re-derived.** Existing entries and folders are converted where they stand: their JSON gzipped, `ts/` and `find.sqlite` removed, and the stamp carried over unchanged, since the content is the same. A converted entry is checked against its source before the original is removed. The 228 builds W121 re-derived (in `wt-W121`, moving to main after W121 merges) are converted, not rebuilt.
 
+## The newest build stays as it is (the maintainer)
+
+The newest build is never compacted or cached. Its `sections/`, `exported/<version>/` and `exported/latest/` stay plain, uncompressed JSON, with TypeScript and the search index, exactly as today. `latest/` stays tracked. Compression, removing TypeScript and the on-demand index apply only to older builds. When a new build arrives, the one it replaces becomes an older build and is compacted then.
+
 ## Acceptance
 
 - A fresh worktree runs the pages and tests without building a `generated/` of its own.
