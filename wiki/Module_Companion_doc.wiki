@@ -9,4 +9,6 @@ This module draws from the tables of [[Module:Companion/data.json]], which Idleo
 | store || <code><nowiki>{{#invoke:Companion|store}}</nowiki></code>
 |-
 | count || <code><nowiki>{{#invoke:Companion|count}}</nowiki></code>
+|-
+| table || <code><nowiki>{{#invoke:Companion|table|group=Legacy}}</nowiki></code> (<code>also=</code> adds a second banner)
 |}
