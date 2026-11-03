@@ -78,7 +78,7 @@ def opens_heading(source: Source, rules: AtomRules) -> str:
             link = f"[[{at[1] if at else place}]]"
         found.append((at[0] if at else len(later), link))
     found.sort(key=itemgetter(0))
-    return "Each of the following opens the next atom, in any order: " + listed(link for _, link in found) if found else ""
+    return "Each of the following unlock conditions, in any order, unlocks the next atom in the sequential order of: " + listed(link for _, link in found) if found else ""
 
 
 #: ``AtomCost``, read with an atom's level as ``L``.
