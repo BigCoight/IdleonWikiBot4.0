@@ -1297,7 +1297,7 @@ table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td.gt-slot-head.gt-img {
 	flex: 0 0 auto;
 }
 table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
-	flex: 1 1 60%;
+	flex: 1 1 calc(100% - 64px);
 	min-width: 0;
 	padding-left: 0;
 }
@@ -1462,7 +1462,7 @@ table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td.gt-slot-head.gt
 	flex: 0 0 auto;
 }
 table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
-	flex: 1 1 60%;
+	flex: 1 1 calc(100% - 64px);
 	min-width: 0;
 	padding-left: 0;
 }
