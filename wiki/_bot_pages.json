@@ -6493,8 +6493,14 @@
  },
  {
   "title": "Module:Worlds/sandbox/data.json",
-  "revid": 104289,
-  "summary": "Sandbox: draft module and data for review",
+  "revid": 107532,
+  "summary": "Sandbox data for the Worlds stations draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/sandbox/names.json",
+  "revid": 107535,
+  "summary": "Sandbox: the wiki's own names, links and pictures for Worlds rows",
   "how": "created by the bot"
  },
  {
@@ -8409,6 +8415,12 @@
   "title": "User:BigCoight/sandbox/Worlds",
   "revid": 107513,
   "summary": "Sandbox draft: Worlds",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Worlds Changes",
+  "revid": 107531,
+  "summary": "Sandbox draft: Worlds Changes",
   "how": "created by the bot"
  },
  {
