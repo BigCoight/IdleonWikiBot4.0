@@ -4902,6 +4902,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:HatRack",
+  "revid": 107509,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HatRack/data.json",
+  "revid": 107506,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:History",
   "revid": 105724,
   "summary": "History: draws a page's changes over every build from the bot's history data",
