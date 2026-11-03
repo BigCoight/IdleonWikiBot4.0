@@ -20,6 +20,7 @@ def test_the_rules_are_read_from_the_code(cut: Callable[[], Version]) -> None:
     assert (rules.level_base, rules.level_step) == (1000, 500)
     assert (rules.kind, rules.uncraftable, rules.auto_skipped) == ("aCape", 69420, "EquipmentCape1")
     assert set(rules.stats) == set(STATS)
+    assert (rules.total, rules.stat_start, rules.stats_add_up) == ("DNSM.h.CapeVineBonTOT", "DNSM.h.PremHatBonTOT", False)
 
 
 def test_every_cape_is_taken_and_one_is_deposited_by_hand(cut: Callable[[], Version]) -> None:
@@ -30,3 +31,11 @@ def test_every_cape_is_taken_and_one_is_deposited_by_hand(cut: Callable[[], Vers
     assert (balloon.display_name, balloon.weapon_power) == ("Lovely Balloon", 20)
     assert (balloon.bonus1_value, balloon.bonus1_words, balloon.bonus2_value) == (250, "% Drop Rate", None)
     assert capes.require("EquipmentCape11").bonus2_words is not None
+    assert [(one.words, one.value) for one in balloon.bonuses] == [("% Drop Rate", 250)]
+
+
+def test_every_used_bonus_slot_is_in_the_list_the_bonus_index_reads(cut: Callable[[], Version]) -> None:
+    for one in Source.for_version(cut()).repo(CapeVineCapeRepo).as_list:
+        slots = [(words, value) for words, value in ((one.bonus1_words, one.bonus1_value),
+                                                     (one.bonus2_words, one.bonus2_value)) if words is not None]
+        assert [(bonus.words, bonus.value) for bonus in one.bonuses] == slots
