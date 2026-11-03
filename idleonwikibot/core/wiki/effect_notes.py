@@ -139,7 +139,7 @@ class LastOnlyNote(Shown):
     def of(cls, one: BaseModel, source: Source, **given: object) -> Self:
         if not isinstance(one, LastOnlyStats):
             raise TypeError(f"LastOnlyNote reads a LastOnlyStats row, not {type(one).__name__}")
-        return cls(last_only_note=last_only_note(one.last_only)) if one.last_only else cls()
+        return super().of(one, source, last_only_note=last_only_note(one.last_only) if one.last_only else None)
 
 
 def readout_note(shows: str) -> str:
