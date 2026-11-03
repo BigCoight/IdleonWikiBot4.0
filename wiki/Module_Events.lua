@@ -199,11 +199,13 @@ function p.shop(frame)
             description = T.text(upgrade.description),
         } }
     end
+    -- Cards by default: the name on top, the description, then the price at
+    -- the card's foot.
     return T.draw(frame, {
-        caption = (frame.args.caption or '') ~= '' and frame.args.caption or 'Shop',
-        columns = { { id = 'name', head = 'Upgrade' },
-            { id = 'price', head = '{{Icons|Event Point|18}} Price' },
-            { id = 'description', head = 'Description' } },
+        caption = (frame.args.caption or '') ~= '' and frame.args.caption or 'Shop', view = 'cards',
+        columns = { { id = 'name', head = 'Upgrade', card = 'head' },
+            { id = 'price', head = '{{Icons|Event Point|18}} Price', card = 'foot' },
+            { id = 'description', head = 'Description', card = 'body' } },
         rows = rows,
     })
 end

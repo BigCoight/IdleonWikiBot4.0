@@ -191,11 +191,16 @@ function p.table(frame)
             } }
         end
     end
+    -- A card: picture and name, the bonus, a labelled line per field, the cost
+    -- to max at its foot.
     return T.draw(frame, { name = 'upgrades', caption = 'Royal Armory', rows = rows, columns = {
-        { id = 'shelf', head = 'Shelf' }, { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
-        { id = 'bonus', head = 'Bonus' }, { id = 'resource', head = 'Resource' }, { id = 'requires', head = 'Unlocks at' },
-        { id = 'max', head = 'Max Lv' }, { id = 'first', head = 'First Cost' }, { id = 'scaling', head = 'Cost Scaling' },
-        { id = 'toMax', head = 'Cost to Max' } } })
+        { id = 'shelf', head = 'Shelf', card = 'fields' }, { id = 'image', head = 'Image', card = 'head' },
+        { id = 'name', head = 'Name', card = 'head' }, { id = 'bonus', head = 'Bonus', card = 'body' },
+        { id = 'resource', head = 'Resource', card = 'fields' },
+        { id = 'requires', head = 'Unlocks at', card = 'fields', cardLabel = 'Unlocks at level' },
+        { id = 'max', head = 'Max Lv', card = 'fields', cardLabel = 'Max level' },
+        { id = 'first', head = 'First Cost', card = 'fields' }, { id = 'scaling', head = 'Cost Scaling', card = 'fields' },
+        { id = 'toMax', head = 'Cost to Max', card = 'foot' } } })
 end
 
 return p

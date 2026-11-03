@@ -1136,6 +1136,205 @@ table.gt-table th.headerSort::after {
 	transform: translateY(-50%);
 }
 
+/* Cards placed by slot (gt-slots: the table's columns name their card slots). A card is a
+   grid: the head (the picture, then the name with its level box at the card's top right),
+   the body (the text), the fields (a labelled line each, label left, value right), and the
+   foot, pinned to the card's bottom so the feet of a row of cards line up, in that order
+   whatever the columns' order. Rows 1-24 hold
+   the head, body and fields; row 25 takes the card's spare height and holds the foot at
+   its bottom. */
+table.gt-ncards.gt-slots.gt-as-cards > tbody {
+	grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-rows: repeat(24, max-content) auto max-content max-content;
+	grid-auto-rows: max-content;
+	gap: 0;
+	align-content: stretch;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td,
+table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-num {
+	display: flex;
+	grid-column: 1 / -1;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 10px;
+	order: 2;
+	max-width: none;
+	padding: 2px 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	font-size: 0.9em;
+	font-weight: bold;
+	line-height: 1.4;
+	text-align: right;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-head {
+	display: block;
+	order: 0;
+	grid-row: 1;
+	align-self: center;
+	margin-bottom: 4px;
+	font-size: 1em;
+	text-align: left;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-head.gt-img {
+	grid-column: 1;
+	padding-right: 8px;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
+	grid-column: 2;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-body {
+	display: block;
+	order: 1;
+	padding: 2px 0 4px;
+	font-size: 1em;
+	font-weight: normal;
+	text-align: left;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-foot {
+	order: 3;
+	grid-row: 25;
+	align-self: end;
+	margin-top: 6px;
+	padding-top: 4px;
+	border-top: 1px solid var(--contrast-3);
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-foot ~ td.gt-slot-foot {
+	grid-row: 26;
+	align-self: start;
+	margin-top: 0;
+	border-top: 0;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-foot ~ td.gt-slot-foot ~ td.gt-slot-foot {
+	grid-row: 27;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-fields .gt-cell-label,
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-foot .gt-cell-label {
+	display: inline;
+	flex-shrink: 0;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-head .gt-cell-label,
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-body .gt-cell-label {
+	display: none;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-none,
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-empty {
+	display: none;
+}
+
+@media screen and (max-width: 850px) {
+table.gt-ncards.gt-slots:not(.gt-as-table) > tbody {
+	grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	grid-template-rows: repeat(24, max-content) auto max-content max-content;
+	grid-auto-rows: max-content;
+	gap: 0;
+	align-content: stretch;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td,
+table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-num {
+	display: flex;
+	grid-column: 1 / -1;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 10px;
+	order: 2;
+	max-width: none;
+	padding: 2px 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	font-size: 0.9em;
+	font-weight: bold;
+	line-height: 1.4;
+	text-align: right;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-head {
+	display: block;
+	order: 0;
+	grid-row: 1;
+	align-self: center;
+	margin-bottom: 4px;
+	font-size: 1em;
+	text-align: left;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-head.gt-img {
+	grid-column: 1;
+	padding-right: 8px;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
+	grid-column: 2;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-body {
+	display: block;
+	order: 1;
+	padding: 2px 0 4px;
+	font-size: 1em;
+	font-weight: normal;
+	text-align: left;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-foot {
+	order: 3;
+	grid-row: 25;
+	align-self: end;
+	margin-top: 6px;
+	padding-top: 4px;
+	border-top: 1px solid var(--contrast-3);
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-foot ~ td.gt-slot-foot {
+	grid-row: 26;
+	align-self: start;
+	margin-top: 0;
+	border-top: 0;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-foot ~ td.gt-slot-foot ~ td.gt-slot-foot {
+	grid-row: 27;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-fields .gt-cell-label,
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-foot .gt-cell-label {
+	display: inline;
+	flex-shrink: 0;
+	font-weight: normal;
+	text-align: left;
+	white-space: nowrap;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-head .gt-cell-label,
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-body .gt-cell-label {
+	display: none;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-none,
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-empty {
+	display: none;
+}
+
+}
+@media screen and (max-width: 760px) {
+	table.gt-ncards.gt-slots > tbody {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* A card's level box sits at its top right: the name's line fills the head. */
+table.gt-ncards.gt-as-cards tr > td.gt-title > div:first-child {
+	flex: 1 1 auto;
+}
+@media screen and (max-width: 850px) {
+	table.gt-ncards:not(.gt-as-table) tr > td.gt-title > div:first-child {
+		flex: 1 1 auto;
+	}
+}
+
 /* Module:Bonuses: a stacking mark with its tooltip, and a group's coloured chip. */
 .gt-help {
 	cursor: help;
