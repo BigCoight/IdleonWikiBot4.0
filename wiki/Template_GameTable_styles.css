@@ -1138,6 +1138,7 @@ table.gt-table th.headerSort::after {
 
 /* Cards placed by slot (gt-slots: the table's columns name their card slots). A card is a
    grid: the head (the picture, then the name with its level box at the card's top right),
+   the chips (a labelled chip each, two to a line),
    the body (the text), the fields (a labelled line each, label left, value right), and the
    foot (the value beside its label), pinned to the card's bottom so the feet of a row of
    cards line up, in that order
@@ -1162,7 +1163,7 @@ table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-num {
 	justify-content: space-between;
 	align-items: baseline;
 	gap: 10px;
-	order: 2;
+	order: 3;
 	max-width: none;
 	padding: 2px 0;
 	border: 0;
@@ -1191,14 +1192,14 @@ table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-head.gt-img ~ td.gt-slot-he
 }
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-body {
 	display: block;
-	order: 1;
+	order: 2;
 	padding: 2px 0 4px;
 	font-size: 1em;
 	font-weight: normal;
 	text-align: left;
 }
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-foot {
-	order: 3;
+	order: 4;
 	grid-row: 25;
 	align-self: end;
 	margin-top: 6px;
@@ -1237,6 +1238,72 @@ table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-head .gt-cell-label,
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-body .gt-cell-label {
 	display: none;
 }
+table.gt-ncards.gt-slots.gt-as-cards.gt-has-chips tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	column-gap: 6px;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-has-chips tr > td.gt-slot-head.gt-img {
+	grid-column: 1 / -1;
+	justify-self: start;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-has-chips tr > td.gt-slot-head.gt-img img {
+	max-width: 48px;
+	height: auto;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-has-chips tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: center;
+	min-height: 48px;
+	padding-left: 56px;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-has-chips tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) > div {
+	flex: 1 1 auto;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-slot-chips,
+table.gt-ncards.gt-slots.gt-as-cards tr:not(.gt-group) > td.gt-slot-chips.gt-num {
+	grid-column: span 1;
+	order: 1;
+	align-self: start;
+	justify-content: flex-start;
+	gap: 6px;
+	margin: 0 0 4px;
+	padding: 2px 10px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 12px;
+	background-color: var(--base-1);
+	font-size: 0.85em;
+	text-align: left;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-chips .gt-cell-label {
+	display: inline;
+	font-weight: normal;
+	white-space: nowrap;
+}
+table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-slot-chips .gt-cell-value:not(.gt-marked) {
+	font-weight: bold;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	align-items: center;
+	column-gap: 6px;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td {
+	flex: 1 0 100%;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td.gt-slot-head.gt-img {
+	flex: 0 0 auto;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
+	flex: 1 1 60%;
+	min-width: 0;
+	padding-left: 0;
+}
+table.gt-ncards.gt-slots.gt-as-cards.gt-chips-free tr > td.gt-slot-chips {
+	flex: 0 1 auto;
+}
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-none,
 table.gt-ncards.gt-slots.gt-as-cards tr > td.gt-empty {
 	display: none;
@@ -1261,7 +1328,7 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-num {
 	justify-content: space-between;
 	align-items: baseline;
 	gap: 10px;
-	order: 2;
+	order: 3;
 	max-width: none;
 	padding: 2px 0;
 	border: 0;
@@ -1290,14 +1357,14 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-head.gt-img ~ td.gt-s
 }
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-body {
 	display: block;
-	order: 1;
+	order: 2;
 	padding: 2px 0 4px;
 	font-size: 1em;
 	font-weight: normal;
 	text-align: left;
 }
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-foot {
-	order: 3;
+	order: 4;
 	grid-row: 25;
 	align-self: end;
 	margin-top: 6px;
@@ -1335,6 +1402,72 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-slot-foot.g
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-head .gt-cell-label,
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-body .gt-cell-label {
 	display: none;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-has-chips tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	column-gap: 6px;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-has-chips tr > td.gt-slot-head.gt-img {
+	grid-column: 1 / -1;
+	justify-self: start;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-has-chips tr > td.gt-slot-head.gt-img img {
+	max-width: 48px;
+	height: auto;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-has-chips tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: center;
+	min-height: 48px;
+	padding-left: 56px;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-has-chips tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) > div {
+	flex: 1 1 auto;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-slot-chips,
+table.gt-ncards.gt-slots:not(.gt-as-table) tr:not(.gt-group) > td.gt-slot-chips.gt-num {
+	grid-column: span 1;
+	order: 1;
+	align-self: start;
+	justify-content: flex-start;
+	gap: 6px;
+	margin: 0 0 4px;
+	padding: 2px 10px;
+	border: 1px solid var(--contrast-3);
+	border-radius: 12px;
+	background-color: var(--base-1);
+	font-size: 0.85em;
+	text-align: left;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-chips .gt-cell-label {
+	display: inline;
+	font-weight: normal;
+	white-space: nowrap;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-slot-chips .gt-cell-value:not(.gt-marked) {
+	font-weight: bold;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	align-items: center;
+	column-gap: 6px;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td {
+	flex: 1 0 100%;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td.gt-slot-head.gt-img {
+	flex: 0 0 auto;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td.gt-slot-head.gt-img ~ td.gt-slot-head:not(.gt-img) {
+	flex: 1 1 60%;
+	min-width: 0;
+	padding-left: 0;
+}
+table.gt-ncards.gt-slots:not(.gt-as-table).gt-chips-free tr > td.gt-slot-chips {
+	flex: 0 1 auto;
 }
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-none,
 table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-empty {

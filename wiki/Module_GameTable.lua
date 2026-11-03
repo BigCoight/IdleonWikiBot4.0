@@ -560,19 +560,23 @@ local function rawText(raw)
 end
 
 -- A column's card slot: where the card look places its cell. `card = 'head'`
--- (the picture, then the name with its level box), 'body' (running text),
--- 'fields' (a labelled line each) or 'foot' (labelled, pinned to the card's
--- bottom, so the feet of a row of cards line up). A table places its cards by
+-- (the picture, then the name with its level box), 'chips' (a labelled chip
+-- each, under the name), 'body' (running text), 'fields' (a labelled line
+-- each) or 'foot' (labelled, pinned to the card's bottom, so the feet of a row
+-- of cards line up). A table places its cards by
 -- slot once any column names one (gt-slots); a column naming none then takes
 -- its role's: a picture or the name the head, running text the body, any
 -- other the fields. A table naming none keeps the card look's own placement.
-local SLOTS = { head = true, body = true, fields = true, foot = true }
+local SLOTS = { head = true, chips = true, body = true, fields = true, foot = true }
 
+-- Whether a table places its cards by slot, and whether any column is a chip.
 local function slotted(spec)
+    local any, chips = false, false
     for _, column in ipairs(spec.columns) do
-        if SLOTS[column.card] then return true end
+        if SLOTS[column.card] then any = true end
+        if column.card == 'chips' then chips = true end
     end
-    return false
+    return any, chips
 end
 
 local function slotOf(column, role, title)
@@ -713,9 +717,10 @@ end
 
 local function drawTable(frame, spec, role, title, filled, cards)
     local levels, anyLevel = spec.levels or {}, spec.anyLevel
-    local slots = cards and slotted(spec)
+    local slots, chips = false, false
+    if cards then slots, chips = slotted(spec) end
     local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') ..
-        (slots and ' gt-slots' or '') ..
+        (slots and ' gt-slots' or '') .. (chips and ' gt-has-chips' or '') ..
         (spec.subjectClasses and (' ' .. spec.subjectClasses) or '') ..
         (anyLevel and ' gtc-container' or '') .. '"' ..
         (spec.style and (' style="' .. spec.style .. '"') or '') .. (spec.attrs and (' ' .. spec.attrs) or '') }
