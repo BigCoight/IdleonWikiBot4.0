@@ -94,6 +94,8 @@ class TournamentDay(Model):
     eos: float | None = None
     #: ``tgt_req``, as the server holds it.
     req: list[int] = []
+    #: ``GemPM_x``: what the Pet Mart's free gems are multiplied by that day.
+    gem_pm: float | None = None
     t: int | None = None
     p: list[str] = []
 

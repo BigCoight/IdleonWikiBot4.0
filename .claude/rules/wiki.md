@@ -15,6 +15,7 @@ paths:
 
 - No wiki write, purge or upload without the maintainer's go for that change, shown with its diff first.
 - Edits are built on the live page and revision-guarded; other editors fix modules live.
+- Every table a module or template draws goes through `Module:GameTable` (`T.draw`, `T.subject`); neither writes `{|` wikitext or `mw.html.create('table')` itself. `tests/test_wiki_tables_use_gametable.py` fails one, and its exception list only shrinks.
 - Amounts go through `{{Numdisplay}}`, probabilities through `{{Chancedisplay}}`; no render may show `<BAD NUMBER>` or `1 in INF`.
 - Pictures: link the wiki's existing file; upload only what is missing, under the wiki's naming.
 - Nothing on the wiki names a task, a decision or an assistant.

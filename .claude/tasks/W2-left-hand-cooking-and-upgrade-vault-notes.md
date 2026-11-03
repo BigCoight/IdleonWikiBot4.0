@@ -20,6 +20,10 @@ Issue #9, the comment "Left Hand of Learning does not raise Cooking EXP (1.25)" 
    Each read from the code where the bonus flow allows (who reads `VaultUpgBonus(n)` and how), through `core/wiki/effect_notes.py`; a finding the flow cannot yet derive is stated as a rules fact with its check, not a string.
 3. Sandbox pass and a red/green change list for the Upgrade Vault page and the Cooking/talent lists, then the maintainer's go; tick the items on issue #9 after the send.
 
+## Added 2026-11-03: Royal Armory's State-Wide Propoganda (the maintainer, from Eleven)
+
+Upgrade 77 (shelf 60, "Boost EXP/hr of your chosen Rank Type") does nothing on 1.25. No code calls `RoyalG("ArmoryUpgBonus", 77)`. The rank EXP base (`RoyalG("BarExpRate_Base")`) applies the chosen-type boost (`t == RoyalG[3][7]`) through `Spelunk("ShopUpgBonus", 77)`, the Spelunking shop's list, which holds 68 upgrades (0-67), so it reads 0. Same rule as vault upgrade 19: the bonus is judged by where the code reads it. A generated note on the Royal Armory row says the game's code never applies it. The rule notices the misrouted read rather than naming 77, and stops firing on a build that fixes it.
+
 ## Acceptance
 
 Cooking EXP absent from Left Hand of Learning's lists on 1.25, present again on any build whose list reaches slot 9; the five vault notes generated and shown; nothing typed without its check. **CHECK, DON'T RECALL.**

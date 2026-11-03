@@ -33,6 +33,9 @@
  "test_build_1_23_rules": [
   "1.23"
  ],
+ "test_cape_vine": [
+  "1.25"
+ ],
  "test_caverns_tables": [
   "1.22",
   "1.23"
@@ -208,6 +211,9 @@
  "test_pet_mart": [
   "1.22"
  ],
+ "test_pet_mart_gems": [
+  "1.25"
+ ],
  "test_posty_notes": [
   "1.22"
  ],
@@ -257,6 +263,9 @@
  ],
  "test_starting_star_signs": [
   "1.22"
+ ],
+ "test_subject_cape_vine": [
+  "1.25"
  ],
  "test_summoning_stones": [
   "1.22"
