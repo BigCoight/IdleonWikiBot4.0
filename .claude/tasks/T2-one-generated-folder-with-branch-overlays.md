@@ -60,6 +60,12 @@ W121 re-derived all 228 builds into its own worktree (44 GB), while main's cache
   Target: a cached build at about 6 MB, all 228 in about 1.5 GB instead of 44 GB. Apply the same to main's `generated/sections` and `exported` where only the bot reads them. Keep `exported/latest`, tracked and readable, as plain JSON.
 - The `.building-*` leftovers of interrupted runs (four in main's cache today) are removed by the rule that names them, never by a directory sweep.
 
+## Order, and nothing re-derived
+
+- **Part A, now:** the one shared folder read in place, branch overlays, TypeScript for the newest build only, the search index built when needed, and compressed `sections`/`exported` on main.
+- **Part B, after W121 merges:** compressed cache entries kept once. W121 is rewriting the re-derived cache's stamp (a fingerprint per stage instead of one code digest) in `core/store/`. Part B builds on W121's stamp, never beside it. Until W121 is on main, Part B is the only piece of this task that waits.
+- **Nothing is re-extracted or re-derived.** Existing entries and folders are converted where they stand: their JSON gzipped, `ts/` and `find.sqlite` removed, and the stamp carried over unchanged, since the content is the same. A converted entry is checked against its source before the original is removed. The 228 builds W121 re-derived (in `wt-W121`, moving to main after W121 merges) are converted, not rebuilt.
+
 ## Acceptance
 
 - A fresh worktree runs the pages and tests without building a `generated/` of its own.
