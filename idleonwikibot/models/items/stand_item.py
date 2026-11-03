@@ -7,8 +7,10 @@ from idleonwikibot.models._core.types import Count, ItemId, Numeric
 
 
 class StandBonus(Model):
-    """One of an item's bonus slots on a stand: its value and the words after it (``% Drop Rate``)."""
+    """One of an item's bonus slots on a stand: the item's slot text, which the stand's total and the
+    misc bonuses key it by, the words after the value (``% Drop Rate``), and the value."""
 
+    bonus: str
     value: Numeric
     words: str
 

@@ -28,6 +28,11 @@ class CapeVineRules(Model):
     bundle: str
     #: The stats each deposited cape gives, as the item names them.
     stats: list[str]
+    #: The total the vine's bonuses add into, as the code names it.
+    total: str
+    #: The total each deposited cape's stat is set from: the vine's own ``total`` where the capes'
+    #: stats add up, another where each cape's stat replaces the last one's.
+    stat_start: str
     #: The class level the next golden vine asks: ``level_base + level_step * bought``.
     level_base: int
     level_step: int
@@ -37,3 +42,8 @@ class CapeVineRules(Model):
     kind: str
     #: The craft level that marks an item the vine never takes.
     uncraftable: int
+
+    @property
+    def stats_add_up(self) -> bool:
+        """Whether every deposited cape's stats count, not only the last one's."""
+        return self.stat_start == self.total

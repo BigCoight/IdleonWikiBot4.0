@@ -69,9 +69,9 @@ class StandItemRepo(Repository[StandItem]):
 
 def _item(name: str, equip: EquipBlock, *, auto: bool) -> StandItem:
     first, second = equip.uq1_text != NO_BONUS, equip.uq2_text != NO_BONUS
-    slots = [StandBonus(value=equip.uq1_value, words=bonus_words(equip.uq1_text))] if first else []
+    slots = [StandBonus(bonus=equip.uq1_text, value=equip.uq1_value, words=bonus_words(equip.uq1_text))] if first else []
     if second:
-        slots.append(StandBonus(value=equip.uq2_value, words=bonus_words(equip.uq2_text)))
+        slots.append(StandBonus(bonus=equip.uq2_text, value=equip.uq2_value, words=bonus_words(equip.uq2_text)))
     return StandItem(
         item=ItemId(name),
         weapon_power=equip.weapon_power, strength=equip.strength, agility=equip.agility,

@@ -76,6 +76,10 @@ SCENE = "engine.getCurrentSceneName()"
 TUTORIAL = "Tutorial"
 
 
+#: What the rule runner puts before a server variable's name (``server.Dungeon_CredMulti``).
+SERVER = "server."
+
+
 def build_profile(after_load: float | None, scenes: Sequence[str]) -> dict[str, GameValue]:
     """The fresh-account values a build holds: ``DoOnceREAL`` once a load has run every one-time
     update (the ``one_time_updates`` fact), and the build's first scene outside the tutorial."""
@@ -112,6 +116,9 @@ class Build:
     profile: Mapping[str, GameValue] = field(default_factory=dict)
     #: The seeded generator's constants (the ``seeded_random`` fact); None refuses a seeded draw.
     rng: RandConstants | None = None
+    #: The server's variables by name, as the server pass recorded them for this build
+    #: (``getServerVarLoad``); a name it did not record refuses the rule.
+    server: Mapping[str, GameValue] = field(default_factory=dict)
 
 
 @dataclass(frozen=True, slots=True)
@@ -306,6 +313,11 @@ class EnvironmentRunner(RuleRunner):
     def _engine(self, node: Node) -> GameValue:
         """The engine's own state a call reads, from the profile; None for a call the evaluator runs."""
         name = term_name(node)
+        if name is not None and name.startswith(SERVER):
+            held = self.environment.build.server
+            if name.removeprefix(SERVER) not in held:
+                raise RuleRefused(f"`{name}` is a server variable the build's server pass did not record")
+            return _held(held[name.removeprefix(SERVER)])
         if name is None or not name.startswith("engine."):
             return None
         found, value = self.environment.profile(name)
