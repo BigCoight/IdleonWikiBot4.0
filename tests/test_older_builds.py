@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from idleonwikibot.core.export.find_index import INDEX_FILE
+from idleonwikibot.core.store import older_builds
 from idleonwikibot.core.store.rederived_cache import STAMP
-from idleonwikibot.core.tools import older_builds
 
 
 def _export(folder: Path) -> None:

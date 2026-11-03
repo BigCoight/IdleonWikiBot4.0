@@ -29,7 +29,6 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot import paths
 from idleonwikibot.core.coverage.not_yet_read import NotYetRead
 from idleonwikibot.core.diff.assets import AssetDiff
 from idleonwikibot.core.diff.data import ExportDiff
@@ -37,6 +36,7 @@ from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.extract.facts import FACTS_SECTION, RETIRED
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.models._core.manifest import ManifestSections
 from idleonwikibot.repos._core.version import Version
@@ -130,8 +130,8 @@ def build_report(
     report.retired_facts = {name: why for name, why in report.refused_facts.items() if why.startswith(RETIRED)}
     for name in report.retired_facts:
         del report.refused_facts[name]
-    current = _problems(paths.reading(exported_root / label))
-    held = _problems(paths.reading(exported_root / lists.previous)) if lists.previous else None
+    current = _problems(exported_root / label)
+    held = _problems(exported_root / lists.previous) if lists.previous else None
     report.problems_compared = held is not None
     for name, messages in (current or {}).items():
         before = set((held or {}).get(name, []))
@@ -154,7 +154,7 @@ def build_report(
     }
     report.compared = list(lists.compared)
     if lists.previous:
-        report.changed_facts = changed_facts(paths.reading(sections_root / lists.previous), paths.reading(sections_root / label))
+        report.changed_facts = changed_facts(sections_root / lists.previous, sections_root / label)
     if changelog is not None:
         report.changes = [
             Change(one.title, summarise(one.result) if one.made else "not made", one.needs_attention)
@@ -188,9 +188,9 @@ def changed_facts(before: Path, after: Path) -> list[str]:
 
 def _facts(directory: Path) -> dict[str, Any]:
     path = directory / f"{FACTS_SECTION}.json"
-    if not path.is_file():
+    if not generated_files.exists(path):
         return {}
-    found: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    found: dict[str, Any] = json.loads(generated_files.read_bytes(path))
     return found
 
 
@@ -230,12 +230,12 @@ def load_report(label: str, exported_root: Path) -> UpdateReport:
     Raises:
         FileNotFoundError: If ``update`` never wrote one for that build.
     """
-    path = paths.reading(exported_root / label / REPORT_FILE)
-    if not path.is_file():
+    path = exported_root / label / REPORT_FILE
+    if not generated_files.exists(path):
         raise FileNotFoundError(
             f"No update report for {label}: `update` writes one when it captures a build."
         )
-    return UpdateReport.from_json(json.loads(path.read_text(encoding="utf-8")))
+    return UpdateReport.from_json(json.loads(generated_files.read_bytes(path)))
 
 
 def problems_at(directory: Path) -> dict[str, list[str]] | None:
@@ -244,8 +244,8 @@ def problems_at(directory: Path) -> dict[str, list[str]] | None:
 
 
 def _problems(directory: Path) -> dict[str, list[str]] | None:
-    path = paths.reading(directory / PROBLEMS)
-    if not path.is_file():
+    path = directory / PROBLEMS
+    if not generated_files.exists(path):
         return None
-    found: dict[str, list[str]] = json.loads(path.read_text(encoding="utf-8"))
+    found: dict[str, list[str]] = json.loads(generated_files.read_bytes(path))
     return found

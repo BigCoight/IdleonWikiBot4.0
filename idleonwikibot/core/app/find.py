@@ -39,6 +39,7 @@ from idleonwikibot.core.export.find_index import (
     build_index,
     normal,
 )
+from idleonwikibot.core.store import generated_files
 
 #: Hits listed per group; the group says how many there are.
 PER_GROUP = 25
@@ -201,7 +202,7 @@ def search(directory: Path, label: str, query: str) -> Result:
         FileNotFoundError: If the build has no index; the message names the
             command that writes it.
     """
-    index = paths.reading(directory / INDEX_FILE)
+    index = generated_files.place(directory / INDEX_FILE)
     if not index.is_file():
         raise FileNotFoundError(
             f"No search index for {label} at {index}. "
@@ -255,10 +256,10 @@ def index_for(label: str, exported_root: Path, sections_root: Path, scratch: Pat
     Raises:
         FileNotFoundError: If the build was not exported.
     """
-    kept = paths.reading(exported_root / label / INDEX_FILE)
+    kept = generated_files.place(exported_root / label / INDEX_FILE)
     if kept.is_file():
         return kept.parent
-    exported = paths.reading(exported_root / label)
+    exported = generated_files.place(exported_root / label)
     if not (exported / "repo").is_dir():
         raise FileNotFoundError(f"{label} has no export to search: `python -m idleonwikibot export --version {label}`.")
     folder = scratch / label
@@ -270,13 +271,13 @@ def index_for(label: str, exported_root: Path, sections_root: Path, scratch: Pat
         if other.is_dir() and not any(other.iterdir()):
             other.rmdir()
     folder.mkdir(parents=True, exist_ok=True)
-    build_index(label, paths.reading(sections_root / label), exported, index)
+    build_index(label, sections_root / label, exported_root / label, index)
     return folder
 
 
 @cache
 def _repository(path: Path, stamp: float) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(generated_files.read_bytes(path))
 
 
 def row_of(directory: Path, repo: str, key: str) -> dict[str, Any]:
@@ -286,8 +287,11 @@ def row_of(directory: Path, repo: str, key: str) -> dict[str, Any]:
         KeyError: If the repository has no such row.
         FileNotFoundError: If the build did not export that repository.
     """
-    path = paths.reading(directory / "repo" / f"{repo}.json")
-    data = _repository(path, path.stat().st_mtime)
+    path = directory / "repo" / f"{repo}.json"
+    found = generated_files.located(path)
+    if found is None:
+        raise FileNotFoundError(path)
+    data = _repository(path, found.stat().st_mtime)
     row = data[key] if isinstance(data, dict) else data[int(key)]
     return dict(_flatten(row, ()))
 

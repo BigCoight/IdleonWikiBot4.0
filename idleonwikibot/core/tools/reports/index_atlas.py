@@ -30,6 +30,7 @@ from idleonwikibot.core.extract.locate import Definition, find_definitions, pars
 from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.core.save.evidence import Corpus, load_corpus
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.overrides import CONFIRMED, path_of, shared_index_names
@@ -219,8 +220,7 @@ def ragged_sections(version: str, sections: set[str]) -> set[str]:
     """
     ragged = set()
     for name in sections:
-        path = paths.reading(paths.SECTIONS_ROOT / version / f"{name}.json")
-        rows = json.loads(path.read_text(encoding="utf-8"))
+        rows = json.loads(generated_files.read_bytes(paths.SECTIONS_ROOT / version / f"{name}.json"))
         if not (isinstance(rows, list) and rows):
             continue
         if all(isinstance(r, list) for r in rows) and len({len(r) for r in rows}) > 1:
@@ -498,7 +498,7 @@ def main() -> None:
 
     data = args.bundle.read_bytes() if args.bundle else load_bundle().data
     version = Version(args.version)
-    sections = {p.stem for p in paths.reading(paths.SECTIONS_ROOT / args.version).glob("*.json")}
+    sections = {p.stem for p in generated_files.json_files(paths.SECTIONS_ROOT / args.version)}
     entries = build(data, sections)
 
     wanted = used_indexes(args.source, ragged_sections(args.version, sections))

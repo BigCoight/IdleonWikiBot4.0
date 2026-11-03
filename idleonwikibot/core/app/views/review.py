@@ -12,6 +12,7 @@ from idleonwikibot.core.app.views.common import (
     resolve_label,
 )
 from idleonwikibot.core.naming.verdicts import BAND_MEANING
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
@@ -97,8 +98,7 @@ def _sections_for(label: str) -> set[str]:
     subjects have nothing to say without extracted sections, and the other five
     still do. The page says how many subjects it is showing.
     """
-    directory = paths.reading(paths.SECTIONS_ROOT / label)
-    return {path.stem for path in directory.glob("*.json")} if directory.is_dir() else set()
+    return {path.stem for path in generated_files.json_files(paths.SECTIONS_ROOT / label)}
 
 
 def review_table(archive: Archive, label: str | None) -> Any:

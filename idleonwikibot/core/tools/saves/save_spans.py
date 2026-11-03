@@ -54,6 +54,7 @@ from idleonwikibot.core.extract.writes import (
 )
 from idleonwikibot.core.naming.collect import spelled_slots
 from idleonwikibot.core.save.evidence import Corpus, load_corpus, shape_of
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.repos._core.declared_sections import value_of
@@ -439,7 +440,7 @@ def _sections_for(sha256: str) -> str:
         if entry.sha256 != sha256:
             continue
         for name in (entry.label, entry.directory):
-            if paths.reading(paths.SECTIONS_ROOT / name).is_dir():
+            if generated_files.place(paths.SECTIONS_ROOT / name).is_dir():
                 return name
     raise SystemExit(
         f"No extracted sections for bundle {sha256[:12]}. Run "

@@ -27,7 +27,7 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store.fingerprint import (
     code_digest,
-    digest_file,
+    digest_bytes,
     digest_json,
     digest_text,
 )
@@ -98,7 +98,7 @@ class ExportCache:
         """
         version = self.version
         sections = [
-            f"{one}={digest_file(version.file(f'{one}.json'))}"
+            f"{one}={digest_bytes(version.file_bytes(f'{one}.json'))}"
             for one in reads.get("sections", [])
             if one != FACTS_SECTION
         ]

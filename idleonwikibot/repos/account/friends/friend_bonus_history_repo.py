@@ -5,9 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import ClassVar
 
-from idleonwikibot import paths
 from idleonwikibot.core.extract.facts import FACTS_SECTION
-from idleonwikibot.core.store import history
+from idleonwikibot.core.store import generated_files, history
 from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES
 from idleonwikibot.models.account.friends.friend_bonus_era import FriendBonusEra
 from idleonwikibot.paths import EXPORTED_ROOT
@@ -33,7 +32,7 @@ class FriendBonusHistoryRepo(Repository[FriendBonusEra]):
 
     def build(self) -> None:
         own = self.version.fact_records().get(FRIEND_BONUSES.name)
-        root = self.history_root or paths.reading(history.folder(EXPORTED_ROOT))
+        root = self.history_root or generated_files.place(history.folder(EXPORTED_ROOT))
         for first, last, day, record in runs(stored(self, history.FRIEND_BONUSES_FILE, root, own)):
             if record is None:
                 continue

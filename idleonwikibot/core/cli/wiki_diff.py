@@ -12,7 +12,6 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
-from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -20,6 +19,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import settle
@@ -81,7 +81,7 @@ def run_wiki_diff(args: argparse.Namespace) -> int:
     except (MissingArtefact, NotExtracted) as error:
         return fail(error)
 
-    ours_root = paths.reading(folder_of(args.exported_root / resolved.label, Tree.REPO))
+    ours_root = generated_files.place(folder_of(args.exported_root / resolved.label, Tree.REPO))
     if not ours_root.is_dir():
         return fail(f"nothing written at {ours_root}; run `wiki` first")
 

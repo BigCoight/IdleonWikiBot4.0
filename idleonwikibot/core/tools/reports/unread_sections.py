@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.repos._core.version import Version
 
 #: How many of a row's values to show. Enough to tell a description table from a
@@ -103,7 +104,7 @@ def extracted_sections(version: str | Version) -> set[str]:
     """
     directory = (version if isinstance(version, Version) else Version(version)).directory
     return {
-        path.stem for path in directory.glob("*.json") if not path.stem.startswith("_")
+        path.stem for path in generated_files.json_files(directory) if not path.stem.startswith("_")
     }
 
 
@@ -133,9 +134,7 @@ def gather(version: str, fork: Path | None) -> list[Unread]:
     read = sections_read(version)
     found = []
     for name in sorted(extracted_sections(version) - read):
-        data = json.loads(
-            paths.reading(paths.SECTIONS_ROOT / version / f"{name}.json").read_text(encoding="utf-8")
-        )
+        data = json.loads(generated_files.read_bytes(paths.SECTIONS_ROOT / version / f"{name}.json"))
         entry = Unread(
             name=name,
             rows=len(data) if isinstance(data, (list, dict)) else 1,

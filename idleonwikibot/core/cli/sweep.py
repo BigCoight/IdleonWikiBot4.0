@@ -24,7 +24,6 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
-from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -42,6 +41,7 @@ from idleonwikibot.core.extract.source import (
 )
 from idleonwikibot.core.logic.markdown import write_all
 from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.capture import GameInputs, capture
 from idleonwikibot.core.store.recover import (
@@ -421,11 +421,11 @@ def _stated(sections_root: Path, version: str) -> str | None:
     Read off `RANDOlist` in `sections/`, which is where it has just been
     written and the only place it exists before a capture is taken.
     """
-    path = paths.reading(sections_root / version / f"{SECTION}.json")
-    if not path.is_file():
+    path = sections_root / version / f"{SECTION}.json"
+    if not generated_files.exists(path):
         return None
     try:
-        return stated_version(json.loads(path.read_text(encoding="utf-8")))
+        return stated_version(json.loads(generated_files.read_bytes(path)))
     except (OSError, ValueError):
         return None
 
@@ -614,10 +614,10 @@ def _builds_in(root: Path) -> dict[str, str]:
         if directory.name in KEPT:
             continue
         manifest = directory / "_manifest.json"
-        if not manifest.is_file():
+        if not generated_files.exists(manifest):
             continue
         try:
-            sha = json.loads(manifest.read_text(encoding="utf-8")).get("sha256")
+            sha = json.loads(generated_files.read_bytes(manifest)).get("sha256")
         except (OSError, ValueError):
             continue
         if sha:

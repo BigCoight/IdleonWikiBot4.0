@@ -13,7 +13,6 @@ import argparse
 from difflib import unified_diff
 from pathlib import Path
 
-from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -29,6 +28,7 @@ from idleonwikibot.core.cli.resolve import (
     resolve,
     sections_for,
 )
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.report import AT_THE_TIME
@@ -249,7 +249,7 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
     except (MissingArtefact, NotExtracted) as error:
         return fail(error)
 
-    root = paths.reading(root_of(args.exported_root / resolved.label))
+    root = generated_files.place(root_of(args.exported_root / resolved.label))
     tree_root = root / tree.value
     refused = _refused(tree, tree_root, resolved.label)
     if refused:

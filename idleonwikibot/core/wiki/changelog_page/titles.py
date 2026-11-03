@@ -7,7 +7,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.client import Wiki
 
@@ -132,11 +132,11 @@ def builds(
     """
     found = []
     for label in order:
-        root = paths.reading(exported_root / label / "wikitext" / "changes")
+        root = generated_files.place(exported_root / label / "wikitext" / "changes")
         path = root / DATA_FILE
-        if not path.is_file():
+        if not generated_files.exists(path):
             continue
-        page = json.loads(path.read_text(encoding="utf-8"))
+        page = json.loads(generated_files.read_bytes(path))
         counts = {"tables": 0, "new": 0, "changed": 0, "removed": 0}
         _counted(page.get("areas", []), counts)
         one = {"build": changes.wiki_label(label), "old": page.get("old", ""), **counts}

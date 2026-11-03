@@ -17,7 +17,6 @@ import io
 
 from PIL import Image
 
-from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -25,6 +24,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import add_version, resolve
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import lab_board, world_maps
@@ -53,7 +53,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
         source = Source.for_version(Version(resolved.label, args.sections_root))
-        images = ImageIndex(paths.reading(args.exported_root / resolved.label / "images"))
+        images = ImageIndex(generated_files.place(args.exported_root / resolved.label / "images"))
         layout = source.repo(LaboratoryRules).only(LabBoardFacts)
         if layout is None:
             return fail("the build has no lab_board code fact: run extract --facts-only first")

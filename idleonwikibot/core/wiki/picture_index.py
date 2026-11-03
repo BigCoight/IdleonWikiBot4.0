@@ -31,7 +31,7 @@ from functools import cache, cached_property
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki.row_patterns import blanks, cased, filled
 from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
@@ -343,10 +343,10 @@ class PictureIndex:
 
 @cache
 def _loaded(label: str, exported_root: Path) -> PictureIndex:
-    path = paths.reading(exported_root / label / INDEX)
-    if not path.is_file():
+    path = exported_root / label / INDEX
+    if not generated_files.exists(path):
         raise MissingIndex(label, path)
-    raw = json.loads(path.read_text(encoding="utf-8"))
+    raw = json.loads(generated_files.read_bytes(path))
     return PictureIndex(raw["rows"], tuple(raw.get("problems", ())), frozenset(raw.get("files", ())))
 
 

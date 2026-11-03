@@ -5,13 +5,13 @@ from __future__ import annotations
 from http import HTTPStatus
 from pathlib import Path
 
-from idleonwikibot import paths
 from idleonwikibot.core.app import catalogue, commands, find, render
 from idleonwikibot.core.app.render import html as _html
 from idleonwikibot.core.app.render import json_bytes as _json
 from idleonwikibot.core.app.views.common import picker_versions
 from idleonwikibot.core.app.views.versions import version_choices
 from idleonwikibot.core.app.work_routes import WorkRoutes
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 
 
@@ -24,7 +24,7 @@ class FindRoutes(WorkRoutes):
         offered = [
             entry.label
             for entry in picker_versions(archive)
-            if paths.reading(exported / entry.label / "repo").is_dir()
+            if generated_files.place(exported / entry.label / "repo").is_dir()
         ]
         if version:
             archive.by_label(version)

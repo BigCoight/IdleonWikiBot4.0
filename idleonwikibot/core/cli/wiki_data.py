@@ -32,6 +32,7 @@ from pathlib import Path
 from idleonwikibot import paths
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, sections_for
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import data_pages, glyphs, reads_map
@@ -98,10 +99,10 @@ def _exported(args: argparse.Namespace) -> Path:
 
 
 def _section_moved(sections: Path, label: str, previous: str, name: str) -> bool:
-    now, then = paths.reading(sections / label / f"{name}.json"), paths.reading(sections / previous / f"{name}.json")
-    if now.is_file() != then.is_file():
+    now, then = sections / label / f"{name}.json", sections / previous / f"{name}.json"
+    if generated_files.exists(now) != generated_files.exists(then):
         return True
-    return now.is_file() and now.read_bytes() != then.read_bytes()
+    return generated_files.exists(now) and generated_files.read_bytes(now) != generated_files.read_bytes(then)
 
 
 def changed_between(args: argparse.Namespace, label: str, direct_sections: set[str]) -> reads_map.Changed:
@@ -127,7 +128,7 @@ def changed_between(args: argparse.Namespace, label: str, direct_sections: set[s
 def recorded_reads(args: argparse.Namespace, label: str) -> reads_map.ReadsMap | None:
     """The reads recorded beside this build's pages, else beside the newest build that has them."""
     root = _exported(args)
-    folders = [paths.reading(root / label / FOLDER)] + [one / FOLDER for one in reversed(paths.listing(root)) if one.name != label]
+    folders = [generated_files.place(root / label / FOLDER)] + [one / FOLDER for one in reversed(paths.listing(root)) if one.name != label]
     for folder in folders:
         found = reads_map.load(folder)
         if found is not None:

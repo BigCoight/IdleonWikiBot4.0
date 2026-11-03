@@ -7,7 +7,6 @@ from dataclasses import asdict
 from http import HTTPStatus
 from typing import Any
 
-from idleonwikibot import paths
 from idleonwikibot.core.app import handlers_view, preparing
 from idleonwikibot.core.app.render import html as _html
 from idleonwikibot.core.app.render import json_bytes as _json
@@ -20,6 +19,7 @@ from idleonwikibot.core.app.views.rules import (
     rule_browser_context,
 )
 from idleonwikibot.core.app.work_routes import WorkRoutes
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import Artefact
 
@@ -108,10 +108,9 @@ class BrowseRoutes(WorkRoutes):
         asked = self.server.sections_root / label / f"{section}.json"
         if not asked.resolve().is_relative_to(self.server.sections_root.resolve()):
             return None
-        path = paths.reading(asked)
-        if not path.is_file():
+        if not generated_files.exists(asked):
             return None
-        content = json.loads(path.read_text(encoding="utf-8"))
+        content = json.loads(generated_files.read_bytes(asked))
         if isinstance(content, list) and content and all(isinstance(row, list) for row in content):
             width = max(len(row) for row in content)
             if width > len(content) and width > RAW_WIDE:

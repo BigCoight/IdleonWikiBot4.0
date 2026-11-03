@@ -44,6 +44,7 @@ from typing import Any
 
 from idleonwikibot import paths
 from idleonwikibot.core.diff import pictures
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.tools.scenes.map_picture.loading import draw_maps
@@ -108,10 +109,10 @@ def maps_of(version: str) -> dict[str, dict[str, Any]]:
             than coming back empty -- an absent build and a build with no maps
             are different answers and only one of them is interesting.
     """
-    path = paths.reading(paths.SECTIONS_ROOT / version / SECTION)
-    if not path.is_file():
+    path = paths.SECTIONS_ROOT / version / SECTION
+    if not generated_files.exists(path):
         raise FileNotFoundError(f"{version} has no {SECTION}; extract it first.")
-    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload = json.loads(generated_files.read_bytes(path))
     return {str(one["name"]): one for one in payload.get("maps") or []}
 
 

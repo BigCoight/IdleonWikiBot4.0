@@ -51,10 +51,10 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot import paths
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import MANIFEST, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, load_bundle
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.release import format_version
@@ -297,10 +297,10 @@ def _outdated(directory: Path) -> str | None:
     where assuming this way costs one extraction.
     """
     manifest = directory / MANIFEST
-    if not manifest.is_file():
+    if not generated_files.exists(manifest):
         return "records no format version, so nothing here can say what shape it is"
     try:
-        found = json.loads(manifest.read_text(encoding="utf-8"))
+        found = json.loads(generated_files.read_bytes(manifest))
     except (OSError, json.JSONDecodeError):
         return "has a manifest that cannot be read"
     was, now = found.get("format_version"), format_version()
@@ -361,7 +361,7 @@ def sections_for(
     if found is not None:
         archive = _held_in(found, archive)
     directory = sections_root / resolution.label
-    held = paths.reading(directory)
+    held = generated_files.place(directory)
     if held.is_dir():
         if (stale := _outdated(held)) is None:
             return held, resolution

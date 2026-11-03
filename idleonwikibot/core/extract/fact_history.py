@@ -36,10 +36,10 @@ from typing import Any
 
 from pydantic import BaseModel
 
-from idleonwikibot import paths
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.workers import worker_count
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.paths import GENERATED_ROOT, PACKAGE_ROOT
 
 #: Where each fact's history is written, one file per fact.
@@ -229,10 +229,10 @@ def _imported(source: str) -> set[str]:
 
 
 def load(name: str, root: Path = HISTORY_ROOT) -> History | None:
-    path = paths.reading(root / f"{name}.json")
-    if not path.is_file():
+    path = root / f"{name}.json"
+    if not generated_files.exists(path):
         return None
-    return History.from_json(json.loads(path.read_text(encoding="utf-8")))
+    return History.from_json(json.loads(generated_files.read_bytes(path)))
 
 
 def save(history: History, root: Path = HISTORY_ROOT) -> Path:

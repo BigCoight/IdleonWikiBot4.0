@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.repos._core.renamed import current_repository
 
 ROOT = paths.REPO_ROOT
@@ -348,7 +349,7 @@ def _index_hint(source: Path, repo: str, section: str, version: str) -> str | No
     """
     from idleonwikibot.core.tools.port.where_used import usages
 
-    logic = paths.reading(paths.EXPORTED_ROOT / version / "logic")
+    logic = generated_files.place(paths.EXPORTED_ROOT / version / "logic")
     if not logic.is_dir():
         return None
     matches = list((source / "repositories").rglob(f"{repo}.py"))

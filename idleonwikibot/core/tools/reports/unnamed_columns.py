@@ -45,7 +45,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import ASKED_KEY
 from idleonwikibot.repos._core.base import AnyRepository
@@ -389,10 +389,10 @@ def unnamed_columns(version: str, sections_root: Path) -> list[SectionColumns]:
     found: list[SectionColumns] = []
     for section in sorted(by_section):
         columns = sorted(by_section[section], key=lambda one: one.column)
-        path = paths.reading(sections_root / version / f"{section}.json")
+        path = sections_root / version / f"{section}.json"
         rows = (
-            _rows_of(json.loads(path.read_text(encoding="utf-8")), columns[0].row_path)
-            if path.is_file()
+            _rows_of(json.loads(generated_files.read_bytes(path)), columns[0].row_path)
+            if generated_files.exists(path)
             else None
         )
         path_of = columns[0].row_path

@@ -22,7 +22,7 @@ from collections.abc import Iterable
 from functools import cache
 from pathlib import Path
 
-from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import load, path_of
@@ -48,8 +48,8 @@ def wiki_hashes(wiki: Wiki) -> dict[str, str]:
 
 def game_hashes(version: str, root: Path = EXPORTED_ROOT) -> dict[str, str]:
     """Each internal asset path the images export wrote, to its file's SHA-1."""
-    images = paths.reading(root / version / "images")
-    index = json.loads((images / "_index.json").read_text(encoding="utf-8"))
+    images = generated_files.place(root / version / "images")
+    index = json.loads(generated_files.read_bytes(images / "_index.json"))
     return {asset: hashlib.sha1((images / written).read_bytes()).hexdigest()
             for asset, written in index["written"].items() if (images / written).is_file()}
 

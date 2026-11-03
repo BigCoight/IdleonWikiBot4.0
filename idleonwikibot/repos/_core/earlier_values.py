@@ -18,6 +18,7 @@ from pydantic import TypeAdapter
 
 from idleonwikibot import paths
 from idleonwikibot.core.diff.stored_change import load, root_of
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.versions import build_position
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.earlier_value import EarlierValue, StoredValue
@@ -41,7 +42,7 @@ def earlier_values[M: Model](version: Version, repository: type[Repository[M]], 
     """By ``repository``'s row key, ``field``'s earlier values from each of ``rotations`` the build
     ``version`` has reached, in release order."""
     here = build_position(version.version)
-    root = paths.reading(root_of(paths.EXPORTED_ROOT))
+    root = generated_files.place(root_of(paths.EXPORTED_ROOT))
     declared = repository.model_class().model_fields[field]
     typed: TypeAdapter[StoredValue] = TypeAdapter(Annotated[(declared.annotation, *declared.metadata)] if declared.metadata else declared.annotation)
     found: dict[str, list[EarlierValue]] = {}

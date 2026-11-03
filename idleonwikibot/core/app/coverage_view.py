@@ -15,9 +15,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from idleonwikibot import paths
 from idleonwikibot.core.app.views.common import picker_versions
 from idleonwikibot.core.coverage.not_yet_read import NOT_YET_READ_FILE, NotYetRead, load
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.update_report import REPORT_FILE, UpdateReport, load_report
@@ -41,7 +41,7 @@ def offered(archive: Archive, exported_root: Path, filename: str) -> list[Versio
     return [
         entry
         for entry in picker_versions(archive)
-        if paths.reading(exported_root / entry.label / filename).is_file()
+        if generated_files.exists(exported_root / entry.label / filename)
     ]
 
 

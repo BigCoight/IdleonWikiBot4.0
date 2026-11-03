@@ -34,14 +34,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot import paths
 from idleonwikibot.core.diff.data import load_keyed
 from idleonwikibot.core.export.json_export import compact
 from idleonwikibot.core.extract.manifest import read_manifest
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import ASSETS_SECTION
 from idleonwikibot.core.logic.rules import RULES_FILE
-from idleonwikibot.core.store import history
+from idleonwikibot.core.store import generated_files, history
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.blobs import digest_of
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
@@ -147,13 +146,13 @@ def identify(version: str, sections_root: Path, label: str) -> tuple[str, str | 
             would look right and match the wrong build the first time a version
             was rebuilt.
     """
-    path = paths.reading(sections_root / version / "_manifest.json")
-    if not path.is_file():
+    path = sections_root / version / "_manifest.json"
+    if not generated_files.exists(path):
         raise CaptureError(
             f"Nothing to capture for {version}: no manifest at {path}.\n"
             f"Extract it first:\n    python -m idleonwikibot extract --version {version}"
         )
-    manifest: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    manifest: dict[str, Any] = json.loads(generated_files.read_bytes(path))
     sha256 = manifest.get("sha256")
     if not sha256:
         source = manifest.get("source", "<the bundle>")
@@ -192,10 +191,10 @@ def check_stated_version(
     Raises:
         CaptureError: If the build states a version the label contradicts.
     """
-    path = paths.reading(sections_root / version / f"{SECTION}.json")
-    if not path.is_file():
+    path = sections_root / version / f"{SECTION}.json"
+    if not generated_files.exists(path):
         return None
-    stated = stated_version(json.loads(path.read_text(encoding="utf-8")))
+    stated = stated_version(json.loads(generated_files.read_bytes(path)))
     # An unlabelled capture has nothing to contradict. The stated version is
     # still read and reported, because for a build stored by hash it is the
     # evidence that decides what to relabel it to.
@@ -258,7 +257,7 @@ def capture(
     """
     sha256, build_id = identify(version, sections_root, label or version)
     stated = check_stated_version(version, sections_root, label)
-    roots = {"sections": paths.reading(sections_root / version), "exported": paths.reading(exported_root / version)}
+    roots = {"sections": generated_files.place(sections_root / version), "exported": generated_files.place(exported_root / version)}
 
     # A re-capture keeps whatever directory it already had. A few early captures
     # sit under their label rather than their hash; moving them would be renaming

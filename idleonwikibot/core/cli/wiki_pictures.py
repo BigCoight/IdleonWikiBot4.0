@@ -12,7 +12,6 @@ import argparse
 from collections import Counter
 from typing import Any
 
-from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -22,6 +21,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import picture_index, shared_names
@@ -62,7 +62,7 @@ def rows_of(source: Source, problems: list[str]) -> dict[str, dict[str, dict[str
 def run(args: argparse.Namespace) -> int:
     try:
         _directory, resolved = sections_for(Archive(args.archive_root), args.version, args.sections_root)
-        game = picture_index.game_hashes(paths.reading(args.exported_root / resolved.label / "images"))
+        game = picture_index.game_hashes(generated_files.place(args.exported_root / resolved.label / "images"))
         wiki = WikiFiles.from_wiki(Wiki(api_for(args.api)))
     except (MissingArtefact, NotExtracted, FileNotFoundError, WikiError) as error:
         return fail(error)

@@ -21,6 +21,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files
 
 ROOT = paths.REPO_ROOT
 
@@ -78,7 +79,7 @@ def main() -> None:
     parser.add_argument("--logic-dir", type=Path)
     args = parser.parse_args()
 
-    logic_dir = paths.reading(args.logic_dir or paths.EXPORTED_ROOT / args.version / "logic")
+    logic_dir = generated_files.place(args.logic_dir or paths.EXPORTED_ROOT / args.version / "logic")
     if not logic_dir.is_dir():
         raise SystemExit(
             f"No deciphered logic at {logic_dir}. Run:\n"

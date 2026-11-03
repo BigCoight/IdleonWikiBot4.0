@@ -26,7 +26,6 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from idleonwikibot import paths
 from idleonwikibot.core.extract.assets_pass import (
     ASSETS_SECTION,
     DIGEST_LENGTH,
@@ -50,6 +49,7 @@ from idleonwikibot.core.extract.scene_pass import SCENES_SECTION, scene_pass
 from idleonwikibot.core.extract.sections import Extractor, safe_filename, section_pass
 from idleonwikibot.core.extract.server_pass import server_pass
 from idleonwikibot.core.extract.source import BundleSource
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.release import format_version
 from idleonwikibot.paths import SERVER_ARCHIVE_ROOT
 
@@ -176,7 +176,7 @@ def load_section(name: str, version: str, output_root: Path) -> Any:
     Raises:
         SectionNotFound: If the section is not present for that version.
     """
-    path = paths.reading(output_root / version / f"{safe_filename(name)}.json")
-    if not path.is_file():
+    path = output_root / version / f"{safe_filename(name)}.json"
+    if not generated_files.exists(path):
         raise SectionNotFound(name, version)
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(generated_files.read_bytes(path))
