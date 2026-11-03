@@ -6750,6 +6750,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/1.25/Changes/Vault-notes",
+  "revid": 107384,
+  "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:Bonuses/data.json (laid out)",
+  "revid": 107380,
+  "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/1.25/Module:Changelog/1.25/data.json (laid out)",
   "revid": 107035,
   "summary": "Sandbox pass: 1.25 changelog",
@@ -6759,6 +6771,24 @@
   "title": "User:BigCoight/sandbox/1.25/Module:Changelog/builds.json (laid out)",
   "revid": 107036,
   "summary": "Sandbox pass: 1.25 changelog",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:Talent/data.json (laid out)",
+  "revid": 107381,
+  "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:UpgradeVault",
+  "revid": 107383,
+  "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:UpgradeVault/data.json (laid out)",
+  "revid": 107382,
+  "summary": "Sandbox pass: 1.25 vault-notes",
   "how": "created by the bot"
  },
  {
