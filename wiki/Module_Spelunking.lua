@@ -349,10 +349,13 @@ function p.shop(frame)
     end
     return T.draw(frame, { name = 'shop', class = 'wikitable mw-collapsible', title = 'name',
         caption = frame.args.caption or 'Spelunking Shop Upgrades', rows = drawn, columns = {
-            { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' }, { id = 'effect', head = 'Description', role = 'long' },
+            { id = 'image', head = 'Image', card = 'head' }, { id = 'name', head = 'Name', card = 'head' },
+            { id = 'effect', head = 'Description', role = 'long', card = 'body' },
             { id = 'cost', head = "[[File:Spelunking Amber 1.png|" .. AMBER .. "|link=]] Cost{{Tooltip|Base cost. " ..
-                "A talent, a meal, bonuses from Sushi and Jelly Operator each discount what you actually pay.|*}}", role = 'plain' },
-            { id = 'max', head = 'Max Lv' }, { id = 'unlock', head = 'Upgrades To Unlock' } } })
+                "A talent, a meal, bonuses from Sushi and Jelly Operator each discount what you actually pay.|*}}", role = 'plain',
+                card = 'foot', cardLabel = 'Cost' },
+            { id = 'max', head = 'Max Lv', card = 'fields', cardLabel = 'Max level' },
+            { id = 'unlock', head = 'Upgrades To Unlock', card = 'fields' } } })
 end
 
 -- One chapter bonus's sentence with its curve written into it.
