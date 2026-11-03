@@ -19,4 +19,5 @@ def test_the_rules_join_the_unlock_map_and_the_companion(cut: Callable[[], Versi
 
 
 def test_the_page_publishes_the_capes_and_the_rules() -> None:
-    assert list(CapeVine.page_values()) == ["capes", "rules"]
+    assert list(CapeVine.tables()) == ["capes"]
+    assert list(CapeVine.page_values()) == ["rules"]

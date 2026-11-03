@@ -3258,6 +3258,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:CapeVine",
+  "revid": 107427,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CapeVine/data.json",
+  "revid": 107428,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:CardPack/doc",
   "revid": 103467,
   "summary": "What this module is, and where its help is",
@@ -6981,6 +6993,12 @@
   "title": "User:BigCoight/sandbox/Calculators",
   "revid": 103264,
   "summary": "Sandbox: how the calculators and per-level values work, with examples",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Cape Vine",
+  "revid": 107429,
+  "summary": "Sandbox draft: Cape Vine",
   "how": "created by the bot"
  },
  {

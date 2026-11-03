@@ -9,17 +9,22 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki.subject import Subject, Values
+from idleonwikibot.core.wiki.subject import Subject, Table, Values
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_4.cape_vine.cape_vine_cape_repo import CapeVineCapeRepo
 from idleonwikibot.repos.world_4.cape_vine.cape_vine_page_views import CapeVineRulesView
 
 
 class CapeVine(Subject):
-    """``Module:CapeVine/data.json``'s values, data only: ``Module:CapeVine`` draws them itself."""
+    """``Module:CapeVine/data.json``'s capes table and rules, data only: ``Module:CapeVine`` lays them out."""
 
     place = Place("Cape Vine")
     table_notes = False
 
-    capes = Values(CapeVineCapeRepo)
+    capes = Table(
+        CapeVineCapeRepo, key="item",
+        fields=("display_name", "weapon_power", "strength", "agility", "wisdom", "luck", "defence",
+                "bonus1_value", "bonus1_words", "bonus2_value", "bonus2_words", "auto_deposit"),
+        files={"picture_file": "{display_name}.png"},
+    )
     rules = Values(CapeVineRulesView)

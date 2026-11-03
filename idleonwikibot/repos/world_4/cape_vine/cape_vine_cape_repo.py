@@ -10,10 +10,7 @@ from idleonwikibot.models._core.definition import (
     bonus_words,
 )
 from idleonwikibot.models._core.plain_values import Document
-from idleonwikibot.models.world_4.cape_vine.cape_vine_cape import (
-    CapeVineBonus,
-    CapeVineCape,
-)
+from idleonwikibot.models.world_4.cape_vine.cape_vine_cape import CapeVineCape
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import keyed_rows_of
 from idleonwikibot.repos._core.names import NameSource
@@ -54,11 +51,12 @@ class CapeVineCapeRepo(Repository[CapeVineCape]):
 
 
 def _cape(name: str, equip: EquipBlock, *, auto: bool) -> CapeVineCape:
-    slots = ((equip.uq1_value, equip.uq1_text), (equip.uq2_value, equip.uq2_text))
+    first, second = equip.uq1_text != NO_BONUS, equip.uq2_text != NO_BONUS
     return CapeVineCape(
         item=name,
         weapon_power=equip.weapon_power, strength=equip.strength, agility=equip.agility,
         wisdom=equip.wisdom, luck=equip.luck, defence=equip.defence,
-        bonuses=[CapeVineBonus(value=value, words=bonus_words(text)) for value, text in slots if text != NO_BONUS],
+        bonus1_value=equip.uq1_value if first else None, bonus1_words=bonus_words(equip.uq1_text) if first else None,
+        bonus2_value=equip.uq2_value if second else None, bonus2_words=bonus_words(equip.uq2_text) if second else None,
         auto_deposit=auto,
     )

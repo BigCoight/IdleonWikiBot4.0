@@ -5,7 +5,6 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.world_4.cape_vine.cape_vine_cape import CapeVineBonus
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_4.cape_vine.cape_vine_cape_repo import (
     STATS,
@@ -29,5 +28,5 @@ def test_every_cape_is_taken_and_one_is_deposited_by_hand(cut: Callable[[], Vers
     assert [one.item for one in capes.as_list if not one.auto_deposit] == ["EquipmentCape1"]
     balloon = capes.require("EquipmentCape23")
     assert (balloon.display_name, balloon.weapon_power) == ("Lovely Balloon", 20)
-    assert balloon.bonuses == [CapeVineBonus(value=250, words="% Drop Rate")]
-    assert len(capes.require("EquipmentCape11").bonuses) == 2
+    assert (balloon.bonus1_value, balloon.bonus1_words, balloon.bonus2_value) == (250, "% Drop Rate", None)
+    assert capes.require("EquipmentCape11").bonus2_words is not None

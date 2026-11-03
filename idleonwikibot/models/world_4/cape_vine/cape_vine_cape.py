@@ -6,16 +6,12 @@ from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, Numeric
 
 
-class CapeVineBonus(Model):
-    """One of a cape's two bonus slots, as the item holds it: the vine scales ``value``."""
-
-    value: Numeric
-    #: The words after the value, as the item shows them (``% All Afk Gain``).
-    words: str
-
-
 class CapeVineCape(Model):
-    """A cape the Cape Vine takes, with what it gives there before the vine's multiplier."""
+    """A cape the Cape Vine takes, with what it gives there before the vine's multiplier.
+
+    A cape's two bonus slots are the item's own (``UQ1``, ``UQ2``): each a value and the words
+    after it, none where the slot is empty.
+    """
 
     item: str
     #: The item's name, resolved from the item table.
@@ -26,6 +22,10 @@ class CapeVineCape(Model):
     wisdom: Count
     luck: Count
     defence: Count
-    bonuses: list[CapeVineBonus]
+    bonus1_value: Numeric | None = None
+    #: The words after the first bonus's value, as the item shows them (``% All Afk Gain``).
+    bonus1_words: str | None = None
+    bonus2_value: Numeric | None = None
+    bonus2_words: str | None = None
     #: Whether the vine takes it on its own once found; otherwise it is deposited from the inventory.
     auto_deposit: bool
