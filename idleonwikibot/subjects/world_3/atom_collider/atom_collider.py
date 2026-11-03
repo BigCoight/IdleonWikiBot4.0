@@ -11,7 +11,11 @@ below a million, before the player's reductions (``AtomCollider("AtomCost")``):
 base plus each source at its most: a Compass upgrade's at its own highest
 level (`CompassUpgradeRepo`), a superbit or event-shop item's at 1, owned. The
 first ``available`` atoms are open from the start; each source in ``opens``
-opens the next, which the table heads the later atoms with.
+opens the next, which the table heads the later atoms with, in the order of the
+atom each source goes with. A Compass upgrade's name names its atom
+("Magnesium Atom"); any other source is named in its atom's text, in the game's
+words where its place's name stands (`mention`: "Jelly Operator" for the Jelly
+Operation place). A source no atom names follows the rest under its place's name.
 
 The keys the unconverted ``Module:AtomCollider`` reads (baseLevel, maxLevel,
 available, opens, atoms) are published beside the declared table until nothing
@@ -21,8 +25,10 @@ reads them.
 from __future__ import annotations
 
 import re
+from operator import itemgetter
 from typing import Any
 
+from idleonwikibot.core.text import mention
 from idleonwikibot.core.wiki.cost_formula import at as cost_at
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
@@ -31,7 +37,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.facts.world_3.atom_collider.atom_cost_rule import ATOM_COST
 from idleonwikibot.models._core.types import spaced
-from idleonwikibot.models.world_3.atom_collider.atom_rules import AtomRuleSource
+from idleonwikibot.models.world_3.atom_collider.atom_rules import AtomRules
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_3.atom_collider.atom_collider_repo import AtomColliderRepo
 from idleonwikibot.repos.world_3.atom_collider.atom_rules_facts import (
@@ -40,8 +46,8 @@ from idleonwikibot.repos.world_3.atom_collider.atom_rules_facts import (
 )
 from idleonwikibot.repos.world_6.compass.compass_upgrade import CompassUpgrade
 
-#: The feature each opening source belongs to, by the game's code block.
-FEATURES = {
+#: The place each opening source belongs to, by the game's code block.
+PLACES = {
     "Windwalker": "Compass",
     "JellyOperation": "Jelly Operation",
     "Minehead": "Minehead",
@@ -54,11 +60,25 @@ def _compass(source: Source, number: int) -> Any:
     return source.repo(CompassUpgrade).as_list[number]
 
 
-def _opens(source: Source, one: AtomRuleSource) -> dict[str, Any]:
-    opened: dict[str, Any] = {"feature": FEATURES.get(one.block, one.block), "number": one.number}
-    if one.bonus == "CompassBonus":
-        opened["name"] = spaced(_compass(source, one.number).name)
-    return opened
+def opens_heading(source: Source, rules: AtomRules) -> str:
+    """The sources that open the atoms past the first ``available``, linked, in the order of
+    the atom each goes with; a source no atom names comes last, under its place's name."""
+    later = source.repo(AtomColliderRepo).as_list[rules.available:]
+    names, texts = [spaced(one.name) for one in later], [spaced(one.desc) for one in later]
+    found: list[tuple[int, str]] = []
+    for one in rules.opens:
+        place = PLACES.get(one.block, spaced(one.block))
+        if one.bonus == "CompassBonus":
+            upgrade = spaced(_compass(source, one.number).name)
+            # "Magnesium Atom" goes with "Magnesium - Trap Compounder".
+            at = mention(names, upgrade.split()[0])
+            link = f"[[{LINKS[place]}|{place}]] ({upgrade})"
+        else:
+            at = mention(texts, place)
+            link = f"[[{at[1] if at else place}]]"
+        found.append((at[0] if at else len(later), link))
+    found.sort(key=itemgetter(0))
+    return "Each of the following unlock conditions, in any order, unlocks the next atom in the sequential order of: " + listed(link for _, link in found) if found else ""
 
 
 #: ``AtomCost``, read with an atom's level as ``L``.
@@ -140,14 +160,7 @@ class AtomCollider(Subject):
     def atom_rows(self) -> list[dict[str, Any]]:
         rules = self.source.repo(AtomRulesFacts).get(ONLY)
         rules = needs(rules, "the atom_rules code fact")
-        named = []
-        for rule in rules.opens:
-            opened = _opens(self.source, rule)
-            feature = opened["feature"]
-            link = f"[[{LINKS[feature]}|{feature}]]" if feature in LINKS else f"[[{feature}]]"
-            named.append(f"{link} ({opened['name']})" if opened.get("name") else link)
-        heading = ("Each of the following opens the next atom, in any order: " + listed(named)
-                   if named else "")
+        heading = opens_heading(self.source, rules)
         cap = _cap(self.source)
         out = []
         for at, one in enumerate(_atoms(self.source)):
