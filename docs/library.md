@@ -39,7 +39,6 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Percent` (`models._core.units`): A figure the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
 - `says` (`core.wiki.readouts`): One description split into what it does and what the game reads out
 - `without_phrases` (`core.wiki.readouts`): The game's text with each phrase cut from where it starts to the end of its ``@``-separated line, and a line left empty dropped
-- `group_label` (`core.wiki.readouts`): A group of bonuses labelled by its system and its first bonus's words without their amount: ``Items: % Drop Rate``; the system alone where nothing is left
 - `item_field` (`core.wiki.cargo_fields`): One field of an item's row, or nothing where it holds nothing
 - `nested` (`core.wiki.cargo_fields`): An item block's nested object ``name`` (a card's ``cardData``, a stamp's ``scaling``), or nothing where it holds none: each nested object is a Cargo table of its own
 - `nested_entries` (`core.wiki.cargo_fields`): An item block's list of objects ``name`` (a trap box's ``times``), each a row of its own table

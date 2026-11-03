@@ -138,14 +138,16 @@ def _stacks(kept: list[StatBonusGrant], listed: list[str], named: _Named) -> lis
 def _groups(grants: list[StatBonusGrant], named: _Named) -> list[StatListGroup]:
     """The stat's terms that read more than one bonus."""
     by_term: dict[str, list[str]] = defaultdict(list)
+    words: dict[str, str] = {}
     for grant in grants:
+        words.setdefault(grant.term, grant.term_words)
         if named.of(grant) not in by_term[grant.term]:
             by_term[grant.term].append(named.of(grant))
     out: list[StatListGroup] = []
-    for members in by_term.values():
+    for term, members in by_term.items():
         if len(members) < 2:  # noqa: PLR2004 -- a group is more than one bonus
             continue
-        out.append(StatListGroup(bonuses=members))
+        out.append(StatListGroup(bonuses=members, words=words[term]))
     return out
 
 

@@ -37,6 +37,7 @@ from idleonwikibot.core.bonuses.row_reads import (
 )
 from idleonwikibot.core.bonuses.terms import Argument, Term
 from idleonwikibot.core.bonuses.vocabulary import WORKING, Working
+from idleonwikibot.core.extract.game_values import JsonLike
 from idleonwikibot.models._core.term_row import KeyedTerm, WordedTerm, at_slot, read_of
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey, StatBonusGrant
 from idleonwikibot.repos._core.overrides import load
@@ -265,7 +266,7 @@ class Resolver:
         self.models = models
         self.sources = tuple(sources)
         self.working = tuple(working)
-        self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None, Any]]]] = {}
+        self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None, JsonLike]]]] = {}
 
     def source_of(self, term: Term, rule: str = "") -> Source | None:
         """The first source that describes ``term`` read in ``rule``, or None."""
@@ -281,13 +282,13 @@ class Resolver:
 
     def _index(
         self, repository: str, match: str, normalise: str, where: Source | None = None
-    ) -> dict[str, list[tuple[str, int | None, Any]]]:
+    ) -> dict[str, list[tuple[str, int | None, JsonLike]]]:
         reading = where.reading if where else ""
         wanted = (repository, match, normalise, f"{where.where if where else ''}|{reading}")
         if wanted not in self._indexes:
             rows = self.repositories.get(repository, {})
             compare = NORMALISE[normalise]
-            index: dict[str, list[tuple[str, int | None, Any]]] = {}
+            index: dict[str, list[tuple[str, int | None, JsonLike]]] = {}
             for position, (key, row) in enumerate(rows.items()):
                 if where is not None and not where.keeps(row):
                     continue
@@ -296,7 +297,7 @@ class Resolver:
                 if reading and read is None:
                     continue
                 if match == "#all":
-                    pairs: list[tuple[Any, int | None]] = [("*", None)]
+                    pairs: list[tuple[JsonLike, int | None]] = [("*", None)]
                 elif match == "" and read is not None:
                     pairs = list(read.keys)
                 elif match == "" and isinstance(model, KeyedTerm):
@@ -319,7 +320,21 @@ class Resolver:
         held = self.repositories[row.repository][row.key]
         shown = held.get("displayName") or held.get("name") or row.key
         return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
-                              slot=row.slot, term=str(term), text=row.text, percent=percent)
+                              slot=row.slot, term=str(term), text=row.text, percent=percent,
+                              term_words=self.term_words(term))
+
+    def term_words(self, term: Term) -> str:
+        """The game's words for the key ``term`` reads through another table (``EtcBonuses('92')``: its
+        ``IDforETCbonus`` row's); "" where it reads through none."""
+        for source in self.sources_of(term):
+            key = source.key_of(term)
+            if not source.via_repository or key is None:
+                continue
+            for found, _, _ in self._index(source.via_repository, source.via_match, "same").get(same_key(key), []):
+                held = self.models.get(source.via_repository, {}).get(found)
+                if isinstance(held, WordedTerm):
+                    return held.term_text(None)
+        return ""
 
     def rows(self, term: Term, rule: str = "") -> tuple[Source | None, list[BonusKey]]:
         """The first source that describes ``term`` and the rows every

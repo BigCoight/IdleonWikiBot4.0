@@ -47,6 +47,9 @@ class StatBonusGrant(Model):
     term: str
     #: The game's words for the effect, marks and all; "" where the row has none.
     text: str = ""
+    #: The game's words for the key the term reads through another table (an ``IDforETCbonus`` row's);
+    #: "" where it reads through none.
+    term_words: str = ""
     #: The term sits inside a ``1 + (…)/100`` factor of the formula: it scales
     #: the stat by a percentage instead of adding to it (``% AGI`` against
     #: ``Base AGI``). Read from the formula's arithmetic, never from the text.

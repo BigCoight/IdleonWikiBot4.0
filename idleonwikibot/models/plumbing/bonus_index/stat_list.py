@@ -10,6 +10,8 @@ class StatListGroup(Model):
     """A term of the formula that reads more than one bonus."""
 
     bonuses: list[str]
+    #: The game's words for the key the term reads through another table; "" where it reads through none.
+    words: str = ""
 
 
 class StatListPlace(Model):

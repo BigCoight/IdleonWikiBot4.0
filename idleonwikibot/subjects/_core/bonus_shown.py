@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.numbers import signed_amounts
-from idleonwikibot.core.wiki.readouts import group_label
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.types import spaced
 from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
 
 #: The fields of a bonus that tell it apart in its repository and no module reads.
@@ -55,12 +55,12 @@ class FeedShown(d.Shown[bonus_views.BonusListingRow]):
 
 
 class GroupShown(d.Shown[bonus_views.StatGroup]):
-    """A term reading several bonuses, labelled by its system and its first bonus's words."""
+    """A term reading several bonuses, labelled by its system and the game's words for its key, where it
+    reads through a table that has them (``Items: % MINING EFFICINCY``); its system alone otherwise."""
 
     label: str
     bonuses: list[str]
 
     @classmethod
     def of(cls, one: bonus_views.StatGroup, source: Source, **given: object) -> GroupShown:
-        words = BonusShown.of(one.first, source).text if one.first is not None else ""
-        return super().of(one, source, label=group_label(one.system, words))
+        return super().of(one, source, label=": ".join(filter(None, (one.system, spaced(one.words)))))

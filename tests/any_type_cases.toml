@@ -111,8 +111,8 @@
 "misc" = 8
 
 ["idleonwikibot/core/bonuses/resolve.py"]
-"explicit-any" = 6
-"misc" = 44
+"explicit-any" = 2
+"misc" = 19
 
 ["idleonwikibot/core/bonuses/stacking.py"]
 "misc" = 1

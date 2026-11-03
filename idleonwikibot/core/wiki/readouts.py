@@ -10,9 +10,6 @@ from idleonwikibot.core.bonuses import marks
 #: :func:`_only_readout` on what is inside it, not by the brackets.
 READOUT = re.compile(r"\([^()]*\)")
 
-#: A bonus's words' leading amount, which a label of its group leaves out: "Items: % Drop Rate".
-LEADING_AMOUNT = re.compile(r"^\s*[-+]?[\d.,\[\]/ ]+")
-
 #: The marks no page can ever carry, from the one place that says so.
 _NEVER = frozenset(sign for sign, mark in marks.VOCABULARY.items() if not mark.sayable)
 
@@ -73,10 +70,3 @@ def without_phrases(text: str, phrases: tuple[str, ...]) -> str:
         if kept.strip():
             lines.append(kept)
     return "@".join(lines)
-
-
-def group_label(system: str, words: str) -> str:
-    """A group of bonuses labelled by its system and its first bonus's words without their amount:
-    ``Items: % Drop Rate``; the system alone where nothing is left."""
-    text = LEADING_AMOUNT.sub("", words).strip()
-    return f"{system}: {text}" if text else system

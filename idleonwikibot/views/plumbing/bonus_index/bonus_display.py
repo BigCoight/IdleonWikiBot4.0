@@ -26,8 +26,6 @@ from idleonwikibot.repos._core.places import Place, world_names
 from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.plumbing.bonus_index.stat_list_repo import StatListRepo
 from idleonwikibot.views.plumbing.bonus_index.bonus_listing import (
-    BonusListing,
-    BonusListingRow,
     bonus_text,
 )
 from idleonwikibot.views.plumbing.bonus_index.bonus_names import BonusRows
@@ -167,11 +165,11 @@ def _way_order(way: tuple[str, str | None]) -> tuple[str, bool, str | None]:
 
 class StatGroup(Model):
     """A term of a stat's formula reading several of the bonuses its list shows, by name; its system and
-    first bonus (whose words label it) are the label's, not the page's."""
+    the game's words for its key are the label's, not the page's."""
 
     bonuses: list[str]
     system: str = Field(exclude=True)
-    first: BonusListingRow | None = Field(default=None, exclude=True)
+    words: str = Field(default="", exclude=True)
 
 
 class StatPlace(Model):
@@ -213,25 +211,24 @@ class StatListing(View[StatListed]):
 
     stats: StatListRepo
     rows: BonusRows
-    listing: BonusListing
 
     def build(self) -> None:
         for stat in self.stats.as_list:
-            self.add(stat.name, stat_listed(self.rows, self.listing, stat))
+            self.add(stat.name, stat_listed(self.rows, stat))
 
 
-def stat_listed(rows: BonusRows, listing: BonusListing, stat: StatList) -> StatListed:
+def stat_listed(rows: BonusRows, stat: StatList) -> StatListed:
     """A stat's list by name (:func:`listed`): its bonuses, how each stacks, its percent bonuses, its groups,
     its places and its words for what its rows count against."""
     return StatListed(name=stat.name, rule=stat.rule, includes=stat.includes, bonuses=listed(rows, stat.bonuses),
                       stacks=listed_stacks(rows, stat), percent=listed(rows, stat.percent, stat.bonuses),
-                      groups=stat_groups(rows, listing, stat), places=[stat_place(rows, one) for one in stat.place_rows],
+                      groups=stat_groups(rows, stat), places=[stat_place(rows, one) for one in stat.place_rows],
                       aim=stat_aim(stat), targets=target_words(rows, stat), only=stat_only(stat))
 
 
-def stat_groups(rows: BonusRows, listing: BonusListing, stat: StatList) -> list[StatGroup]:
+def stat_groups(rows: BonusRows, stat: StatList) -> list[StatGroup]:
     """The stat's terms that read more than one of the bonuses its list shows, each with its system (one
-    system's, else ``Items``) and its first bonus."""
+    system's, else ``Items``) and the game's words for its key."""
     shown = {stat.bonuses[at] for at in shown_at(rows, stat.bonuses)}
     out: list[StatGroup] = []
     for group in stat.groups:
@@ -240,7 +237,7 @@ def stat_groups(rows: BonusRows, listing: BonusListing, stat: StatList) -> list[
             continue
         systems = {rows.named(key).system for key in members}
         system = rows.named(members[0]).system if len(systems) == 1 else "Items"
-        out.append(StatGroup(bonuses=listed(rows, group.bonuses, stat.bonuses), system=system, first=listing.get(members[0])))
+        out.append(StatGroup(bonuses=listed(rows, group.bonuses, stat.bonuses), system=system, words=group.words))
     return out
 
 
