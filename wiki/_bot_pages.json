@@ -4693,8 +4693,8 @@
  },
  {
   "title": "Module:Companion/sandbox",
-  "revid": 106794,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107496,
+  "summary": "Draft: GameTable pictures keep their width in tables; the Pets list drawn through GameTable",
   "how": "created by the bot"
  },
  {
@@ -7983,6 +7983,12 @@
   "title": "User:BigCoight/sandbox/Pet Mart/History",
   "revid": 104389,
   "summary": "Sandbox draft: Pet Mart/History",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Pets",
+  "revid": 107497,
+  "summary": "Draft: GameTable pictures keep their width in tables; the Pets list drawn through GameTable",
   "how": "created by the bot"
  },
  {
