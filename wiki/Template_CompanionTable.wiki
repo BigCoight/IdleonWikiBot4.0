@@ -3,11 +3,11 @@
 | label = BOT
 | class = warn
 | title = This template reads bot-written data.
-| content = The rows come from the '''Companions''' Cargo table, which [[Data:Companions]] fills from [[Module:Companion/data.json]]. '''This template itself is presentation and is safe to edit''' — the bot never writes it. To change what a row '''says''', change the bot; to change how it '''looks''', change this template and [[Template:CompanionTable/row]].
+| content = The rows come from [[Module:Companion/data.json]], drawn by [[Module:Companion]] through [[Module:GameTable]]; the editors' notes come from [[Data:Companion Notes]]. '''This template and Module:Companion are presentation and safe to edit''' — the bot never writes them. To change what a row '''says''', change the bot; to change how it '''looks''', change Module:Companion.
 }}
 
-Renders one banner of companions in the same layout the hand-written tables
-used, so the page looks unchanged.
+Draws one banner of companions: a table on a wide screen, cards on a narrow one,
+with a switch between the two.
 
 === Usage ===
 One banner:
@@ -39,15 +39,4 @@ The game offers '''Legacy or Shallow Waters''' — it never puts Fallen Spirits
 up, which is why those companions can be seen in the Pet Park and not bought.
 That does not change what this table shows: a banner's odds are what they would
 be when it is up.
-</noinclude><includeonly>{| class='wikitable'
-! colspan="2"|Pet||Chances!!Effect!!Tournament Power!!Upgrade Cost!!Pet Mart!!Crystals For Recycle
-{{#cargo_query:tables=Companions
-|fields=Name,NameKey,Effect,EffectUpgraded,TournamentPower,TournamentPowerPlus,UpgradeCost,RecycleCrystals,Chance1,Chance2,Chance3,Chance4,Chance5,Band,CompanionGroup
-|where=CompanionGroup='{{{group|}}}'{{#if:{{{also|}}}| OR CompanionGroup='{{{also}}}'}}
-|order by=RowOrder
-|limit=500
-|format=template
-|template=CompanionTable/row
-|named args=yes
-}}
-|}</includeonly>
+</noinclude><includeonly>{{#invoke:Companion|table|group={{{group|}}}|also={{{also|}}}}}</includeonly>

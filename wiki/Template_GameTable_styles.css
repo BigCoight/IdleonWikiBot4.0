@@ -127,6 +127,22 @@
 	margin: 0;
 }
 
+/* A picture in a table cell keeps its own width. The site's stylesheet caps a
+   linked picture in a table at 100% (!important), and in a column sized by its
+   content that counts the picture as no width at all, so a narrow screen
+   squeezes a picture column to a sliver. The table view only: a card keeps the
+   cap, so a picture never spills past its card. */
+table.gt-table:not(.gt-ncards) td img,
+table.gt-ncards.gt-as-table td img {
+	max-width: none !important;
+}
+
+@media screen and (min-width: 851px) {
+	table.gt-ncards:not(.gt-as-cards) td img {
+		max-width: none !important;
+	}
+}
+
 .gt-table th {
 	white-space: normal;
 	vertical-align: bottom;
