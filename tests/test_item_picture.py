@@ -10,7 +10,8 @@ import pytest
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.items.item import PICTURED_BY, Item
+from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
+from idleonwikibot.subjects.items.item import Item
 from idleonwikibot.views.picture_index import RowPictureFile, RowPictures
 
 
@@ -22,7 +23,7 @@ def _rows(build: Version) -> list[dict[str, Json]]:
 
 def _pictured(monkeypatch: pytest.MonkeyPatch, files: Mapping[str, str]) -> None:
     """Every item's picture is ``files``' for its id, and none for any other."""
-    held = {f"{PICTURED_BY}|{item}": RowPictureFile(file=file) for item, file in files.items()}
+    held = {f"{SpecificItemRepo.__name__}|{item}": RowPictureFile(file=file) for item, file in files.items()}
     monkeypatch.setattr(RowPictures, "get", lambda self, key: held.get(key))
 
 

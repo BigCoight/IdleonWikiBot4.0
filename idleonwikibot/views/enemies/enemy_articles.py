@@ -19,8 +19,9 @@ recorded in `enemy_pages.toml` and marked ``placed_by`` ``wiki``.
 from __future__ import annotations
 
 import re
+from typing import TypedDict
 
-from pydantic import Field
+from pydantic import Field, TypeAdapter
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.enemies.enemy_entry import CrystalStats, EnemyEntry
@@ -236,10 +237,24 @@ COIN_SPIN = "Scenery/Sprites/ItemDrop/Coins.gif"
 #: The Special Talent Book's picture in the game.
 TALENT_BOOK = "assets/data/TalentBook1.png"
 
+#: Where a build's images export sits beside its sections, and its index of the assets it wrote. Each
+#: picture above is checked against it: one the build's export lacks is reported and left out.
+IMAGES = "images"
+IMAGES_INDEX = "_index.json"
+
+
+class ImagesIndex(TypedDict, total=False):
+    """The images export's index: each asset it wrote, to the file it wrote it as."""
+
+    written: dict[str, str]
+
+
+INDEX_SHAPE = TypeAdapter(ImagesIndex)
+
 
 class DropSprites(Model):
     """The game's pictures a drop row draws that are not the drop's own: the dropped coin's spin and the Special
-    Talent Book."""
+    Talent Book; empty where the build's images export lacks it."""
 
     coin_sprite: str
     talent_book_sprite: str
@@ -253,4 +268,12 @@ class DropSpritesRepo(View[DropSprites]):
     source = "derived"
 
     def build(self) -> None:
-        self.add("pictures", DropSprites(coin_sprite=COIN_SPIN, talent_book_sprite=TALENT_BOOK))
+        images = self.version.sections_root.parent / "exported" / self.version.version / IMAGES
+        index = images / IMAGES_INDEX
+        written = INDEX_SHAPE.validate_json(index.read_bytes()).get("written", {}) if index.is_file() else None
+        coin = COIN_SPIN if written is None or (images / COIN_SPIN).is_file() else ""
+        book = TALENT_BOOK if written is None or TALENT_BOOK in written else ""
+        for held, path in ((coin, COIN_SPIN), (book, TALENT_BOOK)):
+            if not held:
+                self.version.problem(f"{path}: not in this build's images export; the drop picture is left out")
+        self.add("pictures", DropSprites(coin_sprite=coin, talent_book_sprite=book))

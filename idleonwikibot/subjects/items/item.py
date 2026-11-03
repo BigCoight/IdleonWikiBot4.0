@@ -20,8 +20,6 @@ from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.repos.items import index as items
 from idleonwikibot.views.picture_index import RowPictures
 
-#: The picture index's repository for an item's sprite.
-PICTURED_BY = "SpecificItemRepo"
 #: The only picture kind the item box draws.
 DRAWN = ".png"
 
@@ -38,7 +36,7 @@ class ItemShown(d.Shown[items.ItemEntry]):
     @classmethod
     def of(cls, one: items.ItemEntry, source: Source, **given: object) -> ItemShown:
         name = source.item_name(one.internal_name)
-        found = source.repo(RowPictures).get(f"{PICTURED_BY}|{one.internal_name}")
+        found = source.repo(RowPictures).get(f"{items.SpecificItemRepo.__name__}|{one.internal_name}")
         file = found.file if found is not None and found.file else ""
         alone = name != one.internal_name and source.item_name_holders(name) == 1
         second, rolled = one.specific.second_bonus()

@@ -19,7 +19,6 @@ from idleonwikibot.models.enemies.bosses.boss_entry import (
     WorldBossEntry,
 )
 from idleonwikibot.models.enemies.bosses.boss_rules import BossFight, BossRules
-from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides import (
     bosses,
@@ -35,9 +34,6 @@ from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_6.emperor.emperor_bonus_repo import EmperorBonusRepo
-
-#: How many cycles of showdowns are listed.
-CYCLES = bot_parameter(2, why="a bound, step or probe of the bot's own search, not a value of the game")
 
 
 class BossEntryRepo(Repository[BossEntry]):
@@ -141,7 +137,7 @@ class WorldBossRepo(Repository[WorldBossEntry]):
 
 class ShowdownsRepo(Repository[Showdowns]):
     """The Emperor's showdowns, one row keyed ``showdowns``: each reward by its position in a cycle
-    (`EmperorBonusRepo`), and the health of each showdown of `CYCLES` cycles (`BossRulesFacts`)."""
+    (`EmperorBonusRepo`), and the fight's health rule (`BossRulesFacts`)."""
 
     place = Place("Bosses")
 
@@ -162,5 +158,4 @@ class ShowdownsRepo(Repository[Showdowns]):
             base=fight.health.base or 0, ratio=fight.health.ratio or 1, cycle=cycle,
             rewards=[next((ShowdownReward(text=str(bonus.bonus), value=bonus.value)
                            for bonus, position in awarded if position == won), None) for won in range(cycle)],
-            bonuses=bonuses,
-            healths=[fight.health.after(won) for won in range(cycle * CYCLES)]))
+            bonuses=bonuses, health=fight.health))

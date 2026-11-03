@@ -33,6 +33,8 @@ from idleonwikibot.repos.enemies.bosses.boss_entry_repo import (
 
 #: The wiki's name for the first difficulty; the game names only the others.
 FIRST = "Normal"
+#: The cycles of rewards the showdowns table lists, numbered from 1.
+CYCLES = d.page_rows(1, 3, why="Module:Bosses lists the first two cycles of rewards; the Emperor's showdowns have no last")
 #: The wiki's image for each difficulty, by position.
 IMAGES = ("{page} (boss).png", "{page} (Chaotic boss).png", "{page} (Nightmare boss).png")
 
@@ -101,8 +103,8 @@ class ShowdownsShown(d.Shown[Showdowns]):
             health_formula=cost_formula.check(
                 f"{cost_formula.number(one.base)} * pow({cost_formula.number(one.ratio)}, L - 1)"),
             reward_formula=cost_formula.check(f"(L - 1) % {one.cycle}"), rewards=said,
-            rows=[{"showdown": won + 1, "health": health, "reward": said[won % one.cycle]}
-                  for won, health in enumerate(one.healths)])
+            rows=[{"showdown": won + 1, "health": one.health.after(won), "reward": said[won % one.cycle]}
+                  for won in range((CYCLES.start - 1) * one.cycle, (CYCLES.stop - 1) * one.cycle)])
 
 
 class Bosses(d.Subject):

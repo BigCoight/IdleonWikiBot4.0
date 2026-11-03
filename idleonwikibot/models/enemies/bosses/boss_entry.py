@@ -7,6 +7,7 @@ from pydantic import Field
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.counted_curve import CountedCurve
 from idleonwikibot.models._core.types import Count, DisplayText, ItemId, Numeric
+from idleonwikibot.models.enemies.bosses.boss_rules import BossHealth
 from idleonwikibot.models.enemies.enemy_entry import EnemyCard, EnemyEntry
 
 
@@ -114,11 +115,12 @@ class ShowdownBonus(Model):
 
 class Showdowns(Model):
     """The Emperor's showdowns: the health of the first and its ratio, the rewards of one cycle by position (None
-    at a position none is awarded), each reward once, and the health of each showdown of the cycles listed."""
+    at a position none is awarded), each reward once, and the health rule."""
 
     base: Numeric
     ratio: Numeric
     cycle: Count
     rewards: list[ShowdownReward | None]
     bonuses: list[ShowdownBonus]
-    healths: list[Numeric] = Field(exclude=True)
+    #: The fight's health rule, which gives any showdown's health (`BossHealth.after`).
+    health: BossHealth = Field(exclude=True)

@@ -14,7 +14,7 @@ KEY = "Quest120"
 class SkeletonKeyPrizeRepo(Repository[SkeletonKeyPrize]):
     """Each prize of the Skeleton Key's use (`ItemUseOutcomeRepo`) in the code's order, keyed by position from 1:
     an account slot and how much it raises it, a stepped amount once per step (`SteppedDraw.amounts`).
-    An outcome that raises no slot, or has no chance, is a problem."""
+    An outcome that raises no slot, or has no chance, is a problem, and so is a build where `KEY` gives none."""
 
     place = Place("Items")
 
@@ -33,3 +33,5 @@ class SkeletonKeyPrizeRepo(Repository[SkeletonKeyPrize]):
                 position += 1
                 self.add(str(position), SkeletonKeyPrize(position=position, quantity=amount, chance=one.chance * share,
                                                          account_slot=one.account_slot))
+        if position == 0:
+            self.version.problem(f"{KEY}: no item use in this build gives a prize; the Skeleton Key's id has moved")
