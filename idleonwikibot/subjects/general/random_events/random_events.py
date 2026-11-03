@@ -16,12 +16,16 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.rule_notation import RuleNotation
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, Values
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.random_events.random_event_reward_repo import (
     RandomEventRewardRepo,
+)
+from idleonwikibot.repos.world_1.dungeons.dungeon_currency_multiplier_repo import (
+    DungeonCurrencyMultiplierRepo,
 )
 
 
@@ -49,6 +53,7 @@ class RandomEvents(Subject):
     # An event's name is the wiki's (a note's event=): its picture is named after
     # it, the boss's name where no note gives one. A note's task= fills the task.
     events = Table("event_rows", key="event", files={"picture_file": "RE - {boss}.png"})
+    multipliers = Values(DungeonCurrencyMultiplierRepo, key="item", row=RuleNotation)
 
     def event_rows(self) -> list[dict[str, Any]]:
         return _events(self.source)

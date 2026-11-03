@@ -2,14 +2,11 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.plumbing.server.server_documents import ServerReading
+from idleonwikibot.models.plumbing.server.server_documents import VARS, ServerReading
 from idleonwikibot.models.plumbing.server.server_var import ServerVar, server_value
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
-
-#: The section the server pass writes the `_vars` document as.
-VARS = "_server_vars"
 
 
 class ServerVarRepo(Repository[ServerVar]):

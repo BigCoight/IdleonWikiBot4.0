@@ -35,7 +35,7 @@ from __future__ import annotations
 
 import ast
 import math
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Collection, Mapping
 
 #: The gadget's functions a cost formula may call, as Python evaluates them: as
 #: JavaScript's ``Math`` does, a NaN or infinity passes through rather than raising.
@@ -89,15 +89,16 @@ def number(value: float) -> str:
     return f"(0 - {text[1:]})" if text.startswith("-") else text
 
 
-def _checked(formula: str) -> ast.expr:
-    """The parsed formula, or ``ValueError`` naming what the gadget would not read."""
+def _checked(formula: str, given: Collection[str] = ()) -> ast.expr:
+    """The parsed formula, or ``ValueError`` naming what the gadget would not read; ``given`` are
+    names the caller sets besides :data:`PAGE_INPUTS`."""
     tree = ast.parse(formula, mode="eval").body
     for node in ast.walk(tree):
         if isinstance(node, ast.Call):
             if not isinstance(node.func, ast.Name) or node.func.id not in _FUNCTIONS or node.keywords:
                 raise ValueError(f"{formula!r}: the gadget has no function {ast.unparse(node.func)}")
         elif isinstance(node, ast.Name):
-            if node.id != "L" and node.id not in _FUNCTIONS and node.id not in PAGE_INPUTS:
+            if node.id != "L" and node.id not in _FUNCTIONS and node.id not in PAGE_INPUTS and node.id not in given:
                 raise ValueError(f"{formula!r}: {node.id} is neither L nor a page input")
         elif isinstance(node, ast.Constant):
             if not isinstance(node.value, (int, float)) or isinstance(node.value, bool):
@@ -232,11 +233,12 @@ def check(formula: str) -> str:
 
 def at(formula: str, level: float, inputs: Mapping[str, float] | None = None) -> float:
     """The formula with ``L`` at ``level`` and each page input at ``inputs``': the gadget's ``atlevel``.
+    A name ``inputs`` gives is read as a page input whether or not the gadget lists it.
 
     Raises:
         ValueError: The formula reads a page input ``inputs`` does not give.
     """
-    return _value(_checked(formula), {**(inputs or {}), "L": level})
+    return _value(_checked(formula, set(inputs or {})), {**(inputs or {}), "L": level})
 
 
 def total(formula: str, start: int, stop: int, inputs: Mapping[str, float] | None = None) -> float:

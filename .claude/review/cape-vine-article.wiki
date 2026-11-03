@@ -6,6 +6,8 @@ Every account starts with {{#invoke:CapeVine|value|vine.goldenStart}} golden vin
 
 A cape is deposited on its own when found, except {{#invoke:CapeVine|byHand}}, which is deposited from the inventory.
 
+{{#invoke:CapeVine|note}}
+
 == Capes ==
 Tick what your account has, and type the capes deposited over the table: each cell then shows its value at your multiplier.
 
