@@ -41,14 +41,17 @@ from pathlib import Path
 
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
-from idleonwikibot.core.store.blobs import CACHE_ROOT
 from idleonwikibot.core.store.entry import Artefact, VersionEntry
 from idleonwikibot.core.store.fingerprint import code_digest
 from idleonwikibot.core.store.release import format_version, renderer_version
+from idleonwikibot.paths import GENERATED_ROOT
 
 #: Where re-derived artefacts live. Outside ``archive/`` on purpose: the one
-#: directory with no second copy holds nothing that can be regenerated.
-REDERIVED = CACHE_ROOT / "rederived"
+#: directory with no second copy holds nothing that can be regenerated. Under
+#: this checkout's own generated folder (its overlay in a worktree), not the
+#: shared cache: an entry is replaced when this code stamps it differently, and
+#: a branch's code may.
+REDERIVED = GENERATED_ROOT / "cache" / "rederived"
 
 #: Written beside a cached re-derivation, recording the entry the run stamped.
 #: Named so that no artefact can ever take the name.

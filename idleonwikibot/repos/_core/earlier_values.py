@@ -41,7 +41,7 @@ def earlier_values[M: Model](version: Version, repository: type[Repository[M]], 
     """By ``repository``'s row key, ``field``'s earlier values from each of ``rotations`` the build
     ``version`` has reached, in release order."""
     here = build_position(version.version)
-    root = root_of(paths.EXPORTED_ROOT)
+    root = paths.reading(root_of(paths.EXPORTED_ROOT))
     declared = repository.model_class().model_fields[field]
     typed: TypeAdapter[StoredValue] = TypeAdapter(Annotated[(declared.annotation, *declared.metadata)] if declared.metadata else declared.annotation)
     found: dict[str, list[EarlierValue]] = {}

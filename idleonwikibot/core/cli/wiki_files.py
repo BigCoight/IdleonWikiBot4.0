@@ -26,6 +26,7 @@ import argparse
 import json
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -126,7 +127,7 @@ def run(args: argparse.Namespace) -> int:
     exported: Path = args.exported_root
     try:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
-        index = files.ImageIndex(exported / resolved.label / "images")
+        index = files.ImageIndex(paths.reading(exported / resolved.label / "images"))
         mapped = json.loads(args.map.read_text(encoding="utf-8")) if args.map else {}
         generated = [_generated(path) for path in args.generated]
     except (MissingArtefact, FileNotFoundError, KeyError, ValueError) as error:

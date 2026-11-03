@@ -97,7 +97,7 @@ def _sections_for(label: str) -> set[str]:
     subjects have nothing to say without extracted sections, and the other five
     still do. The page says how many subjects it is showing.
     """
-    directory = paths.SECTIONS_ROOT / label
+    directory = paths.reading(paths.SECTIONS_ROOT / label)
     return {path.stem for path in directory.glob("*.json")} if directory.is_dir() else set()
 
 

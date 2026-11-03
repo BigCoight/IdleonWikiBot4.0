@@ -279,7 +279,7 @@ def column_map(
 
 def rows_of(section: str, version: str) -> list[list[str]] | str:
     """The section as a flat table of strings, or why it is not one."""
-    path = paths.SECTIONS_ROOT / version / f"{section}.json"
+    path = paths.reading(paths.SECTIONS_ROOT / version / f"{section}.json")
     if not path.is_file():
         return f"section {section} not extracted in {version}"
     data = json.loads(path.read_text(encoding="utf-8"))

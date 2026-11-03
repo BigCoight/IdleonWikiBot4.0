@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 
 import pytest
 
+from idleonwikibot import paths
 from idleonwikibot.core.app.server import ArchiveServer, Handler
 from idleonwikibot.core.cli import new_subject
 from idleonwikibot.core.store.archive import Archive
@@ -95,7 +96,7 @@ def test_a_draft_that_cannot_make_a_subject_is_refused_in_words(app: tuple[str, 
     broken["tables"][0]["columns"][2]["options"] = {"commas": True}
     status, said = _post(base + "/subjects/draft", broken)
     assert status == 400 and "amount takes no option commas" in said
-    assert not (root / "generated").exists()
+    assert not paths.generated_of(root).exists()
 
 
 def test_a_preview_is_a_job_that_renders_without_writing_to_the_wiki(
@@ -121,7 +122,7 @@ def test_the_app_writes_what_new_subject_writes_for_the_same_draft(
     for path in [*written, "docs/publishing-to-the-wiki.md", "wiki/_pages.json"]:
         assert (root / path).read_text(encoding="utf-8") == (other / path).read_text(encoding="utf-8"), path
     # The draft has become the module; its test is what runs next.
-    assert not (root / "generated" / "subject_drafts" / "GuildBonuses.json").exists()
+    assert not (paths.generated_of(root) / "subject_drafts" / "GuildBonuses.json").exists()
     assert asked[-1][-1] == "tests/test_subject_guild_bonuses.py"
 
 
@@ -134,7 +135,7 @@ def test_nothing_is_overwritten(app: tuple[str, Path, list[list[str]]]) -> None:
 
 def test_the_render_is_framed_with_the_site_styles(app: tuple[str, Path, list[list[str]]]) -> None:
     base, root, _asked = app
-    folder = root / "generated" / "subject_drafts" / "render"
+    folder = paths.generated_of(root) / "subject_drafts" / "render"
     folder.mkdir(parents=True)
     (folder / "GuildBonuses.html").write_text('<div class="gt-card">Guild Gifts</div>', encoding="utf-8")
     (folder / "GuildBonuses.css").write_text(":root{--base-2:#eee}", encoding="utf-8")

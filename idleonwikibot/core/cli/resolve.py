@@ -51,6 +51,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import MANIFEST, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, load_bundle
@@ -360,20 +361,21 @@ def sections_for(
     if found is not None:
         archive = _held_in(found, archive)
     directory = sections_root / resolution.label
-    if directory.is_dir():
-        if (stale := _outdated(directory)) is None:
-            return directory, resolution
+    held = paths.reading(directory)
+    if held.is_dir():
+        if (stale := _outdated(held)) is None:
+            return held, resolution
         if found is None or not archive.has_bundle(found.entry.sha256):
             # Nothing to rebuild from, so the old shape is all there is. Said
             # out loud rather than raised: refusing would leave a reader with
             # nothing where they could have had something, clearly labelled.
             warn(
-                f"{directory} {stale}, and no archived bundle can rebuild it, "
+                f"{held} {stale}, and no archived bundle can rebuild it, "
                 f"so it is being read as it stands."
             )
-            return directory, resolution
+            return held, resolution
         warn(
-            f"{directory} {stale}.\n"
+            f"{held} {stale}.\n"
             f"Re-extracting it from the archived bundle first, so this run "
             f"reads the build at the shape today's code gives it."
         )

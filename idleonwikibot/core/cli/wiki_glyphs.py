@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -53,7 +54,7 @@ def run(args: argparse.Namespace) -> int:
         wrong = glyphs.missing(repo)
         if wrong:
             return fail("glyphs.toml does not match this build's fonts:\n  " + "\n  ".join(wrong))
-        images = ImageIndex(args.exported_root / resolved.label / "images")
+        images = ImageIndex(paths.reading(args.exported_root / resolved.label / "images"))
         pictures = glyphs.pictures(images, repo)
     except (MissingArtefact, NotExtracted, FileNotFoundError, KeyError) as error:
         return fail(error)

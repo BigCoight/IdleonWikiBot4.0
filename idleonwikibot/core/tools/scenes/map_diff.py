@@ -108,7 +108,7 @@ def maps_of(version: str) -> dict[str, dict[str, Any]]:
             than coming back empty -- an absent build and a build with no maps
             are different answers and only one of them is interesting.
     """
-    path = paths.SECTIONS_ROOT / version / SECTION
+    path = paths.reading(paths.SECTIONS_ROOT / version / SECTION)
     if not path.is_file():
         raise FileNotFoundError(f"{version} has no {SECTION}; extract it first.")
     payload = json.loads(path.read_text(encoding="utf-8"))

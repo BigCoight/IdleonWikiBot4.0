@@ -28,6 +28,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.coverage.column_reads import ColumnReads, record_reads
 from idleonwikibot.core.coverage.fact_reads import trace_facts
 from idleonwikibot.core.coverage.not_data import listed
@@ -198,7 +199,7 @@ def gather(
     """
     version = Version(label, sections_root)
     handlers = _formulas_and_tables(load_handlers(label, exported_root))
-    rules = _rules(exported_root / label / "logic" / RULES_FILE)
+    rules = _rules(paths.reading(exported_root / label / "logic" / RULES_FILE))
     previous = _previous(label, archive, exported_root)
     reads = record_reads(label, sections_root, workers)
     result = NotYetRead(label=label, previous=previous.label, failed=reads.failed)
@@ -238,7 +239,7 @@ def load(label: str, exported_root: Path) -> NotYetRead:
         FileNotFoundError: If they were never written, with the command that
             writes them.
     """
-    path = exported_root / label / NOT_YET_READ_FILE
+    path = paths.reading(exported_root / label / NOT_YET_READ_FILE)
     if not path.is_file():
         raise FileNotFoundError(
             f"No {NOT_YET_READ_FILE} for {label}. It is written by `update`, or by:\n"
@@ -541,7 +542,7 @@ def _previous(label: str, archive: Archive, exported_root: Path) -> _Previous:
         rules = None
     handlers: dict[str, str] | None = None
     columns: set[tuple[str, int, int]] = set()
-    if (exported_root / before / "logic" / HANDLERS_FILE).is_file():
+    if paths.reading(exported_root / before / "logic" / HANDLERS_FILE).is_file():
         records = load_handlers(before, exported_root)
         handlers = {name: one.formula for name, one in records.items()}
         columns = set(_column_readers(_formulas_and_tables(records)))

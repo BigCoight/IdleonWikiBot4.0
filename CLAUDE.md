@@ -8,7 +8,7 @@ Reads the Legends of Idleon game files, exports them as typed JSON, and keeps th
 - `idleonwikibot/facts/`: values the game holds in code, read by shapes and hand readers.
 - `idleonwikibot/subjects/`: one wiki page's data (`data.json` tables), built from repositories and facts.
 - `idleonwikibot/core/`: the machinery (`extract`, `logic`, `export`, `store`, `wiki`, `cli`, `tools`, `diff`).
-- `archive/` (captured builds), `generated/` (rebuilt output), `wiki/` (handed-over wiki pages), `docs/` (the manual), `.claude/` (tasks, decisions, standards, rules).
+- `archive/` (captured builds), `generated/` (rebuilt output: one folder, the main checkout's; a worktree reads it in place and writes only its overlay, `generated/branches/<branch>/`), `wiki/` (handed-over wiki pages), `docs/` (the manual), `.claude/` (tasks, decisions, standards, rules).
 - Pipeline: extract writes `generated/sections/<v>/`; repositories export `generated/exported/<v>/`. A repository never reads the bundle; a model never reads a repository; the wiki side reads repositories, never raw sections.
 
 ## The seams: extend these, never copy them

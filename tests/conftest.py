@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING
 import cuts
 import pytest
 
-from idleonwikibot.paths import EXPORTED_ROOT, REPO_ROOT, SECTIONS_ROOT, main_checkout
+from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT, SHARED_GENERATED_ROOT
 from idleonwikibot.repos._core.version import Version
 
 # The pipeline's modules are imported where a fixture uses them: collecting one test
@@ -29,19 +29,11 @@ if TYPE_CHECKING:
     from idleonwikibot.core.wiki.source import Source
 
 
-def _built(root: Path) -> Path:
-    """``root`` where this checkout holds a build under it (a folder named like
-    ``1.22``); otherwise the main checkout's. A worktree has no builds of its
-    own, and its tests read the builds the main checkout extracted, which no
-    test writes."""
-    if root.is_dir() and any(one.is_dir() and one.name[:1].isdigit() for one in root.iterdir()):
-        return root
-    return main_checkout(REPO_ROOT) / root.relative_to(REPO_ROOT)
-
-
-#: The extracted and exported builds the tests read.
-SECTIONS = _built(SECTIONS_ROOT)
-EXPORTED = _built(EXPORTED_ROOT)
+#: The extracted and exported builds the tests read: the shared generated folder's,
+#: from every checkout. No test writes them, and a branch's overlay may hold a
+#: build only in part.
+SECTIONS = SHARED_GENERATED_ROOT / SECTIONS_ROOT.name
+EXPORTED = SHARED_GENERATED_ROOT / EXPORTED_ROOT.name
 
 #: What a skip says when the build a test names is not extracted here, and the
 #: string :func:`pytest_terminal_summary` finds it again by. The message and its

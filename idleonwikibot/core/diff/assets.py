@@ -31,6 +31,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord, AssetRecords
 
@@ -170,7 +171,7 @@ def load_assets(version: str, sections_root: Path) -> list[AssetRecord]:
     Raises:
         FileNotFoundError: If that version was never extracted.
     """
-    path = sections_root / version / "_assets.json"
+    path = paths.reading(sections_root / version / "_assets.json")
     if not path.is_file():
         raise FileNotFoundError(
             f"No asset list for version {version}. Run `extract` for it first: {path}"
@@ -184,7 +185,7 @@ def load_names(version: str, exported_root: Path) -> dict[str, str]:
 
     Absent is fine: the diff still works, it just reads in internal names.
     """
-    path = exported_root / version / "list" / "Misc" / "AssetRepo.json"
+    path = paths.reading(exported_root / version / "list" / "Misc" / "AssetRepo.json")
     if not path.is_file():
         return {}
     rows = json.loads(path.read_text(encoding="utf-8"))

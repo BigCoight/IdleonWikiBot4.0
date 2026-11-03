@@ -26,6 +26,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.assets_pass import (
     ASSETS_SECTION,
     DIGEST_LENGTH,
@@ -175,7 +176,7 @@ def load_section(name: str, version: str, output_root: Path) -> Any:
     Raises:
         SectionNotFound: If the section is not present for that version.
     """
-    path = output_root / version / f"{safe_filename(name)}.json"
+    path = paths.reading(output_root / version / f"{safe_filename(name)}.json")
     if not path.is_file():
         raise SectionNotFound(name, version)
     return json.loads(path.read_text(encoding="utf-8"))

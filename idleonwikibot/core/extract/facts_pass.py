@@ -20,6 +20,7 @@ from typing import Any
 
 from tree_sitter import Tree
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.early_output import is_early, normalise
 from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact, Record, read_facts
 from idleonwikibot.core.extract.locate import parse
@@ -91,7 +92,8 @@ def facts_pass(
 
     path = destination / f"{FACTS_SECTION}.json"
     if only:
-        records = _merged(path, records, refused)
+        records = _merged(paths.reading(path), records, refused)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(dict(sorted(records.items())), indent=indent, ensure_ascii=False),
         encoding="utf-8",
@@ -154,7 +156,7 @@ def _read_share(source: bytes, names: list[str]) -> tuple[dict[str, Record], dic
 def _last_seconds(destination: Path) -> dict[str, float]:
     """The time each fact took when this build was last extracted, if it was."""
     try:
-        manifest = json.loads((destination / "_manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads(paths.reading(destination / "_manifest.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     for one in manifest.get("sections", []):

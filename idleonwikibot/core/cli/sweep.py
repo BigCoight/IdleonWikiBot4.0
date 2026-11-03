@@ -24,6 +24,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -420,7 +421,7 @@ def _stated(sections_root: Path, version: str) -> str | None:
     Read off `RANDOlist` in `sections/`, which is where it has just been
     written and the only place it exists before a capture is taken.
     """
-    path = sections_root / version / f"{SECTION}.json"
+    path = paths.reading(sections_root / version / f"{SECTION}.json")
     if not path.is_file():
         return None
     try:

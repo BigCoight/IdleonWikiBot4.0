@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.exported_data import ExportedRow, exported_rows
 from idleonwikibot.repos._core.renamed import current_keyed
@@ -181,7 +182,7 @@ def _keyed_exports(version: str, exported_root: Path) -> dict[str, Path]:
     ``EquinoxChallengeRepo`` with a category of ``Equinox``. The archive stores
     the same keys, so a comparison reads the same either side.
     """
-    root = exported_root / version / "repo"
+    root = paths.reading(exported_root / version / "repo")
     if not root.is_dir():
         raise FileNotFoundError(
             f"No export for version {version}: {root}\n"

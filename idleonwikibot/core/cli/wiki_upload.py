@@ -13,6 +13,7 @@ import argparse
 from difflib import unified_diff
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -248,7 +249,7 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
     except (MissingArtefact, NotExtracted) as error:
         return fail(error)
 
-    root = root_of(args.exported_root / resolved.label)
+    root = paths.reading(root_of(args.exported_root / resolved.label))
     tree_root = root / tree.value
     refused = _refused(tree, tree_root, resolved.label)
     if refused:

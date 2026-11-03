@@ -348,7 +348,7 @@ def _index_hint(source: Path, repo: str, section: str, version: str) -> str | No
     """
     from idleonwikibot.core.tools.port.where_used import usages
 
-    logic = paths.EXPORTED_ROOT / version / "logic"
+    logic = paths.reading(paths.EXPORTED_ROOT / version / "logic")
     if not logic.is_dir():
         return None
     matches = list((source / "repositories").rglob(f"{repo}.py"))

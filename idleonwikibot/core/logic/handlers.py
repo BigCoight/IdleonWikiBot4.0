@@ -36,6 +36,7 @@ from typing import Any
 
 from tree_sitter import Node, Tree
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.locate import (
     find_definitions,
@@ -407,7 +408,7 @@ def load_handlers(version: str, exported_root: Path) -> dict[str, HandlerRecord]
         FileNotFoundError: If that version's handlers were never written, with
             the command that writes them.
     """
-    path = exported_root / version / "logic" / HANDLERS_FILE
+    path = paths.reading(exported_root / version / "logic" / HANDLERS_FILE)
     if not path.is_file():
         raise FileNotFoundError(
             f"No saved handlers for version {version}: {path}\n"

@@ -562,7 +562,7 @@ def _sections_for(sha256: str) -> str:
         if entry.sha256 != sha256:
             continue
         for name in (entry.label, entry.directory):
-            if (paths.SECTIONS_ROOT / name).is_dir():
+            if paths.reading(paths.SECTIONS_ROOT / name).is_dir():
                 return name
     raise SystemExit(
         f"No extracted sections for bundle {sha256[:12]}. Run "

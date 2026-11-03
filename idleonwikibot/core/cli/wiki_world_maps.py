@@ -15,6 +15,7 @@ import hashlib
 
 from PIL import Image
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -47,7 +48,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _found, resolved = resolve(Archive(args.archive_root), args.version)
         version = Version(resolved.label, args.sections_root)
-        images = ImageIndex(args.exported_root / resolved.label / "images")
+        images = ImageIndex(paths.reading(args.exported_root / resolved.label / "images"))
         maps = world_maps.worlds(images)
         glyphs = world_maps.glyphs(images, world_maps.boxes(version))
     except (MissingArtefact, FileNotFoundError, KeyError) as error:

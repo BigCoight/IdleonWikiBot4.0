@@ -15,6 +15,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.manifest import ExtractionManifest
 from idleonwikibot.models._core.plain_values import Document
@@ -108,7 +109,7 @@ def load_manifest(version: str, sections_root: Path) -> ExtractionManifest:
         FileNotFoundError: If the version has not been extracted, naming the
             command that would extract it.
     """
-    path = sections_root / version / "_manifest.json"
+    path = paths.reading(sections_root / version / "_manifest.json")
     if not path.is_file():
         raise FileNotFoundError(
             f"No manifest for version {version}. Run `extract` for it first: {path}"

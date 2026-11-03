@@ -116,7 +116,7 @@ def run_export(args: argparse.Namespace) -> int:
         version,
         root,
         only=args.only,
-        typescript=not args.no_typescript,
+        typescript=False if args.no_typescript else None,
         progress=bar,
         tolerant=before_renumbering(resolved.label) and not args.strict,
         workers=args.workers,

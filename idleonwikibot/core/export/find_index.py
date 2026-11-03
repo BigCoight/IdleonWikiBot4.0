@@ -147,7 +147,7 @@ def _repository_files(root: Path) -> Iterator[tuple[str, Path]]:
         yield path.relative_to(base).with_suffix("").as_posix(), path
 
 
-def build_index(label: str, sections: Path | None, exported: Path) -> dict[str, Any]:
+def build_index(label: str, sections: Path | None, exported: Path, target: Path | None = None) -> dict[str, Any]:
     """Write ``find.sqlite`` for one build.
 
     Args:
@@ -155,12 +155,13 @@ def build_index(label: str, sections: Path | None, exported: Path) -> dict[str, 
         sections: The build's extracted sections directory, or None when it
             has none; its cells are then not indexed.
         exported: The build's export directory, written to.
+        target: The file to write instead of ``exported``'s own.
 
     Returns:
         What went in: ``{"sections": n, "repositories": n, "rules": bool,
         "handlers": bool, "hits": n}``.
     """
-    target = exported / INDEX_FILE
+    target = target or exported / INDEX_FILE
     partial = target.with_suffix(".building")
     partial.unlink(missing_ok=True)
     db = sqlite3.connect(partial)

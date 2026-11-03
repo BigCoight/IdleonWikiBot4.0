@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -46,7 +47,7 @@ def run(args: argparse.Namespace) -> int:
         islands = [one for _, one in SailingIslandRepo.load(
             Version(resolved.label, args.sections_root)
         ).items()]
-        images = ImageIndex(args.exported_root / resolved.label / "images")
+        images = ImageIndex(paths.reading(args.exported_root / resolved.label / "images"))
         drawn = sailing_map.compose(islands, images)
     except (MissingArtefact, FileNotFoundError, KeyError, sailing_map.MissingPlacement) as error:
         return fail(error)

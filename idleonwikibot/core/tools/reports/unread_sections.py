@@ -134,7 +134,7 @@ def gather(version: str, fork: Path | None) -> list[Unread]:
     found = []
     for name in sorted(extracted_sections(version) - read):
         data = json.loads(
-            (paths.SECTIONS_ROOT / version / f"{name}.json").read_text(encoding="utf-8")
+            paths.reading(paths.SECTIONS_ROOT / version / f"{name}.json").read_text(encoding="utf-8")
         )
         entry = Unread(
             name=name,

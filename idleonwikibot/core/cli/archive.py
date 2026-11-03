@@ -23,6 +23,7 @@ import argparse
 import json
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.archive_event_shop import add_event_shop
 from idleonwikibot.core.cli.archive_history import add_history
 from idleonwikibot.core.cli.common import (
@@ -269,7 +270,7 @@ def _capture_label(
         return None
     if args.version:
         return str(args.version)
-    rows_path = args.sections_root / source_version / f"{SECTION}.json"
+    rows_path = paths.reading(args.sections_root / source_version / f"{SECTION}.json")
     if not rows_path.is_file():
         raise CaptureError(
             f"No {SECTION}.json in {rows_path.parent}, so this build's own "

@@ -36,6 +36,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.workers import worker_count
@@ -228,7 +229,7 @@ def _imported(source: str) -> set[str]:
 
 
 def load(name: str, root: Path = HISTORY_ROOT) -> History | None:
-    path = root / f"{name}.json"
+    path = paths.reading(root / f"{name}.json")
     if not path.is_file():
         return None
     return History.from_json(json.loads(path.read_text(encoding="utf-8")))

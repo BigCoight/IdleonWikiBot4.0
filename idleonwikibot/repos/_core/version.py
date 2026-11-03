@@ -61,8 +61,9 @@ class Version:
         self.version = version
         self.sections_root = sections_root or SECTIONS_ROOT
         self.strict = strict
+        #: Where this build's sections are written; read them through :meth:`file` and :meth:`files`.
         self.directory = self.sections_root / version
-        if not self.directory.is_dir():
+        if not paths.reading(self.directory).is_dir():
             # `<label>` rather than the version this was handed. A caller that
             # reaches here holding a bundle hash would otherwise be told to run
             # a command that creates `sections/<hash>/` and makes the mess
@@ -100,7 +101,7 @@ class Version:
         """
         note_section(name)
         if name not in self._cache:
-            path = self.directory / f"{name}.json"
+            path = self.file(f"{name}.json")
             if not path.is_file():
                 raise SectionNotFound(name, self.version)
             loaded: Json = json.loads(path.read_text(encoding="utf-8"))
@@ -142,15 +143,19 @@ class Version:
             return {}
         return {whole(row["id"], f"{SCENES_SECTION} id"): str(row["name"]) for row in self.section_records(SCENES_SECTION)}
 
+    def file(self, name: str) -> Path:
+        """One file of this build's sections, where a reader finds it (:func:`paths.reading`)."""
+        return paths.reading(self.directory / name)
+
+    def files(self) -> list[Path]:
+        """This build's section files (``*.json``), where a reader finds them (:func:`paths.listing`)."""
+        return [one for one in paths.listing(self.directory) if one.suffix == ".json"]
+
     def has_section(self, name: str) -> bool:
-        return (self.directory / f"{name}.json").is_file()
+        return self.file(f"{name}.json").is_file()
 
     def available_sections(self) -> list[str]:
-        return sorted(
-            path.stem
-            for path in self.directory.glob("*.json")
-            if not path.stem.startswith("_")
-        )
+        return sorted(path.stem for path in self.files() if not path.stem.startswith("_"))
 
     def manifest(self) -> dict[str, Json]:
         """The extraction manifest, listing every candidate and its outcome.
@@ -161,7 +166,7 @@ class Version:
                 means the directory is not an extraction.
         """
         note_section("_manifest")
-        path = self.directory / "_manifest.json"
+        path = self.file("_manifest.json")
         if not path.is_file():
             raise FileNotFoundError(f"No manifest at {path}")
         found: Json = json.loads(path.read_text(encoding="utf-8"))

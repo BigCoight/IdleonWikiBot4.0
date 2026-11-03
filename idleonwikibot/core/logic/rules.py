@@ -34,6 +34,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.game_values import Json, listed, mapped
 from idleonwikibot.core.logic.report import Deciphered, Decipherer
 
@@ -177,7 +178,7 @@ def load_rules(version: str, exported_root: Path) -> dict[str, RuleRecord]:
             bundle is the only other source and old ones cannot be re-fetched,
             so this says how to produce it rather than guessing.
     """
-    path = exported_root / version / "logic" / RULES_FILE
+    path = paths.reading(exported_root / version / "logic" / RULES_FILE)
     if not path.is_file():
         raise FileNotFoundError(
             f"No saved logic for version {version}: {path}\n"

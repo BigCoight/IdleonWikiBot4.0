@@ -29,12 +29,14 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
+from idleonwikibot import paths
 from idleonwikibot.core.export.find_index import (
     HANDLER,
     INDEX_FILE,
     REPO,
     RULE,
     SECTION,
+    build_index,
     normal,
 )
 
@@ -199,7 +201,7 @@ def search(directory: Path, label: str, query: str) -> Result:
         FileNotFoundError: If the build has no index; the message names the
             command that writes it.
     """
-    index = directory / INDEX_FILE
+    index = paths.reading(directory / INDEX_FILE)
     if not index.is_file():
         raise FileNotFoundError(
             f"No search index for {label} at {index}. "
@@ -241,6 +243,37 @@ def search(directory: Path, label: str, query: str) -> Result:
     )
 
 
+#: Where an older build's index is built when it is searched: one build at a
+#: time, replaced by the next build searched and never kept per build. The
+#: newest build keeps its own beside its export.
+ON_DEMAND = paths.GENERATED_ROOT / "find"
+
+
+def index_for(label: str, exported_root: Path, sections_root: Path, scratch: Path = ON_DEMAND) -> Path:
+    """The folder holding ``label``'s search index: its export's own, else one built now in ``scratch``.
+
+    Raises:
+        FileNotFoundError: If the build was not exported.
+    """
+    kept = paths.reading(exported_root / label / INDEX_FILE)
+    if kept.is_file():
+        return kept.parent
+    exported = paths.reading(exported_root / label)
+    if not (exported / "repo").is_dir():
+        raise FileNotFoundError(f"{label} has no export to search: `python -m idleonwikibot export --version {label}`.")
+    folder = scratch / label
+    index = folder / INDEX_FILE
+    if index.is_file() and index.stat().st_mtime >= (exported / "repo").stat().st_mtime:
+        return folder
+    for other in (paths.listing(scratch) if scratch.is_dir() else []):
+        (other / INDEX_FILE).unlink(missing_ok=True)
+        if other.is_dir() and not any(other.iterdir()):
+            other.rmdir()
+    folder.mkdir(parents=True, exist_ok=True)
+    build_index(label, paths.reading(sections_root / label), exported, index)
+    return folder
+
+
 @cache
 def _repository(path: Path, stamp: float) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -253,7 +286,7 @@ def row_of(directory: Path, repo: str, key: str) -> dict[str, Any]:
         KeyError: If the repository has no such row.
         FileNotFoundError: If the build did not export that repository.
     """
-    path = directory / "repo" / f"{repo}.json"
+    path = paths.reading(directory / "repo" / f"{repo}.json")
     data = _repository(path, path.stat().st_mtime)
     row = data[key] if isinstance(data, dict) else data[int(key)]
     return dict(_flatten(row, ()))

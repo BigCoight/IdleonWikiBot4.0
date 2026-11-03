@@ -7,6 +7,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.client import Wiki
 
@@ -131,7 +132,7 @@ def builds(
     """
     found = []
     for label in order:
-        root = exported_root / label / "wikitext" / "changes"
+        root = paths.reading(exported_root / label / "wikitext" / "changes")
         path = root / DATA_FILE
         if not path.is_file():
             continue

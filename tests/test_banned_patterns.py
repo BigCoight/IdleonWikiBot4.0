@@ -57,6 +57,13 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "the subjects' shared readers: subjects/_core/shared.py",
     ),
     (
+        "generated path by hand",
+        r"""/\s*["']generated["']|["']generated["']\s*/|joinpath\([^)]*["']generated["']""",
+        ("paths.py",),
+        "a generated path: a root in `paths.py` (`GENERATED_ROOT`, `SECTIONS_ROOT`, `EXPORTED_ROOT`, `CACHE_ROOT`, "
+        "`generated_of(checkout)`), read through `paths.reading`",
+    ),
+    (
         "node walk",
         r"def _?every_node\(",
         ("core/extract/nodes.py",),

@@ -41,6 +41,7 @@ from difflib import unified_diff
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.store import update_checklist
 from idleonwikibot.core.store.report import AT_THE_TIME
 from idleonwikibot.core.wiki import changes, upload
@@ -140,7 +141,7 @@ def changelog_drafts(wiki: Wiki, exported_root: Path, label: str) -> Plan:
             refuses to publish.
     """
     version_root = exported_root / label
-    tree_root = folder_of(version_root, Tree.CHANGES)
+    tree_root = paths.reading(folder_of(version_root, Tree.CHANGES))
     if not tree_root.is_dir():
         raise FileNotFoundError(f"nothing written at {tree_root}; run `wiki-changes` first")
     if changes.read_mode(tree_root) == AT_THE_TIME:
@@ -151,7 +152,7 @@ def changelog_drafts(wiki: Wiki, exported_root: Path, label: str) -> Plan:
     hub = changes.hub_title(label)
     data = data_title(label)
     written = changelog_page_written(tree_root, label)
-    omitted = upload.omitted_pages(root_of(version_root))
+    omitted = upload.omitted_pages(paths.reading(root_of(version_root)))
     plan = Plan("changelog", label)
     plan.held = [f"{title}: {why}" for title, why in omitted.items()]
     plan.held += [f"{name}: {why}" for name, why in held_written(tree_root).items()]

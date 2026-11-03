@@ -199,7 +199,7 @@ def search(query: str) -> list[Entry]:
 
 def counts(exported: Path, label: str) -> dict[str, int]:
     """``repository -> rows`` for one build: from its index, else counted."""
-    index = exported / label / INDEX_FILE
+    index = paths.reading(exported / label / INDEX_FILE)
     if index.is_file():
         import sqlite3
 
@@ -209,7 +209,7 @@ def counts(exported: Path, label: str) -> dict[str, int]:
         finally:
             db.close()
     found: dict[str, int] = {}
-    for path in sorted((exported / label / "repo").rglob("*.json")):
+    for path in sorted(paths.reading(exported / label / "repo").rglob("*.json")):
         found[path.stem] = len(json.loads(path.read_text(encoding="utf-8")))
     return found
 
@@ -225,7 +225,7 @@ def builds(exported: Path) -> list[str]:
         return []
     return sorted(
         path.name
-        for path in exported.iterdir()
+        for path in paths.listing(exported)
         if path.name != "latest" and (path / "repo").is_dir()
     )
 
@@ -234,7 +234,7 @@ def health(exported: Path, name: str) -> list[Health]:
     """One repository's row count in every exported build."""
     found = []
     for label in builds(exported):
-        stamp = (exported / label / "repo").stat().st_mtime
+        stamp = paths.reading(exported / label / "repo").stat().st_mtime
         rows = _counts_cached(exported, label, stamp)
         found.append(Health(label, rows.get(name)))
     return found
@@ -258,7 +258,7 @@ def reading_rules(exported: Path, label: str, entry: Entry) -> dict[str, list[st
         return section in wanted or any(section.startswith(prefix) for prefix in prefixes)
 
     found: dict[str, list[str]] = {"rules": [], "handlers": []}
-    logic = exported / label / "logic"
+    logic = paths.reading(exported / label / "logic")
     rules = logic / "_rules.json"
     if rules.is_file():
         everything = frozenset(wanted)

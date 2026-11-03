@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.diff.sections import load_manifest
@@ -47,7 +48,7 @@ def run(args: argparse.Namespace) -> int:
         return fail(error)
     resolved.report()
 
-    manifest_path = args.sections_root / resolved.label / "_manifest.json"
+    manifest_path = paths.reading(args.sections_root / resolved.label / "_manifest.json")
     if manifest_path.is_file():
         print(f"reading {manifest_path}")
         manifest = load_manifest(resolved.label, args.sections_root)

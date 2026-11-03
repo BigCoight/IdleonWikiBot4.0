@@ -12,6 +12,7 @@ import argparse
 from collections import Counter
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_archive_root,
     add_common,
@@ -80,7 +81,7 @@ def run_wiki_diff(args: argparse.Namespace) -> int:
     except (MissingArtefact, NotExtracted) as error:
         return fail(error)
 
-    ours_root = folder_of(args.exported_root / resolved.label, Tree.REPO)
+    ours_root = paths.reading(folder_of(args.exported_root / resolved.label, Tree.REPO))
     if not ours_root.is_dir():
         return fail(f"nothing written at {ours_root}; run `wiki` first")
 

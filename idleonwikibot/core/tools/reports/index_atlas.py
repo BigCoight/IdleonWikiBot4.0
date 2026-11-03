@@ -219,7 +219,7 @@ def ragged_sections(version: str, sections: set[str]) -> set[str]:
     """
     ragged = set()
     for name in sections:
-        path = paths.SECTIONS_ROOT / version / f"{name}.json"
+        path = paths.reading(paths.SECTIONS_ROOT / version / f"{name}.json")
         rows = json.loads(path.read_text(encoding="utf-8"))
         if not (isinstance(rows, list) and rows):
             continue
@@ -498,7 +498,7 @@ def main() -> None:
 
     data = args.bundle.read_bytes() if args.bundle else load_bundle().data
     version = Version(args.version)
-    sections = {p.stem for p in (paths.SECTIONS_ROOT / args.version).glob("*.json")}
+    sections = {p.stem for p in paths.reading(paths.SECTIONS_ROOT / args.version).glob("*.json")}
     entries = build(data, sections)
 
     wanted = used_indexes(args.source, ragged_sections(args.version, sections))

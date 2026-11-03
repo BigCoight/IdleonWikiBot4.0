@@ -37,6 +37,23 @@ directory they sit in. The one path written in full is `generated/`, because it
 is a sibling of the code rather than part of it, and because it is deletable
 where the code is not.
 
+There is one `generated/`, the main checkout's. A worktree has none of its own:
+it reads the main checkout's folder in place and writes what it rebuilds into its
+branch's overlay, `generated/branches/<branch>/`. A read goes through
+`paths.reading`, which takes the overlay's copy of a path when it holds one and
+the shared copy otherwise, so a branch's rebuild never touches main's files.
+Caches keyed by the code that made them (`generated/cache/`: the export cache,
+the unpacked pictures, the app's pages) are shared outright. Nothing is linked,
+so removing a worktree cannot reach the shared folder;
+`python -m idleonwikibot.core.tools.overlays --remove <branch>` removes one
+overlay at its merge. `IDLEON_GENERATED` names another
+folder, written in place with no overlay.
+
+`generated/exported/latest/` is the one tracked part: the newest build's export
+in plain JSON. It is always the running checkout's own copy, never the shared
+folder's, so a branch's refresh shows in the branch's own diff and reaches main
+only by merge.
+
 The important boundary is `generated/sections/`. **Nothing downstream of it ever sees
 JavaScript.** Repositories read plain JSON, which means they can be tested against a
 small fixture instead of a 36 MB bundle, and a parsing bug is separable from a

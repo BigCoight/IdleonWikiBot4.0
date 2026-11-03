@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, ClassVar
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import history
 from idleonwikibot.facts.events.event_pet_gambles import (
@@ -39,7 +40,7 @@ class EventPetHistoryRepo(Repository[EventPetEra]):
 
     def build(self) -> None:
         own = self.version.fact_records().get(EVENT_PET_GAMBLES.name) or {}
-        root = self.history_root or history.folder(EXPORTED_ROOT)
+        root = self.history_root or paths.reading(history.folder(EXPORTED_ROOT))
         builds = stored(self, history.EVENT_PETS, root, own)
         events = _events(root)
         for kind in KINDS:

@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, ClassVar
 
+from idleonwikibot import paths
 from idleonwikibot.core.store import history
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.limited_specials import SECTION, lineup, offers
@@ -79,7 +80,7 @@ class LimitedSpecialsHistoryRepo(Repository[LimitedSpecialsPeriod]):
     def _builds(self) -> list[Build]:
         """(label, published, lineup) per build, oldest first, this build's last."""
         sha256 = str(self.version.manifest().get("sha256") or "")
-        root = self.history_root or history.folder(EXPORTED_ROOT)
+        root = self.history_root or paths.reading(history.folder(EXPORTED_ROOT))
         found: list[Build] = []
         own: datetime | None = None
         for one in history.read(root / history.LIMITED_SPECIALS[0]):

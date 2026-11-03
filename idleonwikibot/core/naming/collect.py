@@ -26,6 +26,7 @@ from pathlib import Path
 
 from tree_sitter import Tree
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.compared import Comparison
 from idleonwikibot.core.extract.writes import find_slot_reads, find_slot_writes
 from idleonwikibot.core.logic.rules import RuleRecord
@@ -165,7 +166,7 @@ def build(
     formulas = [record.formula for record in rules.values()]
     known = Version(version, strict=False)
     if sections is None:
-        sections = {path.stem for path in known.sections_root.joinpath(version).glob("*.json")}
+        sections = {path.stem for path in paths.reading(known.sections_root / version).glob("*.json")}
 
     table = Table(version=version)
     table.rows += save_slots.collect(

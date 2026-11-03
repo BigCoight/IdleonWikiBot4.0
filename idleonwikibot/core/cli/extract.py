@@ -31,6 +31,7 @@ import json
 import time
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli import progress
 from idleonwikibot.core.cli.common import add_archive_root, add_common, add_workers, fail
 from idleonwikibot.core.cli.resolve import Resolution, add_version, bundle_for
@@ -173,7 +174,7 @@ def _archived_pak(resolved: Resolution) -> Path | None:
 
 def _facts_only(source: BundleSource, destination: Path, only: list[str], workers: int | None = None) -> int:
     """Rewrite one build's ``_customblocks.json`` from its bundle, or just ``only``'s records in it."""
-    if not destination.is_dir():
+    if not paths.reading(destination).is_dir():
         return fail(
             f"no sections at {destination}: extract the build in full first; "
             f"--facts-only rewrites one section of an extraction"
@@ -206,9 +207,10 @@ def _facts_from_history(source: BundleSource, destination: Path, label: str, roo
     """Rewrite one build's facts from their histories, and reread from the bundle only those the
     histories do not hold for the build's declarations."""
     path = destination / f"{FACTS_SECTION}.json"
-    if not path.is_file():
+    if not paths.reading(path).is_file():
         return fail(f"no {path}: extract the build in full first")
     held, missing = held_records(all_facts(), label, root)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(dict(sorted(held.items())), indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"  from histories    : {len(held)} facts, {len(missing)} to read from the bundle")
     if not missing:

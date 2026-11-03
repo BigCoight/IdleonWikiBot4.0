@@ -98,7 +98,7 @@ class ExportCache:
         """
         version = self.version
         sections = [
-            f"{one}={digest_file(version.directory / f'{one}.json')}"
+            f"{one}={digest_file(version.file(f'{one}.json'))}"
             for one in reads.get("sections", [])
             if one != FACTS_SECTION
         ]

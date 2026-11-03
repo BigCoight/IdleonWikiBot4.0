@@ -22,6 +22,7 @@ import re
 
 from PIL import Image
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import (
     add_api,
     add_archive_root,
@@ -79,7 +80,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
         version = Version(resolved.label, args.sections_root)
-        images = ImageIndex(args.exported_root / resolved.label / "images")
+        images = ImageIndex(paths.reading(args.exported_root / resolved.label / "images"))
         charts = [one for one in star_charts.CHARTS if not args.chart or one.name in args.chart]
         by_world = _constellations(version)
         worlds = [one for one in sorted(by_world) if not args.world or one in args.world]

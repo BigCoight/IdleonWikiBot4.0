@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, ClassVar
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import history
 from idleonwikibot.core.store.event_shop import (
@@ -80,7 +81,7 @@ class EventShopHistoryRepo(Repository[EventShopHistory]):
 
     def _editions(self) -> list[tuple[str, dict[str, Any]]]:
         """(first build, record) per edition, oldest first, this build's last."""
-        root = self.history_root or history.folder(EXPORTED_ROOT)
+        root = self.history_root or paths.reading(history.folder(EXPORTED_ROOT))
         sha256 = str(self.version.manifest().get("sha256") or "")
         stored: list[tuple[str, dict[str, Any]]] = []
         for one in history.read(root / history.EVENT_SHOP[0]):

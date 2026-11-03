@@ -34,6 +34,7 @@ from typing import Any
 
 from tree_sitter import Node, Query, QueryCursor, QueryError
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.arithmetic import added
 from idleonwikibot.core.extract.errors import UnknownIdentifier, UnsupportedConstruct
 from idleonwikibot.core.extract.evaluate import Evaluator
@@ -289,7 +290,7 @@ def _match_together(root: Node, pattern: str) -> None:
     """Match ``pattern`` and every pattern asked of a bundle before in one walk,
     and remember each pattern's matches."""
     try:
-        known = set(json.loads(WHOLE_BUNDLE_QUERIES.read_text(encoding="utf-8")))
+        known = set(json.loads(paths.reading(WHOLE_BUNDLE_QUERIES).read_text(encoding="utf-8")))
     except (OSError, ValueError):
         known = set()
     if pattern not in known:

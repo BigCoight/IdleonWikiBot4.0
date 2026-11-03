@@ -24,6 +24,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.app import preparing
 from idleonwikibot.core.tools.labelling import check_job, evidence, preview, save, shapes
 from idleonwikibot.core.tools.labelling.existing import Opened, open_repository
@@ -77,7 +78,7 @@ def section_rows(roots: Roots, label: str) -> list[SectionRow]:
         for name in repo.sections:
             readers.setdefault(name, []).append(repo.__name__)
     found = []
-    for path in sorted((roots.sections / label).glob("*.json")):
+    for path in sorted(paths.reading(roots.sections / label).glob("*.json")):
         if path.stem.startswith("_"):
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -117,7 +118,7 @@ def section_data(roots: Roots, label: str, section: str) -> Any:
     Raises:
         KeyError: If the build has no such section.
     """
-    path = roots.sections / label / f"{section}.json"
+    path = paths.reading(roots.sections / label / f"{section}.json")
     if not path.is_file():
         raise KeyError(
             f"{label} has no section {section!r} under {roots.sections}. "
@@ -144,7 +145,7 @@ def section_evidence(
         "label-evidence",
         (str(roots.exported), label),
         f"Reading the repositories of {label} and the handlers that read its tables",
-        lambda: (*_keys(str(roots.exported / label / "repo")), _readers(label, str(roots.exported))),
+        lambda: (*_keys(str(paths.reading(roots.exported / label / "repo"))), _readers(label, str(roots.exported))),
         expected=6.0,
     )
     return evidence.section_evidence(

@@ -50,6 +50,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.diff.assets import AssetDiff
 from idleonwikibot.core.diff.changelog.pages import PatchPages
 from idleonwikibot.core.diff.logic import LogicDiff
@@ -146,7 +147,7 @@ class Arrivals:
 
 def _image_index(exported_root: Path, label: str) -> dict[str, str]:
     """Asset id to the file the image export wrote for it, where it ran."""
-    path = exported_root / label / "images" / IMAGE_INDEX
+    path = paths.reading(exported_root / label / "images" / IMAGE_INDEX)
     if not path.is_file():
         return {}
     payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
@@ -156,7 +157,7 @@ def _image_index(exported_root: Path, label: str) -> dict[str, str]:
 
 def _excluded(exported_root: Path, label: str) -> dict[str, str]:
     """Asset id to why the image export left it out, where it ran."""
-    path = exported_root / label / "images" / IMAGE_INDEX
+    path = paths.reading(exported_root / label / "images" / IMAGE_INDEX)
     if not path.is_file():
         return {}
     payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
@@ -206,7 +207,7 @@ def _gather_art(report: Changelog, exported_root: Path, found: Arrivals) -> set[
             )
         )
         if where.startswith(SHEETS):
-            sheet = exported_root / report.new.label / "images" / where
+            sheet = paths.reading(exported_root / report.new.label / "images" / where)
             found.sheets.append(
                 Sheet(
                     key=_stem(change.id),
@@ -311,7 +312,7 @@ def write_new(report: Changelog, exported_root: Path) -> Path:
     destination.mkdir(parents=True, exist_ok=True)
 
     written = _image_index(exported_root, report.new.label)
-    source = exported_root / report.new.label / "images"
+    source = paths.reading(exported_root / report.new.label / "images")
     copied = [one for one in found.art if one.picture]
     if copied:
         pictures.mkdir(parents=True, exist_ok=True)

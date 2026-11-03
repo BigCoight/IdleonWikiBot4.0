@@ -29,6 +29,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.coverage.not_yet_read import NotYetRead
 from idleonwikibot.core.diff.assets import AssetDiff
 from idleonwikibot.core.diff.data import ExportDiff
@@ -129,8 +130,8 @@ def build_report(
     report.retired_facts = {name: why for name, why in report.refused_facts.items() if why.startswith(RETIRED)}
     for name in report.retired_facts:
         del report.refused_facts[name]
-    current = _problems(exported_root / label)
-    held = _problems(exported_root / lists.previous) if lists.previous else None
+    current = _problems(paths.reading(exported_root / label))
+    held = _problems(paths.reading(exported_root / lists.previous)) if lists.previous else None
     report.problems_compared = held is not None
     for name, messages in (current or {}).items():
         before = set((held or {}).get(name, []))
@@ -153,7 +154,7 @@ def build_report(
     }
     report.compared = list(lists.compared)
     if lists.previous:
-        report.changed_facts = changed_facts(sections_root / lists.previous, sections_root / label)
+        report.changed_facts = changed_facts(paths.reading(sections_root / lists.previous), paths.reading(sections_root / label))
     if changelog is not None:
         report.changes = [
             Change(one.title, summarise(one.result) if one.made else "not made", one.needs_attention)
@@ -229,7 +230,7 @@ def load_report(label: str, exported_root: Path) -> UpdateReport:
     Raises:
         FileNotFoundError: If ``update`` never wrote one for that build.
     """
-    path = exported_root / label / REPORT_FILE
+    path = paths.reading(exported_root / label / REPORT_FILE)
     if not path.is_file():
         raise FileNotFoundError(
             f"No update report for {label}: `update` writes one when it captures a build."
@@ -243,7 +244,7 @@ def problems_at(directory: Path) -> dict[str, list[str]] | None:
 
 
 def _problems(directory: Path) -> dict[str, list[str]] | None:
-    path = directory / PROBLEMS
+    path = paths.reading(directory / PROBLEMS)
     if not path.is_file():
         return None
     found: dict[str, list[str]] = json.loads(path.read_text(encoding="utf-8"))
