@@ -10,6 +10,9 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
 
+#: The section the server pass writes the `_vars` document as.
+VARS = "_server_vars"
+
 
 class ServerReading(Model):
     """One reading of a server document (``_vars``): its fields as the server holds them, each read by the

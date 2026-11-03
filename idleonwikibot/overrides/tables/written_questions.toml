@@ -662,3 +662,20 @@ known = """The screen shows Pet Mart+ when every companion in the day's shop is 
 `getCompanionInfoMe().length` is 50 or more. Each entry of that list is one owned companion record, and a
 player may hold more than one copy of a companion, tradeable and untradeable."""
 underived = "the list's length is clear in the code; whether a second copy is meant to count toward 50 is a question of intent"
+
+[[question]]
+about = "NONdummies[42] (DungeonCalc DungeonCredit_Bonus, DungeonCredit_Bonus2)"
+ask = "What is the dungeon run multiplier NONdummies[42], and what do OptionsListAccount[76] and [93] count?"
+known = """Both picked-up dungeon credits and flurbos are multiplied by max(1, NONdummies[42]). It is set when a
+run starts while OptionsListAccount[77] is 0: to 1, or, with a party of 3 or more and the dungeon actor's
+_GenINFO[60] at 1, to max(1, min(20, OptionsListAccount[76] - 1)) where OptionsListAccount[93] is 1 (which it
+then clears), else to max(1, min(3, OptionsListAccount[76] - 1))."""
+underived = "the code shows how the number is set, not what the player does to raise OptionsListAccount[76] or to set [93]"
+
+[[question]]
+about = "ActorEvents_498 _GenINFO[109] and _GenINFO[12] (DungeonCalc DungeonCredit_Bonus)"
+ask = "In the dungeon, what are _GenINFO[109], which multiplies trait bonuses 24 to 27 in the credit bonus, and _GenINFO[12], which adds a step per 5 to credits and per 10 to flurbos?"
+known = """DungeonCredit_Bonus reads (1 + (25 * FractalIslandBonus + CardBonus 65 + _GenINFO[109] * (TraitBonus 24 + 25 +
+26 + 27)) / 100) * (1 + floor(_GenINFO[12] / 5)); DungeonCredit_Bonus2 adds floor(_GenINFO[12] / 10). Both are the
+dungeon actor's (PixelHelperActor[9], ActorEvents_498); no line of that actor's code assigns _GenINFO[109]."""
+underived = "the values are the running dungeon's state, set where the code does not name them"
