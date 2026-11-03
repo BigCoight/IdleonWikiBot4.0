@@ -33,7 +33,6 @@ DRAWS_ITS_OWN = {
     "Module_Summoning.lua": 1,
     "Module_Talent.lua": 2,
     "Template_AreaSection.wiki": 1,
-    "Template_CompanionTable.wiki": 1,
     "Template_GemShopTable.wiki": 1,
     "Template_ItemDropHead.wiki": 1,
     "Template_ItemRecipeTabs.wiki": 2,

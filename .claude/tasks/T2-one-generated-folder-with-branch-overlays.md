@@ -1,0 +1,40 @@
+# Task T2 — One generated folder, in main's checkout; a branch writes only its own overlay
+
+**Model:** Opus · **Effort:** `high` · **Size:** L — a path resolver every command and test goes through. About 65 files reach for the generated roots, and 8 more build `"generated"` paths by hand.
+
+**Read [`.claude/WORKER.md`](../WORKER.md) first.** **Lean**: fewest calls, batched scripts, short reports.
+
+## Source
+
+The maintainer, 2026-11-03: IdleonWork reached about 127 GB. Main's `generated/` is 21.2 GB, `wt-W121`'s is a second full copy at 19.9 GB, and every worktree builds its own. Asked for "one source of generated, without links that would cause you to delete them, and for them to not be git tracked". Choices made:
+
+- **Where it lives:** main's checkout `generated/`. Every worktree reads it in place, the way `archive-old/` is read today (`paths.old_archive_root`, `IDLEON_OLD_ARCHIVE`). There are no junctions or symlinks anywhere.
+- **A branch's runs:** a worktree writes only what it rebuilds, into an overlay of its own inside main's generated folder (`generated/branches/<branch>/`). It reads everything else from the shared folder. Main's output is never overwritten by a branch. An overlay is removed with its branch at merge, by name and never in bulk.
+- **Tracking:** `generated/exported/latest/` stays tracked as the reviewable copy of the newest build's export. Everything else under `generated/` stays untracked, as it is now (`history/` included: untrack it).
+
+## The work
+
+1. **`paths.py`:** `GENERATED_ROOT` becomes the main checkout's `generated/`, with an environment variable to point elsewhere (the `IDLEON_OLD_ARCHIVE` pattern). Add the overlay root for the running branch (none on main).
+2. **One resolver for reads and writes:**
+   - A read looks in the overlay first, then the shared folder.
+   - A write from a worktree goes to the overlay.
+   - Every reach for `GENERATED_ROOT`, `SECTIONS_ROOT`, `EXPORTED_ROOT` and `CACHE_ROOT`, and every hand-built `"generated"` path, goes through it.
+   - A guard test fails on a new hand-built generated path.
+3. **The tracked `latest/`:** decide which checkout's copy is written (main's tracked files, or the branch's own checkout so its diff shows in its commits) and say why in the docs. `history/` is removed from git's index; the files stay.
+4. **Existing tools:**
+   - `output_compare`'s scratch trees and the facts history already point at main.
+   - "Worktree builds write into main's generated" stops being a hazard once branch writes land in the overlay.
+   - The app's job logs and run log stay main's.
+5. **Docs and rules:**
+   - `docs/` and `CLAUDE.md`'s layout line updated.
+   - `.claude/WORKER.md`: a worktree has no `generated/` of its own; its runs fill its overlay.
+   - Remove a worktree's own `generated/` only after the code reads main's. That removal is listed by path in the change note and done at merge with the maintainer's go, never in bulk.
+
+## Acceptance
+
+- A fresh worktree runs the pages and tests without building a `generated/` of its own.
+- A branch's rebuild leaves main's files byte-identical.
+- Removing a worktree cannot reach the shared folder.
+- No link anywhere under IdleonWork.
+
+**CHECK, DON'T RECALL.**

@@ -70,13 +70,25 @@
 		} );
 	}
 
+	/** The cell of ``row`` that starts at ``column``, counting each cell's colspan; null where a wider cell covers it. */
+	function cellAt( row, column ) {
+		var at = 0;
+		for ( var index = 0; index < row.cells.length && at <= column; index++ ) {
+			if ( at === column ) {
+				return row.cells[ index ];
+			}
+			at += row.cells[ index ].colSpan || 1;
+		}
+		return null;
+	}
+
 	function pin( table ) {
 		var columns = pinnedColumns( table );
 		var left = 0;
 		columns.forEach( function ( column ) {
 			var widest = 0;
 			Array.prototype.forEach.call( table.rows, function ( row ) {
-				var cell = row.cells.length > column && !row.classList.contains( 'gt-group' ) ? row.cells[ column ] : null;
+				var cell = row.classList.contains( 'gt-group' ) ? null : cellAt( row, column );
 				if ( cell ) {
 					cell.classList.add( 'gt-stick' );
 					cell.style.left = left + 'px';
@@ -85,7 +97,10 @@
 						cell.style.backgroundColor = backgroundOf( cell );
 						cell.setAttribute( 'data-gt-painted', '1' );
 					}
-					widest = Math.max( widest, cell.getBoundingClientRect().width );
+					// A heading over several columns is not this column's width.
+					if ( ( cell.colSpan || 1 ) === 1 ) {
+						widest = Math.max( widest, cell.getBoundingClientRect().width );
+					}
 				}
 			} );
 			left += widest;
