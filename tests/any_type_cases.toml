@@ -3790,10 +3790,6 @@
 "explicit-any" = 10
 "misc" = 193
 
-["idleonwikibot/subjects/enemies/boss.py"]
-"explicit-any" = 11
-"misc" = 52
-
 ["idleonwikibot/subjects/events/birthday_card.py"]
 "explicit-any" = 4
 "misc" = 8
@@ -5140,7 +5136,7 @@
 
 ["tests/test_wiki_boss.py"]
 "explicit-any" = 10
-"misc" = 65
+"misc" = 64
 
 ["tests/test_wiki_card_pack.py"]
 "attr-defined" = 3

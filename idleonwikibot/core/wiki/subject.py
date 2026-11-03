@@ -172,7 +172,7 @@ class Subject(_Checks):
         for name, block in self.blocks().items():
             if isinstance(block, Listed):
                 rows = block.published(self.source)
-                out[name] = rows
+                out[block.under or name] = rows
                 generated |= block.counted(self.source, rows)
             else:
                 out[block.under or name] = block.published(self.source)

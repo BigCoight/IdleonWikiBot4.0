@@ -102,5 +102,9 @@ class BaseItem(Model):
         """
         raise TypeError(f"{self.internal_name} ({self.type_gen}) has no {stat} column: it has no equipment stats")
 
+    def second_bonus(self) -> tuple[str, bool]:
+        """The item's second bonus, and whether the game rolls it: none on an item with no equipment stats."""
+        return "", False
+
     def render(self) -> str:
         return self.display_name

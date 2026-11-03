@@ -79,7 +79,7 @@ from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import
 )
 from idleonwikibot.subjects.account import tome, upgrade_vault
 from idleonwikibot.subjects.account.gem_shop import gemshop
-from idleonwikibot.subjects.enemies import boss
+from idleonwikibot.subjects.enemies.boss import Bosses
 from idleonwikibot.subjects.talents.classes import classes
 from idleonwikibot.subjects.world_2.killroy import killroy
 from idleonwikibot.subjects.world_2.post_office import post_office
@@ -145,8 +145,8 @@ def test_a_sum_the_gadget_refuses_is_refused() -> None:
 
 
 def test_the_showdown_formulas_give_the_listed_rows(cut_build: Version) -> None:
-    payload = boss._payload(Source.for_version(cut_build), cut_build.version)
-    showdowns = payload["showdowns"]
+    page = json.loads(Bosses(Source.for_version(cut_build), cut_build.version).page().text)
+    showdowns = page["_tables"]["values"]["values"]["showdowns"]
     rows = expanded(showdowns)
     for row in (rows[0], rows[47], rows[95]):
         at = row["showdown"]

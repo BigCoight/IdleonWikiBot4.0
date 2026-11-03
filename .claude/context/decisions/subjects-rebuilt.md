@@ -167,3 +167,4 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 - **Wiki shaping one page reads is a `Shown.of` in that page's subject**, calling the library and the override files; a view is for shaping several pages read. Game shaping is a repository's.
 - **A top-level list of rows is one library block, `d.Listed`**, its count under `_generated`: the Cargo pages (`Item`, `ItemSource`, `ItemUses`, `ItemExtras`, `Enemy`) become declared subjects with byte-identical output.
 - **A roll the game draws by a formula is read by its fact's shape**: the `item_uses` roll leaf gives a stepped amount's base, ratio, scale and power, with its check; no subject reads game code with a regex.
+- **Enemy loads to the same data** (the maintainer, 2026-11-03): its keys move later within rows (joined and `Shown` columns last) and whole floats are written as integers; the parsed page is equal, and that is accepted. The other Cargo pages stay byte-identical.

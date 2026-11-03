@@ -39,6 +39,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `name_key` (`core.wiki.words`): A name in a form a Cargo query can carry: its apostrophes removed, not escaped
 - `counted` (`core.wiki.words`): ``1 tool``, ``2 tools``: so many of a word; None for a thing that stands alone (no word)
 - class `Percent` (`models._core.units`): A figure the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
+- class `Milliseconds` (`models._core.units`): A time the game writes in milliseconds (a timer's delay)
 - `says` (`core.wiki.readouts`): One description split into what it does and what the game reads out
 - `without_phrases` (`core.wiki.readouts`): The game's text with each phrase cut from where it starts to the end of its ``@``-separated line, and a line left empty dropped
 - `item_field` (`core.wiki.cargo_fields`): One field of an item's row, or nothing where it holds nothing

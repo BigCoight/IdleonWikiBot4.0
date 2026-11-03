@@ -12,6 +12,7 @@ reaches for a repository it has not been given.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 
 from idleonwikibot.repos._core.base import AnyRepository
@@ -43,6 +44,7 @@ class Source:
     _quests: dict[str, tuple[str, str]] | None = None
     _card_sources: frozenset[str] | None = None
     _titles: dict[str, str] | None = None
+    _item_names: Counter[str] | None = None
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -98,6 +100,14 @@ class Source:
     def item_name(self, internal: str) -> str:
         """The name a reader knows an item by. A card's id works here too."""
         return self.named(NameSource.ITEM, internal)
+
+    def item_name_holders(self, name: str) -> int:
+        """How many items the wiki titles ``name`` (`item_name`)."""
+        if self._item_names is None:
+            prefix = f"{NameSource.ITEM.value}:"
+            self._item_names = Counter(self.item_name(key.removeprefix(prefix))
+                                       for key, _ in self.repo(DisplayNameRepo).items() if key.startswith(prefix))
+        return self._item_names[name]
 
     #: A card's name: a card's id is read as an item's.
     card_name = item_name

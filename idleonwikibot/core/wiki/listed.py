@@ -29,6 +29,7 @@ class Listed[R: Model = Model]:
         rows: The repository or View whose rows it lists, in its order.
         row: A row model adding display columns (`Shown`).
         counts: Each count ``_generated`` carries, by its name, in order (`Counted`).
+        under: The page key the list is published under, where it is not the attribute's name.
 
     Reads:
         A repository or view, its rows typed ``R``, and an optional `Shown` row over them.
@@ -46,6 +47,7 @@ class Listed[R: Model = Model]:
     _: KW_ONLY
     row: ShownOf[R] | None = None
     counts: Mapping[str, Counted] = field(default_factory=dict[str, Counted])
+    under: str | None = None
 
     def published(self, source: Source) -> list[Json]:
         """The rows as the page carries them."""

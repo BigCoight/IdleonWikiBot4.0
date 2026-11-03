@@ -38,6 +38,15 @@ class Percent(float):
         return fraction * 100
 
 
+class Milliseconds(float):
+    """A time the game writes in milliseconds (a timer's delay)."""
+
+    @staticmethod
+    def to_seconds(milliseconds: float) -> float:
+        """Milliseconds as seconds: ``15000`` becomes ``15``."""
+        return milliseconds / 1000
+
+
 def _percent(value: object) -> Percent:
     """A percent the game writes as a number or its text."""
     if isinstance(value, (str, int, float)) and not isinstance(value, bool):

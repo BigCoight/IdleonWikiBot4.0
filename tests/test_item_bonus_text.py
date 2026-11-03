@@ -13,7 +13,7 @@ from collections.abc import Callable
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.items.item import item_data
+from idleonwikibot.subjects.items.item import Item
 
 #: A number followed directly by a letter: a value glued to its words.
 GLUED = re.compile(r"^-?[\d.]+[A-Za-z]")
@@ -27,7 +27,7 @@ def test_no_value_is_glued_to_its_words(
 ) -> None:
     # 22 values on 1.22 began with `_` (_BASE_DAMAGE, _FRAMES, ...). Every one
     # must read "250 Base Damage"; a `%` text reads "5% Money" and is not glued.
-    page = item_data(Source.for_version(build := cut()), build.version)
+    page = Item(Source.for_version(build := cut()), build.version).page()
     rows = json.loads(page.text)["items"]
     glued = [
         (row["internalName"], field, row[field])

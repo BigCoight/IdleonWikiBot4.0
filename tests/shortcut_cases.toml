@@ -173,11 +173,8 @@
 "untyped read" = 1
 
 ["subjects"."subjects/enemies/boss.py"]
-"formula" = 8
-"lookup" = 15
-"method" = 15
-"rounding" = 19
-"untyped read" = 7
+"formula" = 3
+"rounding" = 3
 
 ["subjects"."subjects/events/birthday_card.py"]
 "lookup" = 3
@@ -238,25 +235,19 @@
 "untyped read" = 5
 
 ["subjects"."subjects/items/item.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 1
-"untyped read" = 1
+"formula" = 1
+"lookup" = 2
 
 ["subjects"."subjects/items/item_extras.py"]
-"formula" = 1
-"lookup" = 21
-"method" = 2
-"rounding" = 2
-"untyped read" = 2
+"lookup" = 2
+"rounding" = 1
 
 ["subjects"."subjects/items/item_source.py"]
-"formula" = 6
-"lambda" = 1
-"lookup" = 11
-"method" = 10
-"rounding" = 4
-"untyped read" = 8
+"formula" = 5
+"lookup" = 4
+"method" = 7
+"rounding" = 3
+"untyped read" = 3
 
 ["subjects"."subjects/npcs/npc.py"]
 "formula" = 1
@@ -1522,9 +1513,6 @@
 
 ["hand rebuilds"."subjects/card_pack.py"]
 "unit scaling" = 3
-
-["hand rebuilds"."subjects/enemies/boss.py"]
-"unit scaling" = 2
 
 ["hand rebuilds"."subjects/talents/talent_book_library/talent_book_library.py"]
 "unit scaling" = 3

@@ -23,6 +23,9 @@ class KeychainItem(StatItem):
     #: Whether a second bonus is rolled from the same rows as the first.
     second_bonus_rolled: bool = False
 
+    def second_bonus(self) -> tuple[str, bool]:
+        return self.misc_2, self.second_bonus_rolled
+
     @classmethod
     def from_definition(
         cls, definition: ItemDefinition, bonus: str = ""
