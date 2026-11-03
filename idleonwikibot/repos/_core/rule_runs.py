@@ -22,6 +22,7 @@ from idleonwikibot.core.logic.rule_environment import (
 )
 from idleonwikibot.facts.plumbing.rules.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS
+from idleonwikibot.facts.plumbing.rules.seeded_random import SEEDED_RANDOM
 from idleonwikibot.repos._core.overrides.saves import named_slot, save_verdicts
 from idleonwikibot.repos._core.version import Version
 
@@ -51,6 +52,7 @@ def environment(repository: ReadsFacts, slots: Mapping[str, int] | None = None) 
         section=version.section_read_by_rules,
         scratch=frozenset(name for name, verdict in save_verdicts().items() if verdict.verdict == CACHE),
         profile=build_profile(None if updates is None else updates.after_load, scenes),
+        rng=repository.fact(SEEDED_RANDOM),
     )
     called = repository.fact(RULE_CALLS)
     return Environment(build, calls={} if called is None else called.calls, slots=named_slots(slots or {}))
