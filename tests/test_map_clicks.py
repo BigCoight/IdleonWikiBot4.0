@@ -32,9 +32,10 @@ def _record() -> dict[str, Json]:
 
 
 def test_a_region_is_bound_to_its_handler_and_the_menu_the_handler_opens() -> None:
-    assert _record()["regions"] == {"3": [[6, "_event_Anvil", 0.1, 2], [0, "_event_Portal1", None, None]]}
+    assert _record()["regions"] == {"3": [{"region": 6, "handler": "_event_Anvil", "menu": 0.1, "menu2": 2},
+                                       {"region": 0, "handler": "_event_Portal1", "menu": None, "menu2": None}]}
 
 
 def test_each_picture_the_release_handler_tests_is_clickable_by_if_or_chain_or_conditional() -> None:
-    assert _record()["actors"] == {"358": {"Vote": [None, 66], "Owl": [None, None], "Kangaroo": [None, None],
-                                           "Toucan": [None, None]}}
+    assert _record()["actors"] == {"358": {"Vote": {"menu": None, "menu2": 66}, **dict.fromkeys(
+        ("Owl", "Kangaroo", "Toucan"), {"menu": None, "menu2": None})}}

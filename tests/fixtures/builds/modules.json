@@ -171,6 +171,9 @@
  "test_map_exits": [
   "1.22"
  ],
+ "test_map_station": [
+  "1.25"
+ ],
  "test_masterclass_drops": [
   "1.22"
  ],

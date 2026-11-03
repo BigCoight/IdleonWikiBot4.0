@@ -6,3 +6,5 @@ from __future__ import annotations
 from idleonwikibot.overrides.constants import Check, game_claim
 
 LABEL_WIDTH = game_claim(3, check=Check.REPOSITORY, why="layout: the repository records a problem when a build's list or row does not have this width")
+#: How much smaller a map draws a sprite's frame than the resource table states it.
+FRAME_SCALE = game_claim(0.5, check=Check.REPOSITORY, why="layout: MapStationRepo records a problem for a region whose handler opens a menu and covers no actor at this scale")

@@ -5,20 +5,34 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.facts.shapes.scene_clicks import Clicks
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.repos._core.places import Place
 
 
+class MapClick(Model):
+    """The menu a click opens: what it sets ``MenuType`` and ``MenuType2`` to, none where it sets neither."""
+
+    menu: Numeric | None = None
+    menu2: Numeric | None = None
+
+    @property
+    def opens_a_menu(self) -> bool:
+        return self.menu is not None or self.menu2 is not None
+
+
+class MapRegionClick(MapClick):
+    """A region a map's code binds a click to, and the handler it runs."""
+
+    region: Count
+    handler: str
+
+
 class MapClicksRecord(Model):
-    """The ``map_clicks`` record.
+    """The ``map_clicks`` record: per scene, each region its code binds a click to; per actor type,
+    each picture its click handlers test."""
 
-    ``regions``: per scene, each region its code binds a click to, as ``[region, handler, menu,
-    menu2]``. ``actors``: per actor type, each picture its click handler tests, as ``[menu,
-    menu2]``. ``menu`` and ``menu2`` are what the click sets ``MenuType`` and ``MenuType2`` to,
-    ``None`` where it sets neither.
-    """
-
-    regions: dict[str, list[list[int | float | str | None]]]
-    actors: dict[str, dict[str, list[int | float | None]]]
+    regions: dict[str, list[MapRegionClick]]
+    actors: dict[str, dict[str, MapClick]]
 
 
 MAP_CLICKS = Fact(

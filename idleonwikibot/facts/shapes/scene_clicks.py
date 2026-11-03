@@ -11,7 +11,7 @@ Two kinds of behaviour bind a click:
   ``MenuType2`` (``MenuType = 1, MenuType2 = 14``); a handler that opens none (a portal, a walk)
   sets neither.
 - **An actor type's behaviour** (``scripts.ActorEvents_<type>``) tests the clicked actor's picture
-  in its ``_event_release`` handler, by an ``if``, a ``?:`` or an ``&&``::
+  in its ``_event_press`` and ``_event_release`` handlers, by an ``if``, a ``?:`` or an ``&&``::
 
       if ("Vote" == this.actor.getAnimation()) ... MenuType2 = 66 ...
       else if ("Owl" == this.actor.getAnimation()) ...
@@ -20,8 +20,8 @@ Two kinds of behaviour bind a click:
   Each picture a test names is clickable; the menu is the first ``MenuType2`` what runs when the
   test holds sets.
 
-The record: ``{"regions": {scene: [[region, handler, menu, menu2], ...]}, "actors": {type:
-{picture: [menu, menu2]}}}``, ``menu`` and ``menu2`` ``None`` where the click sets neither.
+The record: ``{"regions": {scene: [{region, handler, menu, menu2}, ...]}, "actors": {type:
+{picture: {menu, menu2}}}}``, ``menu`` and ``menu2`` ``None`` where the click sets neither.
 """
 
 from __future__ import annotations
@@ -43,7 +43,8 @@ from idleonwikibot.facts.shapes.scenes import acts_in_order, called, property_of
 
 #: The handler a map binds a region to, and the one an actor type's click runs.
 REGION_EVENT = "whenMousedOver"
-RELEASE = "_event_release"
+#: The handlers an actor type's click runs: on the press and on the release.
+CLICK_HANDLERS = ("_event_press", "_event_release")
 #: The game attributes a click opens a menu by, and the object they are set on.
 MENUS = ("MenuType", "MenuType2")
 ATTRIBUTES = "gameAttributes.h"
@@ -61,8 +62,8 @@ def methods(prototype: Node, source: bytes) -> dict[str, Node]:
     return found
 
 
-def _menu(node: Node, source: bytes) -> list[Json]:
-    """The first number each of `MENUS` is set to under ``node``, ``None`` for one never set."""
+def _menu(node: Node, source: bytes) -> dict[str, Json]:
+    """``{"menu", "menu2"}``: the first number each of `MENUS` is set to under ``node``, ``None`` for one never set."""
     menu: dict[str, Json] = {}
     for act in acts_in_order(node):
         if act.type != "assignment_expression":
@@ -72,7 +73,7 @@ def _menu(node: Node, source: bytes) -> list[Json]:
         if (name in MENUS and name not in menu and right.type == "number"
                 and owner is not None and text_of(owner, source).endswith(ATTRIBUTES)):
             menu[name] = literal(right, source)
-    return [menu.get(name) for name in MENUS]
+    return {"menu": menu.get("MenuType"), "menu2": menu.get("MenuType2")}
 
 
 def _region(listener: Node, source: bytes) -> tuple[int, str] | None:
@@ -94,7 +95,8 @@ def _scene_clicks(prototype: Node, source: bytes) -> list[Json]:
     if init is None:
         return []
     bound = [found for act in acts_in_order(init) if (found := _region(act, source)) is not None]
-    return [[region, name, *(_menu(handlers[name], source) if name in handlers else [None, None])]
+    return [{"region": region, "handler": name,
+             **(_menu(handlers[name], source) if name in handlers else {"menu": None, "menu2": None})}
             for region, name in bound]
 
 
@@ -122,11 +124,9 @@ def _branch(node: Node) -> tuple[Node, Node] | None:
 
 
 def _actor_clicks(prototype: Node, source: bytes) -> dict[str, Json]:
-    release = methods(prototype, source).get(RELEASE)
+    handlers = methods(prototype, source)
     found: dict[str, Json] = {}
-    if release is None:
-        return found
-    for one in walk(release):
+    for one in (node for name in CLICK_HANDLERS if name in handlers for node in walk(handlers[name])):
         branch = _branch(one)
         if branch is None:
             continue
