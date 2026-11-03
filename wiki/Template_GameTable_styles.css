@@ -1481,13 +1481,36 @@ table.gt-ncards.gt-slots:not(.gt-as-table) tr > td.gt-empty {
 	}
 }
 
-/* A card's level box sits at its top right: the name's line fills the head. */
-table.gt-ncards.gt-as-cards tr > td.gt-title > div:first-child {
-	flex: 1 1 auto;
+/* A card's level box is pinned to the card's top right corner, in every card look, and the
+   name keeps clear of it. */
+table.gt-ncards.gt-as-cards tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+	position: relative;
+}
+table.gt-ncards.gt-as-cards tr > td .gt-level {
+	position: absolute;
+	top: 8px;
+	right: 10px;
+	z-index: 2;
+	float: none;
+	margin: 0;
+}
+table.gt-ncards.gt-as-cards tr[data-gt-level] > td.gt-title > div:first-child {
+	padding-right: 72px;
 }
 @media screen and (max-width: 850px) {
-	table.gt-ncards:not(.gt-as-table) tr > td.gt-title > div:first-child {
-		flex: 1 1 auto;
+	table.gt-ncards:not(.gt-as-table) tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
+		position: relative;
+	}
+	table.gt-ncards:not(.gt-as-table) tr > td .gt-level {
+		position: absolute;
+		top: 8px;
+		right: 10px;
+		z-index: 2;
+		float: none;
+		margin: 0;
+	}
+	table.gt-ncards:not(.gt-as-table) tr[data-gt-level] > td.gt-title > div:first-child {
+		padding-right: 72px;
 	}
 }
 
