@@ -344,6 +344,11 @@ class ItemId(str):
         return core_schema.no_info_after_validator_function(cls, core_schema.str_schema())
 
 
+
+class QuestKey(str):
+    """A quest's key, ``<NPC>: <quest>``, the NPC by its spaced game name. A page publishes it with the NPC
+    named by the title of its page."""
+
 #: A probability already written as a fraction, 0 to 1: a draw's chance, an item's share of one.
 Chance = Annotated[float, Field(ge=0, le=1)]
 

@@ -25,3 +25,10 @@ def name_key(name: str) -> str:
     never has to do it on the wiki, where the value may arrive HTML-escaped.
     """
     return name.replace("'", "")
+
+
+def counted(count: int, word: str | None) -> str | None:
+    """``1 tool``, ``2 tools``: so many of a word; None for a thing that stands alone (no word)."""
+    if word is None:
+        return None
+    return f"{count} {word}{'' if count == 1 else 's'}"

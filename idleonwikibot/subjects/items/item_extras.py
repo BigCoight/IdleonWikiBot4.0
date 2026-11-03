@@ -1,168 +1,45 @@
-"""``Module:ItemExtras/data.json``: the kind-specific blocks of each item."""
+"""``Module:ItemExtras/data.json``: each item's kind-specific blocks, a list for each kind: set memberships,
+cards, stamps, statues, fishing toolkits, golden foods and trap box times.
+
+A card's ``dropSource`` names where its chance comes from where that is not its own monster: the name that
+source carries in the item's sources list (``Module:ItemSource/data.json``). A stamp's ``effectText`` is the
+bonus a reader sees, ``effectCode`` the game's code for it.
+"""
 
 from __future__ import annotations
 
-import json
-from typing import Any
-
-from idleonwikibot.core.wiki.cargo_fields import item_field, nested, nested_entries
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.source_kind import SourceKind
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo import (
-    EquipmentSetMemberRepo,
-)
-from idleonwikibot.repos.items.item_repo import ItemRepo
-from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo
-from idleonwikibot.subjects.items.item_source import published_name
-
-#: The place this page is filed under: ``places.toml``'s system.
-PLACE = Place("Items")
+from idleonwikibot.repos.items import index as items
+from idleonwikibot.subjects.items.item_source import presented
 
 
-def _drop_source(source: Source, item: str, held: dict[str, Any]) -> str:
-    """Where a card's chance comes from, where it is not the card's own monster:
-    the name that source's row carries in the item's sources list."""
-    reference, kind = held.get("dropSource") or "", held.get("dropSourceKind") or ""
-    if not reference:
-        return ""
-    found = source.repo(ItemSourceRepo).get(item)
-    for one in found.sources if found is not None else []:
-        if (kind == SourceKind.Dungeon.value and one.kind == SourceKind.Dungeon) or (
-                one.kind == SourceKind.Drop and one.reference == reference):
-            return published_name(source, item, one)
-    return ""
+class CardShown(d.Shown[items.CardEntry]):
+    """A card's row and where its chance comes from."""
 
-def item_extras_data(source: Source, version: str) -> DataPage:
-    """The kind-specific blocks, which Cargo cannot hold on the item itself.
+    drop_source: str = ""
 
-    Seven tables from one page. Each is an object hanging off an item -- a
-    card's own row, a stamp's curve, a statue's bonus, a fishing toolkit, a
-    golden food, a set membership, a trap box's tiers -- and **Cargo has no
-    nesting**, so an object becomes a table rather than forty more columns on
-    `ItemData` that are empty on nine rows in ten.
+    @classmethod
+    def of(cls, one: items.CardEntry, source: Source, **given: object) -> CardShown:
+        block = one.block
+        found = source.repo(items.ItemSourceRepo).get(one.item) if block.drop_source else None
+        held = found.sources if found is not None else []
+        named = [presented(source, one.item, source_row)[0] for source_row in held
+                 if block.drop_source_kind == SourceKind.Dungeon.value and source_row.kind == SourceKind.Dungeon
+                 or source_row.kind == SourceKind.Drop and source_row.reference == block.drop_source]
+        return super().of(one, source, drop_source=next(iter(named), ""))
 
-    **What duplicates something already published is left out**, checked rather
-    than assumed: a card's `displayName`, a toolkit's `name` and `displayName`
-    and a trap box's `displayName` are all `ItemData.Name`, and a set's `item`
-    is the row's own key. Dropping the trap box's name leaves that block with
-    nothing but its tiers, which is why there is no `TrapBoxes` table.
 
-    **A constant is not a column.** A stamp's material carries
-    ``quantity: -1`` on all 128 and ``kind: Item`` on all 128 -- the real cost
-    is in `materialCostBase` and `materialCostGrowth`, and -1 is the sentinel
-    saying so. Only the material's item is worth publishing.
-    """
-    sets: list[dict[str, Any]] = []
-    cards: list[dict[str, Any]] = []
-    stamps: list[dict[str, Any]] = []
-    statues: list[dict[str, Any]] = []
-    toolkits: list[dict[str, Any]] = []
-    foods: list[dict[str, Any]] = []
-    tiers: list[dict[str, Any]] = []
+class ItemExtras(d.Subject):
+    """The kind-specific blocks of every item, for the Cargo stores ``{{ItemExtras}}`` reads."""
 
-    for item, one in source.repo(ItemRepo).items():
-        said = one.model_dump(by_alias=True)
-        held = nested(said, "specific")
+    place = d.Place("Items")
 
-        # Every membership, not the item's first: `EquipmentSetMemberRepo` is keyed by set
-        # and item together because two items are in more than one set, and the
-        # row on `Item` carries only the first of them.
-        for joined in source.repo(EquipmentSetMemberRepo).for_item(item):
-            membership = joined.model_dump(by_alias=True)
-            row: dict[str, Any] = {"item": item}
-            for field in ("setName", "slot", "members", "toolsNeeded",
-                          "weaponsNeeded", "bonus", "effect"):
-                row.update(item_field(field, membership.get(field)))
-            sets.append(row)
-
-        card = nested(held, "cardData")
-        if card:
-            row = {"item": item}
-            row.update(item_field("cardId", card.get("id")))
-            for field in ("monster", "tierRequirement", "effect", "bonus",
-                          "category", "order"):
-                row.update(item_field(field, card.get(field)))
-            row.update(item_field("dropChance", held.get("dropChance")))
-            row.update(item_field("dropSource", _drop_source(source, item, held)))
-            cards.append(row)
-
-        stamp = nested(held, "stampData")
-        if stamp:
-            row = {"item": item}
-            row.update(item_field("itemId", held.get("itemId")))
-            # The item's own `bonus` is the sentence a reader sees -- "+{ Base
-            # Damage" -- and the block's `effect` is the game's code for it,
-            # "BaseDmg". Two different things, so two columns.
-            row.update(item_field("effectText", held.get("bonus")))
-            row.update(item_field("effectCode", stamp.get("effect")))
-            scaling = nested(stamp, "scaling")
-            for field, column in (("func", "scalingFunc"), ("x1", "scalingX1"),
-                                  ("x2", "scalingX2")):
-                row.update(item_field(column, scaling.get(field)))
-            material = nested(stamp, "material")
-            row.update(item_field("materialItem", material.get("item")))
-            for field in ("materialCostBase", "materialCostGrowth",
-                          "coinCostBase", "coinCostGrowth", "upgradeInterval",
-                          "materialTextOffset", "overlevelSkill", "upgradeText"):
-                row.update(item_field(field, stamp.get(field)))
-            stamps.append(row)
-
-        statue = nested(held, "statueData")
-        if statue:
-            row = {"item": item}
-            row.update(item_field("statueName", statue.get("name")))
-            for field, column in (("effect", "effect"),
-                                  ("bonus", "bonusPerLevel"), ("dk", "dk")):
-                row.update(item_field(column, statue.get(field)))
-            statues.append(row)
-
-        toolkit = nested(held, "fishingToolkit")
-        if toolkit:
-            row = {"item": item}
-            for field in ("fishingExp", "fishingPower", "fishingSpeed",
-                          "depth1", "depth2", "depth3", "depth4"):
-                row.update(item_field(field, toolkit.get(field)))
-            toolkits.append(row)
-
-        food = nested(held, "goldenFoodData")
-        if food:
-            row = {"item": item}
-            for field in ("effect", "amount"):
-                row.update(item_field(field, food.get(field)))
-            foods.append(row)
-
-        for at, tier in enumerate(nested_entries(nested(held, "trapBox"), "times"), start=1):
-            row = {"item": item, "ordering": at}
-            for field in ("time", "qtyX", "expX", "shinyX"):
-                row.update(item_field(field, tier.get(field)))
-            tiers.append(row)
-
-    payload = {
-        "_generated": {
-            "by": "IdleonWikiBot",
-            "from": version,
-            "notice": NOTICE,
-            "sets": len(sets),
-            "cards": len(cards),
-            "stamps": len(stamps),
-            "statues": len(statues),
-            "toolkits": len(toolkits),
-            "goldenFoods": len(foods),
-            "trapBoxTiers": len(tiers),
-        },
-        "sets": sets,
-        "cards": cards,
-        "stamps": stamps,
-        "statues": statues,
-        "toolkits": toolkits,
-        "goldenFoods": foods,
-        "trapBoxTiers": tiers,
-    }
-    return DataPage(
-        title="Module:ItemExtras/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="ItemExtras-data.json",
-    )
+    sets = d.Listed(items.ItemSetEntryRepo, counts={"sets": None})
+    cards = d.Listed(items.CardEntryRepo, row=CardShown, counts={"cards": None})
+    stamps = d.Listed(items.StampEntryRepo, counts={"stamps": None})
+    statues = d.Listed(items.StatueEntryRepo, counts={"statues": None})
+    toolkits = d.Listed(items.ToolkitEntryRepo, counts={"toolkits": None})
+    golden_foods = d.Listed(items.GoldenFoodEntryRepo, counts={"goldenFoods": None}, under="goldenFoods")
+    trap_box_tiers = d.Listed(items.TrapBoxTierRepo, counts={"trapBoxTiers": None}, under="trapBoxTiers")

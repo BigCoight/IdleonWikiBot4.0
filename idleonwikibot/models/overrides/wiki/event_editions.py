@@ -51,3 +51,14 @@ class EventEditionsFile(OverrideFile):
     edition: list[EventEditionsEdition] = []
     correction: list[EventEditionsCorrection] = []
     currency: list[EventEditionsCurrency] = []
+
+    def currency_of(self, slot: int) -> EventEditionsCurrency:
+        """What a page shows for an account slot.
+
+        Raises:
+            LookupError: Naming the slot, where the file has no currency for it.
+        """
+        found = next((one for one in self.currency if one.slot == slot), None)
+        if found is None:
+            raise LookupError(f"event_editions.toml has no currency for account slot {slot}")
+        return found

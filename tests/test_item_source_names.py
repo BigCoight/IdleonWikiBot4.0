@@ -11,10 +11,9 @@ from idleonwikibot.subjects.items.item_source import _presented
 
 def _shown(kind: SourceKind, name: str, reference: str = "", item_name: str = "") -> dict[str, Any]:
     source: Any = SimpleNamespace(item_name=lambda _item: item_name)
-    one = SimpleNamespace(kind=kind, name=name, reference=reference)
-    said: dict[str, Any] = {"name": name, "page": ""}
-    _presented(source, "Item", one, said)
-    return said
+    one: Any = SimpleNamespace(kind=kind, name=name, reference=reference)
+    shown, page = _presented(source, "Item", one, name, "")
+    return {"name": shown, "page": page}
 
 
 def test_an_offer_titled_with_its_items_name_shows_no_title() -> None:

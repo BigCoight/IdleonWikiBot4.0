@@ -13,7 +13,7 @@ blocks share one key a module reads (``T.values('Caverns', 'values').harp``).
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import KW_ONLY, dataclass
 from operator import attrgetter
 from typing import overload
@@ -74,6 +74,8 @@ class Keyed[R: Model = Model]:
         rows: The repository or View whose rows it holds.
         key: The row field each is keyed by; the row holds it no more. None for a repository of
             one row, published as that row's fields (the two pictures a vial is drawn between).
+        group: Rows gathered in lists by ``key`` rather than one row per key (a drop table's drops).
+        under: The page's key for the map, where it is not the attribute's name (one a `Subject` holds: ``tables``).
         row: A row model adding a display column (`Shown`).
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
         hidden: The row's fields the page does not carry: what tells a row apart in its repository
@@ -94,23 +96,25 @@ class Keyed[R: Model = Model]:
     rows: type[Repository[R]]
     _: KW_ONLY
     key: str | None
+    group: bool = False
+    under: str | None = None
     row: ShownOf[R] | None = None
     order: str | tuple[str, ...] | None = None
     hidden: tuple[str, ...] = ()
 
     def published(self, source: Source) -> dict[str, Json]:
         dropped = {to_camel(one) for one in self.hidden}
-        rows = [{name: value for name, value in _page_row(one, self.row, source).items() if name not in dropped}
+        rows = [{name: value for name, value in page_row(one, self.row, source).items() if name not in dropped}
                 for one in rows_from(source, self.rows, order=self.order)]
         if self.key is not None:
-            return _keyed(rows, self.key)
+            return _grouped(rows, self.key) if self.group else _keyed(rows, self.key)
         if len(rows) != 1:
             raise ValueError(f"{self.rows}: a keyless block publishes one row, not {len(rows)}")
         return rows[0]
 
 
 @dataclass(frozen=True)
-class Values:
+class Values[R: Model = Model]:
     """One block of a page's own values, published once under ``_tables.values.values``.
 
     Args:
@@ -121,6 +125,8 @@ class Values:
         where: Only the rows whose field of this name holds (``made``).
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
         one: The repository holds one row, published as that row's fields (the Harp's rules).
+        table: The ``_tables`` entry the block is published in, where a module reads it by that name
+            (``T.values('MasterclassDrops', 'drops')``); the block is then that entry's whole ``values``.
 
     Reads:
         A repository or a `Sampled` range, and where the block sits under ``values``.
@@ -135,36 +141,48 @@ class Values:
         under="grids.wellOpals")``.
     """
 
-    rows: Rows
+    rows: type[Repository[R]] | Sampled
     _: KW_ONLY
     key: str | None = None
     group: str | None = None
     under: str | None = None
-    row: ShownOf[Model] | None = None
+    row: ShownOf[R] | None = None
     where: str | None = None
     order: str | tuple[str, ...] | None = None
     one: bool = False
+    table: str | None = None
 
     def published(self, source: Source) -> Json:
-        rows = [_page_row(one, self.row, source) for one in rows_from(source, self.rows, self.where, self.order)]
+        rows = ([page_row(one, None, source) for one in rows_from(source, self.rows, self.where, self.order)]
+                if isinstance(self.rows, Sampled)  # a sampled range's steps carry no display columns
+                else [page_row(one, self.row, source) for one in rows_from(source, self.rows, self.where, self.order)])
         if self.one:
             return _only(rows, self.rows)
         if self.key is not None:
             return _keyed(rows, self.key)
         if self.group is not None:
-            field = to_camel(self.group)
-            grouped: dict[str, Json] = {}
-            for one in rows:
-                held = grouped.setdefault(str(one.pop(field)), [])
-                if isinstance(held, list):
-                    held.append(one)
-            return grouped
+            return _grouped(rows, self.group)
         listed: list[Json] = [*rows]
         return listed
 
 
-def values_table(source: Source, blocks: dict[str, Values]) -> dict[str, Json]:
-    """Every `Values` block of a subject, each at its path, as the page's ``values`` table."""
+def values_tables(source: Source, blocks: Mapping[str, Values[Model]]) -> dict[str, Json]:
+    """Every `Values` block of a subject as the page's tables: a block naming its table (``table=``) is that
+    table's values, the others each sit at its path in the ``values`` table."""
+    out: dict[str, Json] = {block.table: _values_entry(block.published(source)) for block in blocks.values() if block.table}
+    placed = {name: block for name, block in blocks.items() if block.table is None}
+    if placed:
+        out["values"] = _values_entry(_placed(source, placed))
+    return out
+
+
+def _values_entry(values: Json) -> dict[str, Json]:
+    """A table of the page holding values only."""
+    return {"key": "key", "values": values, "rows": [], "fields": []}
+
+
+def _placed(source: Source, blocks: Mapping[str, Values[Model]]) -> dict[str, Json]:
+    """The blocks each at its path (``under``, else its name camel-cased)."""
     out: dict[str, Json] = {}
     for name, block in blocks.items():
         *parents, last = (block.under or to_camel(name)).split(".")
@@ -175,10 +193,10 @@ def values_table(source: Source, blocks: dict[str, Values]) -> dict[str, Json]:
                 raise TypeError(f"{name}: {one} is a value, not a block, on this page")
             at = inner
         at[last] = block.published(source)
-    return {"key": "key", "values": out, "rows": [], "fields": []}
+    return out
 
 
-def _page_row[R: BaseModel](one: R, row: ShownOf[R] | None, source: Source) -> dict[str, Json]:
+def page_row[R: BaseModel](one: R, row: ShownOf[R] | None, source: Source) -> dict[str, Json]:
     """A row as the page carries it: published, each value as the page writes it (whole numbers whole)."""
     return {name: _page_value(value) for name, value in published(one, row, source).items()}
 
@@ -186,6 +204,17 @@ def _page_row[R: BaseModel](one: R, row: ShownOf[R] | None, source: Source) -> d
 def _page_value(value: Json) -> Json:
     written: Json = published_value(value)
     return written
+
+
+def _grouped(rows: list[dict[str, Json]], by: str) -> dict[str, Json]:
+    """The rows in lists by their field ``by``, which leaves each row, in first-seen order."""
+    field = to_camel(by)
+    grouped: dict[str, Json] = {}
+    for one in rows:
+        held = grouped.setdefault(str(one.pop(field)), [])
+        if isinstance(held, list):
+            held.append(one)
+    return grouped
 
 
 def _keyed(rows: list[dict[str, Json]], key: str) -> dict[str, Json]:

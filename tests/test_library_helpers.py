@@ -9,7 +9,7 @@ from idleonwikibot.core.wiki.files import index_number
 from idleonwikibot.core.wiki.numbers import chance_text, multiplier, signed_amounts
 from idleonwikibot.core.wiki.readouts import says, without_phrases
 from idleonwikibot.core.wiki.table_heads import first_row_values
-from idleonwikibot.core.wiki.words import name_key
+from idleonwikibot.core.wiki.words import counted, name_key
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.field_reads import is_items, is_list
@@ -99,3 +99,7 @@ def test_amounts_are_signed_and_written_whole_where_whole() -> None:
     assert signed_amounts([WornAmount(label="STR", amount=5.0), WornAmount(label="AGI", amount=-1.5)]) == "+5 STR, -1.5 AGI"
     assert signed_amounts([]) == ""
 
+
+
+def test_counted_words() -> None:
+    assert (counted(1, "tool"), counted(2, "weapon"), counted(1, None)) == ("1 tool", "2 weapons", None)

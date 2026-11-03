@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Iterator
 from enum import StrEnum
 
 from pydantic import SerializeAsAny
@@ -18,6 +19,13 @@ from idleonwikibot.models.items.item_source import ItemSource
 from idleonwikibot.models.items.stamp_item import StampItem
 from idleonwikibot.models.items.stat_item import StatItem
 from idleonwikibot.models.world_1.anvil.recipe import Recipe
+
+
+def of_kind[B: BaseItem](items: Iterable[tuple[str, Item]], kind: type[B]) -> Iterator[tuple[str, B]]:
+    """Each item whose block is of ``kind``, with its block typed so."""
+    for key, one in items:
+        if isinstance(one.specific, kind):
+            yield key, one.specific
 
 
 class ItemReading(StrEnum):

@@ -1980,12 +1980,6 @@
 "reportUnknownMemberType" = 7
 "reportUnknownVariableType" = 8
 
-["idleonwikibot/subjects/enemies/enemy.py"]
-"reportUnknownVariableType" = 1
-
-["idleonwikibot/subjects/enemies/enemy_places.py"]
-"reportUnusedVariable" = 1
-
 ["idleonwikibot/subjects/events/box_text.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 9
@@ -2010,18 +2004,10 @@
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
-["idleonwikibot/subjects/items/equipment_sets/set_bonuses.py"]
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
-
 ["idleonwikibot/subjects/items/item_extras.py"]
 "reportUnknownArgumentType" = 2
 "reportUnknownMemberType" = 23
 "reportUnknownVariableType" = 10
-
-["idleonwikibot/subjects/items/vendors/vendors.py"]
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
 
 ["idleonwikibot/subjects/npcs/npc_dialogue.py"]
 "reportPrivateUsage" = 2

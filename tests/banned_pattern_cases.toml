@@ -48,11 +48,8 @@
 "subjects/account/minigames/minigames.py" = 1
 "subjects/account/pets/companion.py" = 1
 "subjects/account/tasks/tasks.py" = 2
-"subjects/enemies/boss.py" = 1
-"subjects/enemies/enemy_drops.py" = 1
 "subjects/general/random_events/random_events.py" = 1
 "subjects/general/skills/skilling.py" = 1
-"subjects/items/equipment_sets/set_bonuses.py" = 1
 "subjects/npcs/npc_dialogue.py" = 1
 "subjects/talents/classes/classes.py" = 3
 "subjects/talents/talent.py" = 4
@@ -71,7 +68,6 @@
 "core/wiki/columns.py" = 2
 
 ["world name"]
-"subjects/items/vendors/vendors.py" = 1
 
 ["whole or float"]
 "core/bonuses/terms.py" = 1
@@ -419,10 +415,7 @@
 "subjects/account/pets/event_pets.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/card_pack.py" = 1
-"subjects/enemies/enemy.py" = 2
 "subjects/general/maps/worlds.py" = 1
-"subjects/items/item_extras.py" = 1
-"subjects/items/item_source.py" = 3
 "subjects/npcs/npc.py" = 5
 "subjects/world_1/anvil/anvil.py" = 1
 "subjects/world_1/dungeons/dungeon.py" = 1
@@ -515,10 +508,7 @@
 "subjects/account/guild_bonuses/guilds.py" = 1
 "subjects/account/tasks/tasks.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
-"subjects/enemies/enemy.py" = 1
-"subjects/enemies/masterclass_drops.py" = 1
 "subjects/events/page.py" = 1
-"subjects/items/vendors/vendors.py" = 1
 "subjects/npcs/npc.py" = 6
 "subjects/talents/talent_book_library/talent_book_library.py" = 1
 "subjects/world_1/dungeons/dungeon.py" = 1
@@ -551,7 +541,7 @@
 "core/app/views/data.py" = 2
 "core/app/views/review.py" = 5
 "core/app/work_routes.py" = 6
-"core/bonuses/resolve.py" = 7
+"core/bonuses/resolve.py" = 3
 "core/cli/progress.py" = 2
 "core/cli/wiki_changes.py" = 2
 "core/cli/wiki_history_calls.py" = 2
@@ -803,11 +793,6 @@
 "subjects/account/upgrade_vault.py" = 9
 "subjects/all_systems/royal_guardian.py" = 10
 "subjects/card_pack.py" = 11
-"subjects/enemies/boss.py" = 12
-"subjects/enemies/enemy.py" = 4
-"subjects/enemies/enemy_drops.py" = 11
-"subjects/enemies/enemy_stats.py" = 3
-"subjects/enemies/masterclass_drops.py" = 7
 "subjects/events/birthday_card.py" = 5
 "subjects/events/box_text.py" = 6
 "subjects/events/event_shop/event_shop.py" = 9
@@ -817,13 +802,6 @@
 "subjects/general/maps/worlds.py" = 17
 "subjects/general/random_events/random_events.py" = 4
 "subjects/general/skills/skilling.py" = 12
-"subjects/items/equipment_sets/set_bonuses.py" = 5
-"subjects/items/item.py" = 3
-"subjects/items/item_extras.py" = 10
-"subjects/items/item_source.py" = 9
-"subjects/items/item_uses.py" = 3
-"subjects/items/skeleton_key.py" = 3
-"subjects/items/vendors/vendors.py" = 2
 "subjects/npcs/npc.py" = 5
 "subjects/npcs/npc_dialogue.py" = 5
 "subjects/plumbing/text/glyphs.py" = 5
@@ -918,7 +896,6 @@
 "repos/world_3/equinox/equinox_upgrade_repo.py" = 1
 "repos/world_5/divinity/divinity_style_repo.py" = 1
 "repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py" = 1
-"subjects/enemies/boss.py" = 1
 "subjects/world_2/post_office/post_office.py" = 1
 "subjects/world_5/divinity/divinity.py" = 1
 "subjects/world_6/sneaking/sneaking.py" = 1
@@ -945,7 +922,6 @@
 "core/wiki/numbers.py" = 1
 "core/wiki/ported_rules.py" = 1
 "core/wiki/prose.py" = 2
-"core/wiki/source.py" = 1
 "core/wiki/subject_values.py" = 1
 "core/wiki/world_titles.py" = 1
 "repos/_core/overrides/bonuses.py" = 1
@@ -973,9 +949,8 @@
 "subjects/_core/boxes.py" = 1
 "subjects/_core/editions.py" = 2
 "subjects/account/pets/event_pets.py" = 1
-"subjects/enemies/enemy_places.py" = 4
 "subjects/general/maps/worlds.py" = 1
-"subjects/items/item_source.py" = 2
+"subjects/items/item_source.py" = 1
 "subjects/talents/talent.py" = 2
 
 ["wiki below subjects"]
@@ -997,7 +972,7 @@
 "models/world_7/spelunking/discovery.py" = 4
 "models/world_7/spelunking/spelunking_lore/chapter.py" = 2
 "repos/_core/overrides/__init__.py" = 2
-"repos/_core/overrides/loader.py" = 19
+"repos/_core/overrides/loader.py" = 2
 "repos/_core/overrides/names.py" = 1
 "repos/_core/overrides/sections.py" = 1
 "repos/_core/overrides/tables.py" = 2

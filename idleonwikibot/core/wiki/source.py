@@ -12,13 +12,12 @@ reaches for a repository it has not been given.
 
 from __future__ import annotations
 
-import re
+from collections import Counter
 from dataclasses import dataclass, field
 
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
-from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
@@ -26,39 +25,8 @@ from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.views.enemies.enemy_articles import chest_name as chest_name
 from idleonwikibot.views.item_titles import ItemTitleRepo, title_of
-
-#: A colosseum chest, by the game's own id: the tier is a letter and the trailing
-#: digit is which colosseum drops it.
-CHEST = re.compile(r"^Chest[A-Z](\d+)$")
-
-#: What the game puts after a chest's name to say which world it is from. The
-#: wiki names the colosseum instead, so this comes off.
-WORLD_SUFFIX = re.compile(r"\(W\d+\)$")
-
-
-def chest_name(internal: str, display: str) -> str:
-    """A colosseum chest as the wiki names it, and anything else unchanged.
-
-    The game calls them ``Bronze Chest(W1)`` and the wiki calls them
-    ``Dewdrop Bronze Chest`` -- the colosseum that drops it rather than the
-    world it is in. Without this every chest a drop table links to is a red
-    link, on pages that have nothing else to do with chests.
-
-    **A chest past the last named colosseum keeps the game's name.** The game
-    registers tiers for worlds the colosseums do not reach yet, and inventing a
-    name for one would put a plausible wrong link on a page, which is worse than
-    a visibly unresolved one.
-    """
-    found = CHEST.match(internal)
-    if found is None:
-        return display
-    names = [str(one) for one in load("colosseums")["names"]]
-    at = int(found.group(1)) - 1
-    if not 0 <= at < len(names):
-        return display
-    return f"{names[at]} {WORLD_SUFFIX.sub('', display).strip()}"
-
 
 #: What a name resolves to when nothing holds it. The internal name, which is at
 #: least a real thing that can be looked up, rather than a plausible-looking
@@ -76,6 +44,7 @@ class Source:
     _quests: dict[str, tuple[str, str]] | None = None
     _card_sources: frozenset[str] | None = None
     _titles: dict[str, str] | None = None
+    _item_names: Counter[str] | None = None
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -131,6 +100,14 @@ class Source:
     def item_name(self, internal: str) -> str:
         """The name a reader knows an item by. A card's id works here too."""
         return self.named(NameSource.ITEM, internal)
+
+    def item_name_holders(self, name: str) -> int:
+        """How many items the wiki titles ``name`` (`item_name`)."""
+        if self._item_names is None:
+            prefix = f"{NameSource.ITEM.value}:"
+            self._item_names = Counter(self.item_name(key.removeprefix(prefix))
+                                       for key, _ in self.repo(DisplayNameRepo).items() if key.startswith(prefix))
+        return self._item_names[name]
 
     #: A card's name: a card's id is read as an item's.
     card_name = item_name
@@ -211,3 +188,8 @@ class Source:
         talents = self.repo(TalentRepo)
         found = talents.get(str(index))
         return str(found.name) if found is not None else UNRESOLVED
+
+    def quest_key(self, key: str) -> str:
+        """A quest's key, ``<NPC>: <quest>``, with the NPC named by the title of its page."""
+        npc, _, quest = key.partition(": ")
+        return f"{self.npc_name(npc)}: {quest}"

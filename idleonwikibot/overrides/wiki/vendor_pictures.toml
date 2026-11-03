@@ -1,0 +1,44 @@
+# NOT CHECKABLE: the wiki's file of each shop's vendor; a claim about the wiki, not the game.
+#
+# The wiki file that pictures each shop's vendor on Module:Vendors, by the shop's name (its map's).
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+#
+# Every shop of the build needs a row: a shop with none refuses the page, naming it. Two files
+# predate the wiki's `<shop> Vendor.gif` naming.
+
+[[shop]]
+shop = "Blunder Hills"
+file = "Blunder Hills Vend.gif"
+
+[[shop]]
+shop = "Encroaching Forest Villas"
+file = "Encroaching Forest Villas Vendor.gif"
+
+[[shop]]
+shop = "YumYum Grotto"
+file = "Yum Yum Grotto Vendor.gif"
+
+[[shop]]
+shop = "Faraway Piers"
+file = "Faraway Piers Vendor.gif"
+
+[[shop]]
+shop = "Frostbite Towndra"
+file = "Frostbite Towndra Vendor.gif"
+
+[[shop]]
+shop = "Outer World Town"
+file = "Outer World Town Vendor.gif"
+
+[[shop]]
+shop = "Shimmerfin Grove"
+file = "Shimmerfin Grove Vendor.gif"
+
+[[shop]]
+shop = "Magma Rivertown"
+file = "Magma Rivertown Vendor.gif"
+
+[[shop]]
+shop = "Spirit Village"
+file = "Spirit Village Vendor.gif"

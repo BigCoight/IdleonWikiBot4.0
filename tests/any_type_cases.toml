@@ -3790,29 +3790,6 @@
 "explicit-any" = 10
 "misc" = 193
 
-["idleonwikibot/subjects/enemies/boss.py"]
-"explicit-any" = 11
-"misc" = 52
-
-["idleonwikibot/subjects/enemies/enemy.py"]
-"explicit-any" = 3
-"misc" = 47
-
-["idleonwikibot/subjects/enemies/enemy_drops.py"]
-"explicit-any" = 10
-"misc" = 28
-
-["idleonwikibot/subjects/enemies/enemy_places.py"]
-"misc" = 12
-
-["idleonwikibot/subjects/enemies/enemy_stats.py"]
-"explicit-any" = 2
-"misc" = 3
-
-["idleonwikibot/subjects/enemies/masterclass_drops.py"]
-"explicit-any" = 6
-"misc" = 34
-
 ["idleonwikibot/subjects/events/birthday_card.py"]
 "explicit-any" = 4
 "misc" = 8
@@ -3849,10 +3826,6 @@
 "explicit-any" = 11
 "misc" = 30
 
-["idleonwikibot/subjects/items/equipment_sets/set_bonuses.py"]
-"explicit-any" = 4
-"misc" = 33
-
 ["idleonwikibot/subjects/items/item.py"]
 "explicit-any" = 2
 "misc" = 13
@@ -3864,18 +3837,6 @@
 ["idleonwikibot/subjects/items/item_source.py"]
 "explicit-any" = 8
 "misc" = 72
-
-["idleonwikibot/subjects/items/item_uses.py"]
-"explicit-any" = 2
-"misc" = 8
-
-["idleonwikibot/subjects/items/skeleton_key.py"]
-"explicit-any" = 2
-"misc" = 25
-
-["idleonwikibot/subjects/items/vendors/vendors.py"]
-"explicit-any" = 1
-"misc" = 3
 
 ["idleonwikibot/subjects/npcs/npc.py"]
 "explicit-any" = 4
@@ -5175,7 +5136,7 @@
 
 ["tests/test_wiki_boss.py"]
 "explicit-any" = 10
-"misc" = 65
+"misc" = 64
 
 ["tests/test_wiki_card_pack.py"]
 "attr-defined" = 3

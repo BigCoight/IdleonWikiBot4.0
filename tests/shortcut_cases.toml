@@ -173,45 +173,8 @@
 "untyped read" = 1
 
 ["subjects"."subjects/enemies/boss.py"]
-"formula" = 8
-"lookup" = 15
-"method" = 15
-"rounding" = 19
-"untyped read" = 7
-
-["subjects"."subjects/enemies/enemy.py"]
 "formula" = 3
-"lookup" = 20
-"method" = 3
-"rounding" = 15
-"untyped read" = 14
-
-["subjects"."subjects/enemies/enemy_drops.py"]
-"formula" = 3
-"lookup" = 6
-"method" = 9
-"rounding" = 2
-"untyped read" = 13
-
-["subjects"."subjects/enemies/enemy_places.py"]
-"formula" = 2
-"lookup" = 7
-"method" = 7
-"rounding" = 2
-"untyped read" = 14
-
-["subjects"."subjects/enemies/enemy_stats.py"]
-"formula" = 2
-"lookup" = 7
-"method" = 3
-"rounding" = 5
-"untyped read" = 1
-
-["subjects"."subjects/enemies/masterclass_drops.py"]
-"lookup" = 2
-"method" = 3
-"rounding" = 1
-"untyped read" = 2
+"rounding" = 3
 
 ["subjects"."subjects/events/birthday_card.py"]
 "lookup" = 3
@@ -271,53 +234,20 @@
 "method" = 10
 "untyped read" = 5
 
-["subjects"."subjects/items/equipment_sets/set_bonuses.py"]
-"formula" = 1
-"lambda" = 1
-"lookup" = 1
-"method" = 3
-"untyped read" = 2
-
 ["subjects"."subjects/items/item.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 1
-"untyped read" = 1
+"formula" = 1
+"lookup" = 2
 
 ["subjects"."subjects/items/item_extras.py"]
-"formula" = 1
-"lookup" = 21
-"method" = 2
-"rounding" = 2
-"untyped read" = 2
+"lookup" = 2
+"rounding" = 1
 
 ["subjects"."subjects/items/item_source.py"]
-"formula" = 6
-"lambda" = 1
-"lookup" = 12
-"method" = 11
-"rounding" = 4
-"untyped read" = 12
-
-["subjects"."subjects/items/item_uses.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 1
-"untyped read" = 2
-
-["subjects"."subjects/items/skeleton_key.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 2
-"rounding" = 2
-"untyped read" = 1
-
-["subjects"."subjects/items/vendors/vendors.py"]
-"formula" = 2
-"lookup" = 8
-"method" = 2
-"rounding" = 2
-"untyped read" = 2
+"formula" = 5
+"lookup" = 4
+"method" = 7
+"rounding" = 3
+"untyped read" = 3
 
 ["subjects"."subjects/npcs/npc.py"]
 "formula" = 1
@@ -1583,9 +1513,6 @@
 
 ["hand rebuilds"."subjects/card_pack.py"]
 "unit scaling" = 3
-
-["hand rebuilds"."subjects/enemies/boss.py"]
-"unit scaling" = 2
 
 ["hand rebuilds"."subjects/talents/talent_book_library/talent_book_library.py"]
 "unit scaling" = 3

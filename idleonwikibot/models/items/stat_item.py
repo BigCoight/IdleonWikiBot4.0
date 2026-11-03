@@ -51,6 +51,9 @@ class StatItem(BaseItem):
     def from_definition(cls, definition: ItemDefinition) -> Self:
         return cls(**cls.stats(definition))
 
+    def second_bonus(self) -> tuple[str, bool]:
+        return self.misc_2, False
+
     def column(self, stat: WornStat) -> Count:
         """The item's value in the ``ItemDefinitions`` column ``TotalStats`` sums for ``stat``: a power stat's
         is ``Weapon_Power`` whole, skill power counted back in. No item has an ``Accuracy`` column:

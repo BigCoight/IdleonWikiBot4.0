@@ -184,6 +184,16 @@ A map of rows by key a page publishes at its top level, where its modules read a
 - **Not when**: The module draws a table (`Table`) or reads page values (`Values`).
 - **Example**: ``bonuses = d.Keyed(bonus_views.BonusListing, key="name", row=BonusShown, hidden=(...))`` (`Bonuses`).
 
+### `Listed`
+
+A list of rows a page publishes at its top level, each row as it stands or through a `Shown` row, and the counts the page's ``_generated`` carries of them.
+
+- **Reads**: A repository or view, its rows typed ``R``, and an optional `Shown` row over them.
+- **Gives**: A list of rows at the page's top level, and its counts under ``_generated``.
+- **Use when**: A Cargo store or a module reads every row in turn (``Module:ItemUses/data.json``'s ``uses``).
+- **Not when**: A module reads rows by name (`Keyed`) or draws a table (`Table`).
+- **Example**: ``uses = d.Listed(items.ItemUseEntryRepo, counts={"items": items.ItemUsageRepo, "uses": None})`` (`ItemUses`).
+
 ### `Values`
 
 One block of a page's own values, published once under ``_tables.values.values``.

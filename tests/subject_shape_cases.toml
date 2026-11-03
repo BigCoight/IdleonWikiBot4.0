@@ -87,27 +87,6 @@
 "regex" = 6
 "string rows" = 3
 
-["subjects/enemies/boss.py"]
-"cast" = 21
-"string rows" = 3
-
-["subjects/enemies/enemy.py"]
-"cast" = 13
-
-["subjects/enemies/enemy_drops.py"]
-"cast" = 20
-
-["subjects/enemies/enemy_places.py"]
-"cast" = 3
-"validation" = 4
-
-["subjects/enemies/enemy_stats.py"]
-"cast" = 5
-
-["subjects/enemies/masterclass_drops.py"]
-"cast" = 3
-"string rows" = 1
-
 ["subjects/events/birthday_card.py"]
 "string rows" = 2
 
@@ -139,25 +118,8 @@
 ["subjects/general/skills/skilling.py"]
 "string rows" = 3
 
-["subjects/items/equipment_sets/set_bonuses.py"]
-"cast" = 1
-"string rows" = 1
-
-["subjects/items/item.py"]
-"cast" = 1
-
 ["subjects/items/item_source.py"]
-"validation" = 2
-
-["subjects/items/skeleton_key.py"]
-"cast" = 4
-"regex" = 1
-"string rows" = 1
-"validation" = 2
-
-["subjects/items/vendors/vendors.py"]
-"cast" = 3
-"string rows" = 1
+"validation" = 1
 
 ["subjects/npcs/npc.py"]
 "cast" = 1
@@ -262,7 +224,7 @@
 ["subjects/world_3/construction/construction.py"]
 "cast" = 18
 "regex" = 1
-"string rows" = 10
+"string rows" = 7
 "validation" = 4
 
 ["subjects/world_3/construction/salt_lick/salt_lick.py"]
@@ -278,7 +240,7 @@
 
 ["subjects/world_3/worship/worship.py"]
 "cast" = 2
-"string rows" = 5
+"string rows" = 4
 "validation" = 1
 
 ["subjects/world_4/breeding/breeding.py"]

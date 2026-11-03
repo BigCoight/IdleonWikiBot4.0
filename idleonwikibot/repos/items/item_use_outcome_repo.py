@@ -5,7 +5,12 @@ from __future__ import annotations
 import re
 from typing import TypedDict
 
-from idleonwikibot.facts._core.roll_leaf import ItemFamily, RolledNumber, outcome_fields
+from idleonwikibot.facts._core.roll_leaf import (
+    ItemFamily,
+    RolledNumber,
+    outcome_fields,
+    stepped_quantity,
+)
 from idleonwikibot.facts.items.item_uses import ITEM_USES
 from idleonwikibot.models.items.item_use_outcome import ItemUseOutcome
 from idleonwikibot.repos._core.base import Repository
@@ -42,6 +47,7 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
                         **_times(leaf.times),
                         **outcome_fields(leaf),
                         item_pool=self._pool(leaf.item),
+                        quantity_stepped=stepped_quantity(leaf),
                     )
                 except ValueError as error:
                     self.version.problem(f"{ITEM_USES.name} {use.item} {index}: {error}")
