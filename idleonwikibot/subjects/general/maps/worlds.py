@@ -22,15 +22,14 @@ this order:
 - **portal** (`MapRepo`): an exit into another world, by the world it leads to, with the
   heading the Worlds page gives that world (``section``).
 
-The **stations** table (`MapStationRepo`, `StationName`) holds what a player clicks on each map, by
-the wiki's name and page for it (``unnamed`` where the wiki has none yet); ``Module:Worlds`` draws
-each map's beside its features, an NPC's station giving the NPC's row its page (an NPC row's ``id``
-is its picture).
+The **stations** table (`MapStationRepo`, `StationPicture`) holds what a player clicks on each map:
+its name from its click, its NPC where it is one's (an NPC row's ``id`` is its picture), and the wiki
+file holding its sprite. ``Module:Worlds`` draws each map's beside its features.
 
 Worship totems are ``Module:Worship``'s, which ``Module:Worlds`` reads by area.
 
-A feature carries what the wiki gives it beyond its kind's rule (`feature_extras`): its picture, and
-the wiki's name and page.
+Every name, link and picture the wiki gives a row beyond the game's is the wiki's own
+(``Module:Worlds/names.json``): the bot publishes none.
 """
 
 from __future__ import annotations
@@ -41,17 +40,10 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.world_features import (
-    StationName,
-    feature_extras,
-    feature_key,
-)
+from idleonwikibot.core.wiki.world_stations import StationPicture
 from idleonwikibot.core.wiki.world_titles import world_section
 from idleonwikibot.models._core.types import spaced
-from idleonwikibot.models.overrides.wiki.world_feature_names import WorldFeatureNamesFile
-from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
@@ -164,20 +156,8 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         features = _features(source, one, name, layouts.by_key.get(one.internal_name), npcs, nodes, vendors, monsters,
                              bosses, critters, spawned.get(int(one.id), []),
                              worlds_by_scene)
-        areas.append({"map": int(one.id), "name": name, "features": [f | feature_extras(name, f) for f in features]})
+        areas.append({"map": int(one.id), "name": name, "features": features})
     return {"_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE}, "areas": areas}
-
-
-def unclaimed_names(version: Version) -> list[str]:
-    """Each `overrides/wiki/world_feature_names.toml` entry naming nothing of the build: a station entry
-    no station matches (by its name), a row entry no row of its area (by its row key)."""
-    source = Source.for_version(version)
-    names = override_file(WorldFeatureNamesFile)
-    stations = source.repo(MapStationRepo).as_list
-    rows = {(area["name"], feature_key(feature)) for area in _payload(source, version.version)["areas"]
-            for feature in area["features"]}
-    return ([entry.name for entry in names.station if all(entry.closeness(one) is None for one in stations)]
-            + [one.feature for one in names.feature if (one.area, one.feature) not in rows])
 
 
 class Worlds(Subject):
@@ -187,7 +167,7 @@ class Worlds(Subject):
     place = Place("Maps")
 
     areas = Table("areas_rows", key="name", notes=False)
-    stations = Table(MapStationRepo, key="picture", row=StationName, order="map", notes=False)
+    stations = Table(MapStationRepo, key="picture", row=StationPicture, order="map", notes=False)
 
     built_by = _payload
 

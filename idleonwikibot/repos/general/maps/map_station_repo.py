@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.text import words
 from idleonwikibot.facts.general.maps.map_clicks import (
     MAP_CLICKS,
     MapClick,
@@ -25,6 +26,8 @@ from idleonwikibot.repos.plumbing.assets.asset_repo import resource_records
 
 #: The actor type the layout places NPCs as.
 NPC_TYPE = "NPCs"
+#: What a click handler's name begins with, left out of the station's name.
+HANDLER_PREFIX = "_event_"
 #: A drawn frame's width and height, by the animation's name.
 Sizes = dict[str, tuple[float, float]]
 
@@ -43,7 +46,8 @@ class MapStationRepo(Repository[MapStation]):
     - **A mouse-tested station** (`MOUSE_TESTED`): a picture the map's code clicks by testing the
       mouse against where it drew it. **A listed picture its map does not place is a problem.**
 
-    A station is an NPC's where its actor type is ``NPCs`` or its picture an NPC's internal name.
+    A station is an NPC's where its actor type is ``NPCs``, its picture an NPC's internal name, or its
+    click region holds the centre of an actor placed as an NPC (a statue the NPC stands at).
 
     An actor whose picture the resource table holds no frames of is never a station: the game draws
     nothing for it.
@@ -83,13 +87,14 @@ class MapStationRepo(Repository[MapStation]):
             self._mouse_tested(one.id, one.internal_name, layout)
 
     def _station(self, key: str, index: int, picture: str, instance: int | None = None, actor_type: str = "",
-                 click: MapClick | None = None, handler: str | None = None) -> None:
-        """Adds a station of the map being read, with its area and whether it is an NPC's."""
+                 click: MapClick | None = None, handler: str | None = None, covered_npc: str | None = None) -> None:
+        """Adds a station of the map being read: its area, its name from its click, and the NPC it is."""
+        own = actor_type == NPC_TYPE or picture in self._npc_pictures
         self.add(key, MapStation(
-            map=index, area=self._area, instance=instance, picture=picture, actor_type=actor_type,
-            handler=handler,
+            key=key, map=index, area=self._area, instance=instance, picture=picture, actor_type=actor_type,
+            handler=handler, name=words(handler.removeprefix(HANDLER_PREFIX) if handler else picture),
             menu=None if click is None else click.menu, menu2=None if click is None else click.menu2,
-            npc=actor_type == NPC_TYPE or picture in self._npc_pictures))
+            npc=picture if own else covered_npc))
 
     def _regions(self, index: int, layout: MapLayout, bound: list[MapRegionClick], actors: list[MapPlacedActor],
                  sizes: Sizes) -> None:
@@ -105,8 +110,10 @@ class MapStationRepo(Repository[MapStation]):
             taken_regions.add(at)
             taken_actors.add(instance)
             actor, click = by_instance[instance], bound[at]
+            covered = next((one.animations[0] for one in actors
+                            if one.type_name == NPC_TYPE and _holds_centre(regions[at], one, sizes)), None)
             self._station(f"{index}:{instance}", index, actor.animations[0], instance, actor.type_name, click,
-                          click.handler)
+                          click.handler, covered)
         for at, click in enumerate(bound):
             if at not in taken_regions:
                 self.version.problem(f"MapStationRepo: map {index} region {click.region} ({click.handler}) "
@@ -157,6 +164,13 @@ def _at(actor: MapPlacedActor) -> tuple[float, float]:
 def _covers(region: MapRegion, actor: MapPlacedActor, sizes: Sizes) -> bool:
     (width, height), (x, y) = sizes[actor.animations[0]], _at(actor)
     return x < region.x + region.width and region.x < x + width and y < region.y + region.height and region.y < y + height
+
+
+def _holds_centre(region: MapRegion, actor: MapPlacedActor, sizes: Sizes) -> bool:
+    """Whether the actor's centre, once the map has loaded, lies inside the region."""
+    (width, height), (x, y) = sizes[actor.animations[0]], _at(actor)
+    across, down = x + width / 2, y + height / 2
+    return region.x <= across <= region.x + region.width and region.y <= down <= region.y + region.height
 
 
 def _apart(region: MapRegion, actor: MapPlacedActor, sizes: Sizes) -> float:

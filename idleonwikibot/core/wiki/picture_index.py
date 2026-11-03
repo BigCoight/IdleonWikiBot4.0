@@ -54,6 +54,11 @@ NAME_FIELDS = ("name", "displayName")
 #: Where a bare sprite name lives in the game's assets.
 SPRITES = "assets/data/"
 
+#: Where the images export writes each scenery animation (``<folder>/<animation>.gif``), and the
+#: asset path a rule names one by: ``scenery/<animation>`` (an animation's name is unique).
+SCENERY_EXPORT = "Scenery/Sprites"
+SCENERY = "scenery/"
+
 
 class MissingIndex(FileNotFoundError):
     """A build has no picture index yet."""
@@ -127,14 +132,18 @@ def rules() -> dict[str, Rule]:
 
 
 def game_hashes(images: Path) -> dict[str, str]:
-    """Each internal asset path the images export wrote, to its file's SHA-1.
+    """Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``),
+    to its file's SHA-1.
 
     Raises:
         FileNotFoundError: If the export has no ``_index.json``.
     """
     index = json.loads((images / "_index.json").read_text(encoding="utf-8"))
-    return {asset: hashlib.sha1((images / written).read_bytes()).hexdigest()
-            for asset, written in index["written"].items() if (images / written).is_file()}
+    found = {asset: hashlib.sha1((images / written).read_bytes()).hexdigest()
+             for asset, written in index["written"].items() if (images / written).is_file()}
+    for animation in sorted((images / SCENERY_EXPORT).rglob("*.gif")):
+        found.setdefault(f"{SCENERY}{animation.stem}", hashlib.sha1(animation.read_bytes()).hexdigest())
+    return found
 
 
 @dataclass

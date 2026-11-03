@@ -6,16 +6,21 @@
 -- not edit that page: the next run replaces it. This module is the wiki's, and
 -- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
 -- Module:GameTable/doc lists the helpers.
--- A row's name, page and picture come from the data: its kind's rule, or the
--- wiki's own name and page the data carries (`label`, `page`); an area's
--- stations are the `stations` rows of its map. The wiki's own
--- description of a row lives on Data:Worlds Notes (see Template:TableNote), read
--- once per page through Module:Worlds/Notes: the page calls this once per area,
--- and a notes page read on every call runs past the time scripts are allowed.
+--
+-- Three sources, each with one job:
+--   the data           what the game places: every row, its kind's rule, and a
+--                      station's name from its click and its picture from the game
+--   Module:Worlds/names.json
+--                      the wiki's own name, link and picture for a row where the
+--                      game's is not the one the wiki uses, by 'Area/key'; the
+--                      wiki's page, which the bot never edits
+--   Data:Worlds Notes  information only: a row's `info` (its description),
+--                      `anchor` (a jump target) and `hide`, read once per page
+--                      through Module:Worlds/Notes
 --
 -- p.area      Area=: one area's rows, inside the table {{AreaSection}} opens
--- p.problems  the notes on Data:Worlds Notes that match no row or set what the
---             data gives, and the stations the wiki has no name for, once per page
+-- p.problems  the stations names.json does not name, its entries and notes that
+--             match no row, and notes that set more than information
 --
 -- A row follows its kind's rule:
 --   enemy    [[File:<Name> Idle.gif]]  [[<Name>]]                     Enemy
@@ -26,14 +31,13 @@
 --   critter  [[File:<Name>.png]]       [[Trapping|<Name> (Trapping)]] Source for <critter>
 --   vendor   [[File:<Area> Vendor.gif]] [[Vendors#<Area>|<Area> Vendor]] Vendor
 --   totem    [[File:<Totem> Totem.gif]] [[Worship|<Totem>]]           Worship Totem
---   portal   the data's picture        [[#<World section>|<World> Portal]]
---   sprite   the data's picture        [[<page>|<name>]]              (a station: what a player clicks)
--- A row the data gives a `label` is named [[<page>|<label>]] (the label alone
--- with no page); an NPC the data gives a `page` links there. A station the wiki
--- has no name for yet (`unnamed`) is drawn under the game's name for its click,
--- joins Category:Worlds stations without a wiki name, and is listed by
--- p.problems. A note gives a row's `info` (its description), `anchor` (a jump
--- target) and `hide` (leave the row out) only.
+--   portal   none                      [[#<World section>|<World> Portal]]
+--   station  the game's picture        <the game's name for its click>
+-- A names.json entry's `name` and `link` replace the rule's name, `img` and
+-- `imgLink` its picture (a station's own picture from the game comes first),
+-- `noImg` draws none, `hide` leaves the row out. A station names.json does not
+-- name shows a prompt, joins Category:Worlds stations without a wiki name, and
+-- is listed by p.problems.
 
 local worship = mw.loadJsonData('Module:Worship/data.json')
 local Area = require('Module:Area')
@@ -44,11 +48,14 @@ local p = T.subject('Worlds', {})
 -- Data:Worlds Notes and Data:Worship Notes, parsed once per page.
 local NOTES = 'Module:Worlds/Notes'
 
+-- The wiki's own names, links and pictures, by 'Area/key'.
+local NAMES = 'Module:Worlds/names.json'
+
 -- What a note may set; any other field is listed by p.problems.
 local NOTED = { info = true, anchor = true, hide = true }
 
--- What a station the wiki has no name for shows in place of its description.
-local UNNAMED = '<span class="error">No wiki name for this station yet.</span>[[Category:Worlds stations without a wiki name]]'
+-- What a station names.json does not name shows in place of its description.
+local UNNAMED = '<span class="error">No wiki name for this station yet: add it to [[Module:Worlds/names.json]].</span>[[Category:Worlds stations without a wiki name]]'
 
 -- `name` linked to `page`, or `name` alone where there is no page.
 local function linked(page, name)
@@ -113,15 +120,8 @@ local function totems(area, worshipNotes)
     return out
 end
 
--- A feature's row by its kind's rule, with its key on Data:Worlds Notes; defined below.
+-- A feature's key and its row by its kind's rule; defined below.
 local byKind
-
--- A feature's key on Data:Worlds Notes, and its row: its kind's rule, named by the data's label.
-local function byRule(area, one)
-    local key, cells = byKind(area, one)
-    if cells and one.label then cells.name = linked(one.page, one.label) end
-    return key, cells
-end
 
 function byKind(area, one)
     local name = one.name
@@ -142,15 +142,16 @@ function byKind(area, one)
         return name, { img = '[[File:' .. name .. '.png|link=Trapping]]', name = '[[Trapping|' .. name .. ' (Trapping)]]',
             info = 'Source for {{ItemDisplay|' .. name .. '}}' }
     elseif one.kind == 'portal' then
-        return 'portal ' .. name, { img = '', name = linked('#' .. (one.section or name), name .. ' Portal'), info = '' }
+        return 'portal ' .. name, { img = '', name = linked('#' .. (one.section or name), name .. ' Portal'), info = '',
+            shown = name .. ' Portal' }
     elseif one.kind == 'vendor' then
         return 'vendor', { img = '[[File:' .. area .. ' Vendor.gif]]',
-            name = '[[Vendors#' .. area .. '|' .. area .. ' Vendor]]', info = 'Vendor' }
+            name = '[[Vendors#' .. area .. '|' .. area .. ' Vendor]]', info = 'Vendor', shown = area .. ' Vendor' }
     elseif one.kind == 'totem' then
         return name, { img = '[[File:' .. (one.file or (name .. ' Totem.gif')) .. ']]', name = '[[Worship|' .. name .. ']]',
             info = '[[Worship]] Totem (Tower Defence)<br>Source for {{ItemDisplay|' .. one.soul .. '}}' }
     elseif one.kind == 'sprite' then
-        return one.sprite, { img = '', name = linked(one.page, one.name), info = one.unnamed and UNNAMED or '' }
+        return one.sprite, { img = one.file and ('[[File:' .. one.file .. ']]') or '', name = name, info = '' }
     end
     return one.sprite, nil
 end
@@ -160,53 +161,51 @@ local function row(cells)
     return '|-\n|' .. cells.img .. '\n|' .. name .. '\n|' .. (cells.info or '')
 end
 
--- One area's features in the data's order, then its stations, then its totems. An NPC's
--- station gives the NPC its page; a station drawn elsewhere (a shop: the vendor row) is no row.
+-- One area's features in the data's order, then its stations (an NPC's station is
+-- that NPC's row), then its totems.
 local function features(area, worshipNotes)
     local one = areas()[area]
     local out = {}
-    local npcPage, seen = {}, {}
+    local seen = {}
+    for _, feature in ipairs(one and one.features or {}) do out[#out + 1] = feature end
     for _, station in ipairs(one and stations(one.map) or {}) do
-        if station.npc then npcPage[station.picture] = npcPage[station.picture] or station.page end
-    end
-    for _, feature in ipairs(one and one.features or {}) do
-        if feature.kind == 'npc' and not feature.page and npcPage[feature.id] then
-            local copy = {}
-            for field, value in pairs(feature) do copy[field] = value end
-            copy.page = npcPage[feature.id]
-            feature = copy
-        end
-        out[#out + 1] = feature
-    end
-    for _, station in ipairs(one and stations(one.map) or {}) do
-        if not station.npc and not station.elsewhere and not seen[station.picture] then
+        if not station.npc and not seen[station.picture] then
             seen[station.picture] = true
-            out[#out + 1] = { kind = 'sprite', sprite = station.picture, name = station.name, page = station.page,
-                unnamed = station.unnamed, file = station.file, link = station.link, noPicture = station.noPicture }
+            out[#out + 1] = { kind = 'sprite', sprite = station.picture, name = station.name, file = station.file }
         end
     end
     for _, totem in ipairs(totems(area, worshipNotes)) do out[#out + 1] = totem end
     return out
 end
 
+-- The row with the wiki's own name, link and picture from names.json.
+local function named(feature, cells, wiki)
+    if wiki.name or wiki.link then
+        cells.name = linked(wiki.link, wiki.name or cells.shown or feature.name)
+    end
+    if wiki.noImg then
+        cells.img = ''
+    elseif wiki.img and not (feature.kind == 'sprite' and feature.file) then
+        cells.img = '[[File:' .. wiki.img .. (wiki.imgLink and ('|link=' .. wiki.imgLink) or '') .. ']]'
+    end
+    if feature.kind == 'sprite' and not wiki.name then cells.info = UNNAMED end
+    return cells
+end
+
 -- One area's rows.
 local function rows(area, notes, worshipNotes)
+    local names = mw.loadJsonData(NAMES)
     local out = {}
     for _, feature in ipairs(features(area, worshipNotes)) do
-        local key, cells = byRule(area, feature)
-        -- The wiki's picture where the rule names another file or none (the data's file, link, noPicture).
-        if feature.file or feature.noPicture then
-            cells = cells or {}
-            cells.img = feature.noPicture and '' or
-                ('[[File:' .. feature.file .. (feature.link and ('|link=' .. feature.link) or '') .. ']]')
-        end
+        local key, cells = byKind(area, feature)
+        local wiki = names[area .. '/' .. key] or {}
         local note = notes[area .. '/' .. key] or {}
-        if note.hide == nil or note.hide == '' then
-            cells = cells or {}
+        if cells and not wiki.hide and (note.hide == nil or note.hide == '') then
+            cells = named(feature, cells, wiki)
             for _, field in ipairs({ 'info', 'anchor' }) do
                 if note[field] and note[field] ~= '' then cells[field] = note[field] end
             end
-            if cells.name and cells.img then out[#out + 1] = row(cells) end
+            out[#out + 1] = row(cells)
         end
     end
     return out
@@ -243,19 +242,26 @@ function p.area(frame)
     return frame:preprocess(table.concat(out, '\n'))
 end
 
--- The notes that match no row of any area, and the lines the notes page could
--- not read, once per page.
+-- The stations names.json does not name, its entries and the notes that match no
+-- row, and the lines the notes page could not read, once per page.
 function p.problems(frame)
     local notes, worshipNotes, read = loaded()
+    local names = mw.loadJsonData(NAMES)
     local known = {}
     local out = {}
     for _, one in ipairs(T.rows('Worlds', 'areas')) do
         for _, feature in ipairs(features(one.name, worshipNotes)) do
-            local key = one.name .. '/' .. (byRule(one.name, feature))
+            local key = one.name .. '/' .. (byKind(one.name, feature))
             known[key] = true
-            if feature.unnamed then
-                out[#out + 1] = '<span class="error">Worlds: no wiki name for the station ' .. key .. '</span>'
+            local wiki = names[key] or {}
+            if feature.kind == 'sprite' and not wiki.name and not wiki.hide then
+                out[#out + 1] = '<span class="error">Worlds: names.json does not name the station ' .. key .. '</span>'
             end
+        end
+    end
+    for key in pairs(names) do
+        if key ~= '_about' and not known[key] then
+            out[#out + 1] = '<span class="error">Module:Worlds/names.json: ' .. key .. ' matches no row</span>'
         end
     end
     for _, line in ipairs(read.problems) do out[#out + 1] = '<span class="error">Data:Worlds Notes, ' .. line .. '</span>' end
@@ -266,7 +272,7 @@ function p.problems(frame)
         for field in pairs(notes[key]) do
             if type(field) == 'string' and not NOTED[field] then
                 out[#out + 1] = '<span class="error">Data:Worlds Notes: TableNote features|' .. key .. ' sets ' ..
-                    field .. ', which the data gives</span>'
+                    field .. ', which is not information (names belong on Module:Worlds/names.json)</span>'
             end
         end
     end

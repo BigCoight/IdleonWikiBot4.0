@@ -296,8 +296,8 @@
 
 ["subjects"."subjects/general/maps/worlds.py"]
 "lambda" = 3
-"lookup" = 23
-"method" = 7
+"lookup" = 22
+"method" = 6
 "untyped read" = 7
 
 ["subjects"."subjects/general/random_events/random_events.py"]

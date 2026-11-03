@@ -53,12 +53,6 @@ def test_a_portal_leads_to_its_world_s_heading(cut: Callable[..., Version]) -> N
     assert [(one["world"], one["section"]) for one in portals] == [("Yum-Yum Desert", "World 2 - Yum-Yum Desert")]
 
 
-def test_a_feature_carries_the_wiki_s_picture_and_name_where_the_rule_names_another(cut: Callable[..., Version]) -> None:
-    build = cut()
-    areas = {one["name"]: one for one in worlds._payload(Source.for_version(build), build.version)["areas"]}
-    marble = next(one for one in areas["Blunder Hills"]["features"] if one.get("name") == "Town Marble")
-    assert (marble["file"], marble["link"]) == ("Town Marble.gif", "Statues")
-    portal = next(one for one in areas["Blunder Hills"]["features"] if one["kind"] == "portal")
-    assert portal["label"] == "Desert Portal"
-    assert sum("file" in one or "noPicture" in one or "label" in one
-               for area in areas.values() for one in area["features"]) == 48
+def test_an_npc_row_carries_its_picture_s_name(cut: Callable[..., Version]) -> None:
+    marble = next(one for one in _areas(cut())["Blunder Hills"] if one.get("name") == "Town Marble")
+    assert marble["id"] == "Town_Marble"

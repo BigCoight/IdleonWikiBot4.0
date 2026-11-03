@@ -40,7 +40,6 @@ from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
-from idleonwikibot.subjects.general.maps.worlds import unclaimed_names
 
 
 def index_claims(version: Version) -> list[str]:
@@ -190,12 +189,7 @@ def rename_claims(version: Version) -> list[str]:
             if key in said and title.startswith(f"{said[key]} (") and held[said[key]] < 2]
 
 
-def world_name_claims(version: Version) -> list[str]:
-    """Each ``world_feature_names`` entry that names no station, or no row of its area, of the build."""
-    return [f"world_feature_names: {name} names nothing of the build" for name in unclaimed_names(version)]
-
-
 def claims(version: Version) -> list[str]:
     """Every claim a build contradicts, each with where it is recorded."""
     return (index_claims(version) + sentinel_claims(version) + table_claims(version) + evidence_claims(version)
-            + rotation_claims(version) + rename_claims(version) + world_name_claims(version))
+            + rotation_claims(version) + rename_claims(version))
