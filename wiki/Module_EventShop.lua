@@ -14,6 +14,9 @@ local layout = {}
 
 layout.shop = {
     caption = 'Event Shop',
+    -- Cards by default: the upgrade on top, its description, its sources, then
+    -- the price at the card's foot.
+    view = 'cards',
     columns = {
         {
             kind = 'picture',
@@ -23,12 +26,14 @@ layout.shop = {
             noted = { note = 'image' },
             size = 40,
             name = 'name',
+            card = 'head',
         },
         {
             kind = 'amount',
             head = '{{Icons|Event Point|18}} Price',
             id = 'price',
             field = 'price',
+            card = 'foot',
             ['then'] = {
                 {
                     kind = 'list',
@@ -50,6 +55,7 @@ layout.shop = {
             head = 'Description',
             id = 'description',
             field = 'description',
+            card = 'body',
             ['then'] = { { kind = 'plain', before = "<br>''", after = "''", noted = { note = 'also' } } },
         },
         {
@@ -57,6 +63,7 @@ layout.shop = {
             head = 'Source',
             id = 'source',
             field = 'sources',
+            card = 'fields',
             each = {
                 kind = 'link',
                 field = 'edition',

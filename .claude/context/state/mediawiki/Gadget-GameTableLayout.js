@@ -5,7 +5,7 @@
  * (Template:GameTable/styles.css, gt-as-cards / gt-as-table). The switch only changes a class,
  * so it is instant and the page holds one copy of the list. Each list switches alone, and the
  * reader's choice is kept in localStorage for that list (its page and its place on it); without one,
- * a list starts as its page wrote it. The switch is one
+ * a list starts as its page wrote it (gt-as-cards or gt-as-table), else as cards on a narrow screen. The switch is one
  * text button inside the list's [Collapse] bar, on its right, naming the look it changes to. Sorting is the
  * table's own (jquery.tablesorter) in both looks: in cards, the heading row is a sort bar.
  * In the table look the picture and name columns stay in view while the rest scrolls sideways
@@ -116,8 +116,12 @@
 		if ( chosen === 'cards' || chosen === 'table' ) {
 			return chosen;
 		}
+		// The look the page opens the list in (layout=cards or layout=table).
 		if ( table.classList.contains( 'gt-as-table' ) ) {
 			return 'table';
+		}
+		if ( table.classList.contains( 'gt-as-cards' ) ) {
+			return 'cards';
 		}
 		return window.matchMedia( '(max-width: 850px)' ).matches ? 'cards' : 'table';
 	}

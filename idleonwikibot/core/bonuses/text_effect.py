@@ -28,6 +28,21 @@ Two more are judged from repositories, not the flow (:func:`capped`,
   by a factor between two bounds (``DivinityGod.blessing_scale_low``), which
   its text and its table's value a level do not say.
 
+- **Its own multiplier summed with others.** The text shows the value as
+  ``1 + v/100`` (``}x``, ``1.}x``), and every place the row is read it is one
+  term of a ``1 + (…)/100`` sum with other bonuses: it raises that sum, not
+  the stat on its own.
+
+The vault's upgrades are also judged from where the code reads each one
+(``upgrade_vault_reads``, :func:`vault_reads`): an upgrade no read names, one
+read at a part of its value (``.4 * VaultUpgBonus(10)``), one summed as above,
+and one whose bonus grows past some levels by more than its one amount.
+
+The Royal Armory's upgrades are judged by a read routed through another list
+(:func:`armory_reads`): an upgrade no written read names, whose index the code
+reads in the Spelunking shop's list past that list's end, in a place that also
+reads the Armory. That read is always 0, so the upgrade never applies.
+
 Other readings (``{%`` against an own multiplier, the stat a text names) are
 left out: the stacking kind cannot tell a scaling term from a missing ``/100``.
 
@@ -41,11 +56,15 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
+from idleonwikibot.core.bonuses.scales import term_scales
+from idleonwikibot.core.bonuses.stacking import term_stacking
+from idleonwikibot.core.bonuses.terms import Term
 from idleonwikibot.core.bonuses.vocabulary import FORMS, FOUR, MULTIPLIES
-from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus
+from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, VaultUpgrade
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus, StatBonusGrant
 from idleonwikibot.models.world_5.divinity.divinity_god import DivinityGod
 from idleonwikibot.models.world_5.sailing.artifacts.sailing_artifact import (
     SailingArtifact,
@@ -57,6 +76,13 @@ ALL_STATS = "all stats short of the four"
 ALL_CHARACTERS = "all characters, read per character"
 CAPPED = "main bonus capped below its text"
 SCALED = "scaled by the character"
+SUMMED = "own multiplier summed with others"
+UNREAD = "read nowhere"
+PART = "read at a part of its value"
+EXTRA = "more a level past some levels"
+MISROUTED = "read through another list"
+#: The value shown as its own ``1 + v/100`` multiplier.
+SAYS_TIMES = re.compile(r"\}\s?x")
 #: The value shown as a multiplier; not ``}x`` and not ``1.{x``.
 RAW_MULTIPLIER = re.compile(r"(?<!1\.)\{\s?x")
 PERCENT_KINDS = frozenset({"percent", "percent group"})
@@ -77,15 +103,17 @@ class Mismatch:
     text: str
     #: The stats that read the row, by name, in order.
     stats: tuple[str, ...]
-    #: For ``ALL_STATS``: which of the four it reaches.
+    #: For ``ALL_STATS``: which of the four it reaches. For ``SUMMED``: the bonuses
+    #: it is summed with that have a name, then "" once for each that has none.
     reaches: tuple[str, ...] = ()
     #: For ``CAPPED``: the cap. For ``SCALED``: the value a level, and the factor's bounds.
+    #: For ``PART``: the part. For ``EXTRA``: each amount more a level, and the level it is past.
     values: tuple[float, ...] = ()
 
     def render(self) -> str:
-        if self.kind == ALL_STATS:
+        if self.kind in (ALL_STATS, SUMMED):
             where = f"reaches {', '.join(self.reaches) or 'none of them'}"
-        elif self.kind in (CAPPED, SCALED):
+        elif self.kind in (CAPPED, SCALED, PART, EXTRA, MISROUTED):
             where = f"read as {', '.join(f'{one:g}' for one in self.values)}"
         else:
             where = f"read in {', '.join(self.stats)}"
@@ -141,6 +169,83 @@ def mismatches(stats: Iterable[StatBonus]) -> list[Mismatch]:
                 found.append(Mismatch(ALL_STATS, *row, reaches=tuple(four[one] for one in sorted(reached))))
         if SAYS_ALL_CHARACTERS.search(text) and all(one.term.startswith(OWN_TALENT) for one in grants):
             found.append(Mismatch(ALL_CHARACTERS, *row))
+        mates = [_mates(stat, stat.grants[at]) for stat, at in uses]
+        if SAYS_TIMES.search(text) and kinds == {"percent group"} and all(mates):
+            found.append(Mismatch(SUMMED, *row, reaches=tuple({one: None for many in mates for one in many})))
+    return found
+
+
+def _mates(stat: StatBonus, grant: StatBonusGrant) -> list[str]:
+    """The names of the other rows ``grant`` is summed with in ``stat``, each once."""
+    return list({one.name: None for one in stat.grants if grant.group and one.group == grant.group
+                 and (one.repository, one.key) != (grant.repository, grant.key)})
+
+
+def term_names(stats: Iterable[StatBonus]) -> dict[str, str]:
+    """Each term of the stats' grants that reads one row, with the row's name."""
+    read: dict[str, set[str]] = defaultdict(set)
+    for stat in stats:
+        for grant in stat.grants:
+            read[grant.term].add(grant.name)
+    return {term: next(iter(rows)) for term, rows in read.items() if len(rows) == 1}
+
+
+def vault_reads(upgrades: Mapping[int, VaultUpgrade], names: Mapping[str, str]) -> list[Mismatch]:
+    """Every vault upgrade whose reads in the code disagree with its text, by its place in the vault.
+
+    ``names`` names the bonus a term reads, by the term as :class:`Term` writes it,
+    where one row is; a term it does not name is counted, not named.
+    """
+    found: list[Mismatch] = []
+    for at, one in upgrades.items():
+        text, name = str(one.description), str(one.name)
+        row = ("VaultUpgradeRepo", str(at), name, text, ())
+        if one.extra_levels:
+            found.append(Mismatch(EXTRA, *row, values=tuple(value for pair in one.extra_levels for value in pair)))
+        expressions = one.reads
+        if expressions is None:
+            continue
+        if not expressions:
+            found.append(Mismatch(UNREAD, *row))
+            continue
+        term = Term("call", "Summoning", ("VaultUpgBonus", at, 0))
+        codes = [f"function _(){{return {expression}}}" for expression in expressions]
+        scales = {scale for code in codes for scale in term_scales(code).get(term, {1.0})}
+        if len(scales) == 1 and scales != {1.0}:
+            found.append(Mismatch(PART, *row, values=tuple(scales)))
+        summed = [_summed(code, term, names) for code in codes]
+        if SAYS_TIMES.search(text) and all(summed):
+            named = {one: None for many in summed for one in many if one}
+            unnamed = max(sum(1 for one in many if not one) for many in summed)
+            found.append(Mismatch(SUMMED, *row, reaches=(*named, *[""] * unnamed)))
+    return found
+
+
+def _summed(code: str, term: Term, names: Mapping[str, str]) -> list[str]:
+    """The bonuses ``term`` is summed with in one ``1 + (…)/100`` group of ``code``, named where ``names``
+    names them, else ""; none where it is not read in such a group."""
+    stacking = term_stacking(code)
+    groups = {way.group for way in stacking.get(term, set())}
+    kinds = {way.kind for way in stacking.get(term, set())}
+    if kinds != {"percent group"} or len(groups) != 1:
+        return []
+    return [names.get(str(other), "") for other, ways in stacking.items()
+            if other != term and any(way.group in groups for way in ways)]
+
+
+def armory_reads(upgrades: Mapping[int, ArmoryUpgrade]) -> list[Mismatch]:
+    """Every Armory upgrade, by its row, that the code reads only through the Spelunking shop's list.
+
+    The upgrade has no written read of its own (:attr:`ArmoryUpgrade.read`), and code
+    that reads the Armory reads the shop upgrade of the same index, past the shop's
+    end (:attr:`ArmoryUpgrade.shop_read`). Each carries the index and the shop's length.
+    """
+    found: list[Mismatch] = []
+    for at, one in upgrades.items():
+        if one.read is not False or one.shop_read is None or at < one.shop_read:
+            continue
+        row = ("ArmoryUpgradeRepo", str(at), str(one.name), str(one.description), ())
+        found.append(Mismatch(MISROUTED, *row, values=(at, one.shop_read)))
     return found
 
 

@@ -6774,6 +6774,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/1.25/Changes/Armory-notes",
+  "revid": 107479,
+  "summary": "Sandbox pass: 1.25 armory-notes",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/1.25/Changes/Changelog",
   "revid": 107038,
   "summary": "Sandbox pass: 1.25 changelog",
@@ -6786,6 +6792,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/1.25/Changes/Vault-notes",
+  "revid": 107384,
+  "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:Bonuses/data.json (laid out)",
+  "revid": 107380,
+  "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/1.25/Module:Changelog/1.25/data.json (laid out)",
   "revid": 107035,
   "summary": "Sandbox pass: 1.25 changelog",
@@ -6795,6 +6813,36 @@
   "title": "User:BigCoight/sandbox/1.25/Module:Changelog/builds.json (laid out)",
   "revid": 107036,
   "summary": "Sandbox pass: 1.25 changelog",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:RoyalArmory",
+  "revid": 107478,
+  "summary": "Sandbox pass: 1.25 armory-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:RoyalArmory/data.json (laid out)",
+  "revid": 107477,
+  "summary": "Sandbox pass: 1.25 armory-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:Talent/data.json (laid out)",
+  "revid": 107381,
+  "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:UpgradeVault",
+  "revid": 107383,
+  "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/1.25/Module:UpgradeVault/data.json (laid out)",
+  "revid": 107382,
+  "summary": "Sandbox pass: 1.25 vault-notes",
   "how": "created by the bot"
  },
  {
@@ -7038,6 +7086,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Card slots/Cards only",
+  "revid": 107481,
+  "summary": "Sandbox draft: Card slots/Cards only",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Card slots/Changes",
   "revid": 107397,
   "summary": "Sandbox draft: Card slots/Changes",
@@ -7071,6 +7125,12 @@
   "title": "User:BigCoight/sandbox/Card slots/Spelunking Shop",
   "revid": 107396,
   "summary": "Sandbox draft: Card slots/Spelunking Shop",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card slots/Table only",
+  "revid": 107482,
+  "summary": "Sandbox draft: Card slots/Table only",
   "how": "created by the bot"
  },
  {

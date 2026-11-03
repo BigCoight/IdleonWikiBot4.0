@@ -118,27 +118,35 @@ def _table_field(node: Node, source: bytes, aliases: frozenset[str]) -> tuple[st
 
 
 def _key_after(node: Node, source: bytes) -> tuple[Argument, ...]:
-    """The key read off a table field, as a one-part tuple: ``.h.Key``,
-    ``.h[3]`` (None where the index is computed), or no part at all."""
+    """The key read off a table field: ``.h.Key``, ``.h[3]`` (None where the
+    index is computed), or no part at all; then each literal index read off the
+    value at that key (``.h[42][9]`` is ``(42, 9)``), up to the first computed one."""
     parent = node.parent
-    if parent is None:
-        return ()
-    if parent.type == "member_expression" and parent.child_by_field_name("object") == node:
+    if parent is not None and parent.type == "member_expression" and parent.child_by_field_name("object") == node:
         h = parent.child_by_field_name("property")
-        grand = parent.parent
-        if h is None or text_of(h, source) != "h" or grand is None:
+        if h is None or text_of(h, source) != "h" or parent.parent is None:
             return ()
-        if grand.type == "member_expression" and grand.child_by_field_name("object") == parent:
-            key = grand.child_by_field_name("property")
-            return (text_of(key, source) if key is not None else None,)
-        if grand.type == "subscript_expression" and grand.child_by_field_name("object") == parent:
-            index = grand.child_by_field_name("index")
-            return (_literal(index, source) if index is not None else None,)
-        return ()
-    if parent.type == "subscript_expression" and parent.child_by_field_name("object") == node:
+        node, parent = parent, parent.parent
+        if parent.type == "member_expression" and parent.child_by_field_name("object") == node:
+            key = parent.child_by_field_name("property")
+            return (text_of(key, source) if key is not None else None, *_indexes_after(parent, source))
+    if parent is not None and parent.type == "subscript_expression" and parent.child_by_field_name("object") == node:
         index = parent.child_by_field_name("index")
-        return (_literal(index, source) if index is not None else None,)
+        return (_literal(index, source) if index is not None else None, *_indexes_after(parent, source))
     return ()
+
+
+def _indexes_after(node: Node, source: bytes) -> tuple[Argument, ...]:
+    """The literal subscripts read off ``node``'s value, in order, up to the first computed one."""
+    found: list[Argument] = []
+    while (parent := node.parent) is not None and parent.type == "subscript_expression"             and parent.child_by_field_name("object") == node:
+        index = parent.child_by_field_name("index")
+        value = _literal(index, source) if index is not None else None
+        if value is None:
+            break
+        found.append(value)
+        node = parent
+    return tuple(found)
 
 
 def _save_indexes(node: Node, source: bytes) -> tuple[Argument, ...]:
@@ -158,15 +166,10 @@ def _save_indexes(node: Node, source: bytes) -> tuple[Argument, ...]:
             found.append(text_of(keyed, source))
             node = parent.parent
             continue
-        if parent.type != "subscript_expression":
+        literal = _indexes_after(node, source)[:1]
+        if not literal:
             break
-        index = parent.child_by_field_name("index")
-        if parent.child_by_field_name("object") != node or index is None:
-            break
-        value = _literal(index, source)
-        if value is None:
-            break
-        found.append(value)
+        found.extend(literal)
         node = parent
     return tuple(found)
 

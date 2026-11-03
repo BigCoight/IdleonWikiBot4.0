@@ -165,6 +165,8 @@ local function bonus(frame, row)
         out = out .. (out ~= '' and '<br>' or '') ..
             '<small>' .. table.concat(small, '<br>') .. '</small>'
     end
+    -- The bot's generated note where the code never applies the upgrade as its text says.
+    if row.effectNote then out = out .. (out ~= '' and '<br>' or '') .. '<small>' .. row.effectNote .. '</small>' end
     if row.units then out = out .. '\n' .. units(frame, row.units) end
     if row.commandRanks then out = out .. '\n' .. commandRanks(frame, row.commandRanks) end
     if row.marbles then out = out .. '\n' .. marbles(frame, row.marbles, row.marbleNote) end
@@ -191,11 +193,16 @@ function p.table(frame)
             } }
         end
     end
+    -- A card: picture and name, chips for the numbers, the bonus, the resource,
+    -- the cost to max at its foot.
     return T.draw(frame, { name = 'upgrades', caption = 'Royal Armory', rows = rows, columns = {
-        { id = 'shelf', head = 'Shelf' }, { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
-        { id = 'bonus', head = 'Bonus' }, { id = 'resource', head = 'Resource' }, { id = 'requires', head = 'Unlocks at' },
-        { id = 'max', head = 'Max Lv' }, { id = 'first', head = 'First Cost' }, { id = 'scaling', head = 'Cost Scaling' },
-        { id = 'toMax', head = 'Cost to Max' } } })
+        { id = 'shelf', head = 'Shelf', card = 'chips' }, { id = 'image', head = 'Image', card = 'head' },
+        { id = 'name', head = 'Name', card = 'head' }, { id = 'bonus', head = 'Bonus', card = 'body' },
+        { id = 'resource', head = 'Resource', card = 'fields' },
+        { id = 'requires', head = 'Unlocks at', card = 'chips', cardLabel = 'Unlocks at level' },
+        { id = 'max', head = 'Max Lv', card = 'chips', cardLabel = 'Max level' },
+        { id = 'first', head = 'First Cost', card = 'chips' }, { id = 'scaling', head = 'Cost Scaling', card = 'chips' },
+        { id = 'toMax', head = 'Cost to Max', card = 'foot' } } })
 end
 
 return p
