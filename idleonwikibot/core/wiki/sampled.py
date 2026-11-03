@@ -80,7 +80,7 @@ class Sampled:
     offset: int = 0
 
     def __post_init__(self) -> None:
-        if self.steps is None and self.runs[0].steps is None:
+        if self.steps is None and self.runs[0].steps is None and self.runs[0].bought_while is None:
             raise TypeError(f"{self.runs[0].__name__} declares no steps; give the page's (page_rows)")
 
     def series(self, source: Source) -> list[Series]:
@@ -93,20 +93,21 @@ class Sampled:
             try:
                 steps = [Sample(at=at, values=[repository.value_at(row, at - self.offset)
                                                for repository, row in rows if row is not None])
-                         for at in self._steps()]
+                         for at in self._steps(repositories[0])]
             except RuleRefused as error:
                 repositories[0].refused(f"row {key}", error)
                 continue
             out.append(Series(key=key, steps=steps))
         return out
 
-    def _steps(self) -> range:
+    def _steps(self, first: SteppedRepo) -> range:
         """The page's steps, else the first run's capped ones."""
         if self.steps is not None:
             return self.steps
-        if self.runs[0].steps is None:
+        found = first.counted_steps()
+        if found is None:
             raise TypeError(f"{self.runs[0].__name__} declares no steps")
-        return self.runs[0].steps
+        return found
 
     def rows(self, source: Source) -> list[Sample] | list[Series]:
         """The steps where the rules run once, else each row's series."""

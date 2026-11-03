@@ -13,6 +13,8 @@
     HarpNewNote_Cost       the harp's next note, by the notes owned (a fact of its own, with the next two)
     JarNewJar_Cost         the next jar, by the jar types owned
     LampWishCost           wish t's next wish, by the wishes of it made
+    CanWeAfford_Harp       whether the next note can be bought (fewer than the most notes owned, and paid)
+    CanWeAfford_Jar        whether the next jar can be bought
 
 Each is stored as the bundle writes it, and the Caverns page runs it at each step it lists.
 """
@@ -53,8 +55,10 @@ DEN_RULES = rules_fact(
 )
 
 BUFF_CAVERN_RULES = rules_fact(
-    "buff_cavern_rules", "Holes", ("HarpNewNote_Cost", "JarNewJar_Cost", "LampWishCost", "LampBonuses"),
-    "the buff caverns' growing costs: the harp's next note, the next jar, and each wish's next wish",
+    "buff_cavern_rules", "Holes",
+    ("HarpNewNote_Cost", "JarNewJar_Cost", "LampWishCost", "LampBonuses", "CanWeAfford_Harp", "CanWeAfford_Jar"),
+    "the buff caverns' growing costs: the harp's next note, the next jar, and each wish's next wish; whether the"
+    " next note and jar can be bought",
     page_inputs={"LampBonuses": {"L": "Holes[21][Math.min(11,Math.round(4+2*t))]", "infinite": "Holes[21][7]"}},
     place=Place("The Caverns"),
 )

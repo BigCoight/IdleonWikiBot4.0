@@ -19,6 +19,7 @@ rule refuses is reported, naming the term.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import partial
@@ -248,6 +249,9 @@ class SteppedRepo(Declared[RuleStep]):
     #: The steps a page samples where the game caps the stepped count (a purchase's last count); None
     #: where the page chooses them (``page_rows``).
     steps: ClassVar[range | None] = None
+    #: A rule of the same fact answering whether the next step can be bought (``CanWeAfford_Jar``): the
+    #: steps are the counts from 0 it answers 1 at, every other save slot it reads held without end.
+    bought_while: ClassVar[str | None] = None
     #: The build's environment, made on the first step a page asks for.
     _built: Environment | None = None
 
@@ -275,6 +279,33 @@ class SteppedRepo(Declared[RuleStep]):
                 slot_attribute=attribute, slot_path=[*path, *own], input=page_input, shown=declared.shown))
 
         self.each(rule, declared.args, declared.over is not None, add)
+
+    def counted_steps(self) -> range | None:
+        """The steps the game caps: ``steps``, else the counts ``bought_while`` answers 1 at; None where the
+        page chooses them.
+
+        Raises:
+            RuleRefused: If the rule is missing, or answers 1 past `MOST_ANSWERS` counts.
+        """
+        if self.steps is not None or self.bought_while is None:
+            return self.steps
+        rule = self.rule(self.declared.fact, self.bought_while)
+        stepped = self.rule(self.declared.fact, self.declared.rule)
+        if rule is None or stepped is None:
+            raise RuleRefused(f"{self.declared.fact.name} is missing from this build")
+        slot = _step_slot(stepped, self.declared.field, self.called())
+        held = self.with_held(rule, slot)
+        for count in range(MOST_ANSWERS):
+            if not rule.at(held.with_slots({slot: count})):
+                return range(count)
+        raise RuleRefused(f"{rule.name} answers 1 past {MOST_ANSWERS} counts")
+
+    def with_held(self, rule: GameRule, stepped: tuple[str, tuple[int, ...]]) -> Environment:
+        """The build's environment with every save slot ``rule`` reads but ``stepped`` held without end."""
+        if self._built is None:
+            self._built = environment(self)
+        return self._built.with_slots({(one.attribute, tuple(one.path)): math.inf for one in rule.reads.slots
+                                       if (one.attribute, tuple(one.path)) != stepped})
 
     def value_at(self, row: RuleStep, step: int) -> float:
         """``row``'s rule with its slot at ``step``, as the screen draws it.
