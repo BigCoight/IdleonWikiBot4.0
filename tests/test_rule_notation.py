@@ -7,7 +7,13 @@ import pytest
 from idleonwikibot.core.logic.rule_environment import Build, Environment
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.cost_formula import at
-from idleonwikibot.core.wiki.rule_notation import named_formula
+from idleonwikibot.core.wiki.fact_missing import FactMissing
+from idleonwikibot.core.wiki.rule_notation import (
+    TermSource,
+    named_formula,
+    worded,
+    worded_inputs,
+)
 from idleonwikibot.facts._core.rules import GameRule, RuleReads
 
 RULE = GameRule(
@@ -34,3 +40,21 @@ def test_inputs_are_named_and_the_server_value_is_written_in() -> None:
 def test_a_server_value_the_build_lacks_refuses() -> None:
     with pytest.raises(RuleRefused, match="server.Multi"):
         named_formula(RULE, [1], _built({}))
+
+
+def test_each_input_is_its_sources_words_linked() -> None:
+    sources = {
+        "CardBonusREAL(65)": [TermSource("Frog Card", "Cards", "Cards"), TermSource("Glaciaxus Card", "Cards", "Cards")],
+        'Summoning("VotingBonusz",14,0)': [TermSource("Bonus Ballot", "Bonus Ballot", "Bonus Ballot")],
+        'RandomEvent("FractalIslandBonus",1,999)': [TermSource("Fractal Island", "Island Expeditions", "Island Expeditions")],
+    }
+    words = worded_inputs({"Card": "CardBonusREAL(65)", "Vote": "Summoning('VotingBonusz', 14, 0)",
+                           "Fractal": "RandomEvent('FractalIslandBonus', 1, 999)"}, sources)
+    assert words == {"Card": "[[Cards]] (Frog Card and Glaciaxus Card)", "Vote": "[[Bonus Ballot]]",
+                     "Fractal": "[[Island Expeditions|Fractal Island]]"}
+    assert worded("max(1, Card / 100 * Vote2 * Vote)", words) == "max(1, [[Cards]] (Frog Card and Glaciaxus Card) / 100 * Vote2 * [[Bonus Ballot]])"
+
+
+def test_an_input_with_no_source_refuses_naming_it() -> None:
+    with pytest.raises(FactMissing, match="NONdummies42"):
+        worded_inputs(dict(RULE.page_inputs), {"CardBonusREAL(65)": [TermSource("Frog Card", "Cards")]})
