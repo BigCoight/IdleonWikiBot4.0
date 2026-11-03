@@ -74,7 +74,7 @@ page = "Keychains"
 [[system]]
 repository = "CapeVineCapeRepo"
 page = "Cape Vine"
-name = "{displayName} (Cape Vine)"
+name = "{} (Cape Vine)"
 
 [[system]]
 repository = "CardRepo"
