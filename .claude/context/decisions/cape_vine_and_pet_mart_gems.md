@@ -8,5 +8,5 @@
 
 ## Pet Mart free gems
 
-- **Backfill**: every shop day from day 1, computed at the current `GemPM_x`, with the UTC date the day mostly falls on beside it. A day's multiplier can be set by hand (`overrides/tables/pet_mart_gem_multipliers.toml`) for past events; a recorded day uses its recorded `GemPM_x`, and a hand period that disagrees with a record is refused.
+- **Backfill**: every shop day from day 1, computed at the current `GemPM_x`, with the Pacific Time date the day starts on beside it (the maintainer: day 255 is October 30). A day's multiplier can be set by hand (`overrides/tables/pet_mart_gem_multipliers.toml`) for past events; a recorded day uses its recorded `GemPM_x`, and a hand period that disagrees with a record is refused.
 - **Checked**: the maintainer's account was offered 50 gems on shop day 257 and 12 on day 258; the rule run with the build's generator gives the same, and those two days are the only consecutive pair giving 50 then 12.

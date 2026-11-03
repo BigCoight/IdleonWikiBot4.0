@@ -23,7 +23,7 @@ class PetMartGemDay(Model):
     """The Pet Mart's free gems on one shop day: the game's rule at that day and multiplier."""
 
     shop_day: int
-    #: The UTC date the day mostly falls on (its midpoint), ``YYYY-MM-DD``.
+    #: The Pacific Time date the day starts on, ``YYYY-MM-DD``.
     date: str
     gems: Count
     multiplier: float

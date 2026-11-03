@@ -37,7 +37,7 @@ def test_the_rule_gives_what_an_account_was_offered(cut: Callable[[], Version]) 
     assert gems_on(rule, built, 257, 2) == 99
 
 
-def test_every_day_from_the_first_is_dated_from_the_rollover(cut: Callable[[], Version]) -> None:
+def test_every_day_from_the_first_is_dated_by_its_pacific_start(cut: Callable[[], Version]) -> None:
     version = cut()
     repo = _repo(version)
     rows = repo.as_list
@@ -45,9 +45,9 @@ def test_every_day_from_the_first_is_dated_from_the_rollover(cut: Callable[[], V
     newest = lines[max(lines)]
     assert [row.shop_day for row in rows] == list(range(1, newest.day + 1))
     assert newest.upd is not None
-    middle = datetime.fromisoformat(newest.upd) + timedelta(hours=12)
-    assert rows[-1].date == middle.date().isoformat()
-    assert rows[-2].date == (middle - timedelta(days=1)).date().isoformat()
+    opens = datetime.fromisoformat(newest.upd)
+    assert rows[-1].date == opens.date().isoformat()
+    assert rows[-2].date == (opens - timedelta(days=1)).date().isoformat()
     assert {row.multiplier_from for row in rows} <= {MultiplierFrom.RECORDED, MultiplierFrom.CURRENT}
 
 

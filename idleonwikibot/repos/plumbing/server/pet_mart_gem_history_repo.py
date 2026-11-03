@@ -33,6 +33,9 @@ RULE, MULTIPLIER = "GemRewardfromPetMart", "GemPM_x"
 FIRST_DAY = bot_parameter(1, why="shop days count from 1: the screen offers the gems only where 1 <= getShopDay()")
 #: A shop day's length: the server's tournament document rolls over once a day.
 DAY = timedelta(days=1)
+#: The hours Pacific Time runs behind UTC at most (standard time): a rollover at this UTC hour or
+#: later falls on the same date in Pacific Time as in UTC, in standard and daylight time alike.
+PACIFIC_BEHIND = bot_parameter(8, why="Pacific standard time is UTC-8, the furthest Pacific Time runs behind UTC")
 
 
 class PetMartGemHistoryRepo(Repository[PetMartGemDay]):
@@ -40,8 +43,9 @@ class PetMartGemHistoryRepo(Repository[PetMartGemDay]):
 
     Each amount is the game's rule run at the day; the multiplier is the day's
     recorded ``GemPM_x``, else a hand-kept period's, else the server's current one.
-    The date is the UTC date of the day's midpoint, counted back from the newest
-    recorded day's rollover (``upd``).
+    The date is the Pacific Time date the day starts on, counted back from the newest
+    recorded day's rollover (``upd``); a rollover before ``PACIFIC_BEHIND`` UTC is refused,
+    since its Pacific date would then be the UTC date's eve.
     """
 
     days = Section(TournamentDay, HISTORY, entry="days")
@@ -60,6 +64,9 @@ class PetMartGemHistoryRepo(Repository[PetMartGemDay]):
             return
         periods = self._periods(recorded)
         start, built = datetime.fromisoformat(anchor.upd), environment(self)
+        if start.hour < PACIFIC_BEHIND:
+            self.version.problem(f"PetMartGemHistoryRepo: the rollover {anchor.upd} falls on another date in Pacific Time")
+            return
         for day in range(FIRST_DAY, anchor.day + 1):
             multiplier, said = _multiplier(day, recorded, periods, now)
             try:
@@ -67,8 +74,8 @@ class PetMartGemHistoryRepo(Repository[PetMartGemDay]):
             except RuleRefused as error:
                 self.refused(f"day {day}", error)
                 return
-            middle = start - (anchor.day - day) * DAY + DAY / 2
-            self.add(str(day), PetMartGemDay(shop_day=day, date=middle.date().isoformat(), gems=gems,
+            opens = start - (anchor.day - day) * DAY
+            self.add(str(day), PetMartGemDay(shop_day=day, date=opens.date().isoformat(), gems=gems,
                                              multiplier=multiplier, multiplier_from=said))
 
     def _periods(self, recorded: list[TournamentDay]) -> list[PetMartGemPeriod]:
