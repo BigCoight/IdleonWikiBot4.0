@@ -152,7 +152,7 @@ table.gt-ncards.gt-as-table > tbody > tr.gt-tint > td {
 	background: linear-gradient(var(--gt-row), var(--gt-row)), var(--base-2);
 }
 table.gt-ncards.gt-as-cards > tbody > tr.gt-tint {
-	border-color: var(--gt-row);
+	border: 1px solid var(--gt-row);
 }
 table.gt-ncards.gt-as-cards > tbody > tr.gt-tint > td.gt-img {
 	background: var(--gt-row);
@@ -167,7 +167,7 @@ table.gt-ncards.gt-as-cards > tbody > tr.gt-tint > td.gt-img {
 
 @media screen and (max-width: 850px) {
 	table.gt-ncards:not(.gt-as-table) > tbody > tr.gt-tint {
-		border-color: var(--gt-row);
+		border: 1px solid var(--gt-row);
 	}
 	table.gt-ncards:not(.gt-as-table) > tbody > tr.gt-tint > td.gt-img {
 		background: var(--gt-row);
