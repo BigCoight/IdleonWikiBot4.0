@@ -8,6 +8,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.effect_notes import armory_notes
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -87,6 +88,9 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     ``maxLevel`` is the game's own number, 999999 included; such a row has no
     ``costToMax``.
 
+    ``effectNote`` is the generated note where the code never applies the
+    upgrade as its text says (:func:`core.wiki.effect_notes.armory_notes`), else None.
+
     ``bonus`` is ``description`` with the game's marks filled, ``explain`` the
     lines saying what a filled value follows, and ``units`` Kingdom
     Sovereignty's recruits by level (see :mod:`.fills`). All three are absent
@@ -98,6 +102,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
     fills = source.repo(RoyalArmoryRules).only(ArmoryFillsFacts)
     ranks = source.repo(OutpostCommandRankFacts).as_list
     shelves = Shelves([one for one in upgrades if isinstance(one, ArmoryUpgrade)])
+    notes = armory_notes(upgrades)
     rows: list[dict[str, Any]] = []
     # `Research[43]`: the row on each shelf place, as the game lists it.
     placed = {int(one.shelf): at for at, one in enumerate(upgrades)
@@ -126,6 +131,7 @@ def royal_armory_rows(source: Source) -> list[dict[str, Any]]:
                 "firstCost": first,
                 "costToMax": total,
                 "costFormula": cost.formula if cost is not None else None,
+                "effectNote": notes[at],
                 **_filled(fills, shelves, at),
                 **_command_ranks(ranks, at),
                 **(_marbles(source, fills) if at == MARBLE_ROW else {}),

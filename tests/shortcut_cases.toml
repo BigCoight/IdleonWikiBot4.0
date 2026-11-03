@@ -175,7 +175,7 @@
 "untyped read" = 10
 
 ["subjects"."subjects/account/upgrade_vault/upgrade_vault.py"]
-"formula" = 5
+"formula" = 4
 "game code" = 3
 "lookup" = 15
 "method" = 20
