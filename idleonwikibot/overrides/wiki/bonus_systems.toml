@@ -137,7 +137,7 @@ tiers = "bonuses[].lvl1,bonuses[].lvl2,bonuses[].lvl3"
 [[system]]
 repository = "CapeVineCapeRepo"
 page = "Cape Vine"
-name = "{displayName}"
+name = "{displayName} (Cape Vine)"
 text = "+{#a}{bonuses[].words}"
 fixed = "bonuses[].value"
 
