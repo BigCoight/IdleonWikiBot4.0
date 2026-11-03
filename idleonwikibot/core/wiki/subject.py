@@ -54,7 +54,7 @@ from idleonwikibot.core.wiki.listed import Listed
 from idleonwikibot.core.wiki.part import (
     UnknownField,
 )
-from idleonwikibot.core.wiki.row import published
+from idleonwikibot.core.wiki.row import Derives, published
 from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_checks import _Checks
@@ -192,7 +192,7 @@ class Subject(_Checks):
         )
 
     def read(self, row: Drawn, name: str) -> object:
-        """A field of a row: this subject's method of that name, else the row's own.
+        """A field of a row: this subject's method of that name, else the row's own, its derived values included.
 
         Raises:
             UnknownField: Naming the field, when neither has it. A column that
@@ -209,6 +209,8 @@ class Subject(_Checks):
         elif hasattr(row, name):
             found: object = getattr(row, name)
             return found
+        elif isinstance(row, Derives) and name in (derived := row.derived()):
+            return derived[name]
         raise UnknownField(f"{type(self).__name__}: no method or row field {name!r} ({type(row).__name__})")
 
     def rows_of(self, table: Declared) -> list[Drawn]:

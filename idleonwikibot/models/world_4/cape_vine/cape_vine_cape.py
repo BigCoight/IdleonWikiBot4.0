@@ -25,12 +25,12 @@ class CapeVineCape(Model):
 
     def derived(self) -> dict[str, object]:
         """The stats the vine reads of the cape, then each bonus slot's value and words (``% All Afk Gain``),
-        an empty slot left out."""
+        None for an empty slot."""
         equip = self.equip
         stats: dict[str, object] = {"weapon_power": equip.weapon_power, "strength": equip.strength,
                                     "agility": equip.agility, "wisdom": equip.wisdom, "luck": equip.luck,
                                     "defence": equip.defence}
         for at, (value, text) in enumerate(((equip.uq1_value, equip.uq1_text), (equip.uq2_value, equip.uq2_text)), 1):
-            if text != NO_BONUS:
-                stats |= {f"bonus{at}_value": value, f"bonus{at}_words": bonus_words(text)}
+            empty = text == NO_BONUS
+            stats |= {f"bonus{at}_value": None if empty else value, f"bonus{at}_words": None if empty else bonus_words(text)}
         return stats
