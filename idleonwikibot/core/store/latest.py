@@ -44,6 +44,10 @@ from __future__ import annotations
 import shutil
 from pathlib import Path
 
+from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files, older_builds
+from idleonwikibot.core.store.archive import Archive
+
 #: The fixed name the newest capture is mirrored under. Committed, so it is also
 #: the name that appears in every diff of this repository from here on.
 LATEST = "latest"
@@ -77,16 +81,24 @@ def refresh(exported_root: Path, label: str) -> int:
             refreshing at all.
     """
     source = exported_root / label
-    if not source.is_dir():
+    if not generated_files.place(source).is_dir():
         raise FileNotFoundError(
             f"{source} does not exist, so `{LATEST}` cannot be refreshed from it."
         )
-    destination = exported_root / LATEST
+    # The default tree's `latest/` is this checkout's tracked copy, never the shared folder's.
+    destination = paths.LATEST_ROOT if exported_root == paths.EXPORTED_ROOT else exported_root / LATEST
     if destination.is_symlink():
         # Unlinking is the one safe thing to do with a link here: `rmtree`
         # would follow it into whatever it points at.
         destination.unlink()
     elif destination.exists():
         shutil.rmtree(destination)
-    shutil.copytree(source, destination, ignore=shutil.ignore_patterns(*EXCLUDED))
+    for layer in paths.layers(source):
+        shutil.copytree(layer, destination, ignore=shutil.ignore_patterns(*EXCLUDED), dirs_exist_ok=True)
     return sum(1 for path in destination.rglob("*") if path.is_file())
+
+
+def retire_replaced(archive: Archive, label: str, sections_root: Path, exported_root: Path) -> str:
+    """Make the build `label` replaced as the newest what an older build keeps (:func:`older_builds.retire`)."""
+    before = [one.label for one in archive.in_build_order() if one.label != label]
+    return older_builds.retire(before[-1], sections_root, exported_root) if before else "no older build to retire"

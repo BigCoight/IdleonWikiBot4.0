@@ -33,6 +33,7 @@ from http import HTTPStatus
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot import paths
 from idleonwikibot.core.app import jobs, preparing, runner
 from idleonwikibot.core.app.views.versions import version_choices
 from idleonwikibot.core.app.work_routes import WorkRoutes
@@ -49,7 +50,7 @@ POSTS = ("/subjects/draft", "/subjects/preview", "/subjects/write")
 
 def drafts(root: Path) -> Path:
     """Where the checkout ``root`` keeps drafts: generated, so never committed."""
-    return root / "generated" / "subject_drafts"
+    return paths.generated_of(root) / "subject_drafts"
 
 
 def _draft_path(root: Path, name: str) -> Path:

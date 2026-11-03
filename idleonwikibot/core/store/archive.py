@@ -202,6 +202,11 @@ class Archive(_Edits, _Store):
         )
 
 
+    def is_newest(self, label: str) -> bool:
+        """Whether `label` names the newest capture in build order."""
+        entries = self.in_build_order()
+        return bool(entries) and entries[-1].label == label
+
     def find(self, sha256: str) -> VersionEntry | None:
         """The capture of this exact bundle, if there is one."""
         return next((e for e in self.entries() if e.sha256 == sha256), None)

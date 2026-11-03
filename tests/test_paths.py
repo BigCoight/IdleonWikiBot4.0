@@ -124,9 +124,12 @@ def test_the_reports_are_inside_the_package_and_the_manual_is_not() -> None:
 def test_every_regenerable_directory_is_under_one_parent() -> None:
     # The layout is what teaches the difference: `generated/` can be deleted at
     # any moment and rebuilt from the installed game with two commands.
-    for root in (paths.SECTIONS_ROOT, paths.EXPORTED_ROOT, paths.CACHE_ROOT):
+    # One such folder, the main checkout's; a worktree writes only its overlay inside it.
+    for root in (paths.SECTIONS_ROOT, paths.EXPORTED_ROOT):
         assert root.parent == paths.GENERATED_ROOT
-    assert paths.GENERATED_ROOT.parent == paths.REPO_ROOT
+    assert paths.CACHE_ROOT.parent == paths.SHARED_GENERATED_ROOT
+    assert paths.GENERATED_ROOT in (paths.SHARED_GENERATED_ROOT, paths.OVERLAY_ROOT)
+    assert paths.SHARED_GENERATED_ROOT.parent == paths.MAIN_CHECKOUT
 
 
 def test_the_archive_is_not_under_generated() -> None:
@@ -148,5 +151,5 @@ def test_the_run_log_is_regenerable_output_and_not_archived() -> None:
     # The app's record of what it ran. Losing it costs the history and nothing
     # else, so it belongs under `generated/` -- putting it in the archive would
     # mix app noise into the one directory that holds only captures.
-    assert paths.RUN_LOG.parent == paths.GENERATED_ROOT
+    assert paths.RUN_LOG.parent == paths.SHARED_GENERATED_ROOT
     assert not paths.RUN_LOG.is_relative_to(paths.ARCHIVE_ROOT)

@@ -19,6 +19,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.exported_data import ExportedRow, exported_rows
 from idleonwikibot.repos._core.renamed import current_keyed
 
@@ -182,14 +183,14 @@ def _keyed_exports(version: str, exported_root: Path) -> dict[str, Path]:
     the same keys, so a comparison reads the same either side.
     """
     root = exported_root / version / "repo"
-    if not root.is_dir():
+    if not generated_files.place(root).is_dir():
         raise FileNotFoundError(
             f"No export for version {version}: {root}\n"
             f"Write it first:\n    python -m idleonwikibot export --version {version}"
         )
     return {
         path.relative_to(root).with_suffix("").as_posix(): path
-        for path in sorted(root.rglob("*.json"))
+        for path in generated_files.json_files(root, recursive=True)
     }
 
 
@@ -203,7 +204,7 @@ def load_keyed(version: str, exported_root: Path) -> dict[str, dict[str, Exporte
         FileNotFoundError: If that version was never exported.
     """
     return {
-        key: exported_rows(path.read_text(encoding="utf-8"))
+        key: exported_rows(generated_files.read_text(path))
         for key, path in _keyed_exports(version, exported_root).items()
     }
 

@@ -4,7 +4,7 @@ A restructure (a move, a split, a rename) is proven by identical output: the new
 build's exported repositories and every ``wiki-data`` page byte-for-byte the same
 before and after. Each side is built in a detached worktree of its own under the
 scratch folder, so nothing is written into the main checkout's ``generated/``:
-the worktree's own ``generated/`` holds a copy of the build's sections and of the
+the worktree's own ``generated/`` (named to it by ``IDLEON_GENERATED``) holds a copy of the build's sections and of the
 exported files the export does not rebuild (the logic, the images and the picture
 index), and the export and the data pages are written there.
 
@@ -32,6 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from idleonwikibot import paths
 from idleonwikibot.core.extract.fact_history import VALUE_PARTS
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store.fingerprint import code_digest
@@ -53,10 +54,10 @@ CODE_KEYS = frozenset({"framework", "overrides", "hashes", "modules", "repositor
 STEPS = "_steps.txt"
 
 #: Where the outputs are kept by default.
-SCRATCH = MAIN_CHECKOUT / "generated" / "compare"
+SCRATCH = paths.SHARED_GENERATED_ROOT / "compare"
 
 #: Where the facts' histories are read from: the main checkout's, which ``facts-history`` writes.
-HISTORIES = MAIN_CHECKOUT / "generated" / "facts" / "history"
+HISTORIES = paths.SHARED_GENERATED_ROOT / "facts" / "history"
 
 
 @dataclass
@@ -102,14 +103,14 @@ def built(commit: str, version: str, scratch: Path = SCRATCH, facts: bool = Fals
     tree = scratch / sha / f"tree-{os.getpid()}"
     _checkout(tree, sha)
     try:
-        _seed(tree / "generated", version)
+        _seed(_generated(tree), version)
         said = [_facts(tree, version, scratch)] if facts else []
         if subject is None:
             said.append(_run(tree, "export", "--version", version, "--no-typescript", "--no-cache",
                              "--archive-root", str(ARCHIVE), strict=True))
         said.append(_run(tree, "wiki-data", "--version", version, "--archive-root", str(ARCHIVE),
                          *(("--only", subject) if subject else ())))
-        exported = tree / "generated" / "exported" / version
+        exported = _generated(tree) / "exported" / version
         if out.exists():
             shutil.rmtree(out)
         for folder in ("wiki",) if subject else COMPARED:
@@ -129,7 +130,7 @@ def _facts(tree: Path, version: str, scratch: Path) -> str:
     ``--from-history`` reads them all from the bundle. Facts from an extract that did not exit 0
     serve this compare only and are not kept.
     """
-    section = tree / "generated" / "sections" / version / f"{FACTS_SECTION}.json"
+    section = _generated(tree) / "sections" / version / f"{FACTS_SECTION}.json"
     kept = scratch / "facts" / version / code_digest(tree / "idleonwikibot", VALUE_PARTS) / section.name
     if kept.is_file():
         shutil.copy2(kept, section)
@@ -217,7 +218,7 @@ def _files(root: Path) -> Iterator[str]:
 
 def _seed(generated: Path, version: str) -> None:
     """Copy the build's sections and the exported files nothing here rebuilds into a worktree."""
-    source = MAIN_CHECKOUT / "generated"
+    source = paths.SHARED_GENERATED_ROOT
     shutil.copytree(source / "sections" / version, generated / "sections" / version)
     for name in SEEDED:
         held = source / "exported" / version / name
@@ -238,6 +239,11 @@ def _linked(source: str, target: str) -> None:
         shutil.copy2(source, target)
 
 
+def _generated(tree: Path) -> Path:
+    """A side's own generated folder: inside its scratch worktree, where its steps read and write."""
+    return tree / paths.GENERATED_FOLDER
+
+
 def _run(tree: Path, *command: str, strict: bool = False) -> str:
     """Run one step in ``tree`` and give its output. A step may exit 1 for what it reports (a refused
     page, a fact that failed), which the kept output says; ``strict`` refuses that too.
@@ -246,7 +252,8 @@ def _run(tree: Path, *command: str, strict: bool = False) -> str:
         RuntimeError: When the step fails.
     """
     started = time.monotonic()
-    done = subprocess.run([sys.executable, "-m", "idleonwikibot", *command], cwd=tree,
+    environ = {**os.environ, paths.GENERATED_VAR: str(_generated(tree))}
+    done = subprocess.run([sys.executable, "-m", "idleonwikibot", *command], cwd=tree, env=environ,
                           capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
     took = time.monotonic() - started
     print(f"  {command[0]:<10} {took:6.1f}s  {tree.parent.name}", flush=True)

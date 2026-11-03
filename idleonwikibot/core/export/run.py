@@ -30,6 +30,7 @@ from idleonwikibot.core.export.parts import (
 )
 from idleonwikibot.core.export.ts_export import TsPlan, write_typescript
 from idleonwikibot.core.extract.workers import worker_count
+from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import folder_of
 from idleonwikibot.repos._core.registry import all_repositories, by_name
@@ -98,13 +99,17 @@ def export_all(
     version: Version,
     root: Path,
     only: str | None = None,
-    typescript: bool = True,
+    typescript: bool | None = None,
     progress: Progress | None = None,
     tolerant: bool = False,
     workers: int = 1,
     cache: Path | None = None,
+    newest: bool | None = None,
 ) -> ExportSummary:
     """Build and write every repository this version has the sections for.
+
+    The newest build alone gets the TypeScript and the search index: an older
+    build's export is the bot's own input, and neither is read from it.
 
     Args:
         version: The version to build from.
@@ -115,7 +120,8 @@ def export_all(
             written, and nothing is replaced for ``only``, which writes a
             fraction of what is there.
         only: Build just this repository, by class name.
-        typescript: Whether to write the TypeScript interfaces and data.
+        typescript: Whether to write the TypeScript interfaces and data; by
+            default, when the build is the newest.
         progress: Called with ``(done, total, name)`` as each repository
             finishes. The total is real and known before the loop starts --
             `all_repositories()` is a list -- which is why this command gets a
@@ -131,7 +137,13 @@ def export_all(
             whose inputs have not changed since is copied from there instead of
             built, and named in :attr:`ExportSummary.reused`. Used only by a
             full export.
+        newest: Whether the build is the newest archived one; asked of the
+            archive when not given.
     """
+    if newest is None:
+        newest = Archive().is_newest(version.version)
+    if typescript is None:
+        typescript = newest
     classes = [by_name(only)] if only else list(all_repositories())
     total = len(classes)
     summary = ExportSummary(root=root)
@@ -203,8 +215,10 @@ def export_all(
         _keep(store, results, names, root, summary.reused)
     if only is None:
         _write_problems(root, version)
+        summary.files += 1
+    if only is None and newest:
         summary.index = build_index(version.version, version.directory, root)
-        summary.files += 2
+        summary.files += 1
     return summary
 
 

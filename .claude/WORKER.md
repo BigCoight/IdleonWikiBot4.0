@@ -19,7 +19,7 @@ You were given a task: `Do task <id>, go.` (an id is a kind letter and a number:
   If it exists, continue it (read `.claude/handoff/<id>.md` there first).
 - `git branch --show-current` must say your branch before every commit. Write only inside your worktree. Files that are not yours: leave them exactly alone.
 - **Merge `main` into your branch** whenever it moves. **Never merge your branch into `main`. Never push. Never `--force`. Never remove a worktree.**
-- The interpreter is the main checkout's `.venv\Scripts\python.exe`. A worktree has no `generated/`: tests needing it skip there. **Never link `generated/` or `archive-old/` into a worktree** (mklink, junction or symlink): removing the worktree empties the main checkout's folder through the link. Pass `--sections-root ../IdleonWikiBot4.0/generated/sections`, `--archive-root ../IdleonWikiBot4.0/archive-old` or run the command from the main checkout instead.
+- The interpreter is the main checkout's `.venv\Scripts\python.exe`. A worktree has no `generated/` of its own: it reads the main checkout's in place, and its runs write only its overlay, `generated/branches/<branch>/` in the main checkout. Tests read the main checkout's builds. **Never link `generated/` or `archive-old/` into a worktree** (mklink, junction or symlink): removing the worktree empties the main checkout's folder through the link.
 
 ## Code that lasts
 

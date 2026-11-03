@@ -54,6 +54,7 @@ from pathlib import Path
 from idleonwikibot.core.extract.pak import Pak
 from idleonwikibot.core.extract.runner import MANIFEST, extract_bundle
 from idleonwikibot.core.extract.source import BundleSource, load_bundle
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion, MissingArtefact
 from idleonwikibot.core.store.release import format_version
@@ -296,10 +297,10 @@ def _outdated(directory: Path) -> str | None:
     where assuming this way costs one extraction.
     """
     manifest = directory / MANIFEST
-    if not manifest.is_file():
+    if not generated_files.exists(manifest):
         return "records no format version, so nothing here can say what shape it is"
     try:
-        found = json.loads(manifest.read_text(encoding="utf-8"))
+        found = json.loads(generated_files.read_bytes(manifest))
     except (OSError, json.JSONDecodeError):
         return "has a manifest that cannot be read"
     was, now = found.get("format_version"), format_version()
@@ -360,20 +361,21 @@ def sections_for(
     if found is not None:
         archive = _held_in(found, archive)
     directory = sections_root / resolution.label
-    if directory.is_dir():
-        if (stale := _outdated(directory)) is None:
-            return directory, resolution
+    held = generated_files.place(directory)
+    if held.is_dir():
+        if (stale := _outdated(held)) is None:
+            return held, resolution
         if found is None or not archive.has_bundle(found.entry.sha256):
             # Nothing to rebuild from, so the old shape is all there is. Said
             # out loud rather than raised: refusing would leave a reader with
             # nothing where they could have had something, clearly labelled.
             warn(
-                f"{directory} {stale}, and no archived bundle can rebuild it, "
+                f"{held} {stale}, and no archived bundle can rebuild it, "
                 f"so it is being read as it stands."
             )
-            return directory, resolution
+            return held, resolution
         warn(
-            f"{directory} {stale}.\n"
+            f"{held} {stale}.\n"
             f"Re-extracting it from the archived bundle first, so this run "
             f"reads the build at the shape today's code gives it."
         )

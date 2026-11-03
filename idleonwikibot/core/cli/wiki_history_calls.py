@@ -36,6 +36,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from idleonwikibot.core.cli.common import add_api, add_exported_root, api_for, fail
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki import changelog_history, upload
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.read_client import Revision
@@ -128,11 +129,11 @@ def plan(index: Mapping[str, Any], kind: str, live: Mapping[str, Revision | None
 
 
 def run_wiki_history_calls(args: argparse.Namespace) -> int:
-    root = folder_of(args.exported_root / args.version, Tree.CHANGES) / changelog_history.FOLDER
+    root = generated_files.place(folder_of(args.exported_root / args.version, Tree.CHANGES) / changelog_history.FOLDER)
     path = root / "data.json"
-    if not path.is_file():
+    if not generated_files.exists(path):
         return fail(f"no History index at {path}: run wiki-changes <old> {args.version} first")
-    index = json.loads(path.read_text(encoding="utf-8"))
+    index = json.loads(generated_files.read_bytes(path))
     wiki = Wiki(api_for(args.api))
     try:
         live = wiki.revisions(sorted(index.get(args.kind, {})))

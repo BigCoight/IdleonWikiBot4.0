@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 
+from idleonwikibot import paths
 from idleonwikibot.core.cli.common import fail
 from idleonwikibot.paths import DOCS_ROOT, MAIN_CHECKOUT, REPO_ROOT
 
@@ -190,8 +191,12 @@ def _relative(default: str) -> str:
     page differ between machines and turn every regeneration into a diff about
     nothing -- and would put a person's home directory in git. A root under the
     main checkout, `archive-old/` from a worktree, is written the same way, so
-    the page reads the same from either.
+    the page reads the same from either, and a worktree's overlay is written as
+    the shared generated folder it stands in for.
     """
+    overlay = paths.OVERLAY_ROOT
+    if overlay is not None and default.startswith(str(overlay)):
+        default = str(paths.SHARED_GENERATED_ROOT) + default[len(str(overlay)) :]
     for root in (str(REPO_ROOT), str(MAIN_CHECKOUT)):
         if default.startswith(root):
             return "." + default[len(root) :].replace("\\", "/")

@@ -19,6 +19,7 @@ from idleonwikibot.core.app.views.rules import (
     rule_browser_context,
 )
 from idleonwikibot.core.app.work_routes import WorkRoutes
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import Artefact
 
@@ -104,10 +105,12 @@ class BrowseRoutes(WorkRoutes):
         Rows of values come back as a grid with the column numbers; any other
         shape as indented JSON. At most :data:`RAW_ROWS` rows are drawn.
         """
-        path = self.server.sections_root / label / f"{section}.json"
-        if not path.resolve().is_relative_to(self.server.sections_root.resolve()) or not path.is_file():
+        asked = self.server.sections_root / label / f"{section}.json"
+        if not asked.resolve().is_relative_to(self.server.sections_root.resolve()):
             return None
-        content = json.loads(path.read_text(encoding="utf-8"))
+        if not generated_files.exists(asked):
+            return None
+        content = json.loads(generated_files.read_bytes(asked))
         if isinstance(content, list) and content and all(isinstance(row, list) for row in content):
             width = max(len(row) for row in content)
             if width > len(content) and width > RAW_WIDE:

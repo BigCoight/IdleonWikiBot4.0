@@ -41,7 +41,7 @@ from idleonwikibot.core.tools.scenes.map_picture.loading import Loaded, _entry, 
 from idleonwikibot.core.tools.scenes.map_picture.paste import actor_frames
 from idleonwikibot.core.tools.scenes.map_picture.render import render
 from idleonwikibot.models.npcs.frame_rules import FrameRules
-from idleonwikibot.paths import GENERATED_ROOT
+from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import load
 
 #: The data file naming every cut.
@@ -210,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     archive = Archive()
     entry = _entry(archive, args.version)
-    result = export_version_cuts(archive, entry, args.out or GENERATED_ROOT / "exported" / entry.label)
+    result = export_version_cuts(archive, entry, args.out or EXPORTED_ROOT / entry.label)
     print(result.render())
     return 1 if result.refused else 0
 
