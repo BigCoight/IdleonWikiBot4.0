@@ -639,8 +639,10 @@
   "img": "Platinum Node.png"
  },
  "The Rift/RiftBonus": {
-  "name": "Rift Bonus",
-  "link": "The Rift"
+  "name": "The Rift",
+  "link": "The Rift",
+  "img": "The Rift.gif",
+  "imgLink": "The Rift"
  },
  "The Roots/Worship": {
   "hide": "drawn by another row"
