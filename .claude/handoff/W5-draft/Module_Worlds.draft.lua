@@ -99,7 +99,7 @@ local byExit
 local function portalFile(map, exit, link)
     if not byExit then
         byExit = {}
-        for _, one in ipairs(T.rows('Worlds', 'portals')) do byExit[one.at] = one.file end
+        for _, one in ipairs(T.rows('Worlds', 'portals')) do byExit[one.row] = one.file end
     end
     local file = exit and byExit[tostring(map) .. ':' .. tostring(exit)]
     return file and file ~= '' and ('[[File:' .. file .. '|link=' .. link .. ']]') or ''
