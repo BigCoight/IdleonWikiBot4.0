@@ -297,6 +297,11 @@
   "link": "Dungeons/Crypt of Snakenhotep",
   "img": "Crypt_of_Snakenhotep_Entrance.png"
  },
+ "Igloo's Basement/Small Fish": {
+  "name": "Fishing Spot",
+  "link": "Fishing",
+  "img": "Fishing Spot.gif"
+ },
  "Inside the Igloo/Chest": {
   "name": "Glacial Basement",
   "link": "Dungeons/Glacial Basement",
@@ -801,7 +806,14 @@
   "img": "Yum Yum Grotto Vendor.gif",
   "imgLink": "Yum Yum Grotto Vendor"
  },
+ "YumYum Islands/Large Fish": {
+  "name": "Large Fishing Spot",
+  "link": "Fishing",
+  "img": "Large Fishing Spot.gif"
+ },
  "YumYum Islands/Medium Fish": {
-  "noImg": true
+  "name": "Medium Fishing Spot",
+  "link": "Fishing",
+  "img": "Medium Fishing Spot.gif"
  }
 }

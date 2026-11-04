@@ -90,6 +90,9 @@ MINIBOSS = "a"
 FIGHTING = "FIGHTING"
 #: The AFK type of a fishing spot.
 FISHING = "FISHING"
+#: The game's padding mark: the name of a padding map slot, and the AFK target of a filler map
+#: no exit leads to (``NOTHINGLOL``, "How Did u get here").
+PADDING = "Z"
 
 
 def _spawned(source: Source, monsters: Any, nodes: list[Any], critters: list[Any]) -> dict[int, list[dict[str, Any]]]:
@@ -160,7 +163,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     areas: list[dict[str, Any]] = []
     for one in source.repo(MapRepo).as_list:
         name = spaced(one.name).strip()
-        if not name or name == one.internal_name or name in PLACEHOLDERS or one.internal_name == "Z":
+        if not name or name == one.internal_name or name in PLACEHOLDERS or PADDING in (one.internal_name, one.enemy):
             continue
         features = _features(source, one, name, layouts.by_key.get(one.internal_name), npcs, nodes, vendors, monsters,
                              bosses, critters, spawned.get(int(one.id), []),
