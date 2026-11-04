@@ -11,7 +11,9 @@
  },
  "Bamboo Laboredge/Summz": {
   "name": "Summoning Stone",
-  "link": "Summoning"
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
  },
  "Bandit Bob's Hideout/Butterflies": {
   "name": "Butterfly Bar (Catching)",
@@ -80,14 +82,19 @@
  },
  "Crawly Catacombs/Summz": {
   "name": "Summoning Stone",
-  "link": "Summoning"
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
  },
  "Crystal Basecamp/BossDoor3": {
   "name": "Door to Chizoar",
-  "link": "Chizoar"
+  "link": "Chizoar",
+  "img": "Door to Chizoar.gif",
+  "imgLink": "Chizoar"
  },
  "Deepwater Docks/Bottle": {
-  "name": "Bottles"
+  "name": "Bottles",
+  "img": "Bottles.png"
  },
  "Deepwater Docks/FishTK": {
   "name": "Fishing Rack",
@@ -112,7 +119,9 @@
  },
  "Djonnuttown/BossDoor2": {
   "name": "Door to Efaunt",
-  "link": "Efaunt"
+  "link": "Efaunt",
+  "img": "Door to Efaunt.gif",
+  "imgLink": "Efaunt"
  },
  "Doodle Reef/Ancient Seaweed": {
   "img": "Ancient Seaweed_Tree.png"
@@ -129,22 +138,31 @@
  },
  "Emperor's Castle Doorstep/Summz": {
   "name": "Summoning Stone",
-  "link": "Summoning"
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
  },
  "Emperor's Castle Doorstep/poster": {
   "name": "Emperor Showdown",
-  "link": "Emperor"
+  "link": "Emperor",
+  "img": "Emperor Showdown.gif",
+  "imgLink": "Emperor"
  },
  "Enclave of Eyes/BossDoor2": {
   "name": "Door to Massive Troll",
-  "link": "Massive Troll"
+  "link": "Massive Troll",
+  "img": "Door to Massive Troll.gif",
+  "imgLink": "Massive Troll"
  },
  "Enclave of Eyes/Deadeyz": {
-  "name": "Deadeye"
+  "name": "Deadeye",
+  "img": "Deadeye.gif"
  },
  "Encroaching Forest Villas/BossDoor": {
   "name": "Door to Amarok",
-  "link": "Amarok"
+  "link": "Amarok",
+  "img": "Door to Amarok.gif",
+  "imgLink": "Amarok"
  },
  "Encroaching Forest Villas/Dog Bone": {
   "name": "Dog Bone",
@@ -166,7 +184,9 @@
  },
  "Equinox Valley/Summz": {
   "name": "Summoning Stone",
-  "link": "Summoning"
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
  },
  "Faraway Piers/FishShoppe": {
   "hide": "drawn by another row"
@@ -227,7 +247,9 @@
  },
  "Frostbite Towndra/LilC": {
   "name": "Equipment Sets",
-  "link": "Equipment Sets"
+  "link": "Equipment Sets",
+  "img": "Equipment Sets.gif",
+  "imgLink": "Equipment Sets"
  },
  "Frostbite Towndra/PrayRock": {
   "name": "Prayer Stone",
@@ -302,7 +324,9 @@
  },
  "Jelly Cube Bridge/Summz": {
   "name": "Summoning Stone",
-  "link": "Summoning"
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
  },
  "KattleKruk's Volcano/Kattlekruk": {
   "name": "Kattlekruk",
@@ -316,7 +340,9 @@
  },
  "Lightway Path/Summz": {
   "name": "Summoning Stone",
-  "link": "Summoning"
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
  },
  "Magma Rivertown/Altare": {
   "name": "Divinity Altar",
@@ -325,7 +351,9 @@
  },
  "Magma Rivertown/BlobG": {
   "name": "Blobby G",
-  "link": "Sailing"
+  "link": "Sailing",
+  "img": "Blobby G.gif",
+  "imgLink": "Sailing"
  },
  "Magma Rivertown/Chest": {
   "name": "Storage Chest",
@@ -370,15 +398,20 @@
   "img": "Snowden.png"
  },
  "Middle of Nowhere/Construb": {
-  "name": "Lil Buildie"
+  "name": "Lil Buildie",
+  "img": "Lil Buildie.gif"
  },
  "Miner Mole Outskirts/BossDoor2": {
   "name": "Door to Kattlekruk",
-  "link": "Kattlekruk"
+  "link": "Kattlekruk",
+  "img": "Door to Kattlekruk.gif",
+  "imgLink": "Kattlekruk"
  },
  "Molten Edge/Jelliefish": {
   "name": "Menagerie Jellies",
-  "link": "Menagerie"
+  "link": "Menagerie",
+  "img": "Menagerie Jellies.gif",
+  "imgLink": "Menagerie"
  },
  "Mount Doomish/Dust Mote": {
   "name": "Mote Hovel (Catching)",
@@ -523,11 +556,15 @@
  },
  "Shimmerfin Grove/LilMena": {
   "name": "Menagerie",
-  "link": "Menagerie"
+  "link": "Menagerie",
+  "img": "Menagerie.png",
+  "imgLink": "Menagerie"
  },
  "Shimmerfin Grove/Research_Desk": {
   "name": "Research",
-  "link": "Research"
+  "link": "Research",
+  "img": "Research Desk.gif",
+  "imgLink": "Research"
  },
  "Shimmerfin Grove/Shoppy7": {
   "hide": "drawn by another row"
@@ -561,7 +598,9 @@
  },
  "Spirit Village/BN": {
   "name": "Crop Depot",
-  "link": "Crop Depot"
+  "link": "Crop Depot",
+  "img": "Crop Depot.gif",
+  "imgLink": "Crop Depot"
  },
  "Spirit Village/Chest": {
   "name": "Storage Chest",
@@ -577,7 +616,9 @@
  },
  "Spirit Village/Stall": {
   "name": "Market",
-  "link": "Farming"
+  "link": "Farming",
+  "img": "Market.gif",
+  "imgLink": "Farming"
  },
  "Spirit Village/SummStonePed": {
   "name": "Summoning",
@@ -585,7 +626,8 @@
   "img": "Summoning_Skill_Icon.png"
  },
  "Spirit Village/Toucan3": {
-  "name": "Producer Pelican"
+  "name": "Producer Pelican",
+  "img": "Producer Pelican.gif"
  },
  "Spirit Village/W6shop": {
   "name": "Jade Emporium",
@@ -649,11 +691,15 @@
  },
  "The Royal Castle/RGstat": {
   "name": "Royal Statues",
-  "link": "Royal Armory"
+  "link": "Royal Armory",
+  "img": "Royal Statue.gif",
+  "imgLink": "Royal Armory"
  },
  "The Royal Castle/RGstatC": {
-  "name": "Royal Statues",
-  "link": "Royal Armory"
+  "name": "Royal Statue (covered)",
+  "link": "Royal Armory",
+  "img": "Royal Statue (covered).gif",
+  "imgLink": "Royal Armory"
  },
  "Trench Precipice/ButtonG": {
   "hide": "drawn by another row"
@@ -686,17 +732,23 @@
  },
  "Valley Of The Beans/AhoopsBlob": {
   "name": "Hoops (minigame)",
-  "link": "Hoops"
+  "link": "Hoops",
+  "img": "Hoops (minigame).gif",
+  "imgLink": "Hoops"
  },
  "Valley Of The Beans/Ballio": {
-  "name": "Hoops Shop"
+  "name": "Hoops Shop",
+  "img": "Hoops Shop.gif"
  },
  "Winding Willows/Dartio": {
-  "name": "Darts Shop"
+  "name": "Darts Shop",
+  "img": "Darts Shop.gif"
  },
  "Yolkrock Basin/Summz": {
   "name": "Summoning Stone",
-  "link": "Summoning"
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
  },
  "YumYum Grotto/Chest": {
   "name": "Storage Chest",
