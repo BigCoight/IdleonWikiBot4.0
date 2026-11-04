@@ -329,3 +329,15 @@ ban_o = "Cathie's Big Day Pack.png"
 [repository.MapStationRepo]
 asset = "scenery/{picture}"
 picture = "{name}.gif"
+
+[repository.PortalAnimationRepo]
+asset = "scenery/Portal/{picked}"
+picture = "{picked} Portal.gif"
+[repository.PortalAnimationRepo.words.picked]
+"green" = "Grasslands"
+"orange" = "Desert"
+"blue" = "Tundra"
+"purple" = "Nebula"
+"red" = "Plateau"
+"w6" = "Spirited Valley"
+"w7" = "Shimmerfin"

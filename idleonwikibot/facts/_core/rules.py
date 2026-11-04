@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from idleonwikibot.core.logic.rule_choices import named_calls
 from idleonwikibot.core.logic.rule_environment import Environment, GameValue, run_branch
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
 from idleonwikibot.models._core.base import Model
@@ -176,3 +177,16 @@ class GameRule:
         if isinstance(value, bool) or not isinstance(value, int | float):
             raise RuleRefused(f"{self.name} returned {value!r}, not a number")
         return float(value)
+
+    def pick(self, method: str, terms: Mapping[str, GameValue]) -> str:
+        """The name the rule picks, where its arms are calls of ``method`` naming a choice
+        (``setAnimation("green")``, :func:`core.logic.rule_choices.named_calls`), with ``terms``
+        bound by their names.
+
+        Raises:
+            RuleRefused: If the rule reads anything not given, or picks no name.
+        """
+        value = run_rule(self.expression, self.inputs, (), {**named_calls(self.expression, method), **terms})
+        if not isinstance(value, str):
+            raise RuleRefused(f"{self.name} returned {value!r}, not a name")
+        return value

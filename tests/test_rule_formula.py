@@ -18,6 +18,7 @@ import pytest
 
 from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.fact_history import HISTORY_ROOT
+from idleonwikibot.core.logic.rule_choices import named_calls
 from idleonwikibot.core.logic.run_rule import exact_levels
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleRefused, reads, rule_cost
@@ -111,6 +112,14 @@ def test_locals_computed_from_the_level_are_written_in() -> None:
 def test_an_unbound_term_is_refused() -> None:
     with pytest.raises(RuleRefused):
         rule_cost(STEPPED, [0], LEVEL, {})
+
+
+def test_a_rule_naming_its_choice_gives_the_name() -> None:
+    picked = rule('5 > t ? this.pick("low") : this.pick("high")', inputs=())
+    assert named_calls(picked.expression, "pick") == {'this.pick("low")': "low", 'this.pick("high")': "high"}
+    assert [picked.pick("pick", {"t": level}) for level in (4, 5)] == ["low", "high"]
+    with pytest.raises(RuleRefused):
+        rule("t + 1", inputs=()).pick("pick", {"t": 1})
 
 
 def test_exact_levels_names_the_levels_a_rule_treats_on_its_own() -> None:

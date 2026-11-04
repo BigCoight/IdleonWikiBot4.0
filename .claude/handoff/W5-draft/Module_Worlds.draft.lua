@@ -32,7 +32,7 @@
 --   critter  [[File:<Name>.png]]       [[Trapping|<Name> (Trapping)]] Source for <critter>
 --   vendor   [[File:<Area> Vendor.gif]] [[Vendors#<Area>|<Area> Vendor]] Vendor
 --   totem    [[File:<Totem> Totem.gif]] [[Worship|<Totem>]]           Worship Totem
---   portal   none                      [[#<World section>|<World> Portal]]
+--   portal   the game's picture        [[#<World section>|<World> Portal]]
 --   station  the game's picture        <the game's name for its click>
 -- A names.json entry's `name` and `link` replace the rule's name, `img` and
 -- `imgLink` its picture (a station's own picture from the game included),
@@ -93,6 +93,18 @@ local function stations(map)
     return byMap[map] or {}
 end
 
+-- An exit's portal picture (the wiki file of the animation the game draws it with), linked to `link`;
+-- empty where the wiki holds none.
+local byExit
+local function portalFile(map, exit, link)
+    if not byExit then
+        byExit = {}
+        for _, one in ipairs(T.rows('Worlds', 'portals')) do byExit[one.at] = one.file end
+    end
+    local file = exit and byExit[tostring(map) .. ':' .. tostring(exit)]
+    return file and file ~= '' and ('[[File:' .. file .. '|link=' .. link .. ']]') or ''
+end
+
 -- A table's notes from a parsed notes page, by row: `{ ['Area/Thing'] = args }`.
 local function byRow(read, tableName)
     local out = {}
@@ -143,7 +155,10 @@ function byKind(area, one)
         return name, { img = '[[File:' .. name .. '.png|link=Trapping]]', name = '[[Trapping|' .. name .. ' (Trapping)]]',
             info = 'Source for {{ItemDisplay|' .. name .. '}}' }
     elseif one.kind == 'portal' then
-        return 'portal ' .. name, { img = '', name = linked('#' .. (one.section or name), name .. ' Portal'), info = '',
+        local section = one.section or name
+        local map = (areas()[area] or {}).map
+        return 'portal ' .. name, { img = portalFile(map, one.exit, '#' .. section),
+            name = linked('#' .. section, name .. ' Portal'), info = '',
             shown = name .. ' Portal' }
     elseif one.kind == 'vendor' then
         return 'vendor', { img = '[[File:' .. area .. ' Vendor.gif]]',

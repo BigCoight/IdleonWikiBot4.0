@@ -16,9 +16,14 @@ just before, the first being its ``_PortalID``::
 The portal behaviour gates the portal on ``KillsLeft2Advance[map][_PortalID]``,
 the map's ``MapDetails[map][0][_PortalID]`` kills; ``-1`` is no requirement.
 
-The record keeps, per scene, every exit's numbers and every portal's position
-and ID, each in the order the scene writes them. A position or ID the scene
-computes rather than writes is ``None``. Which portal is which exit is the
+A portal may be made at an exit's own place, read back from the list::
+
+    createRecycledActor(getActorType(47), asNumber(getValueForScene(SceneEvents_n, "_PortalsXY")[0][0]), ...)
+
+The record keeps, per scene, every exit's numbers and every portal's position,
+ID and the exit its place is read from (``0`` above), each in the order the
+scene writes them. A position, ID or exit the scene computes rather than writes
+is ``None``. Which portal is which exit is the
 repository's to settle.
 
 Each scene's body is walked on the syntax tree in the code's order.

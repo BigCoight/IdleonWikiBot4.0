@@ -61,7 +61,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 ## Pictures and files
 
-- `scenery_animations` (`core.wiki.files`): Each scenery animation the images export wrote, as ``scenery/<name>``, to its path under ``images``
+- `scenery_animations` (`core.wiki.files`): Each scenery animation the images export wrote, as ``scenery/<name>`` and ``scenery/<folder>/<name>``, to its path under ``images``
 - class `Action` (`core.wiki.files`): What the plan does with one file
 - class `EmbargoUnaccounted` (`core.wiki.files`): An embargo page on the wiki has no entry in ``embargoes.toml``
 - class `Candidate` (`core.wiki.files`): One file the run would put on the wiki
@@ -98,9 +98,11 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key, and the sections it reads
 - class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row
 - class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
+- class `Picked` (`repos._core.declared`): A rule that picks one of the game's named choices, run on each row of ``over``
 - class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
 - class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
+- class `PickedRepo` (`repos._core.declared`): A rule's choice on each row of another repository (:class:`Picked`)
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 

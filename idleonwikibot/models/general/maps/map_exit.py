@@ -15,6 +15,8 @@ class MapExit(Model):
     makes one portal per exit). ``portal_id`` is that portal's ``_PortalID`` and
     ``requirement`` the map's ``MapDetails[map][0][portal_id]`` kills; both None
     where the portal has no requirement (``_PortalID`` -1) or no portal is found.
+    ``portal`` is the portal's ``_PortalID`` as the scene gives it, -1 included;
+    None where no portal is found.
     """
 
     map: Count
@@ -28,6 +30,7 @@ class MapExit(Model):
     y: Numeric | None = None
     portal_id: Count | None = None
     requirement: Numeric | None = None
+    portal: int | None = None
 
     class Meta:
         match_on = "exit"

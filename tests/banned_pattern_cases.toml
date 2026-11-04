@@ -777,7 +777,7 @@
 "repos/events/event_minigame_prize_facts.py" = 2
 "repos/events/event_pet_history_repo.py" = 2
 "repos/events/event_shop_history_repo.py" = 5
-"repos/general/maps/map_exit_repo.py" = 3
+"repos/general/maps/map_exit_repo.py" = 2
 "repos/general/maps/map_portal_repo.py" = 2
 "repos/items/equipment_sets/equipment_set_member_repo.py" = 3
 "repos/items/equipment_sets/equipment_set_repo.py" = 2

@@ -22,7 +22,8 @@ this order:
 - **vendor** (`VendorRepo`): the map has a vendor.
 - **portal** (`MapRepo`): an exit into another world, by the world it leads to, with the
   heading the Worlds page gives that world (``section``); and an exit into a side room
-  (`Map.side_rooms`), by the room's name, its own heading (``area``).
+  (`Map.side_rooms`), by the room's name, its own heading (``area``). Each names the exit
+  it is (``exit``, the map's transition), whose picture the **portals** table holds.
 
 Each area names its world by ``world`` (counted from 1) and the heading the Worlds page gives that
 world (``section``), so ``Module:Worlds`` draws a whole world from one call.
@@ -30,6 +31,9 @@ world (``section``), so ``Module:Worlds`` draws a whole world from one call.
 The **stations** table (`MapStationRepo`, `StationPicture`) holds what a player clicks on each map:
 its name from its click, its NPC where it is one's (an NPC row's ``id`` is its picture), and the wiki
 file holding its sprite. ``Module:Worlds`` draws each map's beside its features.
+
+The **portals** table (`PortalAnimationRepo`, `PortalPicture`) holds each exit's portal picture by the
+exit (``row``, ``map:exit``): the wiki file holding the animation the game draws that portal with.
 
 Worship totems are ``Module:Worship``'s, which ``Module:Worlds`` reads by area.
 
@@ -45,9 +49,10 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.world_stations import StationPicture
+from idleonwikibot.core.wiki.world_stations import PortalPicture, StationPicture
 from idleonwikibot.core.wiki.world_titles import world_section
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.models.general.maps.map import Map
 from idleonwikibot.repos._core.places import Place, world_names
 from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
@@ -55,6 +60,7 @@ from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
 from idleonwikibot.repos.general.maps.map_station_repo import MapStationRepo
+from idleonwikibot.repos.general.maps.portal_animation_repo import PortalAnimationRepo
 from idleonwikibot.repos.general.maps.scene_monster_repo import SceneMonsterRepo
 from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
 from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
@@ -122,7 +128,7 @@ def _spawned(source: Source, monsters: Any, nodes: list[Any], critters: list[Any
 def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
               nodes: list[Any], vendors: set[int], monsters: Any, bosses: dict[int, list[str]],
               critters: list[Any], spawned: list[dict[str, Any]],
-              worlds_by_scene: dict[str, str]) -> list[dict[str, Any]]:
+              maps_by_scene: dict[str, Map]) -> list[dict[str, Any]]:
     """One area's features, in the order the module draws them."""
     out: list[dict[str, Any]] = []
     here = [node for node in nodes if name in (spaced(area).strip() for area in node.areas)]
@@ -143,12 +149,16 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
             for critter in critters if int(critter.map_index) == int(one.id)]
     if int(one.id) in vendors:
         out.append({"kind": "vendor"})
-    for transition in one.transitions:
-        world = worlds_by_scene.get(transition.scene)
-        if world and world != str(one.world) and all(f.get("world") != world for f in out):
-            out.append({"kind": "portal", "name": world, "world": world, "section": world_section(world)})
-    out += [{"kind": "portal", "name": spaced(room).strip(), "area": spaced(room).strip(), "section": spaced(room).strip()}
-            for room in dict.fromkeys(one.side_rooms)]
+    leads = [maps_by_scene.get(transition.scene) for transition in one.transitions]
+    for at, to in enumerate(leads):
+        if to is None:
+            continue
+        world = str(to.world)
+        if world != str(one.world) and all(f.get("world") != world for f in out):
+            out.append({"kind": "portal", "name": world, "world": world, "section": world_section(world), "exit": at})
+    for room in dict.fromkeys(spaced(room).strip() for room in one.side_rooms):
+        into = next((at for at, to in enumerate(leads) if to is not None and spaced(to.name).strip() == room), None)
+        out.append({"kind": "portal", "name": room, "area": room, "section": room, "exit": into})
     return out
 
 
@@ -162,7 +172,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     bosses = _bosses(source, monsters)
     critters = source.repo(TrappingCritterRepo).as_list
     spawned = _spawned(source, monsters, nodes, critters)
-    worlds_by_scene = {map_.internal_name: str(map_.world) for map_ in source.repo(MapRepo).as_list}
+    maps_by_scene = {map_.internal_name: map_ for map_ in source.repo(MapRepo).as_list}
     areas: list[dict[str, Any]] = []
     for one in source.repo(MapRepo).as_list:
         name = spaced(one.name).strip()
@@ -170,7 +180,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
             continue
         features = _features(source, one, name, layouts.by_key.get(one.internal_name), npcs, nodes, vendors, monsters,
                              bosses, critters, spawned.get(int(one.id), []),
-                             worlds_by_scene)
+                             maps_by_scene)
         world = one.world
         areas.append({"map": int(one.id), "name": name, "world": world_names().index(world) + 1 if world in world_names() else 0,
                       "section": world_section(world), "features": features})
@@ -185,6 +195,7 @@ class Worlds(Subject):
 
     areas = Table("areas_rows", key="name", notes=False)
     stations = Table(MapStationRepo, key="picture", row=StationPicture, order="map", notes=False)
+    portals = Table(PortalAnimationRepo, key="row", row=PortalPicture, where="picked", notes=False)
 
     built_by = _payload
 
