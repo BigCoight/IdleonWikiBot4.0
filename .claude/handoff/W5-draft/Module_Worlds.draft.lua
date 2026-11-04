@@ -18,7 +18,8 @@
 --                      `anchor` (a jump target) and `hide`, read once per page
 --                      through Module:Worlds/Notes
 --
--- p.area      Area=: one area's rows, inside the table {{AreaSection}} opens
+-- p.world     World=: a whole world, every area's heading and table in map order
+-- p.area      Area=: one area's heading and table
 -- p.problems  the stations names.json does not name, its entries and notes that
 --             match no row, and notes that set more than information
 --
@@ -156,9 +157,17 @@ function byKind(area, one)
     return one.sprite, nil
 end
 
-local function row(cells)
+-- An area's table: a picture, the row's name and what it is.
+local COLUMNS = {
+    { id = 'img', head = 'Img', cardLabel = '' },
+    { id = 'name', head = 'Name' },
+    { id = 'info', head = 'Info' },
+}
+
+-- A row as GameTable draws it, the anchor (a jump target) around its name.
+local function row(key, cells)
     local name = cells.anchor and ('<span id="' .. cells.anchor .. '">' .. cells.name .. '</span>') or cells.name
-    return '|-\n|' .. cells.img .. '\n|' .. name .. '\n|' .. (cells.info or '')
+    return { key = key, cells = { img = cells.img or '', name = name, info = cells.info or '' } }
 end
 
 -- One area's features in the data's order, then its stations (an NPC's station is
@@ -205,7 +214,7 @@ local function rows(area, notes, worshipNotes)
             for _, field in ipairs({ 'info', 'anchor' }) do
                 if note[field] and note[field] ~= '' then cells[field] = note[field] end
             end
-            out[#out + 1] = row(cells)
+            out[#out + 1] = row(key, cells)
         end
     end
     return out
@@ -228,17 +237,31 @@ local function locks()
     return locked
 end
 
--- One area's rows: the game's, the wiki's own extra rows (names.json `<Area>.rows`, wikitext),
--- then the line on the characters its entrance waits for.
-local function areaText(area, notes, worshipNotes, names)
+-- The wiki's own rows (names.json `rows`: `img`, `name`, `info` as wikitext), keyed by name.
+local function wikiRows(list)
+    local out = {}
+    for _, one in ipairs(list or {}) do out[#out + 1] = row(one.name, one) end
+    return out
+end
+
+-- An area's heading (Module:AreaMapDisplay) and its table through Module:GameTable.
+local function section(frame, area, list)
+    local heading = frame:preprocess('{{#invoke:AreaMapDisplay|section|Area=' .. area .. '}}')
+    return heading .. '\n' .. T.draw(frame, { name = 'area', class = 'wikitable mw-collapsible worldtable',
+        columns = COLUMNS, rows = list })
+end
+
+-- One area's rows: the game's, the wiki's own extra rows (names.json `<Area>.rows`), then the
+-- line on the characters its entrance waits for.
+local function areaRows(area, notes, worshipNotes, names)
     local out = rows(area, notes, worshipNotes)
-    for _, extra in ipairs((names[area] or {}).rows or {}) do out[#out + 1] = extra end
+    for _, extra in ipairs(wikiRows((names[area] or {}).rows)) do out[#out + 1] = extra end
     local count = locks()[area]
     if count then
-        out[#out + 1] = "|-\n|colspan='3'|Portal Requirement must be met on the previous map with {{Numdisplay|" ..
-            count .. "}} characters to enter this map"
+        out[#out + 1] = { raw = "|colspan='3'|Portal Requirement must be met on the previous map with {{Numdisplay|" ..
+            count .. "}} characters to enter this map" }
     end
-    return table.concat(out, '\n')
+    return out
 end
 
 function p.area(frame)
@@ -246,18 +269,13 @@ function p.area(frame)
     local found = Area.find(asked)
     local area = found and found.name or asked
     local notes, worshipNotes = loaded()
-    return frame:preprocess(areaText(area, notes, worshipNotes, mw.loadJsonData(NAMES)))
-end
-
--- An area's heading and table (Template:AreaSection), its rows and the table's end.
-local function section(frame, area, body)
-    return frame:expandTemplate{ title = 'AreaSection', args = { Area = area } } .. '\n' .. body .. '\n|}'
+    return section(frame, area, areaRows(area, notes, worshipNotes, mw.loadJsonData(NAMES)))
 end
 
 -- A whole world: its header (names.json `World <n>.header`, the wiki's header picture code), its
 -- heading, its map, then every area the game places in it in the game's map order, each followed
 -- by the wiki's own sections names.json places after it (`World <n>.sections`: `after`, `area`,
--- `rows` as wikitext).
+-- `rows` as an area's `rows` are).
 function p.world(frame)
     local number = tonumber(frame.args.World)
     local here = {}
@@ -274,10 +292,10 @@ function p.world(frame)
         frame:preprocess('{{#invoke:AreaMapDisplay|map|World=' .. number .. '}}'),
     }
     for _, one in ipairs(here) do
-        out[#out + 1] = section(frame, one.name, frame:preprocess(areaText(one.name, notes, worshipNotes, names)))
+        out[#out + 1] = section(frame, one.name, areaRows(one.name, notes, worshipNotes, names))
         for _, extra in ipairs(wiki.sections or {}) do
             if extra.after == one.name then
-                out[#out + 1] = section(frame, extra.area, frame:preprocess(table.concat(extra.rows or {}, '\n')))
+                out[#out + 1] = section(frame, extra.area, wikiRows(extra.rows))
             end
         end
     end

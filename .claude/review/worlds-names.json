@@ -543,7 +543,11 @@
  },
  "Shimmerfin Grove": {
   "rows": [
-   "{{Worldtable/row|[[File:Spelunking_Skill_Icon.png]]|[[Spelunking|Spelunking]]|[[Spelunking]] Interface}}"
+   {
+    "img": "[[File:Spelunking_Skill_Icon.png]]",
+    "name": "[[Spelunking|Spelunking]]",
+    "info": "[[Spelunking]] Interface"
+   }
   ]
  },
  "Shimmerfin Grove/Ballot2": {
@@ -608,8 +612,16 @@
  },
  "Spirit Village": {
   "rows": [
-   "{{Worldtable/row|[[File:Farming_Skill_Icon.png]]|[[Farming|Farming]]|[[Farming]] Interface}}",
-   "{{Worldtable/row|[[File:Emporium_Quick_Ref_Access.png]]|[[Sneaking|Dojo Tower]]|[[Sneaking]] Interface}}"
+   {
+    "img": "[[File:Farming_Skill_Icon.png]]",
+    "name": "[[Farming|Farming]]",
+    "info": "[[Farming]] Interface"
+   },
+   {
+    "img": "[[File:Emporium_Quick_Ref_Access.png]]",
+    "name": "[[Sneaking|Dojo Tower]]",
+    "info": "[[Sneaking]] Interface"
+   }
   ]
  },
  "Spirit Village/BN": {
@@ -698,7 +710,11 @@
  },
  "The Rift": {
   "rows": [
-   "{{Worldtable/row|[[File:Rift Ripper.gif]]|[[Rift Ripper]]|NPC}}"
+   {
+    "img": "[[File:Rift Ripper.gif]]",
+    "name": "[[Rift Ripper]]",
+    "info": "NPC"
+   }
   ]
  },
  "The Rift/RiftBonus": {
