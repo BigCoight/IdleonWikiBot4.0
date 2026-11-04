@@ -172,17 +172,18 @@ function byKind(area, one)
     return one.sprite, nil
 end
 
--- An area's table: a picture, the row's name and what it is.
+-- An area's table: the row's picture and name in its title cell, and what it is.
 local COLUMNS = {
-    { id = 'img', head = 'Img', cardLabel = '' },
     { id = 'name', head = 'Name' },
     { id = 'info', head = 'Info' },
 }
 
--- A row as GameTable draws it, the anchor (a jump target) around its name.
+-- A row as GameTable draws it: the picture before the name, the anchor (a jump target)
+-- around the name.
 local function row(key, cells)
     local name = cells.anchor and ('<span id="' .. cells.anchor .. '">' .. cells.name .. '</span>') or cells.name
-    return { key = key, cells = { img = cells.img or '', name = name, info = cells.info or '' } }
+    local img = cells.img or ''
+    return { key = key, cells = { name = (img ~= '' and (img .. ' ') or '') .. name, info = cells.info or '' } }
 end
 
 -- One area's features in the data's order, then its stations (an NPC's station is
@@ -262,8 +263,8 @@ end
 -- An area's heading (Module:AreaMapDisplay) and its table through Module:GameTable.
 local function section(frame, area, list)
     local heading = frame:preprocess('{{#invoke:AreaMapDisplay|section|Area=' .. area .. '}}')
-    return heading .. '\n' .. T.draw(frame, { name = 'area', class = 'wikitable mw-collapsible worldtable',
-        columns = COLUMNS, rows = list })
+    return heading .. '\n' .. T.draw(frame, { name = 'area', class = 'wikitable gt-subject gt-worlds gt-worlds-areas',
+        title = 'name', columns = COLUMNS, rows = list })
 end
 
 -- One area's rows: the game's, the wiki's own extra rows (names.json `<Area>.rows`), then the
