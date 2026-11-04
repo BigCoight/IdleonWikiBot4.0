@@ -167,6 +167,12 @@
  "Encroaching Forest Villas/ShopTiki": {
   "hide": "drawn by another row"
  },
+ "Equinox Valley/Equinox Willow": {
+  "img": "Equinox Willow Tree.png"
+ },
+ "Equinox Valley/Marble": {
+  "img": "Marble Vein.png"
+ },
  "Equinox Valley/Mirror": {
   "name": "Equinox Valley Mirror",
   "link": "Equinox",
@@ -291,6 +297,11 @@
   "name": "Crypt of Snakenhotep",
   "link": "Dungeons/Crypt of Snakenhotep",
   "img": "Crypt_of_Snakenhotep_Entrance.png"
+ },
+ "Igloo's Basement/Plat": {
+  "name": "Platinum Vein (Mining)",
+  "link": "Mining",
+  "img": "Platinum Node.png"
  },
  "Igloo's Basement/Small Fish": {
   "name": "Fishing Spot",
@@ -682,6 +693,9 @@
   "name": "Scarab Nest (Catching)",
   "link": "Catching",
   "img": "Scarab Nest.png"
+ },
+ "The Hole/Fractalfly": {
+  "img": "Fractal Fly.png"
  },
  "The Hole/bonfire": {
   "name": "Camp",
