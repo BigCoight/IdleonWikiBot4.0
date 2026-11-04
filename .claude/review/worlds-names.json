@@ -4,8 +4,7 @@
   "hide": "drawn by another row"
  },
  "Balloon Bay/CoralBoi": {
-  "name": "Coral Kid",
-  "link": "Coral Kid"
+  "hide": "drawn by another row"
  },
  "Balloon Bay/Prehistrium": {
   "img": "Prehistrium Ore.png"
@@ -20,8 +19,7 @@
   "img": "Butterfly Bar.png"
  },
  "Barnacle Curb/CoralRed": {
-  "name": "Dancing Coral",
-  "link": "Dancing Coral"
+  "hide": "drawn by another row"
  },
  "Barnacle Curb/D. Coral": {
   "name": "Dancing Coral",
@@ -472,8 +470,7 @@
   "img": "Sentient Bowl.png"
  },
  "Pirate Upper Deck/PirateShop": {
-  "name": "Glimbo",
-  "link": "Glimbo"
+  "hide": "drawn by another row"
  },
  "Plastic Basin/Litterbug": {
   "name": "Litter Nest (Catching)",
@@ -518,8 +515,7 @@
   "imgLink": "Storage"
  },
  "Shimmerfin Grove/Fishie2": {
-  "name": "Coral Reef",
-  "link": "Coral Reef"
+  "hide": "drawn by another row"
  },
  "Shimmerfin Grove/Humble Hugh": {
   "name": "Coral Reef",
@@ -574,12 +570,10 @@
   "imgLink": "Storage"
  },
  "Spirit Village/Compost": {
-  "name": "Farming",
-  "link": "Farming"
+  "hide": "drawn by another row"
  },
  "Spirit Village/Moneybags": {
-  "name": "Jade Emporium",
-  "link": "Jade Emporium"
+  "hide": "drawn by another row"
  },
  "Spirit Village/Stall": {
   "name": "Exotic Market",
@@ -607,8 +601,7 @@
   "imgLink": "Oak Tree"
  },
  "Sushi Perimeter/SushiKitchen": {
-  "name": "Sushi Station",
-  "link": "Sushi Station"
+  "hide": "drawn by another row"
  },
  "TV Outpost/Colosseum": {
   "name": "Astro Colosseum",
@@ -661,8 +654,7 @@
   "link": "Royal Armory"
  },
  "Trench Precipice/ButtonG": {
-  "name": "The Button",
-  "link": "The Button"
+  "hide": "drawn by another row"
  },
  "Troll Playground/Ladybug": {
   "name": "Ladybug Nest (Catching)",
