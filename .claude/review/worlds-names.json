@@ -541,6 +541,11 @@
   "link": "Catching",
   "img": "Fairy Hovel.png"
  },
+ "Shimmerfin Grove": {
+  "rows": [
+   "{{Worldtable/row|[[File:Spelunking_Skill_Icon.png]]|[[Spelunking|Spelunking]]|[[Spelunking]] Interface}}"
+  ]
+ },
  "Shimmerfin Grove/Ballot2": {
   "name": "Multi Meritocracy",
   "link": "Multi Meritocracy",
@@ -600,6 +605,12 @@
  "Spike Surprise/SpikeTrap": {
   "name": "Spike Surprise Minigame",
   "img": "Spike Trap.gif"
+ },
+ "Spirit Village": {
+  "rows": [
+   "{{Worldtable/row|[[File:Farming_Skill_Icon.png]]|[[Farming|Farming]]|[[Farming]] Interface}}",
+   "{{Worldtable/row|[[File:Emporium_Quick_Ref_Access.png]]|[[Sneaking|Dojo Tower]]|[[Sneaking]] Interface}}"
+  ]
  },
  "Spirit Village/BN": {
   "name": "Crop Depot",
@@ -685,6 +696,11 @@
   "link": "Mining",
   "img": "Platinum Node.png"
  },
+ "The Rift": {
+  "rows": [
+   "{{Worldtable/row|[[File:Rift Ripper.gif]]|[[Rift Ripper]]|NPC}}"
+  ]
+ },
  "The Rift/RiftBonus": {
   "name": "The Rift",
   "link": "The Rift",
@@ -748,6 +764,27 @@
  "Winding Willows/Dartio": {
   "name": "Darts Shop",
   "img": "Darts Shop.gif"
+ },
+ "World 1": {
+  "header": "BH"
+ },
+ "World 2": {
+  "header": "YYD"
+ },
+ "World 3": {
+  "header": "FT"
+ },
+ "World 4": {
+  "header": "HN"
+ },
+ "World 5": {
+  "header": "SP"
+ },
+ "World 6": {
+  "header": "SV"
+ },
+ "World 7": {
+  "header": "SD"
  },
  "Yolkrock Basin/Summz": {
   "name": "Summoning Stone",

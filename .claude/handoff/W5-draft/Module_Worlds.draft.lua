@@ -228,18 +228,61 @@ local function locks()
     return locked
 end
 
-function p.area(frame)
-    local asked = mw.text.trim(frame.args.Area or '')
-    local found = Area.find(asked)
-    local area = found and found.name or asked
-    local notes, worshipNotes = loaded()
+-- One area's rows: the game's, the wiki's own extra rows (names.json `<Area>.rows`, wikitext),
+-- then the line on the characters its entrance waits for.
+local function areaText(area, notes, worshipNotes, names)
     local out = rows(area, notes, worshipNotes)
+    for _, extra in ipairs((names[area] or {}).rows or {}) do out[#out + 1] = extra end
     local count = locks()[area]
     if count then
         out[#out + 1] = "|-\n|colspan='3'|Portal Requirement must be met on the previous map with {{Numdisplay|" ..
             count .. "}} characters to enter this map"
     end
-    return frame:preprocess(table.concat(out, '\n'))
+    return table.concat(out, '\n')
+end
+
+function p.area(frame)
+    local asked = mw.text.trim(frame.args.Area or '')
+    local found = Area.find(asked)
+    local area = found and found.name or asked
+    local notes, worshipNotes = loaded()
+    return frame:preprocess(areaText(area, notes, worshipNotes, mw.loadJsonData(NAMES)))
+end
+
+-- An area's heading and table (Template:AreaSection), its rows and the table's end.
+local function section(frame, area, body)
+    return frame:expandTemplate{ title = 'AreaSection', args = { Area = area } } .. '\n' .. body .. '\n|}'
+end
+
+-- A whole world: its header (names.json `World <n>.header`, the wiki's header picture code), its
+-- heading, its map, then every area the game places in it in the game's map order, each followed
+-- by the wiki's own sections names.json places after it (`World <n>.sections`: `after`, `area`,
+-- `rows` as wikitext).
+function p.world(frame)
+    local number = tonumber(frame.args.World)
+    local here = {}
+    for _, one in ipairs(T.rows('Worlds', 'areas')) do
+        if one.world == number then here[#here + 1] = one end
+    end
+    if #here == 0 then return '<span class="error">Worlds: no world ' .. tostring(frame.args.World) .. '</span>' end
+    local names = mw.loadJsonData(NAMES)
+    local wiki = names['World ' .. number] or {}
+    local notes, worshipNotes = loaded()
+    local out = {
+        frame:expandTemplate{ title = 'Worldheader', args = { world = wiki.header or '', collapsed = 'y' } },
+        '\n==' .. here[1].section .. '==\n',
+        frame:preprocess('{{#invoke:AreaMapDisplay|map|World=' .. number .. '}}'),
+    }
+    for _, one in ipairs(here) do
+        out[#out + 1] = section(frame, one.name, frame:preprocess(areaText(one.name, notes, worshipNotes, names)))
+        for _, extra in ipairs(wiki.sections or {}) do
+            if extra.after == one.name then
+                out[#out + 1] = section(frame, extra.area, frame:preprocess(table.concat(extra.rows or {}, '\n')))
+            end
+        end
+    end
+    out[#out + 1] = '</div></div>'
+    return table.concat(out, '\n')
 end
 
 -- The stations names.json does not name, its entries and the notes that match no
@@ -260,7 +303,7 @@ function p.problems(frame)
         end
     end
     for key in pairs(names) do
-        if key ~= '_about' and not known[key] then
+        if key ~= '_about' and not known[key] and not areas()[key] and not key:match('^World %d+$') then
             out[#out + 1] = '<span class="error">Module:Worlds/names.json: ' .. key .. ' matches no row</span>'
         end
     end

@@ -24,6 +24,9 @@ this order:
   heading the Worlds page gives that world (``section``); and an exit into a side room
   (`Map.side_rooms`), by the room's name, its own heading (``area``).
 
+Each area names its world by ``world`` (counted from 1) and the heading the Worlds page gives that
+world (``section``), so ``Module:Worlds`` draws a whole world from one call.
+
 The **stations** table (`MapStationRepo`, `StationPicture`) holds what a player clicks on each map:
 its name from its click, its NPC where it is one's (an NPC row's ``id`` is its picture), and the wiki
 file holding its sprite. ``Module:Worlds`` draws each map's beside its features.
@@ -45,7 +48,7 @@ from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.world_stations import StationPicture
 from idleonwikibot.core.wiki.world_titles import world_section
 from idleonwikibot.models._core.types import spaced
-from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.places import Place, world_names
 from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
 from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
@@ -168,7 +171,9 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         features = _features(source, one, name, layouts.by_key.get(one.internal_name), npcs, nodes, vendors, monsters,
                              bosses, critters, spawned.get(int(one.id), []),
                              worlds_by_scene)
-        areas.append({"map": int(one.id), "name": name, "features": features})
+        world = one.world
+        areas.append({"map": int(one.id), "name": name, "world": world_names().index(world) + 1 if world in world_names() else 0,
+                      "section": world_section(world), "features": features})
     return {"_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE}, "areas": areas}
 
 
