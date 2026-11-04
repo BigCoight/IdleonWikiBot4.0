@@ -41,5 +41,5 @@ class S(Subject):
         raise FactMissing("z")
 '''
     assert departures(source) == {"string rows": 1, "Any": 1, "validation": 4,
-                                  "cast": 1, "regex": 1}
+                                  "cast": 1, "regex": 1, "hand code": 3}
     assert departures("class R(Row):\n    x: int\n") == {"row model elsewhere": 1}
