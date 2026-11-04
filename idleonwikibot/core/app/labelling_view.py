@@ -25,6 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.app import preparing
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.tools.labelling import check_job, evidence, preview, save, shapes
 from idleonwikibot.core.tools.labelling.existing import Opened, open_repository
 from idleonwikibot.core.tools.labelling.labels import (
@@ -77,10 +78,10 @@ def section_rows(roots: Roots, label: str) -> list[SectionRow]:
         for name in repo.sections:
             readers.setdefault(name, []).append(repo.__name__)
     found = []
-    for path in sorted((roots.sections / label).glob("*.json")):
+    for path in generated_files.json_files(roots.sections / label):
         if path.stem.startswith("_"):
             continue
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(generated_files.read_bytes(path))
         offered = shapes.presets(data)
         try:
             rows = shapes.rows(data, offered[0]) if offered else None
@@ -118,12 +119,12 @@ def section_data(roots: Roots, label: str, section: str) -> Any:
         KeyError: If the build has no such section.
     """
     path = roots.sections / label / f"{section}.json"
-    if not path.is_file():
+    if not generated_files.exists(path):
         raise KeyError(
             f"{label} has no section {section!r} under {roots.sections}. "
             f"Run `extract --version {label}` if the build is not extracted."
         )
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(generated_files.read_bytes(path))
 
 
 @lru_cache(maxsize=4)

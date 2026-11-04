@@ -31,6 +31,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.store import generated_files
+
 #: The index file's name, in a build's export directory.
 INDEX_FILE = "find.sqlite"
 
@@ -130,9 +132,9 @@ def _literals(formula: str) -> Iterator[tuple[int, str, int | float | str]]:
 
 
 def _logic(writer: _Writer, path: Path, kind: str) -> bool:
-    if not path.is_file():
+    if not generated_files.exists(path):
         return False
-    records = json.loads(path.read_text(encoding="utf-8"))
+    records = json.loads(generated_files.read_bytes(path))
     for name, record in records.items():
         formula = record if isinstance(record, str) else record.get("formula", "")
         for number, text, literal in _literals(formula):
@@ -143,11 +145,11 @@ def _logic(writer: _Writer, path: Path, kind: str) -> bool:
 def _repository_files(root: Path) -> Iterator[tuple[str, Path]]:
     """``(Category/Name, file)``: the name the data browser lists a repository by."""
     base = root / "repo"
-    for path in sorted(base.rglob("*.json")):
+    for path in generated_files.json_files(base, recursive=True):
         yield path.relative_to(base).with_suffix("").as_posix(), path
 
 
-def build_index(label: str, sections: Path | None, exported: Path) -> dict[str, Any]:
+def build_index(label: str, sections: Path | None, exported: Path, target: Path | None = None) -> dict[str, Any]:
     """Write ``find.sqlite`` for one build.
 
     Args:
@@ -155,12 +157,13 @@ def build_index(label: str, sections: Path | None, exported: Path) -> dict[str, 
         sections: The build's extracted sections directory, or None when it
             has none; its cells are then not indexed.
         exported: The build's export directory, written to.
+        target: The file to write instead of ``exported``'s own.
 
     Returns:
         What went in: ``{"sections": n, "repositories": n, "rules": bool,
         "handlers": bool, "hits": n}``.
     """
-    target = exported / INDEX_FILE
+    target = target or exported / INDEX_FILE
     partial = target.with_suffix(".building")
     partial.unlink(missing_ok=True)
     db = sqlite3.connect(partial)
@@ -168,16 +171,16 @@ def build_index(label: str, sections: Path | None, exported: Path) -> dict[str, 
     writer = _Writer(db)
 
     held = 0
-    if sections is not None and sections.is_dir():
-        for path in sorted(sections.glob("*.json")):
+    if sections is not None:
+        for path in generated_files.json_files(sections):
             if path.stem.startswith("_"):
                 continue
-            writer.tree(SECTION, path.stem, json.loads(path.read_text(encoding="utf-8")))
+            writer.tree(SECTION, path.stem, json.loads(generated_files.read_bytes(path)))
             held += 1
 
     repositories = 0
     for name, path in _repository_files(exported):
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(generated_files.read_bytes(path))
         writer.tree(REPO, name, data)
         db.execute("INSERT OR REPLACE INTO repo VALUES (?,?)", (path.stem, len(data)))
         repositories += 1

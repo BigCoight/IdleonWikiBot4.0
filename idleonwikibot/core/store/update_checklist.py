@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.paths import GENERATED_ROOT
 
 #: Where every build's update files go.
@@ -59,9 +60,9 @@ def path_for(label: str, root: Path = UPDATES_ROOT) -> Path:
 def load(label: str, root: Path = UPDATES_ROOT) -> Checklist:
     """The build's stored ticks; none when nothing is stored yet."""
     path = path_for(label, root)
-    if not path.is_file():
+    if not generated_files.exists(path):
         return Checklist(label)
-    held = json.loads(path.read_text(encoding="utf-8"))
+    held = json.loads(generated_files.read_bytes(path))
     return Checklist(label, {str(k): str(v) for k, v in held.get("ticked", {}).items()})
 
 

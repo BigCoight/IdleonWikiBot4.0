@@ -43,6 +43,7 @@ from typing import Any
 
 from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import Names
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
@@ -435,8 +436,8 @@ def from_archive(
     pages = []
     for label in reversed(upto):
         path = folder_of(exported_root / label, Tree.CHANGES) / DATA_FILE
-        if path.is_file():
-            pages.append(json.loads(path.read_text(encoding="utf-8")))
+        if generated_files.exists(path):
+            pages.append(json.loads(generated_files.read_bytes(path)))
     history = build(pages).with_entities(entities(newest.data().values, names))
     return history, introduced(archive, history.repositories())
 

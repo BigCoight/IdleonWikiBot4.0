@@ -22,6 +22,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import add_version, resolve
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import world_maps
@@ -47,7 +48,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _found, resolved = resolve(Archive(args.archive_root), args.version)
         version = Version(resolved.label, args.sections_root)
-        images = ImageIndex(args.exported_root / resolved.label / "images")
+        images = ImageIndex(generated_files.place(args.exported_root / resolved.label / "images"))
         maps = world_maps.worlds(images)
         glyphs = world_maps.glyphs(images, world_maps.boxes(version))
     except (MissingArtefact, FileNotFoundError, KeyError) as error:

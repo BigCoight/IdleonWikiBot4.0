@@ -33,6 +33,7 @@ from idleonwikibot.core.cli.common import (
 )
 from idleonwikibot.core.extract.pak import PakError, load_pak
 from idleonwikibot.core.extract.source import GameNotFound, load_bundle
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archive_edits import LabelConflict
 from idleonwikibot.core.store.capture import CaptureError, GameInputs, capture, identify
@@ -270,13 +271,13 @@ def _capture_label(
     if args.version:
         return str(args.version)
     rows_path = args.sections_root / source_version / f"{SECTION}.json"
-    if not rows_path.is_file():
+    if not generated_files.exists(rows_path):
         raise CaptureError(
             f"No {SECTION}.json in {rows_path.parent}, so this build's own "
             f"stated version cannot be read. Name it with --version, or file it "
             f"under its hash with --no-label."
         )
-    rows: object = json.loads(rows_path.read_text(encoding="utf-8"))
+    rows: object = json.loads(generated_files.read_bytes(rows_path))
     name = derive(archive, rows, letter=False)
     print(name.render())
     return name.label

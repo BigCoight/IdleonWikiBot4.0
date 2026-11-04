@@ -31,6 +31,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import add_version, resolve
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import star_charts, world_maps
@@ -79,7 +80,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
         version = Version(resolved.label, args.sections_root)
-        images = ImageIndex(args.exported_root / resolved.label / "images")
+        images = ImageIndex(generated_files.place(args.exported_root / resolved.label / "images"))
         charts = [one for one in star_charts.CHARTS if not args.chart or one.name in args.chart]
         by_world = _constellations(version)
         worlds = [one for one in sorted(by_world) if not args.world or one in args.world]

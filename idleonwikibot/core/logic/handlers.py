@@ -47,6 +47,7 @@ from idleonwikibot.core.extract.workers import worker_count
 from idleonwikibot.core.logic.dispatch import HANDLER, MARKER, returns_a_value
 from idleonwikibot.core.logic.report import RENAME, Decipherer
 from idleonwikibot.core.logic.simplify import rename_hoists, simplify_counted
+from idleonwikibot.core.store import generated_files
 
 #: Written beside ``_rules.json``, and read by the app's handler page.
 HANDLERS_FILE = "_handlers.json"
@@ -408,11 +409,11 @@ def load_handlers(version: str, exported_root: Path) -> dict[str, HandlerRecord]
             the command that writes them.
     """
     path = exported_root / version / "logic" / HANDLERS_FILE
-    if not path.is_file():
+    if not generated_files.exists(path):
         raise FileNotFoundError(
             f"No saved handlers for version {version}: {path}\n"
             f"Write them with:\n"
             f"    python -m idleonwikibot logic --version {version} --markdown"
         )
-    payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    payload: dict[str, Any] = json.loads(generated_files.read_bytes(path))
     return {name: HandlerRecord.from_json(value) for name, value in payload.items()}

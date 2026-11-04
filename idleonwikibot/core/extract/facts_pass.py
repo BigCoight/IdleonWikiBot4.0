@@ -25,6 +25,7 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION, Fact, Record, read_f
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.report import SectionResult
 from idleonwikibot.core.extract.workers import worker_count
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.facts._core.registry import all_facts, fact_named
 
 __all__ = ["FACTS_SECTION", "facts_pass"]
@@ -92,6 +93,7 @@ def facts_pass(
     path = destination / f"{FACTS_SECTION}.json"
     if only:
         records = _merged(path, records, refused)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(dict(sorted(records.items())), indent=indent, ensure_ascii=False),
         encoding="utf-8",
@@ -154,7 +156,7 @@ def _read_share(source: bytes, names: list[str]) -> tuple[dict[str, Record], dic
 def _last_seconds(destination: Path) -> dict[str, float]:
     """The time each fact took when this build was last extracted, if it was."""
     try:
-        manifest = json.loads((destination / "_manifest.json").read_text(encoding="utf-8"))
+        manifest = json.loads(generated_files.read_bytes(destination / "_manifest.json"))
     except (OSError, ValueError):
         return {}
     for one in manifest.get("sections", []):
@@ -168,7 +170,7 @@ def _merged(
 ) -> dict[str, Record]:
     """The records already at ``path``, with these read over them and the refused dropped."""
     held: dict[str, Record] = (
-        json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        json.loads(generated_files.read_bytes(path)) if generated_files.exists(path) else {}
     )
     for name in refused:
         held.pop(name, None)

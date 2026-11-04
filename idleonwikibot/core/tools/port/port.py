@@ -28,6 +28,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from idleonwikibot import paths
+from idleonwikibot.core.store import generated_files
 
 #: Where generated models and repositories are written -- inside the package,
 #: because they are code. The sections they are generated *from* are not:
@@ -280,9 +281,9 @@ def column_map(
 def rows_of(section: str, version: str) -> list[list[str]] | str:
     """The section as a flat table of strings, or why it is not one."""
     path = paths.SECTIONS_ROOT / version / f"{section}.json"
-    if not path.is_file():
+    if not generated_files.exists(path):
         return f"section {section} not extracted in {version}"
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = json.loads(generated_files.read_bytes(path))
     if not (isinstance(data, list) and data and all(isinstance(r, list) for r in data)):
         return f"section {section} is not a list of rows"
     if not all(isinstance(x, str) for r in data for x in r):

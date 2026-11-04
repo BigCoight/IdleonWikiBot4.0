@@ -18,6 +18,7 @@ from idleonwikibot.core.logic.handlers import HANDLERS_FILE, load_handlers
 from idleonwikibot.core.logic.highlight import classify, to_app
 from idleonwikibot.core.logic.layout import wrap as lay_out
 from idleonwikibot.core.logic.markdown import WRAP
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 
@@ -49,7 +50,7 @@ def handler_versions(archive: Archive, exported_root: Path) -> list[VersionEntry
     return [
         entry
         for entry in picker_versions(archive)
-        if (exported_root / entry.label / "logic" / HANDLERS_FILE).is_file()
+        if generated_files.exists(exported_root / entry.label / "logic" / HANDLERS_FILE)
     ]
 
 

@@ -338,7 +338,7 @@ def _row_counts(version: Version) -> dict[str, int]:
     matching their size means nothing at all.
     """
     counts: dict[str, int] = {}
-    for path in sorted(version.directory.glob("*.json")):
+    for path in sorted(version.files()):
         if path.name.startswith("_"):
             continue
         rows = value_of(version, Shipped, path.stem).values

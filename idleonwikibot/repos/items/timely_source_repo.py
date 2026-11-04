@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, ClassVar
 
-from idleonwikibot.core.store import history
+from idleonwikibot.core.store import generated_files, history
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models.events.event_box_table import EventBoxTable
 from idleonwikibot.models.items.timely_source import TimelySource
@@ -148,7 +148,7 @@ class TimelySourceRepo(Repository[TimelySource]):
         """Each build's boxes and live tiers, by label, in the history before this
         build and this build's own; and every label the history holds."""
         sha256 = str(self.version.manifest().get("sha256") or "")
-        root = self.history_root or history.folder(EXPORTED_ROOT)
+        root = self.history_root or generated_files.place(history.folder(EXPORTED_ROOT))
         records = history.read(root / history.EVENT_PRIZES[0])
         out: dict[str, tuple[list[EventBoxTable], list[dict[str, Any]]]] = {}
         for one in records:

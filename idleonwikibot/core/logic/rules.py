@@ -36,6 +36,7 @@ from typing import Any
 
 from idleonwikibot.core.extract.game_values import Json, listed, mapped
 from idleonwikibot.core.logic.report import Deciphered, Decipherer
+from idleonwikibot.core.store import generated_files
 
 #: Written beside the markdown pages, and the only thing the diff needs.
 RULES_FILE = "_rules.json"
@@ -178,11 +179,11 @@ def load_rules(version: str, exported_root: Path) -> dict[str, RuleRecord]:
             so this says how to produce it rather than guessing.
     """
     path = exported_root / version / "logic" / RULES_FILE
-    if not path.is_file():
+    if not generated_files.exists(path):
         raise FileNotFoundError(
             f"No saved logic for version {version}: {path}\n"
             f"Write it while that version's bundle is to hand:\n"
             f"    python -m idleonwikibot logic --version {version} --markdown"
         )
-    payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    payload: dict[str, Any] = json.loads(generated_files.read_bytes(path))
     return {name: RuleRecord.from_json(value) for name, value in payload.items()}

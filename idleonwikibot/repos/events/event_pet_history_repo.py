@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION
-from idleonwikibot.core.store import history
+from idleonwikibot.core.store import generated_files, history
 from idleonwikibot.facts.events.event_pet_gambles import (
     EVENT_PET_GAMBLES,
     PetGamble,
@@ -39,7 +39,7 @@ class EventPetHistoryRepo(Repository[EventPetEra]):
 
     def build(self) -> None:
         own = self.version.fact_records().get(EVENT_PET_GAMBLES.name) or {}
-        root = self.history_root or history.folder(EXPORTED_ROOT)
+        root = self.history_root or generated_files.place(history.folder(EXPORTED_ROOT))
         builds = stored(self, history.EVENT_PETS, root, own)
         events = _events(root)
         for kind in KINDS:

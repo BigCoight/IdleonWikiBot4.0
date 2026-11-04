@@ -553,7 +553,7 @@ wrong about two files in three.
 | | What it is | If you delete it |
 | --- | --- | --- |
 | `archive/` | One directory per capture, plus the content-addressed picture store. | **Gone for good.** Steam overwrites the bundle in place, so there is no second copy of an old build anywhere. |
-| `generated/` | Extracted sections, exports, the changelog, unpacked pictures, re-derived captures. | Rebuilt. `extract` and `export` are the two commands that do it. |
+| `generated/` | Extracted sections, exports, the changelog, unpacked pictures, re-derived captures. One folder, the main checkout's; a worktree writes only its overlay under `generated/branches/`. | Rebuilt. `extract` and `export` are the two commands that do it. |
 | `idleonwikibot/overrides/` | Everything a person worked out by hand. | Hand work lost. See its README. |
 | `idleonwikibot/reports/` | Proposals with their evidence, for a person to read. | Rebuilt by the tool named against each file in its README. |
 

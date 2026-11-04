@@ -75,3 +75,7 @@ This task also does these briefs' work; each is done when its own acceptance hol
 - **W126**, [Fix the checks the item-templates branch shipped red](parts/W126-fix-the-checks-the-item-templates-branch-shipped-red.md): its brief is part of this task, acceptance included.
 - **W129**, [State the rule, not the task or decision number](parts/W129-state-the-rule-not-the-task-or-decision-number.md): its brief is part of this task, acceptance included.
 - **W133**, [Build StatBonusRepo, AssetRepo and TalentLibraryVipRepo on builds older than the tables they read](parts/W133-stat-bonus-and-asset-repos-build-on-builds-before-their-tables.md): its brief is part of this task, acceptance included.
+
+## Added 2026-11-04: `event_pet_gambles` refuses 1.09 to 1.18c
+
+After the full `facts-history` run on main (the run following T2's path change), `test_a_fact_that_read_a_build_reads_every_later_one[event_pet_gambles]` fails. The `pet` piece needs `Event_SpectacularPetType` and `Event_SpectacularPetCost` together in one function, and those builds have neither, then read again from 1.19. Read what those builds hold: the spectacular pet gamble absent or written another way. Make the fact read every build from 1.00 on, or state the gap as the game's with a check. Never edit the expected list.

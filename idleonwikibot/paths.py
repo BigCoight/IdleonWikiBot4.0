@@ -12,7 +12,14 @@ The second distinction is the one the layout exists to teach.
 :data:`GENERATED_ROOT` can be deleted at any moment and rebuilt from the installed
 game with two commands. :data:`ARCHIVE_ROOT` cannot be rebuilt from anything --
 Steam overwrites the bundle in place, so an old build cannot be fetched again --
-and it is deliberately *not* a child of the generated tree (decisions 50 and 102).
+and it is deliberately *not* a child of the generated tree.
+
+There is one generated folder, the main checkout's (:data:`SHARED_GENERATED_ROOT`).
+A worktree has none of its own: it writes what it rebuilds into its overlay,
+``generated/branches/<branch>/`` inside the shared folder, and reads through
+:func:`reading`, which takes the overlay's copy of a path when it holds one and
+the shared copy otherwise. Nothing links to anything, so removing a worktree
+cannot reach the shared folder.
 
 These are defaults, not constants the code reaches for mid-run. A command is
 handed ``args.sections_root`` and passes it down; a run pointed at another
@@ -74,6 +81,55 @@ def old_archive_root(
     return main_checkout(checkout) / "archive-old"
 
 
+#: Names a directory to use as the generated folder instead of the main
+#: checkout's `generated/`. A run pointed there writes there too: it has no overlay.
+GENERATED_VAR = "IDLEON_GENERATED"
+
+#: The generated folder's name in a checkout. Spelled here only: a path into
+#: generated output is built from a root below, never from this name.
+GENERATED_FOLDER = "generated"
+
+#: The folder under the shared generated folder that holds each branch's overlay.
+BRANCHES = "branches"
+
+
+def shared_generated_root(checkout: Path, environ: Mapping[str, str] = os.environ) -> Path:
+    """The one generated folder: :data:`GENERATED_VAR` when set, else the main checkout's `generated/`."""
+    named = environ.get(GENERATED_VAR)
+    if named:
+        return Path(named)
+    return main_checkout(checkout) / GENERATED_FOLDER
+
+
+def branch_of(checkout: Path) -> str | None:
+    """The branch a worktree has checked out, or None for the main checkout.
+
+    A detached worktree is named by its folder, so its writes still have an
+    overlay of their own. A ``/`` in a branch name becomes ``-``: the overlay is
+    one folder, removed by that one name.
+    """
+    if main_checkout(checkout) == checkout:
+        return None
+    gitdir = checkout / (checkout / ".git").read_text(encoding="utf-8").strip().removeprefix("gitdir:").strip()
+    head = (gitdir / "HEAD").read_text(encoding="utf-8").strip()
+    prefix = "ref: refs/heads/"
+    name = head.removeprefix(prefix) if head.startswith(prefix) else checkout.name
+    return name.replace("/", "-")
+
+
+def overlay_root(checkout: Path, environ: Mapping[str, str] = os.environ) -> Path | None:
+    """The overlay code running in `checkout` writes to: its branch's, None on the main checkout or under :data:`GENERATED_VAR`."""
+    branch = branch_of(checkout)
+    if branch is None or environ.get(GENERATED_VAR):
+        return None
+    return shared_generated_root(checkout, environ) / BRANCHES / branch
+
+
+def generated_of(checkout: Path, environ: Mapping[str, str] = os.environ) -> Path:
+    """Where code running in `checkout` writes generated files: its overlay, else the shared folder."""
+    return overlay_root(checkout, environ) or shared_generated_root(checkout, environ)
+
+
 #: The `idleonwikibot` package itself. Anything shipped *as part of the code*
 #: hangs off this -- the jinja2 templates, and the model and repository files
 #: `core/tools/port/port.py` generates.
@@ -89,9 +145,20 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 #: `docs/`, `RELEASES.md`, and the archive -- hangs off this.
 REPO_ROOT = PACKAGE_ROOT.parent
 
-#: Regenerable, and freely deletable. Two commands rebuild all of it from the
-#: installed game. Grouped under one parent so that fact is visible from `ls`.
-GENERATED_ROOT = REPO_ROOT / "generated"
+#: The main checkout. :data:`REPO_ROOT` itself, unless the code runs from a
+#: worktree.
+MAIN_CHECKOUT = main_checkout(REPO_ROOT)
+
+#: The one generated folder, read in place from every checkout. Regenerable, and
+#: freely deletable: two commands rebuild all of it from the installed game.
+SHARED_GENERATED_ROOT = shared_generated_root(REPO_ROOT)
+
+#: This branch's overlay inside :data:`SHARED_GENERATED_ROOT`; None on the main checkout.
+OVERLAY_ROOT = overlay_root(REPO_ROOT)
+
+#: Where this checkout writes what it rebuilds: the shared folder on the main
+#: checkout, the branch's overlay in a worktree. Read through :func:`reading`.
+GENERATED_ROOT = generated_of(REPO_ROOT)
 
 #: One subdirectory of extracted JSON per version, written by `extract`.
 SECTIONS_ROOT = GENERATED_ROOT / "sections"
@@ -99,36 +166,35 @@ SECTIONS_ROOT = GENERATED_ROOT / "sections"
 #: One subdirectory of exported JSON, TypeScript and rewritten logic per version.
 EXPORTED_ROOT = GENERATED_ROOT / "exported"
 
-#: Unpacked pictures and re-derived captures. Derived from the archive, never the
-#: other way round, which is why it lives out here rather than inside it.
-CACHE_ROOT = GENERATED_ROOT / "cache"
+#: The newest build's export, tracked by git: always this checkout's own copy, so
+#: a branch's rebuild shows in the branch's diff and reaches main only by merge.
+LATEST_ROOT = REPO_ROOT / GENERATED_FOLDER / "exported" / "latest"
+
+#: Unpacked pictures, re-derived captures and other caches keyed by what made
+#: them. Shared by every checkout: one key is the same bytes whichever branch
+#: built it. A cache not keyed that way sits under :data:`GENERATED_ROOT`.
+CACHE_ROOT = SHARED_GENERATED_ROOT / "cache"
 
 #: Every command the app has run: command line, exit code, when, how long. A
 #: terminal has scrollback; an app that puts these actions one click away has
 #: nothing unless it keeps a record. Regenerable output in the sense that losing
 #: it costs nothing but the history, which is why it sits here rather than in the
 #: archive.
-RUN_LOG = GENERATED_ROOT / "runs.jsonl"
+RUN_LOG = SHARED_GENERATED_ROOT / "runs.jsonl"
 
 #: Each job's full output, one file per job; the newest hundred are kept.
-JOB_LOGS = GENERATED_ROOT / "jobs"
+JOB_LOGS = SHARED_GENERATED_ROOT / "jobs"
 
 #: The version archive. The one directory in this repository that cannot be
 #: rebuilt from anything, and the only copy of the game files it holds.
 ARCHIVE_ROOT = REPO_ROOT / "archive"
 
-#: The main checkout. :data:`REPO_ROOT` itself, unless the code runs from a
-#: worktree.
-MAIN_CHECKOUT = main_checkout(REPO_ROOT)
-
 #: Builds published before the renumbering of 6 November 2025: the maintainer's
 #: local copy, gitignored and read by no test. An archive of its own, with its
 #: own index and label table beside it.
 #:
-#: The one root shared between checkouts: a worktree reads the main checkout's
-#: copy in place, and nothing links to it or copies it. Every other root here
-#: stays with its own checkout, so one branch's code never overwrites another's
-#: output.
+#: Shared between checkouts like the generated folder: a worktree reads the main
+#: checkout's copy in place, and nothing links to it or copies it.
 OLD_ARCHIVE_ROOT = old_archive_root(REPO_ROOT)
 
 #: What the game's server said, dated, and the host's ``firebase.js`` that
@@ -193,3 +259,42 @@ CHANGES_ROOT = REPO_ROOT / ".claude" / "changes"
 #: one package that renders them, because the app is the only thing with
 #: templates. A second consumer would move them back up; one does not.
 TEMPLATES_ROOT = PACKAGE_ROOT / "core" / "app" / "templates"
+
+
+def reading(path: Path, overlay: Path | None = None, shared: Path | None = None) -> Path:
+    """Where to read `path` from: the overlay's copy when it holds one, else the shared folder's.
+
+    A path outside the overlay (the main checkout, a folder a command was
+    pointed at, a test's temporary tree) is returned as it is. Writes need no
+    resolver: a path under :data:`GENERATED_ROOT` already lands in the overlay.
+    `overlay` and `shared` default to this checkout's.
+    """
+    top = OVERLAY_ROOT if overlay is None else overlay
+    if top is None or path.exists() or not path.is_relative_to(top):
+        return path
+    return (SHARED_GENERATED_ROOT if shared is None else shared) / path.relative_to(top)
+
+
+def layers(path: Path, overlay: Path | None = None, shared: Path | None = None) -> list[Path]:
+    """The copies of `path` a reader sees, the shared folder's first and the overlay's last, so a copy laid over in order is what :func:`reading` reads."""
+    top = OVERLAY_ROOT if overlay is None else overlay
+    if top is None or not path.is_relative_to(top):
+        return [path] if path.exists() else []
+    beneath = (SHARED_GENERATED_ROOT if shared is None else shared) / path.relative_to(top)
+    return [one for one in (beneath, path) if one.exists()]
+
+
+def listing(directory: Path, overlay: Path | None = None, shared: Path | None = None) -> list[Path]:
+    """`directory`'s children as a reader sees them: the overlay's, then the shared ones it does not shadow by name.
+
+    Sorted by name within each part; a path outside the overlay lists as itself.
+    """
+    top = OVERLAY_ROOT if overlay is None else overlay
+    own = sorted(directory.iterdir()) if directory.is_dir() else []
+    if top is None or not directory.is_relative_to(top):
+        return own
+    beneath = (SHARED_GENERATED_ROOT if shared is None else shared) / directory.relative_to(top)
+    if not beneath.is_dir():
+        return own
+    names = {one.name for one in own}
+    return own + sorted(one for one in beneath.iterdir() if one.name not in names)

@@ -115,3 +115,17 @@ def test_windows_follow_the_digits_typed() -> None:
     assert by_form["rounded"].high == pytest.approx(0.29)
     assert find.windows("not a number") == []
     assert {one.form for one in find.windows("0")} >= {"stored"}
+
+
+def test_an_older_build_is_indexed_on_demand_one_at_a_time(build: Path, tmp_path: Path) -> None:
+    exported = build.parent
+    kept = build / INDEX_FILE
+    kept.rename(tmp_path / "moved.sqlite")
+    scratch = tmp_path / "find"
+    (scratch / "1.21").mkdir(parents=True)
+    (scratch / "1.21" / INDEX_FILE).write_bytes(b"")
+    folder = find.index_for(build.name, exported, tmp_path / "no-sections", scratch)
+    assert folder == scratch / build.name
+    assert find.search(folder, build.name, "350").total
+    assert not (scratch / "1.21").exists()
+    assert not kept.exists()

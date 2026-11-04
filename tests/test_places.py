@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 
+from idleonwikibot import paths
 from idleonwikibot.core.wiki.data_pages import BUILDERS, declared
 from idleonwikibot.repos._core import places
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place, PlaceError, resolve
@@ -62,10 +63,7 @@ def test_an_archived_key_is_read_under_todays_folder() -> None:
 
 
 def _traces() -> list[Path]:
-    root = Path(__file__).resolve().parents[1]
-    found = sorted((root / "generated" / "exported").glob("*/wiki/_reads.json"))
-    main = root.parent / "IdleonWikiBot4.0" / "generated" / "exported"
-    return found or sorted(main.glob("*/wiki/_reads.json"))
+    return [one / "wiki" / "_reads.json" for one in paths.listing(paths.EXPORTED_ROOT) if (one / "wiki" / "_reads.json").is_file()]
 
 
 def _declared() -> dict[str, Place | None]:

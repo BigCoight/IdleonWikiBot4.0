@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.logic.handlers import load_handlers
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.tools.labelling.shapes import Shape, address
 
 #: How many distinct values a column shows under its header.
@@ -246,8 +247,8 @@ def repository_keys(repo_root: Path) -> tuple[dict[str, frozenset[str]], frozens
     """
     keys: dict[str, frozenset[str]] = {}
     named: set[str] = set()
-    for path in sorted(repo_root.rglob("*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
+    for path in generated_files.json_files(repo_root, recursive=True):
+        data = json.loads(generated_files.read_bytes(path))
         if not isinstance(data, dict) or len(data) < 2:
             continue
         held = frozenset(map(str, data))

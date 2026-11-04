@@ -37,6 +37,35 @@ directory they sit in. The one path written in full is `generated/`, because it
 is a sibling of the code rather than part of it, and because it is deletable
 where the code is not.
 
+There is one `generated/`, the main checkout's. A worktree has none of its own:
+it reads the main checkout's folder in place and writes what it rebuilds into its
+branch's overlay, `generated/branches/<branch>/`. A read goes through
+`core/store/generated_files.py`, which takes the overlay's copy of a path when it
+holds one and the shared copy otherwise, so a branch's rebuild never touches
+main's files.
+Caches keyed by the code that made them (`generated/cache/`: the export cache,
+the unpacked pictures, the app's pages) are shared outright. Nothing is linked,
+so removing a worktree cannot reach the shared folder;
+`python -m idleonwikibot.core.tools.overlays --remove <branch>` removes one
+overlay at its merge. `IDLEON_GENERATED` names another
+folder, written in place with no overlay.
+
+`generated/exported/latest/` is the one tracked part: the newest build's export
+in plain JSON. It is always the running checkout's own copy, never the shared
+folder's, so a branch's refresh shows in the branch's own diff and reaches main
+only by merge.
+
+Only the newest build is kept as `export` writes it. Every older build in the shared
+folder keeps no `ts/` and no `find.sqlite`, and its sections and its export's
+`repo/`, `list/` and `logic/` JSON are gzipped in place (`x.json.gz`); the newest
+build, `latest/` and `history/` stay plain. A reader names the plain path and reads
+it through `generated_files` (`read_bytes`, `read_text`, `read_json`, `exists`,
+`json_files`), which takes the plain file before the compacted one; `place` is for a
+folder or a file never compacted, and refuses a JSON name. `update` retires the
+build a new one replaces once `latest/` takes the new one;
+`python -m idleonwikibot.core.store.older_builds` lists what an older build still
+holds, `--remove` removes its TypeScript and indexes and `--compact` gzips its JSON.
+
 The important boundary is `generated/sections/`. **Nothing downstream of it ever sees
 JavaScript.** Repositories read plain JSON, which means they can be tested against a
 small fixture instead of a 36 MB bundle, and a parsing bug is separable from a
