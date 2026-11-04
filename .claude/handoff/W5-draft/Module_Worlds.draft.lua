@@ -34,7 +34,7 @@
 --   portal   none                      [[#<World section>|<World> Portal]]
 --   station  the game's picture        <the game's name for its click>
 -- A names.json entry's `name` and `link` replace the rule's name, `img` and
--- `imgLink` its picture (a station's own picture from the game comes first),
+-- `imgLink` its picture (a station's own picture from the game included),
 -- `noImg` draws none, `hide` leaves the row out. A station names.json does not
 -- name shows a prompt, joins Category:Worlds stations without a wiki name, and
 -- is listed by p.problems.
@@ -185,7 +185,7 @@ local function named(feature, cells, wiki)
     end
     if wiki.noImg then
         cells.img = ''
-    elseif wiki.img and not (feature.kind == 'sprite' and feature.file) then
+    elseif wiki.img then
         cells.img = '[[File:' .. wiki.img .. (wiki.imgLink and ('|link=' .. wiki.imgLink) or '') .. ']]'
     end
     if feature.kind == 'sprite' and not wiki.name then cells.info = UNNAMED end

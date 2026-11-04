@@ -45,9 +45,17 @@ SCENERY = "scenery/"
 
 
 def scenery_animations(images: Path) -> dict[str, str]:
-    """Each scenery animation the images export wrote, as ``scenery/<name>``, to its path under ``images``."""
-    return {f"{SCENERY}{animation.stem}": animation.relative_to(images).as_posix()
-            for animation in sorted((images / SCENERY_EXPORT).rglob("*.gif"))}
+    """Each scenery animation the images export wrote, as ``scenery/<name>``, to its path under ``images``.
+
+    The export names a file by the animation with its underscores opened out (``Research_Desk`` is
+    ``Research Desk.gif``), so each file answers to the animation's own name as well as its file's.
+    """
+    out: dict[str, str] = {}
+    for animation in sorted((images / SCENERY_EXPORT).rglob("*.gif")):
+        written = animation.relative_to(images).as_posix()
+        out.setdefault(f"{SCENERY}{animation.stem}", written)
+        out.setdefault(f"{SCENERY}{animation.stem.replace(' ', '_')}", written)
+    return out
 
 
 class Action(StrEnum):

@@ -17,3 +17,5 @@ Answers from the maintainer, 2026-11-03.
 - **A side room is drawn through a portal from the game** (2026-11-03): a map whose every exit names no map (the game sends the player back) is a side room; each map whose exit leads into one gets a portal row to it (`Map.side_rooms`). The Royal Castle gets its own section on the article, after Freefall Caverns.
 - **A critter is drawn on its trap map only** (2026-11-03): the game spawns and traps each critter only on its `TrappingInfo` map; the decorative critters a scene places elsewhere are left out.
 - **A fishing spot the scene places is the area's fishing row** (2026-11-03): Equinox Valley's `FishSmall`, named like the other fishing spots.
+- **A names.json picture replaces any row's picture** (2026-11-04), a station's game picture included: the data publishes the game's file, the wiki's own pick wins on the page.
+- **A station's picture is the frames its scene shows** (2026-11-04): the Royal Castle places seven statues (frames 0-6 of `RGstat`); frame 7 is a placeholder no scene shows and is left out of the upload. A blank animation's picture is the image its code draws (`BigBottle`, `LumiJel`, `MenaJelly0`).
