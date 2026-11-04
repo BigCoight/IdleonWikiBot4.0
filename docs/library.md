@@ -61,6 +61,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 ## Pictures and files
 
+- `scenery_animations` (`core.wiki.files`): Each scenery animation the images export wrote, as ``scenery/<name>``, to its path under ``images``
 - class `Action` (`core.wiki.files`): What the plan does with one file
 - class `EmbargoUnaccounted` (`core.wiki.files`): An embargo page on the wiki has no entry in ``embargoes.toml``
 - class `Candidate` (`core.wiki.files`): One file the run would put on the wiki
