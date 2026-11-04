@@ -8,7 +8,8 @@ import pytest
 
 from idleonwikibot.core.wiki.cost_formula import notation
 from idleonwikibot.core.wiki.fact_missing import FactMissing
-from idleonwikibot.core.wiki.rule_notation import named_formula, written_rule
+from idleonwikibot.core.wiki.rule_notation import written_rule
+from idleonwikibot.core.wiki.rule_pricing import named_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.world_1.dungeons.dungeon_credit_rules import DUNGEON_CREDIT_RULES
 from idleonwikibot.repos._core.declared import RuleReader

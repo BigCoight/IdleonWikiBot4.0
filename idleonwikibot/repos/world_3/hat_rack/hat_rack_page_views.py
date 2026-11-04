@@ -6,7 +6,11 @@ Built for the build being sent, never exported; a View's row sits with it.
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world_3.hat_rack.hat_rack_multiplier_rule import (
+    HAT_RACK_MULTIPLIER,
+)
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.rule_price import RuleFormula
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_3.hat_rack.hat_rack_rules import HatRackRules
 from idleonwikibot.repos._core.places import Place
@@ -38,6 +42,8 @@ class HatRackPageRules(Model):
     opponent_bonus: Numeric
     sushi_name: str
     sushi_bonus: Numeric
+    #: The multiplier on every deposited hat.
+    multiplier: RuleFormula
 
 
 class HatRackRulesView(View[HatRackPageRules]):
@@ -73,4 +79,5 @@ class HatRackRulesView(View[HatRackPageRules]):
                 rack=one, unlock_map_name=str(maps[one.unlock_map].name), companion_name=str(pet.display_name),
                 companion_bonus=pet.bonus, companion_levelled=pet.bonus2, event_upgrade_name=str(upgrade.name),
                 opponent_name=str(opponent.name), opponent_bonus=opponent.bonus_amount,
-                sushi_name=str(dish.name), sushi_bonus=dish.unlock_bonus))
+                sushi_name=str(dish.name), sushi_bonus=dish.unlock_bonus,
+                multiplier=RuleFormula(fact=HAT_RACK_MULTIPLIER.name, rule="HatrackBonusMulti", arguments=[])))

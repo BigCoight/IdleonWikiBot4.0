@@ -1825,11 +1825,16 @@ local drawing = { values = {}, box = nil }
 --- A cell the table's at-level box drives (col.formula): the formula with each
 --- {name} filled from the row's field of that name, else the table's value, and
 --- {box} the box's field. Until a number is typed it shows the row's own value,
---- as an amount.
+--- as an amount. With `times` in place of the formula (a formula of L, the bot's),
+--- the cell is the row's value times `times` at the box's number, and the value
+--- itself while the box is empty.
 function KINDS.formula(value, part, row)
     if value == nil or not drawing.box then return KINDS.amount(value, part) end
     local box = 'at' .. tostring(drawing.box):gsub('[^%w_]', '_')
-    local formula = tostring(part.formula or ''):gsub('{([%w_]+)}', function(name)
+    local figure = type(value) == 'number' and string.format('%.15g', value) or tostring(value)
+    local written = part.times and (figure .. ' * coalesce(atlevel(' .. box .. ', ' ..
+        part.times .. '), 1)') or part.formula
+    local formula = tostring(written or ''):gsub('{([%w_]+)}', function(name)
         if name == 'box' then return box end
         local given = row[name]
         if given == nil then given = drawing.values[name] end

@@ -195,10 +195,9 @@
 "string rows" = 1
 
 ["subjects/general/maps/worlds.py"]
-"cast" = 11
-"hand code" = 95
+"cast" = 10
+"hand code" = 81
 "string rows" = 1
-"validation" = 1
 
 ["subjects/general/random_events/random_events.py"]
 "cast" = 2
@@ -520,7 +519,7 @@
 "cast" = 9
 "hand code" = 108
 "regex" = 3
-"string rows" = 3
+"string rows" = 2
 
 ["subjects/world_6/farming/farming.py"]
 "cast" = 2

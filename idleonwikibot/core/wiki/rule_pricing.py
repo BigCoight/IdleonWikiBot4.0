@@ -17,6 +17,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.logic.rule_environment import (
+    SERVER,
     Environment,
     EnvironmentRunner,
     GameValue,
@@ -27,16 +28,17 @@ from idleonwikibot.core.logic.run_rule import (
     parsed_expression,
     parsed_statements,
 )
-from idleonwikibot.core.wiki.cost_formula import at
+from idleonwikibot.core.wiki.cost_formula import at, folded
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.rule_formula import RuleCost, RuleWriter
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts._core.rules import GameRule
 from idleonwikibot.facts.plumbing.rules.rule_calls import every_rules_fact
-from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models._core.rule_price import RuleFormula, RulePrice
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.declared import RuleReader
 from idleonwikibot.repos._core.rule_runs import environment
+from idleonwikibot.repos._core.rule_text import level_formula
 
 #: The page input a price by level is written in.
 LEVEL = "L"
@@ -141,3 +143,50 @@ def priced(rule: GameRule, arguments: Sequence[GameValue], environment: Environm
         if isinstance(error, RuleRefused):
             raise
         raise RuleRefused(f"{rule.name}: {type(error).__name__}: {error}") from error
+
+
+#: The value every page input starts from where a written formula is checked against its rule;
+#: each input is offset by its place, so two inputs swapped do not agree by chance.
+CHECKED_INPUTS = bot_parameter((0.0, 1.0, 7.0, 30.0), why="a few settings of a rule's page inputs to compare the formula and the rule at")
+
+
+def named_formula(rule: GameRule, arguments: Sequence[GameValue], environment: Environment) -> str:
+    """``rule`` as a calculator formula over its page inputs by name, each server value at the build's.
+
+    Raises:
+        RuleRefused: A term neither a page input nor a server value the build recorded, a part the
+            gadget cannot write, or a formula that differs from the rule.
+    """
+    held = environment.build.server
+    server: dict[str, str | float] = {}
+    for term in rule.reads.engine:
+        value = held.get(term.removeprefix(SERVER)) if term.startswith(SERVER) else None
+        if not isinstance(value, int | float):
+            raise RuleRefused(f"{rule.name} reads {term}, which the build's server did not record as a number")
+        server[term] = float(value)
+    names = {term: name for name, term in rule.page_inputs.items()}
+    formula = folded(level_formula(rule.expression, {**names, **server}, rule.inputs, arguments))
+    for start in CHECKED_INPUTS:
+        page = {name: start + place for place, name in enumerate(sorted(rule.page_inputs))}
+        # A rule whose page input is the level (`L`) reads it as the level, as `atlevel` binds it.
+        drawn, game = at(formula, page.get("L", 0), page), rule.at(environment, *arguments, **page)
+        if not math.isclose(drawn, game, rel_tol=SAME):
+            raise RuleRefused(f"{rule.name}: the formula gives {drawn} where the rule gives {game} at {page}")
+    return formula
+
+
+def written_formula(formula: RuleFormula, source: Source) -> str:
+    """A `RuleFormula` row's rule as the calculator gadget's formula: :func:`named_formula` in the
+    build's environment, each page input by its name.
+
+    Raises:
+        FactMissing: The build lacks the fact or the branch, or the formula cannot be written or
+            differs from the rule.
+    """
+    fact = needs(next((one for one in every_rules_fact() if one.name == formula.fact), None), f"the {formula.fact} code fact")
+    reader = source.repo(RuleReader)
+    rule = needs(reader.rule(fact, formula.rule), f"the {formula.fact} {formula.rule} rule")
+    try:
+        return named_formula(rule, formula.arguments, environment(reader))
+    except RuleRefused as error:
+        raise FactMissing(f"{formula.fact} {formula.rule}{tuple(formula.arguments)}: {error}") from error

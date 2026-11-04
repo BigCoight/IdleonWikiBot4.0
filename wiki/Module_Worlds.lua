@@ -12,8 +12,7 @@
 -- page read on every call runs past the time scripts are allowed.
 --
 -- p.area      Area=: one area's rows, inside the table {{AreaSection}} opens
--- p.problems  the notes on Data:Worlds Notes that match no row, and the stations no note
---             names, once per page
+-- p.problems  the notes on Data:Worlds Notes that match no row, once per page
 --
 -- A row follows its kind's rule:
 --   enemy    [[File:<Name> Idle.gif]]  [[<Name>]]                     Enemy
@@ -24,13 +23,10 @@
 --   critter  [[File:<Name>.png]]       [[Trapping|<Name> (Trapping)]] Source for <critter>
 --   vendor   [[File:<Area> Vendor.gif]] [[Vendors#<Area>|<Area> Vendor]] Vendor
 --   totem    [[File:<Totem> Totem.gif]] [[Worship|<Totem>]]           Worship Totem
---   sprite   the data's picture        the data's name                a prompt to add a note
--- A sprite (a station, an entrance) is drawn from the data whether or not a note
--- names it; one no note names shows a prompt to add one, joins
--- Category:Worlds stations without a note, and is listed by p.problems. A portal
--- into another world has no name in the game: it is drawn only where a note names
--- it. A note's `img`, `name`, `info` and `anchor` replace the rule's; an `img` of
--- `-` draws the row with no picture (the wiki has none yet); `hide` leaves a row out.
+-- A sprite (a station, an entrance) and a portal into another world have no
+-- name in the game: each is drawn only where a note names it. A note's `img`,
+-- `name`, `info` and `anchor` replace the rule's; an `img` of `-` draws the row
+-- with no picture (the wiki has none yet); `hide` leaves a row out.
 
 local worship = mw.loadJsonData('Module:Worship/data.json')
 local Area = require('Module:Area')
@@ -40,12 +36,6 @@ local p = T.subject('Worlds', {})
 
 -- Data:Worlds Notes and Data:Worship Notes, parsed once per page.
 local NOTES = 'Module:Worlds/Notes'
-
--- What a station no note names shows in place of its description, by its note's key.
-local function prompt(key)
-    return '<span class="error">No note names this station: add one for <code style="overflow-wrap:anywhere">' ..
-        mw.text.nowiki(key) .. '</code> on [[Data:Worlds Notes]].</span>[[Category:Worlds stations without a note]]'
-end
 
 -- A node's picture and link by its skill; `%s` is the node's name.
 local SKILLS = {
@@ -117,9 +107,6 @@ local function byRule(area, one)
     elseif one.kind == 'vendor' then
         return 'vendor', { img = '[[File:' .. area .. ' Vendor.gif]]',
             name = '[[Vendors#' .. area .. '|' .. area .. ' Vendor]]', info = 'Vendor' }
-    elseif one.kind == 'sprite' then
-        return one.sprite, { img = '', name = one.name or one.sprite,
-            info = prompt(area .. '/' .. one.sprite), unnamed = true }
     elseif one.kind == 'totem' then
         return name, { img = '[[File:' .. (one.file or (name .. ' Totem.gif')) .. ']]', name = '[[Worship|' .. name .. ']]',
             info = '[[Worship]] Totem (Tower Defence)<br>Source for {{ItemDisplay|' .. one.soul .. '}}' }
@@ -158,11 +145,7 @@ local function rows(area, notes, worshipNotes)
             for _, field in ipairs({ 'img', 'name', 'info', 'anchor' }) do
                 if note[field] and note[field] ~= '' then cells[field] = note[field] end
             end
-            -- A station a note names shows the note's description, or none.
-            if next(note) ~= nil and cells.unnamed then
-                cells.info = (note.info and note.info ~= '') and note.info or ''
-            end
-            -- A portal is a row only where a note names it.
+            -- A sprite or a portal is a row only where a note names it.
             if cells.img == '-' then cells.img = '' end
             if cells.name and cells.img then out[#out + 1] = row(cells) end
         end
@@ -206,16 +189,12 @@ end
 function p.problems(frame)
     local notes, worshipNotes, read = loaded()
     local known = {}
-    local out = {}
     for _, one in ipairs(T.rows('Worlds', 'areas')) do
         for _, feature in ipairs(features(one.name, worshipNotes)) do
-            local key = one.name .. '/' .. (byRule(one.name, feature))
-            known[key] = true
-            if feature.kind == 'sprite' and not notes[key] then
-                out[#out + 1] = '<span class="error">Data:Worlds Notes: no note names the station ' .. key .. '</span>'
-            end
+            known[one.name .. '/' .. (byRule(one.name, feature))] = true
         end
     end
+    local out = {}
     for _, line in ipairs(read.problems) do out[#out + 1] = '<span class="error">Data:Worlds Notes, ' .. line .. '</span>' end
     for key in pairs(notes) do
         if not known[key] then

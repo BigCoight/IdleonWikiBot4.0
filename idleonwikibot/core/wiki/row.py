@@ -20,7 +20,7 @@ from pydantic.fields import FieldInfo
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.curves import PerLevel, fitted_curve
-from idleonwikibot.core.wiki.rule_pricing import written
+from idleonwikibot.core.wiki.rule_pricing import written, written_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import LevelCurve
@@ -31,7 +31,7 @@ from idleonwikibot.models._core.field_reads import (
     field_value,
     held_types,
 )
-from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models._core.rule_price import RuleFormula, RulePrice
 from idleonwikibot.models._core.types import ItemId
 
 #: The build a row is being written from, for a column the writer reads the build for (a priced rule).
@@ -121,6 +121,8 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
         return value.published(item_name)
     if isinstance(value, RulePrice):
         return written(value, _writing.get())
+    if isinstance(value, RuleFormula):
+        return written_formula(value, _writing.get())
     if isinstance(value, LevelCurve):
         drawn = fitted_curve(value)
         return None if drawn is None else _plain(drawn.published())

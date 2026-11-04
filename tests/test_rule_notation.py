@@ -8,12 +8,8 @@ from idleonwikibot.core.logic.rule_environment import Build, Environment
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.core.wiki.fact_missing import FactMissing
-from idleonwikibot.core.wiki.rule_notation import (
-    TermSource,
-    named_formula,
-    worded,
-    worded_inputs,
-)
+from idleonwikibot.core.wiki.rule_notation import TermSource, worded, worded_inputs
+from idleonwikibot.core.wiki.rule_pricing import named_formula
 from idleonwikibot.facts._core.rules import GameRule, RuleReads
 
 RULE = GameRule(
@@ -35,6 +31,17 @@ def test_inputs_are_named_and_the_server_value_is_written_in() -> None:
     formula = named_formula(RULE, [1], _built({"Multi": 2.5}))
     assert formula == "max(1, (1 + CardBonus65 / 100) * 2.5 * NONdummies42)"
     assert at(formula, 0, {"CardBonus65": 20, "NONdummies42": 3}) == pytest.approx(9)
+
+
+def test_a_level_input_is_checked_as_the_level() -> None:
+    rule = GameRule(
+        name="Test.Rack", inputs=(), statements=(),
+        expression='1 + (a.engine.getGameAttribute("Spelunk")[46].length + m._customBlock_Companions(31)) / 100',
+        page_inputs={"L": "Spelunk[46].length", "pet": "Companions(31)"},
+    )
+    formula = named_formula(rule, [], _built({}))
+    assert formula == "1 + (L + pet) / 100"
+    assert at(formula, 5, {"pet": 15}) == pytest.approx(1.2)
 
 
 def test_a_server_value_the_build_lacks_refuses() -> None:
