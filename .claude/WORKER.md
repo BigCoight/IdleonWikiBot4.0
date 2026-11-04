@@ -24,7 +24,7 @@ You were given a task: `Do task <id>, go.` (an id is a kind letter and a number:
 ## Code that lasts
 
 - **No hand plumbing.** The commit hook runs ruff, mypy, mypy with `Any` refused, strict basedpyright (what Pylance sees) and the guard suite on every commit. **Never `--no-verify`.**
-- Every list is per file and per kind and only falls: banned patterns, shortcuts, subject-shape departures, `Any` types, Pylance errors, repeated reasons, sizes. A new file holds none. A row added to a list, a count raised, an allowance widened or a case moved to another file sends the branch back.
+- Every list is per file and per kind and only falls: banned patterns, shortcuts, subject-shape departures, `Any` types, Pylance errors, repeated reasons, sizes, subject hand code, module habits (markup, formulas, style, prose in Lua). A new file holds none. A row added to a list, a count raised, an allowance widened or a case moved to another file sends the branch back, and `tests/test_exception_lists_never_rise_on_a_branch.py` fails it against the branch's merge-base with main.
 - When a guard refuses something, the missing piece goes into the library once, with a test. It is never moved to another file or layer.
 - Read the value from the game before typing it; a value the game holds that no fact reads yet is `pending(..., why="fact: …")` where the rule runs. No wiki words below subjects. Units only through their named conversions.
 - Python files under 400 lines, functions under about 60. Documentation states the rule, never the story; nothing names a task, a decision number or an assistant.

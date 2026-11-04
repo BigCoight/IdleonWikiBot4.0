@@ -2,493 +2,653 @@
 
 ["subjects/_core/bonus_curves.py"]
 "cast" = 6
+"hand code" = 49
 
 ["subjects/_core/bonus_entries.py"]
 "cast" = 1
+"hand code" = 175
 "regex" = 2
 
 ["subjects/_core/bonus_systems.py"]
+"hand code" = 23
 "validation" = 2
 
 ["subjects/_core/boxes.py"]
 "cast" = 2
+"hand code" = 53
 "validation" = 4
 
 ["subjects/_core/editions.py"]
 "cast" = 3
+"hand code" = 66
 "validation" = 8
 
 ["subjects/_core/shared.py"]
 "cast" = 3
+"hand code" = 85
 "regex" = 3
 
 ["subjects/_core/uses.py"]
 "cast" = 1
+"hand code" = 28
 "validation" = 4
 
 ["subjects/account/character_slots/mechanics.py"]
 "cast" = 2
+"hand code" = 17
 "regex" = 1
 "string rows" = 4
 
 ["subjects/account/friends/friend_bonuses.py"]
 "cast" = 2
+"hand code" = 74
 "string rows" = 1
 
 ["subjects/account/gem_shop/gemshop.py"]
 "cast" = 2
+"hand code" = 36
 "string rows" = 1
 
 ["subjects/account/gem_shop/limited_specials.py"]
 "cast" = 4
+"hand code" = 45
 "regex" = 1
 "string rows" = 1
 
 ["subjects/account/guild_bonuses/guilds.py"]
 "cast" = 2
+"hand code" = 37
 "string rows" = 4
 
 ["subjects/account/minigames/minigames.py"]
 "cast" = 10
+"hand code" = 39
 "string rows" = 4
 
 ["subjects/account/pack_mule/pack_mule.py"]
 "cast" = 6
+"hand code" = 82
 "string rows" = 3
 
 ["subjects/account/pack_mule/pack_mule_hard.py"]
+"hand code" = 17
 "regex" = 1
+
+["subjects/account/pack_mule/pack_mule_search.py"]
+"hand code" = 83
 
 ["subjects/account/pet_mart/pet_mart.py"]
 "cast" = 1
+"hand code" = 84
 "string rows" = 6
 
 ["subjects/account/pets/companion.py"]
+"hand code" = 17
 "string rows" = 1
 
 ["subjects/account/pets/event_pets.py"]
+"hand code" = 28
 "string rows" = 1
 "validation" = 1
 
 ["subjects/account/tasks/tasks.py"]
 "cast" = 8
+"hand code" = 120
 "string rows" = 6
 
 ["subjects/account/tome/tome.py"]
 "cast" = 4
+"hand code" = 45
 "string rows" = 5
 
 ["subjects/account/tournament/leaderboards.py"]
 "cast" = 1
+"hand code" = 46
 "string rows" = 5
+
+["subjects/account/tournament/raid_odds.py"]
+"hand code" = 16
 
 ["subjects/account/tournament/tournament.py"]
 "cast" = 4
+"hand code" = 93
 "string rows" = 8
 
 ["subjects/account/upgrade_vault/upgrade_vault.py"]
 "cast" = 10
+"hand code" = 101
 "regex" = 4
 "string rows" = 3
 
 ["subjects/all_systems/bonus_list.py"]
+"hand code" = 106
 "regex" = 1
 "validation" = 1
 
+["subjects/all_systems/bonuses.py"]
+"hand code" = 30
+
 ["subjects/all_systems/royal_guardian.py"]
 "cast" = 14
+"hand code" = 56
 "string rows" = 4
 "validation" = 1
 
 ["subjects/cards/card_packs/card_pack.py"]
 "cast" = 10
+"hand code" = 162
 "regex" = 6
 "string rows" = 3
 
 ["subjects/enemies/bosses/boss.py"]
 "cast" = 21
+"hand code" = 78
 "string rows" = 3
 
 ["subjects/enemies/enemy.py"]
 "cast" = 13
+"hand code" = 73
 
 ["subjects/enemies/enemy_drops.py"]
 "cast" = 20
+"hand code" = 102
 
 ["subjects/enemies/enemy_places.py"]
 "cast" = 3
+"hand code" = 68
 "validation" = 4
 
 ["subjects/enemies/enemy_stats.py"]
 "cast" = 5
+"hand code" = 30
 
 ["subjects/enemies/masterclass_drops.py"]
 "cast" = 3
+"hand code" = 22
 "string rows" = 1
 
 ["subjects/events/birthday_card.py"]
+"hand code" = 6
 "string rows" = 2
+
+["subjects/events/box_text.py"]
+"hand code" = 57
 
 ["subjects/events/event_shop/event_shop.py"]
 "cast" = 1
+"hand code" = 28
 "string rows" = 1
 "validation" = 1
 
 ["subjects/events/page.py"]
+"hand code" = 80
 "string rows" = 8
 
 ["subjects/general/maps/area.py"]
 "cast" = 4
+"hand code" = 35
 "string rows" = 3
 
 ["subjects/general/maps/portal_requirements.py"]
 "cast" = 8
+"hand code" = 71
 "string rows" = 1
 
 ["subjects/general/maps/worlds.py"]
 "cast" = 11
+"hand code" = 95
 "string rows" = 1
 "validation" = 1
 
 ["subjects/general/random_events/random_events.py"]
 "cast" = 2
+"hand code" = 8
 "string rows" = 1
 
 ["subjects/general/skills/skilling.py"]
+"hand code" = 21
 "string rows" = 3
 
 ["subjects/items/equipment_sets/set_bonuses.py"]
 "cast" = 1
+"hand code" = 12
 "string rows" = 1
 
 ["subjects/items/item.py"]
 "cast" = 1
+"hand code" = 22
+
+["subjects/items/item_extras.py"]
+"hand code" = 77
 
 ["subjects/items/item_source.py"]
+"hand code" = 81
 "validation" = 2
+
+["subjects/items/item_uses.py"]
+"hand code" = 14
 
 ["subjects/items/skeleton_key.py"]
 "cast" = 4
+"hand code" = 24
 "regex" = 1
 "string rows" = 1
 "validation" = 2
 
 ["subjects/items/vendors/vendors.py"]
 "cast" = 3
+"hand code" = 13
 "string rows" = 1
 
 ["subjects/npcs/npc.py"]
 "cast" = 1
+"hand code" = 39
+
+["subjects/npcs/npc_dialogue.py"]
+"hand code" = 26
+
+["subjects/npcs/quests/quest.py"]
+"hand code" = 18
+
+["subjects/plumbing/text/glyphs.py"]
+"hand code" = 14
 
 ["subjects/talents/classes/classes.py"]
 "cast" = 1
+"hand code" = 37
 "string rows" = 4
 
 ["subjects/talents/talent.py"]
 "cast" = 13
+"hand code" = 155
 "string rows" = 1
 "validation" = 8
 
 ["subjects/talents/talent_book_library/talent_book_library.py"]
 "cast" = 20
+"hand code" = 37
 "string rows" = 1
 
 ["subjects/talents/talent_tab.py"]
+"hand code" = 11
 "string rows" = 1
 
 ["subjects/world_1/anvil/anvil.py"]
 "cast" = 6
+"hand code" = 77
 "regex" = 1
 "string rows" = 2
 
+["subjects/world_1/anvil/item_recipe.py"]
+"hand code" = 17
+
 ["subjects/world_1/colosseum/colosseum.py"]
 "cast" = 2
+"hand code" = 26
 "string rows" = 2
 
 ["subjects/world_1/dungeons/dungeon.py"]
 "cast" = 3
+"hand code" = 24
 "regex" = 3
 "string rows" = 7
 
 ["subjects/world_1/dungeons/dungeon_items.py"]
+"hand code" = 4
 "regex" = 1
 "string rows" = 1
 
 ["subjects/world_1/dungeons/dungeons.py"]
 "cast" = 7
+"hand code" = 39
 "regex" = 4
 "string rows" = 8
 
 ["subjects/world_1/forge/forging.py"]
 "cast" = 9
+"hand code" = 38
 "string rows" = 3
 
 ["subjects/world_1/orion/orion.py"]
 "cast" = 4
+"hand code" = 12
 "string rows" = 2
 
 ["subjects/world_1/stamps/stamps.py"]
 "cast" = 1
+"hand code" = 15
 "regex" = 1
 
 ["subjects/world_1/star_signs/star_signs.py"]
 "cast" = 5
+"hand code" = 23
 "string rows" = 3
 
 ["subjects/world_2/alchemy/alchemy.py"]
 "cast" = 5
+"hand code" = 114
 "string rows" = 5
 
+["subjects/world_2/arcade/arcade.py"]
+"hand code" = 4
+
 ["subjects/world_2/bonus_ballot/bonus_ballot.py"]
+"hand code" = 2
 "string rows" = 1
 
 ["subjects/world_2/island_expeditions/islands.py"]
 "cast" = 1
+"hand code" = 9
 
 ["subjects/world_2/killroy/killroy.py"]
+"hand code" = 15
 "string rows" = 3
 
 ["subjects/world_2/obols/obols.py"]
 "cast" = 3
+"hand code" = 73
 "regex" = 1
 "string rows" = 4
 
 ["subjects/world_2/poppy/poppy.py"]
 "cast" = 3
+"hand code" = 19
 "string rows" = 3
 "validation" = 4
 
 ["subjects/world_2/post_office/post_office.py"]
 "cast" = 5
+"hand code" = 59
 "regex" = 1
 "string rows" = 6
 
 ["subjects/world_2/weekly_battles/weekly_battles.py"]
 "cast" = 3
+"hand code" = 49
 "string rows" = 6
 
 ["subjects/world_3/atom_collider/atom_collider.py"]
 "cast" = 3
+"hand code" = 42
 "regex" = 1
 "string rows" = 2
 "validation" = 1
 
 ["subjects/world_3/bubba/bubba.py"]
 "cast" = 8
+"hand code" = 34
 "string rows" = 1
 
 ["subjects/world_3/construction/construction.py"]
 "cast" = 18
+"hand code" = 127
 "regex" = 1
-"string rows" = 10
+"string rows" = 7
 "validation" = 4
 
 ["subjects/world_3/construction/salt_lick/salt_lick.py"]
 "cast" = 4
+"hand code" = 14
 "string rows" = 1
 
 ["subjects/world_3/equinox/equinox.py"]
 "cast" = 2
+"hand code" = 25
 "string rows" = 2
 
 ["subjects/world_3/trapping/trapping.py"]
+"hand code" = 43
 "string rows" = 3
 
 ["subjects/world_3/worship/worship.py"]
 "cast" = 2
-"string rows" = 5
+"hand code" = 37
+"string rows" = 4
 "validation" = 1
 
 ["subjects/world_4/breeding/breeding.py"]
 "cast" = 2
+"hand code" = 47
 "regex" = 2
 "string rows" = 12
 
 ["subjects/world_4/breeding/breeding_tables.py"]
 "cast" = 15
+"hand code" = 69
 
 ["subjects/world_4/cooking/cooking.py"]
 "cast" = 4
+"hand code" = 86
 "regex" = 1
 "string rows" = 8
 
 ["subjects/world_4/laboratory/lab_rotation.py"]
 "cast" = 1
+"hand code" = 31
 "string rows" = 3
 "validation" = 1
 
 ["subjects/world_4/laboratory/laboratory.py"]
 "cast" = 9
+"hand code" = 58
 "regex" = 3
 "string rows" = 4
 "validation" = 3
 
 ["subjects/world_4/rift/skill_mastery/skill_mastery.py"]
 "cast" = 8
+"hand code" = 29
 "string rows" = 3
 
 ["subjects/world_4/rift/the_rift.py"]
 "cast" = 1
+"hand code" = 13
 "regex" = 3
 "string rows" = 2
 
 ["subjects/world_5/divinity/divinity.py"]
 "cast" = 10
+"hand code" = 71
 "string rows" = 5
 "validation" = 7
 
 ["subjects/world_5/gaming/fertilizer.py"]
 "cast" = 1
+"hand code" = 24
 "validation" = 2
 
 ["subjects/world_5/gaming/gaming.py"]
 "cast" = 10
+"hand code" = 117
 "regex" = 3
 "string rows" = 16
 "validation" = 1
 
 ["subjects/world_5/gaming/palette.py"]
 "cast" = 12
+"hand code" = 25
 "validation" = 1
 
 ["subjects/world_5/gaming/superbits.py"]
 "cast" = 3
+"hand code" = 10
 
 ["subjects/world_5/gaming/upgrades.py"]
+"hand code" = 23
 "regex" = 6
 
 ["subjects/world_5/sailing/sailing.py"]
 "cast" = 6
+"hand code" = 100
 "regex" = 8
 "string rows" = 8
 
 ["subjects/world_5/the_caverns/buff_caverns.py"]
 "cast" = 7
+"hand code" = 61
 "validation" = 2
 
 ["subjects/world_5/the_caverns/camp.py"]
 "cast" = 2
+"hand code" = 25
+
+["subjects/world_5/the_caverns/layers.py"]
+"hand code" = 8
 
 ["subjects/world_5/the_caverns/monuments.py"]
 "cast" = 5
+"hand code" = 103
 "regex" = 3
 
 ["subjects/world_5/the_caverns/page.py"]
+"hand code" = 23
 "string rows" = 17
 
 ["subjects/world_5/the_caverns/scaling.py"]
 "cast" = 6
+"hand code" = 19
 
 ["subjects/world_5/the_caverns/villagers.py"]
 "cast" = 1
+"hand code" = 8
 
 ["subjects/world_5/the_caverns/workshop.py"]
 "cast" = 19
+"hand code" = 67
 
 ["subjects/world_6/compass/windwalker.py"]
 "cast" = 9
+"hand code" = 108
 "regex" = 3
 "string rows" = 3
 
 ["subjects/world_6/farming/farming.py"]
 "cast" = 2
+"hand code" = 56
 "string rows" = 9
 
 ["subjects/world_6/grimoire/grimoire.py"]
 "cast" = 2
+"hand code" = 9
 "regex" = 2
 "string rows" = 1
 
 ["subjects/world_6/royal_armory/fills.py"]
 "cast" = 13
+"hand code" = 74
 "validation" = 4
 
 ["subjects/world_6/royal_armory/royal_armory.py"]
 "cast" = 10
+"hand code" = 63
 "string rows" = 1
+
+["subjects/world_6/sneaking/beanstalk.py"]
+"hand code" = 12
 
 ["subjects/world_6/sneaking/sneaking.py"]
 "cast" = 3
+"hand code" = 84
 "string rows" = 11
 
 ["subjects/world_6/summoning/summoning.py"]
 "cast" = 2
+"hand code" = 19
 "string rows" = 4
 
 ["subjects/world_6/tesseract/tesseract.py"]
 "cast" = 2
+"hand code" = 33
 "string rows" = 1
 
 ["subjects/world_7/big_fish/big_fish.py"]
 "cast" = 1
+"hand code" = 7
 "string rows" = 1
 
 ["subjects/world_7/coral_reef/coral_reef.py"]
 "cast" = 11
+"hand code" = 115
 "regex" = 3
 "string rows" = 6
 "validation" = 4
 
 ["subjects/world_7/gallery/gallery.py"]
+"hand code" = 2
 "string rows" = 2
 
 ["subjects/world_7/jelly_operation/jelly_operator.py"]
 "cast" = 19
+"hand code" = 130
 "string rows" = 5
 
 ["subjects/world_7/legend_talents/legend_talents.py"]
 "cast" = 11
+"hand code" = 59
 "regex" = 1
 "string rows" = 1
 
 ["subjects/world_7/luminous_menagerie/menagerie.py"]
 "cast" = 9
+"hand code" = 41
 "string rows" = 1
 
 ["subjects/world_7/meritocracy/multi_meritocracy.py"]
+"hand code" = 2
 "string rows" = 1
 
 ["subjects/world_7/minehead/minehead.py"]
 "cast" = 5
+"hand code" = 66
 "regex" = 2
 "string rows" = 2
 
 ["subjects/world_7/research/research.py"]
 "cast" = 8
+"hand code" = 54
 "string rows" = 1
 "validation" = 1
 
 ["subjects/world_7/spelunking/auto.py"]
 "cast" = 8
+"hand code" = 26
 
 ["subjects/world_7/spelunking/page.py"]
+"hand code" = 21
 "string rows" = 8
 
 ["subjects/world_7/spelunking/rocks.py"]
 "cast" = 16
+"hand code" = 24
 "regex" = 1
 
 ["subjects/world_7/spelunking/shop.py"]
 "cast" = 7
+"hand code" = 15
 
 ["subjects/world_7/spelunking/tables.py"]
 "cast" = 6
+"hand code" = 32
 "regex" = 1
 
 ["subjects/world_7/sushi_station/sushi_station.py"]
 "cast" = 11
+"hand code" = 58
 "string rows" = 2
 
 ["subjects/world_7/the_button/button.py"]
 "cast" = 1
+"hand code" = 16
 "regex" = 1
 "string rows" = 1
 
 ["subjects/world_7/the_clamworks/clamworks.py"]
 "cast" = 9
+"hand code" = 65
 "regex" = 1
 "string rows" = 3
 "validation" = 2
 
 ["subjects/world_7/zenith_market/zenith_market.py"]
 "cast" = 3
+"hand code" = 10

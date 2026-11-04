@@ -1,0 +1,312 @@
+# Module mirrors that write by hand what Module:GameTable does, per kind (tests/test_wiki_module_habits.py). Only fall.
+
+["Module_Alchemy.lua"]
+"markup" = 2
+"prose" = 3
+"style" = 1
+
+["Module_Anvil.lua"]
+"markup" = 1
+"style" = 1
+
+["Module_Arcade.lua"]
+"markup" = 2
+"style" = 2
+
+["Module_Area.lua"]
+"category" = 1
+"markup" = 3
+"style" = 3
+
+["Module_AreaMapDisplay.lua"]
+"markup" = 5
+"style" = 1
+
+["Module_Bestiary.lua"]
+"markup" = 2
+
+["Module_BitDisplay.lua"]
+"markup" = 1
+"prose" = 1
+
+["Module_Bonuses.lua"]
+"markup" = 8
+"prose" = 12
+"style" = 7
+
+["Module_Bosses.lua"]
+"category" = 1
+"markup" = 7
+"prose" = 2
+
+["Module_Breeding.lua"]
+"prose" = 1
+"style" = 1
+
+["Module_Bubba.lua"]
+"formula" = 1
+
+["Module_CapeVine.lua"]
+"calculator" = 6
+"formula" = 4
+"markup" = 2
+"prose" = 1
+
+["Module_CardPack.lua"]
+"prose" = 3
+
+["Module_CardTable.lua"]
+"markup" = 1
+"style" = 5
+
+["Module_Caverns.lua"]
+"calculator" = 3
+"formula" = 10
+"markup" = 27
+"prose" = 6
+
+["Module_Chancedisplay.lua"]
+"markup" = 1
+"prose" = 1
+
+["Module_Changelog.lua"]
+"markup" = 6
+"prose" = 1
+
+["Module_Clamworks.lua"]
+"calculator" = 12
+"category" = 1
+"formula" = 2
+"markup" = 8
+"prose" = 10
+"style" = 2
+
+["Module_Classes.lua"]
+"prose" = 1
+
+["Module_Companion.lua"]
+"markup" = 3
+"style" = 1
+
+["Module_Construction.lua"]
+"formula" = 2
+"prose" = 10
+
+["Module_Cooking.lua"]
+"calculator" = 6
+"markup" = 2
+"style" = 1
+
+["Module_CurrencyIcon.lua"]
+"markup" = 1
+
+["Module_Dungeon.lua"]
+"style" = 2
+
+["Module_Enemy.lua"]
+"category" = 3
+"markup" = 8
+"prose" = 8
+"style" = 6
+
+["Module_EventPets.lua"]
+"prose" = 2
+
+["Module_Events.lua"]
+"formula" = 1
+"prose" = 6
+"style" = 2
+
+["Module_Farming.lua"]
+"prose" = 3
+"style" = 1
+
+["Module_Forging.lua"]
+"markup" = 1
+
+["Module_FriendBonuses.lua"]
+"calculator" = 12
+"category" = 1
+"formula" = 2
+"markup" = 4
+"style" = 3
+
+["Module_Gaming.lua"]
+"prose" = 3
+
+["Module_Guilds.lua"]
+"style" = 5
+
+["Module_History.lua"]
+"markup" = 1
+
+["Module_Islands.lua"]
+"prose" = 1
+
+["Module_ItemBox.lua"]
+"markup" = 1
+"prose" = 2
+"style" = 1
+
+["Module_ItemLookup.lua"]
+"category" = 2
+"markup" = 2
+"prose" = 4
+
+["Module_ItemRecipeTable.lua"]
+"style" = 1
+
+["Module_ItemRows.lua"]
+"markup" = 2
+"prose" = 3
+
+["Module_ItemSources.lua"]
+"category" = 3
+"prose" = 5
+"style" = 1
+
+["Module_ItemTable.lua"]
+"markup" = 1
+"style" = 1
+
+["Module_Killroy.lua"]
+"prose" = 6
+
+["Module_Lab_Rotation.lua"]
+"markup" = 15
+"prose" = 3
+"style" = 9
+
+["Module_Laboratory.lua"]
+"formula" = 1
+"markup" = 2
+"style" = 5
+
+["Module_Leaderboards.lua"]
+"markup" = 3
+"style" = 3
+
+["Module_MasterclassDrops.lua"]
+"markup" = 5
+"prose" = 1
+"style" = 6
+
+["Module_Mechanics.lua"]
+"prose" = 1
+
+["Module_Menagerie.lua"]
+"calculator" = 19
+"category" = 1
+"formula" = 6
+"markup" = 10
+"prose" = 21
+"style" = 2
+
+["Module_NPC.lua"]
+"prose" = 4
+
+["Module_NumberFormater.lua"]
+"category" = 4
+
+["Module_Orion.lua"]
+"prose" = 1
+
+["Module_PackMule.lua"]
+"markup" = 2
+"style" = 2
+
+["Module_PerLevel.lua"]
+"category" = 1
+"formula" = 1
+"markup" = 1
+
+["Module_PetMart.lua"]
+"markup" = 3
+"style" = 3
+
+["Module_Poppy.lua"]
+"prose" = 1
+
+["Module_PostOffice.lua"]
+"prose" = 2
+"style" = 2
+
+["Module_RoyalArmory.lua"]
+"prose" = 2
+
+["Module_RoyalGuardian.lua"]
+"prose" = 1
+
+["Module_SetTable.lua"]
+"markup" = 1
+"style" = 4
+
+["Module_SkillMastery.lua"]
+"markup" = 3
+"prose" = 3
+
+["Module_Skilling.lua"]
+"category" = 1
+"markup" = 3
+"prose" = 3
+"style" = 1
+
+["Module_Slab.lua"]
+"markup" = 3
+
+["Module_Sneaking.lua"]
+"style" = 2
+
+["Module_Spelunking.lua"]
+"calculator" = 5
+"markup" = 4
+"prose" = 15
+"style" = 2
+
+["Module_Stamps.lua"]
+"markup" = 1
+
+["Module_StarSigns.lua"]
+"markup" = 5
+"style" = 2
+
+["Module_Summoning.lua"]
+"markup" = 1
+
+["Module_SushiStation.lua"]
+"prose" = 2
+
+["Module_TableNotes.lua"]
+"markup" = 4
+"prose" = 3
+"style" = 3
+
+["Module_Talent.lua"]
+"markup" = 1
+"prose" = 2
+"style" = 1
+
+["Module_TalentBookLibrary.lua"]
+"markup" = 1
+
+["Module_Tasks.lua"]
+"style" = 10
+
+["Module_Update_Schedule.lua"]
+"markup" = 2
+"style" = 1
+
+["Module_UpgradeVault.lua"]
+"style" = 4
+
+["Module_WeeklyBattles.lua"]
+"markup" = 2
+
+["Module_WindWalker.lua"]
+"markup" = 5
+"prose" = 1
+"style" = 10
+
+["Module_Worlds.lua"]
+"markup" = 3
+"prose" = 1
