@@ -25,3 +25,14 @@ Answers from the maintainer, 2026-11-03.
 - **A portal's picture is the game's rule, run** (2026-11-04): the Portal actor's code picks its animation by the map and the portal's ID (a world's colour, a town's portals into other worlds in that world's colour); a shape runs that choice for each map's portals, never a rule of ours.
 - **Portal pictures at the game's size, named `<World area> Portal.gif`** (2026-11-04): Grasslands, Desert, Tundra, Nebula, Plateau, Spirited Valley, Shimmerfin; each animation at the sprite's own size.
 - **Worlds tables in GameTable's own form** (2026-11-04): each area's table carries GameTable's subject classes and no MediaWiki collapse; the row's picture stands before its name in the title cell (Name, Info), at the game's own size.
+
+## Worlds rebuilt as a declared subject (proposed 2026-11-05, for sign-off)
+
+`Module:Worlds` and `subjects/general/maps/worlds.py` were extended as they stood: rows built by hand in Lua (each kind's rule, pictures as wikitext) drawn through `T.draw`, a hand-made `worldheader` box per world, a subject on the shape check's exception list (11 casts, string rows, a validation). They are rebuilt to the subject pipeline and drawn like the Cards page.
+
+- **Repository** (`repos/general/maps/`): one Combined repository of area rows, a row per thing the game places on a map: map, world, kind (enemy, npc, node, miniboss, boss, critter, vendor, portal, station, fishing), the game's name, the item a node yields and its skill, the exit a portal is, the station's click name. The joins now in the subject (bosses by fight, spawned monsters, side rooms, critters on their trap map) move into it with their rules. Game data only.
+- **Subject** (`subjects/general/maps/worlds.py`): declarations over that repository and the station and portal picture repositories, no hand code: `Table(..., group="world", under="area")`, pictures by `files=` per kind or the picture index's file; off the shape check's exception list.
+- **Module**: `T.subject` with a declared layout, no row building. One table per world, sections by world with a picker of the seven banners (`sections = { field = 'world', picker = true, image = … }`), the area as a group heading row with its anchor (the map's links land on it); columns: a picture column with the name after it (`kind = 'picture'`, `then` a link), then Info. The Table/Cards switch sits in each world's section head.
+- **The wiki's own words**: `Module:Worlds/names.json` (names, links, pictures, extra rows) and `Data:Worlds Notes` (`info`, `anchor`, `hide`) stay, applied through GameTable's notes where they fit, else one small row function in the module.
+- **Article**: one call per world stays; the `worldtoc` box and the world banners give way to the picker.
+- **Proof**: identical rows against today's sandbox render (0 lost, 78 new, the same pictures), the sandbox at 375 px and desktop, a change list, then the gos.
