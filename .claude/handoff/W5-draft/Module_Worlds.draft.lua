@@ -112,6 +112,9 @@ local function stations(map)
     return byMap[map] or {}
 end
 
+-- The height a portal is drawn at, in px: about half the game's animations (130 to 164).
+local PORTAL_HEIGHT = 75
+
 -- An exit's portal picture (the wiki file of the animation the game draws it with), linked to `link`;
 -- empty where the wiki holds none.
 local byExit
@@ -121,7 +124,7 @@ local function portalFile(map, exit, link)
         for _, one in ipairs(T.rows(SUBJECT, 'portals')) do byExit[one.row] = one.file end
     end
     local file = exit and byExit[tostring(map) .. ':' .. tostring(exit)]
-    return file and file ~= '' and ('[[File:' .. file .. '|link=' .. link .. ']]') or ''
+    return file and file ~= '' and ('[[File:' .. file .. '|x' .. PORTAL_HEIGHT .. 'px|link=' .. link .. ']]') or ''
 end
 
 -- A table's notes from a parsed notes page, by row: `{ ['Area/Thing'] = args }`.
