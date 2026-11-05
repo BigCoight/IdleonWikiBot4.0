@@ -11,7 +11,7 @@ from idleonwikibot.repos.items.stand_item_repo import STATS
 from idleonwikibot.repos.world_3.hat_rack.hat_rack_hat_repo import HatRackHatRepo
 from idleonwikibot.repos.world_3.hat_rack.hat_rack_page_views import HatRackRulesView
 from idleonwikibot.repos.world_3.hat_rack.hat_rack_rules_facts import HatRackRulesFacts
-from idleonwikibot.subjects.hat_rack import HatRack
+from idleonwikibot.subjects.hat_rack import HatRack, HatRackMultiplierWords
 
 
 def test_the_rules_are_read_from_the_code(cut: Callable[[], Version]) -> None:
@@ -38,6 +38,13 @@ def test_the_rules_join_the_unlock_map_and_the_count_s_terms(cut: Callable[[], V
     assert [(one.companion_name, one.companion_bonus, one.companion_levelled) for one in rules] == [("Wild Boar", 15, 25)]
     assert [(one.event_upgrade_name, one.opponent_name, one.opponent_bonus, one.sushi_name, one.sushi_bonus)
             for one in rules] == [("King of the Rack", "Raspberryhead", 2, "Abalone Sashimi", 1)]
+
+
+def test_the_multiplier_is_written_in_the_game_s_names(cut: Callable[[], Version]) -> None:
+    source = Source.for_version(cut())
+    (rules,) = source.repo(HatRackRulesView).as_list
+    assert HatRackMultiplierWords.of(rules, source).multiplier_words == (
+        "1 + (Hats deposited + Wild Boar + 10 * King of the Rack + Raspberryhead + Abalone Sashimi) / 100")
 
 
 def test_the_page_publishes_the_hats_and_the_rules() -> None:

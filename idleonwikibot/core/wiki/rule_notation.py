@@ -23,6 +23,7 @@ from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.rule_pricing import written_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import listed
+from idleonwikibot.facts._core.rules import GameRule
 from idleonwikibot.facts.plumbing.rules.rule_calls import every_rules_fact
 from idleonwikibot.models._core.rule_price import RuleFormula
 from idleonwikibot.repos._core.declared import RuleReader
@@ -87,6 +88,11 @@ def worded(formula: str, words: Mapping[str, str]) -> str:
     return "".join([*out, formula[at:]])
 
 
+def _rule_of(formula: RuleFormula, source: Source) -> GameRule:
+    fact = needs(next((one for one in every_rules_fact() if one.name == formula.fact), None), f"the {formula.fact} code fact")
+    return needs(source.repo(RuleReader).rule(fact, formula.rule), f"the {formula.fact} {formula.rule} rule")
+
+
 def written_rule(formula: RuleFormula, source: Source) -> str:
     """A row's rule as the page writes it: :func:`written_formula` in the wiki's notation, each page
     input as its sources' words (:func:`worded_inputs`).
@@ -95,10 +101,26 @@ def written_rule(formula: RuleFormula, source: Source) -> str:
         FactMissing: The build lacks the fact or the branch, the formula cannot be written or
             differs from the rule, or an input has no words.
     """
-    fact = needs(next((one for one in every_rules_fact() if one.name == formula.fact), None), f"the {formula.fact} code fact")
-    rule = needs(source.repo(RuleReader).rule(fact, formula.rule), f"the {formula.fact} {formula.rule} rule")
+    rule = _rule_of(formula, source)
     written = notation(written_formula(formula, source))
     return worded(written, worded_inputs(rule.page_inputs, TERM_SOURCES))
+
+
+def rule_in_words(
+    formula: RuleFormula, source: Source, words: Mapping[str, str], counter: str, bound: Mapping[str, float] | None = None
+) -> str:
+    """A row's rule as a reader reads it, in plain text: :func:`written_formula` (``bound`` page inputs
+    at their numbers) in the wiki's notation, ``L`` as ``counter`` and each other page input as its
+    ``words`` (the game's names the page's row carries).
+
+    Raises:
+        FactMissing: As :func:`written_formula`, or a page input left in the formula with no words.
+    """
+    rule = _rule_of(formula, source)
+    written = notation(written_formula(formula, source, bound), counter=counter)
+    if unworded := sorted(({found.group() for found in NAME.finditer(written)} & set(rule.page_inputs)) - {"L", *words}):
+        raise FactMissing(f"{formula.fact} {formula.rule}: no words for {', '.join(unworded)}")
+    return worded(written, words)
 
 
 class RuleNotation(Shown):

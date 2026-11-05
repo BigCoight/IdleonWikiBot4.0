@@ -53,7 +53,7 @@ from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.part import (
     UnknownField,
 )
-from idleonwikibot.core.wiki.row import Shown, published
+from idleonwikibot.core.wiki.row import published, shown_row
 from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_checks import _Checks
@@ -239,9 +239,7 @@ class Subject(_Checks):
         found = rows_from(self.source, _loaded(source), table.where, table.order)
         if table.columns:
             return [table.row.of(one, self.source) for one in found] if table.row is not None else [*found]
-        row: object = table.row
-        # A row model adding display columns over the source's row: a subclass of Shown.
-        shown = row if is_class(row) and issubclass(row, Shown) and row is not Shown else None
+        shown = shown_row(table.row)
         return [table.renamed(published(one, shown, self.source)) for one in found]
 
 

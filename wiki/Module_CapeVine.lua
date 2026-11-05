@@ -34,7 +34,9 @@ layout.capes = {
     caption = 'Capes',
     at_level = {
         name = 'capeVine', label = 'Capes deposited', least = 0, page = true,
-        outputs = { { 'Multiplier', rules.multiplier } },
+        outputs = { { 'Golden vine', rules.golden }, { 'Other vines', rules.other } },
+        -- Until a count is typed, the box shows each multiplier in words.
+        notes = { rules.goldenWords, rules.otherWords },
     },
     columns = {
         { kind = 'picture', head = 'Cape', id = 'picture', field = 'picture_file', size = 36,

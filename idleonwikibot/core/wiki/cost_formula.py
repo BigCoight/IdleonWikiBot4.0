@@ -37,6 +37,17 @@ import ast
 import math
 from collections.abc import Callable, Collection, Mapping
 
+
+def _less(a: float, b: float) -> bool:
+    """``ifless``'s test: below, and not equal within the last bit."""
+    return a < b and not math.isclose(a, b, rel_tol=2.3e-16)
+
+
+def _equal(a: float, b: float) -> bool:
+    """``ifequal``'s test: equal within the last bit."""
+    return math.isclose(a, b, rel_tol=2.3e-16, abs_tol=0)
+
+
 #: The gadget's functions a cost formula may call, as Python evaluates them: as
 #: JavaScript's ``Math`` does, a NaN or infinity passes through rather than raising.
 _FUNCTIONS: dict[str, Callable[..., float]] = {
@@ -46,10 +57,13 @@ _FUNCTIONS: dict[str, Callable[..., float]] = {
     "max": max,
     "min": min,
     "jsround": lambda x: math.floor(x + 0.5),
-    "ifless": lambda a, b, then=1.0, other=0.0: then if a < b and not math.isclose(a, b, rel_tol=2.3e-16) else other,
-    "ifequal": lambda a, b, then=1.0, other=0.0: then if math.isclose(a, b, rel_tol=2.3e-16, abs_tol=0) else other,
+    "ifless": lambda a, b, then=1.0, other=0.0: then if _less(a, b) else other,
+    "ifequal": lambda a, b, then=1.0, other=0.0: then if _equal(a, b) else other,
     "log": lambda x: math.log(x) if x > 0 else (-math.inf if x == 0 else math.nan),
 }
+
+#: The functions that choose between their last two arguments by a test of the first two, and the test.
+_CHOICES: dict[str, Callable[[float, float], bool]] = {"ifless": _less, "ifequal": _equal}
 
 #: The page fields a formula may read besides ``L``, each a value a page asks the
 #: reader for once: a page that publishes a formula naming one draws its box.
@@ -163,7 +177,8 @@ def level_plus(base: float, growth: float, times: float = 1) -> str:
 
 def folded(formula: str) -> str:
     """``formula`` with each part that reads no name worked out, and ``x * 1``, ``x / 1``,
-    ``x + 0``, ``x - 0``, ``0 * x``, ``pow(x, 1)``, ``pow(x, 0)`` and ``pow(1, x)`` written as their value.
+    ``x + 0``, ``x - 0``, ``0 * x``, ``pow(x, 1)``, ``pow(x, 0)`` and ``pow(1, x)`` written as their value;
+    an ``ifless`` or ``ifequal`` whose test reads no name is the branch it takes.
 
     The value is unchanged for every finite input; a rule written with each bonus at none
     (``1 / (1 + 0 / 100) * x``) folds to ``x``. Names are kept as they are, so a formula
@@ -196,6 +211,12 @@ def _fold(node: ast.expr) -> ast.expr:
         values = [_known(arg) for arg in args]
         if node.func.id in _FUNCTIONS and all(value is not None for value in values):
             return _constant(float(_FUNCTIONS[node.func.id](*values)))
+        if (test := _CHOICES.get(node.func.id)) is not None:
+            match args, values:
+                case [_, _, then, other], [float() as first, float() as second, _, _]:
+                    return then if test(first, second) else other
+                case _:
+                    pass
         if node.func.id == "pow" and len(args) == 2 and values[1] in (0.0, 1.0):
             return _constant(1) if values[1] == 0 else args[0]
         if node.func.id == "pow" and len(args) == 2 and values[0] == 1.0:

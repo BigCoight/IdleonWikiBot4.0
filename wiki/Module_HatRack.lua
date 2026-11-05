@@ -34,6 +34,8 @@ layout.hats = {
     at_level = {
         name = 'hatRack', label = 'Hats deposited', least = 0, page = true,
         outputs = { { 'Multiplier', rules.multiplier } },
+        -- Until a count is typed, the box shows the multiplier in words.
+        notes = { rules.multiplierWords },
     },
     columns = {
         { kind = 'item', head = 'Hat', id = 'hat', field = 'item' },
