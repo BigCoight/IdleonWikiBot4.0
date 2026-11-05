@@ -878,5 +878,10 @@
  "The Hole/Fractalfly": {
   "name": "Undying Hive",
   "img": "Undying Hive.png"
+ },
+ "The Hole/Trench Fish": {
+  "name": "Trench fish",
+  "link": "Trench fish",
+  "img": "Trench fish.png"
  }
 }
