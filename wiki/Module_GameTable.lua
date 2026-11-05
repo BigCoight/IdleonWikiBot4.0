@@ -805,7 +805,8 @@ local function drawTable(frame, spec, role, title, filled, cards)
             if level then boxed = true end
             local attrs = row.attrs or {}
             for at, column in ipairs(spec.columns) do
-                local cell = cells[column.id] or ''
+                local cell = cells[column.id]
+                cell = cell == nil and '' or tostring(cell)
                 if level and (column.id == title or (not title and at == 1)) then
                     cell = titled(cell, level, row)
                 end
@@ -928,7 +929,8 @@ local function drawUpgrades(frame, spec, role, title, filled)
             local image, body, chips, more, costs = '', '', {}, {}, {}
             local bodyId, imageId
             for _, column in ipairs(spec.columns) do
-                local cell = cells[column.id] or ''
+                local cell = cells[column.id]
+                cell = cell == nil and '' or tostring(cell)
                 if column.id == title then
                     -- drawn in the head
                 elseif role[column.id] == 'image' then
