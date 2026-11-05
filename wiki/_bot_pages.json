@@ -6468,6 +6468,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Worlds/names.json",
+  "revid": 107763,
+  "summary": "Worlds: the wiki's own names, links and pictures for the rows the game draws",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Worlds/sandbox",
   "revid": 104288,
   "summary": "Sandbox: draft module and data for review",
