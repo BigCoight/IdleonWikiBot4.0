@@ -874,5 +874,9 @@
   "name": "Medium Fishing Spot",
   "link": "Fishing",
   "img": "Medium Fishing Spot.gif"
+ },
+ "The Hole/Fractalfly": {
+  "name": "Undying Hive",
+  "img": "Undying Hive.png"
  }
 }
