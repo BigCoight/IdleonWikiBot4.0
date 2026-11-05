@@ -27,6 +27,7 @@
 --
 -- A row follows its kind's rule:
 --   enemy    [[File:<Name> Idle.gif]]  [[<Name>]]                     Enemy
+--   fishing  [[File:Fishing Spot.gif]] [[Fishing|<Name>]]              Fishing Spot
 --   npc      [[File:<Name>.gif]]       [[<Name>]]                     NPC
 --   node     the skill's picture       [[<Skill>|<Name> (<Skill>)]]   Source for <item>
 --   miniboss [[File:<Name> Idle.gif]]  [[<Name>]]                     Miniboss
@@ -162,6 +163,8 @@ function byKind(area, one)
     local name = one.name
     if one.kind == 'enemy' then
         return name, { img = '[[File:' .. name .. ' Idle.gif|link=' .. name .. ']]', name = '[[' .. name .. ']]', info = 'Enemy' }
+    elseif one.kind == 'fishing' then
+        return name, { img = '[[File:Fishing Spot.gif|link=Fishing]]', name = '[[Fishing|' .. name .. ']]', info = 'Fishing Spot' }
     elseif one.kind == 'npc' then
         return name, { img = '[[File:' .. name .. '.gif]]', name = linked(one.page or name, name), info = 'NPC' }
     elseif one.kind == 'node' then

@@ -48,6 +48,9 @@ def test_reads_the_monsters_a_maps_code_spawns(cut_build: Version) -> None:
     assert _named(areas["Birch Enclave"], "miniboss") == ["Baba Yaga"]
     assert _named(areas["The Mimic Hole"], "miniboss") == ["Biggie Hours"]
     assert "Gloomie Mushroom" in _named(areas["The Hole"], "enemy")
+    # A monster of AFK type FISHING is a fishing spot, not an enemy.
+    assert _named(areas["The Hole"], "fishing") == ["Trench Fish"]
+    assert "Trench Fish" not in _named(areas["The Hole"], "enemy")
     spawned = {(one.map, one.monster) for one in Source.for_version(cut_build).repo(SceneMonsterRepo).as_list}
     assert (105, "mini3a") in spawned
 

@@ -9,7 +9,10 @@ from idleonwikibot.models._core.types import Count, DisplayText, ItemId
 from idleonwikibot.models.general.maps.map import Map
 
 #: The kinds of thing an area holds, in the order an area lists them; ``area`` is the area itself.
-FeatureKind = Literal["area", "enemy", "npc", "node", "boss", "miniboss", "critter", "vendor", "portal"]
+FeatureKind = Literal["area", "enemy", "fishing", "npc", "node", "boss", "miniboss", "critter", "vendor", "portal"]
+
+#: The AFK type of a monster that is a fishing spot (`Monster.afk_type`).
+FISHING = "FISHING"
 
 
 class AreaFeature(Model):
@@ -22,7 +25,7 @@ class AreaFeature(Model):
     #: The world the map is in.
     world: str
     kind: FeatureKind
-    #: What the game calls it: a monster's, NPC's, node's or critter's name; a portal's world or side
+    #: What the game calls it: a monster's or fishing spot's, NPC's, node's or critter's name; a portal's world or side
     #: room. A vendor has none.
     name: DisplayText = ""
     #: The game's id for it: an NPC's internal name (its picture), a node's yield, a critter's item.

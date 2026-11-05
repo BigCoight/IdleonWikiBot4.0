@@ -4,7 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.types import shipped
 from idleonwikibot.models.enemies.monster import Monster
-from idleonwikibot.models.general.maps.area_feature import AreaFeature, FeatureKind
+from idleonwikibot.models.general.maps.area_feature import (
+    FISHING,
+    AreaFeature,
+    FeatureKind,
+)
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
@@ -21,8 +25,6 @@ PLACEHOLDER = "Error"
 MINIBOSS = "a"
 #: The AFK type of a monster that fights.
 FIGHTING = "FIGHTING"
-#: The AFK type of a fishing spot.
-FISHING = "FISHING"
 
 
 def _fighting(monster: Monster) -> FeatureKind | None:
@@ -34,8 +36,9 @@ def _fighting(monster: Monster) -> FeatureKind | None:
 
 class AreaSpawnRepo(Repository[AreaFeature]):
     """Each monster an area's own code spawns (`SceneMonsterRepo`), in the code's order: a fishing
-    spot as an ``enemy``, like a fishing map's own; a monster that fights as a ``miniboss`` where the
-    game marks it one (``SpecialType`` ``a``), an ``enemy`` where it moves, once per area by name.
+    spot (AFK type ``FISHING``) as ``fishing``, like a fishing map's own; a monster that fights as a
+    ``miniboss`` where the game marks it one (``SpecialType`` ``a``), an ``enemy`` where it moves,
+    once per area by name.
 
     Left out: the map's own enemy, a monster that is some map's enemy, skilling nodes, critters, a
     boss's part, a monster that stands still (a nest, a rune), and one named ``Error``.
@@ -59,7 +62,7 @@ class AreaSpawnRepo(Repository[AreaFeature]):
             if monster is None or place is None or not place.area or one.monster == place.enemy:
                 continue
             fishing = monster.afk_type == FISHING
-            kind: FeatureKind | None = "enemy" if fishing else None if one.monster in skip else _fighting(monster)
+            kind: FeatureKind | None = "fishing" if fishing else None if one.monster in skip else _fighting(monster)
             row = AreaFeature.on(place, kind, shipped(monster.name), id=monster.internal_name) if kind is not None else None
             if row is not None and row.key not in self.by_key and (fishing or not self._named(row)):
                 self.add(row.key, row)
