@@ -805,7 +805,8 @@ local function drawTable(frame, spec, role, title, filled, cards)
             if level then boxed = true end
             local attrs = row.attrs or {}
             for at, column in ipairs(spec.columns) do
-                local cell = cells[column.id] or ''
+                local cell = cells[column.id]
+                cell = cell == nil and '' or tostring(cell)
                 if level and (column.id == title or (not title and at == 1)) then
                     cell = titled(cell, level, row)
                 end
@@ -928,7 +929,8 @@ local function drawUpgrades(frame, spec, role, title, filled)
             local image, body, chips, more, costs = '', '', {}, {}, {}
             local bodyId, imageId
             for _, column in ipairs(spec.columns) do
-                local cell = cells[column.id] or ''
+                local cell = cells[column.id]
+                cell = cell == nil and '' or tostring(cell)
                 if column.id == title then
                     -- drawn in the head
                 elseif role[column.id] == 'image' then
@@ -1825,11 +1827,16 @@ local drawing = { values = {}, box = nil }
 --- A cell the table's at-level box drives (col.formula): the formula with each
 --- {name} filled from the row's field of that name, else the table's value, and
 --- {box} the box's field. Until a number is typed it shows the row's own value,
---- as an amount.
+--- as an amount. With `times` in place of the formula (a formula of L, the bot's),
+--- the cell is the row's value times `times` at the box's number, and the value
+--- itself while the box is empty.
 function KINDS.formula(value, part, row)
     if value == nil or not drawing.box then return KINDS.amount(value, part) end
     local box = 'at' .. tostring(drawing.box):gsub('[^%w_]', '_')
-    local formula = tostring(part.formula or ''):gsub('{([%w_]+)}', function(name)
+    local figure = type(value) == 'number' and string.format('%.15g', value) or tostring(value)
+    local written = part.times and (figure .. ' * coalesce(atlevel(' .. box .. ', ' ..
+        part.times .. '), 1)') or part.formula
+    local formula = tostring(written or ''):gsub('{([%w_]+)}', function(name)
         if name == 'box' then return box end
         local given = row[name]
         if given == nil then given = drawing.values[name] end
