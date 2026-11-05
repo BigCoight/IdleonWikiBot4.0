@@ -30,6 +30,7 @@ from idleonwikibot.models._core.field_reads import (
     dumped_as_written,
     field_value,
     held_types,
+    is_class,
 )
 from idleonwikibot.models._core.rule_price import RuleFormula, RulePrice
 from idleonwikibot.models._core.types import ItemId
@@ -70,6 +71,12 @@ class Shown[S: BaseModel = BaseModel](Row[S]):
     then these fields after it. Its ``of`` derives them from the row; it repeats none of the row's."""
 
 
+def shown_row(row: object) -> type[Shown] | None:
+    """``row`` where it is a row model adding display columns over the source's row (a subclass of
+    `Shown`), else None."""
+    return row if _is_shown(row) and row is not Shown else None
+
+
 def published(one: BaseModel, shown: type[Shown] | None, source: Source) -> dict[str, Json]:
     """A source row as the page carries it: as it stands, then a `Shown` row's display columns."""
     _writing.set(source)
@@ -95,6 +102,10 @@ def _nested_row(info: FieldInfo) -> type[Row] | None:
         if _is_row_model(one):
             return one
     return None
+
+
+def _is_shown(one: object) -> TypeIs[type[Shown]]:
+    return is_class(one) and issubclass(one, Shown)
 
 
 def _is_row_model(one: object) -> TypeIs[type[Row]]:
