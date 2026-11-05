@@ -18,6 +18,7 @@ from functools import cache
 from pathlib import Path
 
 from idleonwikibot import repos
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.declared_sections import row_sections
 from idleonwikibot.repos._core.places import PlaceError, folder_of
@@ -38,17 +39,18 @@ def all_repositories() -> tuple[type[AnyRepository], ...]:
     found: dict[str, type[AnyRepository]] = {}
 
     for info in pkgutil.walk_packages(repos.__path__, prefix=f"{repos.__name__}."):
-        if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view", ".declared")):
+        if info.name.endswith((".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view", ".declared", ".stacked")):
             continue
         module = importlib.import_module(info.name)
         for _, obj in inspect.getmembers(module, inspect.isclass):
             if (
-                issubclass(obj, Repository)
-                and obj is not Repository
+                issubclass(obj, AnyRepository)
                 and not inspect.isabstract(obj)
                 and builds_rows(obj)
                 and not issubclass(obj, View)
                 and obj.__module__ == info.name
+                and issubclass(obj, Repository)
+                and obj is not Repository
             ):
                 found[obj.__name__] = obj
 
@@ -83,4 +85,4 @@ def by_name(name: str) -> type[AnyRepository]:
 def builds_rows(repository: type[AnyRepository]) -> bool:
     """Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row
     section. A base that declares none and leaves the build to its subclasses (`RulesRepository`) does not."""
-    return repository.build is not Repository.build or len(row_sections(repository)) == 1
+    return repository.build is not Repository[Model].build or len(row_sections(repository)) == 1

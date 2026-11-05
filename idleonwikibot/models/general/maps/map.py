@@ -3,8 +3,14 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Count, DisplayText
+from idleonwikibot.models._core.types import Count, DisplayText, spaced
 from idleonwikibot.models.enemies.map_scene import MapTransition
+
+#: Names the game writes for a slot that is not a map yet.
+PLACEHOLDERS = frozenset({"Unused", "fillername"})
+#: The game's padding mark: the name of a padding map slot, and the AFK target of a filler map
+#: no exit leads to (``NOTHINGLOL``, "How Did u get here").
+PADDING = "Z"
 
 
 class Map(Model):
@@ -63,6 +69,28 @@ class Map(Model):
         # Keyed by the map's internal name, and the game gives it a shown one.
         title = "name"
         hide = ("id", "internal_name")
+
+    @property
+    def shown_name(self) -> str:
+        """The map's name as the game shows it, underscores spaced."""
+        return spaced(self.name).strip()
+
+    @property
+    def area(self) -> str:
+        """The map's name as an area (:attr:`shown_name`); empty for a slot that is no area: unnamed,
+        named as its file, a placeholder, padding or a filler map."""
+        name = self.shown_name
+        unnamed = not name or name == self.internal_name or name in PLACEHOLDERS
+        return "" if unnamed or PADDING in (self.internal_name, self.enemy) else name
+
+    @property
+    def side_room_names(self) -> list[str]:
+        """Each side room this map's exits lead into, by its shown name, once."""
+        names: list[str] = []
+        for room in self.side_rooms:
+            if (name := spaced(room).strip()) not in names:
+                names.append(name)
+        return names
 
     def render(self) -> str:
         return str(self.name or self.internal_name)

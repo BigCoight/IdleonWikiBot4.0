@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Count, Numeric
+from idleonwikibot.models._core.types import Count, Numeric, spaced
 
 
 class SkillingNode(Model):
@@ -35,6 +35,10 @@ class SkillingNode(Model):
     class Meta:
         match_on = "id"
         hide = ("id",)
+
+    def works_in(self, area: str) -> bool:
+        """Whether a character in ``area`` (`Map.area`) works this node."""
+        return area in (spaced(one).strip() for one in self.areas)
 
     def render(self) -> str:
         return f"{self.skill} {self.name}"

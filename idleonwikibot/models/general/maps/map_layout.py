@@ -68,6 +68,11 @@ class MapPlacedActor(Model):
     #: player, who is not on the map.
     beside_from_code: list[float] = []
 
+
+    @staticmethod
+    def instance_of(actor: MapPlacedActor) -> int:
+        """``actor``'s instance number: what the actors are ordered by."""
+        return actor.instance
     def render(self) -> str:
         drawn = self.animations[0] if self.animations else "no picture named"
         where = self.moved_to_from_code or [self.x, self.y]
@@ -211,6 +216,12 @@ class MapLayout(Model):
     class Meta:
         match_on = "id"
         hide = ("backdrop_from_code", "created_from_code", "ground_from_code", "id")
+
+    def picture_places(self) -> dict[str, int]:
+        """Each picture a placed actor shows first, at the place of the last actor showing it among the
+        actors in the order of their instance numbers."""
+        actors = sorted(self.actors.values(), key=MapPlacedActor.instance_of)
+        return {actor.animations[0]: at for at, actor in enumerate(actors) if actor.animations}
 
     def render(self) -> str:
         return f"{self.name}: {len(self.actors)} actors on {self.ground_from_code or 'no ground'}"
