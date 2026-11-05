@@ -1,0 +1,16 @@
+import re,sys,html,difflib
+def rows(path):
+    s=open(path,encoding='utf-8').read()
+    out=[]
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>',s,re.S):
+        cells=re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>',tr,re.S)
+        def txt(c):
+            links=re.findall(r'<a [^>]*href="([^"]*)"',c)
+            imgs=re.findall(r'<img [^>]*alt="([^"]*)"',c)
+            t=html.unescape(re.sub(r'<[^>]+>','',c)).strip()
+            t=re.sub(r'\s+',' ',t)
+            return t+(' {img:'+imgs[0]+'}' if imgs else '')+(' ->'+links[-1].split('/')[-1] if links else '')
+        out.append(' | '.join(txt(c) for c in cells))
+    return out
+a=rows(sys.argv[1]); b=rows(sys.argv[2])
+for l in difflib.unified_diff(a,b,lineterm='',n=0): print(l)

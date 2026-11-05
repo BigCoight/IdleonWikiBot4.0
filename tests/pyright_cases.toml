@@ -1292,10 +1292,6 @@
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
-["idleonwikibot/core/wiki/row.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownVariableType" = 3
-
 ["idleonwikibot/core/wiki/row_patterns.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownVariableType" = 3
@@ -1605,9 +1601,6 @@
 "reportDeprecated" = 1
 "reportUnknownArgumentType" = 4
 "reportUnknownVariableType" = 2
-
-["idleonwikibot/repos/_core/registry.py"]
-"reportUnknownArgumentType" = 1
 
 ["idleonwikibot/repos/_core/repository_facts.py"]
 "reportUnusedClass" = 1
@@ -2997,9 +2990,6 @@
 
 ["tests/test_wiki_world6_subjects.py"]
 "reportPrivateUsage" = 4
-
-["tests/test_wiki_worlds.py"]
-"reportPrivateUsage" = 2
 
 ["tests/test_wiki_written_source.py"]
 "reportMissingParameterType" = 1

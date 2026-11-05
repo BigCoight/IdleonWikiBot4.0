@@ -3108,6 +3108,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Hat Rack",
+  "revid": 107511,
+  "summary": "New page: the Hat Rack, its hats and its multiplier, from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Help:Bot Data/Modules",
   "revid": 103330,
   "summary": "How to change how a table looks",
@@ -3273,6 +3279,18 @@
   "title": "Module:CapeVine/data.json",
   "revid": 107428,
   "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CapeVine/sandbox",
+  "revid": 107625,
+  "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CapeVine/sandbox/data.json",
+  "revid": 107623,
+  "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
   "how": "created by the bot"
  },
  {
@@ -4908,6 +4926,30 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:HatRack",
+  "revid": 107509,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HatRack/data.json",
+  "revid": 107506,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HatRack/sandbox",
+  "revid": 107624,
+  "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HatRack/sandbox/data.json",
+  "revid": 107622,
+  "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:History",
   "revid": 105724,
   "summary": "History: draws a page's changes over every build from the bot's history data",
@@ -6475,14 +6517,20 @@
  },
  {
   "title": "Module:Worlds/sandbox",
-  "revid": 104288,
-  "summary": "Sandbox: draft module and data for review",
+  "revid": 107514,
+  "summary": "Sandbox: Module:Worlds drawing every station from the data",
   "how": "created by the bot"
  },
  {
   "title": "Module:Worlds/sandbox/data.json",
-  "revid": 104289,
-  "summary": "Sandbox: draft module and data for review",
+  "revid": 107532,
+  "summary": "Sandbox data for the Worlds stations draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/sandbox/names.json",
+  "revid": 107535,
+  "summary": "Sandbox: the wiki's own names, links and pictures for Worlds rows",
   "how": "created by the bot"
  },
  {
@@ -7452,6 +7500,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Hat Rack",
+  "revid": 107510,
+  "summary": "Sandbox draft: Hat Rack",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Help Game Tables",
   "revid": 103262,
   "summary": "Sandbox draft: subject modules laying out their own tables",
@@ -7797,6 +7851,42 @@
   "title": "User:BigCoight/sandbox/Menagerie Ranks",
   "revid": 105404,
   "summary": "Menagerie rank box: the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:CapeVine",
+  "revid": 107615,
+  "summary": "Sandbox draft: Module:CapeVine",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:CapeVine/data.json",
+  "revid": 107616,
+  "summary": "Sandbox draft: Module:CapeVine/data.json",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:GameTable",
+  "revid": 107612,
+  "summary": "Sandbox draft: Module:GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:HatRack",
+  "revid": 107613,
+  "summary": "Sandbox draft: Module:HatRack",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:HatRack/data.json",
+  "revid": 107614,
+  "summary": "Sandbox draft: Module:HatRack/data.json",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:Worlds/sandbox",
+  "revid": 107512,
+  "summary": "Sandbox draft: Module:Worlds/sandbox",
   "how": "created by the bot"
  },
  {
@@ -8380,6 +8470,18 @@
   "revid": 100404,
   "summary": "W24 draft for review: per-level fills (sandbox; no live page changes)",
   "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Worlds",
+  "revid": 107513,
+  "summary": "Sandbox draft: Worlds",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Worlds Changes",
+  "revid": 107531,
+  "summary": "Sandbox draft: Worlds Changes",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/ZenithMarket",

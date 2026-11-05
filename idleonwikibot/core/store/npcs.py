@@ -51,6 +51,7 @@ from idleonwikibot.core.sprites.transparent_gif import save_transparent_gif
 from idleonwikibot.core.store.archived_version import SPRITES, ArchivedVersion
 from idleonwikibot.core.store.frame_replay import bob_offsets, bobbed, shown, squashed
 from idleonwikibot.core.store.images import Pictures, picture_source
+from idleonwikibot.facts._core.registry import fact_named
 from idleonwikibot.facts.npcs.frame_rules import FRAME_RULES
 from idleonwikibot.models.npcs.frame_rules import FrameRules
 
@@ -106,9 +107,9 @@ class NpcExport:
         )
 
 
-#: The actor types the world's scenery is drawn as (a forge, a chest, a shop, the reef's fish),
+#: The actor types the world's scenery is drawn as (a forge, a chest, a shop, the reef's fish, a map's portal),
 #: each cut like the NPCs into ``Scenery/Sprites/<actor type>/``.
-SCENERY_ACTORS = ("Scenery", "Scenery2", "Scenery3")
+SCENERY_ACTORS = ("Scenery", "Scenery2", "Scenery3", "Portal")
 
 #: The folder the scenery animations go in.
 SCENERY_CATEGORY = "Scenery"
@@ -217,7 +218,7 @@ def export_version_actor(
 
 def frame_rules(source: bytes) -> tuple[FrameRules | None, str]:
     """The build's frame rules, or None and why the code refused them."""
-    records, refused = read_facts(parse(source), source, (FRAME_RULES,))
+    records, refused = read_facts(parse(source), source, (fact_named(FRAME_RULES.name),))
     if FRAME_RULES.name not in records:
         return None, refused.get(FRAME_RULES.name, "not read")
     return FRAME_RULES.validate(records[FRAME_RULES.name]), ""

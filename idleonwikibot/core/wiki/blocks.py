@@ -16,15 +16,17 @@ from __future__ import annotations
 from collections.abc import Sequence
 from dataclasses import KW_ONLY, dataclass
 from operator import attrgetter
+from typing import Never
 
 from pydantic import BaseModel
 from pydantic.alias_generators import to_camel
 
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki.row import Shown, published
+from idleonwikibot.core.wiki.row import Shown, published, shown_row
 from idleonwikibot.core.wiki.sampled import Sample, Sampled, Series
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import published_value
+from idleonwikibot.core.wiki.table import RowOf
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.repos._core.base import AnyRepository
@@ -78,7 +80,7 @@ class Values:
         rows: The repository (or `Sampled`) the block holds.
         key: Rows keyed by this field; ``group``: gathered in lists by this field; neither, a list.
         under: The dotted path the block sits at; the attribute's name, camel-cased, by default.
-        row: A row model adding a display column (`Shown`).
+        row: A row model adding a display column (`Shown`), typed by the block's rows.
         where: Only the rows whose field of this name holds (``made``).
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
     """
@@ -88,12 +90,12 @@ class Values:
     key: str | None = None
     group: str | None = None
     under: str | None = None
-    row: type[Shown] | None = None
+    row: RowOf[Never] | None = None
     where: str | None = None
     order: str | tuple[str, ...] | None = None
 
     def published(self, source: Source) -> Json:
-        rows = [_page_row(one, self.row, source) for one in rows_from(source, self.rows, self.where, self.order)]
+        rows = [_page_row(one, shown_row(self.row), source) for one in rows_from(source, self.rows, self.where, self.order)]
         if self.key is not None:
             return _keyed(rows, self.key)
         if self.group is not None:

@@ -53,6 +53,11 @@ class BossFight(Model):
     class Meta:
         hide = ("damage_row",)
 
+    @staticmethod
+    def boss_of(fight: BossFight) -> int:
+        """``fight``'s boss index: the order the fights' entries stand in ``BossDetails``."""
+        return fight.boss
+
 
 class EmperorHit(Model):
     """A hit that takes ``PlayerHPmax / max_hp_divisor``, at most ``cap``, and

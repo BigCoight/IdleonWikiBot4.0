@@ -135,6 +135,13 @@ text = "+{#a} {bonuses[].bonus}"
 tiers = "bonuses[].lvl1,bonuses[].lvl2,bonuses[].lvl3"
 
 [[system]]
+repository = "HatRackHatRepo"
+page = "Hat Rack"
+name = "{displayName} (Hat Rack)"
+text = "+{#a}{bonuses[].words}"
+fixed = "bonuses[].value"
+
+[[system]]
 repository = "CapeVineCapeRepo"
 page = "Cape Vine"
 name = "{displayName} (Cape Vine)"

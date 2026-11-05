@@ -4088,10 +4088,6 @@
 "explicit-any" = 6
 "misc" = 111
 
-["idleonwikibot/subjects/general/maps/worlds.py"]
-"explicit-any" = 13
-"misc" = 139
-
 ["idleonwikibot/subjects/general/random_events/random_events.py"]
 "explicit-any" = 3
 "misc" = 11
@@ -5692,10 +5688,6 @@
 
 ["tests/test_wiki_world_maps.py"]
 "misc" = 6
-
-["tests/test_wiki_worlds.py"]
-"explicit-any" = 6
-"misc" = 52
 
 ["tests/test_wiki_written_source.py"]
 "misc" = 46

@@ -165,7 +165,9 @@
 		} );
 		table.gtSwapToggle = toggle;
 		var caption = table.querySelector( 'caption' );
-		var section = table.closest( '.mw-collapsible' );
+		// Only the list's own fold: its section box, or the table itself. A box the page wraps
+		// around several lists is not theirs.
+		var section = table.closest( '.gt-section' ) || ( table.classList.contains( 'mw-collapsible' ) ? table : null );
 		var collapse = ( caption && caption.querySelector( '.mw-collapsible-toggle' ) ) ||
 			( section && section.querySelector( '.mw-collapsible-toggle' ) );
 		if ( collapse ) {

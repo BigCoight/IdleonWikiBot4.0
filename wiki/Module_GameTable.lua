@@ -1270,20 +1270,28 @@ end
 
 --- The picker: a card per section (picture, name, count line), each a link to
 --- its section.
----   groups  { { id, name, image, count }, ... }
----   size    the pictures' height in px (default 48)
+---   groups   { { id, name, image, count }, ... }
+---   size     the pictures' height in px (default 48)
+---   banners  each card its picture alone, as wide as the picker allows, one
+---            under another (a world's banner); the name is the link's text
+---            for a reader that shows no picture
 function p.picker(spec)
     local cards = {}
     for at, group in ipairs(spec.groups) do
         local id = sectionId(group, spec.id, at)
         local name = group.name or id
-        cards[#cards + 1] = '<div class="gt-pick">' ..
-            (group.image and group.image ~= '' and ('<div class="gt-pick-icon">[[File:' .. group.image .. '|x' ..
-                (spec.size or 48) .. 'px|link=#' .. id .. '|' .. name .. ']]</div>') or '') ..
-            '<div class="gt-pick-text">[[#' .. id .. '|' .. name .. ']]' ..
-            (group.count and group.count ~= '' and ('<small>' .. group.count .. '</small>') or '') .. '</div></div>'
+        if spec.banners and group.image and group.image ~= '' then
+            cards[#cards + 1] = '<div class="gt-pick gt-pick-banner">[[File:' .. group.image .. '|link=#' .. id ..
+                '|' .. name .. ']]</div>'
+        else
+            cards[#cards + 1] = '<div class="gt-pick">' ..
+                (group.image and group.image ~= '' and ('<div class="gt-pick-icon">[[File:' .. group.image .. '|x' ..
+                    (spec.size or 48) .. 'px|link=#' .. id .. '|' .. name .. ']]</div>') or '') ..
+                '<div class="gt-pick-text">[[#' .. id .. '|' .. name .. ']]' ..
+                (group.count and group.count ~= '' and ('<small>' .. group.count .. '</small>') or '') .. '</div></div>'
+        end
     end
-    return '<div class="gt-picker">' .. table.concat(cards) .. '</div>'
+    return '<div class="gt-picker' .. (spec.banners and ' gt-picker-banners' or '') .. '">' .. table.concat(cards) .. '</div>'
 end
 
 --- Groups of rows as a picker and one collapsible section each.

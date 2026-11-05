@@ -141,6 +141,9 @@
  "test_harness": [
   "1.23"
  ],
+ "test_hat_rack": [
+  "1.25"
+ ],
  "test_item_bonus_text": [
   "1.22"
  ],
@@ -167,6 +170,9 @@
  ],
  "test_map_exits": [
   "1.22"
+ ],
+ "test_map_station": [
+  "1.25"
  ],
  "test_masterclass_drops": [
   "1.22"
@@ -443,6 +449,9 @@
  "test_wiki_world7_subjects": [
   "1.22",
   "1.23"
+ ],
+ "test_wiki_world_stations": [
+  "1.25"
  ],
  "test_wiki_worlds": [
   "1.22"

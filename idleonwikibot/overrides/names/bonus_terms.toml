@@ -158,6 +158,18 @@ evidence = "A keychain's definition holds no misc text of its own (UQ1txt \"0\")
 [[source]]
 call = "EtcBonuses"
 key = 0
+repository = "HatRackHatRepo"
+match = "bonuses[].bonus"
+text = "#match"
+via_repository = "EtcBonusRepo"
+via_match = "id"
+via_value = "bonus"
+normalise = "misc"
+evidence = "calcEtcBonuses adds DNSM.PremHatBonTOT into TotalStatsETCmap once Gallery(\"PremHatBonusesSystemON\") is on; Gallery(\"InitializePremHatBonuses\") fills it from each deposited item's UQ1txt/UQ2txt and UQ1val/UQ2val, times Gallery(\"HatrackBonusMulti\")."
+
+[[source]]
+call = "EtcBonuses"
+key = 0
 repository = "CapeVineCapeRepo"
 match = "bonuses[].bonus"
 text = "#match"
@@ -165,7 +177,7 @@ via_repository = "EtcBonusRepo"
 via_match = "id"
 via_value = "bonus"
 normalise = "misc"
-evidence = "TotalStats(\"calcEtcBonuses\") adds every key of DNSM.CapeVineBonTOT into TotalStatsETCmap; Gallery(\"InitializeCapeBonuses\") keys it by each deposited cape's UQ1txt/UQ2txt, its UQ value times CapevineBonusMulti."
+evidence = "calcEtcBonuses adds DNSM.CapeVineBonTOT into TotalStatsETCmap once Gallery(\"CapevineBonusesSystemON\") is on; Gallery(\"InitializeCapeBonuses\") fills it from each deposited item's UQ1txt/UQ2txt and UQ1val/UQ2val, times Gallery(\"CapevineBonusMulti\")."
 
 [[source]]
 call = "CardBonusREAL"

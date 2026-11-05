@@ -246,6 +246,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Count` (`facts.shapes.run`): The inputs ``0`` to ``n - 1``, ``n`` the whole number a branch returns
 - class `Outcome` (`facts.shapes.run`): One run: the inputs it was given, in order, and the value it gave
 - class `Run` (`facts.shapes.run`): Code run once per combination of its inputs, as one record
+- `methods` (`facts.shapes.scene_clicks`): A behaviour's methods by name: each ``pair`` of its prototype whose value is a function
+- class `Clicks` (`facts.shapes.scene_clicks`): ``{"regions", "actors"}`` as the module says
 - `scene_nodes` (`facts.shapes.scenes`): Each scene behaviour's body, by its scene id
 - `acts_in_order` (`facts.shapes.scenes`): Every call and assignment under ``node``, in the order :func:`~idleonwikibot.core.extract.nodes.walk` meets them (an enclosing one first), found by a query and kept for the pass
 - `property_of` (`facts.shapes.scenes`): The property a member expression names, or ``""``

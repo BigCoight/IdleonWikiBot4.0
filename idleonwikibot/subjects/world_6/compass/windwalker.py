@@ -28,8 +28,10 @@ the declared tables.
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
@@ -152,7 +154,7 @@ class WindWalker(Subject):
 
     notes = "Data:Wind Walker Notes"
 
-    abominations = Table(
+    abominations = Table[Mapping[str, Json]](
         "abomination_rows",
         key="name",
         files={"weakness_file": "Weakness {weakness}.png", "dust_file": lambda row: f"{row['dust']}.png" if row["dust"] else None},

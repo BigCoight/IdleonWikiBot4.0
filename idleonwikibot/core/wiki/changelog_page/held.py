@@ -8,7 +8,7 @@ from collections.abc import Callable, Iterable, Mapping
 from idleonwikibot.core.export.parts import UNBUILT
 from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay
-from idleonwikibot.repos._core.combined import combined_repositories
+from idleonwikibot.repos._core.combined import holding_repositories
 
 #: A problem that means the repository's rows are not the game's: a code fact
 #: the extract stage could not read, a rule reading a value nothing binds, or
@@ -56,7 +56,7 @@ def held(
         new_rows: The same on the newer.
         old_lacks: Whether the older build's code holds none of a fact's anchors, by fact name.
     """
-    joined = {repo.__name__: [one.__name__ for one in repo.sources()] for repo in combined_repositories()}
+    joined = {repo.__name__: [one.__name__ for one in repo.sources()] for repo in holding_repositories()}
     found: dict[str, str] = {}
     for name in sorted(set(names) & gameplay()):
         if not new_rows.get(name):

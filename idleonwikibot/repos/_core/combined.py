@@ -59,6 +59,9 @@ from idleonwikibot.models._core.field_reads import (
 )
 from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.loader import Loader
+
+if typing.TYPE_CHECKING:
+    from idleonwikibot.repos._core.stacked import AnyStacked
 from idleonwikibot.repos._core.version import Version
 
 
@@ -366,5 +369,13 @@ def combined_repositories() -> tuple[type[AnyCombined], ...]:
 
 
 def source_names() -> frozenset[str]:
-    """The class names of every repository a combined repository joins: sources, which the changelog files no page for."""
-    return frozenset(source.__name__ for repo in combined_repositories() for source in repo.sources())
+    """The class names of every repository a combined repository joins or a stacked one stacks: sources, which
+    the changelog files no page for."""
+    return frozenset(source.__name__ for repo in holding_repositories() for source in repo.sources())
+
+
+def holding_repositories() -> tuple[type[AnyCombined] | type[AnyStacked], ...]:
+    """Every combined and stacked repository: those whose rows hold their sources' rows."""
+    from idleonwikibot.repos._core.stacked import stacked_repositories
+
+    return (*combined_repositories(), *stacked_repositories())

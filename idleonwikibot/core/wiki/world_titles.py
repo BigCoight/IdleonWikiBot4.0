@@ -21,3 +21,10 @@ def world_title(number: int) -> str:
     """The title the wiki files world ``number``'s pages and pictures under, counted from 1."""
     titled = {int(one["number"]): str(one["title"]) for one in load("world_titles").get("world", [])}
     return titled.get(number, world_name(number))
+
+
+def world_section(name: str) -> str:
+    """The heading the Worlds page gives the world named ``name``: ``World <number> - <name>``; the name alone
+    for one ``places.toml`` does not name."""
+    names = world_names()
+    return f"World {names.index(name) + 1} - {name}" if name in names else name

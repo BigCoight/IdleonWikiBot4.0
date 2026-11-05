@@ -781,6 +781,21 @@ table.gt-ncards.gt-as-cards > tbody > tr.gt-headrow > th {
 .gt-pick-text a {
 	font-weight: bold;
 }
+/* A picker of banners (banners = true): each card its picture alone, as wide as
+   the picker, one under another; a banner shrinks with the page and is never
+   drawn wider than it is. */
+.gt-picker.gt-picker-banners {
+	grid-template-columns: minmax(0, 1200px);
+}
+.gt-pick.gt-pick-banner {
+	padding: 0;
+	overflow: hidden;
+}
+.gt-pick-banner img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
 .gt-pick-text small,
 .gt-section-head small {
 	font-weight: normal;
@@ -873,6 +888,9 @@ table.gt-ncards.gt-as-cards > tbody > tr.gt-headrow > th {
 	}
 	.gt-picker {
 		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	}
+	.gt-picker.gt-picker-banners {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	/* stack (p.sections): each row's first cell across the section, the
 	   rest side by side under it. */
@@ -1564,3 +1582,24 @@ table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title > div:firs
 .gt-chip-4 { background-color: rgba(70, 170, 80, 0.35); }
 .gt-chip-5 { background-color: rgba(220, 80, 140, 0.35); }
 .gt-chip-6 { background-color: rgba(60, 110, 220, 0.35); }
+
+/* A heading row that folds the rows under it (tr.gt-fold): Gadget-GameTableFolds marks the
+   table gt-folds when it runs, so a page without the gadget draws no arrow it cannot use. */
+.gt-folds tr.gt-fold > td {
+	cursor: pointer;
+}
+
+.gt-folds tr.gt-fold > td::after {
+	content: ' \25BE';
+	font-size: 75%;
+	opacity: 0.7;
+}
+
+.gt-folds tr.gt-fold.gt-folded > td::after {
+	content: ' \25B8';
+}
+
+/* Important: opening a MediaWiki fold (a History build) writes an inline display on each of its rows. */
+.gt-folds tr.gt-hidden {
+	display: none !important;
+}

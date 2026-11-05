@@ -32,6 +32,7 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.store import generated_files
+from idleonwikibot.core.wiki.files import scenery_animations
 from idleonwikibot.core.wiki.row_patterns import blanks, cased, filled
 from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
@@ -54,6 +55,7 @@ NAME_FIELDS = ("name", "displayName")
 
 #: Where a bare sprite name lives in the game's assets.
 SPRITES = "assets/data/"
+
 
 
 class MissingIndex(FileNotFoundError):
@@ -128,14 +130,18 @@ def rules() -> dict[str, Rule]:
 
 
 def game_hashes(images: Path) -> dict[str, str]:
-    """Each internal asset path the images export wrote, to its file's SHA-1.
+    """Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``),
+    to its file's SHA-1.
 
     Raises:
         FileNotFoundError: If the export has no ``_index.json``.
     """
     index = json.loads((images / "_index.json").read_text(encoding="utf-8"))
-    return {asset: hashlib.sha1((images / written).read_bytes()).hexdigest()
-            for asset, written in index["written"].items() if (images / written).is_file()}
+    found = {asset: hashlib.sha1((images / written).read_bytes()).hexdigest()
+             for asset, written in index["written"].items() if (images / written).is_file()}
+    for asset, written in scenery_animations(images).items():
+        found.setdefault(asset, hashlib.sha1((images / written).read_bytes()).hexdigest())
+    return found
 
 
 @dataclass

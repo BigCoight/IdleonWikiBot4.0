@@ -6,7 +6,11 @@ Built for the build being sent, never exported; a View's row sits with it.
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world_4.cape_vine.cape_vine_multiplier_rule import (
+    CAPE_VINE_MULTIPLIER,
+)
 from idleonwikibot.models._core.last_only import LastOnlyStats
+from idleonwikibot.models._core.rule_price import RuleFormula
 from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_4.cape_vine.cape_vine_rules import CapeVineRules
 from idleonwikibot.repos._core.places import Place
@@ -25,6 +29,8 @@ class CapeVinePageRules(LastOnlyStats):
     companion_name: str
     companion_bonus: Numeric
     companion_levelled: Numeric
+    #: The multiplier on a cape in the first slot, a golden one once any golden vine is owned.
+    multiplier: RuleFormula
 
 
 class CapeVineRulesView(View[CapeVinePageRules]):
@@ -51,4 +57,5 @@ class CapeVineRulesView(View[CapeVinePageRules]):
             self.add(self.vine.key, CapeVinePageRules(
                 vine=one, unlock_map_name=str(maps[one.unlock_map].name), companion_name=str(pet.display_name),
                 companion_bonus=pet.bonus, companion_levelled=pet.bonus2,
+                multiplier=RuleFormula(fact=CAPE_VINE_MULTIPLIER.name, rule="CapevineBonusMulti", arguments=[0]),
                 last_only=[] if one.stats_add_up else one.stats))

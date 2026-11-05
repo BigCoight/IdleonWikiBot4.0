@@ -6,14 +6,10 @@ import pytest
 
 from idleonwikibot.core.logic.rule_environment import Build, Environment
 from idleonwikibot.core.logic.run_rule import RuleRefused
-from idleonwikibot.core.wiki.cost_formula import at
+from idleonwikibot.core.wiki.cost_formula import at, folded
 from idleonwikibot.core.wiki.fact_missing import FactMissing
-from idleonwikibot.core.wiki.rule_notation import (
-    TermSource,
-    named_formula,
-    worded,
-    worded_inputs,
-)
+from idleonwikibot.core.wiki.rule_notation import TermSource, worded, worded_inputs
+from idleonwikibot.core.wiki.rule_pricing import named_formula
 from idleonwikibot.facts._core.rules import GameRule, RuleReads
 
 RULE = GameRule(
@@ -35,6 +31,37 @@ def test_inputs_are_named_and_the_server_value_is_written_in() -> None:
     formula = named_formula(RULE, [1], _built({"Multi": 2.5}))
     assert formula == "max(1, (1 + CardBonus65 / 100) * 2.5 * NONdummies42)"
     assert at(formula, 0, {"CardBonus65": 20, "NONdummies42": 3}) == pytest.approx(9)
+
+
+def test_a_level_input_is_checked_as_the_level() -> None:
+    rule = GameRule(
+        name="Test.Rack", inputs=(), statements=(),
+        expression='1 + (a.engine.getGameAttribute("Spelunk")[46].length + m._customBlock_Companions(31)) / 100',
+        page_inputs={"L": "Spelunk[46].length", "pet": "Companions(31)"},
+    )
+    formula = named_formula(rule, [], _built({}))
+    assert formula == "1 + (L + pet) / 100"
+    assert at(formula, 5, {"pet": 15}) == pytest.approx(1.2)
+
+
+def test_a_choice_its_test_decides_folds_to_the_branch_it_takes() -> None:
+    assert folded("ifless(0, 1, 1 + L / 100, 0.25 * (1 + L / 100))") == "1 + L / 100"
+    assert folded("ifless(0, 0, 1 + L / 100, 0.25 * (1 + L / 100))") == "0.25 * (1 + L / 100)"
+    assert folded("ifequal(2, 2, L, 0)") == "L"
+    assert folded("ifless(L, 1, 2, 3)") == "ifless(L, 1, 2, 3)"
+
+
+def test_a_bound_input_is_its_number_and_the_choice_it_decides_is_taken() -> None:
+    rule = GameRule(
+        name="Test.Vine", inputs=(), statements=(),
+        expression='0 < m._customBlock_Stuff2("Gold",0,0) ? 1 + a.engine.getGameAttribute("Spelunk")[54].length / 100'
+                   ' : 0.25 * (1 + a.engine.getGameAttribute("Spelunk")[54].length / 100)',
+        page_inputs={"L": "Spelunk[54].length", "gold": 'Stuff2("Gold",0,0)'},
+    )
+    assert named_formula(rule, [], _built({}), {"gold": 1}) == "1 + L / 100"
+    assert named_formula(rule, [], _built({}), {"gold": 0}) == "0.25 * (1 + L / 100)"
+    with pytest.raises(RuleRefused, match="no page input silver"):
+        named_formula(rule, [], _built({}), {"silver": 1})
 
 
 def test_a_server_value_the_build_lacks_refuses() -> None:

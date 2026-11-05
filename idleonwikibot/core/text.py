@@ -38,3 +38,8 @@ def mention(texts: Sequence[str], name: str) -> tuple[int, str] | None:
             start = words.index(first)
             return at, " ".join(words[start:start + count])
     return None
+
+
+def words(name: str) -> str:
+    """``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``, ``Research_Desk`` ``Research Desk``)."""
+    return " ".join(re.split(r"_+|\s+|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", name)).strip()

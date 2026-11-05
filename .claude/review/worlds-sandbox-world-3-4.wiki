@@ -1,0 +1,120 @@
+==World 3 - Frostbite Tundra==
+{{#invoke:AreaMapDisplay|map|World=3}}
+{{AreaSection|Area=Trappers Folley}}
+{{#invoke:Worlds/sandbox|area|Area=Trappers Folley}}
+|}
+{{AreaSection|Area=Frostbite Towndra}}
+{{#invoke:Worlds/sandbox|area|Area=Frostbite Towndra}}
+|}
+{{AreaSection|Area=Inside the Igloo}}
+{{#invoke:Worlds/sandbox|area|Area=Inside the Igloo}}
+|}
+{{AreaSection|Area=Steep Sheep Ledge}}
+{{#invoke:Worlds/sandbox|area|Area=Steep Sheep Ledge}}
+|}
+{{AreaSection|Area=Snowfield Outskirts}}
+{{#invoke:Worlds/sandbox|area|Area=Snowfield Outskirts}}
+|}
+{{AreaSection|Area=The Stache Split}}
+{{#invoke:Worlds/sandbox|area|Area=The Stache Split}}
+|}
+{{AreaSection|Area=Refrigeration Station}}
+{{#invoke:Worlds/sandbox|area|Area=Refrigeration Station}}
+|}
+{{AreaSection|Area=Mamooooth Mountain}}
+{{#invoke:Worlds/sandbox|area|Area=Mamooooth Mountain}}
+|}
+{{AreaSection|Area=Rollin' Tundra}}
+{{#invoke:Worlds/sandbox|area|Area=Rollin' Tundra}}
+|}
+{{AreaSection|Area=Signature Slopes}}
+{{#invoke:Worlds/sandbox|area|Area=Signature Slopes}}
+|}
+{{AreaSection|Area=Thermonuclear Climb}}
+{{#invoke:Worlds/sandbox|area|Area=Thermonuclear Climb}}
+|}
+{{AreaSection|Area=Waterlogged Entrance}}
+{{#invoke:Worlds/sandbox|area|Area=Waterlogged Entrance}}
+|}
+{{AreaSection|Area=Cryo Catacombs}}
+{{#invoke:Worlds/sandbox|area|Area=Cryo Catacombs}}
+|}
+{{AreaSection|Area=Overpass of Sound}}
+{{#invoke:Worlds/sandbox|area|Area=Overpass of Sound}}
+|}
+{{AreaSection|Area=Crystal Basecamp}}
+{{#invoke:Worlds/sandbox|area|Area=Crystal Basecamp}}
+|}
+{{AreaSection|Area=Chizoar's Cavern}}
+{{#invoke:Worlds/sandbox|area|Area=Chizoar's Cavern}}
+|}
+{{AreaSection|Area=Wam Wonderland}}
+{{#invoke:Worlds/sandbox|area|Area=Wam Wonderland}}
+|}
+{{AreaSection|Area=Hell Hath Frozen Over}}
+{{#invoke:Worlds/sandbox|area|Area=Hell Hath Frozen Over}}
+|}
+{{AreaSection|Area=Equinox Valley}}
+{{#invoke:Worlds/sandbox|area|Area=Equinox Valley}}
+|}
+
+</div></div>
+{{Worldheader|world=HN|collapsed=y}}
+==World 4 - Hyperion Nebula==
+{{#invoke:AreaMapDisplay|map|World=4}}
+{{AreaSection|Area=Outer World Town}}
+{{#invoke:Worlds/sandbox|area|Area=Outer World Town}}
+|}
+<span id="TutorialA" style="display: none;"></span>
+{{AreaSection|Area=Spaceway Raceway}}
+{{#invoke:Worlds/sandbox|area|Area=Spaceway Raceway}}
+|}
+{{AreaSection|Area=TV Outpost}}
+{{#invoke:Worlds/sandbox|area|Area=TV Outpost}}
+|}
+{{AreaSection|Area=Donut Drive-In}}
+{{#invoke:Worlds/sandbox|area|Area=Donut Drive-In}}
+|}
+{{AreaSection|Area=Outskirts of Fallstar Isle}}
+{{#invoke:Worlds/sandbox|area|Area=Outskirts of Fallstar Isle}}
+|}
+{{AreaSection|Area=Mountainous Deugh}}
+{{#invoke:Worlds/sandbox|area|Area=Mountainous Deugh}}
+|}
+{{AreaSection|Area=Wurm Highway}}
+{{#invoke:Worlds/sandbox|area|Area=Wurm Highway}}
+|}
+{{AreaSection|Area=Jelly Cube Bridge}}
+{{#invoke:Worlds/sandbox|area|Area=Jelly Cube Bridge}}
+|}
+{{AreaSection|Area=Cocoa Tunnel}}
+{{#invoke:Worlds/sandbox|area|Area=Cocoa Tunnel}}
+|}
+{{AreaSection|Area=Standstill Plains}}
+{{#invoke:Worlds/sandbox|area|Area=Standstill Plains}}
+|}
+{{AreaSection|Area=Shelled Shores}}
+{{#invoke:Worlds/sandbox|area|Area=Shelled Shores}}
+|}
+{{AreaSection|Area=The Untraveled Octopath}}
+{{#invoke:Worlds/sandbox|area|Area=The Untraveled Octopath}}
+|}
+{{AreaSection|Area=Flamboyant Bayou}}
+{{#invoke:Worlds/sandbox|area|Area=Flamboyant Bayou}}
+|}
+{{AreaSection|Area=Enclave of Eyes}}
+{{#invoke:Worlds/sandbox|area|Area=Enclave of Eyes}}
+|}
+{{AreaSection|Area=Enclave a la Troll}}
+{{#invoke:Worlds/sandbox|area|Area=Enclave a la Troll}}
+|}
+{{AreaSection|Area=The Rift}}
+{{#invoke:Worlds/sandbox|area|Area=The Rift}}
+{{Worldtable/row|[[File:Rift Ripper.gif]]|[[Rift Ripper]]|NPC}}
+|}
+
+</div></div>
+{{Worldheader|world=SP|collapsed=y}}
+
+== Problems ==
+{{#invoke:Worlds/sandbox|problems}}

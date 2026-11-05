@@ -1,0 +1,14 @@
+The '''Hat Rack''' holds premium hats in [[World 3]]. Its bonuses turn on once the portal out of {{Area|{{#invoke:HatRack|value|unlockMapName}}}} is opened. It takes {{#invoke:HatRack|count}} hats, and every hat found that is not in the inventory is deposited on its own when the rack is opened.
+
+Each hat deposited gives its stats and bonuses times the rack's multiplier: '''1 + (hats deposited + the bonuses below) / {{#invoke:HatRack|value|rack.per}}'''.
+* [[Pets|{{#invoke:HatRack|value|companionName}}]], a companion, adds {{#invoke:HatRack|value|companionBonus}}, or {{#invoke:HatRack|value|companionLevelled}} once levelled.
+* [[Event Shop|{{#invoke:HatRack|value|eventUpgradeName}}]] adds {{#invoke:HatRack|value|rack.eventTimes}}.
+* Beating {{#invoke:HatRack|value|opponentName}} in [[Minehead]] adds {{#invoke:HatRack|value|opponentBonus}}.
+* [[Sushi Station|{{#invoke:HatRack|value|sushiName}}]] adds {{#invoke:HatRack|value|sushiBonus}} once unlocked.
+
+== Hats ==
+Tick what your account has, and type the hats deposited over the table: each cell then shows its value at your multiplier.
+
+{{GameCalculator|id=hrCompanion|type=checkbox|value={{#invoke:HatRack|value|companionBonus}}}} {{#invoke:HatRack|value|companionName}} &nbsp; {{GameCalculator|id=hrCompanionLevelled|type=checkbox|value={{#invoke:HatRack|value|companionLevelled}}}} {{#invoke:HatRack|value|companionName}} levelled &nbsp; {{GameCalculator|id=hrEvent|type=checkbox|value={{#invoke:HatRack|value|rack.eventTimes}}}} {{#invoke:HatRack|value|eventUpgradeName}} &nbsp; {{GameCalculator|id=hrOpponent|type=checkbox|value={{#invoke:HatRack|value|opponentBonus}}}} {{#invoke:HatRack|value|opponentName}} &nbsp; {{GameCalculator|id=hrSushi|type=checkbox|value={{#invoke:HatRack|value|sushiBonus}}}} {{#invoke:HatRack|value|sushiName}}
+
+{{#invoke:HatRack|hats}}
