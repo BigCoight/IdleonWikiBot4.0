@@ -194,11 +194,6 @@
 "hand code" = 71
 "string rows" = 1
 
-["subjects/general/maps/worlds.py"]
-"cast" = 10
-"hand code" = 81
-"string rows" = 1
-
 ["subjects/general/random_events/random_events.py"]
 "cast" = 2
 "hand code" = 8

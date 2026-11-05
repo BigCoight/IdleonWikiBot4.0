@@ -15,14 +15,15 @@ from idleonwikibot.repos.general.maps.area_features.area_npc_repo import AreaNpc
 from idleonwikibot.repos.general.maps.area_features.area_portal_repo import AreaPortalRepo
 from idleonwikibot.repos.general.maps.area_features.area_spawn_repo import AreaSpawnRepo
 from idleonwikibot.repos.general.maps.area_features.area_vendor_repo import AreaVendorRepo
+from idleonwikibot.repos.general.maps.area_features.named_area_repo import NamedAreaRepo
 
 
 class AreaFeatureRepo(Stacked[AreaFeature]):
-    """Each area's things, by its map, in this order: its enemy, its NPCs, its skilling nodes, its
+    """Each area's things, by its map, in this order: the area itself, its enemy, its NPCs, its skilling nodes, its
     world boss, the monsters its code spawns, its critters, its vendor, its portals."""
 
     place = Place("Maps")
 
-    parts = (AreaEnemyRepo, AreaNpcRepo, AreaNodeRepo, AreaBossRepo, AreaSpawnRepo, AreaCritterRepo,
+    parts = (NamedAreaRepo, AreaEnemyRepo, AreaNpcRepo, AreaNodeRepo, AreaBossRepo, AreaSpawnRepo, AreaCritterRepo,
              AreaVendorRepo, AreaPortalRepo)
     order = ("map",)

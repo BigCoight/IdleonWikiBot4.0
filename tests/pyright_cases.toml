@@ -2991,9 +2991,6 @@
 ["tests/test_wiki_world6_subjects.py"]
 "reportPrivateUsage" = 4
 
-["tests/test_wiki_worlds.py"]
-"reportPrivateUsage" = 2
-
 ["tests/test_wiki_written_source.py"]
 "reportMissingParameterType" = 1
 "reportUnknownArgumentType" = 1
