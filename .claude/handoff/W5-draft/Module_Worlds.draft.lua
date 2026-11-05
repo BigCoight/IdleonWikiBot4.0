@@ -289,9 +289,14 @@ local function section(frame, area, list)
         title = 'name', columns = COLUMNS, rows = list })
 end
 
+-- An area's heading row: thin, its heading drawn without the spacing Module:AreaMapDisplay
+-- gives it on its own, and set apart from the rows above by a band of the section's colour.
+local AREA_HEAD = '! colspan="%d" class="gt-worlds-area" style="padding:4px 8px;border-top:8px solid var(--base-2)" | %s'
+
 -- An area's rows under its heading, as a heading row of its world's table.
 local function under(frame, area, list, out)
-    out[#out + 1] = { raw = '! colspan="' .. #COLUMNS .. '" class="gt-worlds-area" | ' .. heading(frame, area) }
+    local drawn = heading(frame, area):gsub('margin:2em 0 %-1em', 'margin:0')
+    out[#out + 1] = { raw = string.format(AREA_HEAD, #COLUMNS, drawn) }
     for _, one in ipairs(list) do out[#out + 1] = one end
 end
 
