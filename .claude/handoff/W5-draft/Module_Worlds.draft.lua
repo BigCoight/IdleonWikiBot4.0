@@ -213,10 +213,15 @@ end
 local function features(area, worshipNotes)
     local one = areas()[area]
     local out = {}
-    local seen = {}
-    for _, feature in ipairs(one and one.features or {}) do out[#out + 1] = feature end
+    -- A station whose sprite is the picture an NPC row of the area draws (<Name>.gif) is
+    -- that NPC, though the game names its actor otherwise (Jelly's is JellyCube).
+    local seen, drawn = {}, {}
+    for _, feature in ipairs(one and one.features or {}) do
+        out[#out + 1] = feature
+        if feature.kind == 'npc' then drawn[feature.name .. '.gif'] = true end
+    end
     for _, station in ipairs(one and stations(one.map) or {}) do
-        if not station.npc and not seen[station.picture] then
+        if not station.npc and not seen[station.picture] and not (station.file and drawn[station.file]) then
             seen[station.picture] = true
             out[#out + 1] = { kind = 'sprite', sprite = station.picture, name = station.name, file = station.file }
         end
