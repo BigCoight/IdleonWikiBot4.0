@@ -18,8 +18,9 @@
 --                      `anchor` (a jump target) and `hide`, read once per page
 --                      through Module:Worlds/Notes
 --
--- p.world     World=: a whole world under its banner ({{Worldheader}}, folded), its heading, its
---             map and one table of every area in map order
+-- p.picker    the worlds' banners, each a link to its world's section
+-- p.world     World=: a whole world as one collapsible section, its heading kept, every area's
+--             heading and table in map order
 -- p.area      Area=: one area's heading and table
 -- p.problems  the stations names.json does not name, its entries and notes that
 --             match no row, and notes that set more than information
@@ -315,44 +316,61 @@ function p.area(frame)
     return section(frame, area, areaRows(area, notes, worshipNotes, mw.loadJsonData(NAMES)))
 end
 
--- The areas of world `number`, in map order; none for a world the data does not hold.
-local function worldAreas(number)
+-- The worlds in order, each { number, section, header } (names.json `World <n>.header`, the
+-- wiki's banner code: <header> header.png).
+local function worlds()
     areas()
+    local names = mw.loadJsonData(NAMES)
     local out = {}
     for _, one in ipairs(inOrder) do
-        if one.world == number then out[#out + 1] = one end
+        if not out[one.world] then
+            out[one.world] = { number = one.world, section = one.section, header = (names['World ' .. one.world] or {}).header }
+        end
     end
     return out
 end
 
--- A whole world: its banner (names.json `World <n>.header`, the wiki's banner code, drawn by
--- {{Worldheader}} folded), its heading, its map, then one table of every area the game places in
--- it in the game's map order, each under its heading row and followed by the wiki's own sections
--- names.json places after it (`World <n>.sections`: `after`, `area`, `rows` as an area's `rows`
--- are). One table, so the banner holds one Table/Cards switch.
+local function worldId(number)
+    return 'world-' .. number
+end
+
+function p.picker(frame)
+    local groups = {}
+    for _, one in ipairs(worlds()) do
+        groups[#groups + 1] = { id = worldId(one.number), name = one.section,
+            image = one.header and (one.header .. ' header.png') or nil }
+    end
+    return frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }) .. T.picker({ groups = groups, banners = true })
+end
+
+-- A whole world: one collapsible section under its heading, its map, then one table of every area
+-- the game places in it in the game's map order, each under its heading row and followed by the
+-- wiki's own sections names.json places after it (`World <n>.sections`: `after`, `area`, `rows` as
+-- an area's `rows` are). One table, so the section's head holds one Table/Cards switch.
 function p.world(frame)
     local number = tonumber(frame.args.World)
-    local here = worldAreas(number)
-    if #here == 0 then return '<span class="error">Worlds: no world ' .. tostring(frame.args.World) .. '</span>' end
+    local world = worlds()[number or 0]
+    if not world then return '<span class="error">Worlds: no world ' .. tostring(frame.args.World) .. '</span>' end
     local names = mw.loadJsonData(NAMES)
     local wiki = names['World ' .. number] or {}
     local notes, worshipNotes = loaded()
     local out = {
-        frame:expandTemplate{ title = 'Worldheader', args = { world = wiki.header or '', collapsed = 'y' } },
-        '\n==' .. here[1].section .. '==\n',
+        frame:extensionTag('templatestyles', '', { src = 'Template:GameTable/styles.css' }),
+        T.sectionStart({ id = worldId(number), name = world.section, heading = 2 }),
         frame:preprocess('{{#invoke:AreaMapDisplay|map|World=' .. number .. '}}'),
     }
     local rows = {}
-    for _, one in ipairs(here) do
-        under(frame, one.name, areaRows(one.name, notes, worshipNotes, names), rows)
-        for _, extra in ipairs(wiki.sections or {}) do
-            if extra.after == one.name then under(frame, extra.area, wikiRows(extra.rows), rows) end
+    for _, one in ipairs(inOrder) do
+        if one.world == number then
+            under(frame, one.name, areaRows(one.name, notes, worshipNotes, names), rows)
+            for _, extra in ipairs(wiki.sections or {}) do
+                if extra.after == one.name then under(frame, extra.area, wikiRows(extra.rows), rows) end
+            end
         end
     end
     out[#out + 1] = T.draw(frame, { name = 'world', class = 'wikitable gt-subject gt-worlds gt-worlds-areas',
         title = 'name', columns = COLUMNS, rows = rows })
-    -- Closes {{Worldheader}}'s two boxes.
-    out[#out + 1] = '</div></div>'
+    out[#out + 1] = T.sectionEnd()
     return table.concat(out, '\n')
 end
 
