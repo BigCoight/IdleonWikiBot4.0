@@ -406,9 +406,11 @@ local function noted(spec, row, onCard)
     for _, column in ipairs(spec.columns) do
         if column.id == 'note' then hasNote = true end
         local cell = row.cells[column.id]
-        -- <column>= replaces the cell (a title, a picture, a value);
-        -- <column>_tip= adds a tooltip to it.
-        if note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
+        -- <column>= replaces the cell (a title, a picture, a value), except in a
+        -- column whose own part reads that argument (noted): the part draws it,
+        -- linked or formatted as its kind says. <column>_tip= adds a tooltip.
+        local drawsIt = column.notedBy == true or column.notedBy == spec.name
+        if not drawsIt and note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
         local tip = note[column.id .. '_tip']
         if tip and tip ~= '' then cell = (cell or '') .. '{{Tooltip|' .. tip .. '|*}}' end
         cells[column.id] = cell
@@ -1888,6 +1890,14 @@ function KINDS.list(value, part, row)
     return table.concat(out, option(part.sep, row) or '<br>')
 end
 
+-- The table whose note a column's own part reads under the column's id (true:
+-- the table drawn), so a row note's argument is drawn by the part, not pasted in.
+local function notedBy(column, id)
+    local own = column.noted
+    if not own or own.note ~= id or own.page then return nil end
+    return own.table or true
+end
+
 -- The columns a declaration draws, a spread made one column per head, cut to
 -- the ids `wanted` names (all where it names none).
 local function declaredColumns(declared, wanted)
@@ -1919,7 +1929,7 @@ local function declaredColumns(declared, wanted)
             if not wanted or wanted[id] then
                 columns[#columns + 1] = { id = id, head = column.head, role = column.role, chip = column.chip,
                     align = column.align, cell = column.cell, trim = column.trim, card = column.card,
-                    cardLabel = column.cardLabel }
+                    cardLabel = column.cardLabel, notedBy = notedBy(column, id) }
                 makers[#makers + 1] = { id = id, draw = function(row) return drawPart(column, row) or '' end }
             end
         end
