@@ -1309,9 +1309,6 @@
 ["hand rebuilds"."repos/account/minigames/arcane_crystal_step_facts.py"]
 "unit scaling" = 1
 
-["hand rebuilds"."repos/account/pets/companion_repo.py"]
-"unit scaling" = 2
-
 ["hand rebuilds"."repos/enemies/drop_table_repo.py"]
 "copied fields" = 1
 

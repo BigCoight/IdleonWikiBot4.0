@@ -5,6 +5,7 @@ model or subject.
 
 from __future__ import annotations
 
+import math
 from typing import Annotated
 
 from pydantic import PlainSerializer, PlainValidator
@@ -36,6 +37,12 @@ class Percent(float):
     def of_fraction(fraction: float) -> float:
         """A fraction from 0 to 1 written as the game's percent: ``0.25`` becomes ``25``."""
         return fraction * 100
+
+    @staticmethod
+    def floored(percent: float) -> float:
+        """A percent as a screen prints it when it floors to hundredths: ``0.2857`` becomes ``0.28``
+        (``Math.floor(x * 1e4) / 100`` of a fraction ``x``), where rounding would give ``0.29``."""
+        return math.floor(percent * 100) / 100
 
 
 class Milliseconds(float):

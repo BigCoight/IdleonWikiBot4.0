@@ -3286,9 +3286,6 @@
 "misc" = 6
 "var-annotated" = 1
 
-["idleonwikibot/repos/account/pets/companion_repo.py"]
-"misc" = 3
-
 ["idleonwikibot/repos/account/tasks/task_repo.py"]
 "misc" = 1
 

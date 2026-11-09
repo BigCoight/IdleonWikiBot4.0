@@ -63,10 +63,8 @@ class Companion(Model, WordsInDesc):
     large_sprite_offset_y: Count = column(4)
     #: How far across the companion's sprite is drawn from its anchor.
     sprite_offset_x: Count = column(5)
-    #: What recycling a spare copy returns, in Pet Crystals. Confirmed against
-    #: the wiki's own table -- 2000 for King Doot, 450 for Rift Slug, 150 for
-    #: Dedotated Ram and Crystal Custard -- and it falls with the rarity band,
-    #: which is what the wiki colours its rows by.
+    #: What recycling a spare copy returns, in Pet Crystals: 2000 for King Doot, 450 for Rift Slug,
+    #: 150 for Dedotated Ram and Crystal Custard. It falls with the rarity band.
     recycle_crystals: Count = column(6)
     #: What the companion is worth in a pet tournament. The game's own name:
     #: `_customBlock_Stuff2("PetTournyPOW", row, upgraded)` reads this column
@@ -99,14 +97,12 @@ class Companion(Model, WordsInDesc):
     pool: Count | None = None
     #: What that pool is called -- `Legacy`, `Fallen Spirits`, `Shallow Waters`,
     #: `Exclusive Pets`, `Spectacular Pets`. **The game names none of them**;
-    #: the names are the wiki's own, written in
-    #: `overrides/names/companion_groups.toml` and already what
-    #: `{{CompanionTable|group=...}}` is called by. Empty for a companion in no
+    #: the names are written in `overrides/names/companion_groups.toml`. Empty for a companion in no
     #: pool. Carried on the row rather than left as a join, so a page can file
     #: a companion under its banner without holding the pool table as well.
     group: str = ""
     #: Which rarity band inside a pulled pool, counting from the rarest, or
-    #: None where the group has no bands. The wiki's row colour is this.
+    #: None where the group has no bands.
     band: Count | None = None
     #: The Gem Shop bundle that sells it, where one does.
     bundle: str = ""

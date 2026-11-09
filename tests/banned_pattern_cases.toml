@@ -948,7 +948,6 @@
 
 ["wiki below subjects"]
 "models/_core/types.py" = 1
-"models/account/pets/companion.py" = 4
 "models/account/pets/companion_pool.py" = 3
 "models/cards/card.py" = 3
 "models/enemies/monster.py" = 1

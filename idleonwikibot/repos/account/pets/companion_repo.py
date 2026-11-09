@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import math
-
 from idleonwikibot.facts.account.pets.companion_legacy_odds import COMPANION_LEGACY_ODDS
 from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.account.pets.companion import Companion
@@ -85,8 +83,8 @@ class CompanionRepo(Repository[Companion]):
         size = pool.band_size(band) if band is not None else 0
         if band is None or size <= 0:
             return []
-        tiers = sorted(self.odds.items(), key=lambda pair: int(pair[0]))
-        return [_shown(Percent.of_fraction(one.share(band) / size)) for _key, one in tiers]
+        tiers = [self.odds.by_key[key] for key in sorted(self.odds.by_key, key=int)]
+        return [Percent.floored(Percent.of_fraction(one.share(band) / size)) for one in tiers]
 
     def _weighted(self, pool: CompanionPool, member: int) -> list[float]:
         """A weighted banner's chances, which are per companion rather than per band."""
@@ -96,15 +94,5 @@ class CompanionRepo(Repository[Companion]):
         table = odds.table(pool.bands_of())
         if not table:
             return []
-        return [_shown(one) for one in table[member - pool.members[0]]]
+        return [Percent.floored(one) for one in table[member - pool.members[0]]]
 
-
-def _shown(percent: float) -> float:
-    """A chance the way the game prints it.
-
-    **The game floors rather than rounds**: its screen computes
-    ``Math.floor(x * 1e4) / 100``, which is why King Doot reads 0.28% and not
-    the 0.29% that rounding 0.2857 gives. Rounding here left every third value
-    a hundredth above the wiki and the game alike.
-    """
-    return math.floor(percent * 100) / 100
