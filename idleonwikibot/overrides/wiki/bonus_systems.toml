@@ -74,12 +74,20 @@
 # **A page must exist on the wiki**; a system with no page of its own has
 # `page = ""` and its name is not linked.
 #
+# **A row the game names nowhere** takes the wiki's name from `[names]`, by
+# repository, a list in the rows' order (the reef's corals); it is pictured by
+# that name where the wiki holds the file. The system's own page reads the same.
+#
 # `family` gathers systems under one heading where a list is grouped. Left out,
 # it is the family of the repository's place's area (World 2, Equipment); a system moves to
 # another world in places.toml, not here. Item types are under Items.
 #
 # ItemRepo's rows are sorted by their item type, under `[item_types]`: a stamp
 # is Stamps, a golden food Golden Food. A type with no entry is Items.
+
+[names]
+# The game draws each coral and names none.
+CoralReefUpgradeRepo = ["Brain Coral", "Carnation Coral", "Anemone Coral", "Pillar Coral", "Paragorgia Coral"]
 
 [item_types]
 "Skills Stamp" = ["Stamps", "Stamps"]
@@ -601,7 +609,7 @@ curve = "bonusCurve"
 [[system]]
 repository = "CoralReefUpgradeRepo"
 page = "Coral Reef"
-name = "Coral Reef"
+marks = "markCurves"
 
 [[system]]
 repository = "BellMethodRepo"
@@ -716,7 +724,7 @@ name = "Captain Bonus"
 [[system]]
 repository = "ClamworksPromotionRepo"
 page = "The Clamworks"
-name = "Clamworks {index}"
+name = "Clamworks Promotion {promotion}"
 
 [[system]]
 repository = "FractalIslandBonusFacts"

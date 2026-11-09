@@ -8,8 +8,10 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
+from idleonwikibot.core.extract.game_values import is_entry
 from idleonwikibot.core.wiki.curves import Figure, fitted_curve
 from idleonwikibot.core.wiki.picture_index import PictureIndex
+from idleonwikibot.core.wiki.row_names import row_name
 from idleonwikibot.core.wiki.row_patterns import field_at as _field
 from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
@@ -87,7 +89,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
     worn = {identity(grant) for stat in stats for grant in stat.grants if grant.equipment}
     rows = _rows(source, {one.repository for one in feeds})
     pictures = PictureIndex.for_version(source.version)
-    places = {repo: {key: at for at, key in enumerate(held)} for repo, held in rows.items()}
+    places: dict[str, dict[str, int]] = {repo: {key: at for at, key in enumerate(held)} for repo, held in rows.items()}
     groups = source.repo(AlchemyBubbleRepo).groups()
     vials = groups[VIALS] if len(groups) > VIALS else None
     drawn: dict[BonusKey, dict[str, Any]] = {}
@@ -103,7 +105,8 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             kind = str(_field(row, "specific.Type", None) or "")
             label, page = types.get(kind, (label, page))
         # An item is named by its wiki page: two items may ship one name ([wiki_names]).
-        base = source.item_name(bonus.key) if bonus.repository == "ItemRepo" else named(system, row, bonus.key, bonus.slot)
+        place = places.get(bonus.repository, {}).get(bonus.key, 0)
+        base = source.item_name(bonus.key) if bonus.repository == "ItemRepo" else row_name(bonus.repository, place) or named(system, row, bonus.key, bonus.slot)
         entry: dict[str, Any] = {"base": base, "system": label}
         family = families.get(label, _filled(system.family, row, 0))
         if family:
@@ -113,6 +116,9 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         # A worn item is one of hundreds a stat's list draws: its name is plain
         # text, since a hover card for each would fill the page's include size.
         picture = pictures.of(bonus.repository, bonus.key)
+        if not picture and row_name(bonus.repository, place):
+            # A row the system names is pictured by that name, where the wiki holds the file.
+            picture = pictures.named(bonus.repository, base)
         if picture.item and bonus not in worn:
             entry["icon"] = "item"
         text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
@@ -152,18 +158,18 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             if other is not None:
                 entry["secondCurve"] = other.published()
         held = _field(row, system.marks, bonus.slot) if system.marks else None
-        if isinstance(held, dict):
+        if is_entry(held):
             drawn_marks = {mark: one_mark for mark, one in held.items()
-                           if isinstance(one, dict) and (one_mark := _published(LevelCurve.from_entry(one)))}
+                           if is_entry(one) and (one_mark := _published(LevelCurve.from_entry(one)))}
             if drawn_marks:
                 entry["marks"] = drawn_marks
         dollar = _field(row, system.dollar, bonus.slot) if system.dollar else None
-        if isinstance(dollar, dict) and "kind" in dollar:
+        if is_entry(dollar) and "kind" in dollar:
             drawn_dollar = _published(LevelCurve.from_entry(dollar))
             if drawn_dollar is not None:
                 entry["dollarCurve"] = drawn_dollar
         entry.update({mark: one.published() for mark, one in fill_curves(source, bonus.repository, row,
-                                  places.get(bonus.repository, {}).get(bonus.key, 0), fills).items()})
+                                  place, fills).items()})
         amount = _field(row, system.amount, bonus.slot) if system.amount else None
         if isinstance(amount, int | float) and not isinstance(amount, bool):
             entry["amount"] = amount

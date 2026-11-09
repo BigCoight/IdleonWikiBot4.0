@@ -55,7 +55,7 @@
 
 ["Module_Caverns.lua"]
 "calculator" = 3
-"formula" = 10
+"formula" = 11
 "markup" = 27
 "prose" = 6
 
@@ -209,11 +209,6 @@
 "markup" = 2
 "style" = 2
 
-["Module_PerLevel.lua"]
-"category" = 1
-"formula" = 1
-"markup" = 1
-
 ["Module_PetMart.lua"]
 "markup" = 3
 "style" = 3
@@ -235,15 +230,15 @@
 "markup" = 1
 "style" = 4
 
-["Module_SkillMastery.lua"]
-"markup" = 3
-"prose" = 3
-
 ["Module_Skilling.lua"]
 "category" = 1
 "markup" = 3
 "prose" = 3
 "style" = 1
+
+["Module_SkillMastery.lua"]
+"markup" = 3
+"prose" = 3
 
 ["Module_Slab.lua"]
 "markup" = 3
@@ -285,6 +280,9 @@
 
 ["Module_Tasks.lua"]
 "style" = 10
+
+["Module_Tome.lua"]
+"formula" = 1
 
 ["Module_Update_Schedule.lua"]
 "markup" = 2

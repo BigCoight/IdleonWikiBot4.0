@@ -673,13 +673,14 @@ end
 
 -- A table's title cell with its row's box on the title's line. A cell of one
 -- line (a name) is a flex row, the name then the box, so the column widens to
--- hold both; a cell of several lines (a whole card) has the box floated right
+-- hold both, and the box wraps below the name where the column is too narrow
+-- for both; a cell of several lines (a whole card) has the box floated right
 -- before its text, beside its first line.
 local function titled(cell, level, row)
     if cell:find('<br', 1, true) or cell:find('\n', 1, true) then
         return levelBox(level, row, 'float') .. cell
     end
-    return '<div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">' .. cell ..
+    return '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px"><div style="flex:1">' .. cell ..
         '</div>' .. levelBox(level, row) .. '</div>'
 end
 

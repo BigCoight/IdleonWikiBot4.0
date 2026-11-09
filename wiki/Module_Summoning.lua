@@ -38,9 +38,13 @@ local function colourOf(frame)
     end
 end
 
+-- A call this module cannot answer, said where the call stands.
+local function wrong(text)
+    return '<span class="error">Module:Summoning: ' .. text .. '</span>'
+end
+
 local function notColour(frame)
-    return '<span class="error">Module:Summoning: colour=' .. mw.text.nowiki(tostring(frame.args.colour)) ..
-        ' is not an essence colour</span>'
+    return wrong('colour=' .. mw.text.nowiki(tostring(frame.args.colour)) .. ' is not an essence colour')
 end
 
 -- A battle row's template parameters, in the order the call writes them. A
@@ -138,6 +142,23 @@ function p.upgrades(frame)
         columns = { { id = 'image', head = 'Image' }, { id = 'name', head = 'Name' },
             { id = 'description', head = 'Description' }, { id = 'cost', head = essence .. ' Cost' },
             { id = 'max', head = 'Max Lvl' } }, rows = rows })
+end
+
+-- {{#invoke:Summoning|essence|2}}: an essence by the game's number (from 0), as
+-- its icon and name; the changelog draws a `Summon 2` cost with it. The icon is
+-- the one the game draws beside the essence's count (the stone's `essenceIcon`);
+-- the stone pictures stay on the upgrade tables' headings.
+function p.essence(frame)
+    local number = tonumber(frame.args[1]) or -1
+    local one = COLOURS[number + 1]
+    local icon
+    for _, stone in ipairs(T.rows('Summoning', 'stones')) do
+        if stone.stone == number then icon = stone.essenceIcon end
+    end
+    if not one or not icon then
+        return wrong(mw.text.nowiki(tostring(frame.args[1])) .. ' is not an essence number')
+    end
+    return '[[File:' .. icon .. '|middle|link=Summoning|alt=' .. one.name .. ' Essence]] ' .. one.name .. ' Essence'
 end
 
 return p

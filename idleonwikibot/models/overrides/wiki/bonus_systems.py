@@ -56,3 +56,5 @@ class BonusSystemsFile(OverrideFile):
     #: The bonus list page's own settings (`[list]`).
     bonus_list: BonusSystemsList = Field(alias="list")
     system: list[BonusSystemsSystem] = []
+    #: Names for a repository's rows where the game names none, by place (`[names]`).
+    names: dict[str, list[str]] = {}

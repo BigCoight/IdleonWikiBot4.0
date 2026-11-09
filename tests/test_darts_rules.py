@@ -1,7 +1,7 @@
 """Throwy Darts' wind, rings and streaks, on build 1.22.
 
 The wind's expected speeds are ``ceil(30 · f · 0.6)`` to ``ceil(30 · f)`` with
-``f = hits / (hits + 40)``, and its direction runs to ``⌊450 − 80f⌋``: worked by
+``f = hits / (hits + 40)``, and its direction runs to ``floor(450 − 80f)``: worked by
 hand from the code's constants.
 """
 

@@ -21,8 +21,9 @@ from pathlib import Path
 
 from idleonwikibot import paths
 
-#: The library every module draws with; it writes these by design.
-LIBRARY = frozenset({"Module_GameTable.lua"})
+#: The libraries every module draws with; they write these by design (Module:PerLevel
+#: is the one writer of the per-level notation, formulas included).
+LIBRARY = frozenset({"Module_GameTable.lua", "Module_PerLevel.lua"})
 
 #: Each habit, matched in code (`in_code`) or in each string literal.
 IN_CODE = {"markup": re.compile(r"mw\.html\.create")}

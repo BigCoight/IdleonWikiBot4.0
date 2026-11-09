@@ -46,13 +46,31 @@ local function amount(value)
     return Numbers.formatnumberwithtootip(string.format('%.0f', value))
 end
 
+-- The game's text where it ships underscores for spaces ('Ringing_the_Bell').
+local function unscored(text)
+    return (tostring(text or ''):gsub('_', ' '))
+end
+
+-- A sampled series' steps (rows of { key, steps = { { at, values } } }) under
+-- one key, or nil.
+local function series(rows, key)
+    for _, one in ipairs(rows or {}) do
+        if one.key == tostring(key) then return one.steps end
+    end
+    return nil
+end
+
+-- A grid's first value at each step, by its `at`.
+local function byAt(steps)
+    local out = {}
+    for _, step in ipairs(steps or {}) do out[step.at] = step.values[1] end
+    return out
+end
+
 local function villager(name)
     local index = NAMES[name]
     if index == nil then return nil end
-    for _, one in ipairs(T.rows('Caverns', 'villagers')) do
-        if one.villager == index then return one end
-    end
-    return nil
+    return series(T.rows('Caverns', 'villagers'), index)
 end
 
 -- Entries the page lays down its columns, `groups` side by side, listed in
@@ -77,9 +95,9 @@ function p.villagerExp(frame)
     if one == nil or last == nil or last < first then
         return '<span class="error">Caverns villagerExp needs villager=, from= and to=</span>'
     end
-    -- `exp[k]` finishes level k, so reaching level L takes `exp[L - 1]`.
+    -- The step at k finishes level k, so reaching level L takes the step at L - 1.
     local exp = {}
-    for level, value in ipairs(one.exp) do exp[level + 1] = value end
+    for at, value in pairs(byAt(one)) do exp[at + 1] = value end
     local levels = {}
     for level = first, last do levels[#levels + 1] = level end
     local ordered = acrossRows(levels, COLUMNS)
@@ -95,21 +113,25 @@ function p.layers(frame)
     local wanted = tonumber(frame.args.cavern)
     local last = tonumber(frame.args.to)
     local resource = frame.args.resource or ''
-    local cavern
-    for _, one in ipairs(T.rows('Caverns', 'layers')) do
-        if one.cavern == wanted then cavern = one end
+    local steps = wanted and series(T.rows('Caverns', 'layers'), wanted)
+    -- The screen shows a layer's efficiency times the cavern's shownEfficiency.
+    local shown
+    for _, one in ipairs(T.rows('Caverns', 'caverns')) do
+        if one.index == wanted then shown = one.shownEfficiency end
     end
-    if cavern == nil or last == nil or resource == '' then
+    if steps == nil or shown == nil or last == nil or resource == '' then
         return '<span class="error">Caverns layers needs cavern=, to= and resource=</span>'
     end
+    -- Each step is a layer: `at` the layer, its values the efficiency and the
+    -- resource it takes.
     local list = {}
-    for _, row in ipairs(cavern.layers) do
-        if row.layer <= last then list[row.layer] = row end
+    for _, step in ipairs(steps) do
+        if step.at <= last then list[step.at] = step end
     end
     local rows = {}
-    for _, row in ipairs((acrossRows(list, 2))) do
-        rows[#rows + 1] = { key = row.layer, cells = { layer = tostring(row.layer), eff = amount(row.efficiency),
-            needs = amount(row.required) } }
+    for _, step in ipairs((acrossRows(list, 2))) do
+        rows[#rows + 1] = { key = step.at, cells = { layer = tostring(step.at), eff = amount(step.values[1] * shown),
+            needs = amount(step.values[2]) } }
     end
     return T.draw(frame, { name = 'layers', caption = frame.args.caption, perRow = 2, rows = rows, columns = {
         { id = 'layer', head = 'Layer' }, { id = 'eff', head = 'Eff' }, { id = 'needs', head = resource } } })
@@ -425,7 +447,12 @@ local function drawn(frame, class, caption, head, rows, name)
     local count = #heads
     for _, cells in ipairs(rows) do count = math.max(count, #cells) end
     local columns = {}
-    for i = 1, count do columns[i] = { id = 'c' .. i, head = heads[i] or '' } end
+    for i = 1, count do
+        local head = heads[i] or ''
+        columns[i] = { id = 'c' .. i, head = head }
+        -- A cost scaling with its formula is long text; its card line keeps its label.
+        if head == 'Cost Scaling' then columns[i].role, columns[i].chip = 'plain', 'big' end
+    end
     local width, out, raw = #heads, {}, false
     for k, cells in ipairs(rows) do
         local before = frame.args['before' .. k]
@@ -463,9 +490,9 @@ end
 function p.sediments(frame)
     local rows = {}
     for _, one in ipairs(T.rows('Caverns', 'sediments')) do
-        local needs = one.sediment == 0 and 'Unlocked from start'
-            or ('Clear ' .. figure(one.rocks) .. ' ' .. currency('Rock Layer', CURRENCY))
-        rows[#rows + 1] = { resource(one.sediment), needs }
+        local needs = one.index == 0 and 'Unlocked from start'
+            or ('Clear ' .. figure(one.rocksToClear) .. ' ' .. currency('Rock Layer', CURRENCY))
+        rows[#rows + 1] = { resource(one.index), needs }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Sediment', 'Rocks to Unlock' }, rows, 'sediments')
 end
@@ -478,18 +505,31 @@ local MEASURE_PICTURES = 17
 -- Editors raise it as pictures are uploaded.
 local SCHEMATIC_PICTURES = 106
 
+-- The Kaipu level that first offers a schematic: the lowest level whose
+-- offered count (the data's grids.schematicsOffered) passes its position, or
+-- nil where no level offers it.
+local function offeredAt(position, offered)
+    local best
+    for _, step in ipairs(offered or {}) do
+        if step.values[1] > position and (best == nil or step.at < best) then best = step.at end
+    end
+    return best
+end
+
 function p.schematics(frame)
     local rows, last = {}, false
+    local offered = T.values('Caverns', 'values').grids.schematicsOffered
     for _, one in ipairs(T.rows('Caverns', 'schematics')) do
-        local paid = RESOURCES[one.currency]
+        local paid = RESOURCES[one.costResource]
         local row = {
             one.position < SCHEMATIC_PICTURES and picture('Schematic' .. one.position) or '',
             "'''" .. one.name .. "'''",
             figure(one.cost) .. ((paid and (paid.plain or paid.file == nil)) and ' ' or '')
-                .. resource(one.currency),
+                .. resource(one.costResource),
             T.glyphs(said(one.description), 'Caverns Schematics'),
         }
-        local level = one.level and tostring(one.level) or 'Never'
+        local at = offeredAt(one.position, offered)
+        local level = at and tostring(at) or 'Never'
         row.header = '!' .. (level ~= last and level or '')
         last = level
         rows[#rows + 1] = row
@@ -498,13 +538,20 @@ function p.schematics(frame)
         { 'level', 'Image', 'Name', 'Cost', 'Bonus' }, rows, 'schematics')
 end
 
+-- A block grouped by the game's numbers from 0: mw.loadJsonData reads the keys
+-- "0", "1", "2" as a list from 1.
+local function grouped(block, number)
+    return block and block[number + 1]
+end
+
 function p.majiks(frame)
-    local group = T.values('Caverns', 'values').majiks[(tonumber(frame.args.group) or 0) + 1]
+    local group = grouped(T.values('Caverns', 'values').majiks, tonumber(frame.args.group) or 0)
     if group == nil then return '<span class="error">Caverns majiks needs group=0, 1 or 2</span>' end
     local rows = {}
     for _, one in ipairs(group) do
+        -- The game's enhanceMaxLevel counts levels from 0: the last level is one more.
         rows[#rows + 1] = {
-            one.name, perLevel(one.description, one.perLevel, one.compounds), tostring(one.maxLevel),
+            one.name, perLevel(one.description, one.bonusPerLevel, one.compounds), tostring(one.enhanceMaxLevel + 1),
             noteAt = 2,
         }
     end
@@ -514,15 +561,17 @@ end
 
 function p.fountain(frame)
     local number = tonumber(frame.args.water) or 0
-    local water = T.values('Caverns', 'values').fountain[number + 1]
+    local water = grouped(T.values('Caverns', 'values').fountain, number)
     if water == nil then return '<span class="error">Caverns fountain needs water=0, 1 or 2</span>' end
     local rows = {}
     for _, one in ipairs(water) do
+        -- dollarShows names what the game draws for `$` where it is no number.
+        local shows = one.dollarShows and ('The game shows ' .. one.dollarShows .. ' here.')
         rows[#rows + 1] = {
             picture('HoleFountainUpg' .. number .. '_' .. one.index),
-            one.name, resource(one.currency), figure(one.baseCost),
-            figure(one.costScaling) .. (one.costFormula and T.costs({ formula = one.costFormula }) or ''),
-            T.glyphs(perLevel(one.description, one.perLevel, nil, one.dollarCurve), 'Caverns Fountain') .. generatedNote(one.dollarNote),
+            one.name, resource(one.resource), figure(one.baseCost),
+            figure(one.costMultiplier) .. (one.cost and T.costs({ formula = one.cost }) or ''),
+            T.glyphs(perLevel(one.description, one.bonusPerLevel, nil, one.dollarCurve), 'Caverns Fountain') .. generatedNote(shows),
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption,
@@ -540,9 +589,9 @@ function p.cove(frame)
             local cost = written(one.costBase) .. '<sup>LV</sup> + LV'
             if one.costTimes ~= 1 then cost = written(one.costTimes) .. ' &times; (' .. cost .. ')' end
             rows[#rows + 1] = {
-                one.name, perLevel(one.description, one.perLevel, nil, one.dollarCurve) .. generatedNote(one.dollarNote),
+                one.name, perLevel(one.description, one.bonusPerLevel, nil, one.dollarCurve),
                 currency(one.shape, CURRENCY) .. ' [[' .. one.shape .. ']]',
-                cost .. (one.costFormula and T.costs({ formula = one.costFormula,
+                cost .. (one.cost and T.costs({ formula = one.cost,
                     note = 'Before the discounts a save gives.' }) or ''),
             }
         end
@@ -553,18 +602,18 @@ end
 function p.measurements(frame)
     local rows = {}
     for _, one in ipairs(T.rows('Caverns', 'measurements')) do
-        local image = one.position == 0 and picture('Opal', 32)
-            or (one.position < MEASURE_PICTURES and picture('Measure ' .. one.position .. ' Icon') or '')
+        local image = one.index == 0 and picture('Opal', 32)
+            or (one.index < MEASURE_PICTURES and picture('Measure ' .. one.index .. ' Icon') or '')
         rows[#rows + 1] = {
-            tostring(one.position + 1), image,
-            T.glyphs(curved(titled(one.bonus), one.curve), 'Caverns Measurements'),
+            tostring(one.index + 1), image,
+            T.glyphs(curved(titled(one.description), one.bonusCurve), 'Caverns Measurements'),
             -- A quantity of the stat typed, the multiplier it gives (the game's
             -- MeasurementMulti, on the bot's formula).
-            (STATS[one.statIndex] or titled(one.stat)) .. (one.multiFormula and T.atLevel({
-                name = 'measure' .. one.position, label = 'Qty', min = 0,
-                outputs = { { label = 'Multi', formula = one.multiFormula } } }) or ''),
+            (STATS[one.statIndex] or titled(one.stat)) .. (one.multi and T.atLevel({
+                name = 'measure' .. one.index, label = 'Qty', min = 0,
+                outputs = { { label = 'Multi', formula = one.multi } } }) or ''),
             -- Typed a level, its costs from the bot's formula, before the Fountain's cut.
-            resource(one.currency) .. (one.costFormula and T.costs({ formula = one.costFormula,
+            resource(one.costResource) .. (one.cost and T.costs({ formula = one.cost,
                 note = "Before the Fountain's cut." }) or ''),
         }
     end
@@ -575,7 +624,7 @@ end
 function p.studies(frame)
     local rows = {}
     for _, one in ipairs(T.rows('Caverns', 'studies')) do
-        rows[#rows + 1] = { titled(one.name), perLevel(one.bonus, one.perLevel) }
+        rows[#rows + 1] = { titled(one.cavern), perLevel(one.description, one.bonusPerLevel) }
     end
     return drawn(frame, classOf(frame, 'wikitable mw-collapsible mw-uncollapsed'), frame.args.caption,
         { 'Cavern', 'Bonus' }, rows, 'studies')
@@ -591,14 +640,19 @@ end
 
 -- The amplifiers: what each does to the hounds, its { the game's formula of
 -- the amplifier's level (a per-level fill where the formula is linear).
+-- The score an amplifier's level adds: its multiplier at level 1 less that at
+-- level 0 (the data's grids.ampMulti).
 function p.amplifiers(frame)
     local rows = {}
+    local multis = T.values('Caverns', 'values').grids.ampMulti
     for _, one in ipairs(T.rows('Caverns', 'amplifiers')) do
         local fill = (one.curve and PerLevel.text(one.curve)) or (one.formula and formulaFill(one.formula))
-        local effect = fill and said(one.effect, nil, false, { ['{'] = fill }) or said(one.effect)
+        local effect = fill and said(one.description, nil, false, { ['{'] = fill }) or said(one.description)
+        local multi = byAt(series(multis, one.index))
+        local score = (multi[1] and multi[0]) and ('+' .. string.format('%.2f', multi[1] - multi[0]) .. 'x') or ''
         rows[#rows + 1] = {
-            picture('Den Amplifier ' .. one.amplifier), titled(one.name), effect,
-            '+' .. string.format('%.2f', one.scorePerLevel) .. 'x', tostring(one.maxLevel),
+            picture('Den Amplifier ' .. one.index), titled(one.name), effect,
+            score, tostring(one.maxLevel),
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Image', 'Name', 'Buff', 'Score', 'Max Level' }, rows, 'amplifiers')
@@ -697,8 +751,8 @@ end
 function p.justiceEndings(frame)
     local endings = T.values('Caverns', 'values').justiceEndings
     local rows = {
-        { said(endings.none), 'No Retirement Chests' },
-        { said(endings.chests), 'Yes Retirement Chests' },
+        { said(endings.none.text), 'No Retirement Chests' },
+        { said(endings.chests.text), 'Yes Retirement Chests' },
     }
     return drawn(frame, classOf(frame), frame.args.caption or 'Justice Monument Dialogue', { 'Dialogue', 'Ending' }, rows, 'justiceEndings')
 end
@@ -708,52 +762,93 @@ function p.harpStrings(frame)
     local harp = T.values('Caverns', 'values').harp
     local rules, makers = harp.rules, -1
     for _, one in ipairs(harp.strings) do
-        local names = STRINGS[one.string] or { '?', '?' }
+        local names = STRINGS[one.index] or { '?', '?' }
+        -- A string the game has made gives a bonus each level; one it has not gives none.
+        local made = one.levelBonusPerLevel ~= 0
         -- Each string that creates notes makes 1 / divisor of the one before; the opal string's chance
         -- falls with each opal found.
         local more = ''
-        if rules and one.made and tostring(one.strum):find('^Creates') then
+        if rules and made and tostring(one.strumEffect):find('^Creates') then
             makers = makers + 1
             if makers > 0 then more = ' (1/' .. math.floor(rules.divisor ^ makers) .. " of the first string's notes)" end
-        elseif rules and one.made and tostring(one.strum):find('opal') then
+        elseif rules and made and tostring(one.strumEffect):find('opal') then
             more = ' (× ' .. rules.opalBase .. ' for each opal found)'
         end
         rows[#rows + 1] = {
             picture(names[1] .. ' String Letter'), '[[File:' .. names[2] .. '.png|link=]]',
-            one.made and (said(one.strum) .. more) or 'N/A', one.made and said(one.bonus, nil, true) or 'N/A',
+            made and (said(one.strumEffect) .. more) or 'N/A', made and said(one.levelBonus, nil, true) or 'N/A',
             noteAt = 3,
         }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Letter', 'Name', 'Strum Effect', 'LV Bonus' }, rows, 'harpStrings')
 end
 
+-- A cost to the hundredth, as the harp's screen writes it.
+local function hundredths(value)
+    return math.floor(value * 100 + 0.5) / 100
+end
+
+-- The harp's notes: note 0 is known from the start, and note k + 1 costs what
+-- the data's grids.harpNotes gives at k notes known, paid in note k.
 function p.harpNotes(frame)
     local rows = {}
-    for _, one in ipairs(T.values('Caverns', 'values').harp.notes) do
-        local note = RESOURCES[10 + one.note]
-        local cost = one.cost and (figure(one.cost) .. ' ' .. currency('Harp Note' .. (one.note - 1), NOTE))
+    local costs, count = {}, 0
+    for _, step in ipairs(T.values('Caverns', 'values').grids.harpNotes) do
+        costs[step.at + 1] = step.values[1]
+        count = math.max(count, step.at + 2)
+    end
+    for number = 0, count - 1 do
+        local note = RESOURCES[10 + number]
+        local paid = costs[number]
+        local cost = paid and (figure(hundredths(paid)) .. ' ' .. currency('Harp Note' .. (number - 1), NOTE))
             or 'Unlocked From Start'
         rows[#rows + 1] = { picture(note.file, 36), note.text, cost }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Image', 'Name', 'Cost to unlock' }, rows, 'harpNotes')
 end
 
--- A Lamp wish's cost after the first: its base, then one more every 1/perLevel
--- levels, as the game floors `level * perLevel + base`.
+-- A Lamp wish's cost after the first: its base, then one more every
+-- 1/costIncrement wishes, as the game floors `wishes * costIncrement + baseCost`.
 -- What each further wish costs, written as a curve of the wishes already made
 -- of that kind: a flat cost, a linear one through Module:PerLevel, or one of
 -- the two wishes whose cost is a curve of its own (rounded down, as the game
 -- does, where its power leaves a fraction).
-local function wishCost(one)
-    if not one.made then return 'Not yet in the game' end
-    local curve = one.costCurve
-    if curve then
-        local text = written(curve.base) .. ' + ' .. written(curve.per) .. ' × wish + wish^' .. written(curve.power)
-        if curve.power ~= math.floor(curve.power) then text = '⌊' .. text .. '⌋' end
-        return '{' .. text .. '}' .. (curve.below and (' (up to ' .. written(curve.below) .. ' wishes)') or '')
+-- A wish whose baseCost is this is one the game has not made.
+local UNMADE = 999
+
+-- Whether a wish is in the game.
+local function made(one)
+    return one.baseCost ~= UNMADE
+end
+
+-- Whether a wish's costs (the data's grids.lampCosts, by wishes made) are the
+-- row's own rule, floor(made * costIncrement + baseCost), at every step.
+local function linearCost(one, costs)
+    for _, step in ipairs(costs or {}) do
+        if math.floor(step.at * one.costIncrement + one.baseCost + 1e-9) ~= step.values[1] then return false end
     end
-    if one.costFill then return PerLevel.text(one.costFill) end
-    return one.base and written(one.base) or ''
+    return true
+end
+
+local function wishCost(one, costs)
+    if not made(one) then return 'Not yet in the game' end
+    if linearCost(one, costs) then
+        if one.costIncrement == 0 then return written(one.baseCost) end
+        if one.costIncrement >= 1 then
+            return PerLevel.text({ kind = 'add', per = one.costIncrement, base = one.baseCost, counter = 'wish' })
+        end
+        return PerLevel.text({ kind = 'intervalAdd', x1 = one.baseCost, x2 = 1 / one.costIncrement, counter = 'wish' })
+    end
+    -- A wish whose cost is a curve of its own: {base + per × wish + wish^power},
+    -- rounded down where the power leaves a fraction (the data's lampCostCurves).
+    local curve
+    for _, held in pairs(T.values('Caverns', 'values').lampCostCurves or {}) do
+        if held.wish == one.index then curve = held end
+    end
+    if not curve then return '' end
+    local text = written(curve.base) .. ' + ' .. written(curve.per) .. ' × wish + wish^' .. written(curve.power)
+    if curve.power ~= math.floor(curve.power) then text = 'floor(' .. text .. ')' end
+    return '{' .. text .. '}' .. (curve.below and (' (up to ' .. written(curve.below) .. ' wishes)') or '')
 end
 
 -- What a wish grants, from the game's text: the Lamp's reply, with each mark
@@ -762,9 +857,13 @@ end
 -- is the game's sentence; a note's buff= replaces it.
 local function wishBuff(one)
     local fill = {}
-    for mark, curve in pairs(one.fills or {}) do fill[mark] = PerLevel.text(curve) end
-    local text = one.description or ''
-    if one.fills then
+    for mark, curve in pairs(one.markCurves or {}) do
+        local perWish = { counter = 'wish' }
+        for key, value in pairs(curve) do perWish[key] = value end
+        fill[mark] = PerLevel.text(perWish)
+    end
+    local text = one.desc or ''
+    if one.markCurves then
         local opening, rest = text:match('^([^@{}~#%$]*)@(.*)$')
         if opening and rest:find('[{}~#%$]') then text = rest end
     end
@@ -776,11 +875,20 @@ end
 function p.lampWishes(frame)
     local heads = { 'Image', 'Name', 'Unlock<br>Cost', 'Buff', 'Cost per Wish', 'Notes' }
     local rows = {}
-    for _, one in ipairs(T.rows('Caverns', 'lamp')) do
+    local wishes = T.rows('Caverns', 'lamp')
+    local grid = T.values('Caverns', 'values').grids.lampCosts
+    -- Wish k (from 1) is unlocked by the k-th of the first wish (More Wishes):
+    -- its cost at k - 1 of them made.
+    local first
+    for _, one in ipairs(wishes) do
+        if one.index == 0 then first = byAt(series(grid, one.name)) end
+    end
+    for _, one in ipairs(wishes) do
+        local unlock = one.index > 0 and first and first[one.index - 1]
         rows[#rows + 1] = { key = one.name, cells = {
-            image = picture('Lamp Wish' .. one.wish), name = one.name,
-            unlock = one.unlock and figure(one.unlock) or '-',
-            buff = wishBuff(one), cost = wishCost(one), notes = '' } }
+            image = picture('Lamp Wish' .. one.index), name = one.name,
+            unlock = unlock and figure(unlock) or '-',
+            buff = wishBuff(one), cost = wishCost(one, series(grid, one.name)), notes = '' } }
     end
     return T.draw(frame, { name = 'lampWishes', title = 'name', class = classOf(frame),
         notes = T.notes('Data:Caverns Notes'), caption = frame.args.caption, rows = rows, columns = {
@@ -813,13 +921,17 @@ function p.rupies(frame)
         footer(T.notes('Data:Caverns Notes'), 'rupies')
 end
 
+-- Jar 0 is open from the start, and jar k + 1 costs what the data's
+-- grids.jarCosts gives at k jars open, paid in rupie k.
 function p.jars(frame)
     local rows = {}
+    local costs = byAt(T.values('Caverns', 'values').grids.jarCosts)
     for _, one in ipairs(T.values('Caverns', 'values').jars.jars) do
+        local cost = one.index > 0 and costs[one.index - 1]
         rows[#rows + 1] = {
-            picture('HoleJar' .. one.jar) .. '<br>' .. (JARS[one.jar] or ''),
-            said(one.bonus, nil, true),
-            one.cost and (figure(one.cost) .. ' ' .. rupie(one.jar - 1)) or 'Unlocked from start',
+            picture('HoleJar' .. one.index) .. '<br>' .. (JARS[one.index] or ''),
+            said(one.description, nil, true),
+            cost and (figure(cost) .. ' ' .. rupie(one.index - 1)) or 'Unlocked from start',
         }
     end
     return drawn(frame, classOf(frame, 'wikitable mw-collapsible'), frame.args.caption,
@@ -839,7 +951,7 @@ function p.collectibles(frame)
     for _, one in ipairs(T.values('Caverns', 'values').jars.collectibles) do
         local name = titled(one.name)
         local file = COLLECTIBLE_FILES[name] or (name:gsub(' ', '_'))
-        rows[#rows + 1] = { key = name, cells = { name = picture(file) .. ' ' .. name, bonus = perLevel(one.bonus, one.value),
+        rows[#rows + 1] = { key = name, cells = { name = picture(file) .. ' ' .. name, bonus = perLevel(one.description, one.bonusPerLevel),
             page = one.page and figure(one.page) or '' } }
     end
     return T.draw(frame, { name = 'collectibles', title = 'name', class = classOf(frame, 'wikitable mw-collapsible'),
@@ -852,7 +964,7 @@ end
 function p.gambitBonuses(frame)
     local rows = {}
     for k, one in ipairs(T.rows('Caverns', 'gambit')) do
-        local text = T.glyphs(one.grows and said(one.text, nil, true) or said(one.text, one.value),
+        local text = T.glyphs(one.growsWithPoints and said(one.description, nil, true) or said(one.description, one.value),
             'Caverns Gambit')
         local at = one.atPoints and T.formulaField({ id = 'gambit' .. k, nan = 'locked', shown = 'locked',
             formula = 'ifless(gambitPoints, ' .. string.format('%.15g', one.points) .. ', NaN, ' .. one.atPoints .. ')' })
@@ -866,7 +978,7 @@ end
 function p.bellMethods(frame)
     local rows = {}
     for _, one in ipairs(T.rows('Caverns', 'bellMethods')) do
-        rows[#rows + 1] = { ' ' .. said(one.text, nil, true), (METHOD_COSTS[one.method] and METHOD_COSTS[one.method]() or '') }
+        rows[#rows + 1] = { ' ' .. said(one.description, nil, true), (METHOD_COSTS[one.index] and METHOD_COSTS[one.index]() or '') }
     end
     return drawn(frame, classOf(frame), frame.args.caption, { 'Method', 'Cost' }, rows, 'bellMethods')
 end
@@ -931,7 +1043,7 @@ end
 local function bellMore(action)
     if action == 0 then
         local lines = {}
-        for _, one in ipairs(T.rows('Caverns', 'bellBonuses')) do lines[#lines + 1] = perLevel(one.text, one.perLevel) end
+        for _, one in ipairs(T.rows('Caverns', 'bellBonuses')) do lines[#lines + 1] = perLevel(one.description, one.value) end
         return #lines > 0 and ('<br><small>' .. table.concat(lines, '<br>') .. '</small>') or ''
     end
     local odds = T.values('Caverns', 'values').bellOdds
@@ -950,11 +1062,11 @@ end
 function p.bellActions(frame)
     local rows, keys = {}, {}
     for _, one in ipairs(T.rows('Caverns', 'bellActions')) do
-        keys[tostring(one.action)] = true
-        local note = note_for('bell', one.action)
-        local text = given(note, 'display') or (one.text .. bellMore(one.action))
+        keys[tostring(one.index)] = true
+        local note = note_for('bell', one.index)
+        local text = given(note, 'display') or (unscored(one.description) .. bellMore(one.index))
         if given(note, 'note') then text = text .. given(note, 'note') end
-        rows[#rows + 1] = { key = one.action, cells = { action = picture('HoleBellAction' .. one.action), text = text } }
+        rows[#rows + 1] = { key = one.index, cells = { action = picture('HoleBellAction' .. one.index), text = text } }
     end
     local out = { T.draw(frame, { name = 'bellActions', wide = true, class = classOf(frame), caption = frame.args.caption,
         rows = rows, columns = { { id = 'action', head = 'Action' }, { id = 'text', head = 'Description' } } }) }
@@ -1234,7 +1346,7 @@ function p.justiceCases(frame)
             for _, change in ipairs(case.changes or {}) do
                 if change.mark then
                     context.setBy[change.mark] = context.setBy[change.mark] or {}
-                    table.insert(context.setBy[change.mark], tostring(case.case))
+                    table.insert(context.setBy[change.mark], tostring(case.index))
                 end
             end
         end
@@ -1273,8 +1385,8 @@ function p.justiceCases(frame)
         local rows = {}
         for _, set in ipairs(sets) do
             for at, case in ipairs(set) do
-                case_keys[tostring(case.case)] = true
-                local note = note_for('justice', case.case)
+                case_keys[tostring(case.index)] = true
+                local note = note_for('justice', case.index)
                 -- An editors' note sits under what the NPC says, so a phone keeps
                 -- three columns; what approving needs is the game's, under any
                 -- editors' wording of the cell.
@@ -1296,7 +1408,7 @@ function p.justiceCases(frame)
                     return ''
                 end)() or ''
                 local dismissed = changes_on(case, 2, context)
-                rows[#rows + 1] = { key = case.case, line = at < #set and 'class="cj-in-set"' or nil, cells = {
+                rows[#rows + 1] = { key = case.index, line = at < #set and 'class="cj-in-set"' or nil, cells = {
                     text = text .. picked(case, context)
                         .. (dismissed ~= '' and ('<div class="cj-rule">On Dismiss:</div>' .. dismissed) or '')
                         .. (remark and ('<div class="cj-note">' .. remark .. '</div>') or ''),
