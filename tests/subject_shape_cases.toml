@@ -6,7 +6,7 @@
 
 ["subjects/_core/bonus_entries.py"]
 "cast" = 1
-"hand code" = 175
+"hand code" = 178
 "regex" = 2
 
 ["subjects/_core/bonus_systems.py"]
@@ -260,8 +260,8 @@
 
 ["subjects/talents/talent_book_library/talent_book_library.py"]
 "cast" = 20
-"hand code" = 37
-"string rows" = 1
+"hand code" = 46
+"string rows" = 2
 
 ["subjects/talents/talent_tab.py"]
 "hand code" = 11
