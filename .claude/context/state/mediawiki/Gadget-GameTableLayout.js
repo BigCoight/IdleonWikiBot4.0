@@ -10,6 +10,8 @@
  * table's own (jquery.tablesorter) in both looks: in cards, the heading row is a sort bar.
  * In the table look the picture and name columns stay in view while the rest scrolls sideways
  * (gt-stick, each with its left edge set here from the widths of the pinned columns before it).
+ * A pinned cell is opaque: it takes the colour behind it from the stylesheet, read again whenever the
+ * theme changes (theme-dark / theme-light on the body), so it follows the theme switch without a reload.
  */
 ( function () {
 	'use strict';
@@ -68,20 +70,37 @@
 		} );
 	}
 
+	/** The cell of ``row`` that starts at ``column``, counting each cell's colspan; null where a wider cell covers it. */
+	function cellAt( row, column ) {
+		var at = 0;
+		for ( var index = 0; index < row.cells.length && at <= column; index++ ) {
+			if ( at === column ) {
+				return row.cells[ index ];
+			}
+			at += row.cells[ index ].colSpan || 1;
+		}
+		return null;
+	}
+
 	function pin( table ) {
 		var columns = pinnedColumns( table );
 		var left = 0;
 		columns.forEach( function ( column ) {
 			var widest = 0;
 			Array.prototype.forEach.call( table.rows, function ( row ) {
-				var cell = row.cells.length > column && !row.classList.contains( 'gt-group' ) ? row.cells[ column ] : null;
+				var cell = row.classList.contains( 'gt-group' ) ? null : cellAt( row, column );
 				if ( cell ) {
 					cell.classList.add( 'gt-stick' );
 					cell.style.left = left + 'px';
 					if ( !cell.style.backgroundColor ) {
+						// Marked as painted here, so a theme change reads it again; a page's own colour stays.
 						cell.style.backgroundColor = backgroundOf( cell );
+						cell.setAttribute( 'data-gt-painted', '1' );
 					}
-					widest = Math.max( widest, cell.getBoundingClientRect().width );
+					// A heading over several columns is not this column's width.
+					if ( ( cell.colSpan || 1 ) === 1 ) {
+						widest = Math.max( widest, cell.getBoundingClientRect().width );
+					}
 				}
 			} );
 			left += widest;
@@ -146,7 +165,9 @@
 		} );
 		table.gtSwapToggle = toggle;
 		var caption = table.querySelector( 'caption' );
-		var section = table.closest( '.mw-collapsible' );
+		// Only the list's own fold: its section box, or the table itself. A box the page wraps
+		// around several lists is not theirs.
+		var section = table.closest( '.gt-section' ) || ( table.classList.contains( 'mw-collapsible' ) ? table : null );
 		var collapse = ( caption && caption.querySelector( '.mw-collapsible-toggle' ) ) ||
 			( section && section.querySelector( '.mw-collapsible-toggle' ) );
 		if ( collapse ) {
@@ -178,4 +199,22 @@
 	window.addEventListener( 'resize', function () {
 		document.querySelectorAll( 'table.gt-swap.gt-as-table' ).forEach( pin );
 	} );
+
+	/** The body's theme classes: what the theme switch changes. */
+	function themeOf() {
+		return ( document.body.className.match( /\btheme-\S+/g ) || [] ).join( ' ' );
+	}
+
+	var theme = themeOf();
+	new MutationObserver( function () {
+		if ( themeOf() === theme ) {
+			return;
+		}
+		theme = themeOf();
+		document.querySelectorAll( 'table.gt-swap [data-gt-painted]' ).forEach( function ( cell ) {
+			cell.style.backgroundColor = '';
+			cell.removeAttribute( 'data-gt-painted' );
+		} );
+		document.querySelectorAll( 'table.gt-swap.gt-as-table' ).forEach( pin );
+	} ).observe( document.body, { attributes: true, attributeFilter: [ 'class' ] } );
 }() );

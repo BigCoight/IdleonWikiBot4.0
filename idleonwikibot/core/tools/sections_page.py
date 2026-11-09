@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.paths import REPO_ROOT, SECTIONS_ROOT
@@ -22,7 +23,7 @@ BAR, ESCAPED_BAR = "|", "\\|"
 
 def newest(root: Path = SECTIONS_ROOT) -> Version | None:
     """The newest build extracted under ``root``, in the archive's order; None where none is."""
-    held = [one.label for one in Archive().in_build_order() if (root / one.label / MANIFEST).is_file()]
+    held = [one.label for one in Archive().in_build_order() if generated_files.exists(root / one.label / MANIFEST)]
     return Version(held[-1], root) if held else None
 
 
@@ -42,7 +43,7 @@ def _row(version: Version, name: str, reading: list[str]) -> str:
 def render(version: Version) -> str:
     """The page for ``version``."""
     reading = readers()
-    names = sorted(path.stem for path in version.directory.glob("*.json") if path.name != MANIFEST)
+    names = sorted(path.stem for path in version.files() if path.name != MANIFEST)
     lines = [
         "# Sections",
         "",

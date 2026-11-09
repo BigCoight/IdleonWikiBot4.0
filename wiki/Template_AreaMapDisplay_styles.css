@@ -43,3 +43,13 @@
 .worldheader > .mw-collapsible-toggle {
 	overflow: hidden;
 }
+/* The page's contents box floats right of the worlds; on a narrow screen the
+   space beside it is too thin, so it stands above them. */
+.worldtoc {
+	float: right;
+}
+@media (max-width: 720px) {
+	.worldtoc {
+		float: none;
+	}
+}

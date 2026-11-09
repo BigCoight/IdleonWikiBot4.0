@@ -119,9 +119,14 @@ class BonusRows(View[BonusName]):
         return kind, system, cased(label_of(loader.get(by_name(entry.repository)).get(entry.key)))
 
     def _base(self, wiki: BonusSystemsFile, entry: BonusEntry) -> str:
-        """The name the page lists the bonus by before it is told apart: an item's title, else the file's pattern."""
+        """The name the page lists the bonus by before it is told apart: an item's title, the wiki's name for a
+        row the game names nowhere (`[names]`, by the row's place), else the file's pattern."""
         if entry.repository == ItemRepo.__name__:
             return title_of(self.titles, self.names, NameSource.ITEM, entry.key)
+        named = wiki.names.get(entry.repository, [])
+        keys = [key for key, _ in Loader.for_version(self.version).get(by_name(entry.repository)).items()] if named else []
+        if entry.key in keys and keys.index(entry.key) < len(named):
+            return named[keys.index(entry.key)]
         return listed_name(wiki.entry_for(entry.repository), entry)
 
     def _named(self, drawn: _Drawn, entry: BonusEntry, name: str) -> BonusName:

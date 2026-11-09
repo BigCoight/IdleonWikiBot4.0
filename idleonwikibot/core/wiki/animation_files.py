@@ -25,11 +25,11 @@ from pathlib import Path
 from PIL import Image
 
 from idleonwikibot.core.export.images import IMAGES_DIR
-from idleonwikibot.core.store import doubled
+from idleonwikibot.core.store import doubled, generated_files
 from idleonwikibot.core.tools.scenes.animated_crop import FOLDER as CUT_FOLDER
 from idleonwikibot.core.wiki import files, upload
 from idleonwikibot.core.wiki.client import DEFAULT_API, Refused, Wiki, WikiError
-from idleonwikibot.paths import GENERATED_ROOT
+from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import load, wiki_names
 
 NAME = "animation_files"
@@ -56,15 +56,15 @@ def npc_file(sheet: str) -> str:
     return f"{wiki_names().get('npc:' + stem.replace(' ', '_'), stem)}.gif"
 
 
-def manifest(version: str, root: Path = GENERATED_ROOT / "exported") -> dict[str, Path]:
+def manifest(version: str, root: Path = EXPORTED_ROOT) -> dict[str, Path]:
     """Each wiki file, to the exported file it is uploaded from."""
-    images = root / version / IMAGES_DIR
+    images = generated_files.place(root / version / IMAGES_DIR)
     left = set(load(NAME).get("left", {}))
     named = {npc_file(sheet.name): sheet for sheet in sorted((images / NPC_SHEETS).glob("*.gif"))
              if sheet.name not in left}
     named.update({wiki: images / path for wiki, path in load(NAME).get("files", {}).items()})
     # The shops and Killroy are written under the wiki file each is uploaded as.
-    named.update({gif.name: gif for gif in sorted((root / version / CUT_FOLDER).glob("*.gif"))})
+    named.update({gif.name: gif for gif in sorted(generated_files.place(root / version / CUT_FOLDER).glob("*.gif"))})
     if (images / "_index.json").is_file():
         for member in doubled.members(images, version):
             named[member.file] = images / member.path

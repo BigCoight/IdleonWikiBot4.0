@@ -33,6 +33,7 @@ from typing import TypedDict
 
 from pydantic import TypeAdapter
 
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.models.overrides.wiki.row_pictures import NewArt
 from idleonwikibot.models.plumbing.assets.asset import Asset
@@ -111,7 +112,7 @@ def animations(label: str, exported_root: Path, images: ImageIndex) -> list[tupl
 
 
 def _arrived(label: str, exported_root: Path) -> _Arrivals:
-    return _ARRIVALS.validate_json((exported_root / label / ARRIVALS).read_bytes())
+    return _ARRIVALS.validate_json(generated_files.read_bytes(exported_root / label / ARRIVALS))
 
 
 def asset_pattern(rule: Rule) -> re.Pattern[str] | None:

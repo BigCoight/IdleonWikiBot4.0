@@ -40,6 +40,8 @@ class CapeVineRules(Model):
     auto_skipped: str
     #: The item kind the vine takes.
     kind: str
+    #: None: the vine asks no item type, only the kind.
+    item_type: None = None
     #: The craft level that marks an item the vine never takes.
     uncraftable: int
 

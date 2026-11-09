@@ -65,10 +65,6 @@ generated/*
 !generated/exported/
 generated/exported/*
 !generated/exported/latest/
-# `history/` is committed as well: what each build sold of the game's
-# time-limited content, one record per capture of both archives. It is the only
-# copy git holds of what `archive-old/` sold (`core/store/history.py`).
-!generated/exported/history/
 generated/exported/latest/images/
 generated/exported/latest/find.sqlite
 generated/exported/latest/new/images/

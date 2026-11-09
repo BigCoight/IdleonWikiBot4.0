@@ -121,7 +121,7 @@ class Values[R: Model = Model]:
         rows: The repository (or `Sampled`) the block holds.
         key: Rows keyed by this field; ``group``: gathered in lists by this field; neither, a list.
         under: The dotted path the block sits at; the attribute's name, camel-cased, by default.
-        row: A row model adding a display column (`Shown`).
+        row: A row model adding a display column (`Shown`), typed by the block's rows.
         where: Only the rows whose field of this name holds (``made``).
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
         one: The repository holds one row, published as that row's fields (the Harp's rules).

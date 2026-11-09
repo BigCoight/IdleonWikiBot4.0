@@ -19,6 +19,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import add_version, resolve
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import sailing_map
@@ -46,7 +47,7 @@ def run(args: argparse.Namespace) -> int:
         islands = [one for _, one in SailingIslandRepo.load(
             Version(resolved.label, args.sections_root)
         ).items()]
-        images = ImageIndex(args.exported_root / resolved.label / "images")
+        images = ImageIndex(generated_files.place(args.exported_root / resolved.label / "images"))
         drawn = sailing_map.compose(islands, images)
     except (MissingArtefact, FileNotFoundError, KeyError, sailing_map.MissingPlacement) as error:
         return fail(error)

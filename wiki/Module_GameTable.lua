@@ -406,9 +406,11 @@ local function noted(spec, row, onCard)
     for _, column in ipairs(spec.columns) do
         if column.id == 'note' then hasNote = true end
         local cell = row.cells[column.id]
-        -- <column>= replaces the cell (a title, a picture, a value);
-        -- <column>_tip= adds a tooltip to it.
-        if note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
+        -- <column>= replaces the cell (a title, a picture, a value), except in a
+        -- column whose own part reads that argument (noted): the part draws it,
+        -- linked or formatted as its kind says. <column>_tip= adds a tooltip.
+        local drawsIt = column.notedBy == true or column.notedBy == spec.name
+        if not drawsIt and note[column.id] and note[column.id] ~= '' then cell = note[column.id] end
         local tip = note[column.id .. '_tip']
         if tip and tip ~= '' then cell = (cell or '') .. '{{Tooltip|' .. tip .. '|*}}' end
         cells[column.id] = cell
@@ -671,13 +673,14 @@ end
 
 -- A table's title cell with its row's box on the title's line. A cell of one
 -- line (a name) is a flex row, the name then the box, so the column widens to
--- hold both; a cell of several lines (a whole card) has the box floated right
+-- hold both, and the box wraps below the name where the column is too narrow
+-- for both; a cell of several lines (a whole card) has the box floated right
 -- before its text, beside its first line.
 local function titled(cell, level, row)
     if cell:find('<br', 1, true) or cell:find('\n', 1, true) then
         return levelBox(level, row, 'float') .. cell
     end
-    return '<div style="display:flex;align-items:flex-start;gap:6px"><div style="flex:1">' .. cell ..
+    return '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px"><div style="flex:1">' .. cell ..
         '</div>' .. levelBox(level, row) .. '</div>'
 end
 
@@ -805,7 +808,8 @@ local function drawTable(frame, spec, role, title, filled, cards)
             if level then boxed = true end
             local attrs = row.attrs or {}
             for at, column in ipairs(spec.columns) do
-                local cell = cells[column.id] or ''
+                local cell = cells[column.id]
+                cell = cell == nil and '' or tostring(cell)
                 if level and (column.id == title or (not title and at == 1)) then
                     cell = titled(cell, level, row)
                 end
@@ -928,7 +932,8 @@ local function drawUpgrades(frame, spec, role, title, filled)
             local image, body, chips, more, costs = '', '', {}, {}, {}
             local bodyId, imageId
             for _, column in ipairs(spec.columns) do
-                local cell = cells[column.id] or ''
+                local cell = cells[column.id]
+                cell = cell == nil and '' or tostring(cell)
                 if column.id == title then
                     -- drawn in the head
                 elseif role[column.id] == 'image' then
@@ -1268,20 +1273,28 @@ end
 
 --- The picker: a card per section (picture, name, count line), each a link to
 --- its section.
----   groups  { { id, name, image, count }, ... }
----   size    the pictures' height in px (default 48)
+---   groups   { { id, name, image, count }, ... }
+---   size     the pictures' height in px (default 48)
+---   banners  each card its picture alone, as wide as the picker allows, one
+---            under another (a world's banner); the name is the link's text
+---            for a reader that shows no picture
 function p.picker(spec)
     local cards = {}
     for at, group in ipairs(spec.groups) do
         local id = sectionId(group, spec.id, at)
         local name = group.name or id
-        cards[#cards + 1] = '<div class="gt-pick">' ..
-            (group.image and group.image ~= '' and ('<div class="gt-pick-icon">[[File:' .. group.image .. '|x' ..
-                (spec.size or 48) .. 'px|link=#' .. id .. '|' .. name .. ']]</div>') or '') ..
-            '<div class="gt-pick-text">[[#' .. id .. '|' .. name .. ']]' ..
-            (group.count and group.count ~= '' and ('<small>' .. group.count .. '</small>') or '') .. '</div></div>'
+        if spec.banners and group.image and group.image ~= '' then
+            cards[#cards + 1] = '<div class="gt-pick gt-pick-banner">[[File:' .. group.image .. '|link=#' .. id ..
+                '|' .. name .. ']]</div>'
+        else
+            cards[#cards + 1] = '<div class="gt-pick">' ..
+                (group.image and group.image ~= '' and ('<div class="gt-pick-icon">[[File:' .. group.image .. '|x' ..
+                    (spec.size or 48) .. 'px|link=#' .. id .. '|' .. name .. ']]</div>') or '') ..
+                '<div class="gt-pick-text">[[#' .. id .. '|' .. name .. ']]' ..
+                (group.count and group.count ~= '' and ('<small>' .. group.count .. '</small>') or '') .. '</div></div>'
+        end
     end
-    return '<div class="gt-picker">' .. table.concat(cards) .. '</div>'
+    return '<div class="gt-picker' .. (spec.banners and ' gt-picker-banners' or '') .. '">' .. table.concat(cards) .. '</div>'
 end
 
 --- Groups of rows as a picker and one collapsible section each.
@@ -1825,11 +1838,16 @@ local drawing = { values = {}, box = nil }
 --- A cell the table's at-level box drives (col.formula): the formula with each
 --- {name} filled from the row's field of that name, else the table's value, and
 --- {box} the box's field. Until a number is typed it shows the row's own value,
---- as an amount.
+--- as an amount. With `times` in place of the formula (a formula of L, the bot's),
+--- the cell is the row's value times `times` at the box's number, and the value
+--- itself while the box is empty.
 function KINDS.formula(value, part, row)
     if value == nil or not drawing.box then return KINDS.amount(value, part) end
     local box = 'at' .. tostring(drawing.box):gsub('[^%w_]', '_')
-    local formula = tostring(part.formula or ''):gsub('{([%w_]+)}', function(name)
+    local figure = type(value) == 'number' and string.format('%.15g', value) or tostring(value)
+    local written = part.times and (figure .. ' * coalesce(atlevel(' .. box .. ', ' ..
+        part.times .. '), 1)') or part.formula
+    local formula = tostring(written or ''):gsub('{([%w_]+)}', function(name)
         if name == 'box' then return box end
         local given = row[name]
         if given == nil then given = drawing.values[name] end
@@ -1873,6 +1891,14 @@ function KINDS.list(value, part, row)
     return table.concat(out, option(part.sep, row) or '<br>')
 end
 
+-- The table whose note a column's own part reads under the column's id (true:
+-- the table drawn), so a row note's argument is drawn by the part, not pasted in.
+local function notedBy(column, id)
+    local own = column.noted
+    if not own or own.note ~= id or own.page then return nil end
+    return own.table or true
+end
+
 -- The columns a declaration draws, a spread made one column per head, cut to
 -- the ids `wanted` names (all where it names none).
 local function declaredColumns(declared, wanted)
@@ -1904,7 +1930,7 @@ local function declaredColumns(declared, wanted)
             if not wanted or wanted[id] then
                 columns[#columns + 1] = { id = id, head = column.head, role = column.role, chip = column.chip,
                     align = column.align, cell = column.cell, trim = column.trim, card = column.card,
-                    cardLabel = column.cardLabel }
+                    cardLabel = column.cardLabel, notedBy = notedBy(column, id) }
                 makers[#makers + 1] = { id = id, draw = function(row) return drawPart(column, row) or '' end }
             end
         end
@@ -2561,6 +2587,23 @@ function p.values(subject, name)
     local data = mw.loadJsonData('Module:' .. subject .. '/data.json')
     local declared = data._tables and data._tables[name]
     return declared and declared.values or {}
+end
+
+--- {{#invoke:GameTable|value|<Subject>|<table>|<path>}}: one value a subject's data page publishes
+--- for a table, by a dotted path from the table (values.start.climbs, rows.1.unlock_text), for
+--- the figures an article's own sentences name.
+function p.value(frame)
+    local args = frame.args
+    local path = mw.text.trim(args[3] or '')
+    local data = mw.loadJsonData('Module:' .. mw.text.trim(args[1] or '') .. '/data.json')
+    local held = data._tables and data._tables[mw.text.trim(args[2] or '')]
+    for step in mw.text.gsplit(path, '.', true) do
+        held = type(held) == 'table' and held[tonumber(step) or step] or nil
+    end
+    if held == nil or type(held) == 'table' then
+        error('GameTable: no value ' .. path, 0)
+    end
+    return tostring(held)
 end
 
 --- The rows of a subject's table a call keeps, for a table a subject module

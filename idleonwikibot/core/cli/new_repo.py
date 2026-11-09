@@ -40,6 +40,7 @@ from idleonwikibot.core.cli import new_declared, section_draft
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.text import snake
@@ -126,14 +127,14 @@ def run(args: argparse.Namespace) -> int:
         return fail(error)
 
     path = directory / f"{args.section}.json"
-    if not path.is_file():
+    if not generated_files.exists(path):
         return fail(
             f"{resolved.label} has no section called {args.section!r}.\n"
             f"Find it with:\n"
             f"    python -m idleonwikibot sections --version {resolved.label} "
             f"--match {args.section.lower()}"
         )
-    data: Json = json.loads(path.read_text(encoding="utf-8"))
+    data: Json = json.loads(generated_files.read_bytes(path))
     fit = fit_of(data, args.name)
     if fit is None:
         return fail(f"{args.section} is {shape_of(data)}, which no section kind reads; see docs/sections.md.")

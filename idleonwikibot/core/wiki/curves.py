@@ -241,7 +241,7 @@ def _expression(one: PerLevel, scale: float = 1, lead: float = 0) -> str:
         start = lead + one.number("x1") * scale
         head = f"{n(start)} + " if start else ""
         if one.offset:
-            return f"{head}{n(scale)} × ⌊{counter} ÷ {n(one.number('x2'))}⌋" if scale != 1 else f"{head}⌊{counter} ÷ {n(one.number('x2'))}⌋"
+            return f"{head}{n(scale)} × floor({counter} ÷ {n(one.number('x2'))})" if scale != 1 else f"{head}floor({counter} ÷ {n(one.number('x2'))})"
         return f"{head}{n(scale)} per {n(one.number('x2'))} {_plural(one.counter)}"
     if kind in ("add", "addDecay"):
         per, base = one.number("per") * scale, one.base * scale
@@ -260,11 +260,11 @@ def _expression(one: PerLevel, scale: float = 1, lead: float = 0) -> str:
         return (f"min({n(x1)} + {n(x2)} × {counter} ÷ (50 + {term}), {n(x2)}) + "
                 f"{n(x2)} × {counter} ÷ (900 + {term})")
     if kind == "double":
-        return f"{n(one.number('per') * scale)} × {counter} × 2^⌊{counter} ÷ {n(one.number('every'))}⌋"
+        return f"{n(one.number('per') * scale)} × {counter} × 2^floor({counter} ÷ {n(one.number('every'))})"
     if kind == "cheaper":
         return f"100 × (1 − 1 ÷ (1 + {n(one.number('per') * scale)} × {counter} ÷ 100))"
     if kind == "ceil":
-        steps = f"⌈{counter} ÷ {n(one.number('every'))}⌉"
+        steps = f"ceil({counter} ÷ {n(one.number('every'))})"
         per = (one.per if one.per is not None else 1) * scale
         return steps if per == 1 else f"{n(per)} × {steps}"
     raise ValueError(f"no per-level curve {kind!r}; the shapes are {sorted(CURVES)}")
@@ -276,15 +276,15 @@ def curve_text(one: PerLevel, form: str = "value") -> str:
     ``form`` is the mark the fill stands for (:data:`FORMS`):
 
     - ``value``: ``{20 per level}``, ``{25 + 2.5 per level}``,
-      ``{40 × level ÷ (70 + level)}``, ``{N × level × 2^⌊level ÷ 50⌋}``,
-      ``{⌈level ÷ 4⌉}``, ``{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}`` (a cost
+      ``{40 × level ÷ (70 + level)}``, ``{N × level × 2^floor(level ÷ 50)}``,
+      ``{ceil(level ÷ 4)}``, ``{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}`` (a cost
       cut by a bonus that grows without end, ``cheaper``). A ``decayMulti`` curve is a multiplier already:
       ``{1 + 2.4 × level ÷ (70 + level)}``.
     - ``multi``: ``{1 + 0.1633 per level}``, the value in hundredths over 1.
-    - ``up``: ``{⌈5 × level ÷ (1000 + level)⌉}``, the value rounded up.
+    - ``up``: ``{ceil(5 × level ÷ (1000 + level))}``, the value rounded up.
 
     A curve the game floors (``round`` ``down``) writes its value as
-    ``{⌊42.5 + 7.5 per level⌋}``.
+    ``{floor(42.5 + 7.5 per level)}``.
 
     **A multiplier is written without its ``x``.** The game's own text carries
     it after the mark (``}x higher Fuel Capacity``, ``{x Worship Charge``), so
@@ -304,9 +304,9 @@ def curve_text(one: PerLevel, form: str = "value") -> str:
         scale = 1 if one.kind == "decayMulti" else 0.01
         return "{1 + " + _expression(one, scale) + "}"
     if form == "up":
-        return "{⌈" + _expression(one) + "⌉}"
+        return "{ceil(" + _expression(one) + ")}"
     if one.round == "down":
-        return "{⌊" + _expression(one) + "⌋}"
+        return "{floor(" + _expression(one) + ")}"
     return "{" + _expression(one) + "}"
 
 

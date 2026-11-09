@@ -8,7 +8,7 @@ Reads the Legends of Idleon game files, exports them as typed JSON, and keeps th
 - `idleonwikibot/facts/`: values the game holds in code, read by shapes and hand readers.
 - `idleonwikibot/subjects/`: one wiki page's data (`data.json` tables), built from repositories and facts.
 - `idleonwikibot/core/`: the machinery (`extract`, `logic`, `export`, `store`, `wiki`, `cli`, `tools`, `diff`).
-- `archive/` (captured builds), `generated/` (rebuilt output), `wiki/` (handed-over wiki pages), `docs/` (the manual), `.claude/` (tasks, decisions, standards, rules).
+- `archive/` (captured builds), `generated/` (rebuilt output: one folder, the main checkout's; a worktree reads it in place and writes only its overlay, `generated/branches/<branch>/`), `wiki/` (handed-over wiki pages), `docs/` (the manual), `.claude/` (tasks, decisions, standards, rules).
 - Pipeline: extract writes `generated/sections/<v>/`; repositories export `generated/exported/<v>/`. A repository never reads the bundle; a model never reads a repository; the wiki side reads repositories, never raw sections.
 
 ## The seams: extend these, never copy them
@@ -23,7 +23,7 @@ Reads the Legends of Idleon game files, exports them as typed JSON, and keeps th
 | A wiki table | `Subject`, `Table` (`core/wiki/subject.py`) and `Module:GameTable` |
 | Reading or writing the wiki | `core/wiki/client.py`, `sandbox_write.py`, `handover.py`, `files.py` |
 | Names, lists, pictures | `core/text.py`, `core/wiki/words.py`, `core/wiki/files.py` |
-| An override | a file named in `repos/_core/overrides/loader.py` `FILES_IN`, with a check against each build |
+| An override | a file in the `overrides/` folder whose kind of claim it makes (`repos/_core/overrides/loader.py` reads where it is), with a check against each build |
 | Tests | cuts (`cut`, `cut_build`, `tmp_build` in `tests/conftest.py`) for exact values; `newest` for invariants |
 
 Before writing a helper, search `docs/library.md` (every shared function by need, written by `library`); `tests/test_banned_patterns.py`, `test_identical_functions.py` and `test_package_habits.py` fail a copy and name the helper to use. A missing piece is added to the library with a test, not copied into one subject. Read the value from the game before typing it; a typed value needs its check.

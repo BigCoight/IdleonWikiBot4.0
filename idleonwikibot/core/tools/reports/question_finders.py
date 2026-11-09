@@ -25,6 +25,7 @@ from typing import Any
 from idleonwikibot import paths
 from idleonwikibot.core.logic.rules import RuleRecord
 from idleonwikibot.core.save.evidence import describe, newest_save
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.tools.reports.shipped_names import row_id
@@ -119,7 +120,7 @@ def save_containers(
     """Every `save.<container>[<literal>]` read, grouped by container."""
     shipped_dir = SECTIONS / version
     shipped_names = {
-        p.stem for p in shipped_dir.glob("*.json") if not p.stem.startswith("_")
+        p.stem for p in generated_files.json_files(shipped_dir) if not p.stem.startswith("_")
     }
 
     found: dict[str, SaveContainer] = {}
@@ -132,9 +133,7 @@ def save_containers(
     for container in found.values():
         if container.name in shipped_names:
             container.shipped = True
-            rows = json.loads(
-                (shipped_dir / f"{container.name}.json").read_text(encoding="utf-8")
-            )
+            rows = json.loads(generated_files.read_bytes(shipped_dir / f"{container.name}.json"))
             container.shipped_rows = len(rows) if isinstance(rows, (list, dict)) else None
     return found
 
@@ -211,7 +210,7 @@ def ragged_indexes(version: str) -> list[RaggedIndex]:
     for section, index, _why, hits in unknown_indexes(REPORTS / "unknown-indexes.md"):
         if (section, index) in known:
             continue
-        data = json.loads((sections_dir / f"{section}.json").read_text(encoding="utf-8"))
+        data = json.loads(generated_files.read_bytes(sections_dir / f"{section}.json"))
         row = data[index] if 0 <= index < len(data) else None
         width = len(row) if isinstance(row, list) else None
 
@@ -323,9 +322,9 @@ def unreached_rows(version: str, sections: set[str] | None = None) -> list[Unrea
     found: list[UnreachedRow] = []
     for section in sorted(wanted):
         path = SECTIONS / version / f"{section}.json"
-        if not path.is_file():
+        if not generated_files.exists(path):
             continue
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(generated_files.read_bytes(path))
         if not isinstance(data, list):
             continue
         for index, row in enumerate(data):
@@ -640,10 +639,10 @@ def unread_curves(version: str, root: Path = SECTIONS) -> list[UnreadCurve]:
     found: list[UnreadCurve] = []
     for table, column in sorted(_curve_columns().items()):
         path = root / version / f"{table}.json"
-        if not path.is_file():
+        if not generated_files.exists(path):
             continue
         try:
-            rows = json.loads(path.read_text(encoding="utf-8"))
+            rows = json.loads(generated_files.read_bytes(path))
         except (OSError, json.JSONDecodeError):
             continue
         names: Counter[str] = Counter()

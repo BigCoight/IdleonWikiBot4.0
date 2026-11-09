@@ -38,6 +38,28 @@ PROJECT_NAMESPACE = 4
 #: The page every embargo is a subpage of.
 EMBARGOES = "IdleOn:Embargoes"
 
+#: Where the images export writes each scenery animation (``<folder>/<animation>.gif``), and the
+#: asset path a rule names one by: ``scenery/<animation>`` (an animation's name is unique), or
+#: ``scenery/<folder>/<animation>`` for an actor type whose animations have plain names (``Portal/green``).
+SCENERY_EXPORT = "Scenery/Sprites"
+SCENERY = "scenery/"
+
+
+def scenery_animations(images: Path) -> dict[str, str]:
+    """Each scenery animation the images export wrote, as ``scenery/<name>`` and ``scenery/<folder>/<name>``,
+    to its path under ``images``.
+
+    The export names a file by the animation with its underscores opened out (``Research_Desk`` is
+    ``Research Desk.gif``), so each file answers to the animation's own name as well as its file's.
+    """
+    out: dict[str, str] = {}
+    for animation in sorted((images / SCENERY_EXPORT).rglob("*.gif")):
+        written = animation.relative_to(images).as_posix()
+        out.setdefault(f"{SCENERY}{animation.stem}", written)
+        out.setdefault(f"{SCENERY}{animation.stem.replace(' ', '_')}", written)
+        out.setdefault(f"{SCENERY}{animation.parent.name}/{animation.stem}", written)
+    return out
+
 
 class Action(StrEnum):
     """What the plan does with one file."""
@@ -163,7 +185,7 @@ class ImageIndex:
         self.root = root
         index: dict[str, Any] = json.loads((root / "_index.json").read_text(encoding="utf-8"))
         self.version = str(index.get("version", ""))
-        self.written: dict[str, str] = dict(index["written"])
+        self.written: dict[str, str] = {**scenery_animations(root), **index["written"]}
         self._by_name: dict[str, list[str]] = {}
         for key, written in self.written.items():
             for name in {_file_name(key), _file_name(written)}:

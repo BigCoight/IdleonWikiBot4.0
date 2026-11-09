@@ -35,6 +35,7 @@ from idleonwikibot.core.cli.wiki_data import (
     build_run,
     recorded_reads,
 )
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.update_report import UpdateReport, load_report, problems_at
 from idleonwikibot.core.wiki import (
@@ -85,9 +86,9 @@ def _widths(version: Version) -> dict[str, int]:
 def _row_counts(root: Path) -> dict[str, int]:
     """Each repository's exported row count, by class name (the file's stem)."""
     counts: dict[str, int] = {}
-    for file in root.rglob("*.json"):
+    for file in generated_files.json_files(root, recursive=True):
         try:
-            data = json.loads(file.read_text(encoding="utf-8"))
+            data = json.loads(generated_files.read_bytes(file))
         except (OSError, ValueError):
             continue
         counts[file.stem] = len(data) if isinstance(data, (dict, list)) else 0
@@ -147,8 +148,8 @@ def _gathered(args: argparse.Namespace, report: UpdateReport, found: update_day.
     sections_of = {name: one for name, one in sections_of.items() if one}
     names = {s for one in sections_of.values() for s in one}
     found.stalled = update_day.stalled(_section_rows(then, names), _section_rows(now, names), sections_of, before, after)
-    found.held = held_written(folder_of(args.exported_root / found.label, Tree.CHANGES))
-    found.refused_reads, found.new_account_reads = update_day.refused_reads(problems_at(args.exported_root / found.label))
+    found.held = held_written(generated_files.place(folder_of(args.exported_root / found.label, Tree.CHANGES)))
+    found.refused_reads, found.new_account_reads = update_day.refused_reads(problems_at(generated_files.place(args.exported_root / found.label)))
 
 
 def _costs(args: argparse.Namespace, found: update_day.Findings) -> None:
@@ -188,7 +189,7 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
     classes = {one.title(): one for one in data_pages.declared()}
     index = None
     try:
-        index = files.ImageIndex(args.exported_root / found.label / "images")
+        index = files.ImageIndex(generated_files.place(args.exported_root / found.label / "images"))
     except FileNotFoundError:
         found.skipped["6. matching sprites"] = "no images export for this build"
 
@@ -277,7 +278,7 @@ def _text_effect(args: argparse.Namespace, found: update_day.Findings) -> None:
 
 def _animations(args: argparse.Namespace, found: update_day.Findings, wiki: Wiki) -> None:
     """Part 6b: the exported animations the wiki holds an older copy of, or has no file for (an NPC the game has added shows as a new file)."""
-    if not (args.exported_root / found.label / "images" / "Npc" / "Sprites").is_dir():
+    if not generated_files.place(args.exported_root / found.label / "images" / "Npc" / "Sprites").is_dir():
         found.skipped["6b. animations"] = f"no NPC and scenery export for this build: run sprites --version {found.label}"
         return
     named = animation_files.manifest(found.label, args.exported_root)
@@ -334,7 +335,7 @@ def run(args: argparse.Namespace) -> int:
     if args.offline:
         found.skipped["4-7. wiki parts"] = "--offline"
     if args.patch_notes:
-        changelog = args.exported_root / found.label / "changelog.md"
+        changelog = generated_files.place(args.exported_root / found.label / "changelog.md")
         try:
             found.patch_notes = update_day.patch_lines(
                 args.patch_notes.read_text(encoding="utf-8"), changelog.read_text(encoding="utf-8")

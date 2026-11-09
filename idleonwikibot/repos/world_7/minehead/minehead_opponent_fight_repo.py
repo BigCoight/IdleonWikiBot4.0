@@ -9,12 +9,13 @@ from idleonwikibot.facts._core.rules import RuleRefused
 from idleonwikibot.facts.world_7.minehead.minehead_opponent_rules import (
     MINEHEAD_OPPONENT_RULES,
 )
+from idleonwikibot.models.plumbing.server.server_documents import VARS
 from idleonwikibot.models.world_7.minehead.minehead_opponent_fight import (
     MineheadOpponentFight,
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.plumbing.server.server_var_repo import VARS, ServerVarRepo
+from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.world_7.minehead.minehead_opponent_repo import (
     MineheadOpponentRepo,
 )

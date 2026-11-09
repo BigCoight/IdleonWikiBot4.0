@@ -4,12 +4,16 @@ repository's arrival."""
 
 from __future__ import annotations
 
+import typing
 from collections.abc import Mapping
 
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.exported_data import ExportedRow
 from idleonwikibot.repos._core.combined import AnyCombined
+
+if typing.TYPE_CHECKING:
+    from idleonwikibot.repos._core.stacked import AnyStacked
 
 
 def recompose(
@@ -65,5 +69,13 @@ def combined_repositories() -> tuple[type[AnyCombined], ...]:
 
 
 def source_names() -> frozenset[str]:
-    """The class names of every repository a combined repository joins: sources, which the changelog files no page for."""
-    return frozenset(source.__name__ for repo in combined_repositories() for source in repo.sources())
+    """The class names of every repository a combined repository joins or a stacked one stacks: sources, which
+    the changelog files no page for."""
+    return frozenset(source.__name__ for repo in holding_repositories() for source in repo.sources())
+
+
+def holding_repositories() -> tuple[type[AnyCombined] | type[AnyStacked], ...]:
+    """Every combined and stacked repository: those whose rows hold their sources' rows."""
+    from idleonwikibot.repos._core.stacked import stacked_repositories
+
+    return (*combined_repositories(), *stacked_repositories())

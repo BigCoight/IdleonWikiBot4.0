@@ -27,6 +27,13 @@
 #
 # **A name two rows share is told apart where it is drawn** ("Bonus Ballot (Mining Efficiency)").
 # An item is listed by its title, its system and page by its item type (`[item_types]`).
+# **A row the game names nowhere** takes the wiki's name from `[names]`, by
+# repository, a list in the rows' order (the reef's corals); it is pictured by
+# that name where the wiki holds the file. The system's own page reads the same.
+
+[names]
+# The game draws each coral and names none.
+CoralReefUpgradeRepo = ["Brain Coral", "Carnation Coral", "Anemone Coral", "Pillar Coral", "Paragorgia Coral"]
 
 [list]
 targets = { boss = "bosses", worship = "worship mobs", "bug nest" = "bug nests" }
@@ -70,6 +77,11 @@ page = ""
 [[system]]
 repository = "DungeonKeychainBonusRepo"
 page = "Keychains"
+
+[[system]]
+repository = "HatRackHatRepo"
+page = "Hat Rack"
+name = "{} (Hat Rack)"
 
 [[system]]
 repository = "CapeVineCapeRepo"
@@ -264,6 +276,11 @@ page = "Spelunking"
 case = "title"
 
 [[system]]
+repository = "SpelunkingTunnelRepo"
+page = "Spelunking"
+name = "{name} Lore Bonus"
+
+[[system]]
 repository = "GameClassRepo"
 page = "Family bonus"
 name = "{} Family Bonus"
@@ -428,6 +445,10 @@ page = "Coral Reef"
 name = "Dancing Coral"
 
 [[system]]
+repository = "CoralReefUpgradeRepo"
+page = "Coral Reef"
+
+[[system]]
 repository = "BellMethodRepo"
 page = "The Caverns"
 name = "Bell Method"
@@ -522,7 +543,7 @@ name = "Captain Bonus"
 [[system]]
 repository = "ClamworksPromotionRepo"
 page = "The Clamworks"
-name = "Clamworks {}"
+name = "Clamworks Promotion {}"
 
 [[system]]
 repository = "FractalIslandBonusFacts"

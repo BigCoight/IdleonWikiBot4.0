@@ -23,6 +23,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import glyphs, world_maps
@@ -53,7 +54,7 @@ def run(args: argparse.Namespace) -> int:
         wrong = glyphs.missing(repo)
         if wrong:
             return fail("glyphs.toml does not match this build's fonts:\n  " + "\n  ".join(wrong))
-        images = ImageIndex(args.exported_root / resolved.label / "images")
+        images = ImageIndex(generated_files.place(args.exported_root / resolved.label / "images"))
         pictures = glyphs.pictures(images, repo)
     except (MissingArtefact, NotExtracted, FileNotFoundError, KeyError) as error:
         return fail(error)

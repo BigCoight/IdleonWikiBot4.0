@@ -3108,6 +3108,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Hat Rack",
+  "revid": 107511,
+  "summary": "New page: the Hat Rack, its hats and its multiplier, from the game's data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Help:Bot Data/Modules",
   "revid": 103330,
   "summary": "How to change how a table looks",
@@ -3273,6 +3279,18 @@
   "title": "Module:CapeVine/data.json",
   "revid": 107428,
   "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CapeVine/sandbox",
+  "revid": 107625,
+  "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:CapeVine/sandbox/data.json",
+  "revid": 107623,
+  "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
   "how": "created by the bot"
  },
  {
@@ -4908,6 +4926,30 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:HatRack",
+  "revid": 107509,
+  "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HatRack/data.json",
+  "revid": 107506,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HatRack/sandbox",
+  "revid": 107624,
+  "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:HatRack/sandbox/data.json",
+  "revid": 107622,
+  "summary": "Sandbox draft: the multiplier from the game's rule, drawn by GameTable",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:History",
   "revid": 105724,
   "summary": "History: draws a page's changes over every build from the bot's history data",
@@ -6468,15 +6510,27 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Worlds/names.json",
+  "revid": 107763,
+  "summary": "Worlds: the wiki's own names, links and pictures for the rows the game draws",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Worlds/sandbox",
-  "revid": 104288,
-  "summary": "Sandbox: draft module and data for review",
+  "revid": 107514,
+  "summary": "Sandbox: Module:Worlds drawing every station from the data",
   "how": "created by the bot"
  },
  {
   "title": "Module:Worlds/sandbox/data.json",
-  "revid": 104289,
-  "summary": "Sandbox: draft module and data for review",
+  "revid": 107532,
+  "summary": "Sandbox data for the Worlds stations draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/sandbox/names.json",
+  "revid": 107535,
+  "summary": "Sandbox: the wiki's own names, links and pictures for Worlds rows",
   "how": "created by the bot"
  },
  {
@@ -6840,6 +6894,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/AtomCollider",
+  "revid": 107528,
+  "summary": "Preview of AtomCollider's declared tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Birthday and Skeleton Key",
   "revid": 103964,
   "summary": "Sandbox: module calls to check",
@@ -7182,6 +7242,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Changes",
+  "revid": 107828,
+  "summary": "Sandbox draft: Changes",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Cooking",
   "revid": 99225,
   "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
@@ -7206,6 +7272,42 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Essence Icons and Card Boxes/Changes",
+  "revid": 107850,
+  "summary": "Change list for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Essence Icons and Card Boxes/Module:GameTable",
+  "revid": 107844,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Essence Icons and Card Boxes/Module:Glyphs/data.json",
+  "revid": 107848,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Essence Icons and Card Boxes/Module:Summoning",
+  "revid": 107846,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Essence Icons and Card Boxes/Module:Summoning/data.json",
+  "revid": 107847,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Essence Icons and Card Boxes/Template:GameTable/styles.css",
+  "revid": 107845,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Event Pets",
   "revid": 103963,
   "summary": "Sandbox: module calls to check",
@@ -7221,6 +7323,18 @@
   "title": "User:BigCoight/sandbox/Friend Bonuses",
   "revid": 103962,
   "summary": "Sandbox: module calls to check",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gallery Sources/Changes",
+  "revid": 107831,
+  "summary": "Sandbox draft: Gallery Sources/Changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Gallery Sources/The Gallery",
+  "revid": 107830,
+  "summary": "Sandbox draft: Gallery Sources/The Gallery",
   "how": "created by the bot"
  },
  {
@@ -7437,6 +7551,12 @@
   "title": "User:BigCoight/sandbox/Gaming Bonus Lists/Sneaking Bonuses",
   "revid": 104003,
   "summary": "Sandbox draft: Gaming imports and bonus lists",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hat Rack",
+  "revid": 107510,
+  "summary": "Sandbox draft: Hat Rack",
   "how": "created by the bot"
  },
  {
@@ -7698,6 +7818,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/InfoSkill",
+  "revid": 107877,
+  "summary": "Sandbox draft: InfoSkill",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/InfoSkill test",
+  "revid": 107878,
+  "summary": "Sandbox draft: InfoSkill test",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Infobox Look",
   "revid": 105284,
   "summary": "Item infobox: today's beside the proposed look",
@@ -7785,6 +7917,42 @@
   "title": "User:BigCoight/sandbox/Menagerie Ranks",
   "revid": 105404,
   "summary": "Menagerie rank box: the proposed look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:CapeVine",
+  "revid": 107615,
+  "summary": "Sandbox draft: Module:CapeVine",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:CapeVine/data.json",
+  "revid": 107616,
+  "summary": "Sandbox draft: Module:CapeVine/data.json",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:GameTable",
+  "revid": 107612,
+  "summary": "Sandbox draft: Module:GameTable",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:HatRack",
+  "revid": 107613,
+  "summary": "Sandbox draft: Module:HatRack",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:HatRack/data.json",
+  "revid": 107614,
+  "summary": "Sandbox draft: Module:HatRack/data.json",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Module:Worlds/sandbox",
+  "revid": 107512,
+  "summary": "Sandbox draft: Module:Worlds/sandbox",
   "how": "created by the bot"
  },
  {
@@ -8166,6 +8334,36 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Talent Book Library",
+  "revid": 107827,
+  "summary": "Sandbox draft: Talent Book Library",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Theme Switch and Atom Sources/Changes/Changes",
+  "revid": 107525,
+  "summary": "Sandbox pass: Theme Switch and Atom Sources changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Theme Switch and Atom Sources/MediaWiki:Gadget-GameTableLayout.js",
+  "revid": 107523,
+  "summary": "Sandbox pass: Theme Switch and Atom Sources changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Theme Switch and Atom Sources/Module:AtomCollider/data.json (laid out)",
+  "revid": 107524,
+  "summary": "Sandbox pass: Theme Switch and Atom Sources changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Tiny Cogs",
+  "revid": 107872,
+  "summary": "Sandbox draft: Tiny Cogs",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Tooltip Marks",
   "revid": 104159,
   "summary": "Item tooltip and ribbon text drafts",
@@ -8350,6 +8548,18 @@
   "revid": 100404,
   "summary": "W24 draft for review: per-level fills (sandbox; no live page changes)",
   "how": "named in .claude/tasks/W38-delete-unused-bot-only-pages-sandboxes-first.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Worlds",
+  "revid": 107513,
+  "summary": "Sandbox draft: Worlds",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Worlds Changes",
+  "revid": 107531,
+  "summary": "Sandbox draft: Worlds Changes",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/ZenithMarket",

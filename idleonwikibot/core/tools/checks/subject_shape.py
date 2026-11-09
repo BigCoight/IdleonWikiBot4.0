@@ -10,7 +10,9 @@ repositories, and validation in repositories and override claims. Read from each
 - ``validation``: ``needs(``, ``FactMissing``, ``raise``, or a raw ``load(`` of an override;
 - ``cast``: an ``int(`` or ``float(`` call;
 - ``regex``: a ``re.`` call;
-- ``row model elsewhere``: a row model in a module that declares no subject.
+- ``row model elsewhere``: a row model in a module that declares no subject;
+- ``hand code``: a statement inside a function other than a ``Shown`` row's ``of``: counted by
+  statement, so folding several functions into one large one does not hide it.
 """
 
 from __future__ import annotations
@@ -44,6 +46,11 @@ def departures(source: str) -> Counter[str]:
         found["row model elsewhere"] += len(rows)
     for row in rows:
         found["Any"] += sum(1 for node in ast.walk(row) if isinstance(node, ast.Name) and node.id == "Any")
+    shown = {id(item) for node in classes if "Shown" in _bases(node)
+             for item in node.body if isinstance(item, ast.FunctionDef) and item.name == "of"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef) and id(node) not in shown:
+            found["hand code"] += sum(1 for inner in ast.walk(node) if isinstance(inner, ast.stmt)) - 1
     for node in ast.walk(tree):
         if isinstance(node, ast.Raise) or isinstance(node, ast.Name) and node.id == "FactMissing" and isinstance(node.ctx, ast.Load):
             found["validation"] += 1

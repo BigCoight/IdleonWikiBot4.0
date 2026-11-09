@@ -9,7 +9,7 @@ from idleonwikibot.models._core.types import Numeric
 
 
 class TypeRange(Model):
-    """From ``start`` coins the type is ``min(⌊coins / per⌋ % modulo, most)``."""
+    """From ``start`` coins the type is ``min(floor(coins / per) % modulo, most)``."""
 
     class Meta:
         whole = True

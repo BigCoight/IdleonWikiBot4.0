@@ -32,7 +32,7 @@ class ClamworksPromotionRepo(Repository[ClamworksPromotion]):
             return
         for index, text in enumerate(section[SPELUNKY_ROW]):
             try:
-                promotion = ClamworksPromotion(index=index, bonus=text)
+                promotion = ClamworksPromotion(index=index, promotion=index + 1, bonus=text)
             except ValueError as error:
                 self.version.problem(f"Spelunky[{SPELUNKY_ROW}][{index}]: {error}")
                 continue

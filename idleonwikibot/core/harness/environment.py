@@ -151,6 +151,6 @@ def _section_names(version: Version) -> list[str]:
     """
     return [
         path.stem
-        for path in version.directory.glob("*.json")
+        for path in version.files()
         if not path.name.startswith("_")
     ]

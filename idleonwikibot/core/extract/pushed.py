@@ -9,7 +9,8 @@ where the prototype's own code reads the index.
 The ``n``-th element is the ``n``-th push in the order the initialising code
 runs:
 
-- the two arms of one ``if``/``else`` push once between them;
+- the two arms of one ``if``/``else``, or of one ``c ? push(a) : push(b)``,
+  push once between them;
 - a push inside a loop's body refuses, because the positions after it are not
   fixed;
 - a push of a temporary list (``this._DL1=[], this._DL1.push("a"), ...,
@@ -136,16 +137,20 @@ def _in_loop_body(node: Node) -> bool:
 
 
 def _in_else_of_a_pushing_if(node: Node, pushes: list[Node]) -> bool:
-    parent = node.parent
+    """Whether ``node`` is in the other arm of an ``if`` or a ternary whose first arm pushes."""
+    child, parent = node, node.parent
     while parent is not None and parent.type not in FUNCTION:
-        if parent.type == "else_clause" and parent.parent is not None:
-            consequence = parent.parent.child_by_field_name("consequence")
-            if consequence is not None and any(
-                consequence.start_byte <= one.start_byte < consequence.end_byte for one in pushes
-            ):
-                return True
-        parent = parent.parent
+        branch = parent.parent if parent.type == "else_clause" else None
+        if branch is None and parent.type == "ternary_expression" and child == parent.child_by_field_name("alternative"):
+            branch = parent
+        if branch is not None and _pushes_within(branch.child_by_field_name("consequence"), pushes):
+            return True
+        child, parent = parent, parent.parent
     return False
+
+
+def _pushes_within(arm: Node | None, pushes: list[Node]) -> bool:
+    return arm is not None and any(arm.start_byte <= one.start_byte < arm.end_byte for one in pushes)
 
 
 def pushes_from(call: Node, source: bytes) -> list[Literal]:

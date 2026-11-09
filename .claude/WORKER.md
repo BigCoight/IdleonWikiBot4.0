@@ -19,12 +19,12 @@ You were given a task: `Do task <id>, go.` (an id is a kind letter and a number:
   If it exists, continue it (read `.claude/handoff/<id>.md` there first).
 - `git branch --show-current` must say your branch before every commit. Write only inside your worktree. Files that are not yours: leave them exactly alone.
 - **Merge `main` into your branch** whenever it moves. **Never merge your branch into `main`. Never push. Never `--force`. Never remove a worktree.**
-- The interpreter is the main checkout's `.venv\Scripts\python.exe`. A worktree has no `generated/`: tests needing it skip there. **Never link `generated/` or `archive-old/` into a worktree** (mklink, junction or symlink): removing the worktree empties the main checkout's folder through the link. Pass `--sections-root ../IdleonWikiBot4.0/generated/sections`, `--archive-root ../IdleonWikiBot4.0/archive-old` or run the command from the main checkout instead.
+- The interpreter is the main checkout's `.venv\Scripts\python.exe`. A worktree has no `generated/` of its own: it reads the main checkout's in place, and its runs write only its overlay, `generated/branches/<branch>/` in the main checkout. Tests read the main checkout's builds. **Never link `generated/` or `archive-old/` into a worktree** (mklink, junction or symlink): removing the worktree empties the main checkout's folder through the link.
 
 ## Code that lasts
 
 - **No hand plumbing.** The commit hook runs ruff, mypy, mypy with `Any` refused, strict basedpyright (what Pylance sees) and the guard suite on every commit. **Never `--no-verify`.**
-- Every list is per file and per kind and only falls: banned patterns, shortcuts, subject-shape departures, `Any` types, Pylance errors, repeated reasons, sizes. A new file holds none. A row added to a list, a count raised, an allowance widened or a case moved to another file sends the branch back.
+- Every list is per file and per kind and only falls: banned patterns, shortcuts, subject-shape departures, `Any` types, Pylance errors, repeated reasons, sizes, subject hand code, module habits (markup, formulas, style, prose in Lua). A new file holds none. A row added to a list, a count raised, an allowance widened or a case moved to another file sends the branch back, and `tests/test_exception_lists_never_rise_on_a_branch.py` fails it against the branch's merge-base with main.
 - When a guard refuses something, the missing piece goes into the library once, with a test. It is never moved to another file or layer.
 - Read the value from the game before typing it; a value the game holds that no fact reads yet is `pending(..., why="fact: …")` where the rule runs. No wiki words below subjects. Units only through their named conversions.
 - Python files under 400 lines, functions under about 60. Documentation states the rule, never the story; nothing names a task, a decision number or an assistant.

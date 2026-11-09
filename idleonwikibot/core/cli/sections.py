@@ -18,6 +18,7 @@ import argparse
 from idleonwikibot.core.cli.common import add_archive_root, add_common, fail
 from idleonwikibot.core.cli.resolve import add_version, resolve
 from idleonwikibot.core.diff.sections import load_manifest
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.entry import Artefact
@@ -48,7 +49,7 @@ def run(args: argparse.Namespace) -> int:
     resolved.report()
 
     manifest_path = args.sections_root / resolved.label / "_manifest.json"
-    if manifest_path.is_file():
+    if generated_files.exists(manifest_path):
         print(f"reading {manifest_path}")
         manifest = load_manifest(resolved.label, args.sections_root)
     elif found is not None and found.holds(Artefact.MANIFEST):

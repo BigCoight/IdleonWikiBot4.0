@@ -61,6 +61,7 @@
 "Menagerie Costs" = 650
 "Tome" = 109
 "Codex Quests" = 492
+"Summoning Essences" = 628
 
 [[glyph]]
 font = 109
@@ -233,3 +234,67 @@ alt = "World 7"
 trim = true
 scale = 3
 seen = "the Codex's quest list, drawn in font 492: the world 7 icon beside a world's quests"
+
+[[glyph]]
+font = 628
+character = '!'
+file = "White Essence Text Icon.png"
+alt = "White Essence"
+trim = true
+seen = "Summoning's essence counts: character 0 of the screen's essence text in font 628 -- the white essence"
+
+[[glyph]]
+font = 628
+character = '@'
+file = "Green Essence Text Icon.png"
+alt = "Green Essence"
+trim = true
+seen = "Summoning's essence counts: character 1 of the screen's essence text in font 628 -- the green essence"
+
+[[glyph]]
+font = 628
+character = '#'
+file = "Yellow Essence Text Icon.png"
+alt = "Yellow Essence"
+trim = true
+seen = "Summoning's essence counts: character 2 of the screen's essence text in font 628 -- the yellow essence"
+
+[[glyph]]
+font = 628
+character = '$'
+file = "Blue Essence Text Icon.png"
+alt = "Blue Essence"
+trim = true
+seen = "Summoning's essence counts: character 3 of the screen's essence text in font 628 -- the blue essence"
+
+[[glyph]]
+font = 628
+character = '&'
+file = "Purple Essence Text Icon.png"
+alt = "Purple Essence"
+trim = true
+seen = "Summoning's essence counts: character 4 of the screen's essence text in font 628 -- the purple essence"
+
+[[glyph]]
+font = 628
+character = ')'
+file = "Red Essence Text Icon.png"
+alt = "Red Essence"
+trim = true
+seen = "Summoning's essence counts: character 5 of the screen's essence text in font 628 -- the red essence"
+
+[[glyph]]
+font = 628
+character = '{'
+file = "Cyan Essence Text Icon.png"
+alt = "Cyan Essence"
+trim = true
+seen = "Summoning's essence counts: character 6 of the screen's essence text in font 628 -- the cyan essence"
+
+[[glyph]]
+font = 628
+character = '构'
+file = "Teal Essence Text Icon.png"
+alt = "Teal Essence"
+trim = true
+seen = "Summoning's essence counts: character 7 of the screen's essence text in font 628 -- the teal essence"

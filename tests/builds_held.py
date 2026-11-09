@@ -12,12 +12,13 @@ from idleonwikibot.core.extract.runner import (
     MANIFEST,
 )
 from idleonwikibot.core.extract.sections import safe_filename
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 
 
 def newest_label() -> str | None:
     """The newest build extracted here, in the archive's order."""
-    held = [one.label for one in Archive().in_build_order() if (SECTIONS / one.label / MANIFEST).is_file()]
+    held = [one.label for one in Archive().in_build_order() if generated_files.exists(SECTIONS / one.label / MANIFEST)]
     return held[-1] if held else None
 
 
@@ -44,12 +45,12 @@ def missing_sections(directory: Path) -> tuple[str, ...]:
     asks for a build asks through here.
     """
     manifest = directory / MANIFEST
-    if not manifest.is_file():
+    if not generated_files.exists(manifest):
         return ()
-    payload = json.loads(manifest.read_text(encoding="utf-8"))
+    payload = json.loads(generated_files.read_bytes(manifest))
     return tuple(
         str(section["name"])
         for section in payload.get("sections", [])
         if section.get("status") == "extracted"
-        and not (directory / f"{safe_filename(str(section['name']))}.json").is_file()
+        and not generated_files.exists(directory / f"{safe_filename(str(section['name']))}.json")
     )

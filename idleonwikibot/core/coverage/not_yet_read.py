@@ -39,6 +39,7 @@ from idleonwikibot.core.logic.handlers import (
     ruled_blocks,
 )
 from idleonwikibot.core.logic.report import Decipherer
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.models._core.plain_values import Shipped
@@ -239,12 +240,12 @@ def load(label: str, exported_root: Path) -> NotYetRead:
             writes them.
     """
     path = exported_root / label / NOT_YET_READ_FILE
-    if not path.is_file():
+    if not generated_files.exists(path):
         raise FileNotFoundError(
             f"No {NOT_YET_READ_FILE} for {label}. It is written by `update`, or by:\n"
             f"    python -m idleonwikibot not-yet-read --version {label}"
         )
-    return NotYetRead.from_json(json.loads(path.read_text(encoding="utf-8")))
+    return NotYetRead.from_json(json.loads(generated_files.read_bytes(path)))
 
 
 # ----------------------------------------------------------------------
@@ -263,12 +264,12 @@ def _formulas_and_tables(records: dict[str, Any]) -> dict[str, _Handler]:
 
 
 def _rules(path: Path) -> dict[str, str]:
-    if not path.is_file():
+    if not generated_files.exists(path):
         raise FileNotFoundError(
             f"No {path}. It is written by:\n"
             f"    python -m idleonwikibot logic --version {path.parent.parent.name} --markdown"
         )
-    raw: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    raw: dict[str, Any] = json.loads(generated_files.read_bytes(path))
     return {name: str(one["formula"]) for name, one in raw.items()}
 
 
@@ -541,7 +542,7 @@ def _previous(label: str, archive: Archive, exported_root: Path) -> _Previous:
         rules = None
     handlers: dict[str, str] | None = None
     columns: set[tuple[str, int, int]] = set()
-    if (exported_root / before / "logic" / HANDLERS_FILE).is_file():
+    if generated_files.exists(exported_root / before / "logic" / HANDLERS_FILE):
         records = load_handlers(before, exported_root)
         handlers = {name: one.formula for name, one in records.items()}
         columns = set(_column_readers(_formulas_and_tables(records)))

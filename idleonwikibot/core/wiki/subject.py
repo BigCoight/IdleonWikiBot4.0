@@ -78,6 +78,7 @@ from idleonwikibot.core.wiki.table import (
     Tabs,
 )
 from idleonwikibot.models._core.field_reads import is_class, is_model, own_attributes
+from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.places import Place
 
@@ -192,7 +193,8 @@ class Subject(_Checks):
         )
 
     def read(self, row: Drawn, name: str) -> object:
-        """A field of a row: this subject's method of that name, else the row's own, its derived values included.
+        """A field of a row: this subject's method of that name, else the row's own, its derived values included;
+        an item's id (`ItemId`) as the item's name on the wiki.
 
         Raises:
             UnknownField: Naming the field, when neither has it. A column that
@@ -208,7 +210,7 @@ class Subject(_Checks):
                 return row[name]
         elif hasattr(row, name):
             found: object = getattr(row, name)
-            return found
+            return self.source.item_name(found) if isinstance(found, ItemId) else found
         elif isinstance(row, Derives) and name in (derived := row.derived()):
             return derived[name]
         raise UnknownField(f"{type(self).__name__}: no method or row field {name!r} ({type(row).__name__})")

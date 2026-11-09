@@ -46,7 +46,7 @@ from idleonwikibot.core.store.capture import CaptureResult, GameInputs, capture
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.event_shop import Unfiled, unfiled
 from idleonwikibot.core.store.images import archived_pak
-from idleonwikibot.core.store.latest import refresh
+from idleonwikibot.core.store.latest import refresh, retire_replaced
 from idleonwikibot.core.store.naming import Name, derive
 from idleonwikibot.core.store.new import write_new
 from idleonwikibot.core.store.rederive import (
@@ -518,7 +518,7 @@ def _latest(build: Build) -> str:
         build.result.held = reasons
         raise Hold(f"latest/ left as it was: {len(reasons)} reason(s)")
     build.result.mirrored = refresh(build.exported_root, build.label)
-    return f"{build.result.mirrored} files"
+    return f"{build.result.mirrored} files; {retire_replaced(build.archive, build.label, build.sections_root, build.exported_root)}"
 
 
 def held_back(build: Build) -> list[str]:

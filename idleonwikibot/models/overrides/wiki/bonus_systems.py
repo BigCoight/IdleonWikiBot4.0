@@ -53,6 +53,8 @@ class BonusSystemsFile(OverrideFile):
     vial: BonusSystemsVial
     item_types: dict[str, BonusItemType] = {}
     system: list[BonusSystem] = []
+    #: Names for a repository's rows where the game names none, by place (`[names]`).
+    names: dict[str, list[str]] = {}
 
     def entry_for(self, repository: str) -> BonusSystem:
         """``repository``'s entry; one with every default where the file has none."""

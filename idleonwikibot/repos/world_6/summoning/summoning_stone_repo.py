@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import re
 
+from idleonwikibot.facts.world_6.summoning.summoning_essence_glyphs import (
+    SUMMONING_ESSENCE_GLYPHS,
+)
 from idleonwikibot.facts.world_6.summoning.summoning_stones import SUMMONING_STONES
 from idleonwikibot.models._core.plain_values import (
     Texts,
@@ -41,7 +44,9 @@ class SummoningStoneRepo(Repository[SummoningStone]):
     stone fields its whole list. A position named ``_`` holds no opponent (as
     `SummoningBattleRepo` reads it); a fight whose Deathnote monster has no
     opponent is reported and left out. Without the code fact the stones have no
-    opponents and no boss position, and keep their boss figures.
+    opponents and no boss position, and keep their boss figures. A stone's
+    essence icon is the character of ``summoning_essence_glyphs``' text at the
+    stone's number; a stone past the essences the screen draws has none.
     """
 
     enemy_lists = Section(Texts, "SummonEnemies")
@@ -68,6 +73,7 @@ class SummoningStoneRepo(Repository[SummoningStone]):
         offset = found.deathnote_offset if found is not None else None
         fights = dict(found.fights or {}) if found is not None else {}
         boss_first = ids.index(first[BOSS_MODE]) if first.get(BOSS_MODE) in ids else None
+        icons = self.fact(SUMMONING_ESSENCE_GLYPHS)
         for stone in range(len(enemies[BOSS_HP])):
             try:
                 row = SummoningStone(
@@ -80,6 +86,8 @@ class SummoningStoneRepo(Repository[SummoningStone]):
                     if stone < len(enemies[BOSS_DAMAGE])
                     else None,
                     boss_hp=number_or_none(enemies[BOSS_HP][stone]),
+                    essence_font=icons.font if icons is not None else None,
+                    essence_glyph=icons.glyphs[stone] if icons is not None and stone < len(icons.glyphs) else None,
                 )
             except ValueError as error:
                 self.version.problem(f"Summoning stone {stone}: {error}")

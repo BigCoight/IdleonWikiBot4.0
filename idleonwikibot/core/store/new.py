@@ -54,6 +54,7 @@ from idleonwikibot.core.diff.assets import AssetDiff
 from idleonwikibot.core.diff.changelog.pages import PatchPages
 from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.entry import Artefact
 from idleonwikibot.core.store.report import Changelog
 
@@ -147,9 +148,9 @@ class Arrivals:
 def _image_index(exported_root: Path, label: str) -> dict[str, str]:
     """Asset id to the file the image export wrote for it, where it ran."""
     path = exported_root / label / "images" / IMAGE_INDEX
-    if not path.is_file():
+    if not generated_files.exists(path):
         return {}
-    payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    payload: dict[str, Any] = json.loads(generated_files.read_bytes(path))
     written: dict[str, str] = payload.get("written", {})
     return written
 
@@ -157,9 +158,9 @@ def _image_index(exported_root: Path, label: str) -> dict[str, str]:
 def _excluded(exported_root: Path, label: str) -> dict[str, str]:
     """Asset id to why the image export left it out, where it ran."""
     path = exported_root / label / "images" / IMAGE_INDEX
-    if not path.is_file():
+    if not generated_files.exists(path):
         return {}
-    payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    payload: dict[str, Any] = json.loads(generated_files.read_bytes(path))
     reasons: dict[str, str] = payload.get("excluded", {})
     return reasons
 
@@ -206,7 +207,7 @@ def _gather_art(report: Changelog, exported_root: Path, found: Arrivals) -> set[
             )
         )
         if where.startswith(SHEETS):
-            sheet = exported_root / report.new.label / "images" / where
+            sheet = generated_files.place(exported_root / report.new.label / "images" / where)
             found.sheets.append(
                 Sheet(
                     key=_stem(change.id),
@@ -311,7 +312,7 @@ def write_new(report: Changelog, exported_root: Path) -> Path:
     destination.mkdir(parents=True, exist_ok=True)
 
     written = _image_index(exported_root, report.new.label)
-    source = exported_root / report.new.label / "images"
+    source = generated_files.place(exported_root / report.new.label / "images")
     copied = [one for one in found.art if one.picture]
     if copied:
         pictures.mkdir(parents=True, exist_ok=True)

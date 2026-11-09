@@ -24,6 +24,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.store import generated_files
+
 
 @dataclass
 class RepoComparison:
@@ -66,18 +68,18 @@ class RepoComparison:
 
 
 def _load(path: Path) -> Any | None:
-    if not path.is_file():
+    if not generated_files.exists(path):
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(generated_files.read_bytes(path))
 
 
 def _filed(root: Path, folder: str, name: str) -> Path:
     """``<root>/<folder>/<name>.json``, or the one file of that name anywhere
     under ``root``: a reference written before a repository moved folder."""
     path = root / folder / f"{name}.json"
-    if path.is_file() or not root.is_dir():
+    if generated_files.exists(path) or not generated_files.place(root).is_dir():
         return path
-    found = sorted(root.rglob(f"{name}.json"))
+    found = [one for one in generated_files.json_files(root, recursive=True) if one.name == f"{name}.json"]
     return found[0] if len(found) == 1 else path
 
 

@@ -127,6 +127,54 @@
 	margin: 0;
 }
 
+/* A picture in a table cell keeps its own width. The site's stylesheet caps a
+   linked picture in a table at 100% (!important), and in a column sized by its
+   content that counts the picture as no width at all, so a narrow screen
+   squeezes a picture column to a sliver. The table view only: a card keeps the
+   cap, so a picture never spills past its card. */
+table.gt-table:not(.gt-ncards) td img,
+table.gt-ncards.gt-as-table td img {
+	max-width: none !important;
+}
+
+@media screen and (min-width: 851px) {
+	table.gt-ncards:not(.gt-as-cards) td img {
+		max-width: none !important;
+	}
+}
+
+/* A row with its own colour: class gt-tint on the row, the colour in --gt-row. In the
+   table look every cell takes it over the table's ground, so a pinned cell stays solid
+   while the rest scrolls under it. A card keeps its own ground, with the colour on its
+   border and behind its picture. */
+table.gt-table:not(.gt-ncards) > tbody > tr.gt-tint > td,
+table.gt-ncards.gt-as-table > tbody > tr.gt-tint > td {
+	background: linear-gradient(var(--gt-row), var(--gt-row)), var(--base-2);
+}
+table.gt-ncards.gt-as-cards > tbody > tr.gt-tint {
+	border: 1px solid var(--gt-row);
+}
+table.gt-ncards.gt-as-cards > tbody > tr.gt-tint > td.gt-img {
+	background: var(--gt-row);
+	border-radius: 3px;
+}
+
+@media screen and (min-width: 851px) {
+	table.gt-ncards:not(.gt-as-cards) > tbody > tr.gt-tint > td {
+		background: linear-gradient(var(--gt-row), var(--gt-row)), var(--base-2);
+	}
+}
+
+@media screen and (max-width: 850px) {
+	table.gt-ncards:not(.gt-as-table) > tbody > tr.gt-tint {
+		border: 1px solid var(--gt-row);
+	}
+	table.gt-ncards:not(.gt-as-table) > tbody > tr.gt-tint > td.gt-img {
+		background: var(--gt-row);
+		border-radius: 3px;
+	}
+}
+
 .gt-table th {
 	white-space: normal;
 	vertical-align: bottom;
@@ -674,6 +722,9 @@ table.gt-ncards.gt-as-cards > tbody > tr.gt-headrow > th {
 	font-size: 0.85em;
 	opacity: 0.7;
 	cursor: pointer;
+	/* Above the list it floats beside: a list drawn as cards would take its clicks. */
+	position: relative;
+	z-index: 2;
 }
 /* Inside the [Collapse] bar, on its right just before the arrow: the bar is a flex row
    whose arrow (::after) takes the free space, so the switch takes it instead. */
@@ -729,6 +780,21 @@ table.gt-ncards.gt-as-cards > tbody > tr.gt-headrow > th {
 }
 .gt-pick-text a {
 	font-weight: bold;
+}
+/* A picker of banners (banners = true): each card its picture alone, as wide as
+   the picker, one under another; a banner shrinks with the page and is never
+   drawn wider than it is. */
+.gt-picker.gt-picker-banners {
+	grid-template-columns: minmax(0, 1200px);
+}
+.gt-pick.gt-pick-banner {
+	padding: 0;
+	overflow: hidden;
+}
+.gt-pick-banner img {
+	display: block;
+	width: 100%;
+	height: auto;
 }
 .gt-pick-text small,
 .gt-section-head small {
@@ -822,6 +888,9 @@ table.gt-ncards.gt-as-cards > tbody > tr.gt-headrow > th {
 	}
 	.gt-picker {
 		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	}
+	.gt-picker.gt-picker-banners {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	/* stack (p.sections): each row's first cell across the section, the
 	   rest side by side under it. */
@@ -1464,7 +1533,8 @@ table.gt-ncards.gt-slots:not(.gt-as-table) > tbody > tr > td.gt-empty {
 }
 
 /* A card's level box is pinned to the card's top right corner, in every card look, and the
-   name keeps clear of it. */
+   name keeps clear of it. The top line holds only the picture and the name, at least as
+   tall as the box: a zero-height break sends every chip below it. */
 table.gt-ncards.gt-as-cards > tbody > tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
 	position: relative;
 }
@@ -1478,6 +1548,15 @@ table.gt-ncards.gt-as-cards > tbody > tr > td .gt-level {
 }
 table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title > div:first-child {
 	padding-right: 72px;
+}
+table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level]::before {
+	content: "";
+	order: 1;
+	flex: 0 0 100%;
+	height: 0;
+}
+table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title {
+	min-height: 24px;
 }
 @media screen and (max-width: 850px) {
 	table.gt-ncards:not(.gt-as-table) > tbody > tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
@@ -1493,6 +1572,15 @@ table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title > div:firs
 	}
 	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level] > td.gt-title > div:first-child {
 		padding-right: 72px;
+	}
+	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level]::before {
+		content: "";
+		order: 1;
+		flex: 0 0 100%;
+		height: 0;
+	}
+	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level] > td.gt-title {
+		min-height: 24px;
 	}
 }
 
@@ -1513,3 +1601,24 @@ table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title > div:firs
 .gt-chip-4 { background-color: rgba(70, 170, 80, 0.35); }
 .gt-chip-5 { background-color: rgba(220, 80, 140, 0.35); }
 .gt-chip-6 { background-color: rgba(60, 110, 220, 0.35); }
+
+/* A heading row that folds the rows under it (tr.gt-fold): Gadget-GameTableFolds marks the
+   table gt-folds when it runs, so a page without the gadget draws no arrow it cannot use. */
+.gt-folds tr.gt-fold > td {
+	cursor: pointer;
+}
+
+.gt-folds tr.gt-fold > td::after {
+	content: ' \25BE';
+	font-size: 75%;
+	opacity: 0.7;
+}
+
+.gt-folds tr.gt-fold.gt-folded > td::after {
+	content: ' \25B8';
+}
+
+/* Important: opening a MediaWiki fold (a History build) writes an inline display on each of its rows. */
+.gt-folds tr.gt-hidden {
+	display: none !important;
+}

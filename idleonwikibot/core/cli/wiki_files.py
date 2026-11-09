@@ -35,6 +35,7 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import add_version, resolve
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import files, new_art
@@ -127,7 +128,7 @@ def run(args: argparse.Namespace) -> int:
     exported: Path = args.exported_root
     try:
         _version, resolved = resolve(Archive(args.archive_root), args.version)
-        index = files.ImageIndex(exported / resolved.label / "images")
+        index = files.ImageIndex(generated_files.place(exported / resolved.label / "images"))
         mapped = json.loads(args.map.read_text(encoding="utf-8")) if args.map else {}
         generated = [_generated(path) for path in args.generated]
     except (MissingArtefact, FileNotFoundError, KeyError, ValueError) as error:

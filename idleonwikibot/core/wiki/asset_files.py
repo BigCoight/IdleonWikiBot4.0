@@ -21,8 +21,10 @@ import json
 from collections.abc import Iterable
 from pathlib import Path
 
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki.client import DEFAULT_API, Wiki
-from idleonwikibot.paths import GENERATED_ROOT
+from idleonwikibot.core.wiki.files import scenery_animations
+from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import path_of
 from idleonwikibot.views.picture_index import asset_files_held
 
@@ -45,12 +47,16 @@ def wiki_hashes(wiki: Wiki) -> dict[str, str]:
         params = {**params, **{key: str(value) for key, value in more.items()}}
 
 
-def game_hashes(version: str, root: Path = GENERATED_ROOT / "exported") -> dict[str, str]:
-    """Each internal asset path the images export wrote, to its file's SHA-1."""
-    images = root / version / "images"
-    index = json.loads((images / "_index.json").read_text(encoding="utf-8"))
-    return {asset: hashlib.sha1((images / written).read_bytes()).hexdigest()
-            for asset, written in index["written"].items() if (images / written).is_file()}
+def game_hashes(version: str, root: Path = EXPORTED_ROOT) -> dict[str, str]:
+    """Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``),
+    to its file's SHA-1."""
+    images = generated_files.place(root / version / "images")
+    index = json.loads(generated_files.read_bytes(images / "_index.json"))
+    found = {asset: hashlib.sha1((images / written).read_bytes()).hexdigest()
+             for asset, written in index["written"].items() if (images / written).is_file()}
+    for asset, written in scenery_animations(images).items():
+        found.setdefault(asset, hashlib.sha1((images / written).read_bytes()).hexdigest())
+    return found
 
 
 def _quoted(text: str) -> str:

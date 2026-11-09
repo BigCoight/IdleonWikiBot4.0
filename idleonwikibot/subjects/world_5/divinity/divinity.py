@@ -98,12 +98,11 @@ def _owned(term: str) -> bool:
 def god_rank_rows(source: Source) -> list[dict[str, Any]]:
     """Every bonus the game scales by God Rank, as :mod:`subjects.divinity` describes."""
     stats = source.repo(StatBonusRepo).by_key
-    feeds = source.repo(bonus_views.StatFeeds)
     gods = [spaced(one.name) for one in source.repo(DivinityGodRepo).as_list if isinstance(one, DivinityGod)]
     rows: list[dict[str, Any]] = []
     for term in source.repo(GodRankTermRepo).as_list:
         stat = stats.get(stat_of(term))
-        feed = feeds.feed(stat_of(term), flow_term(term))
+        feed = source.repo(bonus_views.StatFeeds).feed(stat_of(term), flow_term(term))
         named = FeedShown.of(feed.bonus, source, name=feed.name, item=feed.item).published(source.item_name) if feed is not None else None
         row: dict[str, Any] = {"order": len(rows) + 1, "stat": stat.name if stat is not None else None,
                                "form": term.form, "past": term.past}
@@ -113,8 +112,7 @@ def god_rank_rows(source: Source) -> list[dict[str, Any]]:
         if number or _owned(flow_term(term)):
             row["perRank"] = (float(term.by) if number else 1) * float(term.scale)
         if stat_of(term) == BLESSING:
-            reached = [god for at, god in enumerate(gods) if at not in term.unless]
-            row["gods"] = reached
+            row["gods"] = [god for at, god in enumerate(gods) if at not in term.unless]
             skipped = [god for at, god in enumerate(gods) if at in term.unless]
             if skipped and named is not None and "all" in str(named.get("text", "")).lower():
                 row["note"] = (f"The game's text says all Divinity gods; its code applies this to every god's "

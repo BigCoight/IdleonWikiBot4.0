@@ -18,10 +18,10 @@ Both hold something a person wrote down, so "hand-written" does not separate
 them; the bundle can contradict a table of cauldron bonuses and nothing in the
 game has an opinion about which page a bonus is shown on.
 
-**A file is addressed by its stem, never by its path.** :data:`FOLDER_OF` is the
-one place that says where each lives, so moving a file between folders is one
-edit rather than fifty, and a stem nobody has declared fails loudly instead of
-being looked for in six places and found in none.
+**A file is addressed by its stem, never by its path.** :data:`FOLDER_OF` reads
+where each lives from the folder its file is in, so moving a file between folders
+is moving the file, a stem no folder holds fails loudly, and a stem two folders
+hold is refused.
 
 Two stems name a *directory* of files rather than one file -- ``save_indexes``
 and ``section_indexes``, one file per container or section. The entries read

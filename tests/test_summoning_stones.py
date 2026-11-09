@@ -12,6 +12,9 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.facts.world_6.summoning.summoning_essence_glyphs import (
+    SUMMONING_ESSENCE_GLYPHS,
+)
 from idleonwikibot.facts.world_6.summoning.summoning_stones import SUMMONING_STONES
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_6.summoning.summoning_battle_repo import (
@@ -87,3 +90,29 @@ def test_stones_field_the_wikis_battles(
     # The boss mode's opponents follow its first, one per stone; its HP is the
     # base the wiki's 2 * base * 4000 ** round starts from.
     assert (stones[0].boss, stones[0].boss_hp) == (106, 250000)
+
+
+def essence_screen(second_font: int = 628) -> bytes:
+    """The Summoning screen's behaviour: its icon text pushed after a ternary's
+    two arms, and two draws of it."""
+    return (
+        'z["scripts.ActorEvents_623"]=pa,pa.__name__="scripts.ActorEvents_623",pa.prototype=E(ta.prototype,{'
+        'init:function(){this._GenINFO=[],0==u.x?this._GenINFO.push(0):this._GenINFO.push(1),'
+        'this._GenINFO.push("!@#构极")},'
+        'draw:function(e){for(i=0,s=Math.round(3+m._customBlock_Spelunk("DoWeHaveLoreN1",4,0));i<s;)_=i++,1==m._customBlock_Summoning("SummRockUnlocked",_,0)&&'
+        '(e.setFont(c.getFont(628)),this._DT1=(""+h.string(this._GenINFO[1])).charAt(_),e.drawString(this._DT1,1,2));'
+        f'e.setFont(c.getFont({second_font})),this._DT1=(""+h.string(this._GenINFO[1])).charAt(0|u.y),e.drawString(this._DT1,3,4)}}}});'
+    ).encode()
+
+
+def test_each_essence_icon_is_a_character_of_the_screens_pushed_text() -> None:
+    source = essence_screen()
+    record = SUMMONING_ESSENCE_GLYPHS.read(parse(source).root_node, source)
+    # Three essences, and a fourth once the lore boss is beaten: the rest are not essences.
+    assert record == {"font": 628, "glyphs": "!@#构"}
+
+
+def test_essence_icons_drawn_in_two_fonts_are_refused() -> None:
+    source = essence_screen(second_font=109)
+    with pytest.raises(FactNotFound):
+        SUMMONING_ESSENCE_GLYPHS.read(parse(source).root_node, source)

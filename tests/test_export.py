@@ -139,7 +139,7 @@ class TestReplacement:
     ) -> None:
         root = tmp_path / "1.19"
         files = self._earlier_run(root)
-        export_all(version, root)
+        export_all(version, root, newest=True)
         for folder in ("repo", "list", "ts"):
             assert not files[folder].exists(), folder
         assert (root / "repo/World 6/Sneaking/WidgetRepo.json").is_file()
@@ -161,6 +161,20 @@ class TestReplacement:
         export_all(version, root, typescript=False)
         assert files["ts"].exists()
         assert not files["repo"].exists()
+
+    def test_an_older_build_gets_no_typescript_and_no_search_index(
+        self, version: Version, tmp_path: Path
+    ) -> None:
+        root = tmp_path / "1.19"
+        export_all(version, root, newest=False)
+        assert not (root / "ts").exists()
+        assert not (root / "find.sqlite").exists()
+
+    def test_the_newest_build_gets_both(self, version: Version, tmp_path: Path) -> None:
+        root = tmp_path / "1.19"
+        export_all(version, root, newest=True)
+        assert (root / "ts").is_dir()
+        assert (root / "find.sqlite").is_file()
 
     def test_one_repository_replaces_nothing(
         self, version: Version, tmp_path: Path

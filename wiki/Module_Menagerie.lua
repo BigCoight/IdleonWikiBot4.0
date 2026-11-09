@@ -233,6 +233,16 @@ local function redReread(jelly)
     }, '\n\n')
 end
 
+-- {{#invoke:Menagerie|obol_bonuses}}: the bonuses obols list as text, which the Obol MISC
+-- multiplier does not reach, comma-separated, for a note on the Silver Jellyfish's table.
+function p.obol_bonuses()
+    local names = {}
+    for _, name in ipairs(T.values('Menagerie', 'unlocks').obol_bonuses_unmultiplied or {}) do
+        names[#names + 1] = name
+    end
+    return table.concat(names, ', ')
+end
+
 -- The Jellyfish section: each side jellyfish in the game's order under its own
 -- heading, with its picture, the unlock that lets it out, its screen's words,
 -- its purchases or upgrades (jelly_panels), and its calculator where it has one.

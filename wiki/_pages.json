@@ -1866,5 +1866,9 @@
  {
   "file": "Module_CapeVine.lua",
   "title": "Module:CapeVine"
+ },
+ {
+  "file": "Module_HatRack.lua",
+  "title": "Module:HatRack"
  }
 ]

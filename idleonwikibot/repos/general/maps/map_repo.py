@@ -59,6 +59,7 @@ class MapRepo(Repository[Map]):
                 f"enemy_tables says {per_world} maps a world; the crystal rule divides by "
                 f"{rules.crystal.maps_per_world}"
             )
+        rooms = self._side_rooms()
         for entry in self.maps.as_list:
             index = int(entry.id)
             portals = self.portals.get(str(index))
@@ -92,8 +93,21 @@ class MapRepo(Repository[Map]):
                     afk_target_side=scene.afk_target_side if scene else "",
                     transitions=scene.transitions if scene else [],
                     npc_nodes=scene.npc_nodes if scene else [],
+                    side_rooms=[rooms[one.scene] for one in (scene.transitions if scene else []) if one.scene in rooms],
                 ),
             )
+
+    def _side_rooms(self) -> dict[str, str]:
+        """Each side room's name by its scene: a map whose every exit names no map."""
+        if self.scenes is None:
+            return {}
+        scenes = {str(entry.internal_name) for entry in self.maps.as_list}
+        out: dict[str, str] = {}
+        for entry in self.maps.as_list:
+            scene = self.scenes.get(str(int(entry.id)))
+            if scene is not None and scene.transitions and all(one.scene not in scenes for one in scene.transitions):
+                out[str(entry.internal_name)] = str(entry.name)
+        return out
 
     def is_placeholder(self, key: str, value: Map) -> bool:
         """The 161 padding slots, all named ``Z``.

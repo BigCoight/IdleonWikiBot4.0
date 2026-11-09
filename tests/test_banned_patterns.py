@@ -58,6 +58,20 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         "`ItemRepo.cost_item`",
     ),
     (
+        "generated path by hand",
+        r"""/\s*["']generated["']|["']generated["']\s*/|joinpath\([^)]*["']generated["']""",
+        ("paths.py",),
+        "a generated path: a root in `paths.py` (`GENERATED_ROOT`, `SECTIONS_ROOT`, `EXPORTED_ROOT`, `CACHE_ROOT`, "
+        "`generated_of(checkout)`), read through `core/store/generated_files.py`",
+    ),
+    (
+        "generated read by hand",
+        r"paths\.reading\(",
+        ("paths.py", "core/store/generated_files.py"),
+        "a generated file or folder is read through `core/store/generated_files.py`: `read_bytes`, `read_text`, "
+        "`read_json`, `exists`, `json_files` for JSON (an older build's is kept compacted), `place` for the rest",
+    ),
+    (
         "node walk",
         r"def _?every_node\(",
         ("core/extract/nodes.py",),

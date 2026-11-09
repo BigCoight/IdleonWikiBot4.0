@@ -10,6 +10,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_reads import raises, text_or_blank
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.text import mention
 from idleonwikibot.core.tools.checks import output_compare, review_measure
 from idleonwikibot.models._core.types import GameText, spaced
 
@@ -74,3 +75,10 @@ def test_compare_ignores_only_the_code_keys_of_the_reads(tmp_path: Path) -> None
     found = output_compare.compare(before, after)
     assert found.changed == ["wiki/A-data.json"]
     assert found.only_after == ["repo/New.json"]
+
+
+def test_mention_reads_a_name_as_the_text_words_it() -> None:
+    texts = ["Boosts your Minehead Currency gain", "Boosts your Jelly Operator Bloodcell gain by +{%!"]
+    assert mention(texts, "Jelly Operation") == (1, "Jelly Operator")
+    assert mention(texts, "Minehead") == (0, "Minehead")
+    assert mention(texts, "Sushi Station") is None

@@ -18,6 +18,9 @@ class ClamworksPromotion(Model, WordsInBonus, KeyedByIndex):
 
     #: The position in ``Spelunky[30]``, from 0.
     index: Count
+    #: The promotion that grants it: ``Thingies("ClamWorkBonus", i)`` is 1 while
+    #: the promotions reached (``OptionsListAccount[464]``) exceed ``i``.
+    promotion: Count
     bonus: DisplayText
 
     class Meta:
@@ -28,5 +31,5 @@ class ClamworksPromotion(Model, WordsInBonus, KeyedByIndex):
         return str(self.bonus)
 
     def bonus_face(self, slot: int | None, text: str) -> BonusFace:
-        """A promotion by its number."""
-        return BonusFace(name=str(self.index), text=text)
+        """A promotion by its number, counted from 1."""
+        return BonusFace(name=str(self.promotion), text=text)

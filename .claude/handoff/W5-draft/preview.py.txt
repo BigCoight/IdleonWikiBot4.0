@@ -1,0 +1,22 @@
+import json,sys,re
+from pathlib import Path
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.client import Wiki
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.subjects.general.maps.worlds import Worlds
+S=Path(sys.argv[1])
+src=Source.for_version(Version('1.25',Path('../IdleonWikiBot4.0/generated/sections')))
+pl=Worlds(src,'1.25').payload()
+print(list(pl.keys())[:5], list(pl.get('_tables',{}).keys()) if '_tables' in pl else '')
+rows=pl['_tables']['areas']['rows']
+mod=Path('wiki/Module_Worlds.lua').read_text(encoding='utf-8')
+n=mod.count("T.rows('Worlds', 'areas')"); print('rows calls',n)
+mod=mod.replace("T.rows('Worlds', 'areas')","PREVIEW_ROWS")
+mod=mod.replace("local T = require('Module:GameTable')","local T = require('Module:GameTable')\nlocal PREVIEW_ROWS = mw.text.jsonDecode([==["+json.dumps(rows,ensure_ascii=False)+"]==])",1)
+art=(S/'live_Worlds.txt').read_text(encoding='utf-8')
+from idleonwikibot.core.wiki.client import DEFAULT_API
+w=Wiki(DEFAULT_API)
+html=w.rendered_with('Worlds',art,'Module:Worlds',mod,'Scribunto')
+(S/'preview_new.html').write_text(html,encoding='utf-8')
+(S/'preview_live.html').write_text(w.rendered('Worlds'),encoding='utf-8')
+print(len(html))

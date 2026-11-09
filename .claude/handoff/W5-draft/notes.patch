@@ -1,0 +1,31 @@
+diff --git a/.claude/changes/W5.md b/.claude/changes/W5.md
+index abe23d28d..cb42c4407 100644
+--- a/.claude/changes/W5.md
++++ b/.claude/changes/W5.md
+@@ -2,7 +2,8 @@
+ 
+ - **Hat Rack**: the hats the World 3 Hat Rack takes (93 on 1.25), each with its stats and bonuses, and the rack's rules: the map whose portal turns it on and the multiplier (hats deposited, Wild Boar, King of the Rack, Raspberryhead, Abalone Sashimi).
+ - **Cape Vine and Hat Rack in the bonus index**: each deposited cape's and hat's bonuses are listed as sources of the stats they raise.
+-- **Worlds**: every station the game places is drawn, by its picture's name, with a prompt to add a note where none names it.
++- **Worlds stations from the game**: a station is what a player clicks on a map (a region the map's code binds to a menu, or a picture an actor type's click handlers test), 107 on 1.25. Each is named and linked by the menu it opens (`overrides/wiki/world_feature_names.toml`); one the wiki has no name for yet is drawn under its click's name, marked, and listed in `Category:Worlds stations without a wiki name`. A picture no click reaches is no row; a shop is the vendor row.
++- **Worlds names from the game and rules only**: `Data:Worlds Notes` gives a row's description, jump target and hiding only; a note that sets a name, picture or link is listed under the tables. Rows whose wiki name is not their kind's rule (catching nodes, area shops, fishing spots, a few NPCs) take it from the same table. Every portal into another world is drawn, linking that world's section.
+ - Data pages name an item by the wiki's name for it where a table field holds the item's id.
+ 
+ ## Wiki writes (each with the maintainer's go)
+diff --git a/.claude/logs/W5.md b/.claude/logs/W5.md
+index dd8860d78..cffd48049 100644
+--- a/.claude/logs/W5.md
++++ b/.claude/logs/W5.md
+@@ -5,8 +5,12 @@
+ - None in code: every Hat Rack value is read by the `hat_rack_rules` fact or joined from its repository.
+ - `Data:Worlds Notes` lines for `Frostbite Towndra/Hatrack` and `Outer World Town/Hatrack2` (wiki text, editor-maintained page).
+ 
++- `overrides/wiki/world_feature_names.toml`: the wiki's names and pages for 56 stations (by the menu they open) and 36 other Worlds rows, seeded from `Data:Worlds Notes`; checked against each build by `override_claims.world_name_claims`. Eight stations (`unread`) are clicked by mouse-bounds tests no click fact reads yet.
++
+ ## Likely needed elsewhere
+ 
+ - `StandItemRepo` (`repos/items/stand_item_repo.py`): any stand that takes items by kind, type and craft level (the Gallery's trophies and nametags read the same `Gallery` block).
+ - A data-only table field typed `ItemId` now publishes the wiki's item name (`subject_declare._field_value`, `Subject.item_name`); other subjects publishing items by `display_name` can switch.
+ - Sprite station pictures: `Scenery/Sprites/**/<anim>.gif` is exported but not in the images index, so `wiki-files` needs a `--generated` manifest per file; a picture-index rule for `ScenePictureRepo`/`MapLayoutRepo` rows would picture every station on Worlds.
++- `core/text.words`: an identifier as words (``HatRack`` ``Hat Rack``), for any name the bot draws from a code identifier.
++- `map_clicks` reads mouse-bounds clicks nowhere: a fact for `IsXYmouseWithinBounds` tests against a drawn picture's place would retire the `unread` stations.

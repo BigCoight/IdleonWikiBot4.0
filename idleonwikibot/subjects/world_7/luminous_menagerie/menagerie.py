@@ -128,7 +128,8 @@ class Menagerie(Subject):
         unlocks = self.source.repo(MenagerieUnlockRepo)
         formula = unlocks.omega_chance_formula()
         omega = {} if formula is None else {"omega_chance": formula, "omega_chance_note": formula.replace("L", "balls found")}
-        return {**omega, "obol_stats": unlocks.multiplied_obol_stats()}
+        return {**omega, "obol_stats": unlocks.multiplied_obol_stats(),
+                "obol_bonuses_unmultiplied": unlocks.unmultiplied_obol_bonuses()}
 
     def rank_rows(self) -> list[dict[str, Any]]:
         """Each rank, with the unlock and the boost that open at it."""

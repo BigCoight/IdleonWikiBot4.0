@@ -41,6 +41,21 @@ class RuleFormula(Model):
         return f"{self.fact}.{self.rule}{tuple(self.arguments)}"
 
 
+class RulePick(Model):
+    """A row's rule that picks one of the game's named choices (an animation), and the choice.
+
+    ``row`` is the key of the row it was run on.
+    """
+
+    fact: str
+    rule: str
+    row: str
+    picked: str
+
+    def render(self) -> str:
+        return f"{self.fact}.{self.rule} on {self.row}: {self.picked}"
+
+
 class RuleStep(Model):
     """A row's rule run with one save slot at a step (the well's opals bought, a villager's level).
 

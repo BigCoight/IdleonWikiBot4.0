@@ -54,6 +54,7 @@ class FeedShown(d.Shown[bonus_views.BonusListingRow]):
         return super().of(one, source, text=BonusShown.of(one, source).text, **given)
 
 
+
 class GroupShown(d.Shown[bonus_views.StatGroup]):
     """A term reading several bonuses, labelled by its system and the game's words for its key, where it
     reads through a table that has them (``Items: % MINING EFFICINCY``); its system alone otherwise."""

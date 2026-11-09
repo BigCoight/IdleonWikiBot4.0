@@ -1,0 +1,587 @@
+# CHECKED BY: `override_claims.world_name_claims` on every update: each entry names a station or a row the build has.
+#
+# What the wiki calls the rows of the Worlds tables, and the page each links to, where no rule gives it.
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
+#
+# STATIONS (`[[station]]`)
+#
+# A station is what a player clicks on a map (`MapStationRepo`): a region the map's code binds to
+# a menu, or a picture an actor type's click tests. The game names none of them; the wiki's name
+# and page are kept here, by what the click opens. A station no entry names is drawn under its
+# click handler's name as words, and the wiki lists it for a name.
+#
+#   name      the wiki's name for the station.
+#   page      the page it links to (optional; none draws the name alone).
+#   and what it names, every field given matching, the entry giving most winning (an area's own first):
+#   menu, menu2   the menu the click opens (`MenuType`, `MenuType2`).
+#   handler   the region's click handler (`_event_Chest`), where one menu has two stations.
+#   picture   the station's picture, as the map places it.
+#   area      the area, as the Worlds data names it.
+#   elsewhere why a station it matches is no row of its own (another row draws it).
+#   unread    true on an `area` and `picture` whose click no click fact reads yet (the game tests
+#             the mouse against where it drew the picture): the picture is a station wherever its
+#             area places it.
+#
+# OTHER ROWS (`[[feature]]`)
+#
+# A row of another kind whose wiki name or page is not its kind's rule (Module:Worlds lists the rules).
+#
+#   area      the area, as the Worlds data names it.
+#   feature   the row's key: its name as the game gives it, `vendor`, or `portal <world>`.
+#   name      the wiki's name for the row, drawn whole (no rule's suffix is added).
+#   page      the page it links to (optional; none draws the name alone).
+#
+# EVIDENCE: each name and page is the one Data:Worlds Notes gave the row on 2026-11-03.
+
+[[station]]
+menu = 1
+menu2 = 4
+name = "Shop"
+elsewhere = "the area's vendor row"
+
+[[station]]
+picture = "Worship"
+name = "Worship Totem"
+elsewhere = "the area's totem row, from Module:Worship"
+
+[[station]]
+menu = 1
+menu2 = 1
+name = "Forge"
+page = "Forge"
+
+[[station]]
+menu = 0.1
+menu2 = 2
+name = "Anvil"
+page = "Smithing"
+
+[[station]]
+menu = 0.78
+menu2 = 21
+name = "Alchemy Cauldron"
+page = "Alchemy"
+
+[[station]]
+menu = 1
+menu2 = 6
+handler = "_event_Chest"
+name = "Storage Chest"
+page = "Storage Chest"
+
+[[station]]
+area = "Grandfrog's Backyard"
+picture = "Chest"
+name = "Grandfrog's Gazebo"
+page = "Dungeons/Grandfrog's Gazebo"
+
+[[station]]
+area = "Heaty Hole"
+picture = "Chest"
+name = "Crypt of Snakenhotep"
+page = "Dungeons/Crypt of Snakenhotep"
+
+[[station]]
+area = "Inside the Igloo"
+picture = "Chest"
+name = "Glacial Basement"
+page = "Dungeons/Glacial Basement"
+
+[[station]]
+area = "Froggy Fields"
+picture = "Colosseum"
+name = "Dewdrop Colosseum"
+page = "Colosseum/Dewdrop"
+
+[[station]]
+area = "The Mimic Hole"
+picture = "Colosseum"
+name = "Sandstone Colosseum"
+page = "Colosseum/Sandstone"
+
+[[station]]
+area = "Snowfield Outskirts"
+picture = "Colosseum"
+name = "Chillsnap Colosseum"
+page = "Colosseum/Chillsnap"
+
+[[station]]
+area = "TV Outpost"
+picture = "Colosseum"
+name = "Astro Colosseum"
+page = "Colosseum/Astro"
+
+[[station]]
+area = "Niagrilled Falls"
+picture = "Colosseum"
+name = "Molten Colosseum"
+page = "Colosseum/Molten"
+
+[[station]]
+area = "Picnic Bridgeways"
+picture = "Colosseum"
+name = "Whimsical Colosseum"
+page = "Colosseum/Whimsical"
+
+[[station]]
+menu = 0
+menu2 = 19
+name = "Fishing Rack"
+page = "Fishing"
+
+[[station]]
+menu = 0
+menu2 = 26
+name = "Refinery"
+
+[[station]]
+menu = 0
+menu2 = 27
+name = "Prayer Stone"
+
+[[station]]
+menu = 0
+menu2 = 28
+name = "Construction Table"
+
+[[station]]
+menu = 0
+menu2 = 30
+name = "3D Printer"
+
+[[station]]
+menu = 0
+menu2 = 31
+name = "Talent Book Library"
+
+[[station]]
+menu = 0
+menu2 = 33
+name = "Salt Lick"
+
+[[station]]
+menu = 0
+menu2 = 34
+name = "Death Note"
+
+[[station]]
+menu = 0
+menu2 = 37
+name = "Cooking Menu"
+page = "Cooking"
+
+[[station]]
+menu = 0
+menu2 = 38
+name = "Egg Nest"
+page = "Breeding"
+
+[[station]]
+menu = 0
+menu2 = 39
+name = "Laboratory Mainframe"
+page = "Laboratory"
+
+[[station]]
+menu = 0
+menu2 = 41
+name = "Critter Drone"
+
+[[station]]
+menu = 0
+menu2 = 42
+name = "Auto Arm"
+
+[[station]]
+menu = 0
+menu2 = 43
+name = "Auto Arm - EZ Totem Extension"
+
+[[station]]
+menu = 0
+menu2 = 44
+name = "Sailing Map"
+page = "Sailing"
+
+[[station]]
+menu = 0
+menu2 = 45
+name = "Gaming Console"
+page = "Gaming"
+
+[[station]]
+menu = 0
+menu2 = 46
+name = "Divinity Altar"
+page = "Divinity"
+
+[[station]]
+menu = 0
+menu2 = 49
+name = "Atom Collider"
+
+[[station]]
+menu = 0
+menu2 = 91
+name = "Legend Talents"
+page = "Legend Talents"
+
+[[station]]
+menu = 0
+menu2 = 95
+name = "Hat Rack"
+page = "Hat Rack"
+
+[[station]]
+menu = 0
+menu2 = 110
+name = "Cape Vine"
+page = "Cape Vine"
+
+[[station]]
+area = "Spirit Village"
+picture = "W6shop"
+name = "Jade Emporium"
+page = "Sneaking#Jade_emporium"
+
+[[station]]
+menu2 = 47
+name = "The Slab"
+page = "The_Slab"
+
+[[station]]
+menu2 = 53
+name = "Equinox Valley Mirror"
+page = "Equinox"
+
+[[station]]
+picture = "SummStonePed"
+name = "Summoning"
+page = "Summoning"
+
+[[station]]
+menu2 = 62
+name = "The Tome"
+page = "The Tome"
+
+[[station]]
+menu2 = 64
+name = "Orion"
+page = "Orion the Great Horned Owl's Feather Enterprise"
+
+[[station]]
+menu2 = 65
+name = "Poppy"
+page = "Poppy the Kangaroo Mouse's Fish Pond"
+
+[[station]]
+menu2 = 66
+name = "Voter Slime"
+page = "Bonus Ballot"
+
+[[station]]
+menu2 = 89
+name = "Codfrey"
+page = "Codfrey"
+
+[[station]]
+menu2 = 90
+name = "Multi Meritocracy"
+page = "Multi Meritocracy"
+
+[[station]]
+menu2 = 93
+name = "Zenith Market"
+page = "Zenith Market"
+
+[[station]]
+picture = "Doggy"
+name = "Doggy"
+page = "Pets"
+
+[[station]]
+area = "Pet Park"
+picture = "Doggy"
+name = "Doggy"
+elsewhere = "the area's Pet Dog NPC row"
+
+[[station]]
+picture = "Toucan"
+name = "Architect Toucan"
+page = "Architect Toucan"
+
+[[station]]
+picture = "Toucan2"
+name = "Portale Peacock"
+page = "Portale Peacock"
+
+[[station]]
+area = "Plastic Basin"
+picture = "Skull"
+unread = true
+name = "Billroy"
+page = "Billroy"
+
+[[station]]
+area = "Spike Surprise"
+picture = "SpikeTrap"
+unread = true
+name = "Spike Surprise Minigame"
+
+[[station]]
+area = "YumYum Grotto"
+picture = "Skulls"
+unread = true
+name = "Killroy"
+page = "Killroy"
+
+[[station]]
+area = "YumYum Grotto"
+picture = "Skull"
+unread = true
+name = "Weekly Battles"
+page = "Weekly Battles"
+
+[[station]]
+area = "Deepwater Docks"
+picture = "IslandBoard"
+unread = true
+name = "Island Expedition Board"
+page = "Island_Expeditions_"
+
+[[station]]
+area = "Deepwater Docks"
+picture = "Raft"
+unread = true
+name = "Island Expedition Raft"
+page = "Island_Expeditions_"
+
+[[station]]
+area = "Outer World Town"
+picture = "Kitchen"
+unread = true
+name = "Cooking Table"
+page = "Cooking"
+
+[[station]]
+area = "The Hole"
+picture = "bonfire"
+unread = true
+name = "Camp"
+page = "The_Caverns"
+
+[[feature]]
+area = "Tucked Away"
+feature = "Forest Tree"
+name = "Choppin (Forest Tree)"
+page = "Choppin"
+
+[[feature]]
+area = "The Ol' Straightaway"
+feature = "Plat"
+name = "Platinum Vein (Mining)"
+page = "Mining"
+
+[[feature]]
+area = "Jar Bridge"
+feature = "Flies"
+name = "Fly Nest (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Bandit Bob's Hideout"
+feature = "Butterflies"
+name = "Butterfly Bar (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Pincer Plateau"
+feature = "Sentient Cereal"
+name = "Sentient Bowl (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Up Up Down Down"
+feature = "Fruitflies"
+name = "Grocery Bag (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Mamooooth Mountain"
+feature = "Mosquisnow"
+name = "Snowden (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Overpass of Sound"
+feature = "Flycicle"
+name = "Icicle Nest (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Jelly Cube Bridge"
+feature = "Bumble Bee"
+name = "Bee Hive (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Shelled Shores"
+feature = "Fairy"
+name = "Fairy Hovel (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "The Great Molehill"
+feature = "Scarab"
+name = "Scarab Nest (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Mount Doomish"
+feature = "Dust Mote"
+name = "Mote Hovel (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "Irrigation Station"
+feature = "Bamboo"
+name = "Bamboo Tree (Choppin)"
+page = "Choppin"
+
+[[feature]]
+area = "Troll Playground"
+feature = "Ladybug"
+name = "Ladybug Nest (Catching)"
+page = "Ladybug"
+
+[[feature]]
+area = "Lightway Path"
+feature = "Firefly"
+name = "Firefly Nest (Catching)"
+page = "Firefly"
+
+[[feature]]
+area = "Dozey Dogpark"
+feature = "Effervescent Eucalyptus"
+name = "Effervescent Eucalyptus Tree (Choppin)"
+page = "Choppin"
+
+[[feature]]
+area = "Plastic Basin"
+feature = "Litterbug"
+name = "Litter Nest (Catching)"
+page = "Catching"
+
+[[feature]]
+area = "YumYum Grotto"
+feature = "vendor"
+name = "YumYum Grotto Shop"
+page = "Vendors#Yum_Yum_Grotto"
+
+[[feature]]
+area = "Faraway Piers"
+feature = "vendor"
+name = "Faraway Piers Shop"
+page = "Vendors#Faraway Piers"
+
+[[feature]]
+area = "Frostbite Towndra"
+feature = "vendor"
+name = "Frostbite Towndra Shop"
+page = "Vendors#Frostbite Towndra"
+
+[[feature]]
+area = "Outer World Town"
+feature = "vendor"
+name = "Outer World Town Shop"
+page = "Vendors#Outer World Town"
+
+[[feature]]
+area = "Magma Rivertown"
+feature = "vendor"
+name = "Magma Rivertown Shop"
+page = "Vendors#Magma Rivertown"
+
+[[feature]]
+area = "Spirit Village"
+feature = "vendor"
+name = "Spirit Village Shop"
+page = "Vendors#Spirit Village"
+
+[[feature]]
+area = "Shimmerfin Grove"
+feature = "vendor"
+name = "Shimmerfin Grove Shop"
+page = "Vendors#Shimmerfin_Grove"
+
+[[feature]]
+area = "Salty Shores"
+feature = "Small Fish"
+name = "Fishing Spot"
+page = "Fishing"
+
+[[feature]]
+area = "Faraway Piers"
+feature = "Small Fish"
+name = "Fishing Spot"
+page = "Fishing"
+
+[[feature]]
+area = "Deepwater Docks"
+feature = "Medium Fish"
+name = "Medium Fishing Spot"
+page = "Fishing"
+
+[[feature]]
+area = "Pet Park"
+feature = "Pet Dog"
+name = "Doggy"
+page = "Pets"
+
+[[feature]]
+area = "Encroaching Forest Villas"
+feature = "Dog Bone"
+name = "Dog Bone"
+page = "Dog Bone (NPC)"
+
+[[feature]]
+area = "Shimmerfin Grove"
+feature = "Humble Hugh"
+name = "Coral Reef"
+page = "Coral Reef"
+
+[[feature]]
+area = "Barnacle Curb"
+feature = "D. Coral"
+name = "Dancing Coral"
+page = "Dancing Coral"
+
+[[feature]]
+area = "The Clamworks"
+feature = "Musselini"
+name = "The Clamworks"
+page = "The Clamworks"
+
+[[feature]]
+area = "Doodle Reef"
+feature = "Zenelith"
+name = "Zenith Market"
+page = "Zenith Market"
+
+[[feature]]
+area = "KattleKruk's Volcano"
+feature = "Kattlekruk"
+name = "Kattlekruk"
+page = "Kattlecruk"
+
+[[feature]]
+area = "Cocoa Tunnel"
+feature = "Blobfish"
+name = "Blobfish"
+page = "Trapping#Critters"
+
+[[feature]]
+area = "Blunder Hills"
+feature = "portal Yum-Yum Desert"
+name = "Desert Portal"

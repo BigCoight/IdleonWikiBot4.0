@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.world_1.dungeons.dungeon_currency_multiplier import (
+    DungeonCurrencyMultiplier as DungeonCurrencyMultiplier,
+)
 from idleonwikibot.models.world_1.dungeons.dungeon_enemy import (
     DungeonEnemy as DungeonEnemy,
 )
@@ -39,6 +42,9 @@ from idleonwikibot.models.world_1.dungeons.passive_stats.dungeon_passive import 
 )
 from idleonwikibot.models.world_1.dungeons.rng_items.dungeon_item import (
     DungeonItem as DungeonItem,
+)
+from idleonwikibot.repos.world_1.dungeons.dungeon_currency_multiplier_repo import (
+    DungeonCurrencyMultiplierRepo as DungeonCurrencyMultiplierRepo,
 )
 from idleonwikibot.repos.world_1.dungeons.dungeon_enemy_repo import (
     DungeonEnemyRepo as DungeonEnemyRepo,

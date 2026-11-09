@@ -6,13 +6,14 @@ from typing import Any
 
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world_5.divinity.divinity_rules import DIVINITY_RULES
+from idleonwikibot.models.plumbing.server.server_documents import VARS
 from idleonwikibot.models.world_5.divinity.divinity_offering_cost import (
     DivinityOfferingCost,
 )
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.plumbing.server.server_var_repo import VARS, ServerVarRepo
+from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 
 COST, ODDS = "OfferingCost", "OfferingOdds"
 

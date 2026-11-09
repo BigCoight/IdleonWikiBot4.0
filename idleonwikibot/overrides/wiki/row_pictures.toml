@@ -14,7 +14,8 @@
 #                                        # the row it is a step of: repository|key,
 #                                        #   the key filled from the row
 #   asset   = "MenaIconY{#i}"            # the game's sprite for the row (a bare name
-#                                        #   under assets/data/, .png): the wiki file
+#                                        #   under assets/data/, .png; scenery/<animation>
+#                                        #   for a map's scenery animation): the wiki file
 #                                        #   holding its bytes, found by SHA-1
 #   picture = "Menagerie Mission {#n}.png"
 #                                        # the wiki's file by the wiki's naming, where
@@ -324,3 +325,19 @@ ban_l = "Imperial Power Pack.png"
 ban_m = "Pack of Magnificence.png"
 ban_n = "Halloween Pack.png"
 ban_o = "Cathie's Big Day Pack.png"
+
+[repository.MapStationRepo]
+asset = "scenery/{picture}"
+picture = "{name}.gif"
+
+[repository.PortalAnimationRepo]
+asset = "scenery/Portal/{picked}"
+picture = "{picked} Portal.gif"
+[repository.PortalAnimationRepo.words.picked]
+"green" = "Grasslands"
+"orange" = "Desert"
+"blue" = "Tundra"
+"purple" = "Nebula"
+"red" = "Plateau"
+"w6" = "Spirited Valley"
+"w7" = "Shimmerfin"

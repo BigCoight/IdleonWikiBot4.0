@@ -14,6 +14,7 @@ from typing import ClassVar
 from idleonwikibot import paths
 from idleonwikibot.core.diff.data import MISSING
 from idleonwikibot.core.diff.stored_change import load, root_of, stored_before
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.earlier_value import EarlierValue
 from idleonwikibot.models._core.exported_data import exported_rows
 from idleonwikibot.repos._core.base import AnyRepository, Repository
@@ -37,7 +38,7 @@ class FieldHistory(Repository[EarlierValue]):
         pairs: list[tuple[str, str]] = []
         held: list[EarlierValue] | None = None
         label = self.version.version
-        while held is None and (before := stored_before(root_of(root), label)) is not None:
+        while held is None and (before := stored_before(generated_files.place(root_of(root)), label)) is not None:
             pairs.append((before, label))
             held = self._exported(root / before)
             label = before
@@ -50,12 +51,12 @@ class FieldHistory(Repository[EarlierValue]):
     def _exported(self, build: Path) -> list[EarlierValue] | None:
         """The history ``build`` exported, or none where it exported no such file."""
         path = build / "repo" / folder_of(type(self)) / f"{type(self).__name__}.json"
-        return EarlierValue.exported(exported_rows(path.read_bytes())) if path.is_file() else None
+        return EarlierValue.exported(exported_rows(generated_files.read_bytes(path))) if generated_files.exists(path) else None
 
     def _changed(self, root: Path, before: str, after: str) -> list[EarlierValue]:
         """The earlier values the stored change from ``before`` to ``after`` records for ``field``: a value
         one side lacks is a row added or removed, not an earlier value."""
-        stored = load(root_of(root), before, after)
+        stored = load(generated_files.place(root_of(root)), before, after)
         if stored is None:
             self.version.problem(f"{type(self).__name__}: no stored change from {before} to {after}")
             return []

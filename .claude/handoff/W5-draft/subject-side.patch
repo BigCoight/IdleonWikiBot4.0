@@ -1,0 +1,437 @@
+diff --git a/docs/library.md b/docs/library.md
+index 7cdc06060..940633622 100644
+--- a/docs/library.md
++++ b/docs/library.md
+@@ -15,6 +15,7 @@ What the package already holds, by need. Search this and the other catalogues (`
+ - `snake` (`core.text`): ``GuildBonus`` as the module or table name the tree uses: ``guild_bonus``
+ - `file_stem` (`core.text`): ``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix
+ - `nth` (`core.text`): ``values[index]``, or ``None`` past the end
++- `words` (`core.text`): ``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``), underscores made spaces
+ 
+ ## Numbers and words on a page
+ 
+diff --git a/idleonwikibot/core/text.py b/idleonwikibot/core/text.py
+index b144b4289..685e38cd9 100644
+--- a/idleonwikibot/core/text.py
++++ b/idleonwikibot/core/text.py
+@@ -23,3 +23,8 @@ def file_stem(identifier: str) -> str:
+ def nth[T](values: Sequence[T], index: int) -> T | None:
+     """``values[index]``, or ``None`` past the end."""
+     return values[index] if index < len(values) else None
++
++
++def words(name: str) -> str:
++    """``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``, ``Research_Desk`` ``Research Desk``)."""
++    return " ".join(re.split(r"_+|\s+|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", name)).strip()
+diff --git a/idleonwikibot/core/wiki/override_claims.py b/idleonwikibot/core/wiki/override_claims.py
+index 75bedca9d..a704c05ff 100644
+--- a/idleonwikibot/core/wiki/override_claims.py
++++ b/idleonwikibot/core/wiki/override_claims.py
+@@ -40,6 +40,7 @@ from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
+ from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
+ from idleonwikibot.repos.talents.talent_repo import TalentRepo
+ from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
++from idleonwikibot.subjects.general.maps.worlds import world_name_claims
+ 
+ 
+ def index_claims(version: Version) -> list[str]:
+@@ -192,4 +193,4 @@ def rename_claims(version: Version) -> list[str]:
+ def claims(version: Version) -> list[str]:
+     """Every claim a build contradicts, each with where it is recorded."""
+     return (index_claims(version) + sentinel_claims(version) + table_claims(version) + evidence_claims(version)
+-            + rotation_claims(version) + rename_claims(version))
++            + rotation_claims(version) + rename_claims(version) + world_name_claims(version))
+diff --git a/idleonwikibot/core/wiki/world_titles.py b/idleonwikibot/core/wiki/world_titles.py
+index a268bed40..87db6eefa 100644
+--- a/idleonwikibot/core/wiki/world_titles.py
++++ b/idleonwikibot/core/wiki/world_titles.py
+@@ -21,3 +21,10 @@ def world_title(number: int) -> str:
+     """The title the wiki files world ``number``'s pages and pictures under, counted from 1."""
+     titled = {int(one["number"]): str(one["title"]) for one in load("world_titles").get("world", [])}
+     return titled.get(number, world_name(number))
++
++
++def world_section(name: str) -> str:
++    """The heading the Worlds page gives the world named ``name``: ``World <number> - <name>``; the name alone
++    for one ``places.toml`` does not name."""
++    names = world_names()
++    return f"World {names.index(name) + 1} - {name}" if name in names else name
+diff --git a/idleonwikibot/overrides/wiki/README.md b/idleonwikibot/overrides/wiki/README.md
+index 554480d6a..e68894967 100644
+--- a/idleonwikibot/overrides/wiki/README.md
++++ b/idleonwikibot/overrides/wiki/README.md
+@@ -2,7 +2,7 @@
+ 
+ A file here claims how the wiki writes something this project already holds; only the wiki can contradict it.
+ 
+-19 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
++20 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+ 
+ | File | What it controls | Read by | Written by code | Check |
+ | --- | --- | --- | --- | --- |
+@@ -23,5 +23,6 @@ A file here claims how the wiki writes something this project already holds; onl
+ | `talent_names.toml` | Talents whose displayed name is not what title-casing the game's own gives. | `core/wiki/override_claims.py`, `repos/talents/talent_detail_repo.py` | no | CHECKED BY: `core.wiki.override_claims.table_claims` on every update: each talent the bot spells differently still exists in the build. |
+ | `talent_pictures.toml` | The wiki file that pictures a talent, where it is not `<talent name>.png`. | `subjects/talents/talent.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+ | `wiki_prose.toml` | What the wiki says about a thing, read off the wiki itself. | `core/cli/wiki_prose.py`, `core/wiki/prose.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
++| `world_feature_names.toml` | What the wiki calls the rows of the Worlds tables, and the page each links to, where no rule gives it. | `subjects/general/maps/stations.py`, `subjects/general/maps/worlds.py` | no | CHECKED BY: `override_claims.world_name_claims` on every update: each entry names a station or a row the build has. |
+ | `world_feature_pictures.toml` | The wiki file that pictures a feature of an area on the Worlds tables, where Module:Worlds' rule names another file or none (a portal, a scenery sprite). | `subjects/general/maps/worlds.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+ | `world_titles.toml` | The title the wiki files a world's pages and pictures under, where it is not the world's name. | `core/wiki/world_titles.py` | no | NOT CHECKABLE: the titles of the wiki's own pages and files for a world; a claim about the wiki, not the game. |
+diff --git a/idleonwikibot/overrides/wiki/world_feature_pictures.toml b/idleonwikibot/overrides/wiki/world_feature_pictures.toml
+index 0381a8143..3c212007c 100644
+--- a/idleonwikibot/overrides/wiki/world_feature_pictures.toml
++++ b/idleonwikibot/overrides/wiki/world_feature_pictures.toml
+@@ -19,7 +19,8 @@
+ #             file `asset_files.toml` finds by its bytes.
+ #   link      the page the picture links to, where it links (optional).
+ #
+-# EVIDENCE: each is the picture Data:Worlds Notes drew for the feature on 2026-10-14, moved here.
++# EVIDENCE: each is the picture Data:Worlds Notes drew for the feature on 2026-10-14, moved here; the
++# Hat Rack's and the Cape Vine's are the stand animations uploaded under those names on 2026-11-03.
+ 
+ [[picture]]
+ area = "Blunder Hills"
+@@ -124,7 +125,7 @@ file = "Platinum Node.png"
+ 
+ [[picture]]
+ area = "YumYum Grotto"
+-feature = "DesFurn"
++feature = "DesAnv"
+ file = "Alchemy Cauldron.gif"
+ link = "Alchemy"
+ 
+@@ -549,3 +550,15 @@ area = "YumYum Islands"
+ feature = "Medium Fish"
+ none = true
+ 
++
++[[picture]]
++area = "Frostbite Towndra"
++feature = "Hatrack"
++file = "Hat Rack.gif"
++link = "Hat Rack"
++
++[[picture]]
++area = "Outer World Town"
++feature = "Hatrack2"
++file = "Cape Vine.gif"
++link = "Cape Vine"
+diff --git a/idleonwikibot/subjects/general/maps/worlds.py b/idleonwikibot/subjects/general/maps/worlds.py
+index c4727bef3..d6d368402 100644
+--- a/idleonwikibot/subjects/general/maps/worlds.py
++++ b/idleonwikibot/subjects/general/maps/worlds.py
+@@ -20,12 +20,11 @@ this order:
+   monster that stands still (a nest, a rune), and one named ``Error``.
+ - **vendor** (`VendorRepo`): the map has a vendor.
+ - **portal** (`MapRepo`): an exit into another world, by the world it leads to.
+-- **sprite** (`MapLayoutRepo`, `ScenePictureRepo`): every other actor's picture
+-  -- the first animation of each actor the layout places, then each picture the
+-  map's own code gives an actor (``Doggy``, ``Raft``) -- once each, with the
+-  picture's name spaced (``Hatrack2`` is ``Hatrack2``, ``Research_Desk``
+-  ``Research Desk``): the game has no display name for these. ``Module:Worlds``
+-  draws each, with a prompt for a note where ``Data:Worlds Notes`` names none.
++- **sprite** (`subjects.general.maps.stations`): every station of the map, what
++  a player clicks on it, by the wiki's name and page for the menu it opens
++  (``unnamed`` where the wiki has none yet). A picture no click reaches is no row.
++
++An NPC whose station opens a menu the wiki names takes that menu's page as ``page``.
+ 
+ Worship totems are ``Module:Worship``'s, which ``Module:Worlds`` reads by area.
+ 
+@@ -42,26 +41,29 @@ from idleonwikibot.core.wiki.asset_files import asset_file
+ from idleonwikibot.core.wiki.data_page import NOTICE
+ from idleonwikibot.core.wiki.source import Source
+ from idleonwikibot.core.wiki.subject import Subject, Table
++from idleonwikibot.core.wiki.world_titles import world_section
+ from idleonwikibot.models._core.types import spaced
++from idleonwikibot.models.overrides.wiki.world_feature_names import WorldFeatureNamesFile
+ from idleonwikibot.repos._core.overrides import load
++from idleonwikibot.repos._core.overrides.files import override_file
+ from idleonwikibot.repos._core.places import Place
++from idleonwikibot.repos._core.version import Version
+ from idleonwikibot.repos.enemies.bosses.boss_detail_repo import BossDetailRepo
+ from idleonwikibot.repos.enemies.bosses.boss_rules_facts import BossRulesFacts
+ from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
+ from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
+ from idleonwikibot.repos.general.maps.map_repo import MapRepo
+ from idleonwikibot.repos.general.maps.scene_monster_repo import SceneMonsterRepo
+-from idleonwikibot.repos.general.maps.scene_picture_repo import ScenePictureRepo
+ from idleonwikibot.repos.general.skills.skilling_node_repo import SkillingNodeRepo
+ from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
+ from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+ from idleonwikibot.repos.world_3.trapping.trapping_critter_repo import TrappingCritterRepo
+ from idleonwikibot.subjects.general.maps.area import PLACEHOLDERS
+-
+-#: Layout actors that are the map itself, not something placed on it.
+-SCENERY_ONLY = frozenset({"Backgrounds", "StaticBG"})
+-#: The actor type the layout places NPCs as.
+-NPC_TYPE = "NPCs"
++from idleonwikibot.subjects.general.maps.stations import (
++    Stations,
++    station_claims,
++    stations,
++)
+ 
+ 
+ def _bosses(source: Source, monsters: Any) -> dict[int, list[str]]:
+@@ -114,7 +116,7 @@ def _spawned(source: Source, monsters: Any, nodes: list[Any], critters: list[Any
+ 
+ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
+               nodes: list[Any], vendors: set[int], monsters: Any, bosses: dict[int, list[str]],
+-              critters: list[Any], spawned: list[dict[str, Any]], pictures: list[str],
++              critters: list[Any], spawned: list[dict[str, Any]], found: Stations,
+               worlds_by_scene: dict[str, str]) -> list[dict[str, Any]]:
+     """One area's features, in the order the module draws them."""
+     out: list[dict[str, Any]] = []
+@@ -127,7 +129,8 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
+     order = {anim: at for at, actor in enumerate(actors) for anim in actor.animations[:1]}
+     placed = [npc for npc in npcs if any(place.internal_name == one.internal_name for place in npc.derived_maps)]
+     placed.sort(key=lambda npc: (order.get(npc.internal_name, len(order)), npc.name))
+-    out += [{"kind": "npc", "name": spaced(npc.name).strip()} for npc in placed]
++    out += [{"kind": "npc", "name": spaced(npc.name).strip(),
++             **({"page": page} if (page := found.npc_pages.get((name, npc.internal_name))) else {})} for npc in placed]
+     out += [{"kind": "node", "name": spaced(node.name).strip(), "skill": node.skill, "drop": source.item_name(str(node.id))}
+             for node in here]
+     out += [{"kind": "boss", "name": boss} for boss in bosses.get(int(one.id), [])]
+@@ -139,16 +142,8 @@ def _features(source: Source, one: Any, name: str, layout: Any, npcs: list[Any],
+     for transition in one.transitions:
+         world = worlds_by_scene.get(transition.scene)
+         if world and world != str(one.world) and all(f.get("world") != world for f in out):
+-            out.append({"kind": "portal", "name": world, "world": world})
+-    npc_names = {npc.internal_name for npc in npcs}
+-    seen: set[str] = set()
+-    placed = [anim for actor in actors if actor.type_name not in SCENERY_ONLY and actor.type_name != NPC_TYPE
+-              for anim in actor.animations[:1]]
+-    for anim in placed + pictures:
+-        if anim and not anim.isdigit() and anim not in npc_names and anim not in seen:
+-            seen.add(anim)
+-            out.append({"kind": "sprite", "sprite": anim, "name": spaced(anim).strip()})
+-    return out
++            out.append({"kind": "portal", "name": world, "world": world, "section": world_section(world)})
++    return out + found.features.get(name, [])
+ 
+ 
+ def _key(feature: dict[str, Any]) -> str:
+@@ -175,7 +170,10 @@ def _pictures() -> dict[tuple[str, str], dict[str, Any]]:
+ 
+ 
+ def _pictured(area: str, feature: dict[str, Any]) -> dict[str, Any]:
+-    return feature | _pictures().get((area, _key(feature)), {})
++    """The feature with its wiki picture, and its wiki name and page where no rule gives them."""
++    named = override_file(WorldFeatureNamesFile).feature_named(area, _key(feature)) if feature["kind"] != "sprite" else None
++    wiki = {"label": named.name, **({"page": named.page} if named.page else {})} if named is not None else {}
++    return feature | _pictures().get((area, _key(feature)), {}) | wiki
+ 
+ 
+ def _payload(source: Source, version: str) -> dict[str, Any]:
+@@ -188,9 +186,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
+     bosses = _bosses(source, monsters)
+     critters = source.repo(TrappingCritterRepo).as_list
+     spawned = _spawned(source, monsters, nodes, critters)
+-    pictures: dict[int, list[str]] = {}
+-    for picture in source.repo(ScenePictureRepo).as_list:
+-        pictures.setdefault(int(picture.map), []).append(picture.picture)
++    found = stations(source)
+     worlds_by_scene = {map_.internal_name: str(map_.world) for map_ in source.repo(MapRepo).as_list}
+     areas: list[dict[str, Any]] = []
+     for one in source.repo(MapRepo).as_list:
+@@ -198,7 +194,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
+         if not name or name == one.internal_name or name in PLACEHOLDERS or one.internal_name == "Z":
+             continue
+         features = _features(source, one, name, layouts.by_key.get(one.internal_name), npcs, nodes, vendors, monsters,
+-                             bosses, critters, spawned.get(int(one.id), []), pictures.get(int(one.id), []),
++                             bosses, critters, spawned.get(int(one.id), []), found,
+                              worlds_by_scene)
+         if features:
+             areas.append({"map": int(one.id), "name": name, "features": [_pictured(name, f) for f in features]})
+@@ -220,3 +216,12 @@ class Worlds(Subject):
+ 
+     def _areas_rows(self) -> list[dict[str, Any]]:
+         return list(self._found()["areas"])
++
++
++def world_name_claims(version: Version) -> list[str]:
++    """Each `overrides/wiki/world_feature_names.toml` entry that names nothing of the build."""
++    source = Source.for_version(version)
++    rows = {(one["name"], _key(feature)) for one in _payload(source, version.version)["areas"] for feature in one["features"]}
++    return station_claims(source) + [
++        f"world_feature_names: {one.area} has no row {one.feature}"
++        for one in override_file(WorldFeatureNamesFile).feature if (one.area, one.feature) not in rows]
+diff --git a/tests/fixtures/builds/modules.json b/tests/fixtures/builds/modules.json
+index 89c0c0c6d..6b97d4d72 100644
+--- a/tests/fixtures/builds/modules.json
++++ b/tests/fixtures/builds/modules.json
+@@ -450,6 +450,9 @@
+   "1.22",
+   "1.23"
+  ],
++ "test_wiki_world_stations": [
++  "1.25"
++ ],
+  "test_wiki_worlds": [
+   "1.22"
+  ],
+diff --git a/tests/test_wiki_worlds.py b/tests/test_wiki_worlds.py
+index dd5de8198..b2068a831 100644
+--- a/tests/test_wiki_worlds.py
++++ b/tests/test_wiki_worlds.py
+@@ -61,4 +61,4 @@ def test_a_feature_carries_the_wiki_s_picture_where_the_rule_names_another(cut:
+     areas = {one["name"]: one for one in worlds._payload(Source.for_version(build), build.version)["areas"]}
+     furnace = next(one for one in areas["Blunder Hills"]["features"] if one.get("sprite") == "Furnace")
+     assert (furnace["file"], furnace["link"]) == ("Forge.gif", "Forging")
+-    assert sum("file" in one or "noPicture" in one for area in areas.values() for one in area["features"]) == 130
++    assert sum("file" in one or "noPicture" in one for area in areas.values() for one in area["features"]) == 101
+diff --git a/wiki/Module_Worlds.lua b/wiki/Module_Worlds.lua
+index c92a72ca7..62d61c36e 100644
+--- a/wiki/Module_Worlds.lua
++++ b/wiki/Module_Worlds.lua
+@@ -6,14 +6,15 @@
+ -- not edit that page: the next run replaces it. This module is the wiki's, and
+ -- IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how to change it;
+ -- Module:GameTable/doc lists the helpers.
+--- The wiki's own words for a row (a picture, a link, a description the rule below
+--- does not give) live on Data:Worlds Notes (see Template:TableNote), read once per
+--- page through Module:Worlds/Notes: the page calls this once per area, and a notes
+--- page read on every call runs past the time scripts are allowed.
++-- A row's name, page and picture come from the data: its kind's rule, or the
++-- wiki's own name and page the data carries (`label`, `page`). The wiki's own
++-- description of a row lives on Data:Worlds Notes (see Template:TableNote), read
++-- once per page through Module:Worlds/Notes: the page calls this once per area,
++-- and a notes page read on every call runs past the time scripts are allowed.
+ --
+ -- p.area      Area=: one area's rows, inside the table {{AreaSection}} opens
+--- p.problems  the notes on Data:Worlds Notes that match no row, and the stations no note
+---             names, once per page
++-- p.problems  the notes on Data:Worlds Notes that match no row or set what the
++--             data gives, and the stations the wiki has no name for, once per page
+ --
+ -- A row follows its kind's rule:
+ --   enemy    [[File:<Name> Idle.gif]]  [[<Name>]]                     Enemy
+@@ -24,13 +25,14 @@
+ --   critter  [[File:<Name>.png]]       [[Trapping|<Name> (Trapping)]] Source for <critter>
+ --   vendor   [[File:<Area> Vendor.gif]] [[Vendors#<Area>|<Area> Vendor]] Vendor
+ --   totem    [[File:<Totem> Totem.gif]] [[Worship|<Totem>]]           Worship Totem
+---   sprite   the data's picture        the data's name                a prompt to add a note
+--- A sprite (a station, an entrance) is drawn from the data whether or not a note
+--- names it; one no note names shows a prompt to add one, joins
+--- Category:Worlds stations without a note, and is listed by p.problems. A portal
+--- into another world has no name in the game: it is drawn only where a note names
+--- it. A note's `img`, `name`, `info` and `anchor` replace the rule's; an `img` of
+--- `-` draws the row with no picture (the wiki has none yet); `hide` leaves a row out.
++--   portal   the data's picture        [[#<World section>|<World> Portal]]
++--   sprite   the data's picture        [[<page>|<name>]]              (a station: what a player clicks)
++-- A row the data gives a `label` is named [[<page>|<label>]] (the label alone
++-- with no page); an NPC the data gives a `page` links there. A station the wiki
++-- has no name for yet (`unnamed`) is drawn under the game's name for its click,
++-- joins Category:Worlds stations without a wiki name, and is listed by
++-- p.problems. A note gives a row's `info` (its description), `anchor` (a jump
++-- target) and `hide` (leave the row out) only.
+ 
+ local worship = mw.loadJsonData('Module:Worship/data.json')
+ local Area = require('Module:Area')
+@@ -41,10 +43,15 @@ local p = T.subject('Worlds', {})
+ -- Data:Worlds Notes and Data:Worship Notes, parsed once per page.
+ local NOTES = 'Module:Worlds/Notes'
+ 
+--- What a station no note names shows in place of its description, by its note's key.
+-local function prompt(key)
+-    return '<span class="error">No note names this station: add one for <code style="overflow-wrap:anywhere">' ..
+-        mw.text.nowiki(key) .. '</code> on [[Data:Worlds Notes]].</span>[[Category:Worlds stations without a note]]'
++-- What a note may set; any other field is listed by p.problems.
++local NOTED = { info = true, anchor = true, hide = true }
++
++-- What a station the wiki has no name for shows in place of its description.
++local UNNAMED = '<span class="error">No wiki name for this station yet.</span>[[Category:Worlds stations without a wiki name]]'
++
++-- `name` linked to `page`, or `name` alone where there is no page.
++local function linked(page, name)
++    return page and ('[[' .. page .. '|' .. name .. ']]') or name
+ end
+ 
+ -- A node's picture and link by its skill; `%s` is the node's name.
+@@ -92,13 +99,22 @@ local function totems(area, worshipNotes)
+     return out
+ end
+ 
+--- A feature's key on Data:Worlds Notes, and its row by the rule.
++-- A feature's row by its kind's rule, with its key on Data:Worlds Notes; defined below.
++local byKind
++
++-- A feature's key on Data:Worlds Notes, and its row: its kind's rule, named by the data's label.
+ local function byRule(area, one)
++    local key, cells = byKind(area, one)
++    if cells and one.label then cells.name = linked(one.page, one.label) end
++    return key, cells
++end
++
++function byKind(area, one)
+     local name = one.name
+     if one.kind == 'enemy' then
+         return name, { img = '[[File:' .. name .. ' Idle.gif|link=' .. name .. ']]', name = '[[' .. name .. ']]', info = 'Enemy' }
+     elseif one.kind == 'npc' then
+-        return name, { img = '[[File:' .. name .. '.gif]]', name = '[[' .. name .. ']]', info = 'NPC' }
++        return name, { img = '[[File:' .. name .. '.gif]]', name = linked(one.page or name, name), info = 'NPC' }
+     elseif one.kind == 'node' then
+         local skill = SKILLS[one.skill] or { file = '%s.png', page = one.skill, label = '%s' }
+         return name, { img = '[[File:' .. string.format(skill.file, name) .. ']]',
+@@ -112,17 +128,15 @@ local function byRule(area, one)
+         return name, { img = '[[File:' .. name .. '.png|link=Trapping]]', name = '[[Trapping|' .. name .. ' (Trapping)]]',
+             info = 'Source for {{ItemDisplay|' .. name .. '}}' }
+     elseif one.kind == 'portal' then
+-        -- A portal's picture is not one of the game's names: a note draws it.
+-        return 'portal ' .. name, nil
++        return 'portal ' .. name, { img = '', name = linked('#' .. (one.section or name), name .. ' Portal'), info = '' }
+     elseif one.kind == 'vendor' then
+         return 'vendor', { img = '[[File:' .. area .. ' Vendor.gif]]',
+             name = '[[Vendors#' .. area .. '|' .. area .. ' Vendor]]', info = 'Vendor' }
+-    elseif one.kind == 'sprite' then
+-        return one.sprite, { img = '', name = one.name or one.sprite,
+-            info = prompt(area .. '/' .. one.sprite), unnamed = true }
+     elseif one.kind == 'totem' then
+         return name, { img = '[[File:' .. (one.file or (name .. ' Totem.gif')) .. ']]', name = '[[Worship|' .. name .. ']]',
+             info = '[[Worship]] Totem (Tower Defence)<br>Source for {{ItemDisplay|' .. one.soul .. '}}' }
++    elseif one.kind == 'sprite' then
++        return one.sprite, { img = '', name = linked(one.page, one.name), info = one.unnamed and UNNAMED or '' }
+     end
+     return one.sprite, nil
+ end
+@@ -155,15 +169,9 @@ local function rows(area, notes, worshipNotes)
+         local note = notes[area .. '/' .. key] or {}
+         if note.hide == nil or note.hide == '' then
+             cells = cells or {}
+-            for _, field in ipairs({ 'img', 'name', 'info', 'anchor' }) do
++            for _, field in ipairs({ 'info', 'anchor' }) do
+                 if note[field] and note[field] ~= '' then cells[field] = note[field] end
+             end
+-            -- A station a note names shows the note's description, or none.
+-            if next(note) ~= nil and cells.unnamed then
+-                cells.info = (note.info and note.info ~= '') and note.info or ''
+-            end
+-            -- A portal is a row only where a note names it.
+-            if cells.img == '-' then cells.img = '' end
+             if cells.name and cells.img then out[#out + 1] = row(cells) end
+         end
+     end
+@@ -211,8 +219,8 @@ function p.problems(frame)
+         for _, feature in ipairs(features(one.name, worshipNotes)) do
+             local key = one.name .. '/' .. (byRule(one.name, feature))
+             known[key] = true
+-            if feature.kind == 'sprite' and not notes[key] then
+-                out[#out + 1] = '<span class="error">Data:Worlds Notes: no note names the station ' .. key .. '</span>'
++            if feature.unnamed then
++                out[#out + 1] = '<span class="error">Worlds: no wiki name for the station ' .. key .. '</span>'
+             end
+         end
+     end
+@@ -221,6 +229,12 @@ function p.problems(frame)
+         if not known[key] then
+             out[#out + 1] = '<span class="error">Data:Worlds Notes: TableNote features|' .. key .. ' matches no row</span>'
+         end
++        for field in pairs(notes[key]) do
++            if type(field) == 'string' and not NOTED[field] then
++                out[#out + 1] = '<span class="error">Data:Worlds Notes: TableNote features|' .. key .. ' sets ' ..
++                    field .. ', which the data gives</span>'
++            end
++        end
+     end
+     table.sort(out)
+     return table.concat(out, '<br>')

@@ -360,7 +360,7 @@ def newest_export(root: Path) -> tuple[Path, str]:
     Raises:
         FileNotFoundError: If no version has one.
     """
-    found = sorted(root.glob("*/ts"), key=lambda one: one.stat().st_mtime)
+    found = sorted((one / "ts" for one in paths.listing(root) if (one / "ts").is_dir()), key=lambda one: one.stat().st_mtime)
     if not found:
         raise FileNotFoundError(f"No TypeScript export under {root}.")
     return found[-1], found[-1].parent.name

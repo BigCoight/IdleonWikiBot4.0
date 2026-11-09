@@ -1,0 +1,120 @@
+"""The stations of each area on the Worlds tables: what a player clicks on the map, named as the wiki names it.
+
+A station is a `MapStationRepo` row. Its name and page are the `overrides/wiki/world_feature_names.toml`
+entry that names it; a station no entry names takes its click handler's name as words
+(``_event_HatRack`` ``Hat Rack``), else its picture's, and is marked ``unnamed`` for the wiki to
+list. A station an entry draws ``elsewhere`` (a shop is the vendor row) is no row of its own; an
+NPC's station (an actor placed as an NPC, or a picture an NPC is named by) is its NPC row, which
+takes the entry's page. An entry marked ``unread`` is a station
+wherever its area places its picture: no click fact reads its click yet.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from idleonwikibot.core.text import words
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.models.general.maps.map_station import MapStation
+from idleonwikibot.models.overrides.wiki.world_feature_names import WorldFeatureNamesFile
+from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos.general.maps.map_layout_repo import MapLayoutRepo
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.map_station_repo import MapStationRepo
+from idleonwikibot.repos.general.maps.scene_picture_repo import ScenePictureRepo
+from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+
+#: What a click handler's name begins with, left out of the station's name.
+HANDLER_PREFIX = "_event_"
+#: The actor type the layout places NPCs as.
+NPC_TYPE = "NPCs"
+
+#: A station's feature on the Worlds data: its kind, picture, name, page, and ``unnamed``.
+Feature = dict[str, str | bool]
+
+
+@dataclass
+class Stations:
+    """Each area's station features, in the order the map places them, and each NPC's page, by area and picture."""
+
+    features: dict[str, list[Feature]] = field(default_factory=dict)
+    npc_pages: dict[tuple[str, str], str] = field(default_factory=dict)
+
+
+def area_names(source: Source) -> dict[int, str]:
+    """Each map's area name, as the Worlds data names it."""
+    return {int(one.id): spaced(one.name).strip() for one in source.repo(MapRepo).as_list}
+
+
+def _feature(names: WorldFeatureNamesFile, area: str, station: MapStation) -> Feature | None:
+    entry = names.named(area, station.picture, station.handler, _number(station.menu), _number(station.menu2))
+    if entry is not None and entry.elsewhere:
+        return None
+    if entry is None:
+        handler = (station.handler or "").removeprefix(HANDLER_PREFIX)
+        return {"kind": "sprite", "sprite": station.picture, "name": words(handler or station.picture), "unnamed": True}
+    return {"kind": "sprite", "sprite": station.picture, "name": entry.name, **({"page": entry.page} if entry.page else {})}
+
+
+def _number(value: object) -> float | None:
+    return float(value) if isinstance(value, int | float) else None
+
+
+def stations(source: Source) -> Stations:
+    """Every area's stations from `MapStationRepo` and the ``unread`` entries."""
+    names = override_file(WorldFeatureNamesFile)
+    areas = area_names(source)
+    out = Stations()
+    npcs = {str(one.internal_name) for one in source.repo(NpcRepo).as_list}
+    for station in source.repo(MapStationRepo).as_list:
+        area = areas.get(int(station.map), "")
+        if station.actor_type == NPC_TYPE or station.picture in npcs:
+            entry = names.named(area, station.picture, station.handler, _number(station.menu), _number(station.menu2))
+            if entry is not None and entry.page:
+                out.npc_pages[(area, station.picture)] = entry.page
+            continue
+        feature = _feature(names, area, station)
+        here = out.features.setdefault(area, [])
+        if feature is not None and all(one["sprite"] != feature["sprite"] for one in here):
+            here.append(feature)
+    placed = placed_pictures(source)
+    for entry in names.unread:
+        here = out.features.setdefault(entry.area or "", [])
+        if entry.picture in placed.get(entry.area or "", set()) and all(one["sprite"] != entry.picture for one in here):
+            here.append({"kind": "sprite", "sprite": entry.picture, "name": entry.name,
+                         **({"page": entry.page} if entry.page else {})})
+    return out
+
+
+def placed_pictures(source: Source) -> dict[str, set[str]]:
+    """Each area's pictures: every actor's first animation its layout places, and each its code makes."""
+    areas = area_names(source)
+    layouts = source.repo(MapLayoutRepo)
+    out: dict[str, set[str]] = {}
+    for one in source.repo(MapRepo).as_list:
+        layout = layouts.by_key.get(one.internal_name)
+        here = out.setdefault(areas[int(one.id)], set())
+        if layout is not None:
+            here.update(actor.animations[0] for actor in layout.actors.values() if actor.animations)
+    for made in source.repo(ScenePictureRepo).as_list:
+        out.setdefault(areas.get(int(made.map), ""), set()).add(made.picture)
+    return out
+
+
+def station_claims(source: Source) -> list[str]:
+    """Each ``[[station]]`` entry that names no station of the build, nor (``unread``) a picture its area places."""
+    names = override_file(WorldFeatureNamesFile)
+    areas = area_names(source)
+    found = [(areas.get(int(one.map), ""), one) for one in source.repo(MapStationRepo).as_list]
+    placed = placed_pictures(source)
+    out: list[str] = []
+    for entry in names.station:
+        if entry.unread:
+            held = entry.picture in placed.get(entry.area or "", set())
+        else:
+            held = any(entry.matches(area, one.picture, one.handler, _number(one.menu), _number(one.menu2))
+                       for area, one in found)
+        if not held:
+            out.append(f"world_feature_names: {entry.name} names no station of the build")
+    return out

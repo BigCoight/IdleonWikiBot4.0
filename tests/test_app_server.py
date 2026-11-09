@@ -374,7 +374,7 @@ def test_find_and_the_catalogue_serve(running_server: str, tmp_path: Path) -> No
         urlopen(running_server + "/catalogue/NoSuchRepo")
     assert missing.value.code == 404
     with urlopen(running_server + "/find?q=54") as response:
-        assert "No build has a search index" in response.read().decode("utf-8")
+        assert "No build is exported yet" in response.read().decode("utf-8")
 
 
 def test_find_answers_from_a_builds_index(tmp_path: Path) -> None:

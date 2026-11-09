@@ -75,7 +75,6 @@
 "core/wiki/curves.py" = 1
 
 ["js_round"]
-"subjects/talents/talent_book_library/talent_book_library.py" = 1
 
 ["game code in a string"]
 "core/app/captured.py" = 1
@@ -415,7 +414,6 @@
 "subjects/account/pets/event_pets.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/card_pack.py" = 1
-"subjects/general/maps/worlds.py" = 1
 "subjects/npcs/npc.py" = 5
 "subjects/world_1/anvil/anvil.py" = 1
 "subjects/world_1/dungeons/dungeon.py" = 1
@@ -719,7 +717,7 @@
 "repos/events/event_minigame_prize_facts.py" = 2
 "repos/events/event_pet_history_repo.py" = 2
 "repos/events/event_shop_history_repo.py" = 5
-"repos/general/maps/map_exit_repo.py" = 3
+"repos/general/maps/map_exit_repo.py" = 2
 "repos/general/maps/map_portal_repo.py" = 2
 "repos/items/equipment_sets/equipment_set_member_repo.py" = 3
 "repos/items/equipment_sets/equipment_set_repo.py" = 2
@@ -799,7 +797,6 @@
 "subjects/events/page.py" = 12
 "subjects/general/maps/area.py" = 10
 "subjects/general/maps/portal_requirements.py" = 7
-"subjects/general/maps/worlds.py" = 17
 "subjects/general/random_events/random_events.py" = 4
 "subjects/general/skills/skilling.py" = 12
 "subjects/npcs/npc.py" = 5
@@ -807,7 +804,7 @@
 "subjects/plumbing/text/glyphs.py" = 5
 "subjects/talents/classes/classes.py" = 9
 "subjects/talents/talent.py" = 20
-"subjects/talents/talent_book_library/talent_book_library.py" = 9
+"subjects/talents/talent_book_library/talent_book_library.py" = 4
 "subjects/talents/talent_tab.py" = 6
 "subjects/world_1/anvil/anvil.py" = 7
 "subjects/world_1/anvil/item_recipe.py" = 5
@@ -827,7 +824,7 @@
 "subjects/world_2/poppy/poppy.py" = 5
 "subjects/world_2/post_office/post_office.py" = 12
 "subjects/world_2/weekly_battles/weekly_battles.py" = 13
-"subjects/world_3/atom_collider/atom_collider.py" = 8
+"subjects/world_3/atom_collider/atom_collider.py" = 6
 "subjects/world_3/bubba/bubba.py" = 8
 "subjects/world_3/construction/construction.py" = 32
 "subjects/world_3/construction/salt_lick/salt_lick.py" = 4
@@ -949,7 +946,6 @@
 "subjects/_core/boxes.py" = 1
 "subjects/_core/editions.py" = 2
 "subjects/account/pets/event_pets.py" = 1
-"subjects/general/maps/worlds.py" = 1
 "subjects/items/item_source.py" = 1
 "subjects/talents/talent.py" = 2
 
@@ -972,7 +968,6 @@
 "models/world_7/spelunking/discovery.py" = 4
 "models/world_7/spelunking/spelunking_lore/chapter.py" = 2
 "repos/_core/overrides/__init__.py" = 2
-"repos/_core/overrides/loader.py" = 2
 "repos/_core/overrides/names.py" = 1
 "repos/_core/overrides/sections.py" = 1
 "repos/_core/overrides/tables.py" = 2

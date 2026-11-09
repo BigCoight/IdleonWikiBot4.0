@@ -20,12 +20,20 @@ NEAR = bot_parameter(12, why="a bound, step or probe of the bot's own search, no
 NO_REQUIREMENT = pending(-1)
 
 
-def _portal(exit_at: int, place: list[Any], portals: list[list[Any]], exits: int) -> list[Any] | None:
-    """The portal serving an exit: the one standing at it, else the one in its place in the scene's order."""
-    if len(place) >= 2 and place[0] is not None and place[1] is not None:
-        near = [one for one in portals
-                if one[0] is not None and one[1] is not None
-                and abs(one[0] - place[0]) <= NEAR and abs(one[1] - place[1]) <= NEAR]
+def _near(one: list[float | None], place: list[float]) -> bool:
+    """Whether a portal stands within ``NEAR`` of an exit's place."""
+    x, y = one[0], one[1]
+    return x is not None and y is not None and abs(x - place[0]) <= NEAR and abs(y - place[1]) <= NEAR
+
+
+def _portal(exit_at: int, place: list[float], portals: list[list[float | None]], exits: int) -> list[float | None] | None:
+    """The portal serving an exit: the one made at the exit's own place, else the one standing at it,
+    else the one in its place in the scene's order."""
+    listed = [one for one in portals if one[3:4] == [exit_at]]
+    if len(listed) == 1:
+        return listed[0]
+    if len(place) >= 2:
+        near = [one for one in portals if _near(one, place)]
         if len(near) == 1:
             return near[0]
     if len(portals) == exits:
@@ -77,12 +85,13 @@ class MapExitRepo(Repository[MapExit]):
                     "to_scene": str(transition.scene), "x": place[0] if place else None,
                     "y": place[1] if len(place) > 1 else None,
                     "portal_id": None if portal_id == NO_REQUIREMENT else portal_id, "requirement": need,
-                    "portalless": portal is None,
+                    "portalless": portal is None, "portal": portal_id,
                 })
             left = [at for at, need in enumerate(requirements) if need and at not in placed]
             bare = [row for row in rows if row["portalless"]]
             if len(left) == 1 and len(bare) == 1:
                 bare[0]["portal_id"], bare[0]["requirement"] = left[0], requirements[left[0]]
+                bare[0]["portal"] = left[0]
                 placed.add(left[0])
             for row in rows:
                 row.pop("portalless")
@@ -90,3 +99,4 @@ class MapExitRepo(Repository[MapExit]):
             for portal_id, need in enumerate(requirements):
                 if need and portal_id not in placed:
                     self.version.problem(f"{one.name}: requirement {portal_id} ({need:g} kills) is on no exit's portal")
+

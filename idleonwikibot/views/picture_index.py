@@ -32,6 +32,7 @@ from functools import cache, cached_property
 from pathlib import Path
 
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.overrides.wiki.asset_files import AssetFilesFile
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
@@ -56,6 +57,7 @@ NAME_FIELDS = ("name", "displayName")
 
 #: Where a bare sprite name lives in the game's assets.
 SPRITES = "assets/data/"
+
 
 
 class MissingIndex(FileNotFoundError):
@@ -255,9 +257,9 @@ class PictureIndex:
 @cache
 def _loaded(label: str, exported_root: Path) -> PictureIndex:
     path = exported_root / label / INDEX
-    if not path.is_file():
+    if not generated_files.exists(path):
         raise MissingIndex(label, path)
-    raw = json.loads(path.read_text(encoding="utf-8"))
+    raw = json.loads(generated_files.read_bytes(path))
     return PictureIndex(raw["rows"], tuple(raw.get("problems", ())), frozenset(raw.get("files", ())))
 
 

@@ -17,6 +17,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `snake` (`core.text`): ``GuildBonus`` as the module or table name the tree uses: ``guild_bonus``
 - `file_stem` (`core.text`): ``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix
 - `nth` (`core.text`): ``values[index]``, or ``None`` past the end
+- `mention` (`core.text`): The first of ``texts`` that names ``name``, and how it words it: its position, and as many of its words as ``name`` has from where ``name``'s first word stands (``Jelly Operator`` in "Boosts your Jelly Operator Bloodcell gain" for ``Jelly Operation``)
+- `words` (`core.text`): ``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``, ``Research_Desk`` ``Research Desk``)
 
 ## Numbers and words on a page
 
@@ -94,6 +96,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 ## Pictures and files
 
+- `scenery_animations` (`core.wiki.files`): Each scenery animation the images export wrote, as ``scenery/<name>`` and ``scenery/<folder>/<name>``, to its path under ``images``
 - class `Action` (`core.wiki.files`): What the plan does with one file
 - class `EmbargoUnaccounted` (`core.wiki.files`): An embargo page on the wiki has no entry in ``embargoes.toml``
 - class `Candidate` (`core.wiki.files`): One file the run would put on the wiki
@@ -125,7 +128,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `AssetFile` (`views.picture_index`): The wiki file holding a game picture's bytes
 - class `AssetFiles` (`views.picture_index`): Each game picture the wiki holds, keyed by its internal path, for a view to join by a sprite field
 - `wiki_hashes` (`core.wiki.asset_files`): Every wiki file's SHA-1, to the first file name holding it
-- `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, to its file's SHA-1
+- `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``), to its file's SHA-1
 - `render` (`core.wiki.asset_files`)
 - `asset_file` (`core.wiki.asset_files`): The wiki file holding the game's picture ``asset`` (an internal path), or None
 - `missing` (`core.wiki.asset_files`): The assets no wiki file holds yet, for an upload
@@ -212,6 +215,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 ## Overrides
 
+- `folders_under` (`repos._core.overrides.loader`): Each stem's folder under ``root``: where its file (or, for a split stem, its directory) is
 - `path_of` (`repos._core.overrides.loader`): Where the override file or directory with this stem lives
 - `load` (`repos._core.overrides.loader`): Read one override file, or one directory of them as if it were a file
 

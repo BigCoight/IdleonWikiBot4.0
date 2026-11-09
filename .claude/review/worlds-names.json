@@ -1,0 +1,887 @@
+{
+ "_about": "The wiki's own names, links and pictures for rows of the Worlds tables, by 'Area/key' (the key Module:Worlds lists for a row). IdleonWikiBot never edits this page: it is the wiki's. name, link: the row's name and the page it links to; img, imgLink: the picture's file and link; noImg: draw no picture; hide: leave the row out (another row draws it).",
+ "Above the Clouds/Worship": {
+  "hide": "drawn by another row"
+ },
+ "Balloon Bay/CoralBoi": {
+  "hide": "drawn by another row"
+ },
+ "Balloon Bay/Prehistrium": {
+  "img": "Prehistrium Ore.png"
+ },
+ "Bamboo Laboredge/Summz": {
+  "name": "Summoning Stone",
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
+ },
+ "Bandit Bob's Hideout/Butterflies": {
+  "name": "Butterfly Bar (Catching)",
+  "link": "Catching",
+  "img": "Butterfly Bar.png"
+ },
+ "Barnacle Curb/CoralRed": {
+  "hide": "drawn by another row"
+ },
+ "Barnacle Curb/D. Coral": {
+  "name": "Dancing Coral",
+  "link": "Dancing Coral",
+  "img": "Dancing Coral.gif"
+ },
+ "Blunder Hills/AnvilG": {
+  "name": "Anvil",
+  "link": "Smithing",
+  "img": "Anvil.gif",
+  "imgLink": "Smithing"
+ },
+ "Blunder Hills/Chest": {
+  "name": "Storage Chest",
+  "link": "Storage Chest",
+  "img": "Storage Chest.gif",
+  "imgLink": "Storage"
+ },
+ "Blunder Hills/Doggy": {
+  "name": "Doggy",
+  "link": "Pets",
+  "img": "Pet Dog.gif",
+  "imgLink": "Companions"
+ },
+ "Blunder Hills/Furnace": {
+  "name": "Forge",
+  "link": "Forge",
+  "img": "Forge.gif",
+  "imgLink": "Forging"
+ },
+ "Blunder Hills/GrassShopKeep": {
+  "hide": "drawn by another row"
+ },
+ "Blunder Hills/Grasslands Gary": {
+  "img": "Grasslands Gary.gif",
+  "imgLink": "Tasks/Blunder Hills"
+ },
+ "Blunder Hills/Mr Pigibank": {
+  "img": "Mr Pigibank.gif",
+  "imgLink": "Stamps"
+ },
+ "Blunder Hills/Town Marble": {
+  "img": "Town Marble.gif",
+  "imgLink": "Statues"
+ },
+ "Blunder Hills/vendor": {
+  "img": "Blunder Hills Vend.gif",
+  "imgLink": "Bulder Hills Vendor"
+ },
+ "Cocoa Tunnel/Blobfish": {
+  "name": "Blobfish",
+  "link": "Trapping#Critters"
+ },
+ "Crawly Catacombs/Summz": {
+  "name": "Summoning Stone",
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
+ },
+ "Crystal Basecamp/BossDoor3": {
+  "name": "Door to Chizoar",
+  "link": "Chizoar",
+  "img": "Door to Chizoar.gif",
+  "imgLink": "Chizoar"
+ },
+ "Deepwater Docks/Bottle": {
+  "name": "Bottles",
+  "img": "Bottles.png"
+ },
+ "Deepwater Docks/FishTK": {
+  "name": "Fishing Rack",
+  "link": "Fishing",
+  "img": "Fishing Rack.gif",
+  "imgLink": "Fishing"
+ },
+ "Deepwater Docks/IslandBoard": {
+  "name": "Island Expedition Board",
+  "link": "Island_Expeditions_",
+  "img": "Island_Expeditions_Board.gif"
+ },
+ "Deepwater Docks/Medium Fish": {
+  "name": "Medium Fishing Spot",
+  "link": "Fishing",
+  "img": "Big_Fishing_Spot.gif"
+ },
+ "Deepwater Docks/Raft": {
+  "name": "Island Expedition Raft",
+  "link": "Island_Expeditions_",
+  "img": "Island_Expeditions_Boat.gif"
+ },
+ "Djonnuttown/BossDoor2": {
+  "name": "Door to Efaunt",
+  "link": "Efaunt",
+  "img": "Door to Efaunt.gif",
+  "imgLink": "Efaunt"
+ },
+ "Doodle Reef/Ancient Seaweed": {
+  "img": "Ancient Seaweed_Tree.png"
+ },
+ "Doodle Reef/Zenelith": {
+  "name": "Zenith Market",
+  "link": "Zenith Market"
+ },
+ "Dozey Dogpark/Effervescent Eucalyptus": {
+  "name": "Effervescent Eucalyptus Tree (Choppin)",
+  "link": "Choppin",
+  "img": "Effervescent Eucalyptus Tree.png",
+  "imgLink": "Effervescent Eucalyptus Tree"
+ },
+ "Emperor's Castle Doorstep/Summz": {
+  "name": "Summoning Stone",
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
+ },
+ "Emperor's Castle Doorstep/poster": {
+  "name": "Emperor Showdown",
+  "link": "Emperor",
+  "img": "Emperor Showdown.gif",
+  "imgLink": "Emperor"
+ },
+ "Enclave of Eyes/BossDoor2": {
+  "name": "Door to Massive Troll",
+  "link": "Massive Troll",
+  "img": "Door to Massive Troll.gif",
+  "imgLink": "Massive Troll"
+ },
+ "Enclave of Eyes/Deadeyz": {
+  "name": "Deadeye",
+  "img": "Deadeye.gif"
+ },
+ "Encroaching Forest Villas/BossDoor": {
+  "name": "Door to Amarok",
+  "link": "Amarok",
+  "img": "Door to Amarok.gif",
+  "imgLink": "Amarok"
+ },
+ "Encroaching Forest Villas/Dog Bone": {
+  "name": "Dog Bone",
+  "link": "Dog Bone (NPC)",
+  "img": "Dog Bone (NPC).gif"
+ },
+ "Encroaching Forest Villas/ShopTiki": {
+  "hide": "drawn by another row"
+ },
+ "Equinox Valley/Equinox Willow": {
+  "img": "Equinox Willow Tree.png"
+ },
+ "Equinox Valley/Marble": {
+  "img": "Marble Vein.png"
+ },
+ "Equinox Valley/Mirror": {
+  "name": "Equinox Valley Mirror",
+  "link": "Equinox",
+  "img": "Equinox Valley Mirror.gif"
+ },
+ "Equinox Valley/Small Fish": {
+  "name": "Fishing Spot",
+  "link": "Fishing",
+  "img": "Fishing Spot.gif"
+ },
+ "Equinox Valley/Summz": {
+  "name": "Summoning Stone",
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
+ },
+ "Faraway Piers/FishShoppe": {
+  "hide": "drawn by another row"
+ },
+ "Faraway Piers/FishTK": {
+  "name": "Fishing Rack",
+  "link": "Fishing",
+  "img": "Fishing Rack.gif"
+ },
+ "Faraway Piers/Small Fish": {
+  "name": "Fishing Spot",
+  "link": "Fishing",
+  "img": "Fishing Spot.gif"
+ },
+ "Faraway Piers/vendor": {
+  "name": "Faraway Piers Shop",
+  "link": "Vendors#Faraway Piers"
+ },
+ "Forest Outskirts/Worship": {
+  "hide": "drawn by another row"
+ },
+ "Froggy Fields/Colosseum": {
+  "name": "Dewdrop Colosseum",
+  "link": "Colosseum/Dewdrop",
+  "img": "Dewdrop Colosseum Sprite.png"
+ },
+ "Frostbite Towndra/AC": {
+  "name": "Atom Collider",
+  "img": "Atom_Collider.png"
+ },
+ "Frostbite Towndra/AutoArm": {
+  "name": "Auto Arm",
+  "img": "Auto Arm.gif"
+ },
+ "Frostbite Towndra/Books": {
+  "name": "Talent Book Library",
+  "img": "Talent Book Library.png"
+ },
+ "Frostbite Towndra/Chest": {
+  "name": "Storage Chest",
+  "link": "Storage Chest",
+  "img": "Storage Chest.gif",
+  "imgLink": "Storage"
+ },
+ "Frostbite Towndra/Deathnote": {
+  "name": "Death Note",
+  "img": "Death Note.png"
+ },
+ "Frostbite Towndra/Drone": {
+  "name": "Critter Drone",
+  "img": "Critter Drone.gif"
+ },
+ "Frostbite Towndra/Hatrack": {
+  "name": "Hat Rack",
+  "link": "Hat Rack",
+  "img": "Hat Rack.gif",
+  "imgLink": "Hat Rack"
+ },
+ "Frostbite Towndra/LilC": {
+  "name": "Equipment Sets",
+  "link": "Equipment Sets",
+  "img": "Equipment Sets.gif",
+  "imgLink": "Equipment Sets"
+ },
+ "Frostbite Towndra/PrayRock": {
+  "name": "Prayer Stone",
+  "img": "Prayer Stone.gif"
+ },
+ "Frostbite Towndra/Printer": {
+  "name": "3D Printer",
+  "img": "3D Printer.png"
+ },
+ "Frostbite Towndra/Refinery": {
+  "name": "Refinery",
+  "img": "Refinery.gif"
+ },
+ "Frostbite Towndra/SaltLick": {
+  "name": "Salt Lick",
+  "img": "Salt Lick.png"
+ },
+ "Frostbite Towndra/Shop": {
+  "hide": "drawn by another row"
+ },
+ "Frostbite Towndra/TotemMini": {
+  "name": "Auto Arm - EZ Totem Extension",
+  "img": "EZ Totem.gif"
+ },
+ "Frostbite Towndra/Workbench": {
+  "name": "Construction Table",
+  "img": "Construction Table.gif"
+ },
+ "Frostbite Towndra/vendor": {
+  "name": "Frostbite Towndra Shop",
+  "link": "Vendors#Frostbite Towndra"
+ },
+ "Grand Owl Perch/Owl": {
+  "name": "Orion",
+  "link": "Orion the Great Horned Owl's Feather Enterprise",
+  "img": "Orion.gif"
+ },
+ "Grandfrog's Backyard/Chest": {
+  "name": "Grandfrog's Gazebo",
+  "link": "Dungeons/Grandfrog's Gazebo",
+  "img": "Grandfrog's_Gazebo_Entrance.png"
+ },
+ "Heaty Hole/Chest": {
+  "name": "Crypt of Snakenhotep",
+  "link": "Dungeons/Crypt of Snakenhotep",
+  "img": "Crypt_of_Snakenhotep_Entrance.png"
+ },
+ "Igloo's Basement/Plat": {
+  "name": "Platinum Vein (Mining)",
+  "link": "Mining",
+  "img": "Platinum Node.png"
+ },
+ "Igloo's Basement/Small Fish": {
+  "name": "Fishing Spot",
+  "link": "Fishing",
+  "img": "Fishing Spot.gif"
+ },
+ "Inside the Igloo/Chest": {
+  "name": "Glacial Basement",
+  "link": "Dungeons/Glacial Basement",
+  "img": "Frostbite_Towndra_Vendor.gif"
+ },
+ "Irrigation Station/Bamboo": {
+  "name": "Bamboo Tree (Choppin)",
+  "link": "Choppin",
+  "img": "Bamboo Tree.png",
+  "imgLink": "Bamboo Tree"
+ },
+ "Jar Bridge/Flies": {
+  "name": "Fly Nest (Catching)",
+  "link": "Catching",
+  "img": "Fly Nest.png"
+ },
+ "Jellofish Fields/JellyCube": {
+  "name": "Jelly Cube",
+  "link": "Jelly Cube"
+ },
+ "Jelly Cube Bridge/Bumble Bee": {
+  "name": "Bee Hive (Catching)",
+  "link": "Catching",
+  "img": "Bee Hive.png"
+ },
+ "Jelly Cube Bridge/Summz": {
+  "name": "Summoning Stone",
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
+ },
+ "KattleKruk's Volcano/Kattlekruk": {
+  "name": "Kattlekruk",
+  "link": "Kattlecruk",
+  "img": "Kattlecruk (boss).png"
+ },
+ "Lightway Path/Firefly": {
+  "name": "Firefly Nest (Catching)",
+  "link": "Firefly",
+  "img": "Firefly Nest.png"
+ },
+ "Lightway Path/Summz": {
+  "name": "Summoning Stone",
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
+ },
+ "Magma Rivertown/Altare": {
+  "name": "Divinity Altar",
+  "link": "Divinity",
+  "img": "Divinity Skill Icon.png"
+ },
+ "Magma Rivertown/BlobG": {
+  "name": "Blobby G",
+  "link": "Sailing",
+  "img": "Blobby G.gif",
+  "imgLink": "Sailing"
+ },
+ "Magma Rivertown/Chest": {
+  "name": "Storage Chest",
+  "link": "Storage Chest",
+  "img": "Storage Chest.gif",
+  "imgLink": "Storage"
+ },
+ "Magma Rivertown/Computer": {
+  "name": "Gaming Console",
+  "link": "Gaming",
+  "img": "Gaming Skill Icon.png"
+ },
+ "Magma Rivertown/CoralBoi": {
+  "name": "Coral Kid",
+  "link": "Coral Kid"
+ },
+ "Magma Rivertown/Map": {
+  "name": "Sailing Map",
+  "link": "Sailing",
+  "img": "Sailing Skill Icon.png"
+ },
+ "Magma Rivertown/Moleoo": {
+  "hide": "drawn by another row"
+ },
+ "Magma Rivertown/Slab": {
+  "name": "The Slab",
+  "link": "The_Slab",
+  "img": "The Slab Icon.png"
+ },
+ "Magma Rivertown/Toucan2": {
+  "name": "Portale Peacock",
+  "link": "Portale Peacock",
+  "img": "Portale Peacock.gif"
+ },
+ "Magma Rivertown/vendor": {
+  "name": "Magma Rivertown Shop",
+  "link": "Vendors#Magma Rivertown"
+ },
+ "Mamooooth Mountain/Mosquisnow": {
+  "name": "Snowden (Catching)",
+  "link": "Catching",
+  "img": "Snowden.png"
+ },
+ "Middle of Nowhere/Construb": {
+  "name": "Lil Buildie",
+  "img": "Lil Buildie.gif"
+ },
+ "Miner Mole Outskirts/BossDoor2": {
+  "name": "Door to Kattlekruk",
+  "link": "Kattlekruk",
+  "img": "Door to Kattlekruk.gif",
+  "imgLink": "Kattlekruk"
+ },
+ "Molten Edge/Jelliefish": {
+  "name": "Menagerie Jellies",
+  "link": "Menagerie",
+  "img": "Menagerie Jellies.gif",
+  "imgLink": "Menagerie"
+ },
+ "Mount Doomish/Dust Mote": {
+  "name": "Mote Hovel (Catching)",
+  "link": "Catching",
+  "img": "Mote Hovel.png"
+ },
+ "Mountainous Deugh/Worship": {
+  "hide": "drawn by another row"
+ },
+ "Niagrilled Falls/Colosseum": {
+  "name": "Molten Colosseum",
+  "link": "Colosseum/Molten",
+  "img": "Molten Colosseum Sprite.png"
+ },
+ "OJ Bay/Worship": {
+  "hide": "drawn by another row"
+ },
+ "Outer World Town/Chest": {
+  "name": "Storage Chest",
+  "link": "Storage Chest",
+  "img": "Storage Chest.gif",
+  "imgLink": "Storage"
+ },
+ "Outer World Town/Hatrack2": {
+  "name": "Cape Vine",
+  "link": "Cape Vine",
+  "img": "Cape Vine.gif",
+  "imgLink": "Cape Vine"
+ },
+ "Outer World Town/Kitchen": {
+  "name": "Cooking Table",
+  "link": "Cooking",
+  "img": "Cooking Table.gif"
+ },
+ "Outer World Town/Lab": {
+  "name": "Laboratory Mainframe",
+  "link": "Laboratory",
+  "img": "Laboratory Mainframe.gif"
+ },
+ "Outer World Town/Menu": {
+  "name": "Cooking Menu",
+  "link": "Cooking",
+  "img": "Cooking Menu.gif"
+ },
+ "Outer World Town/PetNest": {
+  "name": "Egg Nest",
+  "link": "Breeding",
+  "img": "Egg Nest.gif"
+ },
+ "Outer World Town/Shop4": {
+  "hide": "drawn by another row"
+ },
+ "Outer World Town/Tome": {
+  "name": "The Tome",
+  "link": "The Tome",
+  "img": "Tome.gif"
+ },
+ "Outer World Town/Toucan": {
+  "name": "Architect Toucan",
+  "link": "Architect Toucan",
+  "img": "Architect Toucan.gif"
+ },
+ "Outer World Town/vendor": {
+  "name": "Outer World Town Shop",
+  "link": "Vendors#Outer World Town"
+ },
+ "Overpass of Sound/Flycicle": {
+  "name": "Icicle Nest (Catching)",
+  "link": "Catching",
+  "img": "Icicle Nest.png"
+ },
+ "Pet Park/Doggy": {
+  "hide": "drawn by another row"
+ },
+ "Pet Park/Pet Dog": {
+  "name": "Doggy",
+  "link": "Pets",
+  "img": "Pet Dog.gif",
+  "imgLink": "Companions"
+ },
+ "Picnic Bridgeways/Colosseum": {
+  "name": "Whimsical Colosseum",
+  "link": "Colosseum/Whimsical",
+  "img": "Whimsical Colosseum Sprite.png"
+ },
+ "Pincer Plateau/Sentient Cereal": {
+  "name": "Sentient Bowl (Catching)",
+  "link": "Catching",
+  "img": "Sentient Bowl.png"
+ },
+ "Pirate Upper Deck/PirateShop": {
+  "hide": "drawn by another row"
+ },
+ "Plastic Basin/Litterbug": {
+  "name": "Litter Nest (Catching)",
+  "link": "Catching",
+  "img": "Litterbug Nest.png"
+ },
+ "Plastic Basin/Skull": {
+  "name": "Billroy",
+  "link": "Billroy",
+  "img": "Billroy.gif"
+ },
+ "Puffpuff Overpass/Worship": {
+  "hide": "drawn by another row"
+ },
+ "Rollin' Tundra/Worship": {
+  "hide": "drawn by another row"
+ },
+ "Salty Shores/FishTK": {
+  "name": "Fishing Rack",
+  "link": "Fishing",
+  "img": "Fishing Rack.gif"
+ },
+ "Salty Shores/Small Fish": {
+  "name": "Fishing Spot",
+  "link": "Fishing",
+  "img": "Fishing Spot.gif"
+ },
+ "Shelled Shores/Fairy": {
+  "name": "Fairy Hovel (Catching)",
+  "link": "Catching",
+  "img": "Fairy Hovel.png"
+ },
+ "Shimmerfin Grove": {
+  "rows": [
+   {
+    "img": "[[File:Spelunking_Skill_Icon.png]]",
+    "name": "[[Spelunking|Spelunking]]",
+    "info": "[[Spelunking]] Interface"
+   }
+  ]
+ },
+ "Shimmerfin Grove/Ballot2": {
+  "name": "Multi Meritocracy",
+  "link": "Multi Meritocracy",
+  "img": "Meritocracy Slime.gif"
+ },
+ "Shimmerfin Grove/Chest": {
+  "name": "Storage Chest",
+  "link": "Storage Chest",
+  "img": "Storage Chest.gif",
+  "imgLink": "Storage"
+ },
+ "Shimmerfin Grove/Fishie2": {
+  "hide": "drawn by another row"
+ },
+ "Shimmerfin Grove/Humble Hugh": {
+  "name": "Coral Reef",
+  "link": "Coral Reef"
+ },
+ "Shimmerfin Grove/LilMena": {
+  "name": "Menagerie",
+  "link": "Menagerie",
+  "img": "Menagerie.png",
+  "imgLink": "Menagerie"
+ },
+ "Shimmerfin Grove/Research_Desk": {
+  "name": "Research",
+  "link": "Research",
+  "img": "Research Desk.gif",
+  "imgLink": "Research"
+ },
+ "Shimmerfin Grove/Shoppy7": {
+  "hide": "drawn by another row"
+ },
+ "Shimmerfin Grove/Whale": {
+  "name": "Legend Talents",
+  "link": "Legend Talents",
+  "img": "Whallamus.gif"
+ },
+ "Shimmerfin Grove/butler": {
+  "name": "Codfrey",
+  "link": "Codfrey",
+  "img": "Codfrey.gif"
+ },
+ "Shimmerfin Grove/vendor": {
+  "name": "Shimmerfin Grove Shop",
+  "link": "Vendors#Shimmerfin_Grove"
+ },
+ "Slip Slidy Ledges/Furnace": {
+  "name": "Forge",
+  "link": "Forge"
+ },
+ "Snowfield Outskirts/Colosseum": {
+  "name": "Chillsnap Colosseum",
+  "link": "Colosseum/Chillsnap",
+  "img": "Chillsnap Colosseum Sprite.png"
+ },
+ "Spike Surprise/SpikeTrap": {
+  "name": "Spike Surprise Minigame",
+  "img": "Spike Trap.gif"
+ },
+ "Spirit Village": {
+  "rows": [
+   {
+    "img": "[[File:Farming_Skill_Icon.png]]",
+    "name": "[[Farming|Farming]]",
+    "info": "[[Farming]] Interface"
+   },
+   {
+    "img": "[[File:Emporium_Quick_Ref_Access.png]]",
+    "name": "[[Sneaking|Dojo Tower]]",
+    "info": "[[Sneaking]] Interface"
+   }
+  ]
+ },
+ "Spirit Village/BN": {
+  "name": "Crop Depot",
+  "link": "Crop Depot",
+  "img": "Crop Depot.gif",
+  "imgLink": "Crop Depot"
+ },
+ "Spirit Village/Chest": {
+  "name": "Storage Chest",
+  "link": "Storage Chest",
+  "img": "Storage Chest.gif",
+  "imgLink": "Storage"
+ },
+ "Spirit Village/Compost": {
+  "hide": "drawn by another row"
+ },
+ "Spirit Village/Moneybags": {
+  "hide": "drawn by another row"
+ },
+ "Spirit Village/Stall": {
+  "name": "Market",
+  "link": "Farming",
+  "img": "Market.gif",
+  "imgLink": "Farming"
+ },
+ "Spirit Village/SummStonePed": {
+  "name": "Summoning",
+  "link": "Summoning",
+  "img": "Summoning_Skill_Icon.png"
+ },
+ "Spirit Village/Toucan3": {
+  "name": "Producer Pelican",
+  "img": "Producer Pelican.gif"
+ },
+ "Spirit Village/W6shop": {
+  "name": "Jade Emporium",
+  "link": "Sneaking#Jade_emporium",
+  "img": "Jade_Vendor.gif"
+ },
+ "Spirit Village/vendor": {
+  "name": "Spirit Village Shop",
+  "link": "Vendors#Spirit Village"
+ },
+ "Spore Meadows/Oak Tree": {
+  "img": "Oak Tree.png",
+  "imgLink": "Oak Tree"
+ },
+ "Sushi Perimeter/SushiKitchen": {
+  "hide": "drawn by another row"
+ },
+ "TV Outpost/Colosseum": {
+  "name": "Astro Colosseum",
+  "link": "Colosseum/Astro",
+  "img": "Astro Colosseum Sprite.png"
+ },
+ "The Clamworks/Musselini": {
+  "name": "The Clamworks",
+  "link": "The Clamworks",
+  "img": "Mr._Musselini.png"
+ },
+ "The Great Molehill/Scarab": {
+  "name": "Scarab Nest (Catching)",
+  "link": "Catching",
+  "img": "Scarab Nest.png"
+ },
+ "The Hole/bonfire": {
+  "name": "Camp",
+  "link": "The_Caverns",
+  "img": "Cavern Camp.png"
+ },
+ "The Mimic Hole/Colosseum": {
+  "name": "Sandstone Colosseum",
+  "link": "Colosseum/Sandstone",
+  "img": "Sandstone Colosseum Sprite.png"
+ },
+ "The Oasis/Kangaroo": {
+  "name": "Poppy",
+  "link": "Poppy the Kangaroo Mouse's Fish Pond",
+  "img": "Poppy.gif"
+ },
+ "The Ol' Straightaway/Plat": {
+  "name": "Platinum Vein (Mining)",
+  "link": "Mining",
+  "img": "Platinum Node.png"
+ },
+ "The Rift": {
+  "rows": [
+   {
+    "img": "[[File:Rift Ripper.gif]]",
+    "name": "[[Rift Ripper]]",
+    "info": "NPC"
+   }
+  ]
+ },
+ "The Rift/RiftBonus": {
+  "name": "The Rift",
+  "link": "The Rift",
+  "img": "The Rift.gif",
+  "imgLink": "The Rift"
+ },
+ "The Roots/Worship": {
+  "hide": "drawn by another row"
+ },
+ "The Royal Castle/RGstat": {
+  "name": "Royal Statues",
+  "link": "Royal Armory",
+  "img": "Royal Statue.gif",
+  "imgLink": "Royal Armory"
+ },
+ "The Royal Castle/RGstatC": {
+  "name": "Royal Statue (covered)",
+  "link": "Royal Armory",
+  "img": "Royal Statue (covered).gif",
+  "imgLink": "Royal Armory"
+ },
+ "Trench Precipice/ButtonG": {
+  "hide": "drawn by another row"
+ },
+ "Troll Playground/Ladybug": {
+  "name": "Ladybug Nest (Catching)",
+  "link": "Ladybug",
+  "img": "Ladybug Nest.png"
+ },
+ "Tucked Away/Forest Tree": {
+  "name": "Choppin (Forest Tree)",
+  "link": "Choppin"
+ },
+ "Tunnels Entrance/Furnace": {
+  "name": "Forge",
+  "link": "Forge",
+  "img": "Forge.gif"
+ },
+ "TutorialB/Anvil": {
+  "name": "Anvil",
+  "link": "Smithing"
+ },
+ "Up Up Down Down/Fruitflies": {
+  "name": "Grocery Bag (Catching)",
+  "link": "Catching",
+  "img": "Grocery Bag.png"
+ },
+ "Up Up Down Down/Worship": {
+  "hide": "drawn by another row"
+ },
+ "Valley Of The Beans/AhoopsBlob": {
+  "name": "Hoops (minigame)",
+  "link": "Hoops",
+  "img": "Hoops (minigame).gif",
+  "imgLink": "Hoops"
+ },
+ "Valley Of The Beans/Ballio": {
+  "name": "Hoops Shop",
+  "img": "Hoops Shop.gif"
+ },
+ "Winding Willows/Dartio": {
+  "name": "Darts Shop",
+  "img": "Darts Shop.gif"
+ },
+ "World 1": {
+  "header": "BH"
+ },
+ "World 2": {
+  "header": "YYD"
+ },
+ "World 3": {
+  "header": "FT"
+ },
+ "World 4": {
+  "header": "HN"
+ },
+ "World 5": {
+  "header": "SP"
+ },
+ "World 6": {
+  "header": "SV"
+ },
+ "World 7": {
+  "header": "SD"
+ },
+ "Yolkrock Basin/Summz": {
+  "name": "Summoning Stone",
+  "link": "Summoning",
+  "img": "Summoning Stone.gif",
+  "imgLink": "Summoning"
+ },
+ "YumYum Grotto/Chest": {
+  "name": "Storage Chest",
+  "link": "Storage Chest",
+  "img": "Storage Chest.gif",
+  "imgLink": "Storage"
+ },
+ "YumYum Grotto/Clown": {
+  "img": "Clown.gif",
+  "imgLink": "Arcade"
+ },
+ "YumYum Grotto/DesAnv": {
+  "name": "Alchemy Cauldron",
+  "link": "Alchemy",
+  "img": "Alchemy Cauldron.gif",
+  "imgLink": "Alchemy"
+ },
+ "YumYum Grotto/DesShop": {
+  "hide": "drawn by another row"
+ },
+ "YumYum Grotto/Obol Altar": {
+  "img": "Obol Altar.gif",
+  "imgLink": "Obols"
+ },
+ "YumYum Grotto/Postboy Pablob": {
+  "img": "Postboy Pablob.gif",
+  "imgLink": "Post Office"
+ },
+ "YumYum Grotto/Skull": {
+  "name": "Weekly Battles",
+  "link": "Weekly Battles",
+  "img": "Eclectic_Lazlo.gif",
+  "imgLink": "Weekly Battles"
+ },
+ "YumYum Grotto/Skulls": {
+  "name": "Killroy",
+  "link": "Killroy",
+  "img": "Killroy.gif",
+  "imgLink": "Killroy"
+ },
+ "YumYum Grotto/Vote": {
+  "name": "Voter Slime",
+  "link": "Bonus Ballot",
+  "img": "Voter Slime.gif",
+  "imgLink": "Bonus Ballot"
+ },
+ "YumYum Grotto/vendor": {
+  "name": "YumYum Grotto Shop",
+  "link": "Vendors#Yum_Yum_Grotto",
+  "img": "Yum Yum Grotto Vendor.gif",
+  "imgLink": "Yum Yum Grotto Vendor"
+ },
+ "YumYum Islands/Large Fish": {
+  "name": "Large Fishing Spot",
+  "link": "Fishing",
+  "img": "Large Fishing Spot.gif"
+ },
+ "YumYum Islands/Medium Fish": {
+  "name": "Medium Fishing Spot",
+  "link": "Fishing",
+  "img": "Medium Fishing Spot.gif"
+ },
+ "The Hole/Fractalfly": {
+  "name": "Undying Hive",
+  "img": "Undying Hive.png"
+ },
+ "The Hole/Trench Fish": {
+  "name": "Trench fish",
+  "link": "Trench fish",
+  "img": "Trench.png"
+ }
+}

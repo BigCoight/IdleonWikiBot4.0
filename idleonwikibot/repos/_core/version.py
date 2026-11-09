@@ -10,7 +10,6 @@ Here a ``Version`` is an ordinary value. Hold two, pass them around, compare the
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Protocol
 
@@ -21,6 +20,7 @@ from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.extract.game_values import Json, listed, mapped, records, whole
 from idleonwikibot.core.logic.rule_environment import GameValue
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.repos._core.handler_sections import SCENES_SECTION
 from idleonwikibot.repos._core.reads import note_section
 
@@ -61,8 +61,9 @@ class Version:
         self.version = version
         self.sections_root = sections_root or SECTIONS_ROOT
         self.strict = strict
+        #: Where this build's sections are written; read them through :meth:`file` and :meth:`files`.
         self.directory = self.sections_root / version
-        if not self.directory.is_dir():
+        if not generated_files.place(self.directory).is_dir():
             # `<label>` rather than the version this was handed. A caller that
             # reaches here holding a bundle hash would otherwise be told to run
             # a command that creates `sections/<hash>/` and makes the mess
@@ -101,9 +102,9 @@ class Version:
         note_section(name)
         if name not in self._cache:
             path = self.directory / f"{name}.json"
-            if not path.is_file():
+            if not generated_files.exists(path):
                 raise SectionNotFound(name, self.version)
-            loaded: Json = json.loads(path.read_text(encoding="utf-8"))
+            loaded = generated_files.read_json(path)
             self._cache[name] = loaded
             self._read_by_rules[name] = loaded
         return self._cache[name]
@@ -142,15 +143,19 @@ class Version:
             return {}
         return {whole(row["id"], f"{SCENES_SECTION} id"): str(row["name"]) for row in self.section_records(SCENES_SECTION)}
 
+    def file_bytes(self, name: str) -> bytes:
+        """One file of this build's sections, plain whether or not it is kept compacted (:mod:`generated_files`)."""
+        return generated_files.read_bytes(self.directory / name)
+
+    def files(self) -> list[Path]:
+        """This build's section files by their plain names (:func:`generated_files.json_files`)."""
+        return generated_files.json_files(self.directory)
+
     def has_section(self, name: str) -> bool:
-        return (self.directory / f"{name}.json").is_file()
+        return generated_files.exists(self.directory / f"{name}.json")
 
     def available_sections(self) -> list[str]:
-        return sorted(
-            path.stem
-            for path in self.directory.glob("*.json")
-            if not path.stem.startswith("_")
-        )
+        return sorted(path.stem for path in self.files() if not path.stem.startswith("_"))
 
     def manifest(self) -> dict[str, Json]:
         """The extraction manifest, listing every candidate and its outcome.
@@ -162,9 +167,9 @@ class Version:
         """
         note_section("_manifest")
         path = self.directory / "_manifest.json"
-        if not path.is_file():
+        if not generated_files.exists(path):
             raise FileNotFoundError(f"No manifest at {path}")
-        found: Json = json.loads(path.read_text(encoding="utf-8"))
+        found = generated_files.read_json(path)
         return mapped(found, f"{self.version} manifest")
 
     # ------------------------------------------------------------------

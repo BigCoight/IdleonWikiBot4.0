@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.world_4.cape_vine.cape_vine_cape import (
-    CapeVineCape as CapeVineCape,
-)
+from idleonwikibot.models.items.stand_item import StandItem as StandItem
 from idleonwikibot.models.world_4.cape_vine.cape_vine_rules import (
     CapeVineRules as CapeVineRules,
 )

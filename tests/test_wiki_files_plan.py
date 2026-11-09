@@ -87,6 +87,21 @@ COMPANIONS = files.Embargo("Companions", False, ("w7b*",))
 
 
 class TestMatching:
+    def test_a_scenery_animation_is_an_asset_by_its_name(self, tmp_path: Path) -> None:
+        animation = tmp_path / files.SCENERY_EXPORT / "Scenery3" / "Summz.gif"
+        animation.parent.mkdir(parents=True)
+        animation.write_bytes(b"GIF89a")
+        index: dict[str, object] = {"version": "1.25", "written": {}}
+        (tmp_path / "_index.json").write_text(json.dumps(index), encoding="utf-8")
+        found = files.ImageIndex(tmp_path).asset(f"{files.SCENERY}Summz", "Summoning Stone.gif")
+        assert (found.name, found.path) == ("Summoning Stone.gif", animation)
+
+    def test_a_scenery_animation_answers_to_its_underscored_name(self, tmp_path: Path) -> None:
+        animation = tmp_path / files.SCENERY_EXPORT / "Scenery3" / "Research Desk.gif"
+        animation.parent.mkdir(parents=True)
+        animation.write_bytes(b"GIF89a")
+        assert files.scenery_animations(tmp_path)[f"{files.SCENERY}Research_Desk"] == animation.relative_to(tmp_path).as_posix()
+
     def test_a_name_matches_its_exported_name(self, export: files.ImageIndex) -> None:
         assert export.named("File:Caviar.png").source == "assets/data/w7B4.png"
 

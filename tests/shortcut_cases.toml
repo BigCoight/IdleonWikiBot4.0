@@ -216,14 +216,6 @@
 "rounding" = 6
 "untyped read" = 11
 
-["subjects"."subjects/general/maps/worlds.py"]
-"formula" = 1
-"lambda" = 3
-"lookup" = 28
-"method" = 9
-"rounding" = 1
-"untyped read" = 13
-
 ["subjects"."subjects/general/random_events/random_events.py"]
 "lookup" = 3
 "method" = 2
@@ -429,7 +421,7 @@
 "untyped read" = 2
 
 ["subjects"."subjects/world_3/atom_collider/atom_collider.py"]
-"formula" = 4
+"formula" = 3
 "game code" = 10
 "game table" = 1
 "lambda" = 1
@@ -676,7 +668,6 @@
 ["subjects"."subjects/world_7/coral_reef/coral_reef.py"]
 "formula" = 11
 "game code" = 4
-"game table" = 1
 "lambda" = 2
 "lookup" = 36
 "method" = 23
@@ -1577,3 +1568,14 @@
 ["hand rebuilds"."subjects/world_7/the_clamworks/clamworks.py"]
 "unit scaling" = 3
 
+["hand rebuilds"."models/general/maps/area_feature.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/general/maps/area_features/area_node_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/general/maps/map_station_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/summoning/summoning_stone_repo.py"]
+"fact lookup" = 1

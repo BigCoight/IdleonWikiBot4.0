@@ -36,6 +36,7 @@ from idleonwikibot.core.diff.logic import LogicDiff
 from idleonwikibot.core.diff.sections import SectionDiff
 from idleonwikibot.core.export.run import PROBLEMS
 from idleonwikibot.core.extract.facts import FACTS_SECTION, RETIRED
+from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.report import Changelog
 from idleonwikibot.models._core.manifest import ManifestSections
 from idleonwikibot.repos._core.version import Version
@@ -187,9 +188,9 @@ def changed_facts(before: Path, after: Path) -> list[str]:
 
 def _facts(directory: Path) -> dict[str, Any]:
     path = directory / f"{FACTS_SECTION}.json"
-    if not path.is_file():
+    if not generated_files.exists(path):
         return {}
-    found: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    found: dict[str, Any] = json.loads(generated_files.read_bytes(path))
     return found
 
 
@@ -230,11 +231,11 @@ def load_report(label: str, exported_root: Path) -> UpdateReport:
         FileNotFoundError: If ``update`` never wrote one for that build.
     """
     path = exported_root / label / REPORT_FILE
-    if not path.is_file():
+    if not generated_files.exists(path):
         raise FileNotFoundError(
             f"No update report for {label}: `update` writes one when it captures a build."
         )
-    return UpdateReport.from_json(json.loads(path.read_text(encoding="utf-8")))
+    return UpdateReport.from_json(json.loads(generated_files.read_bytes(path)))
 
 
 def problems_at(directory: Path) -> dict[str, list[str]] | None:
@@ -244,7 +245,7 @@ def problems_at(directory: Path) -> dict[str, list[str]] | None:
 
 def _problems(directory: Path) -> dict[str, list[str]] | None:
     path = directory / PROBLEMS
-    if not path.is_file():
+    if not generated_files.exists(path):
         return None
-    found: dict[str, list[str]] = json.loads(path.read_text(encoding="utf-8"))
+    found: dict[str, list[str]] = json.loads(generated_files.read_bytes(path))
     return found

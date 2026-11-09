@@ -1,0 +1,184 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained. IdleonWikiBot never writes this page.
+| content = The wiki's own words for the rows of the area tables on [[Worlds]]. [[Module:Worlds]] reads this page's text: saving it updates every area that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line: the table, the row, and each column to show your own text in. See
+[[Template:TableNote]] for the parameters.
+
+The tables and their columns:
+* <code>features</code>: row = <code>Area/Thing</code>: the area as the game names it, then the thing as the game names it (an enemy, an NPC, a node, a totem), or <code>vendor</code>, or the picture the map places (<code>Furnace</code>, <code>Colosseum</code>), or <code>portal</code> and the world it leads to. Columns <code>img</code> (the picture; <code>-</code> for none yet), <code>name</code>, <code>info</code>, <code>anchor</code> (a jump target), and <code>hide</code> (leave a row the game places out). A picture the map places is drawn whether or not a note names it: one no note names shows a prompt to add one and is listed in [[:Category:Worlds stations without a note]]. A portal is drawn only where a note names it.
+
+A line that matches no row, or a call missing its closing <code><nowiki>}}</nowiki></code>, is shown in red under the tables that read this page.
+
+{| class="wikitable sortable"
+! Table !! Row !! Note
+{{TableNote|features|Blunder Hills/Furnace|name=[[Forge]]|info=Convert Ore to Bars}}
+{{TableNote|features|Blunder Hills/AnvilG|name=[[Smithing|Anvil]]|info=[[Smithing]] Interface}}
+{{TableNote|features|Blunder Hills/Doggy|name=[[Pets|Doggy]]|info=NPC / [[Pets]] Park warp}}
+{{TableNote|features|Blunder Hills/Town Marble|info=NPC / [[Statues]] Interface}}
+{{TableNote|features|Blunder Hills/Mr Pigibank|info=NPC / [[Stamps]] Interface}}
+{{TableNote|features|Blunder Hills/Grasslands Gary|info=NPC / [[Tasks/Blunder Hills|Blunder Hills Taskboard]]}}
+{{TableNote|features|Blunder Hills/Chest|name=[[Storage Chest]]|info=Account-wide Item Storage}}
+{{TableNote|features|Blunder Hills/portal Yum-Yum Desert|name=Desert Portal|info=Portal to [[#World 2|Yum-Yum Desert]]}}
+{{TableNote|features|Pet Park/Pet Dog|name=[[Pets|Doggy]]|info=NPC / Blunder Hills town warp}}
+{{TableNote|features|Froggy Fields/Colosseum|name=[[Colosseum/Dewdrop|Dewdrop Colosseum]]|info=Requires 1x {{ItemDisplay|Colosseum Ticket}} to enter.|anchor=Dewdrop Colosseum}}
+{{TableNote|features|Froggy Fields/Rocklyte|info=[[Secrets|Secret]] NPC}}
+{{TableNote|features|Grandfrog's Backyard/Chest|name=[[Dungeons/Grandfrog's Gazebo|Grandfrog's Gazebo]]|info=[[Dungeons|Dungeon]] Entrance}}
+{{TableNote|features|Valley Of The Beans/Promotheus|info=NPC (Class Choice)}}
+{{TableNote|features|Birch Enclave/Baba Yaga|info=Optional Miniboss. Spawns at the top of every hour.}}
+{{TableNote|features|Grand Owl Perch/Owl|name=[[Orion the Great Horned Owl's Feather Enterprise|Orion]]|info=The Orion MiniGame.}}
+{{TableNote|features|Jungle Perimeter/Glunko The Massive|info=Boss}}
+{{TableNote|features|Jungle Perimeter/Froge|info=Source for {{ItemDisplay|Froge}} and {{ItemDisplay|Poison Froge}}}}
+{{TableNote|features|Vegetable Patch/Bushlyte|info=[[Secrets]] NPC}}
+{{TableNote|features|Spike Surprise/SpikeTrap|name=Spike Surprise Minigame|info=You can also get here by typing "If u love me let me go" in the chat. Starts at the top of every hour. Play for gems and glory.}}
+{{TableNote|features|Forest Outskirts/Forest Soul|hide=1}}
+{{TableNote|features|Encroaching Forest Villas/Dog Bone|name=[[Dog Bone (NPC)|Dog Bone]]}}
+{{TableNote|features|End Of The Road/Amarok|info=World Boss. Requires 1 {{ItemDisplay|Forest Villa Key}} to enter.}}
+{{TableNote|features|End Of The Road/Wode Board|hide=1}}
+{{TableNote|features|End Of The Road/Tiki Chief|hide=1}}
+{{TableNote|features|Tucked Away/Forest Tree|name=[[Choppin|Choppin (Forest Tree)]]}}
+{{TableNote|features|Hollowed Trunk/Owlio|info=Source for {{ItemDisplay|Owlio}} and {{ItemDisplay|Minervowl}}}}
+{{TableNote|features|Where the Branches End/Telescope|info=NPC / [[Star Signs]] Interface}}
+{{TableNote|features|The Roots/Root Soul|hide=1}}
+{{TableNote|features|Tunnels Entrance/Furnace|name=[[Forge]]|info=Convert Ore into Bars}}
+{{TableNote|features|The Ol' Straightaway/Plat|name=[[Mining|Platinum Vein (Mining)]]}}
+{{TableNote|features|Slip Slidy Ledges/Keymaster|info=NPC / [[Events/Idle_Skilling_Crossover|Idle Skilling Secret]]}}
+{{TableNote|features|Rats Nest/Mousey|info=Source for {{ItemDisplay|Mousey}} and {{ItemDisplay|Nakeo Moleo}}}}
+{{TableNote|features|The Office/Dr Defecaus|info=Optional Miniboss. Spawns daily.}}
+{{TableNote|features|Meel's Crypt/Meel|info=[[Secrets|Secret]] NPC}}
+{{TableNote|features|Meel's Crypt/Boop|info=[[Secrets|Secret]] Enemy}}
+{{TableNote|features|YumYum Grotto/DesFurn|name=[[Alchemy|Alchemy Cauldron]]|info=[[Alchemy]] Interface}}
+{{TableNote|features|YumYum Grotto/vendor|name=[[Vendors#Yum_Yum_Grotto|YumYum Grotto Shop]]}}
+{{TableNote|features|YumYum Grotto/Obol Altar|info=NPC / [[Obols]] Interface}}
+{{TableNote|features|YumYum Grotto/Postboy Pablob|info=NPC / [[Post Office]]}}
+{{TableNote|features|YumYum Grotto/Chest|name=[[Storage Chest]]|info=Account-wide Item Storage}}
+{{TableNote|features|YumYum Grotto/Desert Davey|info=NPC / [[Tasks/Yum Yum Desert|Yum-Yum Desert Taskboard]]}}
+{{TableNote|features|YumYum Grotto/Clown|info=NPC / [[Arcade]]}}
+{{TableNote|features|YumYum Grotto/Vote|name=[[Bonus Ballot|Voter Slime]]|info=[[Bonus Ballot]] Interface}}
+{{TableNote|features|YumYum Grotto/Skulls|name=[[Killroy]]|info=NPC / [[Killroy's Slaughterhouse]]}}
+{{TableNote|features|YumYum Grotto/Skull|name=[[Weekly Battles]]|info=[[Weekly Battles]] Interface}}
+{{TableNote|features|Salty Shores/Small Fish|name=[[Fishing|Fishing Spot]]|info=Small [[Fishing]] spots}}
+{{TableNote|features|Salty Shores/FishTK|name=[[Fishing|Fishing Rack]]|info=Change [[Fishing]] Accessories}}
+{{TableNote|features|Salty Shores/Crabbo|info=Source for {{ItemDisplay|Crabbo}} and {{ItemDisplay|Mutant Crabbo}}}}
+{{TableNote|features|Faraway Piers/Small Fish|name=[[Fishing|Fishing Spot]]|info=Small [[Fishing]] spots}}
+{{TableNote|features|Faraway Piers/FishTK|name=[[Fishing|Fishing Rack]]|info=Change [[Fishing]] Accessories}}
+{{TableNote|features|Faraway Piers/vendor|name=[[Vendors#Faraway Piers|Faraway Piers Shop]]}}
+{{TableNote|features|Deepwater Docks/Medium Fish|name=[[Fishing|Medium Fishing Spot]]|info=Medium [[Fishing]] Spots}}
+{{TableNote|features|Deepwater Docks/FishTK|name=[[Fishing|Fishing Rack]]|info=Change [[Fishing]] Accessories}}
+{{TableNote|features|Deepwater Docks/IslandBoard|name=[[Island_Expeditions_|Island Expedition Board]]|info=[[Island_Expeditions_|Island Expeditions]] Notice Board, access this to unlock New Islands - using {{Icons|Message Bottle|text=Message Bottle}}s}}
+{{TableNote|features|Deepwater Docks/Raft|name=[[Island_Expeditions_|Island Expedition Raft]]|info=[[Island_Expeditions_|Island Expeditions]] Raft, used to travel to other Islands (Once unlocked from Board)}}
+{{TableNote|features|Jar Bridge/Flies|name=[[Catching|Fly Nest (Catching)]]}}
+{{TableNote|features|The Mimic Hole/Colosseum|name=[[Colosseum/Sandstone|Sandstone Colosseum]]|info=Requires 2x {{ItemDisplay|Colosseum Ticket}} to enter|anchor=Sandstone Colosseum}}
+{{TableNote|features|The Mimic Hole/Biggie Hours|name=[[Biggie_Hours|Biggie Hours]]|info=[[Secrets|Secret]] [[Bosses|MiniBoss]]}}
+{{TableNote|features|Bandit Bob's Hideout/Butterflies|name=[[Catching|Butterfly Bar (Catching)]]}}
+{{TableNote|features|Heaty Hole/Chest|name=[[Dungeons/Crypt of Snakenhotep|Crypt of Snakenhotep]]|info=[[Dungeons|Dungeon]] Entrance}}
+{{TableNote|features|Dessert Dunes/Speccius|info=NPC (Subclass Choice)}}
+{{TableNote|features|The Oasis/Kangaroo|name=[[Poppy the Kangaroo Mouse's Fish Pond|Poppy]]|info=The Poppy MiniGame}}
+{{TableNote|features|Pincer Plateau/Sentient Cereal|name=[[Catching|Sentient Bowl (Catching)]]}}
+{{TableNote|features|The Ring/Scorpie|info=Source for {{ItemDisplay|Scorpie}} and {{ItemDisplay|Crescent Scorpie}}}}
+{{TableNote|features|Up Up Down Down/Fruitflies|name=[[Catching|Grocery Bag (Catching)]]}}
+{{TableNote|features|Up Up Down Down/Dune Soul|hide=1}}
+{{TableNote|features|Djonnuttown/Cactolyte|info=[[Secrets|Secret]] NPC}}
+{{TableNote|features|Efaunt's Tomb/Efaunt|info=World Boss. Requires 1 {{ItemDisplay|Efaunt's Tomb Key}} to enter.}}
+{{TableNote|features|Efaunt's Tomb/Dung Beat|info=Source for {{ItemDisplay|Dung Beat}} and {{ItemDisplay|Jade Scarab}}}}
+{{TableNote|features|Efaunt's Tomb/Snelbie|hide=1}}
+{{TableNote|features|Frostbite Towndra/Workbench|name=Construction Table|info=[[Construction]]}}
+{{TableNote|features|Frostbite Towndra/Refinery|name=Refinery|info=[[Construction#Refinery|Construction]]}}
+{{TableNote|features|Frostbite Towndra/Printer|name=3D Printer|info=[[Construction#Utilities|Construction]] (Built)}}
+{{TableNote|features|Frostbite Towndra/Books|name=Talent Book Library|info=[[Construction#Utilities|Construction]] (Built)}}
+{{TableNote|features|Frostbite Towndra/Deathnote|name=Death Note|info=[[Construction#Utilities|Construction]] (Built)}}
+{{TableNote|features|Frostbite Towndra/SaltLick|name=Salt Lick|info=[[Construction#Utilities|Construction]] (Built)}}
+{{TableNote|features|Frostbite Towndra/AutoArm|name=Auto Arm|info=[[Construction#Utilities|Construction]] (Built)}}
+{{TableNote|features|Frostbite Towndra/TotemMini|name=Auto Arm - EZ Totem Extension|info=[[Construction#Utilities|Construction]] (Built)}}
+{{TableNote|features|Frostbite Towndra/Drone|name=Critter Drone|info=[[Construction#Utilities|Construction]] (Built)}}
+{{TableNote|features|Frostbite Towndra/AC|name=Atom Collider|info=[[Construction#Utilities|Construction]] (Built)}}
+{{TableNote|features|Frostbite Towndra/vendor|name=[[Vendors#Frostbite Towndra|Frostbite Towndra Shop]]}}
+{{TableNote|features|Frostbite Towndra/Chest|name=[[Storage Chest]]|info=Account-wide Item Storage}}
+{{TableNote|features|Frostbite Towndra/Hatrack|img=[[File:Hat Rack.gif|link=Hat Rack]]|name=[[Hat Rack]]|info=Premium hats deposited give their stats and bonuses}}
+{{TableNote|features|Frostbite Towndra/PrayRock|name=Prayer Stone|info=[[Worship#Prayers|Worship]]}}
+{{TableNote|features|Frostbite Towndra/Iceland Irwin|info=NPC / [[Tasks/Frostbite Tundra|Frostbite Tundra Taskboard]]}}
+{{TableNote|features|Inside the Igloo/Chest|name=[[Dungeons/Glacial Basement|Glacial Basement]]|info=[[Dungeons|Dungeon]] Entrance}}
+{{TableNote|features|Snowfield Outskirts/Colosseum|name=[[Colosseum/Chillsnap|Chillsnap Colosseum]]|info=Requires 3x {{ItemDisplay|Colosseum Ticket}} to enter.|anchor=Chillsnap Colosseum}}
+{{TableNote|features|The Stache Split/Pingy|info=Source for {{ItemDisplay|Pingy}} and {{ItemDisplay|Eternal Lord of The Undying Ember}}}}
+{{TableNote|features|Refrigeration Station/Dilapidated Slush|name=[[Dilapidated_Slush|Dilapidated Slush]]|info=[[Secrets|Secret]] [[Bosses|MiniBoss]]}}
+{{TableNote|features|Mamooooth Mountain/Mosquisnow|name=[[Catching|Snowden (Catching)]]}}
+{{TableNote|features|Rollin' Tundra/Frigid Soul|hide=1}}
+{{TableNote|features|Thermonuclear Climb/Bunny|info=Source for {{ItemDisplay|Bunny}} and {{ItemDisplay|Purbunni}}}}
+{{TableNote|features|Overpass of Sound/Flycicle|name=[[Catching|Icicle Nest (Catching)]]}}
+{{TableNote|features|Chizoar's Cavern/Chizoar|info=World Boss. Requires 1 {{ItemDisplay|Chizoar's Cavern Key}} to enter.}}
+{{TableNote|features|Chizoar's Cavern/Neyeptune|hide=1}}
+{{TableNote|features|Wam Wonderland/Honker|info=Source for {{ItemDisplay|Honker}} and {{ItemDisplay|Diamond Duck}}}}
+{{TableNote|features|Equinox Valley/Mirror|name=[[Equinox|Equinox Valley Mirror]]|info=[[Equinox]]' Dreams Provider}}
+{{TableNote|features|Equinox Valley/Dedotated Ram|hide=1}}
+{{TableNote|features|Outer World Town/vendor|name=[[Vendors#Outer World Town|Outer World Town Shop]]}}
+{{TableNote|features|Outer World Town/PetNest|name=[[Breeding|Egg Nest]]|info=[[Breeding]] Interface}}
+{{TableNote|features|Outer World Town/Lab|name=[[Laboratory|Laboratory Mainframe]]|info=[[Laboratory]] Interface}}
+{{TableNote|features|Outer World Town/Kitchen|name=[[Cooking|Cooking Table]]|info=Recipe [[Cooking]] Interface}}
+{{TableNote|features|Outer World Town/Menu|name=[[Cooking|Cooking Menu]]|info=[[Cooking|Meal Upgrade]] Interface}}
+{{TableNote|features|Outer World Town/Tome|name=[[The Tome]]|info=[[The Tome]] Interface}}
+{{TableNote|features|Outer World Town/Hatrack2|img=[[File:Cape Vine.gif|link=Cape Vine]]|name=[[Cape Vine]]|info=Capes deposited give their stats and bonuses}}
+{{TableNote|features|Outer World Town/Chest|name=[[Storage Chest]]|info=Account-wide Item Storage}}
+{{TableNote|features|Outer World Town/Nebula Neddy|info=NPC / [[Tasks/Hyperion Nebula|Hyperion Nebula Taskboard]]}}
+{{TableNote|features|Outer World Town/Toucan|name=[[Architect Toucan]]}}
+{{TableNote|features|Spaceway Raceway/Purp Mushroom|name=[[Purp_Mushroom|Purp Mushroom]]}}
+{{TableNote|features|Spaceway Raceway/Mutated Mush|info=[[Secrets|Secret]] [[Bosses|MiniBoss]]}}
+{{TableNote|features|TV Outpost/Colosseum|name=[[Colosseum/Astro|Astro Colosseum]]|info=Requires 6x {{ItemDisplay|Colosseum Ticket}} to enter.|anchor=Astro Colosseum}}
+{{TableNote|features|Outskirts of Fallstar Isle/Demon Genie|name=[[Demon_Genie|Demon Genie]]}}
+{{TableNote|features|Outskirts of Fallstar Isle/Eliteus|info=NPC (Elite Class Choice)}}
+{{TableNote|features|Mountainous Deugh/Squish Soul|hide=1}}
+{{TableNote|features|Jelly Cube Bridge/Bumble Bee|name=[[Catching|Bee Hive (Catching)]]}}
+{{TableNote|features|Cocoa Tunnel/Blobfish|name=[[Trapping#Critters|Blobfish]]|info=[[Trapping]] Critter}}
+{{TableNote|features|Shelled Shores/Fairy|name=[[Catching|Fairy Hovel (Catching)]]}}
+{{TableNote|features|Enclave a la Troll/Massive Troll|info=World Boss. Requires 1/5/60 {{ItemDisplay|Troll's Enclave Key}} to enter.}}
+{{TableNote|features|Enclave a la Troll/Stilted Seeker|hide=1}}
+{{TableNote|features|The Rift/The Rift|hide=1}}
+{{TableNote|features|Magma Rivertown/vendor|name=[[Vendors#Magma Rivertown|Magma Rivertown Shop]]}}
+{{TableNote|features|Magma Rivertown/Slab|name=[[The_Slab|The Slab]]|info=[[The Slab]] Interface}}
+{{TableNote|features|Magma Rivertown/Map|name=[[Sailing|Sailing Map]]|info=[[Sailing]] Interface}}
+{{TableNote|features|Magma Rivertown/Computer|name=[[Gaming|Gaming Console]]|info=[[Gaming]] Interface}}
+{{TableNote|features|Magma Rivertown/Altare|name=[[Divinity|Divinity Altar]]|info=[[Divinity]] Interface}}
+{{TableNote|features|Magma Rivertown/Chest|name=[[Storage Chest]]|info=Account-wide Item Storage}}
+{{TableNote|features|Magma Rivertown/Toucan2|name=[[Portale Peacock]]}}
+{{TableNote|features|Magma Rivertown/Lava Larry|info=NPC / [[Tasks/Smolderin' Plateau|Smolderin' Plateau Taskboard]]}}
+{{TableNote|features|Niagrilled Falls/Colosseum|name=[[Colosseum/Molten |Molten Colosseum]]|info=Requires 10x {{ItemDisplay|Colosseum Ticket}} to enter.|anchor=Molten Colosseum}}
+{{TableNote|features|The Killer Roundabout/Domeo Magmus|info=[[Secrets|Secret]] [[Bosses|Miniboss]]}}
+{{TableNote|features|The Hole/bonfire|name=[[The_Caverns|Camp]]|info=Entrance to the Caverns}}
+{{TableNote|features|The Great Molehill/Scarab|name=[[Catching|Scarab Nest (Catching)]]}}
+{{TableNote|features|Mount Doomish/Dust Mote|name=[[Catching|Mote Hovel (Catching)]]}}
+{{TableNote|features|OJ Bay/Oozie Soul|hide=1}}
+{{TableNote|features|KattleKruk's Volcano/Kattlekruk|name=[[Kattlecruk|Kattlekruk]]|info=World Boss. Requires 1/5/70 {{ItemDisplay|Kruk's Volcano Key}} to enter.}}
+{{TableNote|features|KattleKruk's Volcano/Biggole Mole|hide=1}}
+{{TableNote|features|Spirit Village/vendor|name=[[Vendors#Spirit Village|Spirit Village Shop]]}}
+{{TableNote|features|Spirit Village/Chest|name=[[Storage Chest]]|info=Account-wide Item Storage}}
+{{TableNote|features|Spirit Village/Spirit Sungmin|info=NPC / [[Tasks/Spirited_Valley|Spirited Valley Taskboard]]}}
+{{TableNote|features|Spirit Village/W6shop|name=[[Sneaking#Jade_emporium|Jade Emporium]]|info=[[Sneaking|Jade Coin Shop]] Vendor}}
+{{TableNote|features|Spirit Village/SummStonePed|name=[[Summoning|Summoning]]|info=[[Summoning]] Interface}}
+{{TableNote|features|Picnic Bridgeways/Colosseum|name=[[Colosseum/Whimsical|Whimsical Colosseum]]|info=Requires 30x {{ItemDisplay|Colosseum Ticket}} to enter.|anchor=Whimsical Colosseum}}
+{{TableNote|features|Irrigation Station/Bamboo|name=[[Choppin|Bamboo Tree (Choppin)]]}}
+{{TableNote|features|Troll Playground/Ladybug|name=[[Ladybug|Ladybug Nest (Catching)]]}}
+{{TableNote|features|Troll Playground/Masterius|info=NPC (Masterclass Choice)}}
+{{TableNote|features|Lightway Path/Firefly|name=[[Firefly|Firefly Nest (Catching)]]}}
+{{TableNote|features|Troll Broodnest/Demented Spiritlord|name=[[Demented_Spiritlord|Demented Spiritlord]]|info=[[Secrets|Secret]] [[Bosses|MiniBoss]]}}
+{{TableNote|features|Above the Clouds/Brezy Soul|hide=1}}
+{{TableNote|features|Dozey Dogpark/Effervescent Eucalyptus|name=[[Choppin|Effervescent Eucalyptus Tree (Choppin)]]}}
+{{TableNote|features|Emperor's Castle/Samurai Guardian|hide=1}}
+{{TableNote|features|Shimmerfin Grove/vendor|name=[[Vendors#Shimmerfin_Grove|Shimmerfin Grove Shop]]}}
+{{TableNote|features|Shimmerfin Grove/Chest|name=[[Storage Chest]]|info=Account-wide Item Storage}}
+{{TableNote|features|Shimmerfin Grove/butler|name=[[Codfrey]]|info=[[The Gallery|Gallery]] Interface}}
+{{TableNote|features|Shimmerfin Grove/Ballot2|name=[[Multi Meritocracy|Multi Meritocracy]]|info=[[Multi Meritocracy|Multi Meritocracy]] Interface}}
+{{TableNote|features|Shimmerfin Grove/Whale|name=[[Legend Talents|Legend Talents]]|info=[[Legend Talents]] Interface}}
+{{TableNote|features|Shimmerfin Grove/Humble Hugh|name=[[Coral Reef|Coral Reef]]|info=NPC / [[Coral Reef]] Interface}}
+{{TableNote|features|Shimmerfin Grove/Wavey Wayne|name=[[Wavey Wayne|Wavey Wayne]]|info=NPC / [[Tasks/Shimmerfin Deep|Shimmerfin Deep Taskboard]]}}
+{{TableNote|features|Doodle Reef/Zenelith|name=[[Zenith Market]]|info=NPC / [[Zenith Market]] Interface}}
+{{TableNote|features|Barnacle Curb/D. Coral|name=[[Dancing Coral]]|info=[[Dancing Coral]] Interface}}
+{{TableNote|features|Balloon Bay/Coral Kid|info=NPC / [[Coral Kid]] Interface}}
+{{TableNote|features|The Clamworks/Musselini|name=[[The Clamworks]]|info=NPC / [[The Clamworks]]}}
+{{TableNote|features|Plastic Basin/Litterbug|name=[[Catching|Litter Nest (Catching)]]}}
+{{TableNote|features|Plastic Basin/Skull|name=[[Billroy]]}}
+{{TableNote|features|Puffpuff Overpass/Pufferblob Brawl|info=[[Worship]] Totem (Tower Defence)
+Source for {{ItemDisplay|Deepsea Soul}}}}
+{{TableNote|features|Puffpuff Overpass/Deeps Soul|hide=1}}
+|}

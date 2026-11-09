@@ -13,10 +13,12 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot import paths
+
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "idleonwikibot"
 WIKI = "idleonwikibot.core.wiki"
-EXPORT = ROOT / "generated" / "exported" / "1.22" / "repo"
+EXPORT = paths.reading(paths.EXPORTED_ROOT / "1.22" / "repo")
 
 
 def _imports(tree: ast.Module) -> list[str]:

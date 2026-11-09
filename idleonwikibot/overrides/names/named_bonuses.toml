@@ -51,8 +51,8 @@ name = "Pack of Magnificence"
 system = "Gem Shop"
 page = "Gem Shop"
 family = "Account"
-text = "3x Lumi/hr"
-evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + 2 * Thingies(\"Have_ban_m\")); the bundle's banner (ban_m.png) names it and reads the same, and its code is ban_m (GemPopupBundleMessages)."
+text = "3x Lumi/hr, +4 Black Stars, +1 Research Grid Shape and +1 World Class Gallery Slot"
+evidence = "MenagerieStuff(\"LumiGainRate\") multiplies by (1 + 2 * Thingies(\"Have_ban_m\")), MenagerieStuff(\"BlackStarsOwned\") adds 4 * Have_ban_m, ResearchStuff(\"ShapesOwned\") and Gallery(\"PodiumsOwned_Lv4\") each add Have_ban_m; the bundle's banner (ban_m.png) names it, and its code is ban_m (GemPopupBundleMessages)."
 
 [[bonus]]
 key = "PinkJellyBonus"

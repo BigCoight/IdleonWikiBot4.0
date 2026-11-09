@@ -51,7 +51,7 @@ systems = ["Alchemy", "Arcade", "Bonus Ballot", "Fishing", "Island Expeditions",
 [[area]]
 name = "World 3"
 title = "Frostbite Tundra"
-systems = ["Atom Collider", "Bubba", "Construction", "Equinox", "Pen Pals", "Trapping", "Worship"]
+systems = ["Atom Collider", "Bubba", "Construction", "Equinox", "Hat Rack", "Pen Pals", "Trapping", "Worship"]
 [area.subsystems]
 "Construction" = ["Shrines", "Salt Lick"]
 "Equinox" = ["Equinox Clouds"]

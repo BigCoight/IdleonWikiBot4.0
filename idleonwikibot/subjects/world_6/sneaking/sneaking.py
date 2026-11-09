@@ -11,7 +11,7 @@
   Sneak Mastery rank that opens it and the Coral Reef level that opens it, and the cost of a level as a formula on ``L`` in the
   calculator gadget's language (``costFormula``): the game's ``JadeUpgCost``
   before the player's discounts, ``K × base × growth^L``, where ``K`` is
-  ``10^⌊2 × (t − 15)⌋`` past row 16 (the game's row, which counts the unfinished row the
+  ``10^floor(2 × (t − 15))`` past row 16 (the game's row, which counts the unfinished row the
   repository leaves out), ``10^45`` at position 0 and 1 elsewhere.
 - **Emporium** (`JadeEmporiumOrderRepo`, `JadeEmporiumUpgradeRepo`): the Jade Emporium's
   upgrades in the order the Emporium shows them, placeholders left out.

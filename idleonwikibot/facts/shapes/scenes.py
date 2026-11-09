@@ -202,6 +202,23 @@ def _exit(push: Node, source: bytes) -> list[float | None] | None:
     return None
 
 
+def _listed_at(node: Node, source: bytes) -> float | None:
+    """The exit a portal's place is read from: ``k`` where the place is written
+    ``asNumber(getValueForScene(SceneEvents_n, "_PortalsXY")[k][0])``, else None."""
+    name, arguments = called(node, source)
+    if name == "asNumber" and len(arguments) == 1:
+        node = arguments[0]
+    inner = node.child_by_field_name("object") if node.type == "subscript_expression" else None
+    listed = inner.child_by_field_name("object") if inner is not None and inner.type == "subscript_expression" else None
+    if inner is None or listed is None:
+        return None
+    target_name, target_arguments = called(listed, source)
+    if target_name != "getValueForScene" or len(target_arguments) != 2 or target_arguments[1].type != "string"             or literal(target_arguments[1], source) != "_PortalsXY":
+        return None
+    index = inner.child_by_field_name("index")
+    return _number(index, source) if index is not None else None
+
+
 def _scene(body: Node, source: bytes, portal_type: int) -> dict[str, list[Json]]:
     exits: list[Json] = []
     portals: list[Json] = []
@@ -224,7 +241,7 @@ def _scene(body: Node, source: bytes, portal_type: int) -> dict[str, list[Json]]
             kind, kinds = called(arguments[0], source)
             if kind == "getActorType" and kinds and text_of(kinds[0], source) == str(portal_type):
                 portals.append([_number(arguments[1], source), _number(arguments[2], source),
-                                _number(held[0], source) if held else None])
+                                _number(held[0], source) if held else None, _listed_at(arguments[1], source)])
         elif node.type == "assignment_expression":
             left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
             if left is not None and right is not None and property_of(left, source) == "dummyActor" \
