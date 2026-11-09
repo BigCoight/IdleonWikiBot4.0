@@ -7,6 +7,9 @@ odds the screen shows on the first try and on the last before the sure one, and 
 Tries are counted by the server per gamble (``box``): a later edition's gamble on the same box carries
 them on.
 
+A run whose first build runs no event shop has no edition and is left out; an event key no edition
+files refuses the page, naming the key.
+
 The pet the wish (box 501) gives is the server's to choose; the code names it nowhere, so its name is
 the notes page's.
 """
@@ -39,6 +42,6 @@ class EventPets(d.Subject):
 
     # An event page draws its own edition's: edition= chooses it.
     gambles = d.Table(events.EventPetHistoryRepo, key="edition", row=GambleShown, notes="Data:Event Pets Notes",
-                      filters=("edition",), names={"first": "first_build", "last": "last_build", "published": "from", "companion": "pet",
+                      filters=("edition",), where="event", names={"first": "first_build", "last": "last_build", "published": "from", "companion": "pet",
                              "first_chance": "first_chance", "last_chance": "last_chance"},
                       hidden=("event", "wish", "pet"), written=("companion", "carries"))
