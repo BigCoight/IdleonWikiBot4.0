@@ -1533,7 +1533,8 @@ table.gt-ncards.gt-slots:not(.gt-as-table) > tbody > tr > td.gt-empty {
 }
 
 /* A card's level box is pinned to the card's top right corner, in every card look, and the
-   name keeps clear of it. */
+   name keeps clear of it. The top line holds only the picture and the name, at least as
+   tall as the box: a zero-height break sends every chip below it. */
 table.gt-ncards.gt-as-cards > tbody > tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
 	position: relative;
 }
@@ -1547,6 +1548,15 @@ table.gt-ncards.gt-as-cards > tbody > tr > td .gt-level {
 }
 table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title > div:first-child {
 	padding-right: 72px;
+}
+table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level]::before {
+	content: "";
+	order: 1;
+	flex: 0 0 100%;
+	height: 0;
+}
+table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title {
+	min-height: 24px;
 }
 @media screen and (max-width: 850px) {
 	table.gt-ncards:not(.gt-as-table) > tbody > tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
@@ -1562,6 +1572,15 @@ table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title > div:firs
 	}
 	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level] > td.gt-title > div:first-child {
 		padding-right: 72px;
+	}
+	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level]::before {
+		content: "";
+		order: 1;
+		flex: 0 0 100%;
+		height: 0;
+	}
+	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level] > td.gt-title {
+		min-height: 24px;
 	}
 }
 

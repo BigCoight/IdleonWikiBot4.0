@@ -97,7 +97,8 @@ class WriteCalls(ReadCalls):
         self.rights = frozenset(user["query"]["userinfo"].get("rights", []))
 
     def edit(
-        self, title: str, text: str, summary: str, content_model: str = "", force: bool = False
+        self, title: str, text: str, summary: str, content_model: str = "", force: bool = False,
+        base_revid: int | None = None,
     ) -> bool:
         """Write one page.
 
@@ -113,6 +114,7 @@ class WriteCalls(ReadCalls):
 
             force: Save even when the page already holds ``text`` (a null edit,
                 which re-stores a page's Cargo rows).
+            base_revid: The live revision ``text`` was built on (see ``_still_at``).
 
         Returns:
             Whether a save was sent. **A page that already holds the text is
@@ -136,6 +138,7 @@ class WriteCalls(ReadCalls):
             "summary": summary,
             "bot": "1",
             "token": self._token,
+            **self._still_at(title, base_revid),
         }
         if content_model:
             payload["contentmodel"] = content_model
@@ -153,6 +156,21 @@ class WriteCalls(ReadCalls):
                 )
             )
         return True
+
+    def _still_at(self, title: str, revid: int | None) -> dict[str, str]:
+        """The edit's guard for text built on ``revid``: refused here once the page has
+        moved past it, and sent as ``baserevid`` so the wiki refuses it too. An edit
+        built on no revision (``None``) has no guard.
+
+        Raises:
+            WikiError: If the page's newest revision is another.
+        """
+        if revid is None:
+            return {}
+        live = self.revisions([title]).get(title)
+        if live is None or live.revid != revid:
+            raise WikiError(f"{title} is at revision {live.revid if live else 'none'}, not {revid}: re-read it")
+        return {"baserevid": str(revid)}
 
 
 #: How many titles one purge call names.

@@ -92,8 +92,9 @@ def test_a_rule_whose_glyph_the_build_lacks_is_left_off_the_page(tmp_path: Path)
     assert "识" not in page["fonts"]["109"]
 
 
-def test_holds_every_glyph_a_rule_names(cut: Callable[..., Version]) -> None:
-    repo = FontGlyphRepo(cut())
+def test_holds_every_glyph_a_rule_names(newest: Callable[[], Version]) -> None:
+    # The rules are today's, so the build that must hold every glyph they name is the newest.
+    repo = FontGlyphRepo(newest())
     repo.build()
     assert glyphs.missing(repo) == []
 
@@ -114,3 +115,11 @@ def test_an_icon_is_trimmed_to_what_it_draws_and_enlarged_by_whole_pixels() -> N
 def test_a_scale_that_is_not_a_whole_number_is_refused() -> None:
     with pytest.raises(ValueError, match="scale"):
         glyphs._glyph({"font": 492, "character": "`", "file": "X.png", "alt": "X", "seen": "s", "scale": 1.5})
+
+
+def test_an_icon_file_is_looked_up_by_font_and_character() -> None:
+    icon = next(one for one in glyphs.rules().glyphs if one.file is not None)
+    assert glyphs.icon_file(icon.font, icon.character) == icon.file
+    with pytest.raises(KeyError):
+        glyphs.icon_file(icon.font + 100000, icon.character)
+    assert glyphs.icon_file(icon.font, None) is None
