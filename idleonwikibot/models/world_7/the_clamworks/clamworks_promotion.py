@@ -16,6 +16,9 @@ class ClamworksPromotion(Model):
 
     #: The position in ``Spelunky[30]``, from 0.
     index: Count
+    #: The promotion that grants it: ``Thingies("ClamWorkBonus", i)`` is 1 while
+    #: the promotions reached (``OptionsListAccount[464]``) exceed ``i``.
+    promotion: Count
     bonus: DisplayText
 
     class Meta:

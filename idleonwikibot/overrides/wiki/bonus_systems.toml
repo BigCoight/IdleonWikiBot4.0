@@ -716,7 +716,7 @@ name = "Captain Bonus"
 [[system]]
 repository = "ClamworksPromotionRepo"
 page = "The Clamworks"
-name = "Clamworks {index}"
+name = "Clamworks Promotion {promotion}"
 
 [[system]]
 repository = "FractalIslandBonusFacts"
