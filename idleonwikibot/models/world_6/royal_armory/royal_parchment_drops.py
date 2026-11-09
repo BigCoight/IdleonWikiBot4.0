@@ -10,7 +10,7 @@ class RoyalParchmentDrops(Model):
     """What a kill of the Parchment monster drops, by the killer's class.
 
     A character of class ``royal_class`` drops ``item`` at ``chance`` (before
-    the Royal Armory's bonuses), ``1 + ⌊bonus / 100⌋`` of it, the bonus being
+    the Royal Armory's bonuses), ``1 + floor(bonus / 100)`` of it, the bonus being
     Royal Armory upgrade ``double_row``. Any other class drops
     ``other_quantity`` of ``other_item`` on every kill.
     """

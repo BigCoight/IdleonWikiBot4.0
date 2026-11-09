@@ -31,6 +31,7 @@ from typing import Any, Protocol
 
 from pydantic import ValidationError
 
+from idleonwikibot.core.extract.game_values import is_entry
 from idleonwikibot.core.wiki.curves import CURVES, curve_text, fitted_curve
 from idleonwikibot.core.wiki.drops import talent_index
 from idleonwikibot.core.wiki.values import reading
@@ -315,9 +316,9 @@ def roll_range_said(roll: RollRange, names: Names) -> Subject:
 
 
 def coin_range_said(found: DustRange | TypeRange, names: Names) -> Subject:
-    """From so many coins, the type a monster drops: ``⌊coins ÷ per⌋ mod modulo``, at most ``most``."""
+    """From so many coins, the type a monster drops: ``floor(coins ÷ per) mod modulo``, at most ``most``."""
     return Subject(said=(
-        f"from {reading(found.start)} coins: ⌊coins ÷ {reading(found.per)}⌋ mod {found.modulo}, at most {found.most}"
+        f"from {reading(found.start)} coins: floor(coins ÷ {reading(found.per)}) mod {found.modulo}, at most {found.most}"
     ))
 
 
@@ -347,9 +348,9 @@ def said_of(model: type[Any] | None, value: Any, names: Names) -> Subject | None
     changed a type, and it is then written the ordinary way -- as its fields,
     which is longer rather than wrong.
     """
-    if model is None or not isinstance(value, dict):
+    if model is None or not is_entry(value):
         return None
-    if not (isinstance(model, type) and issubclass(model, Model) and model.meta_options.whole):
+    if not (issubclass(model, Model) and model.meta_options.whole):
         return None
     make = SAID.get(model)
     if make is None:

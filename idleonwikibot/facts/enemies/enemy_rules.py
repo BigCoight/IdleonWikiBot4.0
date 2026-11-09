@@ -10,7 +10,7 @@ with defence ``D`` deals::
 and nothing at all below ``zero_below``; the rest is rounded up.
 
 **Crystals** (``MonsterKill``). A crystal spawned on map ``M`` is
-``"Crystal" + ⌊M / per_world⌋``, and its definition is rewritten from the monster
+``"Crystal" + floor(M / per_world)``, and its definition is rewritten from the monster
 that spawned it::
 
     coins = coins * 100;  HP = 15 * HP;  EXP = 30 * CrystalEmbiggener * EXP
@@ -19,7 +19,7 @@ that spawned it::
 **Monsters scaled to the player** (item triggers). A few event monsters are
 spawned from an item with their HP and EXP set from the player's level ``Lv``::
 
-    MonsterHPTotal = ⌊Lv ** hp_power⌋;  ExpGiven = ⌊exp_times * Lv ** exp_power⌋
+    MonsterHPTotal = floor(Lv ** hp_power);  ExpGiven = floor(exp_times * Lv ** exp_power)
 
 **Ninja hats** (``performETCaction``). With Jade Emporium upgrade
 ``emporium_bonus`` bought, each hat ``e`` found in the Ninja Castle

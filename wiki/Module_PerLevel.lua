@@ -7,8 +7,8 @@
 --   { kind = 'add', per = 2.5, base = 25 }           {25 + 2.5 per level}
 --   { kind = 'decay', x1 = 40, x2 = 70 }             {40 × level ÷ (70 + level)}
 --   { kind = 'decayMulti', x1 = 2.4, x2 = 70 }       {1 + 2.4 × level ÷ (70 + level)}
---   { kind = 'double', per = 3, every = 50 }         {3 × level × 2^⌊level ÷ 50⌋}
---   { kind = 'ceil', every = 4 }                     {⌈level ÷ 4⌉}
+--   { kind = 'double', per = 3, every = 50 }         {3 × level × 2^floor(level ÷ 50)}
+--   { kind = 'ceil', every = 4 }                     {ceil(level ÷ 4)}
 --   { kind = 'cheaper', per = 1 }                    {100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}
 --   { kind = 'power', per = 3 }                      {3^level}
 --   { kind = 'power', per = 1.15, base = 619 }       {619 × 1.15^level}
@@ -20,7 +20,8 @@
 -- the value with every field at its least; the gadget computes from the formula.
 -- A decay with a base writes it first: {10 + 50 × level ÷ (10 + level)}; one
 -- that falls from its base has a negative x1: {100 − 200 × level ÷ (50 + level)}.
--- `addDecay` writes as `add` (the game's addDECAY is linear to level 50,000).
+-- `addDecay` writes the game's addDECAY whole: per × min(level, 50000) + per × 50000 ×
+-- max(level − 50000, 0) ÷ (level + 100000), linear to level 50,000 and slowing after.
 -- `counter` names what the value grows with where it is not the level
 -- (`tier`, `rarity`), and `offset` is added to it first, for every kind:
 -- {20 × (level − 1) ÷ (350 + level − 1)}.
@@ -31,8 +32,10 @@
 -- Which of the game's marks a fill stands for is chosen where it is written,
 -- not in the curve: one curve can fill `{` (form 'value'), `}` (form 'multi',
 -- 1 + value/100, written {1 + 0.01 per level}) and a value rounded up
--- (form 'up', {⌈...⌉}). A curve whose `round` is 'down' is one the game
--- floors: its value is written {⌊...⌋} and computes rounded down.
+-- (form 'up', {ceil(...)}). A curve whose `round` is 'down' is one the game
+-- floors: its value is written {floor(...)} and computes rounded down. One whose
+-- `round` is 'nearest' the game rounds to the nearest whole number: written
+-- {round(...)}, it computes as JavaScript's Math.round.
 --
 -- A multiplier is written without its x: the game's own text carries it after
 -- the mark (}x higher Fuel Capacity, {x Worship Charge), so a fill reads
@@ -99,11 +102,18 @@ local function expression(curve, scale, lead)
         local start = (lead or 0) + curve.x1 * scale
         local head = start ~= 0 and (figure(start) .. ' + ') or ''
         if (curve.offset or 0) ~= 0 then
-            local steps = '⌊' .. counter .. ' ÷ ' .. figure(curve.x2) .. '⌋'
+            local steps = 'floor(' .. counter .. ' ÷ ' .. figure(curve.x2) .. ')'
             return head .. (scale ~= 1 and (figure(scale) .. ' × ' .. steps) or steps)
         end
         return head .. figure(scale) .. ' per ' .. figure(curve.x2) .. ' ' .. plural(curve.counter or 'level')
-    elseif kind == 'add' or kind == 'addDecay' then
+    elseif kind == 'addDecay' then
+        local per, base = curve.per * scale, (curve.base or 0) * scale
+        local knee, below = figure(50000), figure(100000)
+        local linear = (per == 1 and '' or (figure(per) .. ' × ')) .. 'min(' .. counter .. ', ' .. knee .. ')'
+        local text = linear .. ' + ' .. figure(per * 50000) .. ' × max(' .. counter .. ' − ' .. knee .. ', 0) ÷ ('
+            .. counter .. ' + ' .. below .. ')'
+        return base ~= 0 and (figure(base) .. ' + ' .. text) or text
+    elseif kind == 'add' then
         local per, base = curve.per * scale, (curve.base or 0) * scale
         -- A falling value (the game's reduce) reads 600 − 2 per level.
         if base ~= 0 then
@@ -129,11 +139,11 @@ local function expression(curve, scale, lead)
         return 'min(' .. x1 .. ' + ' .. x2 .. ' × ' .. counter .. ' ÷ (50 + ' .. term .. '), ' .. x2 .. ') + ' ..
             x2 .. ' × ' .. counter .. ' ÷ (900 + ' .. term .. ')'
     elseif kind == 'double' then
-        return figure(curve.per * scale) .. ' × ' .. counter .. ' × 2^⌊' .. counter .. ' ÷ ' .. figure(curve.every) .. '⌋'
+        return figure(curve.per * scale) .. ' × ' .. counter .. ' × 2^floor(' .. counter .. ' ÷ ' .. figure(curve.every) .. ')'
     elseif kind == 'cheaper' then
         return '100 × (1 − 1 ÷ (1 + ' .. figure(curve.per * scale) .. ' × ' .. counter .. ' ÷ 100))'
     elseif kind == 'ceil' then
-        local steps = '⌈' .. counter .. ' ÷ ' .. figure(curve.every) .. '⌉'
+        local steps = 'ceil(' .. counter .. ' ÷ ' .. figure(curve.every) .. ')'
         local per = (curve.per or 1) * scale
         if per == 1 then return steps end
         return figure(per) .. ' × ' .. steps
@@ -148,9 +158,11 @@ function p.plain(curve, form)
     elseif curve.kind == 'decayMulti' or form == 'multi' then
         return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}'
     elseif form == 'up' then
-        return '{⌈' .. expression(curve, 1) .. '⌉}'
+        return '{ceil(' .. expression(curve, 1) .. ')}'
     elseif form == 'value' and curve.round == 'down' then
-        return '{⌊' .. expression(curve, 1) .. '⌋}'
+        return '{floor(' .. expression(curve, 1) .. ')}'
+    elseif form == 'value' and curve.round == 'nearest' then
+        return '{round(' .. expression(curve, 1) .. ')}'
     elseif form == 'value' then
         return '{' .. expression(curve, 1) .. '}'
     end
@@ -174,6 +186,8 @@ function p.text(curve, form)
     if form and form ~= 'value' then attrs[#attrs + 1] = 'data-form="' .. form .. '"' end
     -- A curve the game floors computes rounded down.
     if (form or 'value') == 'value' and curve.round == 'down' then attrs[#attrs + 1] = 'data-form="down"' end
+    -- A curve the game rounds to the nearest whole number computes so.
+    if (form or 'value') == 'value' and curve.round == 'nearest' then attrs[#attrs + 1] = 'data-form="nearest"' end
     return '<span class="gt-per" ' .. table.concat(attrs, ' ') .. '>' .. notation .. '</span>'
         -- The GameCalculator gadget loads only on pages in its category.
         .. '[[Category:Pages using gadget GameCalculator]]'

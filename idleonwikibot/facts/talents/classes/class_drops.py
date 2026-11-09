@@ -11,7 +11,7 @@ class's ``excluded`` fragments, off map ``excluded_map``::
                                                             ArcaneTachyonQTYbase(coins) each
 
 A type rule is the kind whose ``listed`` coin amounts hold the coins, else the
-first of ``ranges`` the coins reach (``min(⌊coins / per⌋ % modulo, most)``),
+first of ``ranges`` the coins reach (``min(floor(coins / per) % modulo, most)``),
 else ``otherwise``. A quantity rule is the first step whose ``type_from`` the
 type reaches: a ``listed`` amount, else
 ``max(least, (max(1, coins - after) / divide) ** power)``.

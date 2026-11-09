@@ -7,6 +7,7 @@ union all the way down, so a reader names the type it holds rather than leaving 
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from typing import TypeIs
 
 #: A value as JSON holds it: a number, text, a flag, nothing, or a list or map of these.
 type Json = int | float | str | bool | None | list[Json] | dict[str, Json]
@@ -62,3 +63,13 @@ def whole(value: Json, what: str) -> int:
     if isinstance(value, (int, float, str)):
         return int(value)
     raise NotThatShape(what, value, "a number")
+
+
+def is_entry(value: object) -> TypeIs[Mapping[str, JsonLike]]:
+    """Whether ``value`` is a JSON object read back (a row's field, a published curve): a mapping
+    keyed by text, whose values are JSON as everything read from JSON is."""
+    return _is_mapping(value) and all(isinstance(key, str) for key in value)
+
+
+def _is_mapping(value: object) -> TypeIs[Mapping[object, object]]:
+    return isinstance(value, Mapping)

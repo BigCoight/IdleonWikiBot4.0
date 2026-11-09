@@ -51,7 +51,7 @@ class EventBoxDrop(Model):
     keyed ``drop``. The box is :attr:`item`: a literal up to 1.09, and from
     1.09a the build's ``Event_BoxDrop`` name, which :attr:`item_from` records.
     The chance per kill is 1 in :attr:`one_in`; where the bound has the shape
-    ``max(at_least, base + Σ times·⌊min(level_cap, level)/per_levels⌋)`` its numbers are kept.
+    ``max(at_least, base + Σ times·floor(min(level_cap, level)/per_levels))`` its numbers are kept.
     """
 
     key: str = "drop"

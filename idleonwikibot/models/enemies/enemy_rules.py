@@ -51,7 +51,7 @@ class DamageRule(Model):
 class CrystalRule(Model):
     """A crystal's stats, copied from the monster that spawned it.
 
-    The crystal is ``prefix + ⌊map / maps_per_world⌋``; each field is the
+    The crystal is ``prefix + floor(map / maps_per_world)``; each field is the
     multiplier on the spawner's value. ``exp`` is before the player's
     ``exp_bonus`` (``CrystalEmbiggener``), which multiplies it further.
     """
@@ -69,7 +69,7 @@ class CrystalRule(Model):
 class PlayerScaledRule(Model):
     """Monsters spawned from an item with HP and EXP set from the player's level.
 
-    ``HP = ⌊Lv ** hp_power⌋``, ``EXP = ⌊exp_times * Lv ** exp_power⌋``.
+    ``HP = floor(Lv ** hp_power)``, ``EXP = floor(exp_times * Lv ** exp_power)``.
     """
 
     monsters: list[str]
