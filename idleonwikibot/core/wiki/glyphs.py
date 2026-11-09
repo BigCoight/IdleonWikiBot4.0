@@ -107,6 +107,22 @@ def rules() -> Rules:
     return Rules(screens, glyphs, wholes)
 
 
+def icon_file(font: int | None, character: str | None) -> str | None:
+    """The wiki file one character of one font is uploaded as, for a page that
+    draws the icon itself rather than through a screen's text; ``None`` where
+    the game draws no character.
+
+    Raises:
+        KeyError: If no rule gives that character of that font a picture.
+    """
+    if font is None or character is None:
+        return None
+    for one in rules().glyphs:
+        if (one.font, one.character) == (font, character) and one.file is not None:
+            return one.file
+    raise KeyError(f"glyphs.toml gives font {font} {character!r} no picture")
+
+
 def _glyph(entry: dict[str, object]) -> Glyph:
     where = f"glyphs.toml font {entry.get('font')} {entry.get('character')!r}"
     text = entry.get("text")

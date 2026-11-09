@@ -7,7 +7,9 @@
   calculator gadget's language): the game's ``UpgCost``, ``cost × growth^L``,
   before the player's discounts.
 - **Stones** (`SummoningStoneRepo`): each stone's opponents and its boss, as
-  battles' ``at``, and the boss's base damage and base HP.
+  battles' ``at``, the boss's base damage and base HP, and the wiki file of its
+  essence's icon (``essenceIcon``, the font glyph the screen draws it as;
+  ``None`` for a stone with no essence).
 - **Battles** (`SummoningBattleRepo`, `MonsterRepo`): every opponent a stone
   fields, by its position in the game's lists (``at``): its name, the monster it fields (by name), the winner bonus a win
   raises and by how much, and its difficulty.
@@ -21,6 +23,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import geometric
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.glyphs import icon_file
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -89,6 +92,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 "boss": one.boss,
                 "bossDamage": one.boss_damage,
                 "bossHp": one.boss_hp,
+                "essenceIcon": icon_file(one.essence_font, one.essence_glyph),
             }
             for one in stones
         ],

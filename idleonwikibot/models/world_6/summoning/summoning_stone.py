@@ -18,6 +18,8 @@ class SummoningStone(Model):
     stone type ``t`` is the opponent the boss mode's first one plus ``t`` is, with
     ``SummonEnemies[13][t]`` and ``[14][t]`` as its damage and HP before the
     ``4000 ** round`` the game raises them by (``0.8 *`` and ``2 *`` the base).
+    The stone's essence (the essence numbered as the stone) is drawn as one
+    character of a bitmap font (the ``summoning_essence_glyphs`` code fact).
     """
 
     #: The stone, from 0 (``_GenINFO[146]`` on the summoning screen).
@@ -28,6 +30,9 @@ class SummoningStone(Model):
     boss: Count | None = None
     boss_damage: Numeric | None = None
     boss_hp: Numeric | None = None
+    #: The font its essence's icon is drawn in, and the character; ``None`` without the fact.
+    essence_font: Count | None = None
+    essence_glyph: str | None = None
 
     class Meta:
         match_on = "stone"
