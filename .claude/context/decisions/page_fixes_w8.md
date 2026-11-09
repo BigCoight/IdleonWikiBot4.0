@@ -1,0 +1,13 @@
+# Page fixes from issues 6 and 9 (2026-11-10)
+
+## Unread bonuses (Skilling Bonus Notes hand rows)
+
+- A list whose bonuses a stat already holds draws that stat (`stat=`); its hand rows go. Skill AFK takes `stat=All Skill AFK Gains`.
+- A hand row duplicating a read bonus goes; anything it adds becomes that bonus's `note=` (Ender Captain onto The Endercaptain).
+- Multipliers on a declared total (`[[total]]` in `bonus_terms.toml`) are declared on it as factor terms; the obol accumulator gets its own total. This holds until every factor is read from the game, added one at a time until no term is unresolved.
+- The resolver records every term it cannot place as unresolved; the missing sources are then added.
+- An effect no stat holds becomes a stat from its own code rule, once: a stat multiplier appears in one place across all pages, never repeated.
+
+## Tiny Cog Tiers
+
+- The "With the Menagerie unlock" column is left out where owning the unlock changes no tier's chance without a start bonus (from 1.24 the unlock raises a cap no climb reaches). The article says the unlock matters only with a start bonus.
