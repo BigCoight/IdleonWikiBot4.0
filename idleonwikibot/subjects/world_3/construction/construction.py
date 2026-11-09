@@ -44,6 +44,7 @@ from idleonwikibot.core.wiki.part import said
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.core.wiki.table_heads import blank_heads, widest_heads
+from idleonwikibot.models.world_3.construction.tiny_cog_roll import TinyCogRoll
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
 from idleonwikibot.repos.world_3.atom_collider.atom_collider_repo import AtomColliderRepo
@@ -98,8 +99,8 @@ def _board(source: Source, kind: str) -> list[list[Any]]:
 
 
 def _tiny_cogs(source: Source) -> dict[str, Any]:
-    roll = source.repo(TinyCogRollFacts).row()
-    roll = needs(roll, "the tiny_cog_roll code fact")
+    read = source.repo(TinyCogRollFacts).row()
+    roll: TinyCogRoll = needs(read, "the tiny_cog_roll code fact")
     bonuses: dict[int, dict[str, Any]] = {}
     for one in source.repo(TinyCogBonusFacts).as_list:
         kind = bonuses.setdefault(one.kind, {"label": one.label, "multipliers": []})
@@ -110,6 +111,10 @@ def _tiny_cogs(source: Source) -> dict[str, Any]:
     # At the start cap every cog starts at its highest start tier, the most any bonus gives.
     most = roll.tier_chances(bonus=100 * roll.start_cap, unlocked=True)
     base = roll.tier_chances()
+    # Where the unlock changes nothing without a start bonus (a higher cap no climb reaches),
+    # its chances are not published and the table leaves their column out.
+    if not roll.unlock_changes():
+        unlocked = []
     return {
         "kinds": roll.kinds,
         "tiers": [{"tier": at, "chance": base[at - 1] if at <= len(base) else 0.0,
