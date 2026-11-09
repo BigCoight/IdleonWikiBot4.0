@@ -890,6 +890,26 @@ evidence = "Spelunk(\"DoWeHaveLoreN1\", t) is 1 once Spelunk[0][t] >= 1: tunnel 
 save = "Spelunk"
 dispatch = "13"
 key = 1
+rule = "Thingies.GrindTimeDaily"
+repository = "CoralReefUpgradeRepo"
+match = "#position"
+text = "desc"
+evidence = "Thingies(\"GrindTimeDaily\") adds 10 * Spelunk[13][0]; upgrade 0 reads \"Every day you play, your Grind Time bubble gets +{ LVs\"."
+
+[[source]]
+save = "Spelunk"
+dispatch = "13"
+key = 1
+rule = "Thingies.LoreEpiBon"
+repository = "CoralReefUpgradeRepo"
+match = "#position"
+text = "desc"
+evidence = "Thingies(\"LoreEpiBon\") fills epilogue bonus r while Spelunk[13][2] > r; upgrade 2 reads \"Adds a new bonus to your Tome's Epilogue in World 4\"."
+
+[[source]]
+save = "Spelunk"
+dispatch = "13"
+key = 1
 rule = "Gallery.PodiumsOwned"
 repository = "CoralReefUpgradeRepo"
 match = "#position"
