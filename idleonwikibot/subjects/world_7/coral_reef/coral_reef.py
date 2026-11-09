@@ -38,6 +38,7 @@ from idleonwikibot.core.wiki.cost_formula import check, folded, geometric
 from idleonwikibot.core.wiki.curves import PerLevel, curve, fitted_curve
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.numbers import figure
+from idleonwikibot.core.wiki.row_names import row_names
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.plumbing.rules.game_math import GAME_MATH
@@ -219,7 +220,8 @@ TRANSMUTE_BASE = "MenagerieStuff.CK_BaseValue"
 #: The item a Singularity Mode upgrade is paid in (``CoralKidUpgCost`` from ``kid_singularity_from`` on).
 SPIRAL = "CKsing"
 
-CORAL_NAMES = {0: "Brain Coral", 1: "Carnation Coral", 2: "Anemone Coral", 3: "Pillar Coral", 4: "Paragorgia Coral"}
+#: The corals' names, the wiki's (the game names none), as the bonus lists name them.
+CORAL_NAMES = dict(enumerate(row_names("CoralReefUpgradeRepo")))
 
 
 def coral_file(at: int) -> str:

@@ -13,7 +13,7 @@
 "lookup" = 14
 "method" = 10
 "rounding" = 8
-"untyped read" = 13
+"untyped read" = 10
 
 ["subjects"."subjects/_core/bonus_systems.py"]
 "formula" = 2
@@ -842,7 +842,6 @@
 ["subjects"."subjects/world_7/coral_reef/coral_reef.py"]
 "formula" = 11
 "game code" = 4
-"game table" = 1
 "lambda" = 2
 "lookup" = 36
 "method" = 23

@@ -82,10 +82,10 @@ end
 
 local figure = T.figure
 
--- ⌊points ÷ step⌋^power, or ⌊(points − from) ÷ step⌋^power.
+-- floor(points ÷ step)^power, or floor((points − from) ÷ step)^power.
 local function points(from, step, power)
     local counted = (from and from > 0) and ('(points − ' .. figure(from) .. ')') or 'points'
-    return '⌊' .. counted .. ' ÷ ' .. figure(step) .. '⌋^' .. figure(power)
+    return 'floor(' .. counted .. ' ÷ ' .. figure(step) .. ')^' .. figure(power)
 end
 
 -- A bubble's own curve: x1 × level ÷ (x2 + level), or x1 per level.

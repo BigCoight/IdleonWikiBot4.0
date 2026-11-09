@@ -6,7 +6,7 @@ slot is named by the event pages' ``[[currency]]`` table, which quotes the
 game's own word for it.
 
 The Gold Balls' amount is drawn by the code as
-``base * ratio ** ⌊scale * r ** power⌋`` for a uniform ``r``: each amount it
+``base * ratio ** floor(scale * r ** power)`` for a uniform ``r``: each amount it
 can give is a row, with the chance of its step of ``r`` times the prize's.
 """
 
@@ -40,7 +40,7 @@ def stepped(code: str) -> list[tuple[float, float]]:
     """Each amount ``code`` gives and the chance of it, smallest first.
 
     Raises:
-        Unstepped: If ``code`` is not ``base * ratio ** ⌊scale * r ** power⌋``.
+        Unstepped: If ``code`` is not ``base * ratio ** floor(scale * r ** power)``.
     """
     found = STEPPED.fullmatch(code)
     if found is None:

@@ -122,7 +122,7 @@ class BossKill(Model):
 
 
 class WorldBossSpawn(Model):
-    """``min(cap, ⌊(OptionsListAccount[counter] - offset) ** power⌋)`` spawns."""
+    """``min(cap, floor((OptionsListAccount[counter] - offset) ** power))`` spawns."""
 
     monster: str
     counter: int

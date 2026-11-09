@@ -31,7 +31,7 @@ crystal always, and others on a merit purchased
 counter is below a limit.
 
 **World-boss spawns.** A world boss spawns
-``min(cap, ⌊(OptionsListAccount[counter] - offset) ** power⌋)`` times.
+``min(cap, floor((OptionsListAccount[counter] - offset) ** power))`` times.
 """
 
 from __future__ import annotations

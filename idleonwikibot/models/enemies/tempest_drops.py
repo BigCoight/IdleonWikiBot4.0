@@ -9,7 +9,7 @@ from idleonwikibot.models._core.types import Numeric
 
 
 class DustRange(Model):
-    """From ``start`` coins the dust type is ``⌊coins / per⌋ % modulo``, at most ``most``."""
+    """From ``start`` coins the dust type is ``floor(coins / per) % modulo``, at most ``most``."""
 
     class Meta:
         whole = True
@@ -30,7 +30,7 @@ class DustTypes(Model):
 
 
 class GearRule(Model):
-    """``⌊coins / per⌋ % modulo`` below ``below``, else the kind whose ``listed``
+    """``floor(coins / per) % modulo`` below ``below``, else the kind whose ``listed``
     coin quantities hold the coins."""
 
     below: int
