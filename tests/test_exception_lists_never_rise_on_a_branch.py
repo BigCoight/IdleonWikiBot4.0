@@ -42,25 +42,38 @@ def _counts(text: str) -> dict[str, int]:
     return out
 
 
+def _tables(text: str) -> set[str]:
+    """The top tables of a list file: the checks it holds counts for."""
+    parsed: dict[str, object] = tomllib.loads(text)
+    return set(parsed)
+
+
 def _renamed(base: str) -> dict[str, str]:
     """Each file the branch moved since ``base``, its path now to its path there, with and without the
-    package folder, as the lists name files either way."""
-    out: dict[str, str] = {}
+    package folder, as the lists name files either way. A folder flattened into its parent
+    (``a/b/c.py`` gone, ``a/c.py`` added) is a move however much the file changed."""
+    moves: dict[str, str] = {}
+    added: list[str] = []
+    gone: list[str] = []
     for line in (_git("diff", "--name-status", "-M", base, "--", "idleonwikibot") or "").splitlines():
         status, *paths = line.split("	")
         if status.startswith("R") and len(paths) == 2:
-            old, new = paths
-            out[new] = old
-            out[new.removeprefix("idleonwikibot/")] = old.removeprefix("idleonwikibot/")
-    return out
+            moves[paths[1]] = paths[0]
+        elif status in ("A", "D") and len(paths) == 1:
+            (added if status == "A" else gone).append(paths[0])
+    for new in added:
+        folder, _, name = new.rpartition("/")
+        up = [old for old in gone if old.rpartition("/")[2] == name and old.rpartition("/")[0].rpartition("/")[0] == folder]
+        if len(up) == 1:
+            moves[new] = up[0]
+    return moves | {new.removeprefix("idleonwikibot/"): old.removeprefix("idleonwikibot/") for new, old in moves.items()}
 
 
 def _before(key: str, before: dict[str, int], renamed: dict[str, str]) -> int:
     """``key``'s count at the base, a moved file's under the path it had there."""
     if key in before:
         return before[key]
-    moved = next((key.replace(new, old, 1) for new, old in sorted(renamed.items(), key=lambda one: -len(one[0]))
-                  if new in key), None)
+    moved = next((key.replace(new, renamed[new], 1) for new in sorted(renamed, key=len, reverse=True) if new in key), None)
     return before.get(moved, 0) if moved is not None else 0
 
 
@@ -83,8 +96,8 @@ def test_no_branch_raises_an_exception_list() -> None:
             held = _counts(_git("show", f"HEAD:tests/{file.name}") or "")
             before = {key: max(before.get(key, 0), held.get(key, 0)) for key in before.keys() | held.keys()}
         # A top table the base lacks is a check the branch adds: its list starts with what the code holds.
-        checks = set(tomllib.loads(before_text))
-        now = tomllib.loads(file.read_text(encoding="utf-8"))
+        checks = _tables(before_text)
+        now = _tables(file.read_text(encoding="utf-8"))
         for key, count in _counts(file.read_text(encoding="utf-8")).items():
             table = next((one for one in now if key == one or key.startswith(f"{one}.")), "")
             if table and table not in checks and not file.name.startswith("any_type"):
