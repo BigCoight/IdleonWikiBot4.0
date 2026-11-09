@@ -631,6 +631,10 @@ rule = "Holes2.FountainBar_Speed"
 name = "Fountain Fill Rate"
 
 [[stat]]
+rule = "Dreamstuff.BarFillRate"
+name = "Equinox Fill Rate"
+
+[[stat]]
 rule = "Gallery.GalleryBonusMulti"
 name = "Gallery Bonus Multi"
 
