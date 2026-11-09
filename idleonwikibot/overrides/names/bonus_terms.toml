@@ -875,6 +875,81 @@ text = "description"
 evidence = "Spelunk(\"ElixirEffectQTY\", t): CustomLists.Spelunky[17][t]."
 
 [[source]]
+call = "Spelunk"
+dispatch = "DoWeHaveLoreN1"
+key = 1
+repository = "SpelunkingTunnelRepo"
+match = "#position"
+text = "loreBonus"
+evidence = "Spelunk(\"DoWeHaveLoreN1\", t) is 1 once Spelunk[0][t] >= 1: tunnel t's lore boss beaten. Gallery(\"PodiumsOwned\") adds 2 * DoWeHaveLoreN1(5); tunnel 5's lore bonus ends \"+2 Gallery Slots!\"."
+
+# Spelunk[13][u] is Coral Reef upgrade u's level. Read only in the rules it is a
+# bonus to: Divinity's rule sums every level as the scale of a Coral Kid upgrade.
+
+[[source]]
+save = "Spelunk"
+dispatch = "13"
+key = 1
+rule = "Gallery.PodiumsOwned"
+repository = "CoralReefUpgradeRepo"
+match = "#position"
+text = "desc"
+evidence = "Gallery(\"PodiumsOwned\") adds ceil(Spelunk[13][4] / 4); upgrade 4 reads \"The Gallery gives +{% higher bonuses, @ and has +} more slots for Trophies\"."
+
+[[source]]
+save = "Spelunk"
+dispatch = "13"
+key = 1
+rule = "Gallery.GalleryBonusMulti"
+repository = "CoralReefUpgradeRepo"
+match = "#position"
+text = "desc"
+evidence = "Gallery(\"GalleryBonusMulti\") adds 3 * Spelunk[13][4]; upgrade 4 reads \"The Gallery gives +{% higher bonuses, @ and has +} more slots for Trophies\"."
+
+# The Deathskull (artifact 33): Sailing[3][t] is artifact t's tier, 1 found to 7
+# Verisimilitude. Each Gallery rule reads the tiers whose text says what it adds.
+
+[[source]]
+save = "Sailing"
+dispatch = "3"
+key = 1
+rule = "Gallery.PodiumsOwned"
+repository = "SailingArtifactRepo"
+match = "#position"
+text = "ancientBonus"
+evidence = "Gallery(\"PodiumsOwned\") adds min(2, Sailing[3][33]): one slot once found, two from Ancient, whose text is \"The artifact gives +2 Gallery Slots instead of just 1!\"."
+
+[[source]]
+save = "Sailing"
+dispatch = "3"
+key = 1
+rule = "Gallery.PodiumsOwned_Lv2"
+repository = "SailingArtifactRepo"
+match = "#position"
+text = "eldritchBonus+sovereignBonus"
+evidence = "PodiumsOwned_Lv2 adds max(0, min(2, Sailing[3][33] - 2) - min(1, floor(Sailing[3][33] / 5))): one from Eldritch (tier 3), two from Sovereign (tier 4)."
+
+[[source]]
+save = "Sailing"
+dispatch = "3"
+key = 1
+rule = "Gallery.PodiumsOwned_Lv3"
+repository = "SailingArtifactRepo"
+match = "#position"
+text = "omnipotentBonus"
+evidence = "PodiumsOwned_Lv3 adds min(1, floor(Sailing[3][33] / 5)): one from Omnipotent (tier 5)."
+
+[[source]]
+save = "Sailing"
+dispatch = "3"
+key = 1
+rule = "Gallery.PodiumsOwned_Lv4"
+repository = "SailingArtifactRepo"
+match = "#position"
+text = "transcendentBonus+verisimilitudeBonus"
+evidence = "PodiumsOwned_Lv4 adds min(1, floor(Sailing[3][33] / 6)) + min(1, floor(Sailing[3][33] / 7)): one from Transcendent (tier 6), one more from Verisimilitude (tier 7)."
+
+[[source]]
 call = "Thingies"
 dispatch = "EmperorBon"
 key = 1
