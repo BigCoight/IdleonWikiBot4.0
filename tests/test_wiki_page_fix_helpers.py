@@ -21,6 +21,12 @@ def test_the_multiplier_reaches_no_primary_stat(newest: Callable[[], Version]) -
     assert not {"Strength", "Agility", "Wisdom", "Luck"} & set(stats)
 
 
+def test_an_obols_text_bonuses_are_named_by_their_words(newest: Callable[[], Version]) -> None:
+    bonuses = Source.for_version(newest()).repo(MenagerieUnlockRepo).unmultiplied_obol_bonuses()
+    assert "% Drop Rate" in bonuses
+    assert all(one and one == one.strip() and not one[0].isdigit() for one in bonuses)
+
+
 def test_a_boss_drops_credits_and_flurbos_by_chance(newest: Callable[[], Version]) -> None:
     source = Source.for_version(newest())
     held = [one for one in source.repo(RandomEventRewardRepo).as_list if one.credit_chance is not None]

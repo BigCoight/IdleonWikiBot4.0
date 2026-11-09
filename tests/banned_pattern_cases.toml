@@ -83,7 +83,6 @@
 "models/_core/types.py" = 1
 
 ["js_round"]
-"subjects/talents/talent_book_library/talent_book_library.py" = 1
 
 ["game code in a string"]
 "core/app/captured.py" = 1
@@ -886,7 +885,7 @@
 "subjects/plumbing/text/glyphs.py" = 5
 "subjects/talents/classes/classes.py" = 9
 "subjects/talents/talent.py" = 20
-"subjects/talents/talent_book_library/talent_book_library.py" = 9
+"subjects/talents/talent_book_library/talent_book_library.py" = 4
 "subjects/talents/talent_tab.py" = 6
 "subjects/world_1/anvil/anvil.py" = 7
 "subjects/world_1/anvil/item_recipe.py" = 5

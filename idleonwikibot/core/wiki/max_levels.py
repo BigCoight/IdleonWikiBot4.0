@@ -19,7 +19,8 @@ flow draws with no amount has no known top.
 from __future__ import annotations
 
 import re
-from typing import Any, Protocol, runtime_checkable
+from collections.abc import Mapping
+from typing import Any, NamedTuple, Protocol, TypedDict, runtime_checkable
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
@@ -196,3 +197,64 @@ def max_level(source: Source, rule: str) -> dict[str, Any]:
         **({"row": held.row} if held.row is not None else {}),
         **({"unread": unread} if unread else {}),
     }
+
+
+#: The fields a counted source takes from its bonus flow entry.
+NAMED = ("name", "system", "page", "text", "picture")
+
+
+class CountedLevel(TypedDict):
+    """A max level as ``Module:Max Level`` draws it."""
+
+    base: float
+    adds: float | None
+    most: int | None
+    sources: list[dict[str, object]]
+
+
+class Counted(NamedTuple):
+    """A source of a max level a subject counts itself: what it adds each time, the most times
+    (None: no top), and what a time is: empty for its own level, ``whole`` for the amount once
+    more (an artifact's tiers), or the word for it (``purchase``)."""
+
+    each: float
+    times: int | None
+    by: str = ""
+
+
+def grant_names(source: Source, rule: str, drawn_by: Mapping[str, str]) -> dict[str, Mapping[str, object]]:
+    """Each source's bonus flow entry for ``rule``, by the key a subject counts it under, matched
+    by the repository the flow draws it from (``drawn_by``: key to repository)."""
+    # Imported here: the bonuses subject imports the wiki helpers this module sits beside.
+    from idleonwikibot.subjects._core.bonus_entries import grant_entries
+
+    stat = needs(source.repo(StatBonusRepo).get(rule), f"the bonus flow's {rule}")
+    by_repository: dict[str, Mapping[str, object]] = {
+        str(one.get("repository")): one for one in grant_entries(source, stat).values()}
+    return {key: needs(by_repository.get(repository), f"{rule}'s grant from {repository}")
+            for key, repository in drawn_by.items()}
+
+
+def counted_level(named: Mapping[str, Mapping[str, object]], base: float, counted: Mapping[str, Counted],
+                  total: int) -> CountedLevel:
+    """A max level a subject counts itself, as ``Module:Max Level`` draws it: ``base``, each source
+    named by its entry in ``named`` with what it adds at its most, ``adds`` (every source at its
+    most) and ``most`` (``total``, the game's rounded sum); both None where a source has no top."""
+    sources: list[dict[str, object]] = []
+    tops: list[float | None] = []
+    for key, one in counted.items():
+        row: dict[str, object] = {name: str(named[key].get(name)) for name in NAMED if named[key].get(name)}
+        top = None if one.times is None else one.each * one.times
+        if one.times is None:
+            row["perLevel"] = one.each
+        elif one.times == 1 or one.by == "whole":
+            row["fixed"] = top
+        else:
+            row |= {"perLevel": one.each, "mostLevels": one.times}
+            if one.by:
+                row["per"] = one.by
+        row["most"] = top
+        sources.append(row)
+        tops.append(top)
+    adds = None if None in tops else sum(top for top in tops if top is not None)
+    return {"base": base, "adds": adds, "most": None if adds is None else total, "sources": sources}

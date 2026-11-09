@@ -2589,6 +2589,23 @@ function p.values(subject, name)
     return declared and declared.values or {}
 end
 
+--- {{#invoke:GameTable|value|<Subject>|<table>|<path>}}: one value a subject's data page publishes
+--- for a table, by a dotted path from the table (values.start.climbs, rows.1.unlock_text), for
+--- the figures an article's own sentences name.
+function p.value(frame)
+    local args = frame.args
+    local path = mw.text.trim(args[3] or '')
+    local data = mw.loadJsonData('Module:' .. mw.text.trim(args[1] or '') .. '/data.json')
+    local held = data._tables and data._tables[mw.text.trim(args[2] or '')]
+    for step in mw.text.gsplit(path, '.', true) do
+        held = type(held) == 'table' and held[tonumber(step) or step] or nil
+    end
+    if held == nil or type(held) == 'table' then
+        error('GameTable: no value ' .. path, 0)
+    end
+    return tostring(held)
+end
+
 --- The rows of a subject's table a call keeps, for a table a subject module
 --- draws itself: every row the data page holds, with the fields it publishes
 --- once filled in, kept by the call's filters (`args`, a frame's args) where

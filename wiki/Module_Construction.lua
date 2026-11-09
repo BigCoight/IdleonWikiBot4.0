@@ -267,55 +267,5 @@ layout.salts = {
 }
 
 local p = T.subject('Construction', layout)
-local drawTinyCogs = p.tinyCogs
-
-local function num(v)
-    return string.format('%g', v)
-end
-
--- How a cog's start tier is rolled and what raises it, from the roll the data publishes.
-local function startBonus(start)
-    if not start then
-        return ''
-    end
-    local square, jelly = start.square, start.jelly
-    -- The unlock raises either the number of climbs or the tier a cog may reach, by build.
-    local climbs, ceiling = num(start.climbs) .. ' climbs', 'T' .. num(start.tierCap + 1)
-    if start.unlockRaises == 'climbs' then
-        climbs = climbs .. ' (one more with the Menagerie unlock above)'
-    elseif start.unlockRaises == 'cap' then
-        ceiling = ceiling .. ' (T' .. num(start.tierCap + 2) .. ' with the Menagerie unlock above)'
-    end
-    local lines = {
-        "'''Start bonus.''' A new Tiny Cog's tier is rolled as <code>Start = floor(min(" .. num(start.startCap) ..
-            ', random + Bonus ÷ 100))</code> tiers above T1, then one tier more for each climb: up to ' ..
-            climbs .. ', each taken at ' ..
-            num(start.climbChance * 100) .. '% and ending at the first miss, to at most ' .. ceiling ..
-            '. At ' .. num(start.startCap * 100) .. '% or more every cog starts at T' .. num(start.startCap + 1) ..
-            ', which the last column shows' ..
-            (start.unlockRaises == 'cap' and ' with the unlock owned: without a start bonus no cog passes T' ..
-                num(start.climbs + 1) .. ', so the unlock matters only with one' or '') .. '.',
-        '',
-        'The start bonus adds:',
-        "* [[Research]] square ''" .. square.name .. "'': +" .. num(square.perLevel) .. '% per level, up to level ' ..
-            num(square.maxLevel) .. (start.shapes and ('; a research shape over it multiplies it by ' ..
-            num(start.shapes[1]) .. 'x to ' .. num(start.shapes[2]) .. 'x') or '') ..
-            ', and the multiplier of all Research Grid bonuses multiplies it too.',
-        "* [[Jelly Operator]] obstruction ''" .. jelly.name .. "'': +" .. num(jelly.bonus) .. '%.',
-    }
-    return '\n' .. table.concat(lines, '\n') .. '\n'
-end
-
--- The tiers, under a line naming the Menagerie unlock the second chance column is for, and over
--- what raises a cog's start.
-function p.tinyCogs(frame)
-    local first = T.rows('Construction', 'tinyCogs')[1]
-    local intro = ''
-    if first and first.unlock_text then
-        intro = "The third column is the chance once the [[Luminous Menagerie#Unlocks|Luminous Menagerie]] unlock ''" ..
-            first.unlock_text .. "'' (Lumi Rank " .. string.format('%d', first.unlock_rank) .. ') is owned.\n\n'
-    end
-    return intro .. drawTinyCogs(frame) .. startBonus(T.values('Construction', 'tinyCogs').start)
-end
 
 return p

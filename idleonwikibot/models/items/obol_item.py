@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Self
 
-from idleonwikibot.models._core.definition import ItemDefinition
+from pydantic import Field
+
+from idleonwikibot.models._core.definition import NO_BONUS, ItemDefinition, bonus_words
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.items.naming import trailing_word
 from idleonwikibot.models.items.stat_item import StatItem, skill_split
@@ -28,18 +30,24 @@ class ObolItem(StatItem):
     rarity: str
     skill: str
     skill_power: Count
+    #: The bonus slots the obol uses, by the words after their value (``% Drop Rate``,
+    #: ``Base Damage``); kept for the pages that name them, never published with the obol.
+    bonus_names: tuple[str, ...] = Field((), exclude=True)
 
     @classmethod
     def from_definition(cls, definition: ItemDefinition) -> Self:
         stats = cls.stats(definition)
         skill = cls.skill_of(definition)
         weapon_power, skill_power = skill_split(stats["weapon_power"], skill)
+        equip = definition.require_equip()
+        slots = (equip.uq1_text, equip.uq2_text)
         return cls(
             **{**stats, "weapon_power": weapon_power},
             family=cls.family_of(definition),
             rarity=definition.detail.display_name.split(" ")[0],
             skill=skill,
             skill_power=skill_power,
+            bonus_names=tuple(bonus_words(text).strip() for text in slots if text != NO_BONUS),
         )
 
     @classmethod
