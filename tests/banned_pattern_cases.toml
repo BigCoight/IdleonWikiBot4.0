@@ -410,7 +410,6 @@
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py" = 1
 "subjects/account/pet_mart.py" = 2
-"subjects/account/pets/event_pets.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/card_pack.py" = 1
 "subjects/npcs/npc.py" = 5
@@ -694,7 +693,6 @@
 "models/talents/talent_book_library/talent_book.py" = 2
 "models/world_1/statues/statue.py" = 2
 "repos/_core/base.py" = 2
-"repos/_core/history_runs.py" = 5
 "repos/_core/misc/upgrades/base.py" = 3
 "repos/_core/never_shown.py" = 2
 "repos/_core/overrides/bonuses.py" = 2
@@ -714,7 +712,6 @@
 "repos/enemies/giant_monster_chance_repo.py" = 2
 "repos/events/event_box_rules.py" = 9
 "repos/events/event_minigame_prize_facts.py" = 2
-"repos/events/event_pet_history_repo.py" = 2
 "repos/events/event_shop_history_repo.py" = 5
 "repos/general/maps/map_exit_repo.py" = 2
 "repos/general/maps/map_portal_repo.py" = 2
@@ -781,7 +778,6 @@
 "subjects/account/minigames/minigames.py" = 7
 "subjects/account/pack_mule/pack_mule.py" = 7
 "subjects/account/pet_mart.py" = 14
-"subjects/account/pets/event_pets.py" = 4
 "subjects/account/tasks/tasks.py" = 16
 "subjects/account/tome.py" = 9
 "subjects/account/tournament/leaderboards.py" = 14
@@ -942,7 +938,6 @@
 "repos/world_7/spelunking/spelunking_amber_repo.py" = 1
 "subjects/_core/boxes.py" = 1
 "subjects/_core/editions.py" = 2
-"subjects/account/pets/event_pets.py" = 1
 "subjects/items/item_source.py" = 1
 "subjects/talents/talent.py" = 2
 

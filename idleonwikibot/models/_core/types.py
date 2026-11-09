@@ -335,14 +335,24 @@ __all__ = [
 ]
 
 
-class ItemId(str):
-    """An item's id as the game writes it (``ArcBallOmega``). A page publishes the item's name in
-    its place, read through the item data, so no layer below the page spells an item's name."""
+class GameId(str):
+    """An id as the game writes it, validated as text and kept as its own type, so the page's writer
+    knows what it names."""
 
     @classmethod
     def __get_pydantic_core_schema__(cls, source: type[object], handler: GetCoreSchemaHandler) -> core_schema.CoreSchema:
         return core_schema.no_info_after_validator_function(cls, core_schema.str_schema())
 
+
+class ItemId(GameId):
+    """An item's id as the game writes it (``ArcBallOmega``). A page publishes the item's name in
+    its place, read through the item data, so no layer below the page spells an item's name."""
+
+
+
+class MonsterId(GameId):
+    """A monster's id as the game writes it (``babaMummy``): a companion, a boss. A page publishes the
+    monster's name in its place, so no layer below the page spells a monster's name."""
 
 
 class QuestKey(str):

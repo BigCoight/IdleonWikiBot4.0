@@ -17,6 +17,8 @@ tries made (``getCompanionGuarantee(box)``, ``n`` below):
 
 from __future__ import annotations
 
+import math
+
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
@@ -115,6 +117,10 @@ class WishGamble(Model):
     divide: float
     pity: int
 
+    def shown_odds(self, tries: int) -> float:
+        """The ``N`` of the ``1 in N`` the screen shows after ``tries`` tries (:data:`WISH`'s odds piece)."""
+        return math.ceil(self.base / (1 + tries / self.divide) * 10) / 10
+
 
 class PetGamble(Model):
     """The event pet: companion ``pet`` at ``cost`` a try, the screen open from ``least``
@@ -128,6 +134,10 @@ class PetGamble(Model):
     cap: float
     divide: float
     pity: int
+
+    def shown_odds(self, tries: int) -> float:
+        """The ``N`` of the ``1 in N`` the screen shows after ``tries`` tries (:data:`PET`'s odds piece)."""
+        return math.floor(10 * (self.base - min(self.cap, tries) / self.divide) + 0.5) / 10
 
 
 class EventPetGamblesRecord(Model):

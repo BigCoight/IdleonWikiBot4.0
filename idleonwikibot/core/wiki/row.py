@@ -5,7 +5,7 @@ written from it: a misspelt field is a type error, not a key no module reads. A 
 the Python spelling of its key (``max_bonus`` publishes ``maxBonus``). **A field at its declared
 default is left out** of the row (no items, no history, no note); a field with no default is always
 written, None as null; a field marked `WRITTEN` is written at its default too. An
-:class:`ItemId` is published as the item's name, a :class:`QuestKey` with its NPC's page title, a :class:`Currency` as its item's name or its own, a curve as ``Module:PerLevel``'s shape (a counted one with its counter and offset inside it), a map
+:class:`ItemId` is published as the item's name, a :class:`MonsterId` as the monster's, a :class:`QuestKey` with its NPC's page title, a :class:`Currency` as its item's name or its own, a curve as ``Module:PerLevel``'s shape (a counted one with its counter and offset inside it), a map
 of values each through the writer.
 """
 
@@ -37,7 +37,7 @@ from idleonwikibot.models._core.field_reads import (
     is_map,
 )
 from idleonwikibot.models._core.rule_price import RuleFormula, RulePrice
-from idleonwikibot.models._core.types import ItemId, QuestKey
+from idleonwikibot.models._core.types import ItemId, MonsterId, QuestKey
 
 #: The packages holding row models (``models/``, a Combined's row beside it in ``repos/``, a view's in ``views/``),
 #: as against the facts' records.
@@ -220,6 +220,8 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
         return item_name(value)
     if isinstance(value, QuestKey):
         return _writing.get().quest_key(value)
+    if isinstance(value, MonsterId):
+        return _writing.get().enemy_name(value)
     if isinstance(value, Currency):
         return value.published_as(item_name)
     if is_items(value):

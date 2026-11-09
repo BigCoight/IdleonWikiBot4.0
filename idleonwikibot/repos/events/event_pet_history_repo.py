@@ -3,25 +3,32 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import ClassVar
 
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import generated_files, history
 from idleonwikibot.facts.events.event_pet_gambles import (
     EVENT_PET_GAMBLES,
+    EventPetGamblesRecord,
     PetGamble,
     WishGamble,
 )
+from idleonwikibot.models._core.types import MonsterId
 from idleonwikibot.models.events.event_pet_era import EventPetEra
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.history_runs import runs, stored
+from idleonwikibot.repos._core.history_runs import (
+    Run,
+    Stored,
+    runs,
+    stored,
+    texts_by_build,
+)
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
+
 
 #: The two screens, as the record names them.
-KINDS = ("wish", "pet")
-
-
 class EventPetHistoryRepo(Repository[EventPetEra]):
     """One row per run of builds offering the same gamble, keyed ``<kind> <first build>``.
 
@@ -37,25 +44,28 @@ class EventPetHistoryRepo(Repository[EventPetEra]):
     #: Where the history files are. The project's; a test points it elsewhere.
     history_root: ClassVar[Path | None] = None
 
+    companions: CompanionRepo
+
     def build(self) -> None:
         own = self.version.fact_records().get(EVENT_PET_GAMBLES.name) or {}
         root = self.history_root or generated_files.place(history.folder(EXPORTED_ROOT))
-        builds = stored(self, history.EVENT_PETS, root, own)
-        events = _events(root)
-        for kind in KINDS:
-            screens = [(build, day, (record or {}).get(kind)) for build, day, record in builds]
-            for first, last, day, screen in runs(screens):
-                if screen is None:
-                    continue
-                self.add(f"{kind} {first}", EventPetEra(
-                    kind=kind, first=first, last=last, published=day, event=events.get(first),
-                    wish=WishGamble.from_entry(screen) if kind == "wish" else None,
-                    pet=PetGamble.from_entry(screen) if kind == "pet" else None))
+        builds = stored(self, history.EVENT_PETS, root, own, EventPetGamblesRecord)
+        events = texts_by_build(root, history.EVENT_SHOP, "event")
+        wishes = [Stored(one.build, one.day, one.value.wish if one.value else None) for one in builds]
+        pets = [Stored(one.build, one.day, one.value.pet if one.value else None) for one in builds]
+        boxes = [one.value.box for one in runs(wishes) if one.value is not None]
+        boxes += [one.value.box for one in runs(pets) if one.value is not None]
+        companions = self.companions.as_list
+        for run in runs(wishes):
+            if run.value is not None:
+                self._add("wish", run, events, boxes.count(run.value.box) > 1, wish=run.value)
+        for found in runs(pets):
+            if found.value is not None:
+                companion = MonsterId(companions[found.value.pet].id) if found.value.pet < len(companions) else None
+                self._add("pet", found, events, boxes.count(found.value.box) > 1, pet=found.value, companion=companion)
 
+    def _add(self, kind: str, run: Run[WishGamble] | Run[PetGamble], events: dict[str, str | None], carries: bool,
+             wish: WishGamble | None = None, pet: PetGamble | None = None, companion: MonsterId | None = None) -> None:
+        self.add(f"{kind} {run.first}", EventPetEra.from_record(run, kind=kind, event=events.get(run.first), wish=wish,
+                                                                pet=pet, companion=companion, carries=carries))
 
-def _events(root: Path) -> dict[str, Any]:
-    """The event shop's server key by build, where the build runs one."""
-    return {
-        str(one["build"]): (one.get(history.EVENT_SHOP[1]) or {}).get("event")
-        for one in history.read(root / history.EVENT_SHOP[0])
-    }

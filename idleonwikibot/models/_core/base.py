@@ -280,7 +280,7 @@ class Model(BaseModel):
         return cls.model_validate(values)
 
     @classmethod
-    def from_record(cls, record: BaseModel, **given: object) -> Self:
+    def from_record(cls, record: BaseModel, /, **given: object) -> Self:
         """Build from a code fact's record model (``facts/``), or a part of one, read by field
         name as ``from_attributes`` reads an object: the record's fields this model declares, and
         ``given`` for those the record does not hold (a glyph's font, from the font holding it)."""

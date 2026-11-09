@@ -96,13 +96,6 @@
 "rounding" = 14
 "untyped read" = 6
 
-["subjects"."subjects/account/pets/event_pets.py"]
-"formula" = 3
-"lookup" = 5
-"method" = 3
-"rounding" = 4
-"untyped read" = 2
-
 ["subjects"."subjects/account/tasks/tasks.py"]
 "formula" = 9
 "lambda" = 3

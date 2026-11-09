@@ -2180,9 +2180,6 @@
 ["idleonwikibot/models/events/event_minigame_prize.py"]
 "explicit-any" = 2
 
-["idleonwikibot/models/events/event_pet_era.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/events/event_shop/event_shop_upgrade.py"]
 "explicit-any" = 1
 
@@ -3200,10 +3197,6 @@
 ["idleonwikibot/repos/_core/declared.py"]
 "misc" = 6
 
-["idleonwikibot/repos/_core/history_runs.py"]
-"explicit-any" = 4
-"misc" = 36
-
 ["idleonwikibot/repos/_core/misc/upgrades/base.py"]
 "explicit-any" = 2
 "misc" = 2
@@ -3263,9 +3256,6 @@
 ["idleonwikibot/repos/_core/screen_fill.py"]
 "explicit-any" = 3
 "misc" = 17
-
-["idleonwikibot/repos/account/friends/friend_bonus_history_repo.py"]
-"misc" = 6
 
 ["idleonwikibot/repos/account/gem_shop/gem_shop_item_repo.py"]
 "misc" = 7
@@ -3329,10 +3319,6 @@
 ["idleonwikibot/repos/events/event_minigame_prize_facts.py"]
 "explicit-any" = 1
 "misc" = 12
-
-["idleonwikibot/repos/events/event_pet_history_repo.py"]
-"explicit-any" = 1
-"misc" = 26
 
 ["idleonwikibot/repos/events/event_shop_history_repo.py"]
 "explicit-any" = 4
@@ -3750,10 +3736,6 @@
 ["idleonwikibot/subjects/account/pet_mart.py"]
 "explicit-any" = 13
 "misc" = 30
-
-["idleonwikibot/subjects/account/pets/event_pets.py"]
-"explicit-any" = 3
-"misc" = 15
 
 ["idleonwikibot/subjects/account/tasks/tasks.py"]
 "explicit-any" = 15

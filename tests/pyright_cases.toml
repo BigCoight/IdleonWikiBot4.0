@@ -1629,11 +1629,6 @@
 "reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 1
 
-["idleonwikibot/repos/events/event_pet_history_repo.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownMemberType" = 2
-"reportUnknownVariableType" = 2
-
 ["idleonwikibot/repos/events/event_shop_history_repo.py"]
 "reportUnknownArgumentType" = 2
 "reportUnknownVariableType" = 1

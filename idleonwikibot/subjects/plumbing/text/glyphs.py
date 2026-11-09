@@ -13,7 +13,7 @@ longer draws that way would publish a picture the game does not show.
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import declare as d
-from idleonwikibot.views.plumbing import glyph_rules as rules
+from idleonwikibot.views.plumbing.text import index as rules
 
 
 class Glyphs(d.Subject):
