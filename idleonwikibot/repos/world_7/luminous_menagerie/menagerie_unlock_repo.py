@@ -143,6 +143,22 @@ class MenagerieUnlockRepo(Repository[MenagerieUnlock]):
         }
         return [name for name, held in stats.items() if held]
 
+    def unmultiplied_obol_bonuses(self) -> list[str]:
+        """The bonus slots obols carry, by name, which the Obol MISC multiplier does not reach.
+
+        ``TotalStats`` adds an obol's bonus slots to the extra bonuses (its
+        ``calcEtcBonuses`` branch) as they stand; the multiplier reaches only the sum it
+        returns for one stat.
+        """
+        names: set[str] = set()
+        for one in self.item_rows.as_list:
+            match one:
+                case ObolItem():
+                    names.update(one.bonus_names)
+                case _:
+                    continue
+        return sorted(names)
+
     def omega_chance_formula(self) -> str | None:
         """The chance a mob drops an Omega Arcade Ball, before Drop Rarity, as a formula of the
         balls found ``L``, in the calculator's language: the game's rule. None where the build has none."""
