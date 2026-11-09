@@ -61,10 +61,6 @@
 "hand code" = 84
 "string rows" = 6
 
-["subjects/account/pets/companion.py"]
-"hand code" = 17
-"string rows" = 1
-
 ["subjects/account/pets/event_pets.py"]
 "hand code" = 28
 "string rows" = 1
@@ -160,9 +156,6 @@
 
 ["subjects/npcs/quest.py"]
 "hand code" = 18
-
-["subjects/plumbing/text/glyphs.py"]
-"hand code" = 14
 
 ["subjects/talents/classes/classes.py"]
 "cast" = 1

@@ -96,13 +96,6 @@
 "rounding" = 14
 "untyped read" = 6
 
-["subjects"."subjects/account/pets/companion.py"]
-"lambda" = 1
-"lookup" = 1
-"method" = 6
-"rounding" = 2
-"untyped read" = 3
-
 ["subjects"."subjects/account/pets/event_pets.py"]
 "formula" = 3
 "lookup" = 5
@@ -260,11 +253,6 @@
 "lookup" = 3
 "method" = 3
 "untyped read" = 7
-
-["subjects"."subjects/plumbing/text/glyphs.py"]
-"lookup" = 3
-"method" = 2
-"untyped read" = 1
 
 ["subjects"."subjects/talents/classes/classes.py"]
 "formula" = 2
@@ -1373,9 +1361,6 @@
 "copied fields" = 2
 
 ["hand rebuilds"."repos/plumbing/server/tournament_shop_history_repo.py"]
-"copied fields" = 1
-
-["hand rebuilds"."repos/plumbing/text/font_glyph_repo.py"]
 "copied fields" = 1
 
 ["hand rebuilds"."repos/talents/talent_bonus_rule_facts.py"]

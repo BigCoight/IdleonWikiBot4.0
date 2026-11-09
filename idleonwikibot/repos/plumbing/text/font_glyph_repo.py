@@ -47,19 +47,8 @@ class FontGlyphRepo(Repository[FontGlyph]):
 
     def _add(self, font: FontRecord, glyph: GlyphRecord) -> None:
         try:
-            row = FontGlyph(
-                font=font.font,
-                code_point=glyph.id,
-                character=chr(glyph.id),
-                page=font.page,
-                x=glyph.x,
-                y=glyph.y,
-                width=glyph.width,
-                height=glyph.height,
-                x_offset=glyph.x_offset,
-                y_offset=glyph.y_offset,
-                advance=glyph.advance,
-            )
+            row = FontGlyph.from_record(glyph, font=font.font, code_point=glyph.id, character=chr(glyph.id),
+                                        page=font.page)
         except ValueError as error:
             self.version.problem(f"{FONTS} font {font.font} glyph {glyph.id}: {error}")
             return

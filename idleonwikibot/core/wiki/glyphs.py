@@ -34,6 +34,11 @@ from idleonwikibot.core.wiki.world_maps import Picture
 from idleonwikibot.models.plumbing.text.font_glyph import FontGlyph
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos.plumbing.text.font_glyph_repo import FontGlyphRepo, glyph_key
+from idleonwikibot.views.plumbing.glyph_rules import (
+    DrawnGlyphRepo,
+    DrawnWholeRepo,
+    GlyphScreenRepo,
+)
 
 #: A character the game's own text never writes as a letter: CJK ideographs and
 #: kana, where every glyph font keeps its pictures. A data page holding one that
@@ -158,24 +163,21 @@ def _seen(entry: dict[str, object]) -> str:
     return seen
 
 
-def missing(repo: FontGlyphRepo) -> list[str]:
-    """Every rule naming a glyph the build's fonts do not hold, as a sentence.
+def missing(drawn: DrawnGlyphRepo, wholes: DrawnWholeRepo, screens: GlyphScreenRepo) -> list[str]:
+    """Every rule naming a glyph the build's fonts do not hold, and every glyph font no screen writes in,
+    as a sentence.
 
-    A screen's font that lacks a character listed for it is the one sign a
-    screen's font was misread: the wrong font draws the wrong picture without
-    any error of its own.
+    A screen's font that lacks a character listed for it is the one sign a screen's font was misread:
+    the wrong font draws the wrong picture without any error of its own.
     """
+    used = {one.font for one in screens.as_list}
     out: list[str] = []
-    used = set(rules().screens.values())
-    for one in rules().glyphs:
-        if repo.get(glyph_key(one.font, ord(one.character))) is None:
+    for one in drawn.as_list:
+        if not one.held:
             out.append(f"font {one.font} has no {one.character!r} (U+{ord(one.character):04X})")
         if one.font not in used:
             out.append(f"font {one.font} has a rule for {one.character!r} but no screen writes in it")
-    for whole in rules().wholes:
-        absent = sorted({c for c in whole.text if repo.get(glyph_key(whole.font, ord(c))) is None})
-        if absent:
-            out.append(f"font {whole.font} has none of {''.join(absent)!r}, which {whole.file} draws")
+    out += [f"font {one.font} has none of {one.absent!r}, which {one.file} draws" for one in wholes.as_list if one.absent]
     return out
 
 

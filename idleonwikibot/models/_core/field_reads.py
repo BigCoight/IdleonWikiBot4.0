@@ -107,6 +107,25 @@ class JoinedParts:
         return field_value(self._primary, name)
 
 
+class RecordParts:
+    """A record read with further values, as ``model_validate(from_attributes=True)`` reads it: each of
+    ``given`` by its name, else the record's own field.
+
+    Args:
+        record: The record whose fields a model declares.
+        given: Values for fields the record does not hold, or holds under another name, by name.
+    """
+
+    def __init__(self, record: BaseModel, given: Mapping[str, object]) -> None:
+        self._record = record
+        self._given = given
+
+    def __getattr__(self, name: str) -> object:
+        if name in self._given:
+            return self._given[name]
+        return field_value(self._record, name)
+
+
 class RowParts:
     """A source row read under a published row's field names, as ``model_validate(from_attributes=True)``
     reads it: each of ``names`` the source holds, through ``made`` (a nested row made by its own ``of``).

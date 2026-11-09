@@ -249,7 +249,7 @@ class Subject(_Checks):
         if table.columns:
             return [table.row.of(one, self.source) for one in found] if table.row is not None else [*found]
         shown = table.row if table.row is not None and table.row.shown else None
-        return [table.renamed(published(one, shown, self.source)) for one in found]
+        return [table.renamed(published(one, shown, self.source, table.written)) for one in found]
 
 
 def discover(package: ModuleType) -> list[type[Subject]]:

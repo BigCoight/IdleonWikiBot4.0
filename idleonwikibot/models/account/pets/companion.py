@@ -15,6 +15,7 @@ from idleonwikibot.models._core.types import (
     DisplayText,
     Numeric,
     ShippedName,
+    spaced,
 )
 
 #: What the game writes in the upgrade's price column for a companion it does
@@ -25,6 +26,10 @@ from idleonwikibot.models._core.types import (
 #: coincidence. Read as "no upgrade" rather than as a price of 9,999, which is
 #: what a consumer would otherwise put on a page.
 NO_UPGRADE = 9999
+
+#: What the game writes as a companion's bonus for a row it has not released: the developer's own
+#: sentence, carried by 81 of the 175 rows on 1.25.
+SHELVED = "Not officially in the game and may never be"
 
 
 class Companion(Model, WordsInDesc):
@@ -110,6 +115,9 @@ class Companion(Model, WordsInDesc):
     #: no pulled pool is not pulled at all, and the pool the game is not
     #: running has no odds it computes. A number here would claim otherwise.
     chances: list[float] = []
+    #: Whether the game has released it: false where its bonus is :data:`SHELVED`, a row nobody can obtain
+    #: (set from ``desc`` as the row is read).
+    released: bool = True
 
     #: The companion's shipped name. Companions are monsters, so this comes
     #: from the monster table: `slimeB` is `Glunko The Massive`. Six of them
@@ -157,10 +165,26 @@ class Companion(Model, WordsInDesc):
         if self.upgrade_cost == NO_UPGRADE:
             for name in ("upgrade_cost", "tournament_power_plus", "desc2", "bonus2"):
                 object.__setattr__(self, name, None)
+        object.__setattr__(self, "released", spaced(self.desc) != SHELVED)
         return self
 
     def render(self) -> str:
         return str(self.id)
+
+    @property
+    def shown_name(self) -> str:
+        """Its shipped name, else its internal name."""
+        return str(self.display_name or self.id)
+
+    def derived(self) -> dict[str, object]:
+        """Its name, and its two effects as a reader sees them.
+
+        **The brace is the game's plus**: it writes ``{5% All Skill Efficiency`` where a reader sees
+        ``+5%``, the number already in the string (23 of the 26 rows starting with one agree with
+        ``bonus``), so it is not a slot to fill. No companion string holds ``}``.
+        """
+        return {"name": self.shown_name, "effect": str(self.desc).replace("{", "+"),
+                "effect_upgraded": None if self.desc2 is None else str(self.desc2).replace("{", "+")}
 
     def bonus_face(self, slot: int | None, text: str) -> BonusFace:
         """A companion's bonus, its display mark dropped."""

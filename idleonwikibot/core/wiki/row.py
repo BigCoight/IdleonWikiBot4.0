@@ -11,7 +11,7 @@ of values each through the writer.
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from contextvars import ContextVar
 from typing import ClassVar, Protocol, Self, TypeIs, runtime_checkable
 
@@ -80,9 +80,9 @@ class Row[S: BaseModel = BaseModel](BaseModel):
         """The page's columns the row writes, by their keys."""
         return frozenset(info.alias or to_camel(name) for name, info in cls.model_fields.items())
 
-    def published(self, item_name: Callable[[str], str]) -> dict[str, Json]:
+    def published(self, item_name: Callable[[str], str], written: Collection[str] = ()) -> dict[str, Json]:
         """The row as the data page carries it (:func:`published_model`)."""
-        return published_model(self, item_name)
+        return published_model(self, item_name, written)
 
 
 class Shown[S: BaseModel = BaseModel](Row[S]):
@@ -111,15 +111,15 @@ class Shown[S: BaseModel = BaseModel](Row[S]):
         row._source = one
         return row
 
-    def published(self, item_name: Callable[[str], str]) -> dict[str, Json]:
+    def published(self, item_name: Callable[[str], str], written: Collection[str] = ()) -> dict[str, Json]:
         """The source row as it stands, then the display columns; a column the row declares is its own, so the
         source row's of that name is not carried, even where this row leaves it out at its default. A `Shown`
         row nested in another (a monster's drops) is published so too."""
-        own = published_model(self, item_name)
+        own = published_model(self, item_name, written)
         if self._source is None:
             return own
         owned = self.columns()
-        return {name: value for name, value in published_model(self._source, item_name).items()
+        return {name: value for name, value in published_model(self._source, item_name, written).items()
                 if name not in owned} | own
 
 
@@ -127,7 +127,7 @@ class Shown[S: BaseModel = BaseModel](Row[S]):
 class Published(Protocol):
     """A row model's row as a table publishes it (`Row`)."""
 
-    def published(self, item_name: Callable[[str], str]) -> dict[str, Json]: ...
+    def published(self, item_name: Callable[[str], str], written: Collection[str] = ()) -> dict[str, Json]: ...
 
 
 class ShownOf[R](Protocol):
@@ -138,25 +138,27 @@ class ShownOf[R](Protocol):
     def of(self, one: R, source: Source, /) -> Published: ...
 
 
-def published[R: BaseModel](one: R, shown: ShownOf[R] | None, source: Source) -> dict[str, Json]:
-    """A source row as the page carries it: as it stands, then a `Shown` row's display columns (`Shown.published`)."""
+def published[R: BaseModel](one: R, shown: ShownOf[R] | None, source: Source,
+                            written: Collection[str] = ()) -> dict[str, Json]:
+    """A source row as the page carries it: as it stands, then a `Shown` row's display columns (`Shown.published`);
+    the fields ``written`` names written at their default too."""
     _writing.set(source)
     if shown is None:
-        return published_model(one, source.item_name)
-    return shown.of(one, source).published(source.item_name)
+        return published_model(one, source.item_name, written)
+    return shown.of(one, source).published(source.item_name, written)
 
 
-def published_model(model: BaseModel, item_name: Callable[[str], str]) -> dict[str, Json]:
+def published_model(model: BaseModel, item_name: Callable[[str], str], written: Collection[str] = ()) -> dict[str, Json]:
     """A model as the data page carries it: its fields by their keys, in field order, each through
-    the writer, those at their declared default or excluded (``Field(exclude=True)``) left out, then its
-    derived values."""
+    the writer, those at their declared default or excluded (``Field(exclude=True)``) left out (but those
+    ``written`` names, a page's module reading the key on every row), then its derived values."""
     out: dict[str, Json] = {}
     for name, info in type(model).model_fields.items():
         if info.exclude:
             continue  # held for the row's derived values (Field(exclude=True)), not a value the page carries
         value = field_value(model, name)
         default: object = info.get_default(call_default_factory=True)
-        if info.is_required() or value != default or info.json_schema_extra == WRITTEN:
+        if info.is_required() or value != default or info.json_schema_extra == WRITTEN or name in written:
             out[info.alias or to_camel(name)] = _published(value, item_name)
     if isinstance(model, Derives):
         # A game value the row works out from its fields (an item's share of a reward) is published as one.

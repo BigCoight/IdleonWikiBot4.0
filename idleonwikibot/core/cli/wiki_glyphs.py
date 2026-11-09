@@ -30,6 +30,11 @@ from idleonwikibot.core.wiki import glyphs, world_maps
 from idleonwikibot.core.wiki.files import ImageIndex
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.text.font_glyph_repo import FontGlyphRepo
+from idleonwikibot.views.plumbing.glyph_rules import (
+    DrawnGlyphRepo,
+    DrawnWholeRepo,
+    GlyphScreenRepo,
+)
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -49,9 +54,10 @@ def run(args: argparse.Namespace) -> int:
         _directory, resolved = sections_for(
             Archive(args.archive_root), args.version, args.sections_root
         )
-        repo = FontGlyphRepo(Version(resolved.label, args.sections_root))
-        repo.build()
-        wrong = glyphs.missing(repo)
+        version = Version(resolved.label, args.sections_root)
+        repo = FontGlyphRepo.load(version)
+        wrong = glyphs.missing(DrawnGlyphRepo.load(version), DrawnWholeRepo.load(version),
+                                    GlyphScreenRepo.load(version))
         if wrong:
             return fail("glyphs.toml does not match this build's fonts:\n  " + "\n  ".join(wrong))
         images = ImageIndex(generated_files.place(args.exported_root / resolved.label / "images"))

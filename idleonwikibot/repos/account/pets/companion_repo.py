@@ -57,19 +57,10 @@ class CompanionRepo(Repository[Companion]):
                 self._by_key.pop(str(row.id))
             pool = self.pools.of(index)
             sold = self.bundles.get(str(index))
-            self.add(
-                str(row.id),
-                row.model_copy(
-                    update={
-                        "order": index,
-                        "chances": self._chances(pool, index),
-                        "pool": pool.order if pool else None,
-                        "group": pool.name if pool else "",
-                        "band": pool.band_of(index) if pool else None,
-                        "bundle": sold.bundle if sold else "",
-                    }
-                ),
-            )
+            self.add(str(row.id), Companion.from_record(
+                row, order=index, chances=self._chances(pool, index), pool=pool.order if pool else None,
+                group=pool.name if pool else "", band=pool.band_of(index) if pool else None,
+                bundle=sold.bundle if sold else ""))
 
     def _chances(self, pool: CompanionPool | None, member: int) -> list[float]:
         """This companion's pull chance per food tier, as a percentage.

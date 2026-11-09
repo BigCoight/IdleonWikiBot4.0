@@ -3754,10 +3754,6 @@
 "explicit-any" = 13
 "misc" = 30
 
-["idleonwikibot/subjects/account/pets/companion.py"]
-"explicit-any" = 5
-"misc" = 20
-
 ["idleonwikibot/subjects/account/pets/event_pets.py"]
 "explicit-any" = 3
 "misc" = 15
@@ -3841,10 +3837,6 @@
 ["idleonwikibot/subjects/npcs/npc_dialogue.py"]
 "explicit-any" = 4
 "misc" = 18
-
-["idleonwikibot/subjects/plumbing/text/glyphs.py"]
-"explicit-any" = 4
-"misc" = 17
 
 ["idleonwikibot/subjects/talents/classes/classes.py"]
 "explicit-any" = 8

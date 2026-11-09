@@ -13,12 +13,17 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki import glyphs
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.plumbing.text.font_glyph import FontGlyph
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.plumbing.text.font_glyph_repo import FontGlyphRepo
-from idleonwikibot.subjects.plumbing.text.glyphs import _payload
+from idleonwikibot.subjects.plumbing.text.glyphs import Glyphs
+from idleonwikibot.views.plumbing.glyph_rules import (
+    DrawnGlyphRepo,
+    DrawnWholeRepo,
+    GlyphScreenRepo,
+)
 
 
 def test_every_rule_is_text_or_a_file_with_alt_text() -> None:
@@ -78,25 +83,28 @@ def _fonts(tmp_path: Path, held: list[int]) -> Source:
     return Source.for_version(Version("1.22", tmp_path))
 
 
+def _page(source: Source) -> dict[str, dict[str, Json]]:
+    """The page's maps by key."""
+    return {key: value for key, value in Glyphs(source, "1.22").payload().items() if isinstance(value, dict)}
+
+
 def test_the_page_draws_an_icon_by_file_and_a_letter_by_text(tmp_path: Path) -> None:
-    page = _payload(_fonts(tmp_path, [ord("识"), ord("潤")]), "1.22")
+    page = _page(_fonts(tmp_path, [ord("识"), ord("潤")]))
     assert page["screens"]["Sushi Station"] == 109
-    assert page["fonts"]["109"]["识"] == {"file": "Sushi Fuel Text Icon.png", "alt": "Fuel"}
-    assert page["fonts"]["109"]["潤"] == {"text": "&"}
+    assert page["fonts"] == {"109": {"识": {"file": "Sushi Fuel Text Icon.png", "alt": "Fuel"}, "潤": {"text": "&"}}}
 
 
 def test_a_rule_whose_glyph_the_build_lacks_is_left_off_the_page(tmp_path: Path) -> None:
     # A file cut from an earlier build, drawn for a character this build no
     # longer draws that way, would publish a picture the game does not show.
-    page = _payload(_fonts(tmp_path, [ord("潤")]), "1.22")
-    assert "识" not in page["fonts"]["109"]
+    page = _page(_fonts(tmp_path, [ord("潤")]))
+    assert page["fonts"] == {"109": {"潤": {"text": "&"}}}
 
 
 def test_holds_every_glyph_a_rule_names(newest: Callable[[], Version]) -> None:
     # The rules are today's, so the build that must hold every glyph they name is the newest.
-    repo = FontGlyphRepo(newest())
-    repo.build()
-    assert glyphs.missing(repo) == []
+    version = newest()
+    assert glyphs.missing(DrawnGlyphRepo.load(version), DrawnWholeRepo.load(version), GlyphScreenRepo.load(version)) == []
 
 
 def test_an_icon_is_trimmed_to_what_it_draws_and_enlarged_by_whole_pixels() -> None:

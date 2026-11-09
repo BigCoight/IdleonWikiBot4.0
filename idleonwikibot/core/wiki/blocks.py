@@ -72,9 +72,13 @@ class Keyed[R: Model = Model]:
 
     Args:
         rows: The repository or View whose rows it holds.
-        key: The row field each is keyed by; the row holds it no more. None for a repository of
+        key: The row field each is keyed by; the row holds it no more. Several fields key maps within
+            maps, the first outermost (a glyph by font, then character). None for a repository of
             one row, published as that row's fields (the two pictures a vial is drawn between).
         group: Rows gathered in lists by ``key`` rather than one row per key (a drop table's drops).
+        value: The one field each key holds, published as the key's value rather than a row
+            (a screen's font by the screen's name).
+        where: Only the rows whose field of this name holds.
         under: The page's key for the map, where it is not the attribute's name (one a `Subject` holds: ``tables``).
         row: A row model adding a display column (`Shown`).
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
@@ -95,8 +99,10 @@ class Keyed[R: Model = Model]:
 
     rows: type[Repository[R]]
     _: KW_ONLY
-    key: str | None
+    key: str | tuple[str, ...] | None
     group: bool = False
+    value: str | None = None
+    where: str | None = None
     under: str | None = None
     row: ShownOf[R] | None = None
     order: str | tuple[str, ...] | None = None
@@ -105,9 +111,11 @@ class Keyed[R: Model = Model]:
     def published(self, source: Source) -> dict[str, Json]:
         dropped = {to_camel(one) for one in self.hidden}
         rows = [{name: value for name, value in page_row(one, self.row, source).items() if name not in dropped}
-                for one in rows_from(source, self.rows, order=self.order)]
+                for one in rows_from(source, self.rows, self.where, self.order)]
+        if isinstance(self.key, tuple):
+            return _nested(rows, self.key, self.value)
         if self.key is not None:
-            return _grouped(rows, self.key) if self.group else _keyed(rows, self.key)
+            return _grouped(rows, self.key) if self.group else _keyed(rows, self.key, self.value)
         if len(rows) != 1:
             raise ValueError(f"{self.rows}: a keyless block publishes one row, not {len(rows)}")
         return rows[0]
@@ -217,9 +225,26 @@ def _grouped(rows: list[dict[str, Json]], by: str) -> dict[str, Json]:
     return grouped
 
 
-def _keyed(rows: list[dict[str, Json]], key: str) -> dict[str, Json]:
+def _keyed(rows: list[dict[str, Json]], key: str, value: str | None = None) -> dict[str, Json]:
+    """The rows by their field ``key``, which leaves each row; each key holding the field ``value`` alone
+    where one is named."""
     field = to_camel(key)
-    return {str(one.pop(field)): one for one in rows}
+    return {str(one.pop(field)): one if value is None else one[to_camel(value)] for one in rows}
+
+
+def _nested(rows: list[dict[str, Json]], keys: tuple[str, ...], value: str | None) -> dict[str, Json]:
+    """The rows in maps within maps, by each of ``keys`` in turn (the first outermost), in first-seen order."""
+    *outer, last = (to_camel(one) for one in keys)
+    nested: dict[str, Json] = {}
+    for one in rows:
+        at = nested
+        for field in outer:
+            inner = at.setdefault(str(one.pop(field)), {})
+            if not isinstance(inner, dict):
+                raise TypeError(f"{field}: a value, not a map, at {keys}")
+            at = inner
+        at[str(one.pop(last))] = one if value is None else one[to_camel(value)]
+    return nested
 
 
 def _only(rows: list[dict[str, Json]], source: Rows) -> dict[str, Json]:
