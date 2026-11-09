@@ -45,3 +45,7 @@ NOT: fact readers (W111); `core/` reorganisation (W106); wiki writes without a g
 OPEN QUESTIONS: none on the shape. Ask only what the code cannot answer, on real rows; a new design question goes on a list for the pilots' sign-off.
 
 DONE WHEN: the pilots are signed off and every subject meets the "done" test; every list has fallen by what was rebuilt; `.claude/logs/W115.md` written; the ready message sent in the form `standards/merge_review.md` gives (once after the pilots, again after the rollout).
+
+## Taken over from issue #13
+
+- **Arcade Bonus Rotation max columns.** Beside today's max (Omega with the Spirit Reindeer): base max without and with the Reindeer, max with Cosmic without and with it, and Omega without it. Each from `ArcadeBonus` run at its level (the last gold ball level, 101, 102) with `Companions` off and on, never typed. Tick the #13 box when live. See `context/decisions/essence_icons_and_issue_13_items.md`.
