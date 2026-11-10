@@ -19,8 +19,7 @@ read from the arithmetic around the term, never from its text:
   100 + …``, and never reads it): not part of the stat. Reported only where it
   is the term's sole place.
 
-A factor on the right of a ``/`` divides the stat instead (``divides``): Gaming
-Speed's bonuses shorten the growth time. Rounding (``floor``, ``round``,
+A factor on the right of a ``/`` divides the stat (``divides``): Gaming Speed's bonuses shorten the growth time. Rounding (``floor``, ``round``,
 ``ceil``), parentheses, ``asNumber``, the branches of a choice, the ``.h`` step
 of a map read (``DNSM.h.AlchBubbles.h.W6``) and the last value of a comma
 sequence are looked through. A term held in a local first
@@ -185,9 +184,9 @@ def _is_one(node: Node, source: bytes) -> bool:
 
 
 class _Walk:
-    """One rule's code, its reads indexed, and the place of each read worked once."""
+    """One rule's code, its reads indexed, the place of each read worked once; ``totals``: see field_stacking."""
 
-    def __init__(self, source: bytes, root: Node) -> None:
+    def __init__(self, source: bytes, root: Node, totals: bool = False) -> None:
         self.source = source
         tables = _aliases(root, source)
         self.names = _Names(tables, _field_locals(root, source, tables),
@@ -196,6 +195,7 @@ class _Walk:
         self.writes = _write_index(root, source, self.names)
         self._places: dict[tuple[int, int], set[Stacking]] = {}
         self.valued = _returns_a_value(root)
+        self.totals = totals
 
     def place(self, node: Node) -> set[Stacking]:
         key = (node.start_byte, node.end_byte)
@@ -256,7 +256,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 hundredths = hundredths or text_of(right, source).strip("()") == "100"
                 child = _up(parent, source)
                 continue
-            if op == "*" and (_number(other) or rescaled_field(_up(parent, source), source, names, walk.reads)):
+            if op == "*" and (_number(other) or walk.totals and rescaled_field(_up(parent, source), source, names, walk.reads)):
                 child = _up(parent, source)
                 continue
             if op in ("*", "/"):
@@ -423,13 +423,13 @@ def term_stacking(code: str) -> dict[Term, set[Stacking]]:
 
 
 def field_stacking(code: str, field: str) -> set[Stacking]:
-    """How the rule reads the ``DNSM`` field ``field`` into its value, every
-    place: for a total the game builds before the rule runs (``TotalStatsDN``,
-    which the equipment loop sums), where the rule resets it and so reads it
-    back as no term."""
+    """How the rule reads the ``DNSM`` field ``field`` into its value, every place: for a
+    total the game builds before the rule runs (``TotalStatsDN``, which the equipment loop
+    sums), reset by the rule and so read back as no term. A scaling the rule writes back
+    into the total is looked through: the rows it sums stay added."""
     source = code.encode()
     root = parse(source).root_node
-    walk = _Walk(source, root)
+    walk = _Walk(source, root, totals=True)
     found: set[Stacking] = set()
     for node in walk_tree(root):
         hit = _table_field(node, source, walk.names.tables)

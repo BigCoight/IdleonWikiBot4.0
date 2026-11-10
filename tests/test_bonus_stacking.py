@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.core.bonuses.stacking import term_stacking
+from idleonwikibot.core.bonuses.stacking import field_stacking, term_stacking
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
@@ -170,14 +170,12 @@ def test_a_term_that_picks_an_entry_is_a_gate() -> None:
 
 def test_a_total_scaled_and_written_back_keeps_its_carriers_added() -> None:
     # TotalStats scales the worn total (`i = DN * (1 + x / 100); t.h.DN = i`)
-    # before the stat adds it: what was summed into it is still added, and the
-    # scaling is a percent of its own.
-    code = (f"t={DNSM};i=c.asNumber({DNSM}.h.DN)+{A};t.h.DN=i;"
-            f"t={DNSM};i=c.asNumber({DNSM}.h.DN)*(1+{B}/100);t.h.DN=i;"
-            f"return 2+c.asNumber({DNSM}.h.DN)")
-    found = _named(code)
-    assert found["Bonus('A', 0, 0)"] == {"added"}
-    assert found["Bonus('B', 0, 0)"] == {"percent"}
+    # before the stat adds it: the rows summed into the total are still added,
+    # and the scaling is a percent of its own.
+    code = (f"function _(){{t={DNSM};i=c.asNumber({DNSM}.h.DN)*(1+{B}/100);t.h.DN=i;"
+            f"return 2+c.asNumber({DNSM}.h.DN)}}")
+    assert {one.kind for one in field_stacking(code, "DN")} == {"added"}
+    assert _named(code[len("function _(){"):-1])["Bonus('B', 0, 0)"] == {"percent"}
 
 
 def test_a_local_set_on_every_arm_after_an_earlier_binding_holds_the_arms_field() -> None:
