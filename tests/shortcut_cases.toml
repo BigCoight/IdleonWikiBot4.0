@@ -37,14 +37,6 @@
 "rounding" = 2
 "untyped read" = 7
 
-["subjects"."subjects/account/gem_shop/limited_specials.py"]
-"formula" = 9
-"lambda" = 1
-"lookup" = 8
-"method" = 8
-"rounding" = 2
-"untyped read" = 2
-
 ["subjects"."subjects/account/guild_bonuses/guilds.py"]
 "formula" = 1
 "lookup" = 10

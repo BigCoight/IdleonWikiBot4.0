@@ -1,0 +1,147 @@
+# NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game.
+#
+# What the wiki draws beside the gem shop's Limited Specials lineups (`Module:LimitedSpecials/data.json`).
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
+#
+#   [[banner]]   the wiki's banner picture of a period: `period` its first build's label, `file` the file.
+#   [[note]]     wikitext written after an offer's name: `period`, the offer's `slot`, and the `note`.
+#   [[picture]]  the wiki's picture for an offer, by the offer's `name` as the page writes it, where it is
+#                not the item's own or the offer's name: `file` without `.png`.
+#
+# EVIDENCE: each entry is what the page drew on 2026-10-21, moved here from the subject.
+
+[[banner]]
+period = "1.24"
+file = "Gem Shop Limited Special 2026-10-21.png"
+
+[[banner]]
+period = "1.23"
+file = "Gem Shop Limited Special 2026-10-16.png"
+
+[[banner]]
+period = "1.22"
+file = "Gem Shop Limited Special 2026-09-18.png"
+
+[[banner]]
+period = "1.20"
+file = "Gem Shop Limited Special 2026-08-25.png"
+
+[[banner]]
+period = "1.19"
+file = "Gem Shop Limited Special 2026-06-21.png"
+
+[[banner]]
+period = "1.18"
+file = "Gem Shop Limited Special 2026-06-15.png"
+
+[[banner]]
+period = "1.14"
+file = "Gem Shop Limited Special 2026-04-24.png"
+
+[[banner]]
+period = "1.10"
+file = "Gem Shop Limited Special 2026-03-29.png"
+
+[[banner]]
+period = "1.09"
+file = "Gem Shop Limited Special 2026-03-17.png"
+
+[[banner]]
+period = "1.06"
+file = "Gem Shop Limited Special 2026-02-26.png"
+
+[[banner]]
+period = "1.05"
+file = "Gem Shop Limited Special 2026-02-20.png"
+
+[[banner]]
+period = "1.03"
+file = "Gem Shop Limited Special 2025-11-29.png"
+
+[[banner]]
+period = "1.02"
+file = "Gem Shop Limited Special 2025-11-23.png"
+
+[[banner]]
+period = "1.00"
+file = "Gem Shop Limited Special 2025-11-06.png"
+
+[[note]]
+period = "1.19"
+slot = 4
+note = "{{Tooltip|This item is actually Diamond Horns despite the in-game shop name display|*}}"
+
+[[note]]
+period = "1.06"
+slot = 1
+note = "{{Tooltip|Incorrectly named|*}}"
+
+[[note]]
+period = "1.02"
+slot = 7
+note = "{{Tooltip|This item is actually Diamond Horns despite the in-game shop name display|*}}"
+
+[[picture]]
+name = "Legion Commander Hat"
+file = "Legion Commander Hat"
+
+[[picture]]
+name = "World 6 Kills Ring"
+file = "World 6 Kills Ring"
+
+[[picture]]
+name = "Exalted Stamps"
+file = "Exalted Stamp"
+
+[[picture]]
+name = "Random Hyper Obol"
+file = "Hyper Obol Stack"
+
+[[picture]]
+name = "Pardoned Turkey Hat"
+file = "Pardoned Turkey Hat"
+
+[[picture]]
+name = "Siege Captain Hat"
+file = "Siege Captain Hat"
+
+[[picture]]
+name = "Elemental Sorcerer Hat"
+file = "Elemental Sorcerer Hat"
+
+[[picture]]
+name = "Deathbringer Hood"
+file = "Deathbringer Hood"
+
+[[picture]]
+name = "Insta Onyx Statue"
+file = "Insta Onyx Statue"
+
+[[picture]]
+name = "Helpful Pocketwatch"
+file = "Helpful Pocketwatch"
+
+[[picture]]
+name = "Cosmic Balls"
+file = "Cosmic Ball"
+
+[[picture]]
+name = "Equinox Pingy"
+file = "Equinox Penguins"
+
+[[picture]]
+name = "Arcade Ballz"
+file = "Arcade Ball"
+
+[[picture]]
+name = "Island Bottles"
+file = "Message Bottle"
+
+[[picture]]
+name = "Discount Balls"
+file = "Med Arcade Balls"
+
+[[picture]]
+name = "Dungeon Dice"
+file = "Dungeon Loot Dice"

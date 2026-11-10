@@ -1,4 +1,4 @@
-"""English the bot writes into pages: lists of names.
+"""English the bot writes into pages: lists of names, days, spans and a shop's names.
 
 Game text goes through :func:`idleonwikibot.models._core.types.spaced`; this is for the
 bot's own sentences.
@@ -6,6 +6,7 @@ bot's own sentences.
 
 from __future__ import annotations
 
+import string
 from collections.abc import Iterable
 
 
@@ -32,3 +33,28 @@ def counted(count: int, word: str | None) -> str | None:
     if word is None:
         return None
     return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+
+
+def long_day(iso: str) -> str:
+    """``2026-09-18`` as ``September 18, 2026``."""
+    year, month, date = iso.split("-")
+    return f"{MONTHS[int(month) - 1]} {int(date)}, {year}"
+
+
+def dated(iso: str | None, build: str) -> str:
+    """A day as :func:`long_day` writes it, or the build (``Version 1.02``) where it is not known."""
+    return long_day(iso) if iso else f"Version {build}"
+
+
+def span(start: str, end: str) -> str:
+    """From ``start`` to ``end``, with an en dash: ``March 17, 2026 &ndash; Current``."""
+    return f"{start} &ndash; {end}"
+
+
+def shop_name(name: str) -> str:
+    """A shop's name for a purchase as the wiki writes it: the game's words, each capitalised once."""
+    return string.capwords(name.lower())

@@ -15,6 +15,15 @@ EMPTY_SLOT = "NAME_OF_ITEM"
 #: and on two that carry a name and a price but nothing to hand over.
 NO_ITEM = "Blank"
 
+#: Id prefixes the shop gives its own services (gem bundles, daily resets): they resolve in the item
+#: data to a placeholder name shared across the block, not to an item.
+SERVICE_IDS = ("GemP", "GemQ", "Pdaily")
+
+
+def is_service(item: str) -> bool:
+    """Whether the shop's id is one of its own services, or names no item (``Blank``)."""
+    return item.startswith(SERVICE_IDS) or item == NO_ITEM
+
 
 class GemShopItem(Model, WordsInDescription):
     """A purchasable, and which section of the shop sells it.

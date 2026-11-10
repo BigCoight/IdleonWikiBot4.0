@@ -1922,10 +1922,6 @@
 "reportUnknownArgumentType" = 1
 "reportUnknownLambdaType" = 1
 
-["idleonwikibot/subjects/account/gem_shop/limited_specials.py"]
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
-
 ["idleonwikibot/subjects/account/guild_bonuses/guilds.py"]
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1

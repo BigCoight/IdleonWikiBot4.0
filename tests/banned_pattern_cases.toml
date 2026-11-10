@@ -772,7 +772,6 @@
 "subjects/_core/uses.py" = 5
 "subjects/account/character_slots/mechanics.py" = 8
 "subjects/account/gem_shop/gemshop.py" = 6
-"subjects/account/gem_shop/limited_specials.py" = 6
 "subjects/account/guild_bonuses/guilds.py" = 11
 "subjects/account/minigames/minigames.py" = 7
 "subjects/account/pack_mule/pack_mule.py" = 7

@@ -16,6 +16,7 @@ from idleonwikibot.core.wiki.readouts import says
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.words import name_key
+from idleonwikibot.models.account.gem_shop.gem_shop_item import SERVICE_IDS
 from idleonwikibot.overrides.constants.account.gem_shop import UNLIMITED
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
@@ -25,7 +26,6 @@ from idleonwikibot.subjects.card_pack import pack_summary
 #: Item id prefixes the gem shop uses for its own services rather than for
 #: things the game holds elsewhere. They resolve in the item data and the name
 #: they resolve to is a placeholder shared across the block.
-PLACEHOLDER_IDS = ("GemP", "GemQ", "Pdaily")
 
 
 #: What the gem shop writes where a purchase has no limit. Not a count: the
@@ -140,7 +140,7 @@ def _item_named(named: dict[str, str], item: str) -> str:
     the purchase's own. The renderer hands back the id where nothing names a
     row, so that is what "no name" looks like here.
     """
-    if item.startswith(PLACEHOLDER_IDS):
+    if item.startswith(SERVICE_IDS):
         return ""
     name = named.get(item, "")
     return "" if name in ("", item) else name

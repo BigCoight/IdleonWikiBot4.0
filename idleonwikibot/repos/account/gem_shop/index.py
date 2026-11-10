@@ -6,6 +6,9 @@ from idleonwikibot.models.account.gem_shop.gem_shop_evolving_bundle import (
     GemShopEvolvingBundle as GemShopEvolvingBundle,
 )
 from idleonwikibot.models.account.gem_shop.gem_shop_item import GemShopItem as GemShopItem
+from idleonwikibot.models.account.gem_shop.limited_specials_listing import (
+    LimitedSpecialsListing as LimitedSpecialsListing,
+)
 from idleonwikibot.models.account.gem_shop.limited_specials_period import (
     LimitedSpecialsPeriod as LimitedSpecialsPeriod,
 )
@@ -17,4 +20,7 @@ from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import (
 )
 from idleonwikibot.repos.account.gem_shop.limited_specials_history_repo import (
     LimitedSpecialsHistoryRepo as LimitedSpecialsHistoryRepo,
+)
+from idleonwikibot.repos.account.gem_shop.limited_specials_listing_repo import (
+    LimitedSpecialsListingRepo as LimitedSpecialsListingRepo,
 )

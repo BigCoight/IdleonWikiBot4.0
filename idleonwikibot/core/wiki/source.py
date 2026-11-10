@@ -101,6 +101,11 @@ class Source:
         """The name a reader knows an item by. A card's id works here too."""
         return self.named(NameSource.ITEM, internal)
 
+    def item_named(self, internal: str | None) -> str | None:
+        """:meth:`item_name`, or None where there is no item or the item data gives it no name of its own."""
+        name = self.item_name(internal) if internal else ""
+        return name if name not in ("", internal) else None
+
     def item_name_holders(self, name: str) -> int:
         """How many items the wiki titles ``name`` (`item_name`)."""
         if self._item_names is None:

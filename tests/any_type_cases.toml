@@ -3706,11 +3706,6 @@
 "explicit-any" = 5
 "misc" = 21
 
-["idleonwikibot/subjects/account/gem_shop/limited_specials.py"]
-"attr-defined" = 1
-"explicit-any" = 5
-"misc" = 61
-
 ["idleonwikibot/subjects/account/guild_bonuses/guilds.py"]
 "explicit-any" = 10
 "misc" = 53
