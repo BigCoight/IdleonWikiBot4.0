@@ -55,11 +55,6 @@
 "hand code" = 45
 "string rows" = 5
 
-["subjects/account/tournament/leaderboards.py"]
-"cast" = 1
-"hand code" = 43
-"string rows" = 4
-
 ["subjects/account/upgrade_vault.py"]
 "cast" = 10
 "hand code" = 101

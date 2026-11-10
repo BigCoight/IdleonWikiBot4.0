@@ -42,6 +42,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `chance_text` (`core.wiki.numbers`): A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
 - `name_key` (`core.wiki.words`): A name in a form a Cargo query can carry: its apostrophes removed, not escaped
+- class `Scored` (`core.wiki.words`): A player's place: their name and score
+- `with_score` (`core.wiki.words`): ``Bo (1,234)``: a player and their score, whole and with commas; blank where nobody held the place
 - `with_commas` (`core.wiki.words`): ``5, 6, 7``: each value written out, between commas; None for none
 - `counted` (`core.wiki.words`): ``1 tool``, ``2 tools``: so many of a word; None for a thing that stands alone (no word)
 - `long_day` (`core.wiki.words`): ``2026-09-18`` as ``September 18, 2026``

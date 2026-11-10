@@ -102,22 +102,26 @@ def test_a_raid_is_listed_under_each_season_that_held_its_newest_loot_and_roster
 
 
 def test_the_leaderboards_count_each_player_s_days_and_places() -> None:
+    from idleonwikibot.core.wiki.words import with_score
+    from idleonwikibot.models.account.tournament.leaderboard_board import LeaderboardBoard
     from idleonwikibot.models.plumbing.server.leaderboard_history import (
         LeaderboardHistory,
     )
-    from idleonwikibot.subjects.account.tournament.leaderboards import Leaderboards
+    from idleonwikibot.repos.account.tournament.leaderboard_board_repo import (
+        days,
+        players,
+    )
 
     def place(day: int, number: int, name: str, score: float) -> LeaderboardHistory:
         return LeaderboardHistory(board="T0", kind="tournament", index=0, day=day, place=number, name=name,
                                   score=score, taken="2026-10-14T06:00:00Z")
 
-    board = Leaderboards.__new__(Leaderboards)
-    board.__dict__["_rows"] = [place(1, 1, "Ann", 10), place(1, 2, "Bo", 9), place(2, 1, "Bo", 12), place(2, 2, "Ann", 11)]
-    board.__dict__["_names"] = {"T0": "Bronze"}
-    players = {row["name"]: row for row in board.player_rows()}
-    assert (players["Ann"]["placed"], players["Ann"]["best"], players["Ann"]["firsts"], players["Ann"]["top_score"]) == (2, 1, 1, 11)
-    assert players["Bo"]["firsts"] == 1
-    assert [row["first"] for row in board.history_rows()] == ["Bo (12)", "Ann (10)"]
+    rows = [place(1, 1, "Ann", 10), place(1, 2, "Bo", 9), place(2, 1, "Bo", 12), place(2, 2, "Ann", 11)]
+    board = LeaderboardBoard(board="T0", board_name="Bronze")
+    found = {one.name: one for one in players(rows, board)}
+    assert (found["Ann"].placed, found["Ann"].best, found["Ann"].firsts, found["Ann"].top_score) == (2, 1, 1, 11)
+    assert found["Bo"].firsts == 1
+    assert [with_score(one.first) for one in days(rows, board)] == ["Bo (12)", "Ann (10)"]
 
 
 def test_a_duel_is_won_by_power_over_combined_power() -> None:

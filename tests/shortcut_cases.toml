@@ -91,12 +91,6 @@
 "rounding" = 5
 "untyped read" = 8
 
-["subjects"."subjects/account/tournament/leaderboards.py"]
-"formula" = 9
-"lambda" = 2
-"lookup" = 8
-"method" = 11
-
 ["subjects"."subjects/account/upgrade_vault.py"]
 "formula" = 4
 "game code" = 3

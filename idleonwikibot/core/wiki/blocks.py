@@ -140,6 +140,7 @@ class Values[R: Model = Model]:
             or, where several blocks name it, each sits at its path in them. A table the subject declares
             keeps its rows.
         names: A field's key on the page, where it is not the field's name camel-cased.
+        hidden: Fields of the rows the block leaves out (a source field a `Shown` row only reads).
 
     Reads:
         A repository or a `Sampled` range, and where the block sits under ``values``.
@@ -165,11 +166,15 @@ class Values[R: Model = Model]:
     one: bool = False
     table: str | None = None
     names: Mapping[str, str] = dataclasses.field(default_factory=dict[str, str])
+    hidden: Sequence[str] = ()
 
     def published(self, source: Source) -> Json:
         rows = ([page_row(one, None, source) for one in rows_from(source, self.rows, self.where, self.order)]
                 if isinstance(self.rows, Sampled)  # a sampled range's steps carry no display columns
                 else [page_row(one, self.row, source) for one in rows_from(source, self.rows, self.where, self.order)])
+        if self.hidden:
+            left = {to_camel(name) for name in self.hidden}
+            rows = [{name: value for name, value in one.items() if name not in left} for one in rows]
         if self.names:
             keys = {to_camel(name): key for name, key in self.names.items()}
             rows = [{keys.get(name, name): value for name, value in one.items()} for one in rows]

@@ -3728,10 +3728,6 @@
 "explicit-any" = 8
 "misc" = 21
 
-["idleonwikibot/subjects/account/tournament/leaderboards.py"]
-"explicit-any" = 13
-"misc" = 31
-
 ["idleonwikibot/subjects/account/upgrade_vault.py"]
 "explicit-any" = 9
 "misc" = 70
@@ -4979,7 +4975,7 @@
 
 ["tests/test_tournament_raids.py"]
 "explicit-any" = 2
-"misc" = 26
+"misc" = 7
 
 ["tests/test_transposed_sections.py"]
 "explicit-any" = 7

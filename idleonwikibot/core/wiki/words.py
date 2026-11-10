@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import string
 from collections.abc import Iterable
+from typing import Protocol
 
 
 def listed(names: Iterable[str]) -> str:
@@ -26,6 +27,23 @@ def name_key(name: str) -> str:
     never has to do it on the wiki, where the value may arrive HTML-escaped.
     """
     return name.replace("'", "")
+
+
+class Scored(Protocol):
+    """A player's place: their name and score."""
+
+    @property
+    def name(self) -> str: ...
+
+    @property
+    def score(self) -> float: ...
+
+
+def with_score(place: Scored | None) -> str:
+    """``Bo (1,234)``: a player and their score, whole and with commas; blank where nobody held the place."""
+    if place is None:
+        return ""
+    return f"{place.name} ({place.score:,.0f})"
 
 
 def with_commas(values: Iterable[object]) -> str | None:
