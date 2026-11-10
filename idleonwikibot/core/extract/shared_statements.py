@@ -10,7 +10,9 @@ its key and which set a ``DNSM`` value the branch reads (or a statement it
 takes reads, in turn). A guard the key fails keeps its statement out; a guard
 the key does not settle (``-1 == Dungon()``) is looked through, and the
 statement is kept as it runs where the test holds: a stat's terms are what it
-reads when they apply.
+reads when they apply. Under such a guard only a write that reads its value
+back is taken; one that sets it afresh (``DungeonStats`` made where missing)
+would cut off what came before it.
 
 A keyed choice outside the branches is a guard like any other: ``TotalStats``
 scales the worn total, ``"STR" == e ? (... TotalStatsDN * (1 + Talent(96) ...))
@@ -186,11 +188,25 @@ def shared_for(shared: list[Shared], key: str, start: int, reads: list[Node], pa
     reachable = [one for one in shared if one.node.end_byte <= start and all(
         settled_by(test, key, param, source) in (holds, None) for test, holds in one.guards)]
 
+    unsettled = [any(settled_by(test, key, param, source) is None for test, _ in one.guards) for one in reachable]
+
     def nearest(before: int, name: str, local: bool) -> int | None:
         for other in range(before - 1, -1, -1):
-            if name in (reachable[other].locals_written if local else reachable[other].writes):
+            written = reachable[other].locals_written if local else reachable[other].writes
+            if name in written and (local or not unsettled[other] or accumulates(other, name)):
                 return other
         return None
+
+    def accumulates(at: int, name: str) -> bool:
+        """Whether the write at ``at`` reads ``name`` back, itself or through a local it stores."""
+        one = reachable[at]
+        if name in one.reads:
+            return True
+        for local in one.names - one.locals_written:
+            found = nearest(at, local, local=True)
+            if found is not None and name in reachable[found].reads:
+                return True
+        return False
 
     queue = [found for name in _names(reads, source)[1]
              if (found := nearest(len(reachable), name, local=False)) is not None]
