@@ -1133,9 +1133,6 @@
 ["raw sections"."repos/_core/repository_sections.py"]
 "raw section" = 1
 
-["repository text"."repos/account/gem_shop/limited_specials_history_repo.py"]
-"text by hand" = 1
-
 ["repository text"."repos/account/tome/tome_line_repo.py"]
 "text by hand" = 2
 
@@ -1275,9 +1272,6 @@
 "unit scaling" = 1
 
 ["hand rebuilds"."repos/account/achievements/achievement_task_facts.py"]
-"copied fields" = 1
-
-["hand rebuilds"."repos/account/gem_shop/limited_specials_history_repo.py"]
 "copied fields" = 1
 
 ["hand rebuilds"."repos/account/guild_bonuses/guild_bonus_screen_repo.py"]

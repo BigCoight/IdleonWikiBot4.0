@@ -376,7 +376,6 @@
 "repos/_core/code_rules.py" = 1
 "repos/_core/history_runs.py" = 1
 "repos/_core/screen_fill.py" = 1
-"repos/account/gem_shop/limited_specials_history_repo.py" = 1
 "repos/account/minigames/arcane_crystal_step_facts.py" = 2
 "repos/enemies/drop_count_facts.py" = 1
 "repos/events/event_box_fold.py" = 1
@@ -702,7 +701,6 @@
 "repos/_core/repository_sections.py" = 2
 "repos/_core/rule_text.py" = 9
 "repos/_core/screen_fill.py" = 4
-"repos/account/gem_shop/limited_specials_history_repo.py" = 3
 "repos/account/pets/companion_food_facts.py" = 2
 "repos/account/upgrade_vault/vault_upgrade_repo.py" = 2
 "repos/cards/card_drop_chance_repo.py" = 2

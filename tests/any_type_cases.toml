@@ -3261,10 +3261,6 @@
 "misc" = 7
 "var-annotated" = 1
 
-["idleonwikibot/repos/account/gem_shop/limited_specials_history_repo.py"]
-"explicit-any" = 2
-"misc" = 21
-
 ["idleonwikibot/repos/account/merit_shops/task_shop_upgrade_repo.py"]
 "misc" = 4
 

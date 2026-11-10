@@ -8,7 +8,7 @@ is equal into one run.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import NamedTuple
 
@@ -64,16 +64,54 @@ def stored[M: Model](repo: AnyRepository, subject: tuple[str, str], root: Path, 
                      model: type[M]) -> list[Stored[M]]:
     """Each build of ``subject``'s history before ``repo``'s build, oldest first, then its own build's
     ``own`` value, each value read as ``model`` (None where the build has none)."""
+    return _stored(repo, subject, root, _model(model, own), _Reads(model).one, _undated)
+
+
+def stored_rows[M: Model](repo: AnyRepository, subject: tuple[str, str], root: Path, own: list[M], model: type[M],
+                          undated: Callable[[str], str | None]) -> list[Stored[list[M]]]:
+    """:func:`stored` for a history whose value is a list of ``model`` rows; a record with no publication
+    is dated by ``undated`` (its bundle's ``sha256`` to a day), and so is ``repo``'s build where no record
+    holds it."""
+    return _stored(repo, subject, root, own, _Reads(model).rows, undated)
+
+
+def _stored[V](repo: AnyRepository, subject: tuple[str, str], root: Path, own: V | None,
+               read: Callable[[Json], V | None], undated: Callable[[str], str | None]) -> list[Stored[V]]:
     sha256 = str(repo.version.manifest().get("sha256") or "")
-    found: list[Stored[M]] = []
+    found: list[Stored[V]] = []
     records = recorded(root, subject)
     for one in records:
         if one.sha256 == sha256:
             break
-        found.append(Stored(one.build, pacific_day(one.published), _model(model, one.value)))
-    own_day = next((pacific_day(one.published) for one in records if one.sha256 == sha256 and one.published), None)
-    found.append(Stored(repo.version.version, own_day, _model(model, own)))
+        found.append(Stored(one.build, _day(one, undated), read(one.value)))
+    own_day = next((_day(one, undated) for one in records if one.sha256 == sha256), None) or undated(sha256)
+    found.append(Stored(repo.version.version, own_day, own))
     return found
+
+
+def _day(one: Recorded, undated: Callable[[str], str | None]) -> str | None:
+    """The day a record's build was published (US Pacific time), else ``undated``'s for its bundle."""
+    return pacific_day(one.published) if one.published else undated(one.sha256)
+
+
+def _undated(sha256: str) -> str | None:
+    """No day for a build its record does not date."""
+    return None
+
+
+class _Reads[M: Model]:
+    """A record's value read as ``model``: one row, or a list of rows."""
+
+    def __init__(self, model: type[M]) -> None:
+        self.model = model
+
+    def one(self, value: Json) -> M | None:
+        return _model(self.model, value)
+
+    def rows(self, value: Json) -> list[M] | None:
+        if not isinstance(value, list):
+            return None
+        return [self.model.from_entry(one) for one in value if isinstance(one, Mapping)]
 
 
 def runs[V](builds: Sequence[Stored[V]]) -> list[Run[V]]:
