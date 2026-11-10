@@ -31,7 +31,7 @@ from idleonwikibot.facts.shapes.holes import Int, Number, Text, Words
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import dug, entries, number, rows, table
-from idleonwikibot.models._core.base import Model
+from idleonwikibot.models.account.friends.friend_bonuses_record import FriendBonusesRecord
 from idleonwikibot.repos._core.places import Place
 
 NUMBER = Number()
@@ -101,47 +101,6 @@ def _record(parts: dict[str, Json]) -> Record:
         "offered": [int(one) for one in dug(offered, str, "listed").split(",") if one] if offered["kind"] == "listed" else None,
         "offered_by": offered.get("by"), "shares": shares,
     }
-
-
-class FriendBonus(Model):
-    """One bonus: its place, the screen's text (``{`` the value) and its base."""
-
-    index: int
-    text: str
-    base: float
-
-    class Meta:
-        hide = ("index",)
-
-
-class FriendCurve(Model):
-    """``min(cap, floor + scale * Lc / (Lc + half))``, ``Lc = min(level_cap, max(0, L))``."""
-
-    cap: float
-    floor: float
-    scale: float
-    level_cap: float
-    half: float
-
-
-class FriendShare(Model):
-    """``percent``% more of every bonus with companion ``companion`` (its upgraded form where ``plus``)."""
-
-    companion: int
-    percent: float
-    plus: bool
-
-
-class FriendBonusesRecord(Model):
-    """The ``friend_bonuses`` record."""
-
-    bonuses: list[FriendBonus]
-    curve: FriendCurve
-    #: The bonuses offered, where the code lists them; None where the server does.
-    offered: list[int] | None
-    #: The server variable that lists them, where it does.
-    offered_by: str | None
-    shares: list[FriendShare]
 
 
 FRIEND_BONUSES = Fact(

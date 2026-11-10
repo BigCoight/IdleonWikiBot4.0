@@ -30,14 +30,6 @@
 "rounding" = 3
 "untyped read" = 1
 
-["subjects"."subjects/account/friends/friend_bonuses.py"]
-"formula" = 8
-"lambda" = 1
-"lookup" = 6
-"method" = 9
-"rounding" = 13
-"untyped read" = 8
-
 ["subjects"."subjects/account/gem_shop/gemshop.py"]
 "formula" = 2
 "lookup" = 3

@@ -21,11 +21,6 @@
 "regex" = 1
 "string rows" = 4
 
-["subjects/account/friends/friend_bonuses.py"]
-"cast" = 2
-"hand code" = 74
-"string rows" = 1
-
 ["subjects/account/gem_shop/gemshop.py"]
 "cast" = 2
 "hand code" = 36

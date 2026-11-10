@@ -1922,11 +1922,6 @@
 "reportUnknownArgumentType" = 1
 "reportUnknownLambdaType" = 1
 
-["idleonwikibot/subjects/account/friends/friend_bonuses.py"]
-"reportUnknownArgumentType" = 2
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
-
 ["idleonwikibot/subjects/account/gem_shop/limited_specials.py"]
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
@@ -2433,9 +2428,6 @@
 "reportPrivateUsage" = 1
 
 ["tests/test_forge_card_drop.py"]
-"reportPrivateUsage" = 1
-
-["tests/test_friend_bonuses.py"]
 "reportPrivateUsage" = 1
 
 ["tests/test_gem_shop_item_repo.py"]

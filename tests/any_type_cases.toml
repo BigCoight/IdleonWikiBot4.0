@@ -3702,10 +3702,6 @@
 "explicit-any" = 7
 "misc" = 56
 
-["idleonwikibot/subjects/account/friends/friend_bonuses.py"]
-"explicit-any" = 6
-"misc" = 31
-
 ["idleonwikibot/subjects/account/gem_shop/gemshop.py"]
 "explicit-any" = 5
 "misc" = 21

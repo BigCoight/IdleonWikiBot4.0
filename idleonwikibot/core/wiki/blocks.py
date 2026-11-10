@@ -7,12 +7,14 @@ is named only to add a column derived for display (`Shown`).
 
 **A block's form is declared**: ``key=`` keys the rows by a field (the field leaves the row),
 ``group=`` gathers them in lists by a field, ``where=`` keeps the rows whose field holds, ``order=``
-sorts them by fields, and ``under=`` is the dotted path the block sits at (``harp.notes``), so several
-blocks share one key a module reads (``T.values('Caverns', 'values').harp``).
+sorts them by fields, ``under=`` is the dotted path the block sits at (``harp.notes``), so several
+blocks share one key a module reads (``T.values('Caverns', 'values').harp``), and ``names=`` gives a
+field the key a module reads it by. A one-row block at ``under=""`` spreads its fields at the root.
 """
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping, Sequence
 from dataclasses import KW_ONLY, dataclass
 from operator import attrgetter
@@ -134,7 +136,10 @@ class Values[R: Model = Model]:
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
         one: The repository holds one row, published as that row's fields (the Harp's rules).
         table: The ``_tables`` entry the block is published in, where a module reads it by that name
-            (``T.values('MasterclassDrops', 'drops')``); the block is then that entry's whole ``values``.
+            (``T.values('MasterclassDrops', 'drops')``); the block is then that entry's whole ``values``,
+            or, where several blocks name it, each sits at its path in them. A table the subject declares
+            keeps its rows.
+        names: A field's key on the page, where it is not the field's name camel-cased.
 
     Reads:
         A repository or a `Sampled` range, and where the block sits under ``values``.
@@ -159,11 +164,15 @@ class Values[R: Model = Model]:
     order: str | tuple[str, ...] | None = None
     one: bool = False
     table: str | None = None
+    names: Mapping[str, str] = dataclasses.field(default_factory=dict[str, str])
 
     def published(self, source: Source) -> Json:
         rows = ([page_row(one, None, source) for one in rows_from(source, self.rows, self.where, self.order)]
                 if isinstance(self.rows, Sampled)  # a sampled range's steps carry no display columns
                 else [page_row(one, self.row, source) for one in rows_from(source, self.rows, self.where, self.order)])
+        if self.names:
+            keys = {to_camel(name): key for name, key in self.names.items()}
+            rows = [{keys.get(name, name): value for name, value in one.items()} for one in rows]
         if self.one:
             return _only(rows, self.rows)
         if self.key is not None:
@@ -177,10 +186,33 @@ class Values[R: Model = Model]:
 def values_tables(source: Source, blocks: Mapping[str, Values[Model]]) -> dict[str, Json]:
     """Every `Values` block of a subject as the page's tables: a block naming its table (``table=``) is that
     table's values, the others each sit at its path in the ``values`` table."""
-    out: dict[str, Json] = {block.table: _values_entry(block.published(source)) for block in blocks.values() if block.table}
-    placed = {name: block for name, block in blocks.items() if block.table is None}
-    if placed:
-        out["values"] = _values_entry(_placed(source, placed))
+    tables: dict[str, dict[str, Values[Model]]] = {}
+    for name, block in blocks.items():
+        tables.setdefault(block.table or "values", {})[name] = block
+    out: dict[str, Json] = {}
+    for table, held in tables.items():
+        only = next(iter(held.values()))
+        whole = table != "values" and len(held) == 1 and only.under is None
+        out[table] = _values_entry(only.published(source) if whole else _placed(source, held))
+    return out
+
+
+def with_values(table: Json, entry: Json, name: str) -> dict[str, Json]:
+    """A declared table with a values-only entry's ``values`` beside its rows, after its key.
+
+    Raises:
+        ValueError: If the table declares values of its own.
+    """
+    if not isinstance(table, dict) or not isinstance(entry, dict):
+        raise TypeError(f"{name}: a table and its values are each a map")
+    if table.get("values") is not None:
+        raise ValueError(f"{name}: the table declares its own values, and a block names it too")
+    out: dict[str, Json] = {}
+    for key, value in table.items():
+        if key != "values":
+            out[key] = value
+        if key == "key":
+            out["values"] = entry["values"]
     return out
 
 
@@ -193,6 +225,12 @@ def _placed(source: Source, blocks: Mapping[str, Values[Model]]) -> dict[str, Js
     """The blocks each at its path (``under``, else its name camel-cased)."""
     out: dict[str, Json] = {}
     for name, block in blocks.items():
+        if block.under == "":
+            spread = block.published(source)
+            if not isinstance(spread, dict):
+                raise TypeError(f"{name}: a block at the root is one row, published as its fields")
+            out |= spread
+            continue
         *parents, last = (block.under or to_camel(name)).split(".")
         at = out
         for one in parents:
