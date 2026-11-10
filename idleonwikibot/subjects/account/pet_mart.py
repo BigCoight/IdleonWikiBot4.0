@@ -21,7 +21,9 @@ from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.pacific import pacific_date
+from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.schedule import readings_of
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.plumbing.server.tournament_level_up_history import (
     TournamentLevelUpHistory,
@@ -31,14 +33,11 @@ from idleonwikibot.models.plumbing.server.tournament_shop_history import (
 )
 from idleonwikibot.overrides.constants import bot_parameter, wiki_choice
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.account.gem_shop.gem_shop_evolving_bundle_repo import (
-    GemShopEvolvingBundleRepo,
-)
+from idleonwikibot.repos.account.pet_mart import index as pet_mart
 from idleonwikibot.repos.account.pet_mart.pet_mart_rules_record_facts import (
     PetMartRulesRecordFacts,
 )
 from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
-from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.plumbing.server.tournament_level_up_history_repo import (
     TournamentLevelUpHistoryRepo,
 )
@@ -57,15 +56,21 @@ GRAPH_FROM = bot_parameter(30, why="a bound, step or probe of the bot's own sear
 Offered = TournamentShopHistory | TournamentLevelUpHistory
 
 PICTURE = "{name} Idle.gif"
-#: The server variable listing the bundles the panel offers, by row of `EvolvingBundles`,
-#: in the order it offers them.
-BUNDLE_ORDER = "GemEvoOrder"
 #: The cents of a bundle's price: the panel draws a `*` after the dollars, which the Gem Shop's
 #: other prices show as .99.
 BUNDLE_CENTS = wiki_choice(0.99, why="the cents the wiki writes for a bundle price the panel shows as dollars and a `*`")
-#: How the game's own text opens for a companion it has not released.
-UNRELEASED = "Not officially in the game"
 CURRENCY = "x {{ItemDisplay|Pet Crystal}}"
+
+
+class BundleShown(Shown[pet_mart.PetMartBundle]):
+    """A bundle's name as the wiki writes it, and its price in dollars and cents."""
+
+    bundle: str
+    price: float
+
+    @classmethod
+    def of(cls, one: pet_mart.PetMartBundle, source: Source, **given: object) -> BundleShown:
+        return super().of(one, source, bundle=one.name.rstrip(":").title(), price=one.price_dollars - 1 + BUNDLE_CENTS)
 
 
 class PetMart(Subject):
@@ -117,7 +122,8 @@ class PetMart(Subject):
     )
 
     bundles = Table(
-        "bundle_rows", key="bundle", caption="Pet Mart Bundles", sortable=True,
+        pet_mart.PetMartBundleRepo, key="bundle", row=BundleShown, hidden=("name", "price_dollars"),
+        caption="Pet Mart Bundles", sortable=True,
         columns=[
             col.plain("Bundle", "bundle"),
             col.picture("Pet", file="{pet} Idle.gif", size=60, name="pet", id="picture"),
@@ -199,29 +205,6 @@ class PetMart(Subject):
             "slots": rules.slots if rules else None,
             "leastCompanions": rules.least_companions if rules else None,
         }
-
-    def bundle_rows(self) -> list[dict[str, Any]]:
-        """Each evolving bundle whose pet the game has opened, with its pet, gems, Pet Crystals and
-        price, and its place in the order the server offers them (`offered`, from 1), or none where
-        the server's order does not name it. A bundle whose pet the game's own text calls "Not
-        officially in the game" is left out. Offered bundles come first, in the server's order."""
-        var = self.source.repo(ServerVarRepo).get(BUNDLE_ORDER)
-        order = [int(part) for part in str(var.value).split(",") if part.strip()] if var is not None else []
-        companions = {one.order: one for one in self.source.repo(CompanionRepo).as_list}
-        rows: list[dict[str, Any]] = []
-        for position, bundle in enumerate(self.source.repo(GemShopEvolvingBundleRepo).as_list):
-            pet = companions.get(bundle.companion)
-            if pet is not None and str(pet.desc).startswith(UNRELEASED):
-                continue
-            rows.append({
-                "bundle": str(bundle.name).rstrip(":").title(),
-                "pet": str(pet.display_name or pet.id) if pet is not None else "",
-                "gems": bundle.gems,
-                "crystals": bundle.pet_crystals,
-                "price": bundle.price_dollars - 1 + BUNDLE_CENTS,
-                "offered": order.index(position) + 1 if position in order else None,
-            })
-        return sorted(rows, key=lambda one: (one["offered"] is None, one["offered"] or 0))
 
     def pool_rows(self) -> list[dict[str, Any]]:
         rows: list[dict[str, Any]] = []

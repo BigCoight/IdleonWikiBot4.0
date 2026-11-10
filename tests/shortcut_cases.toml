@@ -74,11 +74,11 @@
 
 ["subjects"."subjects/account/pet_mart.py"]
 "formula" = 1
-"lambda" = 5
-"lookup" = 14
-"method" = 13
-"rounding" = 14
-"untyped read" = 6
+"lambda" = 4
+"lookup" = 9
+"method" = 12
+"rounding" = 12
+"untyped read" = 2
 
 ["subjects"."subjects/account/tasks/tasks.py"]
 "formula" = 9

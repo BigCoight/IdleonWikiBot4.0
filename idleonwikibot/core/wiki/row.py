@@ -111,6 +111,10 @@ class Shown[S: BaseModel = BaseModel](Row[S]):
         row._source = one
         return row
 
+    def source_row(self) -> BaseModel | None:
+        """The source row the columns are derived over; None for a row made without one."""
+        return self._source
+
     def published(self, item_name: Callable[[str], str], written: Collection[str] = ()) -> dict[str, Json]:
         """The source row as it stands, then the display columns; a column the row declares is its own, so the
         source row's of that name is not carried, even where this row leaves it out at its default. A `Shown`
