@@ -182,9 +182,9 @@ def _is_one(node: Node, source: bytes) -> bool:
 
 
 class _Walk:
-    """One rule's code, its reads indexed, the place of each read worked once; ``totals``: see field_stacking."""
+    """One rule's code, its reads indexed, the place of each read worked once; ``total``: see field_stacking."""
 
-    def __init__(self, source: bytes, root: Node, totals: bool = False) -> None:
+    def __init__(self, source: bytes, root: Node, total: str = "") -> None:
         self.source = source
         tables = _aliases(root, source)
         self.names = _Names(tables, _field_locals(root, source, tables),
@@ -193,7 +193,7 @@ class _Walk:
         self.writes = _write_index(root, source, self.names)
         self._places: dict[tuple[int, int], set[Stacking]] = {}
         self.valued = _returns_a_value(root)
-        self.totals = totals
+        self.total = total
 
     def place(self, node: Node) -> set[Stacking]:
         key = (node.start_byte, node.end_byte)
@@ -222,7 +222,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
             # copied into a field nothing here reads again is a store, not part
             # of the value, and a local read back into itself adds nothing it
             # has not already said. `s += x` sums x into s.
-            if parent.type == "augmented_assignment_expression":
+            if parent.type == "augmented_assignment_expression" and not walk.total:
                 members, group = max(members, 2), parent.start_byte
             writes = [] if local.startswith("DNSM.") else walk.writes.get(local, [])
             later = [read for read in _reads_of(walk.reads, local)
@@ -248,7 +248,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                         return {Stacking(f"{kind} group", group=f"{top.start_byte if len(terms) > 1 else group}",
                                          divides=inverted)}
                     return {Stacking(kind, divides=inverted)}
-                if not (walk.totals and rescaled_field(top, source, names, walk.reads)):  # a total summed into itself
+                if not (walk.total and rescaled_field(top, source, names, walk.reads, walk.total)):  # a total summed into itself
                     members, group = max(members, len(terms)), top.start_byte
                 child = top
                 continue
@@ -256,7 +256,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 hundredths = hundredths or text_of(right, source).strip("()") == "100"
                 child = _up(parent, source)
                 continue
-            if op == "*" and (_number(other) or walk.totals and rescaled_field(_up(parent, source), source, names, walk.reads)):
+            if op == "*" and (_number(other) or walk.total and rescaled_field(_up(parent, source), source, names, walk.reads, walk.total)):
                 child = _up(parent, source)
                 continue
             if op in ("*", "/"):
@@ -429,7 +429,7 @@ def field_stacking(code: str, field: str) -> set[Stacking]:
     back into the total is looked through: the rows it sums stay added."""
     source = code.encode()
     root = parse(source).root_node
-    walk = _Walk(source, root, totals=True)
+    walk = _Walk(source, root, total=field)
     found: set[Stacking] = set()
     for node in walk_tree(root):
         hit = _table_field(node, source, walk.names.tables)

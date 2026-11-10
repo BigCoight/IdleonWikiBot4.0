@@ -161,7 +161,7 @@ def _name(node: Node, source: bytes, names: _Names) -> str:
     if entry is not None:
         return entry
     field = _table_field(node, source, names.tables)
-    return f"DNSM.{field[0]}" if field is not None else text_of(node, source)
+    return field_name(field[0]) if field is not None else text_of(node, source)
 
 
 def _local(node: Node, source: bytes, names: _Names) -> str | None:
@@ -224,6 +224,11 @@ def _literal_key(key: str) -> bool:
     return key.isdigit() or (len(key) > 1 and key[0] == key[-1] and key[0] in "\"'")
 
 
+def field_name(field: str) -> str:
+    """The name this module gives the stat-manager field ``field``."""
+    return f"DNSM.{field}"
+
+
 def is_field(name: str) -> bool:
     """Whether a name this module gives is a ``DNSM`` field or one of its entries."""
     return name.startswith("DNSM.")
@@ -271,22 +276,17 @@ def _replaced(writes: list[tuple[int, tuple[int, int] | None]], after: int, read
 
 
 def rescaled_field(product: Node, source: bytes, names: _Names,
-                   reads: Mapping[str, list[Node]]) -> bool:
-    """Whether ``product`` -- a product or a sum -- reads a ``DNSM`` field it is
-    written back into, directly or through the local it is assigned to. The
-    field's own carriers stay what they were, so a read of the field there is
-    looked through to where the field is read next."""
+                   reads: Mapping[str, list[Node]], field: str) -> bool:
+    """Whether the value of ``product`` -- a product or a sum -- is written back
+    into the stat-manager field ``field``, directly or through the local it is
+    assigned to: the total accumulating or scaling itself, where the rows the
+    total sums are placed. A read of the total there is looked through to where
+    the total is read next."""
     target = _local(product, source, names)
-    if target is None:
-        return False
-    if not is_field(target):
+    if target is not None and not is_field(target):
         later = [read for read in _reads_of(reads, target) if read.start_byte > product.end_byte]
-        if not later:
-            return False
-        target = _local(min(later, key=_start), source, names)
-    return target is not None and is_field(target) and any(
-        product.start_byte <= read.start_byte and read.end_byte <= product.end_byte
-        for read in reads.get(target, []))
+        target = _local(min(later, key=_start), source, names) if later else None
+    return target == field_name(field)
 
 
 def _start(node: Node) -> int:

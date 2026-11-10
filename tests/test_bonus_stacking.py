@@ -173,6 +173,7 @@ def test_a_total_scaled_and_written_back_keeps_its_carriers_added() -> None:
     # before the stat adds it: the rows summed into the total are still added,
     # and the scaling is a percent of its own.
     code = (f"function _(){{t={DNSM};i=c.asNumber({DNSM}.h.DN)*(1+{B}/100);t.h.DN=i;"
+            f"t={DNSM};i=c.asNumber({DNSM}.h.DN);i+={A};t.h.DN=i;"
             f"t={DNSM};i=c.asNumber({DNSM}.h.DN)+c.asNumber({DNSM}.h.DN2);t.h.DN=i;"
             f"return 2*(1+{C}/100)*c.asNumber({DNSM}.h.DN)}}")
     assert {one.kind for one in field_stacking(code, "DN")} == {"multiplier"}
