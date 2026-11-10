@@ -3,8 +3,8 @@
 The workflow (`.github/workflows/tournament-record.yml`) reads the tournament
 shop and the leaderboards on its `schedule` cron; the wiki pages built from
 those readings are published by hand. A page says how often the readings are
-taken, the newest reading, and the next one: ``update_values`` is the values a
-subject publishes for that line, and ``Module:Update Schedule`` draws it.
+taken, the newest reading, and the next one: ``ReadingShown`` is the values a
+subject publishes for that line (``update_values`` works them out), and ``Module:Update Schedule`` draws it.
 
 Only the cron forms the workflow uses are read: a fixed minute and an hour
 list or step (``17 */6 * * *``, ``17 0,6,12,18 * * *``), every day.
@@ -12,18 +12,16 @@ list or step (``17 */6 * * *``, ``17 0,6,12,18 * * *``), every day.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from datetime import timedelta
 from pathlib import Path
-from typing import TYPE_CHECKING, Protocol, TypedDict, runtime_checkable
+from typing import TypedDict
 
 from idleonwikibot.core.wiki.pacific import pacific_minute
-from idleonwikibot.models._core.base import Model
+from idleonwikibot.core.wiki.row import Shown
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.plumbing.server.server_reading import ServerReading
 from idleonwikibot.paths import PACKAGE_ROOT
-from idleonwikibot.repos._core.base import Repository
-
-if TYPE_CHECKING:
-    from idleonwikibot.core.wiki.subject import Subject
 
 WORKFLOW = PACKAGE_ROOT.parent / ".github" / "workflows" / "tournament-record.yml"
 
@@ -82,26 +80,19 @@ def update_values(taken: Iterable[str], workflow: Path = WORKFLOW) -> ReadingSch
     }
 
 
-@runtime_checkable
-class Taken(Protocol):
-    """A reading, by the moment it was taken (ISO 8601 UTC)."""
+class ReadingShown(Shown[ServerReading]):
+    """What a page says about a history's readings (``Module:Update Schedule``'s values): the UTC hours and minute
+    they run at, the hours between them, and the newest reading in Pacific time and as a moment."""
 
-    @property
-    def taken(self) -> str: ...
+    read_hours: list[int]
+    read_minute: int
+    read_every: int | None
+    last_reading: str | None
+    last_reading_at: str | None
 
-
-def readings_of[M: Model](history: type[Repository[M]]) -> Callable[[Subject], ReadingSchedule]:
-    """A subject's ``update_values`` for the readings ``history`` holds: how often they are taken and the newest.
-
-    Raises:
-        TypeError: A row of ``history`` names no moment it was taken.
-    """
-
-    def update(subject: Subject) -> ReadingSchedule:
-        rows: list[object] = list(subject.source.repo(history).as_list)
-        taken = [one.taken for one in rows if isinstance(one, Taken)]
-        if len(taken) != len(rows):
-            raise TypeError(f"{history.__name__}: a row names no moment it was taken")
-        return update_values(taken)
-
-    return update
+    @classmethod
+    def of(cls, one: ServerReading, source: Source, **given: object) -> ReadingShown:
+        said = update_values([one.last_reading_at] if one.last_reading_at else [])
+        return super().of(one, source, read_hours=said["readHours"], read_minute=said["readMinute"],
+                          read_every=said["readEvery"], last_reading=said["lastReading"],
+                          last_reading_at=said["lastReadingAt"])

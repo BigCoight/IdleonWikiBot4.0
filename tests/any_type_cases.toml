@@ -3720,10 +3720,6 @@
 ["idleonwikibot/subjects/account/pack_mule/pack_mule_search.py"]
 "misc" = 3
 
-["idleonwikibot/subjects/account/pet_mart.py"]
-"explicit-any" = 13
-"misc" = 30
-
 ["idleonwikibot/subjects/account/tasks/tasks.py"]
 "explicit-any" = 15
 "misc" = 195
@@ -3735,10 +3731,6 @@
 ["idleonwikibot/subjects/account/tournament/leaderboards.py"]
 "explicit-any" = 13
 "misc" = 31
-
-["idleonwikibot/subjects/account/tournament/tournament.py"]
-"explicit-any" = 14
-"misc" = 58
 
 ["idleonwikibot/subjects/account/upgrade_vault.py"]
 "explicit-any" = 9
@@ -4706,7 +4698,7 @@
 
 ["tests/test_pet_mart.py"]
 "explicit-any" = 1
-"misc" = 21
+"misc" = 1
 
 ["tests/test_picture_index.py"]
 "misc" = 8
@@ -4983,13 +4975,11 @@
 "misc" = 5
 
 ["tests/test_tournament_level_up_history.py"]
-"misc" = 6
-"union-attr" = 4
+"misc" = 1
 
 ["tests/test_tournament_raids.py"]
 "explicit-any" = 2
-"misc" = 36
-"union-attr" = 7
+"misc" = 26
 
 ["tests/test_transposed_sections.py"]
 "explicit-any" = 7

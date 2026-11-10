@@ -194,6 +194,12 @@ def figure(value: object, digits: int = 10) -> str:
 
 
 
+def to_places(value: float | None, places: int) -> float | None:
+    """A figure as a page shows it to ``places`` decimal places: ``3.333`` to one place is ``3.3`` (Python's
+    rounding of the float, a half to the even neighbour where the float holds it exactly); None stays None."""
+    return None if value is None else round(value, places)
+
+
 class Labelled(Protocol):
     """An amount with the label a page writes after it (``5`` ``STR``)."""
 

@@ -48,8 +48,8 @@ class TournamentSeasonRepo(Repository[TournamentSeason]):
                     season=number,
                     end=utc(end),
                     start=utc(before[-1][0]) if before else None,
-                    first_day=seen[number][0][1].day,
-                    last_day=last.day,
+                    first_day=seen[number][0][1].shop_day,
+                    last_day=last.shop_day,
                     division_points=last.r,
                 ),
             )

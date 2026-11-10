@@ -31,6 +31,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `chosen` (`core.wiki.numbers`): Which template one field's values go through
 - `positional` (`core.wiki.numbers`): One published number as digits the templates can read
 - `figure` (`core.wiki.numbers`): A number to ``digits`` significant figures, written positionally
+- `to_places` (`core.wiki.numbers`): A figure as a page shows it to ``places`` decimal places: ``3.333`` to one place is ``3.3`` (Python's rounding of the float, a half to the even neighbour where the float holds it exactly); None stays None
 - class `Labelled` (`core.wiki.numbers`): An amount with the label a page writes after it (``5`` ``STR``)
 - `signed_amounts` (`core.wiki.numbers`): Amounts with their labels, each signed: ``+5 STR, -1 AGI``
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
@@ -41,7 +42,12 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `chance_text` (`core.wiki.numbers`): A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
 - `name_key` (`core.wiki.words`): A name in a form a Cargo query can carry: its apostrophes removed, not escaped
+- `with_commas` (`core.wiki.words`): ``5, 6, 7``: each value written out, between commas; None for none
 - `counted` (`core.wiki.words`): ``1 tool``, ``2 tools``: so many of a word; None for a thing that stands alone (no word)
+- `long_day` (`core.wiki.words`): ``2026-09-18`` as ``September 18, 2026``
+- `dated` (`core.wiki.words`): A day as :func:`long_day` writes it, or the build (``Version 1.02``) where it is not known
+- `span` (`core.wiki.words`): From ``start`` to ``end``, with an en dash: ``March 17, 2026 &ndash; Current``
+- `shop_name` (`core.wiki.words`): A shop's name for a purchase as the wiki writes it: the game's words, each capitalised once
 - class `Percent` (`models._core.units`): A figure the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
 - class `Milliseconds` (`models._core.units`): A time the game writes in milliseconds (a timer's delay)
 - `says` (`core.wiki.readouts`): One description split into what it does and what the game reads out
@@ -64,8 +70,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `cron` (`core.wiki.schedule`): The workflow's one ``schedule`` cron line
 - `hours_and_minute` (`core.wiki.schedule`): The UTC hours and the minute a daily cron runs at
 - `update_values` (`core.wiki.schedule`): What a page says about its readings: the UTC hours and minute they run at, the hours between them where they are evenly spaced, and the newest reading (``taken``: ISO 8601 UTC moments) in Pacific time and as a moment
-- class `Taken` (`core.wiki.schedule`): A reading, by the moment it was taken (ISO 8601 UTC)
-- `readings_of` (`core.wiki.schedule`): A subject's ``update_values`` for the readings ``history`` holds: how often they are taken and the newest
+- class `ReadingShown` (`core.wiki.schedule`): What a page says about a history's readings (``Module:Update Schedule``'s values): the UTC hours and minute they run at, the hours between them, and the newest reading in Pacific time and as a moment
 
 ## Places, worlds and names
 

@@ -1700,17 +1700,8 @@
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
-["idleonwikibot/repos/plumbing/server/tournament_level_up_history_repo.py"]
-"reportUnknownArgumentType" = 5
-"reportUnknownVariableType" = 4
-
 ["idleonwikibot/repos/plumbing/server/tournament_raid_repo.py"]
-"reportArgumentType" = 2
 "reportUnknownMemberType" = 2
-"reportUnknownVariableType" = 2
-
-["idleonwikibot/repos/plumbing/server/tournament_shop_item_repo.py"]
-"reportUnknownArgumentType" = 8
 "reportUnknownVariableType" = 2
 
 ["idleonwikibot/repos/plumbing/text/font_glyph_repo.py"]

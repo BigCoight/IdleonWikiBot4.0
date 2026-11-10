@@ -198,7 +198,8 @@ def values_tables(source: Source, blocks: Mapping[str, Values[Model]]) -> dict[s
 
 
 def with_values(table: Json, entry: Json, name: str) -> dict[str, Json]:
-    """A declared table with a values-only entry's ``values`` beside its rows, after its key.
+    """A declared table with a values-only entry's ``values`` where the table's own would sit: before the first
+    of `AFTER_VALUES` it holds, else last.
 
     Raises:
         ValueError: If the table declares values of its own.
@@ -209,11 +210,17 @@ def with_values(table: Json, entry: Json, name: str) -> dict[str, Json]:
         raise ValueError(f"{name}: the table declares its own values, and a block names it too")
     out: dict[str, Json] = {}
     for key, value in table.items():
+        if key in AFTER_VALUES and "values" not in out:
+            out["values"] = entry["values"]
         if key != "values":
             out[key] = value
-        if key == "key":
-            out["values"] = entry["values"]
+    out.setdefault("values", entry["values"])
     return out
+
+
+#: A table's keys its writer puts after its own values (``subject_declare``).
+AFTER_VALUES = frozenset(("group", "atLevel", "last_row", "tabs", "sections", "head_rows", "highlight", "pageInput",
+                          "columns", "rows", "body"))
 
 
 def _values_entry(values: Json) -> dict[str, Json]:

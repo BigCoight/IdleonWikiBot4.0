@@ -408,7 +408,6 @@
 "repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py" = 1
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py" = 1
-"subjects/account/pet_mart.py" = 2
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/card_pack.py" = 1
 "subjects/npcs/npc.py" = 5
@@ -773,11 +772,9 @@
 "subjects/account/guild_bonuses/guilds.py" = 11
 "subjects/account/minigames/minigames.py" = 7
 "subjects/account/pack_mule/pack_mule.py" = 7
-"subjects/account/pet_mart.py" = 12
 "subjects/account/tasks/tasks.py" = 16
 "subjects/account/tome.py" = 9
-"subjects/account/tournament/leaderboards.py" = 14
-"subjects/account/tournament/tournament.py" = 15
+"subjects/account/tournament/leaderboards.py" = 12
 "subjects/account/upgrade_vault.py" = 9
 "subjects/all_systems/royal_guardian.py" = 10
 "subjects/card_pack.py" = 11

@@ -72,14 +72,6 @@
 "method" = 10
 "rounding" = 1
 
-["subjects"."subjects/account/pet_mart.py"]
-"formula" = 1
-"lambda" = 4
-"lookup" = 9
-"method" = 12
-"rounding" = 12
-"untyped read" = 2
-
 ["subjects"."subjects/account/tasks/tasks.py"]
 "formula" = 9
 "lambda" = 3
@@ -103,18 +95,7 @@
 "formula" = 9
 "lambda" = 2
 "lookup" = 8
-"method" = 13
-
-["subjects"."subjects/account/tournament/raid_odds.py"]
-"method" = 1
-
-["subjects"."subjects/account/tournament/tournament.py"]
-"formula" = 6
-"lambda" = 2
-"lookup" = 25
-"method" = 16
-"rounding" = 12
-"untyped read" = 10
+"method" = 11
 
 ["subjects"."subjects/account/upgrade_vault.py"]
 "formula" = 4
@@ -1319,17 +1300,11 @@
 ["hand rebuilds"."repos/plumbing/server/leaderboard_history_repo.py"]
 "copied fields" = 1
 
-["hand rebuilds"."repos/plumbing/server/tournament_level_up_history_repo.py"]
-"copied fields" = 1
-
 ["hand rebuilds"."repos/plumbing/server/tournament_raid_history_repo.py"]
 "copied fields" = 1
 
 ["hand rebuilds"."repos/plumbing/server/tournament_raid_repo.py"]
 "copied fields" = 2
-
-["hand rebuilds"."repos/plumbing/server/tournament_shop_history_repo.py"]
-"copied fields" = 1
 
 ["hand rebuilds"."repos/talents/talent_bonus_rule_facts.py"]
 "fact lookup" = 3
@@ -1447,9 +1422,6 @@
 "unit scaling" = 2
 
 ["hand rebuilds"."subjects/account/minigames/minigames.py"]
-"unit scaling" = 1
-
-["hand rebuilds"."subjects/account/pet_mart.py"]
 "unit scaling" = 1
 
 ["hand rebuilds"."subjects/all_systems/royal_guardian.py"]

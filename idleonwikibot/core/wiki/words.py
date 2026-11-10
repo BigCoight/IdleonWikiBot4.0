@@ -28,6 +28,11 @@ def name_key(name: str) -> str:
     return name.replace("'", "")
 
 
+def with_commas(values: Iterable[object]) -> str | None:
+    """``5, 6, 7``: each value written out, between commas; None for none."""
+    return ", ".join(f"{one}" for one in values) or None
+
+
 def counted(count: int, word: str | None) -> str | None:
     """``1 tool``, ``2 tools``: so many of a word; None for a thing that stands alone (no word)."""
     if word is None:

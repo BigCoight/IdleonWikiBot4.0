@@ -12,7 +12,8 @@ import functools
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
-from idleonwikibot.core.wiki.schedule import update_values
+from idleonwikibot.core.wiki.blocks import Values
+from idleonwikibot.core.wiki.schedule import ReadingShown
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models.plumbing.server.leaderboard_history import LeaderboardHistory
 from idleonwikibot.overrides.constants import bot_parameter
@@ -27,6 +28,7 @@ from idleonwikibot.repos.account.tournament.tournament_raid_names_record_facts i
 from idleonwikibot.repos.plumbing.server.leaderboard_history_repo import (
     LeaderboardHistoryRepo,
 )
+from idleonwikibot.repos.plumbing.server.server_reading_repo import LeaderboardReadingRepo
 
 #: How many recorded days a board waits for before its graph is drawn.
 GRAPH_FROM = bot_parameter(7, why="a bound, step or probe of the bot's own search, not a value of the game")
@@ -78,16 +80,9 @@ class Leaderboards(Subject):
         ],
     )
 
-    updates = Table("_no_rows", key="key", notes=False, values="update_values")
+    updates = Values(LeaderboardReadingRepo, table="updates", one=True, row=ReadingShown)
 
     # -- readings -----------------------------------------------------------
-
-    def _no_rows(self) -> list[dict[str, Any]]:
-        return []
-
-    def update_values(self) -> dict[str, Any]:
-        """How often the readings are taken and the newest one (:mod:`core.wiki.schedule`)."""
-        return update_values(one.taken for one in self._rows)
 
     @functools.cached_property
     def _rows(self) -> list[LeaderboardHistory]:

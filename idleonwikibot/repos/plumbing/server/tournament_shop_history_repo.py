@@ -33,19 +33,12 @@ class TournamentShopHistoryRepo(Repository[TournamentShopHistory]):
                 known = companions.get(index)
                 if known is None:
                     self.version.problem(
-                        f"{HISTORY} day {line.day}: no CompanionDB row {index!r}"
+                        f"{HISTORY} day {line.shop_day}: no CompanionDB row {index!r}"
                     )
                 companion_id = known or str(index)
                 self.add(
-                    f"{line.day}:{companion_id}",
-                    TournamentShopHistory(
-                        shop_day=line.day,
-                        companion=index,
-                        companion_id=known,
-                        base_price=base,
-                        price=price,
-                        discounted=price < base,
-                        taken=line.at,
-                        updated=line.upd,
+                    f"{line.shop_day}:{companion_id}",
+                    TournamentShopHistory.from_record(
+                        line, companion=index, companion_id=known, base_price=base, price=price, discounted=price < base
                     ),
                 )

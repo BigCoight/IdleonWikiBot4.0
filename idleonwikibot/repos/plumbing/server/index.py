@@ -8,6 +8,9 @@ from idleonwikibot.models.plumbing.server.leaderboard_history import (
 from idleonwikibot.models.plumbing.server.pet_mart_gem_day import (
     PetMartGemDay as PetMartGemDay,
 )
+from idleonwikibot.models.plumbing.server.server_reading import (
+    ServerReading as ServerReading,
+)
 from idleonwikibot.models.plumbing.server.server_var import ServerVar as ServerVar
 from idleonwikibot.models.plumbing.server.server_var_reading import (
     ServerVarReading as ServerVarReading,
@@ -47,6 +50,12 @@ from idleonwikibot.repos.plumbing.server.leaderboard_history_repo import (
 )
 from idleonwikibot.repos.plumbing.server.pet_mart_gem_history_repo import (
     PetMartGemHistoryRepo as PetMartGemHistoryRepo,
+)
+from idleonwikibot.repos.plumbing.server.server_reading_repo import (
+    LeaderboardReadingRepo as LeaderboardReadingRepo,
+)
+from idleonwikibot.repos.plumbing.server.server_reading_repo import (
+    TournamentReadingRepo as TournamentReadingRepo,
 )
 from idleonwikibot.repos.plumbing.server.server_var_history_repo import (
     ServerVarHistoryRepo as ServerVarHistoryRepo,

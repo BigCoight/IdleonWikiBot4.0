@@ -23,7 +23,7 @@ def raid_days(days: list[TournamentDay], loot: bool) -> list[RaidDay]:
     for line in days:
         strings = line.rr if loot else line.rl
         if strings:
-            found.append(RaidDay(strings=strings, raid_day=line.rd, shop_day=line.day, taken=line.at))
+            found.append(RaidDay(strings=strings, raid_day=line.rd, shop_day=line.shop_day, taken=line.taken))
     return found
 
 

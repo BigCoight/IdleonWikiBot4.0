@@ -52,9 +52,9 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     ),
     (
         "subject helpers",
-        r"def _?(index_number|monster_name|cost_item|tournament_shop_update|readings_of)\(",
+        r"def _?(index_number|monster_name|cost_item|tournament_shop_update)\(",
         ("core/wiki/files.py", "core/wiki/schedule.py", "repos/enemies/monster_repo.py", "repos/items/item_repo.py"),
-        "the library's readers: `files.index_number`, `schedule.readings_of`, `MonsterRepo.name_of`, "
+        "the library's readers: `files.index_number`, `MonsterRepo.name_of`, "
         "`ItemRepo.cost_item`",
     ),
     (

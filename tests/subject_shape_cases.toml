@@ -45,11 +45,6 @@
 "hand code" = 17
 "regex" = 1
 
-["subjects/account/pet_mart.py"]
-"cast" = 1
-"hand code" = 84
-"string rows" = 6
-
 ["subjects/account/tasks/tasks.py"]
 "cast" = 8
 "hand code" = 120
@@ -62,16 +57,8 @@
 
 ["subjects/account/tournament/leaderboards.py"]
 "cast" = 1
-"hand code" = 46
-"string rows" = 5
-
-["subjects/account/tournament/raid_odds.py"]
-"hand code" = 16
-
-["subjects/account/tournament/tournament.py"]
-"cast" = 4
-"hand code" = 93
-"string rows" = 8
+"hand code" = 43
+"string rows" = 4
 
 ["subjects/account/upgrade_vault.py"]
 "cast" = 10

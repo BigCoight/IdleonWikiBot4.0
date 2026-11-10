@@ -37,3 +37,13 @@ def pacific_date(moment: str) -> str:
 def pacific_minute(moment: str) -> str:
     """The Pacific date and time of a moment to the minute: ``2026-10-13 23:47``."""
     return pacific(moment).strftime("%Y-%m-%d %H:%M")
+
+
+def pacific_minute_or_none(moment: str | None) -> str | None:
+    """:func:`pacific_minute`, for a moment that may not be known: None where it is not."""
+    return pacific_minute(moment) if moment else None
+
+
+def headed(word: str) -> str:
+    """A column heading for moments in Pacific time: ``Start (Pacific)``."""
+    return f"{word} ({LABEL})"
