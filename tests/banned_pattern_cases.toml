@@ -593,7 +593,7 @@
 "core/app/views/data.py" = 2
 "core/app/views/review.py" = 5
 "core/app/work_routes.py" = 6
-"core/bonuses/resolve.py" = 14
+"core/bonuses/resolve.py" = 13
 "core/bonuses/terms.py" = 5
 "core/cli/progress.py" = 2
 "core/cli/wiki_changes.py" = 2

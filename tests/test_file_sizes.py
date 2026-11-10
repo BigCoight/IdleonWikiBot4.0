@@ -32,7 +32,7 @@ SOURCES = ("idleonwikibot", "tests")
 EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/app/publish.py": 446,
     "idleonwikibot/core/bonuses/places.py": 427,
-    "idleonwikibot/core/bonuses/resolve.py": 464,
+    "idleonwikibot/core/bonuses/resolve.py": 440,
     "idleonwikibot/core/bonuses/stacking.py": 408,
     "idleonwikibot/core/cli/sweep.py": 582,
     "idleonwikibot/core/coverage/not_yet_read.py": 522,

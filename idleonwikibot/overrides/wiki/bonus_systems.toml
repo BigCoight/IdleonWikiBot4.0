@@ -263,6 +263,11 @@ page = "Grimoire"
 curve = "bonusCurve"
 
 [[system]]
+repository = "RiftConstructMasteryFacts"
+page = "The Rift"
+name = "Construct Mastery {levelRequired}"
+
+[[system]]
 repository = "RiftSkillMasteryFacts"
 page = "Skill Mastery"
 name = "Skill Mastery: {skillWord} {levelRequired}"

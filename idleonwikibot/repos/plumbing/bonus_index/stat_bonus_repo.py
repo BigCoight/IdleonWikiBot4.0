@@ -296,7 +296,7 @@ class StatBonusRepo(Repository[StatBonus]):
                             includes.append((target, term in percent, where, against, argument))
                 if source is None:
                     continue
-            if (term.kind == "save" and resolver.source_of(term, rule) is None)                     or term.name in GUARD_CALLS or resolver.is_working(term):
+            if term.name in GUARD_CALLS or resolver.is_working(term):
                 continue
             if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
                 for into in sorted({one.into for one in stacking.get(str(term), set()) if one.kind == "stored"}):
@@ -308,7 +308,9 @@ class StatBonusRepo(Repository[StatBonus]):
             rows = [one for one in read if not self._past_end(term, one)]
             ways = _stacks(stacking.get(str(term), set()), rule)["stacks"]
             if found_source is None:
-                unresolved.append(StatBonusTerm(term=str(term), reason="no source", stacks=ways))
+                # A save read no source names is the player's own state or a bonus not read yet.
+                reason = "save read" if term.kind == "save" else "no source"
+                unresolved.append(StatBonusTerm(term=str(term), reason=reason, stacks=ways))
             elif not rows:
                 reason = "past the list's end" if read else "computed key" if found_source.key_of(term) is None else "no row"
                 unresolved.append(StatBonusTerm(term=str(term), reason=reason, stacks=ways))
