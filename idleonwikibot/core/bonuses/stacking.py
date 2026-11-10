@@ -19,15 +19,13 @@ read from the arithmetic around the term, never from its text:
   100 + …``, and never reads it): not part of the stat. Reported only where it
   is the term's sole place.
 
-A factor on the right of a ``/`` divides the stat (``divides``): Gaming Speed's bonuses shorten the growth time. Rounding (``floor``, ``round``,
-``ceil``), parentheses, ``asNumber``, the branches of a choice, the ``.h`` step
-of a map read (``DNSM.h.AlchBubbles.h.W6``) and the last value of a comma
-sequence are looked through. A term held in a local first
-(``var e = a + b; return 1 + e / 100``) is followed to where the local is read,
-and so is a map entry written through a local bound to a ``DNSM`` field
-(``t = DNSM.h.TotStatMAP; t.h[e] = i; return DNSM.h.TotStatMAP.h[e]``). A place
-none of these describe is ``unclassified``, with the code around it, never
-guessed.
+A factor on the right of a ``/`` divides the stat (``divides``): Gaming Speed's bonuses shorten the
+growth time. Rounding (``floor``, ``round``, ``ceil``), parentheses, ``asNumber``, the branches of a
+choice, the ``.h`` step of a map read (``DNSM.h.AlchBubbles.h.W6``) and the last value of a comma
+sequence are looked through. A term held in a local first (``var e = a + b; return 1 + e / 100``) is
+followed to where the local is read, and so is a map entry written through a local bound to a
+``DNSM`` field (``t = DNSM.h.TotStatMAP; t.h[e] = i; return DNSM.h.TotStatMAP.h[e]``). A place none
+of these describe is ``unclassified``, with the code around it, never guessed.
 """
 
 from __future__ import annotations
@@ -250,7 +248,9 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                         return {Stacking(f"{kind} group", group=f"{top.start_byte if len(terms) > 1 else group}",
                                          divides=inverted)}
                     return {Stacking(kind, divides=inverted)}
-                members, group, child = max(members, len(terms)), top.start_byte, top
+                if not (walk.totals and rescaled_field(top, source, names, walk.reads)):  # a total summed into itself
+                    members, group = max(members, len(terms)), top.start_byte
+                child = top
                 continue
             if op == "/" and left == child and right is not None and _number(right):
                 hundredths = hundredths or text_of(right, source).strip("()") == "100"
@@ -425,8 +425,8 @@ def term_stacking(code: str) -> dict[Term, set[Stacking]]:
 def field_stacking(code: str, field: str) -> set[Stacking]:
     """How the rule reads the ``DNSM`` field ``field`` into its value, every place: for a
     total the game builds before the rule runs (``TotalStatsDN``, which the equipment loop
-    sums), reset by the rule and so read back as no term. A scaling the rule writes back
-    into the total is looked through: the rows it sums stay added."""
+    sums), reset by the rule and so read back as no term. A sum or product the rule writes
+    back into the total is looked through: the rows it sums stay added."""
     source = code.encode()
     root = parse(source).root_node
     walk = _Walk(source, root, totals=True)

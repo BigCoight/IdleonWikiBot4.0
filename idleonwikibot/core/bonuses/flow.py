@@ -272,10 +272,10 @@ def _replaced(writes: list[tuple[int, tuple[int, int] | None]], after: int, read
 
 def rescaled_field(product: Node, source: bytes, names: _Names,
                    reads: Mapping[str, list[Node]]) -> bool:
-    """Whether ``product`` scales a ``DNSM`` field it is written back into,
-    directly or through the local it is assigned to. The field's own carriers
-    stay what they were, so a read of the field there is looked through to
-    where the field is read next; the other factor's terms are the scaling."""
+    """Whether ``product`` -- a product or a sum -- reads a ``DNSM`` field it is
+    written back into, directly or through the local it is assigned to. The
+    field's own carriers stay what they were, so a read of the field there is
+    looked through to where the field is read next."""
     target = _local(product, source, names)
     if target is None:
         return False
