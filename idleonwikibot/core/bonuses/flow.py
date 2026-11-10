@@ -67,9 +67,14 @@ def _held(writes: list[tuple[int, tuple[int, int] | None, str]], at: Node) -> st
     """The ``DNSM`` field a local holds where ``at`` reads it: the field its last
     assignment before ``at`` on ``at``'s path gave it, or, where no assignment
     always runs before it (one per branch of a test), the field every earlier
-    assignment gives; None where that is not one field."""
+    assignment gives; None where that is not one field. Assignments on two or
+    more branches after the last one on the path, all of one field, replace it:
+    a local bound to the table, then to one field on each arm of a later test."""
     before = [one for one in writes if one[0] <= at.start_byte]
     on_path = [one for one in before if one[1] is None or one[1][0] <= at.start_byte < one[1][1]]
+    since = before[before.index(on_path[-1]) + 1:] if on_path else before
+    if len({one[1] for one in since}) > 1 and len({one[2] for one in since}) == 1 and since[0][2]:
+        return since[0][2]
     if on_path:
         return on_path[-1][2] or None
     fields = {one[2] for one in before}
@@ -193,7 +198,7 @@ def _read_index(root: Node, source: bytes, names: _Names) -> dict[str, list[Node
             if not written:
                 name = _name(node, source, names)
                 found.setdefault(name, []).append(node)
-                if name.startswith("DNSM.") and "[" in name:
+                if is_field(name) and "[" in name:
                     # An entry read is also a read of its whole field, and one
                     # by a computed key may read any entry.
                     field, key = name[:-1].split("[", 1)
@@ -219,11 +224,16 @@ def _literal_key(key: str) -> bool:
     return key.isdigit() or (len(key) > 1 and key[0] == key[-1] and key[0] in "\"'")
 
 
+def is_field(name: str) -> bool:
+    """Whether a name this module gives is a ``DNSM`` field or one of its entries."""
+    return name.startswith("DNSM.")
+
+
 def _reads_of(reads: Mapping[str, list[Node]], local: str) -> list[Node]:
     """Every read of ``local``; for an entry, the reads of its field by a
     computed key too."""
     found = list(reads.get(local, []))
-    if local.startswith("DNSM.") and local.endswith("]"):
+    if is_field(local) and local.endswith("]"):
         field, key = local[:-1].split("[", 1)
         found += reads.get(field + "[*]", [])
         if not _literal_key(key):
@@ -258,3 +268,26 @@ def _replaced(writes: list[tuple[int, tuple[int, int] | None]], after: int, read
     return any(after < end <= read.start_byte
                and (span is None or span[0] <= read.start_byte < span[1])
                for end, span in writes)
+
+
+def rescaled_field(product: Node, source: bytes, names: _Names,
+                   reads: Mapping[str, list[Node]]) -> bool:
+    """Whether ``product`` scales a ``DNSM`` field it is written back into,
+    directly or through the local it is assigned to. The field's own carriers
+    stay what they were, so a read of the field there is looked through to
+    where the field is read next; the other factor's terms are the scaling."""
+    target = _local(product, source, names)
+    if target is None:
+        return False
+    if not is_field(target):
+        later = [read for read in _reads_of(reads, target) if read.start_byte > product.end_byte]
+        if not later:
+            return False
+        target = _local(min(later, key=_start), source, names)
+    return target is not None and is_field(target) and any(
+        product.start_byte <= read.start_byte and read.end_byte <= product.end_byte
+        for read in reads.get(target, []))
+
+
+def _start(node: Node) -> int:
+    return node.start_byte

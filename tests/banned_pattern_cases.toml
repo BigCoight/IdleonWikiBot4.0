@@ -87,7 +87,7 @@
 ["game code in a string"]
 "core/app/captured.py" = 1
 "core/app/views/changelog.py" = 2
-"core/bonuses/flow.py" = 7
+"core/bonuses/flow.py" = 6
 "core/bonuses/places.py" = 3
 "core/bonuses/stacking.py" = 3
 "core/bonuses/terms.py" = 2

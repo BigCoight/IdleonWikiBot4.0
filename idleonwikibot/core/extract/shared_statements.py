@@ -7,8 +7,16 @@ branch returns ``.5 + ... + DNSM.AFKgainzzALL ...``. The branch alone names the
 total, not what it is made of. :func:`shared_for` gives a branch the
 statements, outside every keyed branch and before it, whose guards hold for
 its key and which set a ``DNSM`` value the branch reads (or a statement it
-takes reads, in turn). A guard the key does not settle keeps its statement
-out: what the statement adds is not known to be there for that key.
+takes reads, in turn). A guard the key fails keeps its statement out; a guard
+the key does not settle (``-1 == Dungon()``) is looked through, and the
+statement is kept as it runs where the test holds: a stat's terms are what it
+reads when they apply.
+
+A keyed choice outside the branches is a guard like any other: ``TotalStats``
+scales the worn total, ``"STR" == e ? (... TotalStatsDN * (1 + Talent(96) ...))
+: "AGI" == e ? ...``, before its own ``"STR" == e`` branch reads it. Each arm
+holds where its key test does, and the arm after it where the test fails. The
+right side of ``a && b`` runs where ``a`` holds, of ``a || b`` where it fails.
 """
 
 from __future__ import annotations
@@ -130,13 +138,10 @@ def shared_statements(body: Node, param: str, source: bytes) -> list[Shared]:
                 continue
             effects, test = _effects_and_test(condition)
             for one in effects:
-                if not holds_a_key_test(one):
+                if holds_a_key_test(one):
+                    stack.append((one, guards))
+                else:
                     keep(one, guards)
-            if _is_key_test(test, param, source):
-                # A keyed branch: its body is that key's own, read with its rule.
-                if alternative is not None:
-                    stack.append((alternative, guards))
-                continue
             if consequence is not None:
                 stack.append((consequence, (*guards, (test, True))))
             if alternative is not None:
@@ -145,6 +150,15 @@ def shared_statements(body: Node, param: str, source: bytes) -> list[Shared]:
         if node.type in _STATEMENTS and not holds_a_key_test(node):
             keep(node, guards)
             continue
+        if node.type == "binary_expression" and holds_a_key_test(node):
+            operator = node.child_by_field_name("operator")
+            left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+            said = node_text(operator, source) if operator is not None else ""
+            if left is not None and right is not None and said in {"&&", "||"}:
+                stack.append((right, (*guards, (left, said == "&&"))))
+                if holds_a_key_test(left):
+                    stack.append((left, guards))
+                continue
         if node.type == "sequence_expression":
             # ``return t = DNSM, i = ..., t.h.X = i, "Mining" == e ? ... : ...``: the
             # steps before the keyed chain run first, for every key.
@@ -170,7 +184,7 @@ def shared_for(shared: list[Shared], key: str, start: int, reads: list[Node], pa
     a reset (``SkillStatsDN = 0``) ends it.
     """
     reachable = [one for one in shared if one.node.end_byte <= start and all(
-        settled_by(test, key, param, source) is holds for test, holds in one.guards)]
+        settled_by(test, key, param, source) in (holds, None) for test, holds in one.guards)]
 
     def nearest(before: int, name: str, local: bool) -> int | None:
         for other in range(before - 1, -1, -1):

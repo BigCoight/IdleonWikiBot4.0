@@ -48,6 +48,7 @@ from idleonwikibot.core.bonuses.flow import (
     _reads_of,
     _replaced,
     _write_index,
+    rescaled_field,
 )
 from idleonwikibot.core.bonuses.terms import (
     Term,
@@ -255,7 +256,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 hundredths = hundredths or text_of(right, source).strip("()") == "100"
                 child = _up(parent, source)
                 continue
-            if op == "*" and _number(other):
+            if op == "*" and (_number(other) or rescaled_field(_up(parent, source), source, names, walk.reads)):
                 child = _up(parent, source)
                 continue
             if op in ("*", "/"):
