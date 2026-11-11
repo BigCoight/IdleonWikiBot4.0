@@ -1,0 +1,40 @@
+{{MessageBox
+| label = PEOPLE
+| class = info
+| title = Editor-maintained.
+| content = What the bonus lists need that the game does not state. [[Module:Bonuses]] reads this page's text: saving it updates every list that draws the row.
+}}
+
+One <code>{{tl|TableNote}}</code> per line, inside the table below: the list's title, the bonus's name, and the cells to set (<code>name</code>, <code>system</code>, <code>text</code>, <code>note</code>). A note naming a bonus the list does not have adds it to the list. See [[Template:BonusModifiers]].
+
+{| class="wikitable"
+! List !! Row !! Note
+{{TableNote|DNA Gains|Genetic Splicing|name=[[File:Genetic Splicing Icon.png|32px|link=]] [[Breeding|Genetic Splicing]]|system=[[Breeding|Breeding Upgrade]]|text=+4%/lvl more DNA}}
+{{TableNote|Shiny Chance/Speed|Giant's Eye|name=[[File:Giants Eye.png|32px|link=]] [[Sailing|Giant's Eye]]|system=[[Sailing]]|text=+25/50/75% Shiny Breed Chance/day. Resets when a shiny is bred.}}
+{{TableNote|Buildings|Redox Rates|name={{TalentIcon|Redox Rates|Squire|y}}|system=[[Squire#Redox Rates|Squire Talent]]|text=Build Speed}}
+{{TableNote|Cogs|Fluorescent Flaggies|name=[[File:Fluorescent Flaggies.png|32px|link=]] [[Gem Shop|Fluorescent Flaggies]]|system=[[Gem Shop|Gem Shop Purchase]]|text=50% Faster Flaggy Rate}}
+{{TableNote|Construction EXP Gain|Geared for Success|name=[[File:Geared for Success Achievement.png|32px|link=]] [[Achievements#Frostbite Tundra|Geared for Success]]|system=[[Achievements#Frostbite Tundra-0|W3 Achievement]]|text=+5% Construction EXP gain}}
+{{TableNote|Crop Value|Value GMO|name=[[File:FarmCropBean.png|32px]] [[Farming|Value GMO]]|system=[[Farming]]|text=+% Crop Value per crop you have 10000 of}}
+{{TableNote|OverGrowth|OG Fertilizer|name=[[File:FarmCropBean.png|32px]] [[Farming|OG Fertilizer]]|system=[[Farming]]|text=x higher chance for Overgrowth to occur}}
+{{TableNote|Farming Speed|Speed GMO|name=[[File:FarmCropBean.png|32px]] [[Farming|Speed GMO]]|system=[[Farming]]|text=+% Growth Speed per crop you have 1000 of}}
+{{TableNote|Crop EVO|Evolution GMO|name=[[File:FarmCropBean.png|32px]] [[Farming|Evolution GMO]]|system=[[Farming]]|text=x Crop Evolution Chance per crop you have 200 of}}
+{{TableNote|Forge Cap and Speed|Forge Upgrades|name=[[File:Smithing_Upgrade_Tab.png|32px]] [[Forging|Forge Upgrades]]|system=[[Forging|Forge upgrades]]|text=+ Base Forge Cap}}
+{{TableNote|Skill AFK|Keychains|name=[[File:Gilded Key Chain.png|36px|link=]] Any Tier 3 [[Keychains]]|system=[[Keychains#Misc 2 Rolling|Keychains (Misc2)]]|text=% All Afk Gain}}
+{{TableNote|Skill AFK|Comatose Major (Hy-16)|name=[[File:Hydron Twinkling Star Sign.gif|36px|link=]] [[Star Signs#Hydron-0|Comatose Major (Hy-16)]]|system=[[Star Signs#Hydron-0|Star Signs]]|text=4% Skill AFK Gain (If Lv>90)}}
+{{TableNote|Skill AFK|AFKeylogging Bribe|name={{Icons|Bribes Icon}} [[Stamps#Bribes|AFKeylogging Bribe]]|system=[[Stamps#Bribes|Bribes]]|text=Boosts Skill AFK Gain Rate by +2%}}
+{{TableNote|Skill AFK|Flurbo Shop Stats|name={{Icons|Dungeon Credits Flurbo Edition}} [[Dungeons#Non-Dungeon Stats|Flurbo Shop Stats]]|system=[[Dungeons#Non-Dungeon Stats|Dungeons]]|text=AFK Gains}}
+{{TableNote|Skilling EXP Gain|Double EXP Scheme|name=[[File:Bribes Icon.png|36px|link=]] [[Stamps#Bribes|Double EXP Scheme]]|system=[[Stamps#Bribes|Bribes]]|text=% Chance for 2x EXP when claiming AFK}}
+{{TableNote|Laboratory Line Width|Laboratory|name=[[File:Laboratory Skill Icon.png]] [[Laboratory]]|system=Laboratory Level|text=+2 PX Line Width per Level}}
+{{TableNote|Anvil Production|Acme Anvil|name={{TalentIcon|Acme Anvil|Archer|y}}|system=[[Archer#Acme Anvil|Archer Talent]]|text=Anvil Production Points}}
+{{TableNote|Crafting|Blacksmith Box (Bonus 3)|name={{Icons|Smith Shipment}} [[Post Office#Upgrade Tab 1|Blacksmith Box (Bonus 3)]]|system=[[Post Office#Upgrade Tab 1|Post Office]]|text=% Chance for +1 Upgrade Slot on crafted items}}
+{{TableNote|Shiny Critters|Shiny Chance|name={{Icons|Gold Arcade Ball}} [[Arcade#The_Golden_Ball_Shop!!!|Shiny Chance]]|system=[[Arcade#The_Golden_Ball_Shop!!!|Arcade Shop]]|text=Shiny Chance}}
+{{TableNote|Shiny Critters|Shiny Snitch|name={{Icons|Shiny Snitch}} [[Worship#Shiny Snitch|Shiny Snitch]]|system=[[Worship#Shiny Snitch|Prayers]]|text=Bonus: Shiny Critters drop in bundles of instead of 1<br/>Curse: Your Shiny chance is now x lower}}
+{{TableNote|Shiny Critters|Come 'ere Critters!|name={{Icons|Frostbite Tundra Merit}} [[Tasks/Frostbite_Tundra#Come_'ere_Critters!|Come 'ere Critters!]]|system=[[Tasks/Frostbite_Tundra|W3 Tasks]]|text=2% Shiny Chance per task level}}
+{{TableNote|Trapping Power & Efficiency|Trapping Obols|name={{Icons|Silver Obol of Trapping}} [[Obols#Obols|Trapping Obols]]|system=[[Obols#Obols|Obols]]|text=Trapping Power and AGI}}
+{{TableNote|Trapping Power & Efficiency|Arcade Bonus|name=[[File:Gold Arcade Ball.png|36px|link=]] [[Arcade#The_Golden_Ball_Shop!!!|Arcade Bonus]]|system=[[Arcade#The_Golden_Ball_Shop!!!|Golden Ball Shop]]|text=Trapping Efficiency}}
+{{TableNote|Worship Tower Defense|Dream_Upgrade_6|name={{Icons|Dream_Upgrade_6|64|Equinox|text=Slow Roast Wiz}}|system=[[Equinox]]|text=+% tower dmg every second for all towers in worship, resets when a new wave starts. Only starts working after 10 seconds.}}
+{{TableNote|Worship Tower Defense|Carbon|name=[[File:Carbon - Wizard Maximizer.png|64px]] [[Atom Collider|Carbon]]|system=[[Atom Collider]]|text=All wizard towers in get a +2% damage bonus for each wizard tower level above 50 in construction.}}
+{{TableNote|Worship Tower Defense|Cannoli|name={{Icons|Cannoli|text=Cannoli}}|system=[[Cooking#Meals|Cooking Meal]]|text=% Points earned during Tower Defense}}
+{{TableNote|Worship Tower Defense|Salt Lick (Bonus 7)|name={{Icons|Salt Lick}} [[Construction#Salt Lick|Salt Lick (Bonus 7)]]|system=[[Construction#Salt Lick|Construction]]|text=+{5 per level}% Points Earned during Worship Tower Defence from killing monsters.}}
+{{TableNote|Worship Power & Efficiency|Worship Obols|name={{Icons|Silver Obol of Worship}} [[Obols#Obols|Worship Obols]]|system=[[Obols#Obols|Obols]]|text=Worship Power and WIS}}
+|}

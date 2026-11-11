@@ -1532,9 +1532,10 @@ table.gt-ncards.gt-slots:not(.gt-as-table) > tbody > tr > td.gt-empty {
 	}
 }
 
-/* A card's level box is pinned to the card's top right corner, in every card look, and the
-   name keeps clear of it. The top line holds only the picture and the name, at least as
-   tall as the box: a zero-height break sends every chip below it. */
+/* A card's level box is pinned to the card's top right corner, in every card look. The top
+   line holds only the picture, the name and a spacer the box's size at its right end, so the
+   corner is kept whatever the card puts first: a zero-height break sends every chip below it,
+   and a card with no picture or name on that line gives the box a line of its own. */
 table.gt-ncards.gt-as-cards > tbody > tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
 	position: relative;
 }
@@ -1546,8 +1547,12 @@ table.gt-ncards.gt-as-cards > tbody > tr > td .gt-level {
 	float: none;
 	margin: 0;
 }
-table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title > div:first-child {
-	padding-right: 72px;
+table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level]::after {
+	content: "";
+	order: 0;
+	flex: 0 0 72px;
+	height: 24px;
+	margin-left: auto;
 }
 table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level]::before {
 	content: "";
@@ -1570,8 +1575,12 @@ table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title {
 		float: none;
 		margin: 0;
 	}
-	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level] > td.gt-title > div:first-child {
-		padding-right: 72px;
+	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level]::after {
+		content: "";
+		order: 0;
+		flex: 0 0 72px;
+		height: 24px;
+		margin-left: auto;
 	}
 	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level]::before {
 		content: "";
