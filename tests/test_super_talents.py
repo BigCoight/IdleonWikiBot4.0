@@ -18,6 +18,7 @@ from idleonwikibot.core.logic.rule_environment import (
     GameValue,
     build_profile,
 )
+from idleonwikibot.core.wiki.blocks import holds
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts._core.rules import Rules
 from idleonwikibot.facts.talents.super_talent_unlock import SUPER_TALENT_UNLOCK
@@ -40,6 +41,15 @@ Q.click=function(){(1==x._customBlock_RunCodeOfTypeXforThingY("TalentBannedforAl
 def _no_section(name: str) -> GameValue:
     """The test build holds no section."""
     raise KeyError(name)
+
+
+class _Inner(BaseModel):
+    real: bool
+
+
+class _Holder(BaseModel):
+    flag: bool
+    inner: _Inner
 
 
 class _Row(BaseModel):
@@ -116,5 +126,16 @@ def test_the_page_lists_exactly_the_answered_talents(newest: Callable[[], Versio
     build = newest()
     page = _Page.model_validate_json(SuperTalents(Source.for_version(build), build.version).page().text)
     rows = SuperTalent.load(build).as_list
-    assert [one.id for one in page.tables.banned.rows] == [one.id for one in rows if one.banned]
-    assert [one.id for one in page.tables.needs_unlock.rows] == [one.id for one in rows if one.needs_unlock]
+    assert [one.id for one in page.tables.banned.rows] == [one.id for one in rows if one.banned and one.detail.real]
+    assert [one.id for one in page.tables.needs_unlock.rows] == [one.id for one in rows if one.needs_unlock and one.detail.real]
+
+
+def test_a_real_talent_has_a_name_and_a_blank_number_has_none(newest: Callable[[], Version]) -> None:
+    rows = SuperTalent.load(newest()).as_list
+    assert all(one.name for one in rows if one.detail.real)
+    assert any(not one.detail.real for one in rows)
+
+
+def test_a_table_keeps_the_rows_whose_every_field_holds() -> None:
+    held = _Holder(flag=True, inner=_Inner(real=False))
+    assert holds(held, "flag") and not holds(held, "inner.real") and not holds(held, "flag.real")

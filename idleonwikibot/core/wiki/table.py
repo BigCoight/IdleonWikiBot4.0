@@ -176,6 +176,11 @@ class PageInput:
     most: int | None = None
 
 
+#: The fields a row must hold to be kept: one, or several that must all hold; each may be a dotted path
+#: into a held model (``detail.real``).
+type Where = str | tuple[str, ...]
+
+
 @dataclass
 class Table[R: PageRow = Mapping[str, Json]]:
     """One table a subject declares.
@@ -203,7 +208,8 @@ class Table[R: PageRow = Mapping[str, Json]]:
             publishes.
         names: For a data-only table: a row field's key on the page where it is not the
             repository's (``{"rocks_to_clear": "rocks"}``), kept while the page's module reads it.
-        where, order: Only the rows whose field of that name holds; the field (or fields) the rows
+        where, order: Only the rows whose field of that name holds (several: all of them; a dotted
+            path reads a held model's field, ``detail.real``); the field (or fields) the rows
             are ordered by, where it is not the source's order.
         computed: For a data-only table: fields worked out from the row, each
             by a function of the row.
@@ -276,7 +282,7 @@ class Table[R: PageRow = Mapping[str, Json]]:
     files: Mapping[str, str | Callable[[R], str | None]] = dataclasses.field(default_factory=dict)
     computed: Mapping[str, Callable[[R], JsonLike]] = dataclasses.field(default_factory=dict)
     names: Mapping[str, str] = dataclasses.field(default_factory=dict)
-    where: str | None = None
+    where: Where | None = None
     order: str | tuple[str, ...] | None = None
     records: Mapping[str, Sequence[str]] = dataclasses.field(default_factory=dict)
     pictures: Sequence[str] = ()

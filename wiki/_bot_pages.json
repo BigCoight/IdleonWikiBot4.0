@@ -6324,6 +6324,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:SuperTalents",
+  "revid": 107916,
+  "summary": "Module for the Super Talents data page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SuperTalents/data.json",
+  "revid": 107893,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SushiStation/doc",
   "revid": 103663,
   "summary": "What this module is, and where its help is",
@@ -8295,6 +8307,12 @@
   "title": "User:BigCoight/sandbox/Subject Modules/Changes",
   "revid": 103261,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Super Talents",
+  "revid": 107917,
+  "summary": "Sandbox draft: Super Talents",
   "how": "created by the bot"
  },
  {
