@@ -8,6 +8,12 @@ from idleonwikibot.models.world_6.orblet_market.orblet_glorification import (
 from idleonwikibot.models.world_6.orblet_market.orblet_market_price import (
     OrbletMarketPrice as OrbletMarketPrice,
 )
+from idleonwikibot.models.world_6.orblet_market.orblet_offer import (
+    OrbletOffer as OrbletOffer,
+)
+from idleonwikibot.models.world_6.orblet_market.orblet_offer import (
+    OrbletOfferRow as OrbletOfferRow,
+)
 from idleonwikibot.repos.world_6.orblet_market.orblet_glorification_repo import (
     OrbletGlorificationRepo as OrbletGlorificationRepo,
 )
@@ -19,4 +25,11 @@ from idleonwikibot.repos.world_6.orblet_market.orblet_market_upgrade import (
 )
 from idleonwikibot.repos.world_6.orblet_market.orblet_market_upgrade_repo import (
     OrbletMarketUpgradeRepo as OrbletMarketUpgradeRepo,
+)
+from idleonwikibot.repos.world_6.orblet_market.orblet_shop import (
+    OrbletOfferRepo as OrbletOfferRepo,
+)
+from idleonwikibot.repos.world_6.orblet_market.orblet_shop import OrbletShop as OrbletShop
+from idleonwikibot.repos.world_6.orblet_market.orblet_shop import (
+    OrbletShopListingRepo as OrbletShopListingRepo,
 )

@@ -55,6 +55,13 @@ def test_spaced_words_splits_at_the_pipes_and_spaces_each_word() -> None:
     assert spaced_words(GameText("broken_homes|more_widows")) == ["broken homes", "more widows"]
 
 
+def test_fields_of_lays_one_record_over_another_but_the_names_left_out() -> None:
+    from idleonwikibot.models._core.field_reads import fields_of
+    from idleonwikibot.models.world_1.statues.statue_flair import StatueFlairTier
+
+    assert fields_of(StatueFlairTier(tier=1, cost=10, exp_multi=7), {"exp_multi"}) == {"tier": 1, "cost": 10}
+
+
 def test_review_measure_groups_one_function_under_two_names(tmp_path: Path) -> None:
     body = "    total = 0\n    for one in items:\n        total += one\n    return total\n"
     (tmp_path / "a.py").write_text(f"def summed(items):\n    \"\"\"Doc.\"\"\"\n{body}", encoding="utf-8")

@@ -107,6 +107,12 @@ class JoinedParts:
         return field_value(self._primary, name)
 
 
+def fields_of(record: BaseModel, without: Collection[str] = ()) -> dict[str, object]:
+    """A record's fields by name, as a model's ``from_record`` takes them as ``given``, but those ``without``
+    names: one row's fields laid over another record."""
+    return {name: field_value(record, name) for name in type(record).model_fields if name not in without}
+
+
 class RecordParts:
     """A record read with further values, as ``model_validate(from_attributes=True)`` reads it: each of
     ``given`` by its name, else the record's own field.

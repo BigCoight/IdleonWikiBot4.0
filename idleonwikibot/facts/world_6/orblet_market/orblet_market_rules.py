@@ -10,5 +10,6 @@ ORBLET_MARKET_RULES = rules_fact(
     "Thingies",
     ("OrbletMarketCost", "OrbletMarketBonus"),
     "what an Orblet Shop level costs and what it gives",
+    page_inputs={"OrbletMarketCost": {"L": "RoyalG[23][t]"}},
     place=Place("Orblet Market"),
 )

@@ -1930,11 +1930,6 @@
 "reportUnknownVariableType" = 2
 "reportUnnecessaryComparison" = 1
 
-["idleonwikibot/subjects/all_systems/royal_guardian.py"]
-"reportUnknownLambdaType" = 2
-"reportUnknownMemberType" = 3
-"reportUnknownVariableType" = 3
-
 ["idleonwikibot/subjects/card_pack.py"]
 "reportUnknownArgumentType" = 2
 "reportUnknownMemberType" = 7

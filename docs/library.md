@@ -32,6 +32,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `chosen` (`core.wiki.numbers`): Which template one field's values go through
 - `positional` (`core.wiki.numbers`): One published number as digits the templates can read
 - `figure` (`core.wiki.numbers`): A number to ``digits`` significant figures, written positionally
+- `to_places` (`core.wiki.numbers`)
+- `to_places` (`core.wiki.numbers`)
+- `to_places` (`core.wiki.numbers`)
 - `to_places` (`core.wiki.numbers`): A figure as a page shows it to ``places`` decimal places: ``3.333`` to one place is ``3.3`` (Python's rounding of the float, a half to the even neighbour where the float holds it exactly); None stays None
 - `places_then_commas` (`core.wiki.numbers`): A figure to ``places`` decimal places below ``whole_from``, and whole with commas from there: ``2.01``, ``2,000,000``
 - class `Labelled` (`core.wiki.numbers`): An amount with the label a page writes after it (``5`` ``STR``)

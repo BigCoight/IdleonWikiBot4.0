@@ -3712,10 +3712,6 @@
 "explicit-any" = 9
 "misc" = 70
 
-["idleonwikibot/subjects/all_systems/royal_guardian.py"]
-"explicit-any" = 9
-"misc" = 86
-
 ["idleonwikibot/subjects/card_pack.py"]
 "explicit-any" = 10
 "misc" = 193

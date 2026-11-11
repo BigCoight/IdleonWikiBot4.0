@@ -5,11 +5,11 @@
 [limit]
 long_functions = 77
 pending_constants = 57
-one_module_folders = 148
+one_module_folders = 147
 ported_formulas = 28
 hand_readers = 21
 known_failures = 81
-subject_shortcuts = 3064
+subject_shortcuts = 3015
 hand_rules = 192
 "any:core/app" = 90
 "any:core/bonuses" = 3
@@ -30,4 +30,4 @@ hand_rules = 192
 "any:facts" = 0
 "any:models" = 18
 "any:repos" = 191
-"any:subjects" = 721
+"any:subjects" = 712

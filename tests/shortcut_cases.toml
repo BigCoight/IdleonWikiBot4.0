@@ -59,14 +59,6 @@
 "rounding" = 8
 "untyped read" = 2
 
-["subjects"."subjects/all_systems/royal_guardian.py"]
-"formula" = 11
-"lambda" = 1
-"lookup" = 12
-"method" = 12
-"rounding" = 9
-"untyped read" = 4
-
 ["subjects"."subjects/card_pack.py"]
 "formula" = 25
 "game code" = 3
@@ -1367,9 +1359,6 @@
 "fact lookup" = 1
 
 ["hand rebuilds"."subjects/_core/editions.py"]
-"unit scaling" = 2
-
-["hand rebuilds"."subjects/all_systems/royal_guardian.py"]
 "unit scaling" = 2
 
 ["hand rebuilds"."subjects/card_pack.py"]

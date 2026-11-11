@@ -21,6 +21,9 @@ from idleonwikibot.models.world_6.royal_armory.royal_parchment_drops import (
 from idleonwikibot.models.world_6.royal_armory.royal_resource import (
     RoyalResource as RoyalResource,
 )
+from idleonwikibot.models.world_6.royal_statues.royal_listing import (
+    OutpostListing as OutpostListing,
+)
 from idleonwikibot.repos.world_6.royal_armory.armory_fills_facts import (
     ArmoryFillsFacts as ArmoryFillsFacts,
 )
@@ -44,4 +47,7 @@ from idleonwikibot.repos.world_6.royal_armory.royal_parchment_drops_facts import
 )
 from idleonwikibot.repos.world_6.royal_armory.royal_resource_repo import (
     RoyalResourceRepo as RoyalResourceRepo,
+)
+from idleonwikibot.repos.world_6.royal_statues.royal_listing_repo import (
+    OutpostListingRepo as OutpostListingRepo,
 )

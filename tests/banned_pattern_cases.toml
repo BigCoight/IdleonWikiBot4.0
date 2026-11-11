@@ -404,7 +404,6 @@
 "repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py" = 1
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py" = 1
-"subjects/all_systems/royal_guardian.py" = 1
 "subjects/card_pack.py" = 1
 "subjects/npcs/npc.py" = 5
 "subjects/world_1/anvil/anvil.py" = 1
@@ -495,7 +494,6 @@
 "repos/world_6/sneaking/beanstalk_food_repo.py" = 1
 "repos/world_6/sneaking/jade_emporium/jade_emporium_order_repo.py" = 1
 "repos/world_6/sneaking/sneaking_mastery_loot_repo.py" = 2
-"subjects/all_systems/royal_guardian.py" = 1
 "subjects/events/page.py" = 1
 "subjects/npcs/npc.py" = 6
 "subjects/talents/talent_book_library/talent_book_library.py" = 1
@@ -764,7 +762,6 @@
 "subjects/account/pack_mule/pack_mule.py" = 7
 "subjects/account/tome.py" = 9
 "subjects/account/upgrade_vault.py" = 9
-"subjects/all_systems/royal_guardian.py" = 10
 "subjects/card_pack.py" = 11
 "subjects/events/birthday_card.py" = 5
 "subjects/events/box_text.py" = 6

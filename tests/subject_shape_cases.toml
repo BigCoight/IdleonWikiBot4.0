@@ -35,12 +35,6 @@
 "regex" = 4
 "string rows" = 3
 
-["subjects/all_systems/royal_guardian.py"]
-"cast" = 14
-"hand code" = 56
-"string rows" = 4
-"validation" = 1
-
 ["subjects/card_pack.py"]
 "cast" = 10
 "hand code" = 162

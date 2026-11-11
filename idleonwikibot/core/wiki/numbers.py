@@ -43,7 +43,7 @@ from decimal import Decimal
 from enum import StrEnum
 from fractions import Fraction
 from functools import cache
-from typing import Protocol
+from typing import Protocol, overload
 
 from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.wiki import template
@@ -194,6 +194,12 @@ def figure(value: object, digits: int = 10) -> str:
 
 
 
+@overload
+def to_places(value: float, places: int) -> float: ...
+@overload
+def to_places(value: None, places: int) -> None: ...
+@overload
+def to_places(value: float | None, places: int) -> float | None: ...
 def to_places(value: float | None, places: int) -> float | None:
     """A figure as a page shows it to ``places`` decimal places: ``3.333`` to one place is ``3.3`` (Python's
     rounding of the float, a half to the even neighbour where the float holds it exactly); None stays None."""
