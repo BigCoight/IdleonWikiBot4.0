@@ -214,8 +214,8 @@ class CountedLevel(TypedDict):
 
 class Counted(NamedTuple):
     """A source of a max level a subject counts itself: what it adds each time, the most times
-    (None: no top), and what a time is: empty for its own level, ``whole`` for the amount once
-    more (an artifact's tiers), or the word for it (``purchase``)."""
+    (None: no top), and what a time is: empty for its own level, or the word for it
+    (``purchase``, an artifact's ``tier``)."""
 
     each: float
     times: int | None
@@ -247,7 +247,7 @@ def counted_level(named: Mapping[str, Mapping[str, object]], base: float, counte
         top = None if one.times is None else one.each * one.times
         if one.times is None:
             row["perLevel"] = one.each
-        elif one.times == 1 or one.by == "whole":
+        elif one.times == 1:
             row["fixed"] = top
         else:
             row |= {"perLevel": one.each, "mostLevels": one.times}

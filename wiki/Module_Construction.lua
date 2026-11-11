@@ -65,8 +65,8 @@ layout.tinyCogs = {
     columns = {
         { kind = 'plain', head = 'Tier', id = 'tier', field = 'tier_shown' },
         { kind = 'chance', head = 'Chance', id = 'chance', field = 'chance' },
-        -- The chances once the Menagerie unlock that adds a climb is owned.
-        { kind = 'chance', head = 'With the Menagerie unlock', id = 'chance_unlocked', field = 'chance_unlocked' },
+        -- The chances once the Menagerie unlock is owned; left out where the unlock changes no chance without a start bonus.
+        { kind = 'chance', head = 'With the Menagerie unlock', id = 'chance_unlocked', field = 'chance_unlocked', empty = '', trim = true },
         -- The chances at the start cap, the most any start bonus gives.
         { kind = 'chance', head = 'With the most start bonus', id = 'chance_most', field = 'chance_most' },
         {

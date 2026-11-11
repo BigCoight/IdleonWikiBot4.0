@@ -19,16 +19,13 @@ read from the arithmetic around the term, never from its text:
   100 + …``, and never reads it): not part of the stat. Reported only where it
   is the term's sole place.
 
-A factor on the right of a ``/`` divides the stat instead (``divides``): Gaming
-Speed's bonuses shorten the growth time. Rounding (``floor``, ``round``,
-``ceil``), parentheses, ``asNumber``, the branches of a choice, the ``.h`` step
-of a map read (``DNSM.h.AlchBubbles.h.W6``) and the last value of a comma
-sequence are looked through. A term held in a local first
-(``var e = a + b; return 1 + e / 100``) is followed to where the local is read,
-and so is a map entry written through a local bound to a ``DNSM`` field
-(``t = DNSM.h.TotStatMAP; t.h[e] = i; return DNSM.h.TotStatMAP.h[e]``). A place
-none of these describe is ``unclassified``, with the code around it, never
-guessed.
+A factor on the right of a ``/`` divides the stat (``divides``): Gaming Speed's bonuses shorten the
+growth time. Rounding (``floor``, ``round``, ``ceil``), parentheses, ``asNumber``, the branches of a
+choice, the ``.h`` step of a map read (``DNSM.h.AlchBubbles.h.W6``) and the last value of a comma
+sequence are looked through. A term held in a local first (``var e = a + b; return 1 + e / 100``) is
+followed to where the local is read, and so is a map entry written through a local bound to a
+``DNSM`` field (``t = DNSM.h.TotStatMAP; t.h[e] = i; return DNSM.h.TotStatMAP.h[e]``). A place none
+of these describe is ``unclassified``, with the code around it, never guessed.
 """
 
 from __future__ import annotations
@@ -48,6 +45,7 @@ from idleonwikibot.core.bonuses.flow import (
     _reads_of,
     _replaced,
     _write_index,
+    rescaled_field,
 )
 from idleonwikibot.core.bonuses.terms import (
     Term,
@@ -184,9 +182,9 @@ def _is_one(node: Node, source: bytes) -> bool:
 
 
 class _Walk:
-    """One rule's code, its reads indexed, and the place of each read worked once."""
+    """One rule's code, its reads indexed, the place of each read worked once; ``total``: see field_stacking."""
 
-    def __init__(self, source: bytes, root: Node) -> None:
+    def __init__(self, source: bytes, root: Node, total: str = "") -> None:
         self.source = source
         tables = _aliases(root, source)
         self.names = _Names(tables, _field_locals(root, source, tables),
@@ -195,6 +193,7 @@ class _Walk:
         self.writes = _write_index(root, source, self.names)
         self._places: dict[tuple[int, int], set[Stacking]] = {}
         self.valued = _returns_a_value(root)
+        self.total = total
 
     def place(self, node: Node) -> set[Stacking]:
         key = (node.start_byte, node.end_byte)
@@ -223,7 +222,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
             # copied into a field nothing here reads again is a store, not part
             # of the value, and a local read back into itself adds nothing it
             # has not already said. `s += x` sums x into s.
-            if parent.type == "augmented_assignment_expression":
+            if parent.type == "augmented_assignment_expression" and not walk.total:
                 members, group = max(members, 2), parent.start_byte
             writes = [] if local.startswith("DNSM.") else walk.writes.get(local, [])
             later = [read for read in _reads_of(walk.reads, local)
@@ -249,13 +248,15 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                         return {Stacking(f"{kind} group", group=f"{top.start_byte if len(terms) > 1 else group}",
                                          divides=inverted)}
                     return {Stacking(kind, divides=inverted)}
-                members, group, child = max(members, len(terms)), top.start_byte, top
+                if not (walk.total and rescaled_field(top, source, names, walk.reads, walk.total)):  # a total summed into itself
+                    members, group = max(members, len(terms)), top.start_byte
+                child = top
                 continue
             if op == "/" and left == child and right is not None and _number(right):
                 hundredths = hundredths or text_of(right, source).strip("()") == "100"
                 child = _up(parent, source)
                 continue
-            if op == "*" and _number(other):
+            if op == "*" and (_number(other) or walk.total and rescaled_field(_up(parent, source), source, names, walk.reads, walk.total)):
                 child = _up(parent, source)
                 continue
             if op in ("*", "/"):
@@ -422,13 +423,13 @@ def term_stacking(code: str) -> dict[Term, set[Stacking]]:
 
 
 def field_stacking(code: str, field: str) -> set[Stacking]:
-    """How the rule reads the ``DNSM`` field ``field`` into its value, every
-    place: for a total the game builds before the rule runs (``TotalStatsDN``,
-    which the equipment loop sums), where the rule resets it and so reads it
-    back as no term."""
+    """How the rule reads the ``DNSM`` field ``field`` into its value, every place: for a
+    total the game builds before the rule runs (``TotalStatsDN``, which the equipment loop
+    sums), reset by the rule and so read back as no term. A sum or product the rule writes
+    back into the total is looked through: the rows it sums stay added."""
     source = code.encode()
     root = parse(source).root_node
-    walk = _Walk(source, root)
+    walk = _Walk(source, root, total=field)
     found: set[Stacking] = set()
     for node in walk_tree(root):
         hit = _table_field(node, source, walk.names.tables)

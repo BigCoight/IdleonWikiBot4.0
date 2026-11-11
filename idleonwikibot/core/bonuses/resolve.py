@@ -29,18 +29,13 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.terms import Argument, Term
+from idleonwikibot.core.bonuses.working import Working
+from idleonwikibot.core.bonuses.working import as_key as _same
 from idleonwikibot.repos._core.overrides import load
+
 
 #: How a key is compared with the field it indexes. Numbers are compared as the
 #: game writes them, so 10 and "10" are one key.
-_NUMBER = re.compile(r"^-?\d+(\.0+)?$")
-
-
-def _same(value: Any) -> str:
-    text = str(value)
-    return str(int(float(text))) if _NUMBER.match(text) else text
-
-
 def _misc_text(value: Any) -> str:
     """An item's misc stat as the game keys it: the text without its number.
 
@@ -205,23 +200,6 @@ class Source:
             return None
         found = term.args[self.slot]
         return found - self.slot_from if isinstance(found, int | float) else found
-
-
-@dataclass(frozen=True, slots=True)
-class Working:
-    """A kind of term that is not a bonus: arithmetic, a state, a progress count."""
-
-    call: str = ""
-    table: str = ""
-    save: str = ""
-    dispatch: str = ""
-    reason: str = ""
-
-    def reads(self, term: Term) -> bool:
-        name = {"call": self.call, "table": self.table, "save": self.save}[term.kind]
-        if not name or term.name != name:
-            return False
-        return not self.dispatch or (bool(term.args) and term.args[0] == self.dispatch)
 
 
 @dataclass(frozen=True, slots=True)

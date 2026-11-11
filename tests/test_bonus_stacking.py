@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.core.bonuses.stacking import term_stacking
+from idleonwikibot.core.bonuses.stacking import field_stacking, term_stacking
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
@@ -166,3 +166,23 @@ def test_a_term_that_picks_an_entry_is_a_gate() -> None:
     # Egg Capacity reads Breeding[0][3 + capacity - 1]: the term picks a slot.
     found = _named(f'return a.engine.getGameAttribute("Breeding")[0][3+{A}-1]')
     assert found["Bonus('A', 0, 0)"] == {"gate"}
+
+
+def test_a_total_scaled_and_written_back_keeps_its_carriers_added() -> None:
+    # TotalStats scales the worn total (`i = DN * (1 + x / 100); t.h.DN = i`)
+    # before the stat adds it: the rows summed into the total are still added,
+    # and the scaling is a percent of its own.
+    code = (f"function _(){{t={DNSM};i=c.asNumber({DNSM}.h.DN)*(1+{B}/100);t.h.DN=i;"
+            f"t={DNSM};i=c.asNumber({DNSM}.h.DN);i+={A};t.h.DN=i;"
+            f"t={DNSM};i=c.asNumber({DNSM}.h.DN)+c.asNumber({DNSM}.h.DN2);t.h.DN=i;"
+            f"return 2*(1+{C}/100)*c.asNumber({DNSM}.h.DN)}}")
+    assert {one.kind for one in field_stacking(code, "DN")} == {"multiplier"}
+    assert _named(code[len("function _(){"):-1])["Bonus('B', 0, 0)"] == {"percent"}
+
+
+def test_a_local_set_on_every_arm_after_an_earlier_binding_holds_the_arms_field() -> None:
+    code = (f"t={DNSM};t.h.X=1;"
+            f"return (1==q?(t={DNSM}.h.TotStatMAP,i={A}):(t={DNSM}.h.TotStatMAP,i={B}),"
+            f"t.h[e]=i,{DNSM}.h.TotStatMAP.h[e])")
+    found = _named(code)
+    assert found["Bonus('A', 0, 0)"] == found["Bonus('B', 0, 0)"] == {"added"}
