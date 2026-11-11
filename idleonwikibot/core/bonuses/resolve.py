@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.terms import Argument, Term
-from idleonwikibot.core.bonuses.working import Working
+from idleonwikibot.core.bonuses.working import Working, dispatches
 from idleonwikibot.core.bonuses.working import as_key as _same
 from idleonwikibot.repos._core.overrides import load
 
@@ -72,7 +72,7 @@ class Source:
     call: str = ""
     table: str = ""
     save: str = ""
-    #: A dispatch key the call's first argument must equal; for a save read, its first index.
+    #: The leading arguments (a save read's indexes) the term must carry: :func:`working.dispatches`.
     dispatch: str = ""
     #: A dispatch key the first argument starts with, the rest of it being the
     #: row's key: ``ArbitraryCode("StatueBonusGiven2")`` reads statue 2.
@@ -155,7 +155,7 @@ class Source:
         elif term.kind != "call" or term.name != self.call:
             return False
         # Compared as text: a save read's first index is a number (``Tasks[2]`` is dispatch "2").
-        if self.dispatch and not (term.args and _same(term.args[0]) == _same(self.dispatch)):
+        if self.dispatch and not dispatches(self.dispatch, term.args):
             return False
         if self.prefix:
             first = term.args[0] if term.args else None

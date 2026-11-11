@@ -1157,12 +1157,22 @@ evidence = "FarmingStuffs(\"LankRankUpgBonus\", t): CustomLists.NinjaInfo[36][t]
 
 [[source]]
 call = "FarmingStuffs"
-dispatch = "BasketUpgQTY"
+dispatch = "BasketUpgQTY,0"
 key = 2
 repository = "FarmingMarketUpgradeRepo"
 match = "#position"
 text = "bonus"
 evidence = "FarmingStuffs(\"BasketUpgQTY\", 0, i): FarmUpg[2+i]*CustomLists.MarketInfo[i][8], the market upgrade i."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "BasketUpgQTY,1|99"
+key = 2
+key_offset = -8
+repository = "FarmingMarketUpgradeRepo"
+match = "#position"
+text = "bonus"
+evidence = "FarmingStuffs(\"BasketUpgQTY\", t, i) for t 1 or 99: FarmUpg[2+i+8]*CustomLists.MarketInfo[i+8][8], the market's second page (the GMOs; 99 times the crops counted), upgrade i+8."
 
 [[source]]
 call = "FarmingStuffs"
