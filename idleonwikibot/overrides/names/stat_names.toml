@@ -463,6 +463,10 @@ rule = "GamingStatType.SproutValueNonPlantMulti"
 name = "Gaming Bits"
 
 [[stat]]
+rule = "Screen.NuggetRegen"
+name = "Nugget Regen"
+
+[[stat]]
 rule = "GamingStatType.GamingExpPCT"
 name = "Gaming EXP"
 
