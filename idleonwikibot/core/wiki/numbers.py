@@ -206,6 +206,11 @@ def to_places(value: float | None, places: int) -> float | None:
     return None if value is None else round(value, places)
 
 
+def nonzero(value: int) -> int | None:
+    """A count, or None where it is 0: a cell left empty where nothing is needed."""
+    return value if value else None
+
+
 def places_then_commas(value: float, places: int, whole_from: float) -> str:
     """A figure to ``places`` decimal places below ``whole_from``, and whole with commas from there:
     ``2.01``, ``2,000,000``."""

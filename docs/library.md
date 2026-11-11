@@ -36,6 +36,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `to_places` (`core.wiki.numbers`)
 - `to_places` (`core.wiki.numbers`)
 - `to_places` (`core.wiki.numbers`): A figure as a page shows it to ``places`` decimal places: ``3.333`` to one place is ``3.3`` (Python's rounding of the float, a half to the even neighbour where the float holds it exactly); None stays None
+- `nonzero` (`core.wiki.numbers`): A count, or None where it is 0: a cell left empty where nothing is needed
 - `places_then_commas` (`core.wiki.numbers`): A figure to ``places`` decimal places below ``whole_from``, and whole with commas from there: ``2.01``, ``2,000,000``
 - class `Labelled` (`core.wiki.numbers`): An amount with the label a page writes after it (``5`` ``STR``)
 - `signed_amounts` (`core.wiki.numbers`): Amounts with their labels, each signed: ``+5 STR, -1 AGI``
@@ -56,6 +57,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `dated` (`core.wiki.words`): A day as :func:`long_day` writes it, or the build (``Version 1.02``) where it is not known
 - `span` (`core.wiki.words`): From ``start`` to ``end``, with an en dash: ``March 17, 2026 &ndash; Current``
 - `capitalised` (`core.wiki.words`): The game's words as the wiki writes a name of them, each capitalised once: a purchase's, a talent's
+- `yes_no` (`core.wiki.words`): A flag as a table cell says it: ``Yes`` or ``No``
 - `blank_if_none` (`core.wiki.words`): ``text``, or the empty text a page tests for where there is none
 - `with_added` (`core.wiki.words`): ``text``, then ``label`` and ``added`` on a line of their own; ``label`` and ``added`` alone where ``text`` is ``no_text`` (a placeholder, not text); ``text`` where nothing is added
 - `ordinal` (`core.wiki.words`): An ordinal: 1st, 2nd, 3rd, 9th, 26th

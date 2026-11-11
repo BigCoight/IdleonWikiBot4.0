@@ -97,6 +97,11 @@ def capitalised(name: object) -> str:
     return string.capwords(str(name).lower())
 
 
+def yes_no(held: bool) -> str:
+    """A flag as a table cell says it: ``Yes`` or ``No``."""
+    return "Yes" if held else "No"
+
+
 def blank_if_none(text: str | None) -> str:
     """``text``, or the empty text a page tests for where there is none."""
     return "" if text is None else text

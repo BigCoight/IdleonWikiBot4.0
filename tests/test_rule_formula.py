@@ -27,7 +27,6 @@ from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.facts._core.rules import GameRule
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.account import upgrade_vault
 from idleonwikibot.subjects.world_1.dungeons import dungeon_items
 from idleonwikibot.subjects.world_1.orion import orion
 from idleonwikibot.subjects.world_2.poppy import poppy
@@ -172,7 +171,6 @@ PAGES = (
     CostPage(sneaking.COST, lambda source: sneaking._payload(source, "")["upgrades"], "costFormula", None, UNCAPPED),
     CostPage(windwalker.COMPASS, lambda source: windwalker._lists(source)["compass"], "costFormula", "costToMax",
              "maxLevel"),
-    CostPage(upgrade_vault.GLIMBO_COST_READ, upgrade_vault._glimbo, "cost_formula", None, UNCAPPED),
 )
 
 

@@ -27,8 +27,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.facts._core.registry import fact_named
-from idleonwikibot.facts._core.rules import GameRule, Rules
-from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
+from idleonwikibot.facts._core.rules import Rules
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
@@ -36,7 +35,6 @@ from idleonwikibot.repos.account.minigames.arcane_crystal_step_facts import (
     ArcaneCrystalStepFacts,
 )
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
-from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.world_2.killroy.killroy_prime_facts import KillroyPrimeFacts
 from idleonwikibot.repos.world_2.post_office.post_office_streak_facts import (
     PostOfficeStreakFacts,
@@ -78,7 +76,7 @@ from idleonwikibot.repos.world_7.zenith_market.zenith_market_cost_facts import (
 from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import (
     ZenithMarketUpgradeRepo,
 )
-from idleonwikibot.subjects.account import tome, upgrade_vault
+from idleonwikibot.subjects.account import tome
 from idleonwikibot.subjects.enemies.boss import Bosses
 from idleonwikibot.subjects.talents.classes import classes
 from idleonwikibot.subjects.world_2.killroy import killroy
@@ -179,31 +177,6 @@ def _rules_fact(name: str) -> Fact[Rules]:
     fact = fact_named(name)
     assert _gives_rules(fact), name
     return fact
-
-
-def vault_cost(rule: GameRule, position: int, level: int, base: float, scaling: float) -> float:
-    """The game's ``VaultUpgCost`` for the upgrade at ``position`` and ``level``, before discounts."""
-    lists: GameValue = {"h": {"UpgradeVault": {position: {1: base, 2: scaling}}}}
-    return rule.run(position, 0, bindings={**NO_VAULT_DISCOUNTS, "UpgVault": {position: level}, "CustomLists": lists})
-
-
-def test_every_vault_cost_formula_is_the_games_rule(cut_build: Version) -> None:
-    # The formula folds the rule's later-position growth into one multiplier
-    # from the repository; running the rule for every row at three levels
-    # catches a multiplier read for the wrong position.
-    repo = VaultUpgradeRepo.load(cut_build)
-    rules = repo.rules(_rules_fact(SUMMONING_FACT))
-    if rules is None:
-        pytest.skip(f"1.22's facts predate {SUMMONING_FACT}: extract --facts-only --version 1.22")
-    rows = repo.as_list
-    assert len(rows) == 90
-    for position, one in enumerate(rows):
-        assert isinstance(one, VaultUpgrade)
-        formula = upgrade_vault.cost_formula(one)
-        assert formula is not None, one.name
-        for level in (0, 25, 100):
-            game = vault_cost(rules[VAULT_RULE], position, level, float(one.base_cost), float(one.cost_scaling))
-            assert cost_formula.at(formula, level) == pytest.approx(game, rel=1e-12), (one.name, level)
 
 
 def _extracted_builds(section: str) -> list[str]:

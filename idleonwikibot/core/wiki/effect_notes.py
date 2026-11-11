@@ -7,7 +7,7 @@ is written from data, never by hand, so it follows the game from build to build.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any, Self
 
 from pydantic import BaseModel
@@ -26,21 +26,19 @@ from idleonwikibot.core.bonuses.text_effect import (
     Mismatch,
     armory_reads,
     judgements,
-    term_names,
-    vault_reads,
 )
 from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models._core.last_only import LastOnlyStats
-from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, VaultUpgrade
+from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models._core.types import spaced
-from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus
+from idleonwikibot.models.plumbing.bonus_index.mismatch_row import MismatchRow
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
 from idleonwikibot.repos._core.overrides import load
 
 
-def mismatch_note(found: Mismatch) -> str:
+def mismatch_note(found: Mismatch | MismatchRow) -> str:
     """The note for a row :mod:`core.bonuses.text_effect` reports."""
     if found.kind == MULTIPLIER:
         return ("The game shows this value as a multiplier, but its code applies it as a percentage: "
@@ -165,20 +163,10 @@ def noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
     return {**row, "dollarNote": note} if note else row
 
 
-def vault_notes(upgrades: Sequence[object], stats: Iterable[StatBonus]) -> list[str | None]:
-    """Each vault upgrade's generated note, in the vault's order: what its text says against where the
-    code reads it (:func:`core.bonuses.text_effect.vault_reads`); None where they agree, or where the
-    build has no record of the reads, or where a person judged the text to agree
-    (``overrides/names/text_effect.toml``). ``stats`` is the bonus flow, which names the bonuses a read is
-    summed with."""
-    notes: list[list[str]] = [[] for _ in upgrades]
-    vault = {at: one for at, one in enumerate(upgrades) if isinstance(one, VaultUpgrade)}
-    agreed = [one for one in judgements() if one.kind == "agrees"]
-    for found in vault_reads(vault, term_names(stats)):
-        if any(one.covers(found) for one in agreed):
-            continue
-        notes[int(found.key)].append(mismatch_note(found))
-    return [" ".join(held) or None for held in notes]
+def vault_note(found: Sequence[MismatchRow]) -> str | None:
+    """A vault upgrade's generated note: what its text says against where the code reads it, from its mismatches
+    (:func:`core.bonuses.text_effect.vault_mismatches`); None where there are none."""
+    return " ".join(mismatch_note(one) for one in found) or None
 
 
 def armory_notes(upgrades: Sequence[object]) -> list[str | None]:

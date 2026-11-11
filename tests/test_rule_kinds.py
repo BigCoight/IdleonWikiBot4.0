@@ -14,6 +14,7 @@ from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
 from idleonwikibot.core.wiki.rule_pricing import priced
 from idleonwikibot.facts._core.rules import RuleCalls
+from idleonwikibot.facts.plumbing.rules.new_save_lists import NEW_SAVE_LISTS
 from idleonwikibot.facts.plumbing.rules.one_time_updates import ONE_TIME_UPDATES
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS, CalledRules
 from idleonwikibot.facts.plumbing.rules.seeded_random import SEEDED_RANDOM
@@ -50,7 +51,7 @@ class MakesBuild(Protocol):
 
 
 def _facts() -> dict[str, Json]:
-    got, failed = read_facts(parse(BUNDLE), BUNDLE, cast(tuple[Fact[BaseModel], ...], (SHOP, LAMP, ONE_TIME_UPDATES, SEEDED_RANDOM, CALLS)))
+    got, failed = read_facts(parse(BUNDLE), BUNDLE, cast(tuple[Fact[BaseModel], ...], (SHOP, LAMP, ONE_TIME_UPDATES, SEEDED_RANDOM, NEW_SAVE_LISTS, CALLS)))
     assert not failed, failed
     return got
 

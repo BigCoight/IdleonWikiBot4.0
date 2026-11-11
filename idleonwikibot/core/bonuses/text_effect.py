@@ -296,6 +296,19 @@ class Judgement:
         return (found.repository, found.key, found.text) == (self.repository, self.key, self.text)
 
 
+def vault_mismatches(upgrades: Iterable[object], stats: Iterable[StatBonus]) -> list[list[Mismatch]]:
+    """Each vault upgrade's mismatches (:func:`vault_reads`), in the vault's order, past those a person judged the
+    text to agree with (``overrides/names/text_effect.toml``); none on a build without the reads."""
+    listed = list(upgrades)
+    found: list[list[Mismatch]] = [[] for _ in listed]
+    vault = {at: one for at, one in enumerate(listed) if isinstance(one, VaultUpgrade)}
+    agreed = [one for one in judgements() if one.kind == "agrees"]
+    for one in vault_reads(vault, term_names(stats)):
+        if not any(judged.covers(one) for judged in agreed):
+            found[int(one.key)].append(one)
+    return found
+
+
 def judgements() -> list[Judgement]:
     """Every verdict the override file holds.
 

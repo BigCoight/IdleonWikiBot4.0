@@ -1925,11 +1925,6 @@
 ["idleonwikibot/subjects/account/tome.py"]
 "reportUnknownMemberType" = 1
 
-["idleonwikibot/subjects/account/upgrade_vault.py"]
-"reportUnknownMemberType" = 2
-"reportUnknownVariableType" = 2
-"reportUnnecessaryComparison" = 1
-
 ["idleonwikibot/subjects/card_pack.py"]
 "reportUnknownArgumentType" = 2
 "reportUnknownMemberType" = 7

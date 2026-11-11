@@ -52,12 +52,9 @@
 "untyped read" = 8
 
 ["subjects"."subjects/account/upgrade_vault.py"]
-"formula" = 4
-"game code" = 3
-"lookup" = 14
-"method" = 20
-"rounding" = 8
-"untyped read" = 2
+"lookup" = 3
+"method" = 4
+"rounding" = 2
 
 ["subjects"."subjects/card_pack.py"]
 "formula" = 25

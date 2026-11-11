@@ -30,10 +30,8 @@
 "string rows" = 5
 
 ["subjects/account/upgrade_vault.py"]
-"cast" = 10
-"hand code" = 101
-"regex" = 4
-"string rows" = 3
+"cast" = 2
+"hand code" = 15
 
 ["subjects/card_pack.py"]
 "cast" = 10

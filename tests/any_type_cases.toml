@@ -3708,10 +3708,6 @@
 "explicit-any" = 8
 "misc" = 21
 
-["idleonwikibot/subjects/account/upgrade_vault.py"]
-"explicit-any" = 9
-"misc" = 70
-
 ["idleonwikibot/subjects/card_pack.py"]
 "explicit-any" = 10
 "misc" = 193

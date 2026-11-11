@@ -2,6 +2,12 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.account.upgrade_vault.vault_listing import (
+    GlimboListing as GlimboListing,
+)
+from idleonwikibot.models.account.upgrade_vault.vault_listing import (
+    GlimboListingRow as GlimboListingRow,
+)
 from idleonwikibot.models.world_7.minehead.minehead_glimbo_trade import (
     MineheadGlimboTrade as MineheadGlimboTrade,
 )
@@ -15,6 +21,12 @@ from idleonwikibot.models.world_7.minehead.minehead_upgrade_fill import (
     MineheadUpgradeFill as MineheadUpgradeFill,
 )
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade as SushiStationUpgrade
+from idleonwikibot.repos.account.upgrade_vault.vault_listing_repo import (
+    GlimboListingRepo as GlimboListingRepo,
+)
+from idleonwikibot.repos.account.upgrade_vault.vault_listing_repo import (
+    GlimboShop as GlimboShop,
+)
 from idleonwikibot.repos.world_7.minehead.minehead_glimbo_trade_repo import (
     MineheadGlimboTradeRepo as MineheadGlimboTradeRepo,
 )

@@ -198,7 +198,6 @@
 "repos/world_7/sushi_station/sushi_upgrade_fills_repo.py" = 1
 "repos/world_7/the_button/button_press_repo.py" = 1
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
-"subjects/account/upgrade_vault.py" = 1
 "subjects/card_pack.py" = 1
 "subjects/world_1/orion/orion.py" = 6
 "subjects/world_2/poppy/poppy.py" = 8
@@ -761,7 +760,6 @@
 "subjects/_core/uses.py" = 5
 "subjects/account/pack_mule/pack_mule.py" = 7
 "subjects/account/tome.py" = 9
-"subjects/account/upgrade_vault.py" = 9
 "subjects/card_pack.py" = 11
 "subjects/events/birthday_card.py" = 5
 "subjects/events/box_text.py" = 6
