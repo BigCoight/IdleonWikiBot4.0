@@ -247,6 +247,11 @@ def spaced(text: object, joined: bool = False) -> str:
     return " ".join(raw.replace("|", " ").split()) if joined else raw
 
 
+def spaced_words(text: object) -> list[str]:
+    """The game's ``|``-separated words (one per level of a task or a purchase), each :func:`spaced`."""
+    return spaced(text).split("|")
+
+
 class TwoForms:
     """Marks a field as carrying both forms of the game's text.
 
@@ -330,6 +335,7 @@ __all__ = [
     "TitleText",
     "despace",
     "spaced",
+    "spaced_words",
     "writes_as_integer",
     "titlecase",
 ]

@@ -12,7 +12,7 @@ from idleonwikibot.core.extract.code_reads import raises, text_or_blank
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.text import mention
 from idleonwikibot.core.tools.checks import output_compare, review_measure
-from idleonwikibot.models._core.types import GameText, spaced
+from idleonwikibot.models._core.types import GameText, spaced, spaced_words
 
 
 def _expression(code: str) -> tuple[Node, bytes]:
@@ -49,6 +49,10 @@ def test_raises_reads_each_account_slot_a_literal_raises() -> None:
 def test_spaced_joined_reads_the_lines_as_one() -> None:
     assert spaced(GameText("Two_lines|of_text_")) == "Two lines|of text "
     assert spaced(GameText("Two_lines|of_text_"), joined=True) == "Two lines of text"
+
+
+def test_spaced_words_splits_at_the_pipes_and_spaces_each_word() -> None:
+    assert spaced_words(GameText("broken_homes|more_widows")) == ["broken homes", "more widows"]
 
 
 def test_review_measure_groups_one_function_under_two_names(tmp_path: Path) -> None:

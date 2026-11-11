@@ -45,7 +45,6 @@
 "repos/world_5/gaming/gaming_shop_upgrade_repo.py" = 1
 "repos/world_6/royal_armory/outpost_command_rank_facts.py" = 1
 "subjects/_core/editions.py" = 1
-"subjects/account/tasks/tasks.py" = 2
 "subjects/general/random_events/random_events.py" = 1
 "subjects/general/skills/skilling.py" = 1
 "subjects/npcs/npc_dialogue.py" = 1
@@ -131,7 +130,6 @@
 "repos/_core/screen_fill.py" = 3
 "repos/account/minigames/darts_wind_facts.py" = 1
 "repos/account/pets/companion_food_facts.py" = 1
-"repos/account/tasks/task_repo.py" = 1
 "repos/enemies/drop_count_facts.py" = 1
 "repos/enemies/giant_monster_chance_repo.py" = 1
 "repos/enemies/monster_drop_repo.py" = 2
@@ -497,7 +495,6 @@
 "repos/world_6/sneaking/beanstalk_food_repo.py" = 1
 "repos/world_6/sneaking/jade_emporium/jade_emporium_order_repo.py" = 1
 "repos/world_6/sneaking/sneaking_mastery_loot_repo.py" = 2
-"subjects/account/tasks/tasks.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/events/page.py" = 1
 "subjects/npcs/npc.py" = 6
@@ -765,7 +762,6 @@
 "subjects/_core/editions.py" = 14
 "subjects/_core/uses.py" = 5
 "subjects/account/pack_mule/pack_mule.py" = 7
-"subjects/account/tasks/tasks.py" = 16
 "subjects/account/tome.py" = 9
 "subjects/account/upgrade_vault.py" = 9
 "subjects/all_systems/royal_guardian.py" = 10
@@ -856,12 +852,10 @@
 "repos/world_1/forge/forge_card_drop_repo.py" = 1
 
 ["membership by hand"]
-"subjects/account/tasks/tasks.py" = 1
 
 ["model copied with an update"]
 "core/wiki/curves.py" = 1
 "repos/account/merit_shops/task_shop_upgrade_repo.py" = 2
-"repos/account/tasks/task_repo.py" = 1
 "repos/events/event_box_rules.py" = 3
 "repos/general/skills/skilling_node_repo.py" = 1
 "repos/items/drops.py" = 1

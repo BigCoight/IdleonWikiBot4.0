@@ -3704,10 +3704,6 @@
 ["idleonwikibot/subjects/account/pack_mule/pack_mule_search.py"]
 "misc" = 3
 
-["idleonwikibot/subjects/account/tasks/tasks.py"]
-"explicit-any" = 15
-"misc" = 195
-
 ["idleonwikibot/subjects/account/tome.py"]
 "explicit-any" = 8
 "misc" = 21

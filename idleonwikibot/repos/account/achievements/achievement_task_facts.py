@@ -23,5 +23,4 @@ class AchievementTaskFacts(Repository[AchievementTask]):
         fact = self.fact(ACHIEVEMENT_TASKS)
         if fact is None:
             return
-        self.add(ONLY, AchievementTask(task=fact.task, per_world=fact.per_world, counted=fact.counted,
-                                       skipped=fact.skipped))
+        self.add(ONLY, AchievementTask.from_record(fact))

@@ -1922,10 +1922,6 @@
 "reportUnknownArgumentType" = 5
 "reportUnknownVariableType" = 8
 
-["idleonwikibot/subjects/account/tasks/tasks.py"]
-"reportUnknownMemberType" = 8
-"reportUnknownVariableType" = 5
-
 ["idleonwikibot/subjects/account/tome.py"]
 "reportUnknownMemberType" = 1
 

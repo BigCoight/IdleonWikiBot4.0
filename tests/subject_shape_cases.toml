@@ -24,11 +24,6 @@
 "hand code" = 17
 "regex" = 1
 
-["subjects/account/tasks/tasks.py"]
-"cast" = 8
-"hand code" = 120
-"string rows" = 6
-
 ["subjects/account/tome.py"]
 "cast" = 4
 "hand code" = 45

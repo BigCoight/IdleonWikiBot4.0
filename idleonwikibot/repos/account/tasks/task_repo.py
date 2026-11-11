@@ -28,7 +28,7 @@ FULL_WIDTH = section_column(15)
 #: The tasks whose target at each level is a `RANDOlist` entry, by group and
 #: position, and the entry by its name in `overrides/tables/randolist.toml`.
 #: `TaskProgress(3, 2)` compares the pet bred against `RANDOlist[62]` at the
-#: task's level, and `TaskProgress(3, 1)` the meal against `RANDOlist[63]`.
+#: level of the task, and `TaskProgress(3, 1)` the meal against `RANDOlist[63]`.
 TARGETS = {(3, 2): "pets_for_task_w4_i_d2", (3, 1): "meals_for_task_w4_i_d0"}
 
 LEADING_NUMBER = re.compile(r"^-?\d+(?:\.\d+)?")
@@ -48,8 +48,10 @@ class TaskRepo(Repository[Task]):
         for held in self.task_groups:
             group = held.position
             for position, texts in held.rows.items():
+                listing = TARGETS.get((group, position))
+                targets = self._targets(listing) if listing is not None else None
                 try:
-                    entry = self._read(group, position, texts.values)
+                    entry = self._read(group, position, texts.values, targets)
                 except ValueError as error:
                     self.version.problem(
                         f"TaskDescriptions[{group}] row {position}: {error}"
@@ -57,16 +59,13 @@ class TaskRepo(Repository[Task]):
                     continue
                 if entry is None:
                     continue
-                listing = TARGETS.get((group, position))
-                if listing is not None:
-                    entry = entry.model_copy(update={"targets": self._targets(listing)})
                 self.add(str(entry.name), entry)
 
     def _targets(self, listing: str) -> list[str] | None:
         """A task's targets per level, or ``None`` with a problem recorded."""
         return listed(self, listing)
 
-    def _read(self, group: int, position: int, row: list[str]) -> Task | None:
+    def _read(self, group: int, position: int, row: list[str], targets: list[str] | None) -> Task | None:
         """One row, with the short row reported rather than silently shifted."""
         if len(row) == FULL_WIDTH:
             return Task(
@@ -77,6 +76,7 @@ class TaskRepo(Repository[Task]):
                 points_base=number_of(row[POINTS_BASE]),
                 second_line=row[SECOND_LINE],
                 thresholds=_thresholds(row[SECOND_LINE + 1 :]),
+                targets=targets,
             )
         if len(row) == FULL_WIDTH - 1:
             # `Achievement_Hunter` has no third column, and the task board reads
@@ -99,6 +99,7 @@ class TaskRepo(Repository[Task]):
                 points_base=float(leading.group(0)) if leading else 0,
                 second_line=row[POINTS_BASE],
                 thresholds=_thresholds(row[SECOND_LINE + 1 :]),
+                targets=targets,
             )
         self.version.problem(
             f"TaskDescriptions[{group}] row {position} is {len(row)} wide; "

@@ -41,15 +41,6 @@
 "method" = 10
 "rounding" = 1
 
-["subjects"."subjects/account/tasks/tasks.py"]
-"formula" = 9
-"lambda" = 3
-"lookup" = 24
-"method" = 19
-"pending" = 2
-"rounding" = 20
-"untyped read" = 8
-
 ["subjects"."subjects/account/tome.py"]
 "formula" = 6
 "game code" = 1
@@ -1211,9 +1202,6 @@
 
 ["hand rebuilds"."models/world_7/spelunking/auto_mode.py"]
 "unit scaling" = 1
-
-["hand rebuilds"."repos/account/achievements/achievement_task_facts.py"]
-"copied fields" = 1
 
 ["hand rebuilds"."repos/account/guild_bonuses/guild_bonus_screen_repo.py"]
 "fact lookup" = 1

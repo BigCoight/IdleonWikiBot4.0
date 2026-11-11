@@ -17,7 +17,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.account.achievements.achievement_tasks import ACHIEVEMENT_TASKS
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.account.tasks.tasks import Tasks
+from idleonwikibot.repos.account.tasks.task_board_repo import TaskTierRepo
 
 LOOP = ('for(e=0;420>e;){var t=e++;-1==a.engine.getGameAttribute("AchieveReg")[t]'
         '&&"FILLERZZZ_ACH"!=a.engine.getGameAttribute("CustomLists").h.RegAchieves[t][0]'
@@ -39,7 +39,7 @@ def test_a_count_without_the_completed_test_is_refused() -> None:
 
 
 def test_each_world_s_achievement_task_counts_its_world(cut: Callable[..., Version]) -> None:
-    rows = Tasks(Source.for_version(build := cut()), build.version).task_rows()
-    counts = {row["world_name"]: row["achievements"] for row in rows if "achievements" in row}
-    assert counts["Blunder Hills"] == 63
-    assert counts["Frostbite Tundra"] == 50
+    rows = Source.for_version(cut()).repo(TaskTierRepo).as_list
+    counts = {one.world: one.achievements for one in rows if one.achievements is not None}
+    assert counts[0] == 63
+    assert counts[2] == 50

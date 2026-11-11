@@ -11,6 +11,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `GameText` (`models._core.types`): The game's text, in both the form it ships and the form it reads in
 - `shipped` (`models._core.types`): The game's text as it ships, underscores and marks kept: a :class:`GameText`'s ``raw``
 - `spaced` (`models._core.types`): The game's text with its underscores made spaces, and nothing else
+- `spaced_words` (`models._core.types`): The game's ``|``-separated words (one per level of a task or a purchase), each :func:`spaced`
 - class `TwoForms` (`models._core.types`): Marks a field as carrying both forms of the game's text
 - class `GameId` (`models._core.types`): An id as the game writes it, validated as text and kept as its own type, so the page's writer knows what it names
 - class `ItemId` (`models._core.types`): An item's id as the game writes it (``ArcBallOmega``)
