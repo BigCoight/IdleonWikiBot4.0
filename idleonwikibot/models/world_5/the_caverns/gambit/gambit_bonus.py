@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from pydantic import field_validator
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, DisplayText, Flag, Numeric
+from idleonwikibot.overrides.constants.world_5.the_caverns import GAMBIT_CHOOSABLE_MARK
 
 
 class GambitBonus(Model):
@@ -24,12 +27,25 @@ class GambitBonus(Model):
     grows_with_points: Flag
     #: Field 2, or `None` where the game writes ``no``.
     note: DisplayText | None
-    #: Field 3.
+    #: Field 3, without the flag that marks a bonus the player chooses.
     description: DisplayText
+    #: Whether field 3 carries that flag: a bonus tapped to choose it.
+    choosable: Flag = False
 
     class Meta:
         match_on = "index"
         hide = ("index",)
+
+    @field_validator("description", mode="before")
+    @classmethod
+    def _without_flag(cls, value: object) -> object:
+        """Field 3 without the choosable flag, which ``choosable`` holds."""
+        return value.replace(GAMBIT_CHOOSABLE_MARK, "") if isinstance(value, str) else value
+
+    @staticmethod
+    def flagged(text: str) -> bool:
+        """Whether a bonus's field 3 carries the choosable flag."""
+        return GAMBIT_CHOOSABLE_MARK in text
 
     def render(self) -> str:
         return str(self.description)

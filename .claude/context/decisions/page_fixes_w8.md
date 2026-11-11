@@ -11,3 +11,7 @@
 ## Tiny Cog Tiers
 
 - The "With the Menagerie unlock" column is left out where owning the unlock changes no tier's chance without a start bonus (from 1.24 the unlock raises a cap no climb reaches). The article says the unlock matters only with a start bonus.
+
+## Issue 13 items (confirmed by the maintainer, 2026-11-11)
+
+- W8 also takes three items of issue 13, each with its own sandbox and go: the character `梦` stripped from bonus tables where game markup is stripped; Talent Book Library's Fury Relic row reading its per-tier value (`+25 per tier`); the calculator input clear of the card chips in every GameTable card view, built on the live module with a revid guard.
