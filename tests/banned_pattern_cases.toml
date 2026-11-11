@@ -499,7 +499,6 @@
 "repos/world_6/sneaking/beanstalk_food_repo.py" = 1
 "repos/world_6/sneaking/jade_emporium/jade_emporium_order_repo.py" = 1
 "repos/world_6/sneaking/sneaking_mastery_loot_repo.py" = 2
-"subjects/account/guild_bonuses/guilds.py" = 1
 "subjects/account/tasks/tasks.py" = 1
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/events/page.py" = 1
@@ -769,7 +768,6 @@
 "subjects/_core/uses.py" = 5
 "subjects/account/character_slots/mechanics.py" = 8
 "subjects/account/gem_shop/gemshop.py" = 6
-"subjects/account/guild_bonuses/guilds.py" = 11
 "subjects/account/minigames/minigames.py" = 7
 "subjects/account/pack_mule/pack_mule.py" = 7
 "subjects/account/tasks/tasks.py" = 16

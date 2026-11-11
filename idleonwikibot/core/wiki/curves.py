@@ -315,3 +315,20 @@ def scaling(one: Scaling | None) -> dict[str, str | float | None]:
     if one is None:
         return {"form": "", "x1": None, "x2": None}
     return {"form": one.func, "x1": one.x1, "x2": one.x2}
+
+
+def scaling_curve(scaling: Scaling | None) -> PerLevel | None:
+    """A game scaling as a curve of the level (:func:`fitted_curve`); None for none or a constant."""
+    return fitted_curve(LevelCurve.of(scaling))
+
+
+def inverse_curve(scaling: Scaling | None, of: float | None) -> PerLevel | None:
+    """A screen's ``}`` over a decaying scaling: ``of`` less the bonus, by level; None where it writes none."""
+    if scaling is None or of is None or scaling.func != "decay" or scaling.x1 is None:
+        return None
+    return curve("decay", x1=-scaling.x1, x2=scaling.x2, base=float(of))
+
+
+def members_curve(start: float | None) -> PerLevel | None:
+    """A screen's ``]``: the level plus ``start``; None where it writes none."""
+    return None if start is None else curve("add", per=1, base=float(start))

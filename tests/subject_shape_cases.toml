@@ -26,11 +26,6 @@
 "hand code" = 36
 "string rows" = 1
 
-["subjects/account/guild_bonuses/guilds.py"]
-"cast" = 2
-"hand code" = 37
-"string rows" = 4
-
 ["subjects/account/minigames/minigames.py"]
 "cast" = 10
 "hand code" = 39

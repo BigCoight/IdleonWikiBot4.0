@@ -3702,10 +3702,6 @@
 "explicit-any" = 5
 "misc" = 21
 
-["idleonwikibot/subjects/account/guild_bonuses/guilds.py"]
-"explicit-any" = 10
-"misc" = 53
-
 ["idleonwikibot/subjects/account/minigames/minigames.py"]
 "explicit-any" = 6
 "misc" = 41

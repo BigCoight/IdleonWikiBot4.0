@@ -42,6 +42,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `chance_text` (`core.wiki.numbers`): A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
 - `name_key` (`core.wiki.words`): A name in a form a Cargo query can carry: its apostrophes removed, not escaped
+- `screen_text` (`core.wiki.words`): A text the screen cuts, joined to its second line with one ``...`` as the screen shows them in turn; None where it shows the text whole
 - class `Scored` (`core.wiki.words`): A player's place: their name and score
 - `with_score` (`core.wiki.words`): ``Bo (1,234)``: a player and their score, whole and with commas; blank where nobody held the place
 - `with_commas` (`core.wiki.words`): ``5, 6, 7``: each value written out, between commas; None for none
@@ -67,6 +68,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `fitted_curve` (`core.wiki.curves`): A curve from a fit of the game's own expression (``models.common.level_curve``)
 - `curve_text` (`core.wiki.curves`): The notation of a curve from :func:`curve`, as ``Module:PerLevel`` writes it
 - `scaling` (`core.wiki.curves`): One scaling as its three fields, ``form``, ``x1`` and ``x2``, or three blanks where there is none
+- `scaling_curve` (`core.wiki.curves`): A game scaling as a curve of the level (:func:`fitted_curve`); None for none or a constant
+- `inverse_curve` (`core.wiki.curves`): A screen's ``}`` over a decaying scaling: ``of`` less the bonus, by level; None where it writes none
+- `members_curve` (`core.wiki.curves`): A screen's ``]``: the level plus ``start``; None where it writes none
 - class `ReadingSchedule` (`core.wiki.schedule`): What a page says about its readings (``Module:Update Schedule``'s values)
 - class `UnreadSchedule` (`core.wiki.schedule`): The workflow's cron is not one this reader understands
 - `cron` (`core.wiki.schedule`): The workflow's one ``schedule`` cron line

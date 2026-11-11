@@ -29,6 +29,18 @@ def name_key(name: str) -> str:
     return name.replace("'", "")
 
 
+#: How a screen marks a text it cuts and the line that finishes it.
+CUT = "..."
+
+
+def screen_text(text: str, continued: str | None) -> str | None:
+    """A text the screen cuts, joined to its second line with one ``...`` as the screen shows them in turn; None
+    where it shows the text whole."""
+    if not continued:
+        return None
+    return f"{text.removesuffix(CUT).rstrip()}{CUT} {continued.removeprefix(CUT).lstrip()}"
+
+
 class Scored(Protocol):
     """A player's place: their name and score."""
 

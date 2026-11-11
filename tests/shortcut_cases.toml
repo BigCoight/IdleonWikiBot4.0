@@ -37,14 +37,6 @@
 "rounding" = 2
 "untyped read" = 7
 
-["subjects"."subjects/account/guild_bonuses/guilds.py"]
-"formula" = 1
-"lookup" = 10
-"method" = 8
-"pending" = 1
-"rounding" = 6
-"untyped read" = 3
-
 ["subjects"."subjects/account/minigames/minigames.py"]
 "formula" = 10
 "game code" = 2
