@@ -17,15 +17,15 @@ from idleonwikibot.repos.account.gem_shop.limited_specials_history_repo import (
 )
 
 
-def limit(offer: LimitedSpecialsOffer) -> int | None:
-    """How many times the offer can be bought; None where the shop writes its sentinel for no limit."""
-    return None if offer.max_purchases >= UNLIMITED else offer.max_purchases
+def limit(most: int) -> int | None:
+    """How many times a purchase can be bought; None where the shop writes its sentinel for no limit."""
+    return None if most >= UNLIMITED else most
 
 
 def ladder(offer: LimitedSpecialsOffer) -> tuple[int | None, int | None]:
     """The last purchase's price and every purchase's, where the offer can be bought more than once and
     no more than its limit: the n-th costs ``cost + (n - 1) * cost_increment``."""
-    most, step = limit(offer), offer.cost_increment
+    most, step = limit(offer.max_purchases), offer.cost_increment
     if most is None or most <= 1:
         return None, None
     return offer.cost + (most - 1) * step, most * offer.cost + step * most * (most - 1) // 2
@@ -46,4 +46,4 @@ class LimitedSpecialsListingRepo(Repository[LimitedSpecialsListing]):
                 final, total = ladder(offer)
                 self.add(f"{period.first}|{offer.slot}", LimitedSpecialsListing.from_record(
                     period, current=period is periods[-1], offer=offer,
-                    item_id=None if is_service(offer.item) else offer.item, limit=limit(offer), final=final, total=total))
+                    item_id=None if is_service(offer.item) else offer.item, limit=limit(offer.max_purchases), final=final, total=total))

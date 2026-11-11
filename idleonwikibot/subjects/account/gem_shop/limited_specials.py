@@ -17,7 +17,7 @@ from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.cost_formula import gem_cost_formula, price_lines
 from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.words import dated, shop_name, span
+from idleonwikibot.core.wiki.words import capitalised, dated, span
 from idleonwikibot.models.overrides.wiki.limited_specials import LimitedSpecialsFile
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos.account.gem_shop import index as gem_shop
@@ -45,7 +45,7 @@ class OfferShown(d.Shown[gem_shop.LimitedSpecialsListing]):
     @classmethod
     def of(cls, one: gem_shop.LimitedSpecialsListing, source: Source, **given: object) -> OfferShown:
         wiki = override_file(LimitedSpecialsFile)
-        offer, name, item = one.offer, shop_name(one.offer.name), source.item_named(one.item_id)
+        offer, name, item = one.offer, capitalised(one.offer.name), source.item_named(one.item_id)
         return super().of(
             one, source, slot=offer.slot,
             heading=span(dated(one.started, one.first), CURRENT if one.current else dated(one.ended, one.last)),

@@ -2,8 +2,18 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, Numeric
+
+
+class RingPlace(StrEnum):
+    """Where a ring sits on the board."""
+
+    OUTERMOST = "outermost"
+    BETWEEN = "between"
+    BULLSEYE = "bullseye"
 
 
 class DartsRing(Model):
@@ -16,6 +26,7 @@ class DartsRing(Model):
     #: The scoring hits after which a dart landing here is a miss; None where
     #: it always scores.
     misses_after_hits: Count | None = None
+    place: RingPlace = RingPlace.BETWEEN
 
     class Meta:
         match_on = "ring"

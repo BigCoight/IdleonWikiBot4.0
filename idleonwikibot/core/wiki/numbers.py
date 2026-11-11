@@ -200,6 +200,12 @@ def to_places(value: float | None, places: int) -> float | None:
     return None if value is None else round(value, places)
 
 
+def places_then_commas(value: float, places: int, whole_from: float) -> str:
+    """A figure to ``places`` decimal places below ``whole_from``, and whole with commas from there:
+    ``2.01``, ``2,000,000``."""
+    return f"{value:.{places}f}" if value < whole_from else f"{value:,.0f}"
+
+
 class Labelled(Protocol):
     """An amount with the label a page writes after it (``5`` ``STR``)."""
 

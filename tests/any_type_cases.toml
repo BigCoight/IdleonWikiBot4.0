@@ -3694,18 +3694,6 @@
 "explicit-any" = 3
 "misc" = 14
 
-["idleonwikibot/subjects/account/character_slots/mechanics.py"]
-"explicit-any" = 7
-"misc" = 56
-
-["idleonwikibot/subjects/account/gem_shop/gemshop.py"]
-"explicit-any" = 5
-"misc" = 21
-
-["idleonwikibot/subjects/account/minigames/minigames.py"]
-"explicit-any" = 6
-"misc" = 41
-
 ["idleonwikibot/subjects/account/pack_mule/pack_mule.py"]
 "explicit-any" = 6
 "misc" = 17

@@ -10,8 +10,9 @@ from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 
-#: The scoring hits the rows run to: far enough for the wind to near its limit.
-HITS_RUN = bot_parameter(300, why="a bound, step or probe of the bot's own search, not a value of the game")
+#: The scoring hits the rows run at: each change to 60, then wider steps as the wind nears its limit.
+HITS_RUN: tuple[int, ...] = bot_parameter((*range(6, 61, 6), 90, 120, 180, 240, 300),
+                         why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: How the wind's roll writes the direction it drew, and the drawing the two
 #: components it set.
@@ -19,7 +20,8 @@ DIRECTION, WIND_X, WIND_Y = "this._DN", "this._GenINFO[152]", "this._GenINFO[153
 
 
 class DartsWindFacts(Repository[DartsWind]):
-    """One row per wind change up to :data:`HITS_RUN` scoring hits, keyed by the hits.
+    """One row per wind change at each of :data:`HITS_RUN` scoring hits, keyed by the hits; a count the
+    wind does not change at is reported.
 
     The roll's own expressions are run with the hit count bound. **The speed's
     range is the two draws' extremes**: each component is ``30 · factor · f`` at
@@ -36,7 +38,10 @@ class DartsWindFacts(Repository[DartsWind]):
             return
         wind, shown, hits_term = found.wind, found.shown, str(found.hits)
         every = int(wind.every)
-        for hits in range(every, HITS_RUN + 1, every):
+        for hits in HITS_RUN:
+            if hits % every:
+                self.version.problem(f"DartsWindFacts: the wind does not change at {hits} hits")
+                continue
             try:
                 low = real(run_rule(str(wind.direction_low), bindings={hits_term: hits}))
                 high = real(run_rule(str(wind.direction_high), bindings={hits_term: hits}))

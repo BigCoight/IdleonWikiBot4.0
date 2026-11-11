@@ -1,104 +1,77 @@
 """``Module:Mechanics/data.json``: tables of the game's general rules.
 
-- **Drops a kill** (`DropCountFacts`): the drops one kill gives on average, by
-  the drop's chance and the drop rate, from the game's ``DropOdds``.
-- **Giant monsters** (`GiantMonsterChanceRepo`): the chance a giant spawns, by
-  the giants already spawned.
-- **The Talent Book Library** (`TalentLibraryVipRepo`): each VIP talent and the
-  membership it needs.
-- **Character slots** (`CharacterSlotRepo`): the family level each character
-  slot opens at, from the first; None for a slot the game does not open.
-
-An article's ``slots|from=<a>|to=<b>`` draws those slots' columns. The keys
-the unconverted ``Module:Mechanics`` reads are published beside the declared
-tables until nothing reads them.
+- **Drops a kill** (`DropCountFacts`): the drops one kill gives on average, by the drop rate, for
+  a drop of 50% and of 100% chance, from the game's ``DropOdds``.
+- **Giant monsters** (`GiantMonsterChanceRepo`): the chance a giant spawns, by the giants already
+  spawned.
+- **The Talent Book Library** (`TalentLibraryVipRepo`): each VIP talent and the membership it needs.
+- **Character slots** (`CharacterSlotLineRepo`): the family level each character slot opens at,
+  from the first, and the average character level that is; None for a slot the game does not open.
 """
 
 from __future__ import annotations
 
-import math
-import re
-from typing import Any
-
+from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.numbers import places_then_commas
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.table_heads import numbered_heads
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.account.character_slots.character_slot_repo import (
-    CharacterSlotRepo,
-)
-from idleonwikibot.repos.enemies.drop_count_facts import DropCountFacts
-from idleonwikibot.repos.enemies.giant_monster_chance_repo import GiantMonsterChanceRepo
-from idleonwikibot.repos.talents.talent_book_library.talent_library_vip_repo import (
-    TalentLibraryVipRepo,
-)
+from idleonwikibot.core.wiki.words import capitalised
+from idleonwikibot.models.account.character_slots.character_slot_line import SlotLine
+from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos.account.character_slots import index as character_slots
+from idleonwikibot.repos.enemies import index as enemies
+from idleonwikibot.repos.talents.talent_book_library import index as library
+
+#: A drop rate's places below `RATE_WHOLE_FROM`, from which it is written whole with commas.
+RATE_PLACES, RATE_WHOLE_FROM = bot_parameter((2, 1000), why="how the page writes a drop rate, not a value of the game")
+
+#: Each line of the character slots' table, by what its levels are.
+LINE_NAMES = {
+    SlotLine.TOTAL: "Total Family Level",
+    SlotLine.AVERAGE: "Average Character Level",
+}
 
 
-def _drops(source: Source) -> list[dict[str, Any]]:
-    by_rate: dict[float, dict[str, Any]] = {}
-    for one in source.repo(DropCountFacts).as_list:
-        row = by_rate.setdefault(one.drop_rate, {"dropRate": one.drop_rate, "byChance": {}})
-        row["byChance"][f"{one.chance:g}"] = one.expected
-    return [by_rate[rate] for rate in sorted(by_rate)]
+class DropShown(d.Shown[enemies.DropCount]):
+    """A drop rate as the page writes it."""
+
+    rate: str
+
+    @classmethod
+    def of(cls, one: enemies.DropCount, source: Source, **given: object) -> DropShown:
+        return super().of(one, source, rate=places_then_commas(one.drop_rate, RATE_PLACES, RATE_WHOLE_FROM))
 
 
-def _payload(source: Source) -> dict[str, Any]:
-    return {
-        "drops": _drops(source),
-        "giants": [{"spawned": one.spawned, "chance": one.chance} for one in source.repo(GiantMonsterChanceRepo).as_list],
-        "library": [
-            {"talent": " ".join(word.capitalize() for word in str(one.talent_name).split()),
-             "membership": one.membership_required}
-            for one in source.repo(TalentLibraryVipRepo).as_list
-        ],
-        "slots": [one.family_level_required for one in source.repo(CharacterSlotRepo).as_list],
-    }
+class TalentShown(d.Shown[library.TalentLibraryVip]):
+    """A VIP talent's name as the wiki writes it."""
+
+    talent: str
+
+    @classmethod
+    def of(cls, one: library.TalentLibraryVip, source: Source, **given: object) -> TalentShown:
+        return super().of(one, source, talent=capitalised(one.talent_name))
 
 
-class Mechanics(Subject):
+class LineShown(d.Shown[character_slots.CharacterSlotLine]):
+    """A line of the character slots' table with its name."""
+
+    what: str
+
+    @classmethod
+    def of(cls, one: character_slots.CharacterSlotLine, source: Source, **given: object) -> LineShown:
+        return super().of(one, source, what=LINE_NAMES[one.key])
+
+
+class Mechanics(d.Subject):
     """Drops a kill by drop rate, giant spawn chances, the library's VIP talents and the character slots."""
 
-    place = Place("Character Slots")
+    place = d.Place("Character Slots")
 
-    drops = Table("drop_rows", key="drop_rate", notes=False)
-    giants = Table("giant_rows", key="spawned", range="spawned", notes=False)
-    library = Table("library_rows", key="talent", notes=False)
-    # Character slots (from 1): the family level each opens at, and the average
-    # character level that is, rounded up. A slot the game does not open is N/A.
-    slots = Table(
-        "slot_rows",
-        key="key",
-        notes=False,
-        values={"s_heads": numbered_heads("levels")},
-    )
-
-    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
-        """``slots|from=<a>|to=<b>`` draws those slots' columns."""
-        found = re.match(r"^\|from=(\d+)\|to=(\d+)$", args) if function == "slots" else None
-        if found:
-            first, last = int(found.group(1)), int(found.group(2))
-            return "slots", "|columns=what," + ",".join(f"s{slot}" for slot in range(first, last + 1))
-        return function, args
-
-    def drop_rows(self) -> list[dict[str, Any]]:
-        return [
-            {"drop_rate": one["dropRate"],
-             "rate": f"{one['dropRate']:.2f}" if one["dropRate"] < 1000 else f"{one['dropRate']:,.0f}",
-             "half": one["byChance"].get("0.5"), "whole": one["byChance"].get("1")}
-            for one in _drops(self.source)
-        ]
-
-    def giant_rows(self) -> list[dict[str, Any]]:
-        return list(_payload(self.source)["giants"])
-
-    def library_rows(self) -> list[dict[str, Any]]:
-        return list(_payload(self.source)["library"])
-
-    def slot_rows(self) -> list[dict[str, Any]]:
-        levels = _payload(self.source)["slots"]
-        return [
-            {"key": "total", "what": "Total Family Level", "levels": [{"value": level} for level in levels]},
-            {"key": "average", "what": "Average Character Level",
-             "levels": [{"value": math.ceil(level / (slot - 1)) if level is not None and slot > 1 else None}
-                        for slot, level in enumerate(levels, 1)]},
-        ]
+    drops = d.Table(enemies.DropCountFacts, key="drop_rate", row=DropShown, notes=False,
+                     names={"drop_rate": "drop_rate"})
+    giants = d.Table(enemies.GiantMonsterChanceRepo, key="spawned", range="spawned", notes=False)
+    library = d.Table(library.TalentLibraryVipRepo, key="talent", row=TalentShown, notes=False,
+                      names={"membership_required": "membership"}, hidden=("talent_name", "index", "talent_id"))
+    # An article's slots|columns=what,s<a>,...,s<b> draws those slots' columns.
+    slots = d.Table(character_slots.CharacterSlotLineRepo, key="key", row=LineShown, notes=False,
+                    values={"s_heads": numbered_heads("levels")})

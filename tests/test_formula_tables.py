@@ -88,9 +88,9 @@ def test_shiny_levels(cut_build: Version) -> None:
 def test_coin_drops_at_their_breakpoints(cut_build: Version) -> None:
     drops = DropCountFacts.load(cut_build)
     half = {"1": 0.5, "1.5": 0.75, "2": 1, "4": 1, "4.01": 2, "5": 3, "7": 4, "2e+06": 1e6}
-    assert {rate: drops.require(f"0.5:{rate}").expected for rate in half} == half
+    assert {rate: drops.require(rate).half for rate in half} == half
     whole = {"1": 1, "2": 1, "2.01": 2, "2.5": 3, "13": 13, "2e+06": 2e6}
-    assert {rate: drops.require(f"1:{rate}").expected for rate in whole} == whole
+    assert {rate: drops.require(rate).whole for rate in whole} == whole
 
 
 def test_salt_ranks(cut_build: Version) -> None:
@@ -173,7 +173,7 @@ def test_equinox_bar_and_post_office_streaks(cut_build: Version) -> None:
 def test_breeding_eggs_and_hearts(cut_build: Version) -> None:
     eggs = BreedingEggRarityFacts.load(cut_build)
     one = eggs.require("1")
-    assert (one.exp_multiplier, one.power_multiplier) == (pytest.approx(1.85), pytest.approx(1.2))
+    assert (one.exp_multiplier, one.power_multiplier) == pytest.approx((1.85, 1.2))
     assert len(eggs.as_list) == 11
     hearts = BreedingHeartFacts.load(cut_build)
     # The wiki's heart 3 is the game's image index 2: 3.38x at 25.59.

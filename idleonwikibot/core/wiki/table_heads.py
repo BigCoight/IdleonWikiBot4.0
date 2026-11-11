@@ -4,11 +4,17 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
+from typing import TypeGuard
 
 from idleonwikibot.core.extract.game_values import Json
 
 #: A method table's rows: the records a subject's method makes.
 type Records = Sequence[Mapping[str, Json]]
+
+
+def is_record(row: object) -> TypeGuard[Mapping[str, Json]]:
+    """Whether a table's row is a published record (a map), as a declared table's values are given."""
+    return isinstance(row, Mapping)
 
 
 def row_list(row: Mapping[str, Json], field: str) -> list[Json]:
@@ -60,12 +66,13 @@ def blank_heads(field: str) -> Callable[[Records], list[str]]:
     return heads
 
 
-def numbered_heads(field: str, start: int = 1, named: Callable[[int], str] = str) -> Callable[[Records], list[str]]:
+def numbered_heads(field: str, start: int = 1, named: Callable[[int], str] = str) -> Callable[[Sequence[object]], list[str]]:
     """A table's heads: each entry of the first row's list ``field`` numbered from ``start``, each number
-    as ``named`` writes it."""
+    as ``named`` writes it. Typed over any rows: a declared table's values are given its published records."""
 
-    def heads(rows: Records) -> list[str]:
-        return [named(at) for at in range(start, len(first_row_list(rows, field)) + start)]
+    def heads(rows: Sequence[object]) -> list[str]:
+        records = [one for one in rows if is_record(one)]
+        return [named(at) for at in range(start, len(first_row_list(records, field)) + start)]
 
     return heads
 
@@ -107,3 +114,4 @@ def first_row_line(template: str) -> Callable[[Records], str]:
         return template.format_map(rows[0]) if rows else ""
 
     return line
+

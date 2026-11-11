@@ -26,7 +26,7 @@ def _only_readout(text: str) -> bool:
     return bool(found) and found <= _NEVER
 
 
-def says(description: str) -> tuple[str, str]:
+def says(description: object) -> tuple[str, str]:
     """One description split into what it does and what the game reads out.
 
     A shop description is ``@``-separated lines, and some of what the game writes is a readout of your own save
@@ -35,7 +35,7 @@ def says(description: str) -> tuple[str, str]:
     can carry is split, whether a whole ``@`` part, a parenthesised aside or a trailing clause after the last
     comma. **A description is never emptied**: where every part reads as a readout the whole is kept.
     """
-    parts = [one.strip() for one in description.split("@")]
+    parts = [one.strip() for one in str(description).split("@")]
     spare = any(part and not part.startswith("Total Bonus") and not _only_readout(part) for part in parts)
     readouts: list[str] = []
     kept: list[str] = []

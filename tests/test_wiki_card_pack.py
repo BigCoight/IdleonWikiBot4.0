@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 
 import pytest
@@ -52,7 +53,8 @@ def test_a_pack_in_one_line(cut: Callable[..., Version]) -> None:
 
 
 def test_the_gem_shop_carries_each_packs_summary(cut: Callable[..., Version]) -> None:
-    rows = {one["name"]: one["description"] for one in gemshop.gem_shop_rows(Source.for_version(cut()))}
+    page = json.loads(gemshop.Gemshop(Source.for_version(build := cut()), build.version).page().text)
+    rows = {one["name"]: one["description"] for one in page["_tables"]["purchasables"]["rows"]}
     # "Blah" is no text: the summary stands alone.
     assert rows["Spirit Card Pack"].startswith(gemshop.FROM_CODE + "Contains 4 cards")
     # The game's own text is kept, and the summary follows it.

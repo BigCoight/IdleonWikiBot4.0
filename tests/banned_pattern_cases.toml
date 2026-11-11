@@ -45,7 +45,6 @@
 "repos/world_5/gaming/gaming_shop_upgrade_repo.py" = 1
 "repos/world_6/royal_armory/outpost_command_rank_facts.py" = 1
 "subjects/_core/editions.py" = 1
-"subjects/account/minigames/minigames.py" = 1
 "subjects/account/tasks/tasks.py" = 2
 "subjects/general/random_events/random_events.py" = 1
 "subjects/general/skills/skilling.py" = 1
@@ -201,7 +200,6 @@
 "repos/world_7/sushi_station/sushi_upgrade_fills_repo.py" = 1
 "repos/world_7/the_button/button_press_repo.py" = 1
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
-"subjects/account/minigames/minigames.py" = 2
 "subjects/account/upgrade_vault.py" = 1
 "subjects/card_pack.py" = 1
 "subjects/world_1/orion/orion.py" = 6
@@ -766,9 +764,6 @@
 "subjects/_core/boxes.py" = 8
 "subjects/_core/editions.py" = 14
 "subjects/_core/uses.py" = 5
-"subjects/account/character_slots/mechanics.py" = 8
-"subjects/account/gem_shop/gemshop.py" = 6
-"subjects/account/minigames/minigames.py" = 7
 "subjects/account/pack_mule/pack_mule.py" = 7
 "subjects/account/tasks/tasks.py" = 16
 "subjects/account/tome.py" = 9
@@ -909,7 +904,6 @@
 "repos/_core/overrides/saves.py" = 2
 "repos/_core/overrides/sections.py" = 2
 "repos/_core/overrides/sprites.py" = 3
-"repos/account/gem_shop/gem_shop_item_repo.py" = 1
 "repos/account/pets/companion_pool_repo.py" = 1
 "repos/events/event_shop_history_repo.py" = 1
 "repos/items/shops.py" = 1

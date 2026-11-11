@@ -32,6 +32,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `positional` (`core.wiki.numbers`): One published number as digits the templates can read
 - `figure` (`core.wiki.numbers`): A number to ``digits`` significant figures, written positionally
 - `to_places` (`core.wiki.numbers`): A figure as a page shows it to ``places`` decimal places: ``3.333`` to one place is ``3.3`` (Python's rounding of the float, a half to the even neighbour where the float holds it exactly); None stays None
+- `places_then_commas` (`core.wiki.numbers`): A figure to ``places`` decimal places below ``whole_from``, and whole with commas from there: ``2.01``, ``2,000,000``
 - class `Labelled` (`core.wiki.numbers`): An amount with the label a page writes after it (``5`` ``STR``)
 - `signed_amounts` (`core.wiki.numbers`): Amounts with their labels, each signed: ``+5 STR, -1 AGI``
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
@@ -50,7 +51,12 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `long_day` (`core.wiki.words`): ``2026-09-18`` as ``September 18, 2026``
 - `dated` (`core.wiki.words`): A day as :func:`long_day` writes it, or the build (``Version 1.02``) where it is not known
 - `span` (`core.wiki.words`): From ``start`` to ``end``, with an en dash: ``March 17, 2026 &ndash; Current``
-- `shop_name` (`core.wiki.words`): A shop's name for a purchase as the wiki writes it: the game's words, each capitalised once
+- `capitalised` (`core.wiki.words`): The game's words as the wiki writes a name of them, each capitalised once: a purchase's, a talent's
+- `blank_if_none` (`core.wiki.words`): ``text``, or the empty text a page tests for where there is none
+- `with_added` (`core.wiki.words`): ``text``, then ``label`` and ``added`` on a line of their own; ``label`` and ``added`` alone where ``text`` is ``no_text`` (a placeholder, not text); ``text`` where nothing is added
+- `ordinal` (`core.wiki.words`): An ordinal: 1st, 2nd, 3rd, 9th, 26th
+- `after_or_never` (`core.wiki.words`): ``what`` after the ``count``-th (``A miss after the 10th scoring hit``); ``Never`` with no count
+- `off_straight` (`core.wiki.words`): An angle as its size off ``straight`` and which way (``° up`` below it, ``° down`` above); none and no words where it is straight
 - class `Percent` (`models._core.units`): A figure the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
 - class `Milliseconds` (`models._core.units`): A time the game writes in milliseconds (a timer's delay)
 - `says` (`core.wiki.readouts`): One description split into what it does and what the game reads out

@@ -23,29 +23,6 @@
 "rounding" = 1
 "untyped read" = 2
 
-["subjects"."subjects/account/character_slots/mechanics.py"]
-"formula" = 8
-"lookup" = 6
-"method" = 7
-"rounding" = 3
-"untyped read" = 1
-
-["subjects"."subjects/account/gem_shop/gemshop.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 9
-"rounding" = 2
-"untyped read" = 7
-
-["subjects"."subjects/account/minigames/minigames.py"]
-"formula" = 10
-"game code" = 2
-"game table" = 1
-"lookup" = 6
-"method" = 11
-"rounding" = 2
-"untyped read" = 3
-
 ["subjects"."subjects/account/pack_mule/pack_mule.py"]
 "formula" = 3
 "lambda" = 5
@@ -715,9 +692,6 @@
 "method" = 5
 "rounding" = 2
 
-["repositories"."repos/account/gem_shop/gem_shop_item_repo.py"]
-"hand join" = 2
-
 ["repositories"."repos/account/merit_shops/task_shop_upgrade_repo.py"]
 "game table" = 1
 "untyped read" = 1
@@ -744,7 +718,7 @@
 "hand join" = 1
 
 ["repositories"."repos/enemies/drop_count_facts.py"]
-"number formatting" = 2
+"number formatting" = 1
 
 ["repositories"."repos/enemies/giant_monster_chance_repo.py"]
 "hand rule" = 1
@@ -1406,9 +1380,6 @@
 
 ["hand rebuilds"."subjects/_core/editions.py"]
 "unit scaling" = 2
-
-["hand rebuilds"."subjects/account/minigames/minigames.py"]
-"unit scaling" = 1
 
 ["hand rebuilds"."subjects/all_systems/royal_guardian.py"]
 "unit scaling" = 2

@@ -10,6 +10,8 @@ import string
 from collections.abc import Iterable
 from typing import Protocol
 
+from idleonwikibot.overrides.constants import bot_parameter
+
 
 def listed(names: Iterable[str]) -> str:
     """``a``, ``a and b``, ``a, b and c``."""
@@ -90,6 +92,47 @@ def span(start: str, end: str) -> str:
     return f"{start} &ndash; {end}"
 
 
-def shop_name(name: str) -> str:
-    """A shop's name for a purchase as the wiki writes it: the game's words, each capitalised once."""
-    return string.capwords(name.lower())
+def capitalised(name: object) -> str:
+    """The game's words as the wiki writes a name of them, each capitalised once: a purchase's, a talent's."""
+    return string.capwords(str(name).lower())
+
+
+def blank_if_none(text: str | None) -> str:
+    """``text``, or the empty text a page tests for where there is none."""
+    return "" if text is None else text
+
+
+def with_added(text: str, added: str | None, label: str, no_text: str) -> str:
+    """``text``, then ``label`` and ``added`` on a line of their own; ``label`` and ``added`` alone where
+    ``text`` is ``no_text`` (a placeholder, not text); ``text`` where nothing is added."""
+    if added is None:
+        return text
+    if text == no_text:
+        return label + added
+    return f"{text}<br>{label}{added}"
+
+
+#: An ordinal's suffix by its last digit, ``th`` for every other; and the last two digits that take
+#: ``th`` whatever the last (11th, 12th, 13th).
+ORDINAL_SUFFIXES = bot_parameter({1: "st", 2: "nd", 3: "rd"}, why="an English ordinal's suffix by its last digit")
+TEENTHS = bot_parameter(frozenset({11, 12, 13}), why="the last two digits of an English ordinal that take th")
+DECIMAL, HUNDRED = bot_parameter((10, 100), why="the bases an English ordinal's last digit and last two digits are read in")
+
+
+def ordinal(n: int) -> str:
+    """An ordinal: 1st, 2nd, 3rd, 9th, 26th."""
+    suffix = "th" if n % HUNDRED in TEENTHS else ORDINAL_SUFFIXES.get(n % DECIMAL, "th")
+    return f"{n}{suffix}"
+
+
+def after_or_never(count: int | None, what: str) -> str:
+    """``what`` after the ``count``-th (``A miss after the 10th scoring hit``); ``Never`` with no count."""
+    return "Never" if count is None else what.format(nth=ordinal(count))
+
+
+def off_straight(degrees: float, straight: float) -> tuple[float | None, str]:
+    """An angle as its size off ``straight`` and which way (``° up`` below it, ``° down`` above); none
+    and no words where it is straight."""
+    if degrees == straight:
+        return None, ""
+    return abs(degrees - straight), "° " + ("up" if degrees < straight else "down")

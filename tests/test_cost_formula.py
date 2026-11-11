@@ -21,6 +21,7 @@ from idleonwikibot.core.extract.errors import SectionNotFound
 from idleonwikibot.core.extract.facts import Fact
 from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.wiki import cost_formula
+from idleonwikibot.core.wiki.cost_formula import gem_cost_formula
 from idleonwikibot.core.wiki.curves import PerLevel, whole
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
@@ -78,7 +79,6 @@ from idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo import
     ZenithMarketUpgradeRepo,
 )
 from idleonwikibot.subjects.account import tome, upgrade_vault
-from idleonwikibot.subjects.account.gem_shop import gemshop
 from idleonwikibot.subjects.enemies.boss import Bosses
 from idleonwikibot.subjects.talents.classes import classes
 from idleonwikibot.subjects.world_2.killroy import killroy
@@ -377,7 +377,7 @@ def test_every_gem_shop_cost_formula_is_the_games_rule(cut_build: Version) -> No
     assert len(stepped) == 42
     for one in stepped:
         assert one.cost is not None and one.cost_increment is not None
-        formula = gemshop.cost_formula(float(one.cost), float(one.cost_increment))
+        assert (formula := gem_cost_formula(float(one.cost), float(one.cost_increment))) is not None
         for bought in (0, 1, int(one.max_purchases or 1) - 1):
             game = rules["GemCost"].run(bindings={
                 "GemItemsPurchased": {0: bought},
