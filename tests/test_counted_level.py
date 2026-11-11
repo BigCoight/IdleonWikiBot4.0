@@ -16,13 +16,13 @@ NAMED = {
 def test_each_kind_of_count_is_drawn_with_its_most() -> None:
     held = counted_level(NAMED, 100, {
         "flat": Counted(4, 1), "levels": Counted(2, 10), "bought": Counted(5, 4, "purchase"),
-        "tiers": Counted(25, 7, "whole")}, 400)
+        "tiers": Counted(25, 7, "tier")}, 400)
     flat, levels, bought, tiers = held["sources"]
     assert flat == {"name": "Flat", "system": "Bribes", "page": "Bribes", "fixed": 4, "most": 4}
     assert levels == {"name": "Levels", "system": "Salt Lick", "page": "Salt Lick", "text": "+{ Max",
                       "perLevel": 2, "mostLevels": 10, "most": 20}
     assert (bought["per"], bought["most"]) == ("purchase", 20)
-    assert (tiers["fixed"], "perLevel" in tiers) == (175, False)
+    assert (tiers["perLevel"], tiers["per"], tiers["most"], "fixed" in tiers) == (25, "tier", 175, False)
     assert (held["base"], held["adds"], held["most"]) == (100, 4 + 20 + 20 + 175, 400)
 
 
