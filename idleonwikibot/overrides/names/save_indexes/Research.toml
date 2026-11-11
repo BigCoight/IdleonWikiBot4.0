@@ -1,0 +1,13 @@
+# What each numbered slot of `save.Research` holds.
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot change it.
+#
+# The format, and the evidence an entry needs: README.md, beside this file.
+
+[[entry]]
+container = "Research"
+index = 11
+name = "King Rat crowns found"
+verdict = "proposed"
+source = "write"
+evidence = "its length is read by `GamingStatType.RatBitMulti`, the Bits multiplier of King Rat of Olde's crowns."

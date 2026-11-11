@@ -1094,3 +1094,11 @@ source = "idleon-efficiency"
 corroborated_by = "write"
 write_evidence = "written in `_event_Reef`, `_event_10`; the slot is stepped from its own contents, so it is a running count"
 evidence = "`zenithMarket.depositedClusters = optionList[486]`, data/domain/world-7/zenithShop.tsx:64."
+
+[[entry]]
+container = "OptionsListAccount"
+index = 411
+name = "Palette screen on"
+verdict = "proposed"
+source = "write"
+evidence = "the Gaming screen's palette toggle writes 1 or 0 to it on a click; `GamingStatType.SproutValueNonPlantMulti` multiplies Bits by 1 + 99 * it."
