@@ -663,7 +663,7 @@
 
 ["subjects"."subjects/world_5/gaming/gaming.py"]
 "formula" = 25
-"lambda" = 2
+"lambda" = 1
 "lookup" = 25
 "method" = 23
 "pending" = 1

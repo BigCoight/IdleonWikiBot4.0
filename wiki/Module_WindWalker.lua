@@ -119,7 +119,8 @@ layout.tempestGear = {
         { kind = 'plain', head = 'Stone', id = 'stone', field = 'stone' },
         { kind = 'text', head = 'Weapon Power, all slots', id = 'stonedPower', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'stoned_power_least' }, ['$'] = { kind = 'amount', field = 'stoned_power_most' } } },
         { kind = 'text', head = 'Misc, all slots', id = 'stonedMisc', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'stoned_misc_least' }, ['$'] = { kind = 'amount', field = 'stoned_misc_most' } } },
-        { kind = 'list', head = 'Formula', id = 'formulas', field = 'formulas', each = { kind = 'plain' } },
+        { kind = 'list', head = 'Formula', id = 'formulas', field = 'formulas', each = { kind = 'plain' },
+            ['then'] = { { kind = 'at_level', field = 'calculator' } } },
     },
 }
 

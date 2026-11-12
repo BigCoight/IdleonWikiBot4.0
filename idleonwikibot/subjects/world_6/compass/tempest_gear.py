@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Self
 
-from idleonwikibot.core.wiki.drop_rolls import roll_words, stone_words
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.wiki.drop_rolls import map_box, roll_words, stone_words
 from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.types import spaced
@@ -17,7 +18,7 @@ SPAN = "# – $"
 class TempestGearRow(Shown[TempestGear]):
     """A Tempest weapon or ring as the table draws it: its name and misc bonus, the maps it drops on,
     each stat's least and most as it drops and with every slot filled, the stone, and each stat's
-    formula in words."""
+    formula in words, and a box working out the weapon power on a typed map."""
 
     name: str
     span: str
@@ -33,6 +34,8 @@ class TempestGearRow(Shown[TempestGear]):
     stoned_misc_least: float
     stoned_misc_most: float
     formulas: list[str]
+    #: The weapon power at a typed map number: least and most, as it drops and with every slot filled.
+    calculator: dict[str, Json] | None
 
     @classmethod
     def of(cls, one: TempestGear, source: Source) -> Self:
@@ -47,4 +50,6 @@ class TempestGearRow(Shown[TempestGear]):
             formulas=[roll_words("Weapon Power", one.base_power, one.power_roll),
                       roll_words("Misc", one.base_misc, one.misc_roll),
                       stone_words(one.slots, one.stone_power, one.stone_misc)],
+            calculator=map_box(one.item, one.base_power, one.power_roll, one.maps.least,
+                               one.slots * one.stone_power),
         )
