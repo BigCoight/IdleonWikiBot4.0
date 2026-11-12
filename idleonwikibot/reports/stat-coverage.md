@@ -2,10 +2,10 @@
 
 | Kind | Factors |
 | --- | ---: |
-| not a bonus | 262 |
-| source | 4468 |
-| unmapped | 1729 |
-| rules with an unmapped factor | 493 |
+| not a bonus | 334 |
+| source | 4483 |
+| unmapped | 1650 |
+| rules with an unmapped factor | 483 |
 
 ## Unmapped, by stat
 
@@ -66,7 +66,6 @@
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Lv0[13]` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
@@ -124,8 +123,8 @@
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerMP` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.SceneEvents_n` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.TakeDmgTimer` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | a row read in a function that consumes the stat; no named stat lists it |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.UserInfo[0]` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.dummyDamageDealt` | save read |
 | `HourlyKillRate.Fighting` (consumer) | `CalcAwayKills(·, 'Killing')` | no source |
@@ -207,15 +206,15 @@
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist', 115]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist', 53]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist']` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 2]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 2]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 2]` | save read |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomMaps['IDforCardBonus']` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.DummyNumber3` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.DummyNumber4` | save read |
@@ -225,9 +224,6 @@
 | `TalentCalc.TalentCalc` (consumer) | `save.ItemDefinitionsGET` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.KillsLeft2Advance` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.KillsLeft2Advance[100, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0[0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0[10]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Meals[0]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Ninja[103]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Number2Letter` | save read |
@@ -304,7 +300,6 @@
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Lv0[13]` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
@@ -365,8 +360,6 @@
 | `DamageDealed.Max` | `save.FamilyValuesMap['MinigameHiscores', 0]` | save read |
 | `DamageDealed.Max` | `save.FoodSlotsOwned` | save read |
 | `DamageDealed.Max` | `save.GetPlayersUsernames` | save read |
-| `DamageDealed.Max` | `save.Lv0[0]` | save read |
-| `DamageDealed.Max` | `save.Lv0[2]` | save read |
 | `DamageDealed.Max` | `save.Menagerie[5, 2]` | save read |
 | `DamageDealed.Max` | `save.OptionsListAccount[161]` | save read |
 | `DamageDealed.Max` | `save.OptionsListAccount[178]` | save read |
@@ -394,8 +387,8 @@
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerMP` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.SceneEvents_n` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.TakeDmgTimer` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | a row read in a function that consumes the stat; no named stat lists it |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.UserInfo[0]` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.dummyDamageDealt` | save read |
 | `FarmingStuffs.TotalStickers` | `save.Research[9]` | save read |
@@ -415,12 +408,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -522,7 +509,6 @@
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Lv0[13]` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
@@ -580,8 +566,8 @@
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerMP` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.SceneEvents_n` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.TakeDmgTimer` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | a row read in a function that consumes the stat; no named stat lists it |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.UserInfo[0]` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.dummyDamageDealt` | save read |
 | `DungeonCalc.TraitBonus` | `save.DungUpg[2]` | save read |
@@ -654,15 +640,15 @@
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist', 115]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist', 53]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist']` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 2]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 2]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 2]` | save read |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomMaps['IDforCardBonus']` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.DummyNumber3` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.DummyNumber4` | save read |
@@ -672,9 +658,6 @@
 | `TalentCalc.TalentCalc` (consumer) | `save.ItemDefinitionsGET` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.KillsLeft2Advance` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.KillsLeft2Advance[100, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0[0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0[10]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Meals[0]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Ninja[103]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Number2Letter` | save read |
@@ -739,7 +722,6 @@
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Lv0[13]` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
@@ -798,8 +780,8 @@
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerMP` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.SceneEvents_n` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.TakeDmgTimer` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | a row read in a function that consumes the stat; no named stat lists it |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.UserInfo[0]` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.dummyDamageDealt` | save read |
 | `Divinity.BlesssBonus` (consumer) | `DNSM.AlchBubbles['ChopEff']` | a row read in a function that consumes the stat; no named stat lists it |
@@ -818,12 +800,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -971,15 +947,15 @@
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist', 115]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist', 53]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist']` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 2]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 2]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 2]` | save read |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomMaps['IDforCardBonus']` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.DummyNumber3` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.DummyNumber4` | save read |
@@ -989,9 +965,6 @@
 | `TalentCalc.TalentCalc` (consumer) | `save.ItemDefinitionsGET` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.KillsLeft2Advance` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.KillsLeft2Advance[100, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0[0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0[10]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Meals[0]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Ninja[103]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Number2Letter` | save read |
@@ -1015,7 +988,6 @@
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `ArcaneType.Arcane_CRITPCT` | `save.Lv0[12]` | save read |
 | `ArcaneType.TesseractArcanist` | `save.BuffsActive` | save read |
 | `ArcaneType.TesseractArcanist` | `save.NONdummies[68]` | save read |
 | `ArcaneType.TesseractArcanist` | `save.PixelHelperActor[2]` | save read |
@@ -1065,7 +1037,6 @@
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Lv0[13]` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
@@ -1124,8 +1095,8 @@
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerMP` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.SceneEvents_n` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.TakeDmgTimer` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | a row read in a function that consumes the stat; no named stat lists it |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.UserInfo[0]` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.dummyDamageDealt` | save read |
 | `DungeonStat.CRITCHANCE` | `DNSM.dmgCritSpdUVAL` | no source |
@@ -1193,7 +1164,6 @@
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Lv0[13]` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
@@ -1252,8 +1222,8 @@
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerMP` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.SceneEvents_n` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.TakeDmgTimer` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | a row read in a function that consumes the stat; no named stat lists it |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.UserInfo[0]` | save read |
 | `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.dummyDamageDealt` | save read |
 | `DungeonStat.CRITDMG` | `EtcBonuses('35')` | no row |
@@ -1307,12 +1277,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -1449,15 +1413,15 @@
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist', 115]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist', 53]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['RANDOlist']` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 2]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 2]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 1]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 2]` | save read |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 42, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 43, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 0]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 1]` | a row read in a function that consumes the stat; no named stat lists it |
+| `TalentCalc.TalentCalc` (consumer) | `save.CustomLists['TalentDescriptions', 493, 1, 2]` | a row read in a function that consumes the stat; no named stat lists it |
 | `TalentCalc.TalentCalc` (consumer) | `save.CustomMaps['IDforCardBonus']` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.DummyNumber3` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.DummyNumber4` | save read |
@@ -1467,9 +1431,6 @@
 | `TalentCalc.TalentCalc` (consumer) | `save.ItemDefinitionsGET` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.KillsLeft2Advance` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.KillsLeft2Advance[100, 0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0[0]` | save read |
-| `TalentCalc.TalentCalc` (consumer) | `save.Lv0[10]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Meals[0]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Ninja[103]` | save read |
 | `TalentCalc.TalentCalc` (consumer) | `save.Number2Letter` | save read |
@@ -1545,7 +1506,6 @@
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Lv0[13]` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
 | `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
@@ -1581,7 +1541,6 @@
 | `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.MapMonstersList[0]` | save read |
 | `SkillStats.FishingSpeed` | `FishingToolkit('SPEED')` | no source |
 | `SkillStats.FishingSpeed` | `save.EquipmentOrder[1, 2]` | save read |
-| `SkillStats.FishingSpeed` | `save.Lv0[4]` | save read |
 
 ### `ExpMulti.0` Class EXP
 
@@ -1596,7 +1555,6 @@
 | `ExpMulti.0` | `save.BundlesReceived['bun_q']` | save read |
 | `ExpMulti.0` | `save.Divinity[25]` | save read |
 | `ExpMulti.0` | `save.GetPlayersUsernames` | save read |
-| `ExpMulti.0` | `save.Lv0[0]` | save read |
 | `ExpMulti.0` | `save.OptionsListAccount[179]` | save read |
 | `ExpMulti.0` | `save.OptionsListAccount[345]` | save read |
 | `ExpMulti.0` | `save.OptionsListAccount[421]` | save read |
@@ -1616,12 +1574,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -1662,6 +1614,144 @@
 | `Windwalker.TotalTitanKills` | `save.Compass[1]` | save read |
 | `WorkbenchStuff.AdditionExtraEXPnDR` | `save.OptionsListAccount[139]` | save read |
 
+### `TotalStats.Defence` Defence
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `ArcaneType.ArcaneUpgTotal` | `save.Arcane` | save read |
+| `ArcaneType.ArcaneUpgTotal` | `save.CustomLists['ArcaneUpg']` | save read |
+| `ArcaneType.Arcane_DEF` | `save.OptionsListAccount[391]` | save read |
+| `ArcaneType.TesseractArcanist` | `save.BuffsActive` | save read |
+| `ArcaneType.TesseractArcanist` | `save.NONdummies[68]` | save read |
+| `ArcaneType.TesseractArcanist` | `save.PixelHelperActor[2]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `DNSM.BlCrDungDL` | no source |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `DungAction('Dungeon3', 1, 1)` | no source |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `DungAction('Dungeon3', 1, 11)` | no source |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `GetBuffBonuses(469, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.DummyList[0]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.DummyText` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PixelHelperActor[2]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PixelHelperActor[9]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerHP` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerMP` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.SceneEvents_n` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.TakeDmgTimer` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | a row read in a function that consumes the stat; no named stat lists it |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.UserInfo[0]` | save read |
+| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.dummyDamageDealt` | save read |
+| `DungeonStat.DEF` | `DNSM.DungeonStats['hpMpBloU']` | no row |
+| `DungeonStat.DEF` | `DNSM.blockStackVAL` | no source |
+| `DungeonStat.DEF` | `EtcBonuses('39')` | no row |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `DNSM.HourlyKillsHealsHRdn2` | no source |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `FishingToolkit(·)` | no source |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `FoodBonuses(·)` | no source |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `GetTalentNumber(1, 469)` | a row read in a function that consumes the stat; no named stat lists it |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `GetTalentNumber(1, 627)` | a row read in a function that consumes the stat; no named stat lists it |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.AFKtarget` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.CurrentMap` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.CustomLists['MapDetails']` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.DummyMap['Amount']` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.DummyMap['Cooldown']` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.DummyMap['Effect']` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.DummyMap['Trigger']` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.EquipmentOrder[2]` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.FoodSlotsOwned` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.MapMonstersList` | save read |
+| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.MapMonstersList[0]` | save read |
+| `MenagerieStuff.ObolMISCmulti` | `save.Menagerie[0, 9]` | save read |
+| `MonsterDamage.MonsterDamage` (consumer) | `GetBuffBonuses(108, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `MonsterDamage.MonsterDamage` (consumer) | `GetBuffBonuses(122, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `MonsterDamage.MonsterDamage` (consumer) | `GetTalentNumber(1, 122)` | a row read in a function that consumes the stat; no named stat lists it |
+| `Summoning.GrimoireUpgTotal` | `save.CustomLists['GrimoireUpg']` | save read |
+| `Summoning.GrimoireUpgTotal` | `save.Grimoire` | save read |
+| `Summoning.GrimoireWraith` | `save.BuffsActive` | save read |
+| `Summoning.GrimoireWraith` | `save.PixelHelperActor[2]` | save read |
+| `Summoning.Grimoire_DEF` | `save.OptionsListAccount[331]` | save read |
+| `TotalStats.Defence` | `DNSM.CapeVineBonTOT[·]` | no source |
+| `TotalStats.Defence` | `DNSM.GalleryNametagBonTOT[·]` | no source |
+| `TotalStats.Defence` | `DNSM.GalleryTrophyBonTOT[·]` | no source |
+| `TotalStats.Defence` | `DNSM.PremHatBonTOT[·]` | no source |
+| `TotalStats.Defence` | `save.EquipmentMap` | save read |
+| `TotalStats.Defence` | `save.EquipmentOrder` | save read |
+| `TotalStats.Defence` | `save.GetPlayersUsernames` | save read |
+| `TotalStats.Defence` | `save.PixelHelperActor[0]` | save read |
+| `TotalStats.Defence` | `save.UserInfo[0]` | save read |
+| `Windwalker.CompassTempest` | `save.BuffsActive` | save read |
+| `Windwalker.CompassTempest` | `save.NONdummies[67]` | save read |
+| `Windwalker.CompassTempest` | `save.PixelHelperActor[2]` | save read |
+| `Windwalker.CompassUpgTotal` | `save.Compass[0]` | save read |
+| `Windwalker.CompassUpgTotal` | `save.CustomLists['CompassUpg']` | save read |
+| `Windwalker.Compass_DEF` | `save.OptionsListAccount[358]` | save read |
+
+### `Refinery.CycleInitialTime` Refinery Cycle Time
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetBuffBonuses(135, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetBuffBonuses(45, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 115)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 130)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 135)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 136)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 16)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 168)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 18)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 197)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 228)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 285)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 286)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 301)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 303)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 33)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 362)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 370)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 422)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 424)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 45)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 46)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 48)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 107)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 19)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 199)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 273)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 288)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 303)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 424)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 94)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `Summoning('VaultUpgBonus', 8, 0)` | a row read in a function that consumes the stat; no named stat lists it |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.CharacterClass` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Cooking` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.CurrentMap` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.CustomLists['MapAFKtarget']` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.CustomLists['MapDetails']` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyList` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber2` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber3` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.NodeLength` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.NodeX` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.NodeY` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.PixelHelperActor[1]` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.PixelHelperActor[21]` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.PixelHelperActor[7]` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.PixelHelperActor[8]` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Refinery[0, 0]` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.SceneEvents_n` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.UserInfo[0]` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.WeaponType` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.dummyActor[0]` | save read |
+| `CastAttackofID1.CastAttackofID1` (consumer) | `save.dummyActor[1]` | save read |
+| `Refinery.FuelCalc` (consumer) | `save.CustomLists['RefineryInfo']` | save read |
+| `Refinery.FuelCalc` (consumer) | `save.PixelHelperActor[5]` | save read |
+| `Refinery.FuelCalc` (consumer) | `save.Refinery` | save read |
+
 ### `TotalStats.AGI` AGI
 
 | Read in | Term | Why |
@@ -1682,12 +1772,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -1754,12 +1838,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -1806,146 +1884,6 @@
 | `TotalStats.STR` | `save.OptionsListAccount[174]` | save read |
 | `TotalStats.STR` | `save.PixelHelperActor[0]` | save read |
 
-### `TotalStats.Defence` Defence
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `ArcaneType.ArcaneUpgTotal` | `save.Arcane` | save read |
-| `ArcaneType.ArcaneUpgTotal` | `save.CustomLists['ArcaneUpg']` | save read |
-| `ArcaneType.Arcane_DEF` | `save.OptionsListAccount[391]` | save read |
-| `ArcaneType.TesseractArcanist` | `save.BuffsActive` | save read |
-| `ArcaneType.TesseractArcanist` | `save.NONdummies[68]` | save read |
-| `ArcaneType.TesseractArcanist` | `save.PixelHelperActor[2]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `DNSM.BlCrDungDL` | no source |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `DungAction('Dungeon3', 1, 1)` | no source |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `DungAction('Dungeon3', 1, 11)` | no source |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `GetBuffBonuses(469, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.DummyList[0]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.DummyText` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PixelHelperActor[2]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PixelHelperActor[9]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerHP` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.PlayerMP` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.SceneEvents_n` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.TakeDmgTimer` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 1, 6]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.Tasks[1, 2, 6]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.UserInfo[0]` | save read |
-| `DealDmgToPlayer.DealDmgToPlayer` (consumer) | `save.dummyDamageDealt` | save read |
-| `DungeonStat.DEF` | `DNSM.DungeonStats['hpMpBloU']` | no row |
-| `DungeonStat.DEF` | `DNSM.blockStackVAL` | no source |
-| `DungeonStat.DEF` | `EtcBonuses('39')` | no row |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `DNSM.HourlyKillsHealsHRdn2` | no source |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `FishingToolkit(·)` | no source |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `FoodBonuses(·)` | no source |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `GetTalentNumber(1, 469)` | a row read in a function that consumes the stat; no named stat lists it |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `GetTalentNumber(1, 627)` | a row read in a function that consumes the stat; no named stat lists it |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.AFKtarget` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.CurrentMap` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.CustomLists['MapDetails']` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.DummyMap['Amount']` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.DummyMap['Cooldown']` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.DummyMap['Effect']` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.DummyMap['Trigger']` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.EquipmentOrder[2]` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.FoodSlotsOwned` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.MapMonstersList` | save read |
-| `HourlyKillRate.SurvivabilityPCT` (consumer) | `save.MapMonstersList[0]` | save read |
-| `MenagerieStuff.ObolMISCmulti` | `save.Menagerie[0, 9]` | save read |
-| `MonsterDamage.MonsterDamage` (consumer) | `GetBuffBonuses(108, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `MonsterDamage.MonsterDamage` (consumer) | `GetBuffBonuses(122, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `MonsterDamage.MonsterDamage` (consumer) | `GetTalentNumber(1, 122)` | a row read in a function that consumes the stat; no named stat lists it |
-| `Summoning.GrimoireUpgTotal` | `save.CustomLists['GrimoireUpg']` | save read |
-| `Summoning.GrimoireUpgTotal` | `save.Grimoire` | save read |
-| `Summoning.GrimoireWraith` | `save.BuffsActive` | save read |
-| `Summoning.GrimoireWraith` | `save.PixelHelperActor[2]` | save read |
-| `Summoning.Grimoire_DEF` | `save.OptionsListAccount[331]` | save read |
-| `TotalStats.Defence` | `DNSM.CapeVineBonTOT[·]` | no source |
-| `TotalStats.Defence` | `DNSM.GalleryNametagBonTOT[·]` | no source |
-| `TotalStats.Defence` | `DNSM.GalleryTrophyBonTOT[·]` | no source |
-| `TotalStats.Defence` | `DNSM.PremHatBonTOT[·]` | no source |
-| `TotalStats.Defence` | `save.EquipmentMap` | save read |
-| `TotalStats.Defence` | `save.EquipmentOrder` | save read |
-| `TotalStats.Defence` | `save.GetPlayersUsernames` | save read |
-| `TotalStats.Defence` | `save.Lv0[0]` | save read |
-| `TotalStats.Defence` | `save.PixelHelperActor[0]` | save read |
-| `TotalStats.Defence` | `save.UserInfo[0]` | save read |
-| `Windwalker.CompassTempest` | `save.BuffsActive` | save read |
-| `Windwalker.CompassTempest` | `save.NONdummies[67]` | save read |
-| `Windwalker.CompassTempest` | `save.PixelHelperActor[2]` | save read |
-| `Windwalker.CompassUpgTotal` | `save.Compass[0]` | save read |
-| `Windwalker.CompassUpgTotal` | `save.CustomLists['CompassUpg']` | save read |
-| `Windwalker.Compass_DEF` | `save.OptionsListAccount[358]` | save read |
-
-### `Refinery.CycleInitialTime` Refinery Cycle Time
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetBuffBonuses(135, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetBuffBonuses(45, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 115)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 130)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 135)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 136)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 16)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 168)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 18)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 197)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 228)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 285)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 286)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 301)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 303)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 33)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 362)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 370)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 422)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 424)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 45)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 46)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(1, 48)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 107)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 19)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 199)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 273)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 288)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 303)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 424)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `GetTalentNumber(2, 94)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `Summoning('VaultUpgBonus', 8, 0)` | a row read in a function that consumes the stat; no named stat lists it |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.CharacterClass` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Cooking` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.CurrentMap` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.CustomLists['MapAFKtarget']` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.CustomLists['MapDetails']` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyList` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber2` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber3` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber4` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.DummyNumber5` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.KillsLeft2Advance` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Lv0[13]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.MapMonstersList` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.MonsterAlive` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.NONdummies[46]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.NodeLength` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.NodeX` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.NodeY` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.PixelHelperActor[1]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.PixelHelperActor[21]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.PixelHelperActor[7]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.PixelHelperActor[8]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.Refinery[0, 0]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.SceneEvents_n` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.UserInfo[0]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.WeaponType` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.dummyActor[0]` | save read |
-| `CastAttackofID1.CastAttackofID1` (consumer) | `save.dummyActor[1]` | save read |
-| `Refinery.FuelCalc` (consumer) | `save.CustomLists['RefineryInfo']` | save read |
-| `Refinery.FuelCalc` (consumer) | `save.PixelHelperActor[5]` | save read |
-| `Refinery.FuelCalc` (consumer) | `save.Refinery` | save read |
-
 ### `TotalStats.LUK` LUK
 
 | Read in | Term | Why |
@@ -1962,12 +1900,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -2031,12 +1963,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -2093,12 +2019,6 @@
 | `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
 | `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
@@ -2141,65 +2061,6 @@
 | `Spelunk.POW` (consumer) | `save.PixelHelperActor[26]` | save read |
 | `Spelunk.POW_multi` | `save.OptionsListAccount[500]` | save read |
 | `Spelunk.POW_multi` | `save.PixelHelperActor[26]` | save read |
-
-### `FarmingStuffs.BeanTradeQTY` Magic Bean Trade
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `FarmingStuffs.BeanTradeQTY` | `save.CustomLists['SeedInfo']` | save read |
-| `FarmingStuffs.BeanTradeQTY` | `save.FarmCrop` | save read |
-| `Minehead.Button_uHave` (consumer) | `DNSM.GfoodBonusMULTI` | no source |
-| `Minehead.Button_uHave` (consumer) | `save.Bubba[0, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Cards[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.CauldronInfo[0, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.CauldronInfo[1, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.CauldronInfo[2, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Divinity[24]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[12]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[14]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[17]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[19]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Lv0[3]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[253]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[267]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[330]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[358]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[369]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[390]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[391]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.PetsStored[0, 2]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.PixelHelperActor[24]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.PixelHelperActor[4]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.PixelHelperActor[8]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Printer` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Ribbon[92]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Sailing[1, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Spelunk[1, 4]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.StampLevel[2, 2]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[15, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[16, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[2, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[29, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[6, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[8, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[9, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Summon[2, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.Sushi[4, 3]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 0]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 1]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 2]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 3]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 4]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 5]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 6]` | save read |
-| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 7]` | save read |
 
 ### `SkillStats.FishingEfficiency` Fishing Efficiency
 
@@ -2254,53 +2115,60 @@
 | `SkillStats.FishingEfficiency` | `save.EquipmentMap[1, 2, 'Weapon_Power']` | save read |
 | `SkillStats.FishingEfficiency` | `save.EquipmentOrder[1, 2]` | save read |
 | `SkillStats.FishingEfficiency` | `save.FamilyValuesMap['MinigameHiscores', 1]` | save read |
-| `SkillStats.FishingEfficiency` | `save.Lv0[4]` | save read |
 | `SkillStats.FishingOreValue` (consumer) | `save.AFKtarget` | save read |
 
-### `WorkbenchStuff.PlayerBuildSpd` Build Speed
+### `FarmingStuffs.BeanTradeQTY` Magic Bean Trade
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `Bubbastuff.BubbaRoG_Bonuses` | `save.Bubba[1, 3]` | save read |
-| `Bubbastuff.BubbaRoG_Bonuses` | `save.CustomLists['Spelunky', 33]` | save read |
-| `Bubbastuff.MegafleshOwned` | `save.Bubba[1, 8]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `DNSM.CalcTalentMAP[620]` | a row read in a function that consumes the stat; no named stat lists it |
-| `Sailing.ArtifactBonus` (consumer) | `MainframeBonus(15)` | a row read in a function that consumes the stat; no named stat lists it |
-| `Sailing.ArtifactBonus` (consumer) | `TotalStats(·)` | no source |
-| `Sailing.ArtifactBonus` (consumer) | `save.Cards[1]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CharacterClass` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 11]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 13]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 15]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 3]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 5]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 7]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 9]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo']` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.Divinity[39]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.GetPlayersUsernames` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.Lv0[13]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.Lv0[15]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.Meals[2, 0]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.Sailing[1, 0]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.Sailing[3, 11]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.Sailing[3, 25]` | save read |
-| `Sailing.ArtifactBonus` (consumer) | `save.Sailing[3]` | save read |
-| `Summoning.VaultKillzTotal` | `DNSM.VaultKillzTOT` | no source |
-| `Summoning.VaultKillzTotal` | `DNSM.VaultKillzTOT[·]` | no source |
-| `Summoning.VaultKillzTotal` | `save.CauldronInfo` | save read |
-| `Summoning.VaultKillzTotal` | `save.CustomLists['MapDetails', 101, 0, 0]` | save read |
-| `Summoning.VaultKillzTotal` | `save.CustomLists['MapDetails']` | save read |
-| `Summoning.VaultKillzTotal` | `save.KillsLeft2Advance` | save read |
-| `Summoning.VaultKillzTotal` | `save.KillsLeft2Advance[101, 0]` | save read |
-| `Summoning.VaultKillzTotal` | `save.PlayerDATABASE` | save read |
-| `Summoning.VaultKillzTotal` | `save.Tasks[3]` | save read |
-| `Summoning.VaultKillzTotal` | `save.UserInfo[0]` | save read |
-| `WorkbenchStuff.PlayerBuildSpd` | `save.CustomLists['TalentDescriptions', 131, 1, 0]` | save read |
-| `WorkbenchStuff.PlayerBuildSpd` | `save.CustomLists['TalentDescriptions', 131, 1, 1]` | save read |
-| `WorkbenchStuff.PlayerBuildSpd` | `save.CustomLists['TalentDescriptions', 131, 1, 2]` | save read |
-| `WorkbenchStuff.PlayerBuildSpd` | `save.GetPlayersUsernames` | save read |
-| `WorkbenchStuff.PlayerBuildSpd` | `save.PixelHelperActor[5]` | save read |
+| `FarmingStuffs.BeanTradeQTY` | `save.CustomLists['SeedInfo']` | save read |
+| `FarmingStuffs.BeanTradeQTY` | `save.FarmCrop` | save read |
+| `Minehead.Button_uHave` (consumer) | `DNSM.GfoodBonusMULTI` | no source |
+| `Minehead.Button_uHave` (consumer) | `save.Bubba[0, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Cards[1]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.CauldronInfo[0, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.CauldronInfo[1, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.CauldronInfo[2, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Divinity[24]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.FarmCrop` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.GamingSprout[28, 1]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Gaming[0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Meals[0, 56]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Money` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Ninja[102, 1]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[253]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[267]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[330]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[358]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[369]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[390]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.OptionsListAccount[391]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.PetsStored[0, 2]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.PixelHelperActor[24]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.PixelHelperActor[4]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.PixelHelperActor[8]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Printer` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Ribbon[92]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Sailing[1, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Spelunk[1, 4]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.StampLevel[2, 2]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[15, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[16, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[2, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[29, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[6, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[8, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.StatueLevels[9, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Summon[2, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.Sushi[4, 3]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 0]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 1]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 2]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 3]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 4]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 5]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 6]` | save read |
+| `Minehead.Button_uHave` (consumer) | `save.TotemInfo[0, 7]` | save read |
 
 ### `SkillStats.ChoppinEfficiency` Choppin Efficiency
 
@@ -2342,7 +2210,6 @@
 | `RunCodeOfTypeXforThingY.ChanceToHarvest` (consumer) | `save.UserInfo[0]` | save read |
 | `SkillStats.ChoppinEfficiency` | `save.EquipmentMap[1, 1, 'Weapon_Power']` | save read |
 | `SkillStats.ChoppinEfficiency` | `save.EquipmentOrder[1, 1]` | save read |
-| `SkillStats.ChoppinEfficiency` | `save.Lv0[3]` | save read |
 | `SkillStats.ChoppinEfficiency` | `save.PixelHelperActor[5]` | save read |
 | `SkillStats.ChoppinOreValue` (consumer) | `GetBuffBonuses(460, 2)` | a row read in a function that consumes the stat; no named stat lists it |
 
@@ -2386,7 +2253,6 @@
 | `RunCodeOfTypeXforThingY.ChanceToHarvest` (consumer) | `save.UserInfo[0]` | save read |
 | `SkillStats.CatchingEfficiency` | `save.EquipmentMap[1, 3, 'Weapon_Power']` | save read |
 | `SkillStats.CatchingEfficiency` | `save.EquipmentOrder[1, 3]` | save read |
-| `SkillStats.CatchingEfficiency` | `save.Lv0[6]` | save read |
 | `SkillStats.CatchingEfficiency` | `save.PixelHelperActor[5]` | save read |
 
 ### `SkillStats.MiningEfficiency` Mining Efficiency
@@ -2429,7 +2295,6 @@
 | `RunCodeOfTypeXforThingY.ChanceToHarvest` (consumer) | `save.UserInfo[0]` | save read |
 | `SkillStats.MiningEfficiency` | `DNSM.ExtraMinEff` | no source |
 | `SkillStats.MiningEfficiency` | `save.EquipmentOrder[1, 0]` | save read |
-| `SkillStats.MiningEfficiency` | `save.Lv0[1]` | save read |
 | `SkillStats.MiningEfficiency` | `save.PixelHelperActor[5]` | save read |
 
 ### `MaxCapacity.AllCapBonuses` Carry Capacity
@@ -2512,6 +2377,46 @@
 | `RunCodeOfTypeXforThingY.ChanceToHarvest` (consumer) | `save.AFKtarget` | save read |
 | `RunCodeOfTypeXforThingY.ChanceToHarvest` (consumer) | `save.UserInfo[0]` | save read |
 | `Spelunk.SpelunkingOreValue` (consumer) | `ArbitraryCode('SpelunkingProwess')` | no source |
+
+### `WorkbenchStuff.PlayerBuildSpd` Build Speed
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `Bubbastuff.BubbaRoG_Bonuses` | `save.Bubba[1, 3]` | save read |
+| `Bubbastuff.BubbaRoG_Bonuses` | `save.CustomLists['Spelunky', 33]` | save read |
+| `Bubbastuff.MegafleshOwned` | `save.Bubba[1, 8]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `DNSM.CalcTalentMAP[620]` | a row read in a function that consumes the stat; no named stat lists it |
+| `Sailing.ArtifactBonus` (consumer) | `MainframeBonus(15)` | a row read in a function that consumes the stat; no named stat lists it |
+| `Sailing.ArtifactBonus` (consumer) | `TotalStats(·)` | no source |
+| `Sailing.ArtifactBonus` (consumer) | `save.Cards[1]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CharacterClass` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 11]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 13]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 15]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 3]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 5]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 7]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo', 25, 9]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.CustomLists['ArtifactInfo']` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.Divinity[39]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.GetPlayersUsernames` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.Meals[2, 0]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.Sailing[1, 0]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.Sailing[3, 11]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.Sailing[3, 25]` | save read |
+| `Sailing.ArtifactBonus` (consumer) | `save.Sailing[3]` | save read |
+| `Summoning.VaultKillzTotal` | `DNSM.VaultKillzTOT` | no source |
+| `Summoning.VaultKillzTotal` | `DNSM.VaultKillzTOT[·]` | no source |
+| `Summoning.VaultKillzTotal` | `save.CauldronInfo` | save read |
+| `Summoning.VaultKillzTotal` | `save.CustomLists['MapDetails', 101, 0, 0]` | save read |
+| `Summoning.VaultKillzTotal` | `save.CustomLists['MapDetails']` | save read |
+| `Summoning.VaultKillzTotal` | `save.KillsLeft2Advance` | save read |
+| `Summoning.VaultKillzTotal` | `save.KillsLeft2Advance[101, 0]` | save read |
+| `Summoning.VaultKillzTotal` | `save.PlayerDATABASE` | save read |
+| `Summoning.VaultKillzTotal` | `save.Tasks[3]` | save read |
+| `Summoning.VaultKillzTotal` | `save.UserInfo[0]` | save read |
+| `WorkbenchStuff.PlayerBuildSpd` | `save.GetPlayersUsernames` | save read |
+| `WorkbenchStuff.PlayerBuildSpd` | `save.PixelHelperActor[5]` | save read |
 
 ### `Divinity.DivPTSPerHr` Divinity Gain
 
@@ -2726,32 +2631,6 @@
 | `Holes.B_UPG` | `save.Holes[9, 1]` | save read |
 | `Holes.B_UPG` | `save.Holes[9, 2]` | save read |
 
-### `TotalTalentPoints.TotalTalentPoints` Talent Points
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `TotalTalentPoints.TotalTalentPoints` | `DNSM.TalentDL2` | no source |
-| `TotalTalentPoints.TotalTalentPoints` | `save.CharacterClass` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 0]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 1]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 2]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 3]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 4]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 5]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.Lv0` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.Lv0[0]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.Lv0[14]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.OptionsListAccount[158]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.OptionsListAccount[436]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[11]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[12]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[23]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[266]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[446]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[625]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[79]` | save read |
-| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[87]` | save read |
-
 ### `AFKgainrates.Fishing` Fishing AFK Gains
 
 | Read in | Term | Why |
@@ -2821,28 +2700,28 @@
 | `Summoning.VaultKillzTotal` | `save.UserInfo[0]` | save read |
 | `Thingies.FriendBonusStatz` | `save.OptionsListAccount[476]` | save read |
 
-### `WorkbenchStuff.PlayerConExp` Construction EXP
+### `TotalTalentPoints.TotalTalentPoints` Talent Points
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `CauldronStats.BubbleBonus` | `save.CauldronInfo` | save read |
-| `CauldronStats.BubbleBonus` | `save.CustomLists['AlchemyDescription']` | save read |
-| `CauldronStats.isBubbleSuperr` | `save.Number2Letter` | save read |
-| `CauldronStats.isBubbleSuperr` | `save.OptionsListAccount[384]` | save read |
-| `Labb.TotalPurpleSigils` | `save.CauldronP2W[4]` | save read |
-| `MenagerieStuff.ConstBuildBONUSES` | `save.Menagerie[0]` | save read |
-| `ResearchStuff.SmallCogBonusTOTAL` | `save.CogOrder` | save read |
-| `ResearchStuff.SmallCogBonusTOTAL` | `save.Number2Letter` | save read |
-| `Thingies.HaveW6Trophy` | `save.Cards[1]` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.CauldronBubbles` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.CustomLists['StatueInfo', 18, 3]` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.CustomLists['TalentDescriptions', 132, 1, 0]` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.CustomLists['TalentDescriptions', 132, 1, 1]` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.CustomLists['TalentDescriptions', 132, 1, 2]` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.GetPlayersUsernames` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.Lv0[8]` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.PostOfficeInfo[3, 17, 0]` | save read |
-| `WorkbenchStuff.PlayerConExp` | `save.UserInfo[0]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `DNSM.TalentDL2` | no source |
+| `TotalTalentPoints.TotalTalentPoints` | `save.CharacterClass` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 0]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 1]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 2]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 3]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 4]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.CurrenciesOwned['TalentPoints', 5]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.OptionsListAccount[158]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.OptionsListAccount[436]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[11]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[12]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[23]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[266]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[446]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[625]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[79]` | save read |
+| `TotalTalentPoints.TotalTalentPoints` | `save.SkillLevelsMAX[87]` | save read |
 
 ### `AFKgainrates.Cooking` Cooking AFK Gains
 
@@ -2972,27 +2851,6 @@
 | `RunCodeOfTypeXforThingY.RevProwCalc` (consumer) | `save.AFKtarget` | save read |
 | `SkillStats.FishingOreValue` (consumer) | `save.AFKtarget` | save read |
 
-### `Ninja.coin` Jade Coins
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Ninja.DetectionDEC` | `save.CustomLists['NinjaInfo', 9]` | save read |
-| `Ninja.DetectionDEC` | `save.Ninja` | save read |
-| `Ninja.DetectionDEC` | `save.Ninja[102, 0]` | save read |
-| `Ninja.ItemStat` | `save.Ninja` | save read |
-| `Ninja.NinjaBonus` | `DNSM.NjaDN1` | no source |
-| `Ninja.NinjaBonus` | `save.GetPlayersUsernames` | save read |
-| `Ninja.NinjaBonus` | `save.Ninja` | save read |
-| `Ninja.coin` | `save.CustomLists['NinjaInfo', 10]` | save read |
-| `Ninja.coin` | `save.CustomLists['TaskShopDesc', 5, 3, 11]` | save read |
-| `Ninja.coin` | `save.GetPlayersUsernames` | save read |
-| `Ninja.coin` | `save.Lv0[17]` | save read |
-| `Ninja.coin` | `save.Ninja` | save read |
-| `Ninja.coin` | `save.Ninja[102, 0]` | save read |
-| `Ninja.coin` | `save.UserInfo[0]` | save read |
-| `Sailing.SlabboBonus` | `save.Cards[1]` | save read |
-| `Thingies.SneakSymbolBon` | `save.Spelunk[14]` | save read |
-
 ### `PlayerSpeedBonus.PlayerSpeedBonus` Movement Speed
 
 | Read in | Term | Why |
@@ -3014,6 +2872,26 @@
 | `Windwalker.CompassTempest` | `save.NONdummies[67]` | save read |
 | `Windwalker.CompassTempest` | `save.PixelHelperActor[2]` | save read |
 
+### `Ninja.coin` Jade Coins
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `Ninja.DetectionDEC` | `save.CustomLists['NinjaInfo', 9]` | save read |
+| `Ninja.DetectionDEC` | `save.Ninja` | save read |
+| `Ninja.DetectionDEC` | `save.Ninja[102, 0]` | save read |
+| `Ninja.ItemStat` | `save.Ninja` | save read |
+| `Ninja.NinjaBonus` | `DNSM.NjaDN1` | no source |
+| `Ninja.NinjaBonus` | `save.GetPlayersUsernames` | save read |
+| `Ninja.NinjaBonus` | `save.Ninja` | save read |
+| `Ninja.coin` | `save.CustomLists['NinjaInfo', 10]` | save read |
+| `Ninja.coin` | `save.CustomLists['TaskShopDesc', 5, 3, 11]` | save read |
+| `Ninja.coin` | `save.GetPlayersUsernames` | save read |
+| `Ninja.coin` | `save.Ninja` | save read |
+| `Ninja.coin` | `save.Ninja[102, 0]` | save read |
+| `Ninja.coin` | `save.UserInfo[0]` | save read |
+| `Sailing.SlabboBonus` | `save.Cards[1]` | save read |
+| `Thingies.SneakSymbolBon` | `save.Spelunk[14]` | save read |
+
 ### `SkillStats.FishingMultiOre` Multi-Fish Chance
 
 | Read in | Term | Why |
@@ -3033,27 +2911,6 @@
 | `SkillStats.FishingMultiOre` | `save.EquipmentMap[1, 2, 'Weapon_Power']` | save read |
 | `SkillStats.FishingMultiOre` | `save.EquipmentOrder[1, 2]` | save read |
 | `SkillStats.FishingMultiOre` | `save.FamilyValuesMap['MinigameHiscores', 1]` | save read |
-| `SkillStats.FishingMultiOre` | `save.Lv0[4]` | save read |
-
-### `Ninja.Stealth` Stealth
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Ninja.DetectionDEC` | `save.CustomLists['NinjaInfo', 9]` | save read |
-| `Ninja.DetectionDEC` | `save.Ninja` | save read |
-| `Ninja.DetectionDEC` | `save.Ninja[102, 0]` | save read |
-| `Ninja.ItemStat` | `save.Ninja` | save read |
-| `Ninja.NinjaBonus` | `DNSM.NjaDN1` | no source |
-| `Ninja.NinjaBonus` | `save.GetPlayersUsernames` | save read |
-| `Ninja.NinjaBonus` | `save.Ninja` | save read |
-| `Ninja.Stealth` | `save.GetPlayersUsernames` | save read |
-| `Ninja.Stealth` | `save.Lv0[16]` | save read |
-| `Ninja.Stealth` | `save.Lv0[17]` | save read |
-| `Ninja.Stealth` | `save.Ninja` | save read |
-| `Ninja.Stealth` | `save.Ninja[102, 0]` | save read |
-| `Ninja.Stealth` | `save.UserInfo[0]` | save read |
-| `Thingies.FuneralStealthz` | `save.Spelunk[15]` | save read |
-| `Thingies.SneakSymbolBon` | `save.Spelunk[14]` | save read |
 
 ### `ArbitraryCode.ChopProwess` Choppin Prowess
 
@@ -3073,44 +2930,6 @@
 | `RunCodeOfTypeXforThingY.RevProwCalc` (consumer) | `ArbitraryCode('SpelunkingProwess')` | no source |
 | `RunCodeOfTypeXforThingY.RevProwCalc` (consumer) | `save.AFKtarget` | save read |
 | `SkillStats.ChoppinOreValue` (consumer) | `GetBuffBonuses(460, 2)` | a row read in a function that consumes the stat; no named stat lists it |
-
-### `SkillStats.MiningSpeed` Mining Speed
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `AFKgains.MINING` (consumer) | `ExpMulti(·)` | no source |
-| `AFKgains.MINING` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
-| `AFKgains.MINING` (consumer) | `SkillStats('WorshipSpeed')` | no source |
-| `AFKgains.MINING` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `AFKgains.MINING` (consumer) | `save.AFKtarget` | save read |
-| `AFKgains.MINING` (consumer) | `save.PixelHelperActor[23]` | save read |
-| `AFKgains.MINING` (consumer) | `save.PlayerStuff[0]` | save read |
-| `AFKgains.MINING` (consumer) | `save.TimeAway['GlobalTime']` | save read |
-| `AFKgains.MINING` (consumer) | `save.TimeAway['Player']` | save read |
-| `HourlyKillRate.Mining` (consumer) | `save.CurrentMap` | save read |
-| `HourlyKillRate.Mining` (consumer) | `save.CustomLists['MapDetails']` | save read |
-| `HourlyKillRate.Mining` (consumer) | `save.MapMonstersList[0]` | save read |
-| `SkillStats.MiningSpeed` | `save.EquipmentOrder[1, 0]` | save read |
-| `SkillStats.MiningSpeed` | `save.Lv0[1]` | save read |
-
-### `TotalStats.Weapon_Power` Weapon Power
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `MenagerieStuff.ObolMISCmulti` | `save.Menagerie[0, 9]` | save read |
-| `TotalStats.Weapon_Power` | `DNSM.CapeVineBonTOT[·]` | no source |
-| `TotalStats.Weapon_Power` | `DNSM.GalleryNametagBonTOT[·]` | no source |
-| `TotalStats.Weapon_Power` | `DNSM.GalleryTrophyBonTOT[·]` | no source |
-| `TotalStats.Weapon_Power` | `DNSM.PremHatBonTOT[·]` | no source |
-| `TotalStats.Weapon_Power` | `save.EquipmentMap` | save read |
-| `TotalStats.Weapon_Power` | `save.EquipmentOrder` | save read |
-| `TotalStats.Weapon_Power` | `save.Lv0[10]` | save read |
-| `TotalStats.Weapon_Power` | `save.Lv0[12]` | save read |
-| `TotalStats.Weapon_Power` | `save.Lv0[13]` | save read |
-| `TotalStats.Weapon_Power` | `save.Lv0[14]` | save read |
-| `TotalStats.Weapon_Power` | `save.Lv0[15]` | save read |
-| `TotalStats.Weapon_Power` | `save.PetsStored[0, 2]` | save read |
-| `TotalStats.Weapon_Power` | `save.PixelHelperActor[0]` | save read |
 
 ### `TrappingStuffs.TotalQTY` Critter Quantity
 
@@ -3150,6 +2969,25 @@
 | `WorkbenchStuff.OverkillQTY` | `save.DummyNumber4` | save read |
 | `WorkbenchStuff.OverkillQTY` | `save.UserInfo[0]` | save read |
 
+### `WorkbenchStuff.PlayerConExp` Construction EXP
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `CauldronStats.BubbleBonus` | `save.CauldronInfo` | save read |
+| `CauldronStats.BubbleBonus` | `save.CustomLists['AlchemyDescription']` | save read |
+| `CauldronStats.isBubbleSuperr` | `save.Number2Letter` | save read |
+| `CauldronStats.isBubbleSuperr` | `save.OptionsListAccount[384]` | save read |
+| `Labb.TotalPurpleSigils` | `save.CauldronP2W[4]` | save read |
+| `MenagerieStuff.ConstBuildBONUSES` | `save.Menagerie[0]` | save read |
+| `ResearchStuff.SmallCogBonusTOTAL` | `save.CogOrder` | save read |
+| `ResearchStuff.SmallCogBonusTOTAL` | `save.Number2Letter` | save read |
+| `Thingies.HaveW6Trophy` | `save.Cards[1]` | save read |
+| `WorkbenchStuff.PlayerConExp` | `save.CauldronBubbles` | save read |
+| `WorkbenchStuff.PlayerConExp` | `save.CustomLists['StatueInfo', 18, 3]` | save read |
+| `WorkbenchStuff.PlayerConExp` | `save.GetPlayersUsernames` | save read |
+| `WorkbenchStuff.PlayerConExp` | `save.PostOfficeInfo[3, 17, 0]` | save read |
+| `WorkbenchStuff.PlayerConExp` | `save.UserInfo[0]` | save read |
+
 ### `ArbitraryCode.CatchProwess` Catching Prowess
 
 | Read in | Term | Why |
@@ -3186,41 +3024,41 @@
 | `RunCodeOfTypeXforThingY.RevProwCalc` (consumer) | `ArbitraryCode('SpelunkingProwess')` | no source |
 | `RunCodeOfTypeXforThingY.RevProwCalc` (consumer) | `save.AFKtarget` | save read |
 
-### `Labb.Dist` Laboratory Connection Range
+### `Ninja.Stealth` Stealth
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `Labb.BonusLineWidth` | `save.PixelHelperActor[22]` | save read |
-| `Labb.BubonicPurple` | `save.Lab[0]` | save read |
-| `Labb.BubonicPurple` | `save.PixelHelperActor[22]` | save read |
-| `Labb.Dist` | `save.CustomLists['ChipDesc', 6, 11]` | save read |
-| `Labb.Dist` | `save.CustomLists['JewelDesc', 5, 0]` | save read |
-| `Labb.Dist` | `save.CustomLists['JewelDesc', 5, 1]` | save read |
-| `Labb.Dist` | `save.CustomLists['TaskShopDesc', 3, 4, 11]` | save read |
-| `Labb.Dist` | `save.GetPlayersUsernames` | save read |
-| `Labb.Dist` | `save.Lab` | save read |
-| `Labb.Dist` | `save.Lab[14, 5]` | save read |
-| `Labb.Dist` | `save.Lv0[12]` | save read |
-| `Labb.Dist` | `save.UserInfo[0]` | save read |
-| `Labb.Player` | `save.Lab[0]` | save read |
+| `Ninja.DetectionDEC` | `save.CustomLists['NinjaInfo', 9]` | save read |
+| `Ninja.DetectionDEC` | `save.Ninja` | save read |
+| `Ninja.DetectionDEC` | `save.Ninja[102, 0]` | save read |
+| `Ninja.ItemStat` | `save.Ninja` | save read |
+| `Ninja.NinjaBonus` | `DNSM.NjaDN1` | no source |
+| `Ninja.NinjaBonus` | `save.GetPlayersUsernames` | save read |
+| `Ninja.NinjaBonus` | `save.Ninja` | save read |
+| `Ninja.Stealth` | `save.GetPlayersUsernames` | save read |
+| `Ninja.Stealth` | `save.Ninja` | save read |
+| `Ninja.Stealth` | `save.Ninja[102, 0]` | save read |
+| `Ninja.Stealth` | `save.UserInfo[0]` | save read |
+| `Thingies.FuneralStealthz` | `save.Spelunk[15]` | save read |
+| `Thingies.SneakSymbolBon` | `save.Spelunk[14]` | save read |
 
-### `SkillStats.ChoppinMultiOre` Multi-Log Chance
+### `SkillStats.MiningSpeed` Mining Speed
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `AFKgains.CHOPPIN` (consumer) | `ExpMulti(·)` | no source |
-| `AFKgains.CHOPPIN` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
-| `AFKgains.CHOPPIN` (consumer) | `SkillStats('WorshipSpeed')` | no source |
-| `AFKgains.CHOPPIN` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `AFKgains.CHOPPIN` (consumer) | `save.AFKtarget` | save read |
-| `AFKgains.CHOPPIN` (consumer) | `save.PixelHelperActor[23]` | save read |
-| `AFKgains.CHOPPIN` (consumer) | `save.PlayerStuff[0]` | save read |
-| `AFKgains.CHOPPIN` (consumer) | `save.TimeAway['GlobalTime']` | save read |
-| `AFKgains.CHOPPIN` (consumer) | `save.TimeAway['Player']` | save read |
-| `SkillStats.ChoppinMultiOre` | `EtcBonuses('6')` | no row |
-| `SkillStats.ChoppinMultiOre` | `save.EquipmentMap[1, 1, 'Weapon_Power']` | save read |
-| `SkillStats.ChoppinMultiOre` | `save.EquipmentOrder[1, 1]` | save read |
-| `SkillStats.ChoppinMultiOre` | `save.Lv0[3]` | save read |
+| `AFKgains.MINING` (consumer) | `ExpMulti(·)` | no source |
+| `AFKgains.MINING` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
+| `AFKgains.MINING` (consumer) | `SkillStats('WorshipSpeed')` | no source |
+| `AFKgains.MINING` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `AFKgains.MINING` (consumer) | `save.AFKtarget` | save read |
+| `AFKgains.MINING` (consumer) | `save.PixelHelperActor[23]` | save read |
+| `AFKgains.MINING` (consumer) | `save.PlayerStuff[0]` | save read |
+| `AFKgains.MINING` (consumer) | `save.TimeAway['GlobalTime']` | save read |
+| `AFKgains.MINING` (consumer) | `save.TimeAway['Player']` | save read |
+| `HourlyKillRate.Mining` (consumer) | `save.CurrentMap` | save read |
+| `HourlyKillRate.Mining` (consumer) | `save.CustomLists['MapDetails']` | save read |
+| `HourlyKillRate.Mining` (consumer) | `save.MapMonstersList[0]` | save read |
+| `SkillStats.MiningSpeed` | `save.EquipmentOrder[1, 0]` | save read |
 
 ### `SkillStats.SmithingEXPmulti` Smithing EXP
 
@@ -3240,22 +3078,39 @@
 | `AnvilProduceStats.QuickDespositALLautoALL` (consumer) | `save.UserInfo[0]` | save read |
 | `SkillStats.SmithingEXPmulti` | `StampBonusOfTypeX('SmithExp')` | no row |
 
-### `SkillStats.CatchingMultiOre` Multi-Bug Chance
+### `Labb.Dist` Laboratory Connection Range
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `AFKgains.CATCHING` (consumer) | `ExpMulti(·)` | no source |
-| `AFKgains.CATCHING` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
-| `AFKgains.CATCHING` (consumer) | `SkillStats('WorshipSpeed')` | no source |
-| `AFKgains.CATCHING` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `AFKgains.CATCHING` (consumer) | `save.AFKtarget` | save read |
-| `AFKgains.CATCHING` (consumer) | `save.PixelHelperActor[23]` | save read |
-| `AFKgains.CATCHING` (consumer) | `save.PlayerStuff[0]` | save read |
-| `AFKgains.CATCHING` (consumer) | `save.TimeAway['GlobalTime']` | save read |
-| `AFKgains.CATCHING` (consumer) | `save.TimeAway['Player']` | save read |
-| `SkillStats.CatchingMultiOre` | `save.EquipmentMap[1, 3, 'Weapon_Power']` | save read |
-| `SkillStats.CatchingMultiOre` | `save.EquipmentOrder[1, 3]` | save read |
-| `SkillStats.CatchingMultiOre` | `save.Lv0[6]` | save read |
+| `Labb.BonusLineWidth` | `save.PixelHelperActor[22]` | save read |
+| `Labb.BubonicPurple` | `save.Lab[0]` | save read |
+| `Labb.BubonicPurple` | `save.PixelHelperActor[22]` | save read |
+| `Labb.Dist` | `save.CustomLists['ChipDesc', 6, 11]` | save read |
+| `Labb.Dist` | `save.CustomLists['JewelDesc', 5, 0]` | save read |
+| `Labb.Dist` | `save.CustomLists['JewelDesc', 5, 1]` | save read |
+| `Labb.Dist` | `save.CustomLists['TaskShopDesc', 3, 4, 11]` | save read |
+| `Labb.Dist` | `save.GetPlayersUsernames` | save read |
+| `Labb.Dist` | `save.Lab` | save read |
+| `Labb.Dist` | `save.Lab[14, 5]` | save read |
+| `Labb.Dist` | `save.UserInfo[0]` | save read |
+| `Labb.Player` | `save.Lab[0]` | save read |
+
+### `SkillStats.ChoppinMultiOre` Multi-Log Chance
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `AFKgains.CHOPPIN` (consumer) | `ExpMulti(·)` | no source |
+| `AFKgains.CHOPPIN` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
+| `AFKgains.CHOPPIN` (consumer) | `SkillStats('WorshipSpeed')` | no source |
+| `AFKgains.CHOPPIN` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `AFKgains.CHOPPIN` (consumer) | `save.AFKtarget` | save read |
+| `AFKgains.CHOPPIN` (consumer) | `save.PixelHelperActor[23]` | save read |
+| `AFKgains.CHOPPIN` (consumer) | `save.PlayerStuff[0]` | save read |
+| `AFKgains.CHOPPIN` (consumer) | `save.TimeAway['GlobalTime']` | save read |
+| `AFKgains.CHOPPIN` (consumer) | `save.TimeAway['Player']` | save read |
+| `SkillStats.ChoppinMultiOre` | `EtcBonuses('6')` | no row |
+| `SkillStats.ChoppinMultiOre` | `save.EquipmentMap[1, 1, 'Weapon_Power']` | save read |
+| `SkillStats.ChoppinMultiOre` | `save.EquipmentOrder[1, 1]` | save read |
 
 ### `Ninja.xp` Sneaking EXP
 
@@ -3289,7 +3144,7 @@
 | `SkillStats.AllEfficiencies` | `save.OptionsListAccount[422]` | save read |
 | `Thingies.FriendBonusStatz` | `save.OptionsListAccount[476]` | save read |
 
-### `SkillStats.CatchingSpeed` Catching Speed
+### `SkillStats.CatchingMultiOre` Multi-Bug Chance
 
 | Read in | Term | Why |
 | --- | --- | --- |
@@ -3302,40 +3157,8 @@
 | `AFKgains.CATCHING` (consumer) | `save.PlayerStuff[0]` | save read |
 | `AFKgains.CATCHING` (consumer) | `save.TimeAway['GlobalTime']` | save read |
 | `AFKgains.CATCHING` (consumer) | `save.TimeAway['Player']` | save read |
-| `SkillStats.CatchingSpeed` | `save.EquipmentOrder[1, 3]` | save read |
-| `SkillStats.CatchingSpeed` | `save.Lv0[6]` | save read |
-
-### `SkillStats.ChoppinSpeed` Choppin Speed
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `AFKgains.CHOPPIN` (consumer) | `ExpMulti(·)` | no source |
-| `AFKgains.CHOPPIN` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
-| `AFKgains.CHOPPIN` (consumer) | `SkillStats('WorshipSpeed')` | no source |
-| `AFKgains.CHOPPIN` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `AFKgains.CHOPPIN` (consumer) | `save.AFKtarget` | save read |
-| `AFKgains.CHOPPIN` (consumer) | `save.PixelHelperActor[23]` | save read |
-| `AFKgains.CHOPPIN` (consumer) | `save.PlayerStuff[0]` | save read |
-| `AFKgains.CHOPPIN` (consumer) | `save.TimeAway['GlobalTime']` | save read |
-| `AFKgains.CHOPPIN` (consumer) | `save.TimeAway['Player']` | save read |
-| `SkillStats.ChoppinSpeed` | `save.EquipmentOrder[1, 1]` | save read |
-| `SkillStats.ChoppinSpeed` | `save.Lv0[3]` | save read |
-
-### `SkillStats.MiningMultiOre` Multi-Ore Chance
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `AFKgains.MINING` (consumer) | `ExpMulti(·)` | no source |
-| `AFKgains.MINING` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
-| `AFKgains.MINING` (consumer) | `SkillStats('WorshipSpeed')` | no source |
-| `AFKgains.MINING` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
-| `AFKgains.MINING` (consumer) | `save.AFKtarget` | save read |
-| `AFKgains.MINING` (consumer) | `save.PixelHelperActor[23]` | save read |
-| `AFKgains.MINING` (consumer) | `save.PlayerStuff[0]` | save read |
-| `AFKgains.MINING` (consumer) | `save.TimeAway['GlobalTime']` | save read |
-| `AFKgains.MINING` (consumer) | `save.TimeAway['Player']` | save read |
-| `SkillStats.MiningMultiOre` | `save.EquipmentOrder[1, 0]` | save read |
-| `SkillStats.MiningMultiOre` | `save.Lv0[1]` | save read |
+| `SkillStats.CatchingMultiOre` | `save.EquipmentMap[1, 3, 'Weapon_Power']` | save read |
+| `SkillStats.CatchingMultiOre` | `save.EquipmentOrder[1, 3]` | save read |
 
 ### `Summoning2.OwlFeatherRate`
 
@@ -3353,6 +3176,51 @@
 | `Summoning2.OwlFeatherRate` | `save.OptionsListAccount[261]` | save read |
 | `Summoning2.OwlFeatherRate` | `save.OptionsListAccount[264]` | save read |
 
+### `SkillStats.CatchingSpeed` Catching Speed
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `AFKgains.CATCHING` (consumer) | `ExpMulti(·)` | no source |
+| `AFKgains.CATCHING` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
+| `AFKgains.CATCHING` (consumer) | `SkillStats('WorshipSpeed')` | no source |
+| `AFKgains.CATCHING` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `AFKgains.CATCHING` (consumer) | `save.AFKtarget` | save read |
+| `AFKgains.CATCHING` (consumer) | `save.PixelHelperActor[23]` | save read |
+| `AFKgains.CATCHING` (consumer) | `save.PlayerStuff[0]` | save read |
+| `AFKgains.CATCHING` (consumer) | `save.TimeAway['GlobalTime']` | save read |
+| `AFKgains.CATCHING` (consumer) | `save.TimeAway['Player']` | save read |
+| `SkillStats.CatchingSpeed` | `save.EquipmentOrder[1, 3]` | save read |
+
+### `SkillStats.ChoppinSpeed` Choppin Speed
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `AFKgains.CHOPPIN` (consumer) | `ExpMulti(·)` | no source |
+| `AFKgains.CHOPPIN` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
+| `AFKgains.CHOPPIN` (consumer) | `SkillStats('WorshipSpeed')` | no source |
+| `AFKgains.CHOPPIN` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `AFKgains.CHOPPIN` (consumer) | `save.AFKtarget` | save read |
+| `AFKgains.CHOPPIN` (consumer) | `save.PixelHelperActor[23]` | save read |
+| `AFKgains.CHOPPIN` (consumer) | `save.PlayerStuff[0]` | save read |
+| `AFKgains.CHOPPIN` (consumer) | `save.TimeAway['GlobalTime']` | save read |
+| `AFKgains.CHOPPIN` (consumer) | `save.TimeAway['Player']` | save read |
+| `SkillStats.ChoppinSpeed` | `save.EquipmentOrder[1, 1]` | save read |
+
+### `SkillStats.MiningMultiOre` Multi-Ore Chance
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `AFKgains.MINING` (consumer) | `ExpMulti(·)` | no source |
+| `AFKgains.MINING` (consumer) | `SkillStats('WorshipChargeMax')` | no source |
+| `AFKgains.MINING` (consumer) | `SkillStats('WorshipSpeed')` | no source |
+| `AFKgains.MINING` (consumer) | `prayersReal(2, 1)` | a row read in a function that consumes the stat; no named stat lists it |
+| `AFKgains.MINING` (consumer) | `save.AFKtarget` | save read |
+| `AFKgains.MINING` (consumer) | `save.PixelHelperActor[23]` | save read |
+| `AFKgains.MINING` (consumer) | `save.PlayerStuff[0]` | save read |
+| `AFKgains.MINING` (consumer) | `save.TimeAway['GlobalTime']` | save read |
+| `AFKgains.MINING` (consumer) | `save.TimeAway['Player']` | save read |
+| `SkillStats.MiningMultiOre` | `save.EquipmentOrder[1, 0]` | save read |
+
 ### `skillstats2.WorshipEfficiency` Worship Efficiency
 
 | Read in | Term | Why |
@@ -3366,38 +3234,7 @@
 | `WorshipStuff.SoulRewards` (consumer) | `TotalFoodBonuses('WorshipSoulBoosts')` | a row read in a function that consumes the stat; no named stat lists it |
 | `skillstats2.WorshipEfficiency` | `save.EquipmentMap[1, 5, 'Weapon_Power']` | save read |
 | `skillstats2.WorshipEfficiency` | `save.EquipmentOrder[1, 5]` | save read |
-| `skillstats2.WorshipEfficiency` | `save.Lv0[9]` | save read |
 | `skillstats2.WorshipEfficiency` | `save.PixelHelperActor[5]` | save read |
-
-### `FarmingStuffs.NextCropChance` Crop Evolution
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `FarmingStuffs.CropType` | `save.CustomLists['SeedInfo']` | save read |
-| `FarmingStuffs.CropType` | `save.FarmPlot` | save read |
-| `FarmingStuffs.NextCropChance` | `save.CustomLists['SeedInfo']` | save read |
-| `FarmingStuffs.NextCropChance` | `save.FarmPlot` | save read |
-| `FarmingStuffs.NextCropChance` | `save.FarmRank[0, 0]` | save read |
-| `FarmingStuffs.NextCropChance` | `save.FarmRank[0]` | save read |
-| `FarmingStuffs.NextCropChance` | `save.Lv0[16]` | save read |
-| `FarmingStuffs.NextCropChance` | `save.Lv0[18]` | save read |
-| `FarmingStuffs.NextCropChance` | `save.PixelHelperActor[24]` | save read |
-| `Minehead.Button_Bonuses` | `save.OptionsListAccount[594]` | save read |
-
-### `TrappingStuffs.TotalRareChance` Shiny Critter Chance
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `TrappingStuffs.CurrentMapADJ` | `save.CurrentMap` | save read |
-| `TrappingStuffs.CurrentMapADJ` | `save.CustomLists['TrappingInfo']` | save read |
-| `TrappingStuffs.CurrentMapADJ` | `save.PixelHelperActor[7]` | save read |
-| `TrappingStuffs.MapNumToListNum` | `save.CustomLists['TrappingInfo']` | save read |
-| `TrappingStuffs.TotalRareChance` | `save.CurrentMap` | save read |
-| `TrappingStuffs.TotalRareChance` | `save.CustomLists['TrappingInfo']` | save read |
-| `TrappingStuffs.TotalRareChance` | `save.Lv0[7]` | save read |
-| `TrappingStuffs.TotalRareChance` | `save.Tasks[1, 2, 5]` | save read |
-| `TrappingStuffs.TrapRareBonus` | `save.CustomLists['TrapBoxInfo']` | save read |
-| `TrappingStuffs.TrapRareBonus` | `save.PixelHelperActor[7]` | save read |
 
 ### `Holes.AmpMulti`
 
@@ -3413,19 +3250,19 @@
 | `Holes.AmpMulti` | `save.Holes[12, 7]` | save read |
 | `Holes.AmpMulti` | `save.Holes[12]` | save read |
 
-### `Ninja.GenerateItem`
+### `TotalStats.Weapon_Power` Weapon Power
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `Ninja.GenerateItem` | `save.CustomLists['NinjaInfo']` | save read |
-| `Ninja.GenerateItem` | `save.CustomMaps['NjEQ']` | save read |
-| `Ninja.GenerateItem` | `save.Lv0[17]` | save read |
-| `Ninja.GenerateItem` | `save.Ninja` | save read |
-| `Ninja.GenerateItem` | `save.Ninja[102, 10]` | save read |
-| `Ninja.GenerateItem` | `save.Ninja[102, 5]` | save read |
-| `Ninja.GenerateItem` | `save.Ninja[106]` | save read |
-| `Ninja.GenerateItem` | `save.OptionsListAccount[402]` | save read |
-| `Ninja.GenerateItem` | `save.OptionsListAccount[535]` | save read |
+| `MenagerieStuff.ObolMISCmulti` | `save.Menagerie[0, 9]` | save read |
+| `TotalStats.Weapon_Power` | `DNSM.CapeVineBonTOT[·]` | no source |
+| `TotalStats.Weapon_Power` | `DNSM.GalleryNametagBonTOT[·]` | no source |
+| `TotalStats.Weapon_Power` | `DNSM.GalleryTrophyBonTOT[·]` | no source |
+| `TotalStats.Weapon_Power` | `DNSM.PremHatBonTOT[·]` | no source |
+| `TotalStats.Weapon_Power` | `save.EquipmentMap` | save read |
+| `TotalStats.Weapon_Power` | `save.EquipmentOrder` | save read |
+| `TotalStats.Weapon_Power` | `save.PetsStored[0, 2]` | save read |
+| `TotalStats.Weapon_Power` | `save.PixelHelperActor[0]` | save read |
 
 ### `AFKgainrates.Spelunking` Spelunking AFK Gains
 
@@ -3453,6 +3290,19 @@
 | `CauldronStats.LiquidHRrate` | `save.OptionsListAccount[123]` | save read |
 | `CauldronStats.LiquidHRrate` | `save.PixelHelperActor[5]` | save read |
 
+### `FarmingStuffs.NextCropChance` Crop Evolution
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `FarmingStuffs.CropType` | `save.CustomLists['SeedInfo']` | save read |
+| `FarmingStuffs.CropType` | `save.FarmPlot` | save read |
+| `FarmingStuffs.NextCropChance` | `save.CustomLists['SeedInfo']` | save read |
+| `FarmingStuffs.NextCropChance` | `save.FarmPlot` | save read |
+| `FarmingStuffs.NextCropChance` | `save.FarmRank[0, 0]` | save read |
+| `FarmingStuffs.NextCropChance` | `save.FarmRank[0]` | save read |
+| `FarmingStuffs.NextCropChance` | `save.PixelHelperActor[24]` | save read |
+| `Minehead.Button_Bonuses` | `save.OptionsListAccount[594]` | save read |
+
 ### `Minehead.CurrencyGain` Minehead Currency
 
 | Read in | Term | Why |
@@ -3465,6 +3315,19 @@
 | `RoyalG.TotalStatz` | `save.RoyalG[5]` | save read |
 | `RoyalG.TotalStatz` | `save.RoyalMaps` | save read |
 | `Thingies.Have_ban_j` | `save.BundlesReceived['ban_j']` | save read |
+
+### `Ninja.GenerateItem`
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `Ninja.GenerateItem` | `save.CustomLists['NinjaInfo']` | save read |
+| `Ninja.GenerateItem` | `save.CustomMaps['NjEQ']` | save read |
+| `Ninja.GenerateItem` | `save.Ninja` | save read |
+| `Ninja.GenerateItem` | `save.Ninja[102, 10]` | save read |
+| `Ninja.GenerateItem` | `save.Ninja[102, 5]` | save read |
+| `Ninja.GenerateItem` | `save.Ninja[106]` | save read |
+| `Ninja.GenerateItem` | `save.OptionsListAccount[402]` | save read |
+| `Ninja.GenerateItem` | `save.OptionsListAccount[535]` | save read |
 
 ### `Screen.BubbleBrewing` Bubble Cauldron Speed
 
@@ -3582,6 +3445,19 @@
 | `TotalStats.Worship_Power` | `save.EquipmentMap` | save read |
 | `TotalStats.Worship_Power` | `save.EquipmentOrder` | save read |
 | `TotalStats.Worship_Power` | `save.PixelHelperActor[0]` | save read |
+
+### `TrappingStuffs.TotalRareChance` Shiny Critter Chance
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `TrappingStuffs.CurrentMapADJ` | `save.CurrentMap` | save read |
+| `TrappingStuffs.CurrentMapADJ` | `save.CustomLists['TrappingInfo']` | save read |
+| `TrappingStuffs.CurrentMapADJ` | `save.PixelHelperActor[7]` | save read |
+| `TrappingStuffs.MapNumToListNum` | `save.CustomLists['TrappingInfo']` | save read |
+| `TrappingStuffs.TotalRareChance` | `save.CurrentMap` | save read |
+| `TrappingStuffs.TotalRareChance` | `save.CustomLists['TrappingInfo']` | save read |
+| `TrappingStuffs.TrapRareBonus` | `save.CustomLists['TrapBoxInfo']` | save read |
+| `TrappingStuffs.TrapRareBonus` | `save.PixelHelperActor[7]` | save read |
 
 ### `skillstats2.LaboratoryEXPmulti` Laboratory EXP
 
@@ -3912,16 +3788,6 @@
 | `Summoning.VaultUpgMaxLV` | `save.CustomLists['UpgradeVault']` | save read |
 | `Summoning.VaultUpgMaxLV` | `save.Research[12]` | save read |
 
-### `Summoning2.SummRockEssGen` Summoning Essence
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Sailing.SlabboBonus` | `save.Cards[1]` | save read |
-| `Summoning.SummVictories` | `save.PixelHelperActor[24]` | save read |
-| `Summoning2.SummRockEssGen` | `Summoning('SummRockUnlocked', ·, 0)` | no source |
-| `Summoning2.SummRockEssGen` | `save.Lv0[18]` | save read |
-| `Summoning2.SummRockEssGen` | `save.OptionsListAccount[319]` | save read |
-
 ### `SushiStuff.FuelCap`
 
 | Read in | Term | Why |
@@ -3942,16 +3808,6 @@
 | `Thingies.LoreEpiBon` | `save.CustomLists['Spelunky', 21]` | save read |
 | `Thingies.LoreEpiBon` | `save.PixelHelperActor[4]` | save read |
 
-### `skillstats2.TrappingEfficiency` Trapping Efficiency
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `TrappingStuffs.TrapMGbonus` | `save.CustomLists['RANDOlist', 59]` | save read |
-| `TrappingStuffs.TrapMGbonus` | `save.OptionsListAccount[99]` | save read |
-| `skillstats2.TrappingEfficiency` | `save.EquipmentOrder[1, 4]` | save read |
-| `skillstats2.TrappingEfficiency` | `save.Lv0[7]` | save read |
-| `skillstats2.TrappingEfficiency` | `save.PixelHelperActor[5]` | save read |
-
 ### `ArcaneType.ExtraTachyon` Tachyon Gain
 
 | Read in | Term | Why |
@@ -3969,15 +3825,6 @@
 | `CauldronStats.VialBonus` | `save.CustomLists['AlchemyDescription']` | save read |
 | `CauldronStats.VialBonus` | `save.PixelHelperActor[8]` | save read |
 | `CauldronStats.VialBonus` | `save.Rift[0]` | save read |
-
-### `Divinity.DivMinorBonus`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Divinity.DivMinorBonus` | `save.CustomLists['GodsInfo']` | save read |
-| `Divinity.DivMinorBonus` | `save.GetPlayersUsernames` | save read |
-| `Divinity.DivMinorBonus` | `save.Lv0[14]` | save read |
-| `Divinity.DivMinorBonus` | `save.UserInfo[0]` | save read |
 
 ### `GoldFoodBonuses.Filler`
 
@@ -4033,14 +3880,14 @@
 | `Summoning.VaultUpgBonus` | `save.UpgVault` | save read |
 | `Summoning.VaultUpgBonus` | `save.UpgVault[60]` | save read |
 
-### `Thingies.LegendPTS_owned`
+### `Summoning2.SummRockEssGen` Summoning Essence
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `Thingies.LegendPTS_owned` | `save.GetPlayersUsernames` | save read |
-| `Thingies.LegendPTS_owned` | `save.Lv0[0]` | save read |
-| `Thingies.LegendPTS_owned` | `save.Sailing[3, 34]` | save read |
-| `Thingies.LegendPTS_owned` | `save.UserInfo[0]` | save read |
+| `Sailing.SlabboBonus` | `save.Cards[1]` | save read |
+| `Summoning.SummVictories` | `save.PixelHelperActor[24]` | save read |
+| `Summoning2.SummRockEssGen` | `Summoning('SummRockUnlocked', ·, 0)` | no source |
+| `Summoning2.SummRockEssGen` | `save.OptionsListAccount[319]` | save read |
 
 ### `skillstats2.CookingEXPmulti` Cooking EXP
 
@@ -4059,6 +3906,15 @@
 | `TrappingStuffs.TotalEXP` (consumer) | `save.CustomLists['TrappingInfo']` | save read |
 | `TrappingStuffs.TrapMGbonus` | `save.CustomLists['RANDOlist', 59]` | save read |
 | `TrappingStuffs.TrapMGbonus` | `save.OptionsListAccount[99]` | save read |
+
+### `skillstats2.TrappingEfficiency` Trapping Efficiency
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `TrappingStuffs.TrapMGbonus` | `save.CustomLists['RANDOlist', 59]` | save read |
+| `TrappingStuffs.TrapMGbonus` | `save.OptionsListAccount[99]` | save read |
+| `skillstats2.TrappingEfficiency` | `save.EquipmentOrder[1, 4]` | save read |
+| `skillstats2.TrappingEfficiency` | `save.PixelHelperActor[5]` | save read |
 
 ### `ArcaneType.ArcaneUpgCost`
 
@@ -4092,13 +3948,13 @@
 | `Bubbastuff.GiftPassiveBonus` | `save.Bubba[0, 3]` | save read |
 | `Bubbastuff.GiftPassiveBonus` | `save.CustomLists['Spelunky', 41]` | save read |
 
-### `CookingR.CookingSPEED` Cooking Speed
+### `Divinity.DivMinorBonus`
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `CookingR.CookingSPEED` | `save.Cooking` | save read |
-| `CookingR.CookingSPEED` | `save.Lv0[16]` | save read |
-| `Minehead.Button_Bonuses` | `save.OptionsListAccount[594]` | save read |
+| `Divinity.DivMinorBonus` | `save.CustomLists['GodsInfo']` | save read |
+| `Divinity.DivMinorBonus` | `save.GetPlayersUsernames` | save read |
+| `Divinity.DivMinorBonus` | `save.UserInfo[0]` | save read |
 
 ### `FarmingStuffs.BasketUpgQTY`
 
@@ -4131,14 +3987,6 @@
 | `GamingStatType.PaletteBonus` | `save.CustomLists['GamingPalette']` | save read |
 | `GamingStatType.PaletteBonus` | `save.Spelunk[49]` | save read |
 | `GamingStatType.PaletteBonus` | `save.Spelunk[9]` | save read |
-
-### `GamingStatType.PaletteLuck`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `GamingStatType.PaletteLuck` | `GamingStatType('PaletteBonus', 37, 0)` | no row |
-| `GamingStatType.PaletteLuck` | `save.GamingSprout[32, 1]` | save read |
-| `GamingStatType.PaletteLuck` | `save.Lv0[15]` | save read |
 
 ### `GetBuffBonuses.GetBuffBonuses`
 
@@ -4220,14 +4068,6 @@
 | `MaxCapacity.AllCapBASE` | `save.BundlesReceived['bon_x']` | save read |
 | `MaxCapacity.AllCapBASE` | `save.BundlesReceived['bon_y']` | save read |
 
-### `ResearchStuff.Grid_PTSearned` Research Points
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `ResearchStuff.Grid_CanWeUpgrade` (consumer) | `save.Research[0]` | save read |
-| `ResearchStuff.Grid_PTSearned` | `save.Lv0[20]` | save read |
-| `ResearchStuff.Grid_PTSearned` | `save.Sailing[3, 37]` | save read |
-
 ### `RoyalG.OutpostPTSleft`
 
 | Read in | Term | Why |
@@ -4235,14 +4075,6 @@
 | `RoyalG.OutpostPTSleft` | `JellyOperation('RoG_BonusQTY', ·, 0)` | computed key |
 | `RoyalG.OutpostPTSleft` | `RoyalG('ArmoryUpgBonus', ·, 0)` | computed key |
 | `RoyalG.OutpostPTSleft` | `save.RoyalMaps` | save read |
-
-### `RoyalG.OutpostResourceRate`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `RoyalG.OutpostResourceRate` | `RoyalG('SupportCollection', 0, 0)` | no source |
-| `RoyalG.OutpostResourceRate` | `save.Lv0[0]` | save read |
-| `RoyalG.OutpostResourceRate` | `save.RoyalMaps` | save read |
 
 ### `RoyalG.StatueBon`
 
@@ -4268,22 +4100,6 @@
 | `Shrine.Shrine` | `save.CustomLists['ShrineInfo']` | save read |
 | `Shrine.Shrine` | `save.ShrineInfo` | save read |
 
-### `SkillStats.FishingEXPmulti` Fishing EXP
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `SkillStats.FishingEXPmulti` | `FishingToolkit('EXP')` | no source |
-| `SkillStats.FishingEXPmulti` | `save.Lv0[1]` | save read |
-| `SkillStats.FishingEXPmulti` | `save.Lv0[4]` | save read |
-
-### `Spelunk.GrandDiscoveries_FindChance`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Spelunk.GrandDiscoveries_FindChance` | `save.Lv0[19]` | save read |
-| `Spelunk.GrandDiscoveries_FindChance` | `save.PixelHelperActor[26]` | save read |
-| `Spelunk.GrandDiscoveries_FindChance` | `save.Spelunk[44]` | save read |
-
 ### `Spelunk.ShopUpgCost`
 
 | Read in | Term | Why |
@@ -4291,14 +4107,6 @@
 | `Spelunk.ShopUpgCost` | `save.CustomLists['SpelunkUpg']` | save read |
 | `Spelunk.ShopUpgCost` | `save.GetPlayersUsernames[0]` | save read |
 | `Spelunk.ShopUpgCost` | `save.Spelunk[5]` | save read |
-
-### `Spelunk.StaminaMax`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Spelunk.StaminaMax` | `save.GetPlayersUsernames` | save read |
-| `Spelunk.StaminaMax` | `save.Lv0[19]` | save read |
-| `Spelunk.StaminaMax` | `save.UserInfo[0]` | save read |
 
 ### `Summoning.SummUpgBonus`
 
@@ -4355,6 +4163,22 @@
 | `Thingies.EmperorBon` | `save.CustomLists['EmperorBon', 1]` | save read |
 | `Thingies.EmperorBon` | `save.CustomLists['EmperorBon', 2]` | save read |
 | `Thingies.EmperorBon` | `save.OptionsListAccount[369]` | save read |
+
+### `Thingies.LegendPTS_owned`
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `Thingies.LegendPTS_owned` | `save.GetPlayersUsernames` | save read |
+| `Thingies.LegendPTS_owned` | `save.Sailing[3, 34]` | save read |
+| `Thingies.LegendPTS_owned` | `save.UserInfo[0]` | save read |
+
+### `TowerStats.damage` Worship Tower Damage
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `TowerStats.damage` | `save.CustomLists['TowerInfo']` | save read |
+| `TowerStats.damage` | `save.PixelHelperActor[7]` | save read |
+| `TowerStats.damage` | `save.TowerInfo` | computed key |
 
 ### `Windwalker.CompassUpgCost`
 
@@ -4474,6 +4298,13 @@
 | `CookingR.CookingMenuMealCosts` | `save.Meals[0]` | save read |
 | `CookingR.CookingMenuMealCosts` | `save.OptionsListAccount[193]` | save read |
 
+### `CookingR.CookingSPEED` Cooking Speed
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `CookingR.CookingSPEED` | `save.Cooking` | save read |
+| `Minehead.Button_Bonuses` | `save.OptionsListAccount[594]` | save read |
+
 ### `Dreamstuff.BarFillRate` Equinox Fill Rate
 
 | Read in | Term | Why |
@@ -4516,13 +4347,6 @@
 | `DungeonStat.Arcade_BallBonus` | `AchieveStatus(·)` | computed key |
 | `DungeonStat.Arcade_BallBonus` | `save.CustomLists['AchBallzBonuses']` | save read |
 
-### `EXPconverter.EXPconverter`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `EXPconverter.EXPconverter` | `save.Lv0` | save read |
-| `EXPconverter.EXPconverter` | `save.OptionsList[30]` | save read |
-
 ### `ExpMulti.5` Alchemy EXP
 
 | Read in | Term | Why |
@@ -4551,27 +4375,6 @@
 | `FarmingStuffs.StickerBonus` | `save.CustomLists['Research', 25]` | save read |
 | `FarmingStuffs.StickerBonus` | `save.Research[9]` | save read |
 
-### `FarmingStuffs.StickerOddsMulti`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `FarmingStuffs.StickerOddsMulti` | `save.Lv0[16]` | save read |
-| `FarmingStuffs.StickerOddsMulti` | `save.OptionsListAccount[607]` | save read |
-
-### `ForgeEtcDetails.BarsMade` Extra Bar Chance
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `ForgeEtcDetails.BarsMade` | `save.ForgeItemOrder` | save read |
-| `ForgeStats.4` | `save.FurnaceLevels[4]` | save read |
-
-### `ForgeSpeeed.ForgeSpeeed` Forge Speed
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `ForgeSpeeed.ForgeSpeeed` | `save.ForgeItemOrder` | save read |
-| `ForgeStats.2` | `save.FurnaceLevels[2]` | save read |
-
 ### `Gallery.CapevineBonusMulti`
 
 | Read in | Term | Why |
@@ -4585,6 +4388,13 @@
 | --- | --- | --- |
 | `Gallery.InitializeNametagBonuses` (consumer) | `save.Spelunk[17]` | save read |
 | `Gallery.InitializeTrophyBonuses` (consumer) | `save.Spelunk[16]` | save read |
+
+### `GamingStatType.PaletteLuck`
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `GamingStatType.PaletteLuck` | `GamingStatType('PaletteBonus', 37, 0)` | no row |
+| `GamingStatType.PaletteLuck` | `save.GamingSprout[32, 1]` | save read |
 
 ### `GamingStatType.SnailStuff`
 
@@ -4719,6 +4529,13 @@
 | `PetStuff.TotalTrekkingHR` | `save.CustomLists['PetGenes']` | save read |
 | `PetStuff.TotalTrekkingHR` | `save.Pets` | save read |
 
+### `ResearchStuff.Grid_PTSearned` Research Points
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `ResearchStuff.Grid_CanWeUpgrade` (consumer) | `save.Research[0]` | save read |
+| `ResearchStuff.Grid_PTSearned` | `save.Sailing[3, 37]` | save read |
+
 ### `ResearchStuff.ResearchEXPrateObj`
 
 | Read in | Term | Why |
@@ -4740,6 +4557,13 @@
 | `RoyalG.BarExpRate_Base` | `Spelunk('ShopUpgBonus', 77, 0)` | no row |
 | `RoyalG.BarExpRate_Base` | `save.RoyalG[3, 7]` | save read |
 
+### `RoyalG.OutpostResourceRate`
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `RoyalG.OutpostResourceRate` | `RoyalG('SupportCollection', 0, 0)` | no source |
+| `RoyalG.OutpostResourceRate` | `save.RoyalMaps` | save read |
+
 ### `Sailing.LootMulti` Loot Value
 
 | Read in | Term | Why |
@@ -4753,13 +4577,6 @@
 | --- | --- | --- |
 | `Screen.ShrineAwayExp` | `save.CurrentMap` | save read |
 | `Screen.ShrineAwayExp` | `save.ShrineInfo` | save read |
-
-### `SkillStats.MiningEXPmulti` Mining EXP
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `SkillStats.MiningEXPmulti` | `save.Lv0[1]` | save read |
-| `SkillStats.MiningEXPmulti` | `save.Lv0[4]` | save read |
 
 ### `Spelunk.AmberGain` Amber Gain
 
@@ -4782,12 +4599,26 @@
 | `Spelunk.ExaltDropChance` | `save.PixelHelperActor[26]` | save read |
 | `Spelunk.ExaltDropChance` | `save.Spelunk[4, 3]` | save read |
 
+### `Spelunk.GrandDiscoveries_FindChance`
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `Spelunk.GrandDiscoveries_FindChance` | `save.PixelHelperActor[26]` | save read |
+| `Spelunk.GrandDiscoveries_FindChance` | `save.Spelunk[44]` | save read |
+
 ### `Spelunk.PrismaDropChance`
 
 | Read in | Term | Why |
 | --- | --- | --- |
 | `Spelunk.PrismaDropChance` | `save.PixelHelperActor[26]` | save read |
 | `Spelunk.PrismaDropChance` | `save.Spelunk[4, 4]` | save read |
+
+### `Spelunk.StaminaMax`
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `Spelunk.StaminaMax` | `save.GetPlayersUsernames` | save read |
+| `Spelunk.StaminaMax` | `save.UserInfo[0]` | save read |
 
 ### `Summoning.AllMasterclassCostReduxPrefix`
 
@@ -4873,13 +4704,6 @@
 | `Windwalker.StampDoublersLeft` | `save.Compass[4]` | save read |
 | `Windwalker.StampDoublersLeft` | `save.OptionsListAccount[366]` | save read |
 
-### `WorkbenchStuff.BookReqTime` Library Checkout Speed
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `WorkbenchStuff.BookReqTime` | `save.Lv0[15]` | save read |
-| `WorkbenchStuff.BookReqTime` | `save.OptionsListAccount[55]` | save read |
-
 ### `WorkbenchStuff.CogBuildSpdBonus` Cog Build Speed
 
 | Read in | Term | Why |
@@ -4893,27 +4717,6 @@
 | --- | --- | --- |
 | `skillstats2.LaboratoryEXPmulti_DispA` | `save.GetPlayersUsernames` | save read |
 | `skillstats2.LaboratoryEXPmulti_DispA` | `save.UserInfo[0]` | save read |
-
-### `skillstats2.WorshipChargeMax` Worship Charge Capacity
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `skillstats2.WorshipChargeMax` | `save.EquipmentOrder[1, 5]` | save read |
-| `skillstats2.WorshipChargeMax` | `save.Lv0[9]` | save read |
-
-### `skillstats2.WorshipEXPmulti` Worship EXP
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `WorshipStuff.ExpRewards` (consumer) | `save.CurrentMap` | save read |
-| `skillstats2.WorshipEXPmulti` | `save.Lv0[9]` | save read |
-
-### `skillstats2.WorshipSpeed` Worship Charge Rate
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `skillstats2.WorshipSpeed` | `save.EquipmentOrder[1, 5]` | save read |
-| `skillstats2.WorshipSpeed` | `save.Lv0[9]` | save read |
 
 ### `AFKgainrates.Research` Research AFK Gains
 
@@ -4957,17 +4760,11 @@
 | --- | --- | --- |
 | `ArcaneType.is_NBLB_on` | `save.BundlesReceived['bun_s']` | save read |
 
-### `Breeding.GeneticCost`
+### `Breeding.GeneticCost` Genetic Upgrade Cost
 
 | Read in | Term | Why |
 | --- | --- | --- |
 | `Breeding.GeneticCost` | `save.Breeding` | save read |
-
-### `Breeding.PetQTYonBreed`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Breeding.PetQTYonBreed` | `save.Lv0[11]` | save read |
 
 ### `Breeding.PetUpgBONUS`
 
@@ -5029,6 +4826,12 @@
 | --- | --- | --- |
 | `DungeonStat.cash` | `EtcBonuses('40')` | no row |
 
+### `EXPconverter.EXPconverter`
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `EXPconverter.EXPconverter` | `save.OptionsList[30]` | save read |
+
 ### `FarmingStuffs.CropSCbonus`
 
 | Read in | Term | Why |
@@ -5065,11 +4868,23 @@
 | --- | --- | --- |
 | `FarmingStuffs.NextOGchance` | `save.FarmPlot` | save read |
 
-### `ForgeStats.1` Forge Capacity
+### `FarmingStuffs.StickerOddsMulti`
 
 | Read in | Term | Why |
 | --- | --- | --- |
-| `ForgeStats.1` | `save.FurnaceLevels[1]` | save read |
+| `FarmingStuffs.StickerOddsMulti` | `save.OptionsListAccount[607]` | save read |
+
+### `ForgeEtcDetails.BarsMade` Extra Bar Chance
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `ForgeEtcDetails.BarsMade` | `save.ForgeItemOrder` | save read |
+
+### `ForgeSpeeed.ForgeSpeeed` Forge Speed
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `ForgeSpeeed.ForgeSpeeed` | `save.ForgeItemOrder` | save read |
 
 ### `Gallery.HatrackBonusMulti`
 
@@ -5341,12 +5156,6 @@
 | --- | --- | --- |
 | `ResearchStuff.MSA_BonusRewards` | `save.OptionsListAccount[501]` | save read |
 
-### `ResearchStuff.MagnifiersOwned` Magnifiers
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `ResearchStuff.MagnifiersOwned` | `save.Lv0[20]` | save read |
-
 ### `ResearchStuff.MinRoll`
 
 | Read in | Term | Why |
@@ -5358,12 +5167,6 @@
 | Read in | Term | Why |
 | --- | --- | --- |
 | `ResearchStuff.ObservationInsightExpRate` | `save.Research[5]` | save read |
-
-### `ResearchStuff.ShapesOwned`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `ResearchStuff.ShapesOwned` | `save.Lv0[20]` | save read |
 
 ### `RoyalG.OutpostRange`
 
@@ -5401,12 +5204,6 @@
 | --- | --- | --- |
 | `Sailing.BoatUpgCostQty` | `save.Boats` | save read |
 
-### `Sailing.CaptainPedastalTypeGen`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Sailing.CaptainPedastalTypeGen` | `save.Lv0[13]` | save read |
-
 ### `Sailing.CloudDiscoverBonus`
 
 | Read in | Term | Why |
@@ -5418,6 +5215,12 @@
 | Read in | Term | Why |
 | --- | --- | --- |
 | `Screen.RibbonRankBonus` | `save.DummyNumber` | save read |
+
+### `SkillStats.FishingEXPmulti` Fishing EXP
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `SkillStats.FishingEXPmulti` | `FishingToolkit('EXP')` | no source |
 
 ### `Spelunk.AmberDropChance2nd`
 
@@ -5521,12 +5324,6 @@
 | --- | --- | --- |
 | `Thingies.SneakSymbolChanceBase` | `save.Spelunk[14]` | save read |
 
-### `Thingies.SuperTalentPTS_totaltospend`
-
-| Read in | Term | Why |
-| --- | --- | --- |
-| `Thingies.SuperTalentPTS_totaltospend` | `save.Lv0[0]` | save read |
-
 ### `TrappingStuffs.CollectAllPCTexp`
 
 | Read in | Term | Why |
@@ -5544,6 +5341,12 @@
 | Read in | Term | Why |
 | --- | --- | --- |
 | `Windwalker.StampDoubler` | `save.Spelunk[4, 3]` | save read |
+
+### `WorkbenchStuff.BookReqTime` Library Checkout Speed
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `WorkbenchStuff.BookReqTime` | `save.OptionsListAccount[55]` | save read |
 
 ### `WorkbenchStuff.ExtraMaxLvAtom`
 
@@ -5575,8 +5378,26 @@
 | --- | --- | --- |
 | `WorkbenchStuff.maxBookLv` | `save.CustomLists['TaskShopDesc', 2, 2, 11]` | save read |
 
-### `WorshipStuff.SkullCurrency`
+### `WorshipStuff.SkullCurrency` Worship Tower Defence Points
 
 | Read in | Term | Why |
 | --- | --- | --- |
 | `WorshipStuff.SkullCurrency` | `save.PixelHelperActor[7]` | save read |
+
+### `skillstats2.WorshipChargeMax` Worship Charge Capacity
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `skillstats2.WorshipChargeMax` | `save.EquipmentOrder[1, 5]` | save read |
+
+### `skillstats2.WorshipEXPmulti` Worship EXP
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `WorshipStuff.ExpRewards` (consumer) | `save.CurrentMap` | save read |
+
+### `skillstats2.WorshipSpeed` Worship Charge Rate
+
+| Read in | Term | Why |
+| --- | --- | --- |
+| `skillstats2.WorshipSpeed` | `save.EquipmentOrder[1, 5]` | save read |
