@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric, Numeric
+from idleonwikibot.models.cards.card_packs.card_pack_odds import CardPackSummary
 
 
 class GemShopListing(Model):
@@ -26,3 +27,5 @@ class GemShopListing(Model):
     slot: int
     item_id: str | None
     limit: Count | None
+    #: The card pack it sells, in sum, where it is a pack the inventory opens.
+    pack: CardPackSummary | None = None

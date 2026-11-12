@@ -56,16 +56,6 @@
 "method" = 4
 "rounding" = 2
 
-["subjects"."subjects/card_pack.py"]
-"formula" = 25
-"game code" = 3
-"game table" = 1
-"lambda" = 4
-"lookup" = 22
-"method" = 20
-"rounding" = 10
-"untyped read" = 1
-
 ["subjects"."subjects/enemies/boss.py"]
 "formula" = 3
 "rounding" = 3
@@ -720,9 +710,6 @@
 ["repositories"."repos/events/event_box_drop_repo.py"]
 "hand join" = 1
 
-["repositories"."repos/events/event_box_facts.py"]
-"re-keyed rows" = 1
-
 ["repositories"."repos/events/event_box_rules.py"]
 "untyped read" = 1
 
@@ -1207,9 +1194,6 @@
 ["hand rebuilds"."repos/events/event_box_drop_repo.py"]
 "copied fields" = 1
 
-["hand rebuilds"."repos/events/event_box_facts.py"]
-"copied fields" = 1
-
 ["hand rebuilds"."repos/events/event_minigame_prize_facts.py"]
 "copied fields" = 1
 
@@ -1357,9 +1341,6 @@
 
 ["hand rebuilds"."subjects/_core/editions.py"]
 "unit scaling" = 2
-
-["hand rebuilds"."subjects/card_pack.py"]
-"unit scaling" = 3
 
 ["hand rebuilds"."subjects/talents/talent_book_library/talent_book_library.py"]
 "unit scaling" = 3

@@ -257,6 +257,12 @@ def save_indexes() -> dict[tuple[str, tuple[int, ...]], SaveIndex]:
     }
 
 
+def confirmed_name(container: str, path: tuple[int, ...]) -> str | None:
+    """The name the save indexes give one save slot, where its verdict is confirmed; None otherwise."""
+    found = save_indexes().get((container, path))
+    return found.name if found is not None and found.verdict == "confirmed" else None
+
+
 @lru_cache(maxsize=1)
 def save_spans() -> dict[tuple[str, int, int], SaveIndex]:
     """Every recorded name for a *run* of save slots, keyed by container and ends.

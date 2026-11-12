@@ -3285,10 +3285,6 @@
 "explicit-any" = 1
 "misc" = 3
 
-["idleonwikibot/repos/cards/card_packs/card_pack_card_repo.py"]
-"explicit-any" = 1
-"misc" = 5
-
 ["idleonwikibot/repos/enemies/drop_count_facts.py"]
 "explicit-any" = 1
 "misc" = 5
@@ -3707,10 +3703,6 @@
 ["idleonwikibot/subjects/account/tome.py"]
 "explicit-any" = 8
 "misc" = 21
-
-["idleonwikibot/subjects/card_pack.py"]
-"explicit-any" = 10
-"misc" = 193
 
 ["idleonwikibot/subjects/events/birthday_card.py"]
 "explicit-any" = 4
@@ -4179,10 +4171,6 @@
 ["tests/test_capture_view.py"]
 "explicit-any" = 6
 "misc" = 155
-
-["tests/test_card_pack_card_repo.py"]
-"explicit-any" = 3
-"misc" = 13
 
 ["tests/test_caverns_tables.py"]
 "explicit-any" = 6

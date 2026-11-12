@@ -57,9 +57,6 @@ type GameValue = Evaluated
 
 #: A logic block answering every call of it (``MenagerieStuff(...)``), as the new-account table holds one.
 
-#: The attribute the one-time save updates count in; a load runs every update.
-AFTER_LOAD = "DoOnceREAL"
-
 #: The most steps a rule's loop may run before the runner refuses it.
 LOOP_LIMIT = bot_parameter(100_000, why="a guard against a loop that never ends; no rule walks a table this long")
 
@@ -69,21 +66,8 @@ QUOTED = bot_parameter(80, why="enough of the code to find it, short enough for 
 #: The engine's seeded generator: the call that seeds it and the call that draws from it.
 SEED, DRAW = "makeRandom", "getRandom"
 
-#: The engine's current scene as a rule names it; what a tutorial scene's name holds (the profile has done it).
-SCENE, TUTORIAL = "engine.getCurrentSceneName()", "Tutorial"
-
 #: What the rule runner puts before a server variable's name (``server.Dungeon_CredMulti``).
 SERVER = "server."
-
-
-def build_profile(after_load: float | None, scenes: Sequence[str]) -> dict[str, GameValue]:
-    """The fresh-account values a build holds: ``DoOnceREAL`` once a load has run every one-time
-    update (the ``one_time_updates`` fact), and the build's first scene outside the tutorial."""
-    profile: dict[str, GameValue] = {} if after_load is None else {AFTER_LOAD: after_load}
-    played = [scene for scene in scenes if TUTORIAL not in scene]
-    if played:
-        profile[SCENE] = played[0]
-    return profile
 
 
 class Branch(Protocol):
@@ -144,6 +128,10 @@ class Environment:
     states: Mapping[str | tuple[str, Path], PlayerState] = field(default_factory=dict)
     #: Blocks that hand their first argument back: the screen's number formatting around a value.
     passes: frozenset[str] = frozenset()
+    #: Calls answered at a new account's value (the new-account table's block), not by their stored
+    #: branch, by the name each call uses: a state a new account has not reached, whose stored rule reads
+    #: the player's actors (``RunCodeOfTypeXforThingY.CardLv``: no card held, every level 0).
+    fresh: frozenset[str] = frozenset()
 
     def with_states(self, states: Mapping[str | tuple[str, Path], PlayerState]) -> Environment:
         """This environment with ``states`` declared as the player's own."""
@@ -152,6 +140,10 @@ class Environment:
     def with_passes(self, blocks: frozenset[str]) -> Environment:
         """This environment with ``blocks`` handing their first argument back (``CommaNotation``)."""
         return replace(self, passes=self.passes | blocks)
+
+    def with_fresh(self, calls: frozenset[str]) -> Environment:
+        """This environment with ``calls`` answered at a new account's value (:attr:`fresh`)."""
+        return replace(self, fresh=self.fresh | calls)
 
     def with_calls(self, calls: Mapping[str, Branch]) -> Environment:
         """This environment with ``calls`` answerable as well (the branches of a rules fact a screen calls)."""
@@ -353,7 +345,7 @@ class EnvironmentRunner(RuleRunner):
             return passed
         if name in self.environment.states:
             raise self.environment.states[name].refuse(term_name(node) or name)
-        branch = self.environment.calls.get(name)
+        branch = None if name in self.environment.fresh else self.environment.calls.get(name)
         if branch is None:
             found, family = new_account.value(f"{block}(...)")
             if found and callable(family):
@@ -425,3 +417,4 @@ def run_branch(
         return value
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:
         raise RuleRefused(f"{type(error).__name__}: {error}") from error
+

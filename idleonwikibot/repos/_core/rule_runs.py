@@ -13,12 +13,12 @@ from typing import Protocol
 from pydantic import BaseModel
 
 from idleonwikibot.core.extract.facts import Fact
+from idleonwikibot.core.logic.new_account import build_profile
 from idleonwikibot.core.logic.rule_environment import (
     Build,
     Environment,
     GameValue,
     Path,
-    build_profile,
 )
 from idleonwikibot.facts.plumbing.rules.new_save_lists import (
     NEW_SAVE_LISTS,

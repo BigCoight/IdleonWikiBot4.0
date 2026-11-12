@@ -33,12 +33,6 @@
 "cast" = 2
 "hand code" = 15
 
-["subjects/card_pack.py"]
-"cast" = 10
-"hand code" = 162
-"regex" = 6
-"string rows" = 3
-
 ["subjects/events/birthday_card.py"]
 "hand code" = 6
 "string rows" = 2

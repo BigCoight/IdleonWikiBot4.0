@@ -16,11 +16,12 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.core.logic.new_account import build_profile
+from idleonwikibot.core.logic.recorded import Recorded, run_recorded
 from idleonwikibot.core.logic.rule_environment import (
     Build,
     Environment,
     GameValue,
-    build_profile,
 )
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki import rule_pricing
@@ -114,6 +115,17 @@ class TestRuns:
         cost = shop.rule("Cost")
         assert cost.at(environment, 1) == 1  # 3 ** 0: a new account's level
         assert cost.at(environment, 1, L=2) == 9
+
+    def test_a_fresh_call_answers_a_new_accounts_value_not_its_stored_branch(self, environment: Environment) -> None:
+        stored = {"RunCodeOfTypeXforThingY.CardLv": Recorded("unbound_actor_list.length")}
+        test = '2>x._customBlock_RunCodeOfTypeXforThingY("CardLv","wolfC")'
+        with pytest.raises(RuleRefused):
+            run_recorded(test, environment.with_calls(stored))
+        # No card is held: its level is 0, below 2.
+        assert run_recorded(test, environment.with_calls(stored).with_fresh(frozenset(stored))) is True
+
+    def test_a_recorded_test_reads_the_pages_input(self, environment: Environment) -> None:
+        assert [run_recorded("3!=s", environment, {"s": at}) for at in (2, 3)] == [True, False]
 
     def test_a_named_slot_is_read_by_the_rule_it_calls(self, shop: Rules, environment: Environment) -> None:
         discounted = environment.with_slots({("Shop", (3,)): 50})

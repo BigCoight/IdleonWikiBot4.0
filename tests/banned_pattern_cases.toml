@@ -198,7 +198,6 @@
 "repos/world_7/sushi_station/sushi_upgrade_fills_repo.py" = 1
 "repos/world_7/the_button/button_press_repo.py" = 1
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
-"subjects/card_pack.py" = 1
 "subjects/world_1/orion/orion.py" = 6
 "subjects/world_2/poppy/poppy.py" = 8
 "subjects/world_3/atom_collider/atom_collider.py" = 2
@@ -232,7 +231,6 @@
 "repos/account/minigames/darts_ring_facts.py" = 1
 "repos/account/minigames/darts_wind_facts.py" = 6
 "repos/account/pets/companion_food_facts.py" = 3
-"repos/cards/card_packs/card_pack_card_repo.py" = 3
 "repos/enemies/drop_count_facts.py" = 1
 "repos/enemies/giant_monster_chance_repo.py" = 2
 "repos/general/skills/skilling_node_repo.py" = 2
@@ -285,7 +283,6 @@
 "repos/world_7/sushi_station/sushi_upgrade_fills_repo.py" = 2
 "repos/world_7/the_button/button_press_repo.py" = 4
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 4
-"subjects/card_pack.py" = 3
 "subjects/world_3/bubba/bubba.py" = 1
 "subjects/world_5/divinity/divinity.py" = 1
 "subjects/world_6/royal_armory/royal_armory.py" = 1
@@ -403,7 +400,6 @@
 "repos/world_7/spelunking/spelunking_lore/spelunking_chapter_repo.py" = 1
 "repos/world_7/the_clamworks/clamworks_fill_repo.py" = 3
 "repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py" = 1
-"subjects/card_pack.py" = 1
 "subjects/npcs/npc.py" = 5
 "subjects/world_1/anvil/anvil.py" = 1
 "subjects/world_1/dungeons/dungeon.py" = 1
@@ -694,7 +690,6 @@
 "repos/account/pets/companion_food_facts.py" = 2
 "repos/account/upgrade_vault/vault_upgrade_repo.py" = 2
 "repos/cards/card_drop_chance_repo.py" = 2
-"repos/cards/card_packs/card_pack_card_repo.py" = 2
 "repos/enemies/drop_count_facts.py" = 2
 "repos/enemies/drop_table_repo.py" = 2
 "repos/enemies/giant_monster_chance_repo.py" = 2
@@ -760,7 +755,6 @@
 "subjects/_core/uses.py" = 5
 "subjects/account/pack_mule/pack_mule.py" = 7
 "subjects/account/tome.py" = 9
-"subjects/card_pack.py" = 11
 "subjects/events/birthday_card.py" = 5
 "subjects/events/box_text.py" = 6
 "subjects/events/event_shop/event_shop.py" = 9

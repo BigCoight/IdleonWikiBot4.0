@@ -8,6 +8,7 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.gem_shop.gem_shop_item_repo import GemShopItemRepo
 from idleonwikibot.repos.account.gem_shop.limited_specials_listing_repo import limit
+from idleonwikibot.repos.cards.card_packs.card_pack_share_repo import CardPackSummaryRepo
 
 
 class GemShopListingRepo(Repository[GemShopListing]):
@@ -20,6 +21,7 @@ class GemShopListingRepo(Repository[GemShopListing]):
     place = Place("Gem Shop")
 
     shop: GemShopItemRepo
+    packs: CardPackSummaryRepo
 
     def build(self) -> None:
         sold = [one for one in self.shop.as_list if one.sold]
@@ -27,13 +29,13 @@ class GemShopListingRepo(Repository[GemShopListing]):
         for one in sold:
             if not _priced(one):
                 self.version.problem(f"GemShopListingRepo: {one.shop_name!r} is sold with no price")
-        self.add_rows(dict(enumerate((_listing(order, one) for order, one in enumerate(priced, 1)), 1)), key="order")
+        self.add_rows(dict(enumerate((_listing(order, one, self.packs) for order, one in enumerate(priced, 1)), 1)), key="order")
 
 
 def _priced(one: GemShopItem) -> bool:
     return one.cost is not None and one.cost_increment is not None
 
 
-def _listing(order: int, one: GemShopItem) -> GemShopListing:
+def _listing(order: int, one: GemShopItem, packs: CardPackSummaryRepo) -> GemShopListing:
     return GemShopListing.from_record(one, order=order, item_id=None if is_service(one.item) else one.item,
-                                      limit=limit(one.max_purchases))
+                                      limit=limit(one.max_purchases), pack=packs.get(one.item))

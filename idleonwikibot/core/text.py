@@ -7,7 +7,7 @@ Game text goes through :class:`idleonwikibot.models._core.types.GameText` and
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 
 
 def snake(name: str) -> str:
@@ -23,6 +23,17 @@ def file_stem(identifier: str) -> str:
 def nth[T](values: Sequence[T], index: int) -> T | None:
     """``values[index]``, or ``None`` past the end."""
     return values[index] if index < len(values) else None
+
+
+def distinct[T](values: Iterable[T]) -> list[T]:
+    """``values`` without repeats, each where it first comes."""
+    seen: set[T] = set()
+    out: list[T] = []
+    for one in values:
+        if one not in seen:
+            seen.add(one)
+            out.append(one)
+    return out
 
 
 def mention(texts: Sequence[str], name: str) -> tuple[int, str] | None:

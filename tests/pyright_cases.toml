@@ -1925,11 +1925,6 @@
 ["idleonwikibot/subjects/account/tome.py"]
 "reportUnknownMemberType" = 1
 
-["idleonwikibot/subjects/card_pack.py"]
-"reportUnknownArgumentType" = 2
-"reportUnknownMemberType" = 7
-"reportUnknownVariableType" = 8
-
 ["idleonwikibot/subjects/events/box_text.py"]
 "reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 9
@@ -2282,9 +2277,6 @@
 "reportPrivateUsage" = 1
 "reportUnknownVariableType" = 1
 "reportUnusedVariable" = 1
-
-["tests/test_card_pack_card_repo.py"]
-"reportUnknownLambdaType" = 3
 
 ["tests/test_changelog_hiding.py"]
 "reportArgumentType" = 8

@@ -16,12 +16,12 @@ placeholder.
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.card_pack_words import summary_of
 from idleonwikibot.core.wiki.cost_formula import gem_cost_formula
 from idleonwikibot.core.wiki.readouts import says
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import blank_if_none, capitalised, name_key, with_added
 from idleonwikibot.repos.account.gem_shop import index as gem_shop
-from idleonwikibot.subjects.card_pack import pack_summary
 
 #: What the shop's text field holds for a pack it gives no text: Eternal, Galaxy, Smolderin and
 #: Spirit. Not a description.
@@ -49,7 +49,7 @@ class PurchaseShown(d.Shown[gem_shop.GemShopListing]):
         return super().of(
             one, source, name=name, name_key=name_key(name),
             item_display_name=blank_if_none(source.item_named(one.item_id)), section_key=name_key(one.section),
-            description=with_added(text, pack_summary(source, one.item), FROM_CODE, NO_TEXT), total_bonus=readout,
+            description=with_added(text, summary_of(one.pack), FROM_CODE, NO_TEXT), total_bonus=readout,
             cost_formula=gem_cost_formula(one.cost, one.cost_increment))
 
 
@@ -60,4 +60,4 @@ class Gemshop(d.Subject):
 
     purchasables = d.Table(gem_shop.GemShopListingRepo, key="order", row=PurchaseShown, notes=False,
                            names={"item": "internalName", "limit": "maxPurchases", "purchase_index": "no"},
-                           hidden=("shop_name", "item_id"))
+                           hidden=("shop_name", "item_id", "pack"))

@@ -13,6 +13,7 @@ from typing import TypedDict
 
 from pydantic import Field
 
+from idleonwikibot.core.extract.account_tests import card_tests
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.plain_values import whole_or_none
 from idleonwikibot.models._core.stepped_draw import SteppedDraw
@@ -22,7 +23,11 @@ from idleonwikibot.models.account.guild_bonuses.roll_outcome import (
 from idleonwikibot.models.account.guild_bonuses.roll_outcome import (
     AccountTest as TestedSlot,
 )
+from idleonwikibot.models.account.guild_bonuses.roll_outcome import (
+    CardTest as TestedCard,
+)
 from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollRange
+from idleonwikibot.models.account.guild_bonuses.slot_comparison import SlotComparison
 
 
 class ItemFamily(Model):
@@ -115,6 +120,7 @@ class OutcomeFields(TypedDict, total=False):
     states: list[str]
     grants: list[str]
     account_tests: list[TestedSlot]
+    card_tests: list[TestedCard]
     account_settings: list[SetSlot]
     ranges: list[RollRange]
     item: str | None
@@ -140,6 +146,8 @@ def outcome_fields(leaf: RollLeaf) -> OutcomeFields:
         "states": list(leaf.states),
         "grants": list(leaf.effects),
         "account_tests": TestedSlot.from_records(leaf.account_tests or []),
+        "card_tests": [TestedCard(card=card, comparison=SlotComparison(comparison), level=level)
+                       for card, comparison, level in card_tests(leaf.states)],
         "account_settings": SetSlot.from_records(leaf.account_settings or []),
         "ranges": [
             RollRange(
