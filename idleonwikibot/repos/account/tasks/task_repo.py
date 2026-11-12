@@ -57,9 +57,11 @@ class TaskRepo(Repository[Task]):
                     continue
                 if entry is None:
                     continue
+                update: dict[str, object] = {"position": position}
                 listing = TARGETS.get((group, position))
                 if listing is not None:
-                    entry = entry.model_copy(update={"targets": self._targets(listing)})
+                    update["targets"] = self._targets(listing)
+                entry = entry.model_copy(update=update)
                 self.add(str(entry.name), entry)
 
     def _targets(self, listing: str) -> list[str] | None:

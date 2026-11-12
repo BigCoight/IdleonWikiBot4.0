@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.terms import Argument, Term
-from idleonwikibot.core.bonuses.working import Working
+from idleonwikibot.core.bonuses.working import Working, dispatches, field_values
 from idleonwikibot.core.bonuses.working import as_key as _same
 from idleonwikibot.repos._core.overrides import load
 
@@ -56,7 +56,7 @@ def _keeps(where: str, row: Mapping[str, Any]) -> bool:
     for condition in filter(None, (one.strip() for one in where.split("&"))):
         negate = "!=" in condition
         path, _, value = condition.partition("!=" if negate else "=")
-        held = {_same(one) for one, _ in _values(row, path.strip())}
+        held = {_same(str(one)) for one, _ in field_values(row, path.strip())}
         if any(one.strip() in held for one in value.split("|")) == negate:
             return False
     return True
@@ -66,13 +66,11 @@ def _keeps(where: str, row: Mapping[str, Any]) -> bool:
 class Source:
     """One kind of term, and the rows its key reads."""
 
-    #: The block the term calls, the ``DNSM`` field it reads, or the save list
-    #: it indexes: ``Gaming[2]`` is the level of Gaming's second fertilizer
-    #: upgrade, a bonus the stat reads straight from the save.
+    #: The block called, the ``DNSM`` field read, or the save list indexed (``Gaming[2]``, a fertilizer's level).
     call: str = ""
     table: str = ""
     save: str = ""
-    #: A dispatch key the call's first argument must equal; for a save read, its first index.
+    #: The leading arguments (a save read's indexes) the term must carry: :func:`working.dispatches`.
     dispatch: str = ""
     #: A dispatch key the first argument starts with, the rest of it being the
     #: row's key: ``ArbitraryCode("StatueBonusGiven2")`` reads statue 2.
@@ -93,8 +91,7 @@ class Source:
     #: ``LampBonuses(t, i)`` is wish ``4 + 2t`` (``key_times`` 2, ``key_offset`` -4).
     key_times: int = 1
     #: Whether the stat also reads the terms of the function this source names:
-    #: ``NinjaBonus`` is the charms of a kind, and inside it the gemstone and
-    #: talent that multiply gold charms.
+    #: ``NinjaBonus`` is a kind's charms, and inside it what multiplies gold charms.
     descends: bool = False
     #: Where the game packs a row and its slot into one number: the row is the
     #: key divided by this, the slot the remainder. ``DNSM.FamBonusQTYs[42]``
@@ -105,10 +102,13 @@ class Source:
     key_prefix: str = ""
     #: The argument holding which of the row's effects is read, if any.
     slot: int | None = None
-    #: What the game numbers its first effect: 1 for a talent
-    #: (``GetTalentNumber(1, 85)`` is talent 85's first bonus). Slots are
-    #: counted from 0 everywhere else, so this is taken off.
+    #: What the game numbers its first effect, taken off: 1 for a talent
+    #: (``GetTalentNumber(1, 85)`` is talent 85's first bonus); 0 elsewhere.
     slot_from: int = 0
+    #: Values the slot's argument counts per effect: ``TalentDescriptions[t][1][0..2]`` is bonus 1, 3..5 bonus 2.
+    slot_per: int = 1
+    #: The effect read where the call names none: ``TalentCalc(t)`` is talent t's first bonus (0).
+    effect: int | None = None
     repository: str = ""
     #: The field the key is compared with: a path (``bonuses[].bonusKey``),
     #: ``#position`` for the row's place, ``#key`` for the repository's key, or
@@ -127,10 +127,8 @@ class Source:
     #: tables, and a key is only ever read in its own. Values joined with ``|``
     #: are each compared (``skill!=0|2|18``).
     where: str = ""
-    #: Only terms read in this rule (``ForgeSpeeed.ForgeSpeeed``), where the
-    #: same call means different things in different rules. ``FoodBonuses(·)``
-    #: with a computed argument is the effect of whichever item sits in a forge
-    #: slot, and each forge stat asks for its own effect.
+    #: Only terms read in this rule (``ForgeSpeeed.ForgeSpeeed``), where one call means different things
+    #: in different rules: ``FoodBonuses(·)`` is whichever item sits in a forge slot, each stat its own effect.
     rule: str = ""
     #: The field holding the game's words for this effect, as the export
     #: writes it. ``a,b`` picks by the slot (a prayer's ``bonus,curse``); a
@@ -155,7 +153,7 @@ class Source:
         elif term.kind != "call" or term.name != self.call:
             return False
         # Compared as text: a save read's first index is a number (``Tasks[2]`` is dispatch "2").
-        if self.dispatch and not (term.args and _same(term.args[0]) == _same(self.dispatch)):
+        if self.dispatch and not dispatches(self.dispatch, term.args):
             return False
         if self.prefix:
             first = term.args[0] if term.args else None
@@ -197,9 +195,9 @@ class Source:
 
     def slot_of(self, term: Term) -> Argument:
         if self.slot is None or self.slot >= len(term.args):
-            return None
+            return self.effect
         found = term.args[self.slot]
-        return found - self.slot_from if isinstance(found, int | float) else found
+        return (int(found) - self.slot_from) // self.slot_per if isinstance(found, int | float) else found
 
 
 @dataclass(frozen=True, slots=True)
@@ -303,9 +301,9 @@ def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any
         return "" if matched is None else str(matched)
     # Fields joined with "+" are one text the game writes over several lines (a merit's two).
     if "+" in path:
-        parts = [_values(row, one.strip()) for one in path.split("+")]
+        parts = [field_values(row, one.strip()) for one in path.split("+")]
         return " ".join(str(found[0][0]) for found in parts if found and found[0][0] not in (None, "")).strip()
-    values = _values(row, path)
+    values = field_values(row, path)
     if "[]" in path and slot is not None:
         values = [pair for pair in values if pair[1] == slot] or values
     return str(values[0][0]) if values and values[0][0] is not None else ""
@@ -313,22 +311,6 @@ def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any
 
 #: A repository's rows, ``key -> the row as its export writes it``.
 Rows = Mapping[str, Mapping[str, Any]]
-
-
-def _values(row: Any, path: str) -> list[tuple[Any, int | None]]:
-    """The values at ``path`` in a row, each with its list index if it is in one."""
-    if path == "":
-        return [(row, None)]
-    head, _, rest = path.partition(".")
-    if head.endswith("[]"):
-        items = row.get(head[:-2]) if isinstance(row, Mapping) else None
-        found: list[tuple[Any, int | None]] = []
-        for index, item in enumerate(items or []):
-            found.extend((value, index) for value, _ in _values(item, rest))
-        return found
-    if not isinstance(row, Mapping) or head not in row:
-        return []
-    return _values(row[head], rest)
 
 
 #: The field of a row holding its place in the repository's ordered view, the
@@ -389,7 +371,7 @@ class Resolver:
                 elif match == "#key":
                     pairs = [(key, None)]
                 else:
-                    pairs = [pair for path in match.split("|") for pair in _values(row, path)]
+                    pairs = [pair for path in match.split("|") for pair in field_values(row, path)]
                 for value, slot in pairs:
                     if value is None or value == "":
                         continue
@@ -417,7 +399,7 @@ class Resolver:
         for key, row in self.repositories.get(total.repository, {}).items():
             if not _keeps(total.where, row):
                 continue
-            amount = next((value for value, _ in _values(row, total.field)
+            amount = next((value for value, _ in field_values(row, total.field)
                            if isinstance(value, int | float) and not isinstance(value, bool)), 0)
             if amount:
                 found.append((key, float(amount)))
@@ -436,7 +418,7 @@ class Resolver:
             via_rows = self.repositories.get(source.via_repository, {})
             keys = []
             for found, _, _ in via.get(_same(key), []):
-                values = _values(via_rows[found], source.via_value)
+                values = field_values(via_rows[found], source.via_value)
                 keys.extend(NORMALISE[source.normalise](value) for value, _ in values)
         index = self._index(source.repository, source.match, source.normalise, source)
         rows = self.repositories.get(source.repository, {})
