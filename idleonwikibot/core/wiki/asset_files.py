@@ -60,6 +60,9 @@ def _quoted(text: str) -> str:
 
 def render(version: str, held: dict[str, str]) -> str:
     lines = [
+        "# NOT CHECKABLE: how the wiki writes or pictures something this project holds;"
+        " a claim about the wiki, not the game.",
+        "#",
         "# Which wiki file holds each game picture, by the asset's internal path.",
         "#",
         "# WRITTEN BY CODE: `python -m idleonwikibot.core.wiki.asset_files`, which",
