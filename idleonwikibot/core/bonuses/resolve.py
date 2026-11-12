@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.terms import Argument, Term
-from idleonwikibot.core.bonuses.working import Working, dispatches
+from idleonwikibot.core.bonuses.working import Working, dispatches, field_values
 from idleonwikibot.core.bonuses.working import as_key as _same
 from idleonwikibot.repos._core.overrides import load
 
@@ -56,7 +56,7 @@ def _keeps(where: str, row: Mapping[str, Any]) -> bool:
     for condition in filter(None, (one.strip() for one in where.split("&"))):
         negate = "!=" in condition
         path, _, value = condition.partition("!=" if negate else "=")
-        held = {_same(one) for one, _ in _values(row, path.strip())}
+        held = {_same(str(one)) for one, _ in field_values(row, path.strip())}
         if any(one.strip() in held for one in value.split("|")) == negate:
             return False
     return True
@@ -303,9 +303,9 @@ def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any
         return "" if matched is None else str(matched)
     # Fields joined with "+" are one text the game writes over several lines (a merit's two).
     if "+" in path:
-        parts = [_values(row, one.strip()) for one in path.split("+")]
+        parts = [field_values(row, one.strip()) for one in path.split("+")]
         return " ".join(str(found[0][0]) for found in parts if found and found[0][0] not in (None, "")).strip()
-    values = _values(row, path)
+    values = field_values(row, path)
     if "[]" in path and slot is not None:
         values = [pair for pair in values if pair[1] == slot] or values
     return str(values[0][0]) if values and values[0][0] is not None else ""
@@ -313,22 +313,6 @@ def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any
 
 #: A repository's rows, ``key -> the row as its export writes it``.
 Rows = Mapping[str, Mapping[str, Any]]
-
-
-def _values(row: Any, path: str) -> list[tuple[Any, int | None]]:
-    """The values at ``path`` in a row, each with its list index if it is in one."""
-    if path == "":
-        return [(row, None)]
-    head, _, rest = path.partition(".")
-    if head.endswith("[]"):
-        items = row.get(head[:-2]) if isinstance(row, Mapping) else None
-        found: list[tuple[Any, int | None]] = []
-        for index, item in enumerate(items or []):
-            found.extend((value, index) for value, _ in _values(item, rest))
-        return found
-    if not isinstance(row, Mapping) or head not in row:
-        return []
-    return _values(row[head], rest)
 
 
 #: The field of a row holding its place in the repository's ordered view, the
@@ -389,7 +373,7 @@ class Resolver:
                 elif match == "#key":
                     pairs = [(key, None)]
                 else:
-                    pairs = [pair for path in match.split("|") for pair in _values(row, path)]
+                    pairs = [pair for path in match.split("|") for pair in field_values(row, path)]
                 for value, slot in pairs:
                     if value is None or value == "":
                         continue
@@ -417,7 +401,7 @@ class Resolver:
         for key, row in self.repositories.get(total.repository, {}).items():
             if not _keeps(total.where, row):
                 continue
-            amount = next((value for value, _ in _values(row, total.field)
+            amount = next((value for value, _ in field_values(row, total.field)
                            if isinstance(value, int | float) and not isinstance(value, bool)), 0)
             if amount:
                 found.append((key, float(amount)))
@@ -436,7 +420,7 @@ class Resolver:
             via_rows = self.repositories.get(source.via_repository, {})
             keys = []
             for found, _, _ in via.get(_same(key), []):
-                values = _values(via_rows[found], source.via_value)
+                values = field_values(via_rows[found], source.via_value)
                 keys.extend(NORMALISE[source.normalise](value) for value, _ in values)
         index = self._index(source.repository, source.match, source.normalise, source)
         rows = self.repositories.get(source.repository, {})

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.facts.world_1.forge.forge_upgrade_texts import FORGE_UPGRADE_TEXTS
 from idleonwikibot.models._core.plain_values import whole_of
 from idleonwikibot.models.world_1.forge.forge_upgrade import ForgeUpgrade
 from idleonwikibot.repos._core.base import Repository
@@ -35,11 +36,19 @@ class ForgeUpgradeRepo(Repository[ForgeUpgrade]):
                 f"can be read"
             )
             return
+        texts = self.fact(FORGE_UPGRADE_TEXTS)
+        words = texts.upgrades if texts is not None else []
+        if texts is not None and len(words) != len(levels):
+            self.version.problem(
+                f"the forge screen pushes {len(words)} upgrade texts for {len(levels)} max levels"
+            )
         for index, value in enumerate(levels):
             try:
                 upgrade = ForgeUpgrade(
                     index=index,
                     max_level=whole_of(value),
+                    name=words[index].name if index < len(words) else "",
+                    description=words[index].description if index < len(words) else "",
                 )
             except ValueError as error:
                 self.version.problem(f"RANDOlist {MAX_LEVELS} {index}: {error}")

@@ -891,3 +891,15 @@ name = "Lumi Gains"
 [[stat]]
 rule = "GoldFoodBonuses.GfoodBonusMULTI"
 name = "Golden Food Bonus"
+
+[[stat]]
+rule = "Breeding.GeneticCost"
+name = "Genetic Upgrade Cost"
+
+[[stat]]
+rule = "WorshipStuff.SkullCurrency"
+name = "Worship Tower Defence Points"
+
+[[stat]]
+rule = "TowerStats.damage"
+name = "Worship Tower Damage"

@@ -104,6 +104,15 @@ text = "detail.description"
 evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids)."
 
 [[source]]
+save = "CustomLists"
+dispatch = "TalentDescriptions"
+key = 1
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "WorkbenchStuff(\"PlayerBuildSpd\") multiplies by 1 + ArbitraryCode5Inputs(TalentDescriptions[131][1][2], [131][1][0], [131][1][1], SkillLevels[131]) * (AtomBonuses(1) + getLOG(Refinery1)) / 100: TalentDescriptions[n] is talent n's scaling, read at the player's level of it (131 is Redox Rates)."
+
+[[source]]
 call = "getbonus2"
 key = 1
 slot = 0
@@ -1446,6 +1455,10 @@ key = "2"
 reason = "the Lumi Rank: LumiGainRate is 0 below rank 1, ShellEXPreq and the Menagerie unlocks count it (the Tiny Cog unlock reads Lumi Rank 37)"
 
 [[working]]
+save = "Lv0"
+reason = "the player's skill levels: Lv0[n] is skill n's level (12 Laboratory), a level the formula scales by, not a bonus"
+
+[[working]]
 call = "getLOG"
 reason = "the base-10 logarithm of a value the formula computes"
 
@@ -1679,6 +1692,23 @@ repository = "TaskShopUpgradeRepo"
 match = "#key"
 text = "description1+description2"
 evidence = "WorkbenchStuff(\"SampleSizeBONUS\") adds min(5, .5 * Tasks[2][2][4]); Tasks[2][shop][item] is the merit shop item's purchases, TaskShopUpgradeRepo's key shop:item (2:4 is +0.5% Printer Sample Size per purchase)."
+
+[[source]]
+save = "Tasks"
+dispatch = "1"
+key = [1, 2]
+repository = "TaskRepo"
+match = "group:position"
+text = "description"
+evidence = "TrappingStuffs(\"TotalRareChance\") multiplies by 1 + (StampBonusOfTypeX(\"ShinyChance\") + 2 * Tasks[1][2][5]) / 100; Tasks[1][group][position] is the level of TaskDescriptions[group][position] (2:5 is Come 'ere Critters!, +2% shiny chance each time)."
+
+[[source]]
+save = "FurnaceLevels"
+key = 0
+repository = "ForgeUpgradeRepo"
+match = "index"
+text = "name"
+evidence = "ForgeStats(1) is 20 + ArbitraryCode5Inputs(\"add\", 10, 10, FurnaceLevels[1]) times its multipliers; FurnaceLevels[n] is forge upgrade n's level, clamped to RANDOlist[42][n] (1 is ORE_CAPACITY_BOOST)."
 
 [[source]]
 save = "GemItemsPurchased"

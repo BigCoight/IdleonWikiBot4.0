@@ -8,9 +8,11 @@ report can tell "not a source" from "no source written down".
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from idleonwikibot.core.bonuses.terms import Argument, Term
+from idleonwikibot.core.extract.game_values import JsonLike, is_entry
 
 _NUMBER = re.compile(r"^-?\d+(\.0+)?$")
 
@@ -28,6 +30,27 @@ def dispatches(dispatch: str, args: tuple[Argument, ...]) -> bool:
     wanted = dispatch.split(",")
     return len(args) >= len(wanted) and all(
         as_key(arg) in {as_key(one) for one in choice.split("|")} for arg, choice in zip(args, wanted, strict=False))
+
+
+def field_values(row: JsonLike, path: str) -> list[tuple[JsonLike, int | None]]:
+    """The values at ``path`` in a row, each with its list index if it is in one.
+    Paths joined with ``:`` are one value, theirs joined (``group:position`` is ``"2:5"``)."""
+    if ":" in path:
+        parts = [field_values(row, one) for one in path.split(":")]
+        return [(":".join(as_key(str(found[0][0])) for found in parts), None)] if all(parts) else []
+    if path == "":
+        return [(row, None)]
+    head, _, rest = path.partition(".")
+    if not is_entry(row):
+        return []
+    if head.endswith("[]"):
+        items = row.get(head[:-2])
+        listed = items if isinstance(items, Sequence) and not isinstance(items, str) else ()
+        found: list[tuple[JsonLike, int | None]] = []
+        for index, item in enumerate(listed):
+            found.extend((value, index) for value, _ in field_values(item, rest))
+        return found
+    return field_values(row[head], rest) if head in row else []
 
 
 @dataclass(frozen=True, slots=True)
