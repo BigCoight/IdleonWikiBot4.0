@@ -259,7 +259,6 @@
 ["rule fed by hand"]
 "core/app/preparing.py" = 1
 "core/app/server.py" = 2
-"core/extract/indexes.py" = 1
 "core/harness/bridge.py" = 1
 "core/logic/guards.py" = 1
 "core/store/archived_version.py" = 1

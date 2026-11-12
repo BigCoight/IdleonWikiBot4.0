@@ -41,7 +41,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from idleonwikibot.core.logic.blocks import Block, Leaf, Statement, _split_top, _uses
+from idleonwikibot.core.logic.blocks import Block, Leaf, Statement, split_top, uses
 
 #: A converted loop, which is the only kind that says what its variable ranges
 #: over. An unconverted ``for (…)`` header is exactly the case where nobody
@@ -277,7 +277,7 @@ def _span(
 
 
 def _mentions_a_bound(inner: str, bounds: dict[str, str]) -> bool:
-    return any(_uses(inner, name) for name in bounds)
+    return any(uses(inner, name) for name in bounds)
 
 
 def _uses_container(bound: str, container: str) -> bool:
@@ -313,7 +313,7 @@ def _upper(offset: int, bound: str) -> str:
     # `0..N + 1 - 1` would leave a reader doing arithmetic the pass could have
     # done. Only a literal at the top level is folded, so `len(x + 1)` is not
     # mistaken for one.
-    parts = _split_top(bound, " + ")
+    parts = split_top(bound, " + ")
     if len(parts) >= 2 and parts[-1].strip().isdigit():
         shift += int(parts[-1].strip())
         bound = " + ".join(parts[:-1]).strip()

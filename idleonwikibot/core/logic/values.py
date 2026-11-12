@@ -48,7 +48,7 @@ from idleonwikibot.core.logic.blocks import (
     Leaf,
     Statement,
     _render,
-    _split_top,
+    split_top,
 )
 
 #: How many times a value has to be spelled before naming it is a pattern. The
@@ -154,7 +154,7 @@ def _calls_for_effect(statements: list[Statement]) -> bool:
             continue
         if _MUTATION.match(text):
             continue
-        if len(_split_top(text, " = ")) == 1 and _calls_something(text):
+        if len(split_top(text, " = ")) == 1 and _calls_something(text):
             return True
     return False
 
@@ -329,7 +329,7 @@ def _candidates(lines: list[str]) -> set[str]:
         # What an assignment stores, never the assignment. Taking the whole
         # line named `this._DN2 = floor(1000 * getRandom())` in the Lab's chip
         # rotation and left each of its lines a bare `value`.
-        text = _split_top(text, " = ")[-1]
+        text = split_top(text, " = ")[-1]
         _operands(text, found)
     return {one for one in found if _worth_naming(one) and not _acts(one)}
 
@@ -370,7 +370,7 @@ def _split_level(text: str, operators: tuple[str, ...]) -> list[str]:
     for operator in operators:
         split: list[str] = []
         for part in parts:
-            split.extend(_split_top(part, operator))
+            split.extend(split_top(part, operator))
         parts = split
     return parts
 
@@ -384,10 +384,10 @@ def _bracketed(text: str) -> str | None:
     if not text.endswith(")"):
         return None
     opened = text.find("(")
-    if opened < 0 or _split_top(text[:opened], " ") != [text[:opened]]:
+    if opened < 0 or split_top(text[:opened], " ") != [text[:opened]]:
         return None
     inside = text[opened + 1 : -1]
-    if len(_split_top(inside, ", ")) > 1 or len(_split_top(inside, ",")) > 1:
+    if len(split_top(inside, ", ")) > 1 or len(split_top(inside, ",")) > 1:
         return None
     return inside
 
@@ -518,7 +518,7 @@ def _after_writes(statements: list[Statement], value: str) -> int:
         # computed.
         if not isinstance(statement, Leaf):
             continue
-        parts = _split_top(statement.text, " = ")
+        parts = split_top(statement.text, " = ")
         if len(parts) < 2:
             continue
         target = parts[0].strip()
@@ -568,8 +568,8 @@ def _assigned_names(statements: list[Statement]) -> set[str]:
                 names.add(found.group(1))
             names |= _assigned_names(statement.body)
             continue
-        for part in _split_top(statement.text, ", "):
-            parts = _split_top(part, " = ")
+        for part in split_top(statement.text, ", "):
+            parts = split_top(part, " = ")
             if len(parts) < 2:
                 continue
             target = parts[0].strip().removeprefix("if ").removeprefix("while ")
@@ -591,7 +591,7 @@ def _written_containers(statements: list[Statement]) -> set[str]:
             if found is not None:
                 written.add(found.group(0))
             continue
-        parts = _split_top(statement.text, " = ")
+        parts = split_top(statement.text, " = ")
         if len(parts) < 2:
             continue
         found = _CONTAINER.match(parts[0].strip())
@@ -618,7 +618,7 @@ def _frozen_containers(statements: list[Statement]) -> dict[str, int]:
                 if _writes_to(statement.header, path):
                     disqualified.add(path)
             continue
-        parts = _split_top(statement.text, " = ")
+        parts = split_top(statement.text, " = ")
         if len(parts) < 2:
             continue
         found = _CONTAINER.match(parts[0].strip())
@@ -631,8 +631,8 @@ def _frozen_containers(statements: list[Statement]) -> dict[str, int]:
 
 def _writes_to(header: str, path: str) -> bool:
     """Whether a block header assigns to this container path."""
-    for part in _split_top(header, ", "):
-        parts = _split_top(part, " = ")
+    for part in split_top(header, ", "):
+        parts = split_top(part, " = ")
         if len(parts) > 1 and parts[0].strip().endswith(path):
             return True
     return False

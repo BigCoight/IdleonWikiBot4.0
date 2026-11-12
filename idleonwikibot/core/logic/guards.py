@@ -23,7 +23,7 @@ the wrong one.
 
 from __future__ import annotations
 
-from idleonwikibot.core.logic.blocks import Block, Leaf, Statement, _split_top
+from idleonwikibot.core.logic.blocks import Block, Leaf, Statement, split_top
 
 #: How the compiler spells "does this object have this key". It is a literal
 #: string in text this project generated itself, so locating one is exact rather
@@ -49,7 +49,7 @@ def _bound(statement: Statement, bindings: dict[str, str]) -> None:
     """
     if not isinstance(statement, Leaf):
         return
-    parts = _split_top(statement.text, " = ")
+    parts = split_top(statement.text, " = ")
     if len(parts) != 2:
         return
     name, value = parts[0].strip(), parts[1].strip()
@@ -124,7 +124,7 @@ def _read_guards(line: str, bindings: dict[str, str] | None = None) -> str:
         end = closing_bracket(line, start + len(_OWN_PROPERTY))
         if end < 0:
             return line
-        arguments = _split_top(line[start + len(_OWN_PROPERTY) : end], ", ")
+        arguments = split_top(line[start + len(_OWN_PROPERTY) : end], ", ")
         if len(arguments) != 2:
             return line
         # `!` is how the bundle writes it; `not ` is how this project's own
