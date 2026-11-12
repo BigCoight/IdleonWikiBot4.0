@@ -82,7 +82,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/wiki/changes.py": 570,
     "idleonwikibot/core/wiki/columns.py": 441,
     "idleonwikibot/core/wiki/update_day.py": 528,
-    "idleonwikibot/core/wiki/upload.py": 491,
+    "idleonwikibot/core/wiki/upload.py": 490,
     "idleonwikibot/facts/shapes/fills.py": 416,
     "idleonwikibot/facts/shapes/offer.py": 422,
     "tests/test_app_views.py": 844,
@@ -105,7 +105,7 @@ EXCEPTIONS: dict[str, int] = {
     "tests/test_simplify.py": 965,
     "tests/test_sprites.py": 854,
     "tests/test_wiki_changed_only.py": 410,
-    "tests/test_wiki_upload.py": 1282,
+    "tests/test_wiki_upload.py": 1281,
 }
 
 
