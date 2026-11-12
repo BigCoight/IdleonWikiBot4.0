@@ -7,6 +7,7 @@ from __future__ import annotations
 from typing import TypedDict
 
 from idleonwikibot.core.wiki.numbers import figure, whole_or_float
+from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.views.upgrade_caps import Cap
@@ -49,7 +50,7 @@ def _said(one: Cap) -> str:
         part += ", reached only with " + one.doubled_by
     more = [str(one.others) + (" other bonuses" if one.others > 1 else " other bonus")] if one.others else []
     if one.shared or more:
-        part += ", counted together with " + listed([*one.shared, *more])
+        part += ", counted together with " + listed([*map(shown_name, one.shared), *more])
     return part
 
 

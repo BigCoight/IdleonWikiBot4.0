@@ -67,3 +67,8 @@ def test_the_note_names_the_doubler_and_the_bonuses_a_cap_is_shared_with() -> No
     note = cap_fields((Cap(50, doubled_by="Organic Labels"), Cap(75, shared=("Shakin' It",), others=2)))["capNote"]
     assert note == ("Capped at {{Numdisplay|50}}, reached only with Organic Labels; at {{Numdisplay|75}}, "
                     "counted together with Shakin' It and 2 other bonuses.")
+
+
+def test_a_shared_name_the_game_writes_in_capitals_is_shown_as_a_table_shows_it() -> None:
+    note = cap_fields((Cap(100, shared=("BUD COURIER",)),))["capNote"]
+    assert note == "Capped at {{Numdisplay|100}}, counted together with Bud Courier."
