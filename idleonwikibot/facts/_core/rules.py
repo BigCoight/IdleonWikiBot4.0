@@ -139,7 +139,7 @@ class GameRule:
 
         Raises:
             RuleRefused: If a page input is not declared, the rule reads a term no kind answers,
-                or returns something that is not a number.
+                or returns something that is not a number or a test.
         """
         undeclared = sorted(set(page) - set(self.page_inputs))
         if undeclared:
@@ -177,6 +177,20 @@ class GameRule:
         if isinstance(value, bool) or not isinstance(value, int | float):
             raise RuleRefused(f"{self.name} returned {value!r}, not a number")
         return float(value)
+
+    def holds(self, environment: Environment, terms: Mapping[str, GameValue]) -> bool:
+        """Whether the rule answers yes (true, or any number but 0) in ``environment``, with ``terms``
+        bound by their names (an input, or a term such as ``this._SkillIconSelected``).
+
+        Raises:
+            RuleRefused: If the rule reads a term no kind answers, or returns something that is not a number or a test.
+        """
+        value = run_branch(self, (), environment, inputs=terms)
+        if isinstance(value, bool):
+            return value
+        if not isinstance(value, int | float):
+            raise RuleRefused(f"{self.name} returned {value!r}, not a number or a test")
+        return value != 0
 
     def pick(self, method: str, terms: Mapping[str, GameValue]) -> str:
         """The name the rule picks, where its arms are calls of ``method`` naming a choice

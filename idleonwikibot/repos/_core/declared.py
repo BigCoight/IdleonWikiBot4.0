@@ -31,7 +31,7 @@ from idleonwikibot.facts._core.rules import GameRule, RuleBranch, Rules
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import field_value
-from idleonwikibot.models._core.rule_price import RulePick, RulePrice, RuleStep
+from idleonwikibot.models._core.rule_price import RulePick, RulePrice, RuleStep, RuleTest
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.overrides.saves import named_slot
 from idleonwikibot.repos._core.rule_runs import environment
@@ -96,6 +96,20 @@ class Picked:
     over: type
     terms: tuple[tuple[str, str], ...]
     method: str
+
+
+@dataclass(frozen=True, slots=True)
+class Tested:
+    """A yes-or-no rule run on each row of ``over``, on a fresh account.
+
+    ``terms`` binds each term the rule reads to a field of the row (``("t", "id")``); a row with
+    any of them empty has no answer and no row.
+    """
+
+    fact: Fact[Rules]
+    rule: str
+    over: type
+    terms: tuple[tuple[str, str], ...]
 
 
 def _wire(kind: type, over: type | None) -> None:
@@ -303,3 +317,34 @@ class PickedRepo(_Declared[RulePick]):
                 self.refused(f"row {key}", error)
                 continue
             self.add(key, RulePick(fact=declared.fact.name, rule=declared.rule, row=key, picked=picked))
+
+
+class TestedRepo(_Declared[RuleTest]):
+    """A yes-or-no rule's answer on each row of another repository (:class:`Tested`)."""
+
+    tested: ClassVar[Tested]
+
+    def __init_subclass__(cls) -> None:
+        super().__init_subclass__()
+        _wire(cls, cls.tested.over)
+
+    def build(self) -> None:
+        declared = self.tested
+        rule = self.rule(declared.fact, declared.rule)
+        if rule is None:
+            return
+        built = environment(self)
+        for key, row in self.over.items():
+            bound: dict[str, GameValue] = {}
+            for term, name in declared.terms:
+                value = field_value(row, name)
+                if isinstance(value, (int, float, str)):
+                    bound[term] = value
+            if len(bound) != len(declared.terms):
+                continue
+            try:
+                holds = rule.holds(built, bound)
+            except RuleRefused as error:
+                self.refused(f"row {key}", error)
+                continue
+            self.add(key, RuleTest(fact=declared.fact.name, rule=declared.rule, row=key, holds=holds))
