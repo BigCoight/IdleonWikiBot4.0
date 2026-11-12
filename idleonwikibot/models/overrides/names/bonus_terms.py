@@ -43,6 +43,7 @@ class BonusTermsWorking(OverrideRow):
     call: str | None = None
     reason: str
     table: str | None = None
+    rule: str | None = None
 
 
 class BonusTermsCavern(OverrideRow):
