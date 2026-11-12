@@ -27,6 +27,7 @@ from idleonwikibot.models.talents.super_talent_unlock import SuperTalentUnlockRe
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.talents.super_talent import SuperTalent
 from idleonwikibot.repos.talents.super_talent_unlock_repo import SuperTalentUnlockRepo
+from idleonwikibot.repos.talents.talent_tree_repo import TalentTreeRepo
 from idleonwikibot.repos.world_6.royal_armory.armory_upgrade_repo import ArmoryUpgradeRepo
 from idleonwikibot.subjects.talents.super_talents import SuperTalents
 
@@ -139,3 +140,13 @@ def test_a_real_talent_has_a_name_and_a_blank_number_has_none(newest: Callable[[
 def test_a_table_keeps_the_rows_whose_every_field_holds() -> None:
     held = _Holder(flag=True, inner=_Inner(real=False))
     assert holds(held, "flag") and not holds(held, "inner.real") and not holds(held, "flag.real")
+
+
+def test_a_talent_takes_the_first_tab_laying_it_out(newest: Callable[[], Version]) -> None:
+    build = newest()
+    first: dict[int, tuple[str, bool]] = {}
+    for tree in TalentTreeRepo.load(build).as_list:
+        for talent in tree.talents:
+            first.setdefault(talent.id, (tree.name, tree.special))
+    rows = {one.id: one for one in SuperTalent.load(build).as_list}
+    assert first and all((rows[id].special, str(rows[id].tab).lower()) == (special, name.lower()) for id, (name, special) in first.items())

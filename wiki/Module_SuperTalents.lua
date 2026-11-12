@@ -16,27 +16,35 @@ local T = require('Module:GameTable')
 
 local SUBJECT = 'SuperTalents'
 
--- A talent: its number, and its name linked where its page exists (some numbers have no name).
-local function talentColumns()
-    return {
-        { kind = 'plain', head = 'No.', field = 'id', align = 'center' },
-        { kind = 'link', head = 'Talent', field = 'name', if_exists = true, empty = '' },
-    }
+-- Where a talent links: its own page where the wiki has one, else its tab's
+-- talents on the class's article (a special tab's on Special Talents); a talent
+-- no tab lays out is named, not linked.
+local function talentPage(row)
+    local own = mw.title.new(row.name)
+    if own and own.exists then return row.name end
+    if not row.tab then return nil end
+    return (row.special and 'Special Talents' or row.tab) .. '#' .. row.tab .. ' Talents'
 end
 
-local layout = {}
+-- A table of talents: each one's number, and its name linked as talentPage says.
+local function talents(frame, name)
+    local rows = {}
+    for _, row in ipairs(T.rows(SUBJECT, name)) do
+        local page = talentPage(row)
+        rows[#rows + 1] = { key = tostring(row.id), cells = {
+            id = tostring(row.id),
+            name = page and ('[[' .. page .. '|' .. row.name .. ']]') or row.name,
+        } }
+    end
+    return T.draw(frame, { name = name, class = 'wikitable mw-collapsible', caption = frame.args.caption,
+        columns = { { id = 'id', head = 'No.', align = 'center' }, { id = 'name', head = 'Talent' } }, rows = rows })
+end
 
-layout.banned = {
-    class_name = 'wikitable mw-collapsible',
-    columns = talentColumns(),
-}
+local p = {}
 
-layout.needs_unlock = {
-    class_name = 'wikitable mw-collapsible',
-    columns = talentColumns(),
-}
+function p.banned(frame) return talents(frame, 'banned') end
 
-local p = T.subject(SUBJECT, layout)
+function p.needs_unlock(frame) return talents(frame, 'needs_unlock') end
 
 -- One value of the unlock row, for the page's own text.
 function p.value(frame)

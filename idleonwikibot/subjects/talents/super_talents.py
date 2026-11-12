@@ -4,6 +4,7 @@
 - **Needs unlock** (`SuperTalent`): every real talent the talent screen refuses until its unlock is bought.
 
 A real talent is one the game gives a description (`TalentDetail.real`); the numbers it leaves blank are left out.
+Each row carries the tab that lays the talent out (`TalentTabRepo`), for a link to its class's talents.
 - **Unlock** (`SuperTalentUnlockRepo`): that unlock, the Royal Armory upgrade and the bonus it must reach.
 """
 
@@ -21,6 +22,6 @@ class SuperTalents(Subject):
     place = Place("Talents")
     table_notes = False
 
-    banned = Table(SuperTalent, key="id", where=("banned", "detail.real"), fields=("name",))
-    needs_unlock = Table(SuperTalent, key="id", where=("needs_unlock", "detail.real"), fields=("name",))
+    banned = Table(SuperTalent, key="id", where=("banned", "detail.real"), fields=("name", "tab", "special"))
+    needs_unlock = Table(SuperTalent, key="id", where=("needs_unlock", "detail.real"), fields=("name", "tab", "special"))
     unlock = Values(SuperTalentUnlockRepo)
