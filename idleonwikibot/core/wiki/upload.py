@@ -42,7 +42,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from idleonwikibot.core.wiki.export import OMITTED
-from idleonwikibot.paths import REPO_ROOT
+from idleonwikibot.paths import MAIN_CHECKOUT
 
 #: The environment variable holding the wiki account's name, when it is not
 #: given on the command line. Named for the project, as `recover`'s is.
@@ -306,12 +306,11 @@ def credentials_home(name: str = CREDENTIALS) -> Path:
     directory the checkout sits in is outside every working tree, which
     :func:`check_safe` checks rather than assumes.
 
-    **One file for a clone and all its worktrees.** They are siblings, so they
-    share a parent and so share this: a credential fixed once is fixed for the
-    worktree a piece of work is being done in as well as for the checkout it
-    came from.
+    **One file for a clone and all its worktrees.** It sits beside the main
+    checkout wherever a worktree is kept, inside the main checkout included, so
+    a credential fixed once is fixed for every worktree too.
     """
-    return REPO_ROOT.parent / name
+    return MAIN_CHECKOUT.parent / name
 
 
 def check_safe(path: Path) -> None:
