@@ -26,7 +26,7 @@ class PaletteReadsRecord(Model):
 def _record(holes: dict[str, Json]) -> Record:
     """The whole-number colours the reads name."""
     named = {str(one) for one in entries(holes, "colour")}
-    read: list[Json] = [int(one) for one in sorted(named, key=int) if one.isdigit()]
+    read: list[Json] = [int(one) for one in sorted((one for one in named if one.isdigit()), key=int)]
     return {"read": read}
 
 

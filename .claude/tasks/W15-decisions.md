@@ -4,3 +4,5 @@
 2. Tempest drop range: over the maps the tier drops on (lowest map's minimum to the highest map's maximum), from the monsters the drop rules give it.
 3. Tempest stones: the most is every slot filled with the 10% stone, with a note that the Compass upgrade can keep a slot; each weapon and ring row lists its formula and calculator.
 4. Coral Kid upgrade 4: the calculator shows the screen's figure and the applied factor, with a generated note on the difference; reported to issue #2.
+5. Polytheism: the calculator is drawn on both the Divinity article and the Elemental Sorcerer article (2026-11-13).
+6. Data pages move to 1.25 with the sandbox pass, Divinity, WindWalker, Caverns and Research included (2026-11-13).
