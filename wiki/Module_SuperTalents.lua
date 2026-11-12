@@ -16,35 +16,23 @@ local T = require('Module:GameTable')
 
 local SUBJECT = 'SuperTalents'
 
--- Where a talent links: its own page where the wiki has one, else its tab's
--- talents on the class's article (a special tab's on Special Talents); a talent
--- no tab lays out is named, not linked.
-local function talentPage(row)
-    local own = mw.title.new(row.name)
-    if own and own.exists then return row.name end
-    if not row.tab then return nil end
-    return (row.special and 'Special Talents' or row.tab) .. '#' .. row.tab .. ' Talents'
+-- A talent as a card, five to a row on a wide screen as the game lays out a
+-- tab: its picture and its name, each linked to its card on its class's
+-- article (a special tab's on Special Talents), and the tab.
+local function talentLayout()
+    return {
+        form = 'upgrade',
+        across = 5,
+        collapsible = false,
+        columns = {
+            { kind = 'picture', head = 'Image', id = 'image', field = 'picture', role = 'image', link = { field = 'link' } },
+            { kind = 'link', head = 'Talent', id = 'name', field = 'name', to = { field = 'link' } },
+            { kind = 'plain', head = 'Tab', id = 'tab', field = 'tab', chip = 'small' },
+        },
+    }
 end
 
--- A table of talents: each one's number, and its name linked as talentPage says.
-local function talents(frame, name)
-    local rows = {}
-    for _, row in ipairs(T.rows(SUBJECT, name)) do
-        local page = talentPage(row)
-        rows[#rows + 1] = { key = tostring(row.id), cells = {
-            id = tostring(row.id),
-            name = page and ('[[' .. page .. '|' .. row.name .. ']]') or row.name,
-        } }
-    end
-    return T.draw(frame, { name = name, class = 'wikitable mw-collapsible', caption = frame.args.caption,
-        columns = { { id = 'id', head = 'No.', align = 'center' }, { id = 'name', head = 'Talent' } }, rows = rows })
-end
-
-local p = {}
-
-function p.banned(frame) return talents(frame, 'banned') end
-
-function p.needs_unlock(frame) return talents(frame, 'needs_unlock') end
+local p = T.subject(SUBJECT, { banned = talentLayout(), needs_unlock = talentLayout() })
 
 -- One value of the unlock row, for the page's own text.
 function p.value(frame)
