@@ -9,13 +9,9 @@ from idleonwikibot.models.account.tasks.task_listing import (
 )
 from idleonwikibot.models.account.tasks.task_listing import TaskTab as TaskTab
 from idleonwikibot.models.account.tasks.task_listing import TaskTier as TaskTier
-from idleonwikibot.models.account.tasks.task_listing import TaskTierRow as TaskTierRow
 from idleonwikibot.models.account.tasks.task_listing import TaskTrophy as TaskTrophy
 from idleonwikibot.models.account.tasks.task_listing import (
     TaskUnlockStep as TaskUnlockStep,
-)
-from idleonwikibot.models.account.tasks.task_listing import (
-    TaskUnlockStepRow as TaskUnlockStepRow,
 )
 from idleonwikibot.models.account.tasks.task_listing import (
     TaskUnlockTier as TaskUnlockTier,

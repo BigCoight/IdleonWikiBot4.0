@@ -67,7 +67,8 @@ class Rule:
     are otherwise its key's positions); ``arguments`` are the literal ones after the row's. ``field`` is the row
     field the mode reads (``AT``: the level; ``SUMMED``: the bound) or, for ``STEPPED``, the save slot by name, only
     where the rule reads several by number. ``input`` is the page input, where it is not the row's level ``L``;
-    ``page`` sets the rule's other page inputs (a stamp past its floor). ``offset`` moves a ``TESTED`` row's key;
+    ``page`` sets the rule's other page inputs (a stamp past its floor); ``page_from`` sets one from each row's own
+    field, by input (``{"accountLevel": "unlock_level"}``: a Tome line priced at the level it unlocks at). ``offset`` moves a ``TESTED`` row's key;
     ``slot_by`` is the row field that picks a ``STEPPED`` row's own slot under one read at a worked-out index.
 
     Reads:
@@ -96,6 +97,7 @@ class Rule:
     field: str | None = None
     input: str | None = None
     page: Mapping[str, float] = dataclasses.field(default_factory=dict[str, float])
+    page_from: Mapping[str, str] = dataclasses.field(default_factory=dict[str, str])
     offset: int = 0
     slot_by: str | None = None
 
@@ -104,6 +106,8 @@ class Rule:
             raise TypeError(f"{self.rule}: a {self.mode.name.lower()} rule runs on the rows of over=")
         if self.mode is Mode.TESTED and self.over is not None:
             raise TypeError(f"{self.rule}: a tested rule runs once, on no rows")
+        if self.page_from and self.mode is not Mode.PRICED:
+            raise TypeError(f"{self.rule}: only a priced rule sets a page input from its row (page_from=)")
         if self.mode in _FIELD and self.field is None:
             raise TypeError(f"{self.rule}: a {self.mode.name.lower()} rule names the row field it reads (field=)")
 

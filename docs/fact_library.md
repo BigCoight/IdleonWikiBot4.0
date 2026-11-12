@@ -10,6 +10,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `operator` (`core.extract.nodes`): The type of a node's operator, empty where it has none
 - `call_arguments` (`core.extract.nodes`): The argument expressions of a call or a ``new``, comments left out
 - `unwrapped` (`core.extract.nodes`): The node inside any parentheses around it
+- `read_into` (`core.extract.nodes`): Whether ``node``, past the parentheses around it, is what a member or subscript reads into (``i`` of ``i.h``)
 - `walk` (`core.extract.nodes`): The node, then every node under it, each parent before its children in order
 - `every_node` (`core.extract.nodes`): The node and every node under it, for a search that needs each once and no order
 - `conjoined` (`core.extract.nodes`): The tests an ``&&`` chain joins, each on its own and out of its parentheses

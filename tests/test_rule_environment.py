@@ -236,7 +236,7 @@ def test_a_combined_row_holds_a_priced_rule_as_one_column(tmp_build: Callable[..
     row = Loader(version).get(ShopRow).get("1")
     assert row is not None
     assert row.model_dump()["cost"] == {"fact": SHOP.name, "rule": "Cost", "arguments": [1], "input": "L",
-                                         "named": None}
+                                         "named": None, "page": {}}
 
 
 def _at(value: Json, *path: str) -> Json:

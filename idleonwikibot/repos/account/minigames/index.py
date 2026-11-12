@@ -11,9 +11,6 @@ from idleonwikibot.models.account.minigames.darts_wind import DartsWind as Darts
 from idleonwikibot.models.account.minigames.minigame_shop_row import (
     DartsPlay as DartsPlay,
 )
-from idleonwikibot.models.account.minigames.minigame_shop_row import (
-    MinigameShopRow as MinigameShopRow,
-)
 from idleonwikibot.models.account.minigames.minigame_upgrade import (
     MinigameUpgrade as MinigameUpgrade,
 )

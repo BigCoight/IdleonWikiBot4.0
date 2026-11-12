@@ -31,6 +31,7 @@ from idleonwikibot.core.wiki.task_words import (
 )
 from idleonwikibot.core.wiki.world_titles import world_title
 from idleonwikibot.repos.account.tasks import index as tasks
+from idleonwikibot.repos.account.tasks.task_board_repo import TaskBoardRow
 
 #: A note is named by the world's page, the task (or ``Merit Shop``) and the tier (1 for a daily task, the
 #: purchase's place in the shop).
@@ -47,7 +48,7 @@ WIKI_ART = {
 }
 
 
-class TierShown(d.Shown[tasks.TaskTierRow]):
+class TierShown(d.Shown[TaskBoardRow]):
     """A tier's label, the world's merit icon its merits follow, and the note's keys."""
 
     tier_shown: str
@@ -57,7 +58,7 @@ class TierShown(d.Shown[tasks.TaskTierRow]):
     row: int
 
     @classmethod
-    def of(cls, one: tasks.TaskTierRow, source: Source, **given: object) -> TierShown:
+    def of(cls, one: TaskBoardRow, source: Source, **given: object) -> TierShown:
         return super().of(one, source, tier_shown=label(one.tier), merit_before=merit_line(one.world),
                           world_name=world_title(one.world + 1), list=one.name, row=one.tier)
 

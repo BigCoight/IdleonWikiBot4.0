@@ -11,6 +11,7 @@ recipes of what remains are thinned from the largest stack.
 from __future__ import annotations
 
 import random
+from collections.abc import Callable
 from dataclasses import dataclass
 
 
@@ -79,7 +80,10 @@ def totals(recipes: dict[str, Recipe], crafted: frozenset[str]) -> dict[str, int
 
     ``crafted`` is closed under ingredients, so a recipe's takers are all in it.
     """
-    order = sorted(crafted, key=lambda key: (-len(made(recipes, key)), key))
+    def deepest_first(key: str) -> tuple[int, str]:
+        return -len(made(recipes, key)), key
+
+    order = sorted(crafted, key=deepest_first)
     demand: dict[str, int] = {}
     raw: dict[str, int] = {}
     for key in order:
@@ -122,7 +126,9 @@ def _fewest_materials(
 ) -> frozenset[str]:
     """The materials left after dropping each one whose loss costs the fewest craftable recipes, while
     ``target`` recipes stay craftable. ``rng`` breaks ties in a random order; none, by name."""
-    kept = set().union(*reads.values()) if reads else set()
+    kept: set[str] = set()
+    for one in reads.values():
+        kept |= one
     feasible = set(pool)
     while True:
         loss = dict.fromkeys(kept, 0)
@@ -149,10 +155,10 @@ def _thinned(
         taken = {inner for key in chosen for inner in needs[key]}
         current = totals(recipes, frozenset(chosen))
         removable = [key for key in chosen if key not in taken]
-        for item in sorted(current, key=lambda one: (-current[one], one)):
+        for item in sorted(current, key=_largest_first(current)):
             using = [key for key in removable if any(name == item for name, _quantity in recipes[key].components)]
             if using:
-                chosen.discard(max(using, key=lambda key: (_quantity_of(recipes[key], item), key)))
+                chosen.discard(max(using, key=_most_of(recipes, item)))
                 break
         else:
             chosen.discard(sorted(removable)[0])
@@ -161,3 +167,21 @@ def _thinned(
 
 def _quantity_of(recipe: Recipe, item: str) -> int:
     return sum(quantity for name, quantity in recipe.components if name == item)
+
+
+def _most_of(recipes: dict[str, Recipe], item: str) -> Callable[[str], tuple[int, str]]:
+    """A sort key: the recipe taking the most of ``item``, then by name."""
+
+    def key(name: str) -> tuple[int, str]:
+        return _quantity_of(recipes[name], item), name
+
+    return key
+
+
+def _largest_first(totals: dict[str, int]) -> Callable[[str], tuple[int, str]]:
+    """A sort key: the largest stack first, then by name."""
+
+    def key(item: str) -> tuple[int, str]:
+        return -totals[item], item
+
+    return key

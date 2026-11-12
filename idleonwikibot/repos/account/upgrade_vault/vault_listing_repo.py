@@ -6,13 +6,16 @@ from __future__ import annotations
 from idleonwikibot.facts.world_6.summoning.summoning_cost_rules import SUMMONING_COSTS
 from idleonwikibot.facts.world_7.minehead.glimbo_cost_rule import GLIMBO_COST
 from idleonwikibot.models._core.max_level_rules import VaultMax, VaultMost
+from idleonwikibot.models._core.rule_price import RulePrice
+from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
+from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.account.upgrade_vault.vault_listing import (
-    GlimboListing,
-    GlimboListingRow,
     VaultListing,
-    VaultListingRow,
     VaultRaise,
     VaultTraded,
+)
+from idleonwikibot.models.world_7.minehead.minehead_glimbo_trade import (
+    MineheadGlimboTrade,
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.combined import Combined
@@ -36,7 +39,11 @@ def _vault_max(rules: MaxLevelRulesFacts) -> VaultMax | None:
     return found.vault if found is not None else None
 
 
-class VaultTradedRepo(Combined[VaultTraded]):
+class VaultTradedRepoRow(VaultTraded):
+    """An upgrade with the Glimbo trade raising it and its entry in ``VaultUpgMaxLV_most``'s list (`VaultTraded`)."""
+
+
+class VaultTradedRepo(Combined[VaultTradedRepoRow]):
     """Each upgrade of `VaultUpgradeRepo` with the Glimbo trade raising it and its entry in the list of
     ``VaultUpgMaxLV_most``, by its position."""
 
@@ -91,7 +98,14 @@ class VaultCappedRepo(Repository[VaultListing]):
                 self.add(key, one)
 
 
-class VaultShop(Combined[VaultListingRow]):
+class VaultShopRow(VaultListing):
+    """An upgrade with ``VaultUpgCost`` at level ``L`` before discounts, and summed to its raised max."""
+
+    cost: RulePrice | None = None
+    total_cost: Numeric | None = None
+
+
+class VaultShop(Combined[VaultShopRow]):
     """Each upgrade of `VaultListingRepo` with ``VaultUpgCost`` by level and summed to its max at its most."""
 
     primary = VaultListingRepo
@@ -127,14 +141,26 @@ class VaultRaiseRepo(Repository[VaultRaise]):
             unreached=unreached))
 
 
-class GlimboListingRepo(Combined[GlimboListing]):
+class GlimboListingRepoRow(MineheadGlimboTrade):
+    """One of Glimbo's trades, with the vault upgrade it raises; None past the vault's upgrades."""
+
+    upgrade: VaultUpgrade | None = None
+
+
+class GlimboListingRepo(Combined[GlimboListingRepoRow]):
     """Each of Glimbo's trades (`MineheadGlimboTradeRepo`), with the vault upgrade it raises (by its position)."""
 
     primary = MineheadGlimboTradeRepo
     joins = (Join(VaultUpgradeRepo, on="vault_upgrade", to="position", into="upgrade"),)
 
 
-class GlimboShop(Combined[GlimboListingRow]):
+class GlimboShopRow(GlimboListingRepoRow):
+    """A trade with ``Glimbo_Cost`` after ``L`` trades, before discounts."""
+
+    cost: RulePrice | None = None
+
+
+class GlimboShop(Combined[GlimboShopRow]):
     """Each of Glimbo's trades with ``Glimbo_Cost`` after ``L`` trades, before discounts."""
 
     primary = GlimboListingRepo

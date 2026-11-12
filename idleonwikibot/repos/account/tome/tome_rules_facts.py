@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.facts import as_record
 from idleonwikibot.facts.account.tome.tome_nametag_reset import TOME_NAMETAG_RESET
-from idleonwikibot.facts.account.tome.tome_rules import TOME_RULES
+from idleonwikibot.facts.account.tome.tome_rules import TOME_RULES, Bonus
 from idleonwikibot.models.account.tome.tome_rules import (
     TomeBonusRule,
     TomeEpilogueShape,
@@ -17,21 +16,23 @@ from idleonwikibot.repos._core.places import Place
 ONLY = "tome"
 
 
+def _rule(one: Bonus, beside: dict[str, int]) -> TomeBonusRule:
+    """A bonus as the screen draws it: its points counted from 0 where the rule offsets none, beside the bonus
+    ``beside`` names for it, with that bonus's label."""
+    base = beside.get(str(one.bonus))
+    return TomeBonusRule.from_record(one, from_points=one.from_ or 0, beside=base, label=one.bonus if base is None else base)
+
+
 class TomeRulesFacts(Repository[TomeRules]):
-    """One row, ``tome``, from the ``tome_rules`` and ``tome_nametag_reset``
-    code facts."""
+    """One row, ``tome``, from the ``tome_rules`` and ``tome_nametag_reset`` code facts."""
+
     place = Place("Tome")
 
     def build(self) -> None:
         fact = self.fact(TOME_RULES)
         if fact is None:
             return
-        beside = {int(k): int(v) for k, v in fact.beside.items()}
-        bonuses = [
-            TomeBonusRule(**{**one.model_dump(exclude={"from_"}, exclude_unset=True), "from_points": one.from_ or 0,
-                             "beside": beside.get(int(one.bonus))})
-            for one in fact.bonuses
-        ]
         reset = self.fact(TOME_NAMETAG_RESET)
-        self.add(ONLY, TomeRules(bonuses=bonuses, epilogue=TomeEpilogueShape.from_entry(as_record(fact.epilogue)),
+        self.add(ONLY, TomeRules(bonuses=[_rule(one, fact.beside) for one in fact.bonuses],
+                                 epilogue=TomeEpilogueShape.from_record(fact.epilogue),
                                  nametag_reset_seconds=None if reset is None else reset.seconds))

@@ -223,9 +223,15 @@ class PricedRepo(Declared[RulePrice]):
         if rule is None:
             return
 
+        rows = dict(self.over.items()) if declared.page_from else {}
+
         def add(key: str, arguments: list[float | str]) -> None:
+            own = Declared.fields(rows[key], tuple(declared.page_from.values())) if declared.page_from else []
+            page = {**declared.page, **dict(zip(declared.page_from, own, strict=True))}
+            if any(isinstance(value, str) for value in page.values()):
+                raise RuleRefused(f"a page input set from the row is not a number: {page}")
             self.add(key, RulePrice(fact=declared.fact.name, rule=declared.rule, arguments=[*arguments, *declared.arguments],
-                                    input=declared.page_input))
+                                    input=declared.page_input, page={name: float(value) for name, value in page.items()}))
 
         self.each(rule, declared.args, True, add)
 

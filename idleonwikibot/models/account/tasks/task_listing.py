@@ -31,11 +31,6 @@ class TaskTier(Model):
         return f"{self.name} tier {self.tier}"
 
 
-class TaskTierRow(TaskTier):
-    """A tier with the merits it gives (``MeritsGiven``)."""
-
-    merits: Numeric | None = None
-
 
 class TaskDaily(Model):
     """One daily task of a world: its one threshold and the unlock points it gives."""
@@ -98,11 +93,6 @@ class TaskUnlockStep(Model):
     def render(self) -> str:
         return f"unlock {self.unlock}"
 
-
-class TaskUnlockStepRow(TaskUnlockStep):
-    """An unlock with the task trophies it needs (``UnlockPtsFORMULA``)."""
-
-    trophies: Numeric | None = None
 
 
 class TaskTrophy(Model):

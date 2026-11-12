@@ -27,8 +27,6 @@ from idleonwikibot.core.wiki.words import yes_no
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.account.upgrade_vault.vault_listing import (
-    GlimboListingRow,
-    VaultListingRow,
     VaultRaise,
 )
 from idleonwikibot.models.plumbing.bonus_index.mismatch_row import MismatchRow
@@ -36,8 +34,10 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.account.upgrade_vault import vault_listing_repo as vault
 from idleonwikibot.repos.account.upgrade_vault.vault_listing_repo import (
+    GlimboShopRow,
     VaultRaiseRepo,
     VaultShop,
+    VaultShopRow,
 )
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
@@ -97,7 +97,7 @@ class VaultBoosters(View[VaultBoosterRow]):
         return int(item.index) if item is not None else None
 
 
-class VaultUpgradeEntry(VaultListingRow):
+class VaultUpgradeEntry(VaultShopRow):
     """An upgrade of `VaultShop` with the vault's sources (none on a build without the rule), its boosters, and
     where its code's effect differs from its text (``mismatches``)."""
 
@@ -182,7 +182,7 @@ class UpgradeShown(d.Shown[VaultUpgradeEntry]):
             effect_note=vault_note(one.mismatches), raised_by=words.raised_by(one, one.raised, boosters))
 
 
-class GlimboShown(d.Shown[GlimboListingRow]):
+class GlimboShown(d.Shown[GlimboShopRow]):
     """A trade's item and vault upgrade by name, and the VIP Pass's doubling as Yes or No."""
 
     item: str
@@ -190,7 +190,7 @@ class GlimboShown(d.Shown[GlimboListingRow]):
     bogo: str
 
     @classmethod
-    def of(cls, one: GlimboListingRow, source: Source, **given: object) -> GlimboShown:
+    def of(cls, one: GlimboShopRow, source: Source, **given: object) -> GlimboShown:
         return super().of(one, source, item=source.item_name(one.item), vault=words.vault_name(one.upgrade),
                           bogo=yes_no(one.vault_raise_boosted))
 

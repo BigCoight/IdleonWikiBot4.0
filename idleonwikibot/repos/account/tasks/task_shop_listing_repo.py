@@ -5,14 +5,13 @@ from __future__ import annotations
 
 from idleonwikibot.facts.account.merit_shops.task_rules import TASK_RULES
 from idleonwikibot.models._core.plain_values import number_of
-from idleonwikibot.models._core.types import ItemId, spaced_words
+from idleonwikibot.models._core.types import ItemId, Numeric, spaced_words
 from idleonwikibot.models.account.merit_shops.task_shop_entry import TaskShopEntry
 from idleonwikibot.models.account.tasks.task_listing import (
     TaskShopListing,
     TaskTab,
     TaskTrophy,
     TaskUnlockStep,
-    TaskUnlockStepRow,
     TaskUnlockTier,
 )
 from idleonwikibot.models.account.tasks.task_unlock import TaskUnlock
@@ -137,7 +136,13 @@ class TaskUnlockStepRepo(Repository[TaskUnlockStep]):
             self.add(str(unlock), TaskUnlockStep(unlock=unlock))
 
 
-class TaskUnlockTrophies(Combined[TaskUnlockStepRow]):
+class TaskUnlockTrophiesRow(TaskUnlockStep):
+    """An unlock with the task trophies it needs (``UnlockPtsFORMULA``)."""
+
+    trophies: Numeric | None = None
+
+
+class TaskUnlockTrophies(Combined[TaskUnlockTrophiesRow]):
     """Each unlock of `TaskUnlockStepRepo` with the task trophies it needs: ``UnlockPtsFORMULA`` at the unlock."""
 
     primary = TaskUnlockStepRepo

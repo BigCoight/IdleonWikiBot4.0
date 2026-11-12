@@ -15,20 +15,6 @@
 "hand code" = 28
 "validation" = 4
 
-["subjects/account/pack_mule/pack_mule.py"]
-"cast" = 6
-"hand code" = 82
-"string rows" = 3
-
-["subjects/account/pack_mule/pack_mule_hard.py"]
-"hand code" = 17
-"regex" = 1
-
-["subjects/account/tome.py"]
-"cast" = 4
-"hand code" = 45
-"string rows" = 5
-
 ["subjects/account/upgrade_vault.py"]
 "cast" = 2
 "hand code" = 15
@@ -446,6 +432,3 @@
 ["subjects/world_7/zenith_market/zenith_market.py"]
 "cast" = 3
 "hand code" = 10
-
-["subjects/account/pack_mule/pack_mule_search.py"]
-"hand code" = 83

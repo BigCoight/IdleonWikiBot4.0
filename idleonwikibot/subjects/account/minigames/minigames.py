@@ -24,6 +24,7 @@ from idleonwikibot.core.wiki.darts_words import (
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import after_or_never, off_straight
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.models.account.minigames.minigame_shop_row import MinigameShopRow
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos.account.minigames import index as minigames
 
@@ -44,7 +45,7 @@ UPGRADE_NAMES = {"cost": "cost_formula", "per_level": "per_level"}
 UPGRADE_HIDDEN = ("minigame", "index", "level_slot")
 
 
-class UpgradeShown(d.Shown[minigames.MinigameShopRow]):
+class UpgradeShown(d.Shown[MinigameShopRow]):
     """An upgrade numbered from 1, its text as the screen writes it."""
 
     number: int
@@ -52,7 +53,7 @@ class UpgradeShown(d.Shown[minigames.MinigameShopRow]):
     per_level: int
 
     @classmethod
-    def of(cls, one: minigames.MinigameShopRow, source: Source, **given: object) -> UpgradeShown:
+    def of(cls, one: MinigameShopRow, source: Source, **given: object) -> UpgradeShown:
         return super().of(one, source, number=one.index + 1, text=spaced(one.text), per_level=PER_LEVEL)
 
 

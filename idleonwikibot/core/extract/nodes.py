@@ -55,6 +55,15 @@ def unwrapped(node: Node) -> Node:
     return node
 
 
+
+def read_into(node: Node) -> bool:
+    """Whether ``node``, past the parentheses around it, is what a member or subscript reads into (``i`` of ``i.h``)."""
+    holder = node.parent
+    while holder is not None and holder.type == "parenthesized_expression":
+        node, holder = holder, holder.parent
+    return holder is not None and holder.type in {"subscript_expression", "member_expression"} and holder.child_by_field_name("object") == node
+
+
 def walk(node: Node) -> Iterator[Node]:
     """The node, then every node under it, each parent before its children in order.
 

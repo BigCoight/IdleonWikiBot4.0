@@ -7,13 +7,7 @@ from idleonwikibot.models.account.upgrade_vault.vault_listing import (
     VaultListing as VaultListing,
 )
 from idleonwikibot.models.account.upgrade_vault.vault_listing import (
-    VaultListingRow as VaultListingRow,
-)
-from idleonwikibot.models.account.upgrade_vault.vault_listing import (
     VaultRaise as VaultRaise,
-)
-from idleonwikibot.models.account.upgrade_vault.vault_listing import (
-    VaultTraded as VaultTraded,
 )
 from idleonwikibot.models.account.upgrade_vault.vault_most_upgrade import (
     VaultMostUpgrade as VaultMostUpgrade,

@@ -3275,9 +3275,6 @@
 ["idleonwikibot/repos/account/tasks/task_repo.py"]
 "misc" = 1
 
-["idleonwikibot/repos/account/tome/tome_rules_facts.py"]
-"misc" = 1
-
 ["idleonwikibot/repos/account/upgrade_vault/vault_upgrade_repo.py"]
 "explicit-any" = 1
 
@@ -3689,20 +3686,6 @@
 ["idleonwikibot/subjects/_core/uses.py"]
 "explicit-any" = 3
 "misc" = 14
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule.py"]
-"explicit-any" = 6
-"misc" = 17
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule_hard.py"]
-"misc" = 3
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule_search.py"]
-"misc" = 3
-
-["idleonwikibot/subjects/account/tome.py"]
-"explicit-any" = 8
-"misc" = 21
 
 ["idleonwikibot/subjects/events/birthday_card.py"]
 "explicit-any" = 4
@@ -4633,10 +4616,6 @@
 "misc" = 13
 "var-annotated" = 1
 
-["tests/test_pack_mule.py"]
-"explicit-any" = 4
-"misc" = 62
-
 ["tests/test_paired_index.py"]
 "misc" = 2
 
@@ -4918,9 +4897,6 @@
 ["tests/test_timely_sources.py"]
 "list-item" = 6
 "misc" = 8
-
-["tests/test_tome_level.py"]
-"misc" = 17
 
 ["tests/test_tome_nametag_reset.py"]
 "explicit-any" = 1

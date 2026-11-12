@@ -42,7 +42,11 @@ class DartsUpgradeRepo(MinigameUpgradeFacts):
     minigame = DARTS
 
 
-class HoopsShop(Combined[MinigameShopRow]):
+class HoopsShopRow(MinigameShopRow):
+    """A Hoops upgrade with its price by level (``HoopsUpgCost``)."""
+
+
+class HoopsShop(Combined[HoopsShopRow]):
     """Each Hoops upgrade with ``HoopsUpgCost`` by level."""
 
     primary = HoopsUpgradeRepo
@@ -50,7 +54,11 @@ class HoopsShop(Combined[MinigameShopRow]):
                        mode=Mode.PRICED), into="cost"),)
 
 
-class DartsShop(Combined[MinigameShopRow]):
+class DartsShopRow(MinigameShopRow):
+    """A Darts upgrade with its price by level (``DartsUpgCost``)."""
+
+
+class DartsShop(Combined[DartsShopRow]):
     """Each Darts upgrade with ``DartsUpgCost`` by level."""
 
     primary = DartsUpgradeRepo

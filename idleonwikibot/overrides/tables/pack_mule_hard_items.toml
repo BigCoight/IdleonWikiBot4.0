@@ -1,0 +1,175 @@
+# CHECKED BY: `core.wiki.override_claims.table_claims` on every update, and `PackMuleHardRepo` on every run: each item is an item of the build.
+#
+# The hard items: the items the Pack Mule Crafter lists up to tab 2, 3 and 4 are chosen without. A hard
+# item is never crafted, and neither is a recipe that takes one.
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
+#
+#   [[item]]   `item` the item's internal name; `name` its name as the wiki writes it, for a reader.
+#
+# EVIDENCE: the wiki's hand-kept list (`Data:Pack Mule Hard Items`) on 2026-11-12, moved here: the NPC
+# tokens a quest gives once, and the Birthday Hat an event gave.
+
+[[item]]
+item = "NPCtoken16"
+name = "Bandit Bob Token"
+
+[[item]]
+item = "NPCtoken33"
+name = "Bellows Token"
+
+[[item]]
+item = "NPCtoken37"
+name = "Bill Brr Token"
+
+[[item]]
+item = "EquipmentHats21"
+name = "Birthday Hat"
+
+[[item]]
+item = "NPCtoken20"
+name = "Carpetiem Token"
+
+[[item]]
+item = "NPCtoken27"
+name = "Cattleprod Token"
+
+[[item]]
+item = "NPCtoken19"
+name = "Cowbo Jones Token"
+
+[[item]]
+item = "NPCtoken38"
+name = "Crystalswine Token"
+
+[[item]]
+item = "NPCtoken14"
+name = "Dazey Token"
+
+[[item]]
+item = "NPCtoken25"
+name = "Djonnut Token"
+
+[[item]]
+item = "NPCtoken13"
+name = "Dog Bone Token"
+
+[[item]]
+item = "NPCtoken1"
+name = "Easy Blunderhills NPC Token"
+
+[[item]]
+item = "NPCtoken39"
+name = "Easy FB Tundra NPC Token"
+
+[[item]]
+item = "NPCtoken28"
+name = "Easy Yumyum Dez NPC Token"
+
+[[item]]
+item = "NPCtoken22"
+name = "Fishpaste Token"
+
+[[item]]
+item = "NPCtoken9"
+name = "Funguy Token"
+
+[[item]]
+item = "NPCtoken6"
+name = "Glumlee Token"
+
+[[item]]
+item = "NPCtoken21"
+name = "Goldric Token"
+
+[[item]]
+item = "NPCtoken3"
+name = "Hard Blunderhills NPC Token"
+
+[[item]]
+item = "NPCtoken41"
+name = "Hard FB Tundra NPC Token"
+
+[[item]]
+item = "NPCtoken30"
+name = "Hard Yumyum Dez NPC Token"
+
+[[item]]
+item = "NPCtoken32"
+name = "Hoggi Token"
+
+[[item]]
+item = "NPCtoken10"
+name = "Krunk Token"
+
+[[item]]
+item = "NPCtoken31"
+name = "Lonely Hunter Token"
+
+[[item]]
+item = "NPCtoken24"
+name = "Loominadi Token"
+
+[[item]]
+item = "NPCtoken2"
+name = "Med Blunderhills NPC Token"
+
+[[item]]
+item = "NPCtoken40"
+name = "Med FB Tundra NPC Token"
+
+[[item]]
+item = "NPCtoken29"
+name = "Med Yumyum Dez NPC Token"
+
+[[item]]
+item = "NPCtoken7"
+name = "Papua Piggea Token"
+
+[[item]]
+item = "NPCtoken26"
+name = "Scubidew Token"
+
+[[item]]
+item = "NPCtoken35"
+name = "Shuvelle Token"
+
+[[item]]
+item = "NPCtoken17"
+name = "Snake Jar Token"
+
+[[item]]
+item = "NPCtoken34"
+name = "Snouts Token"
+
+[[item]]
+item = "NPCtoken12"
+name = "Sproutinald Token"
+
+[[item]]
+item = "NPCtoken4"
+name = "Stiltzcho Token"
+
+[[item]]
+item = "NPCtoken15"
+name = "TP Pete Token"
+
+[[item]]
+item = "NPCtoken11"
+name = "Tiki Chief Token"
+
+[[item]]
+item = "NPCtoken23"
+name = "Wellington Token"
+
+[[item]]
+item = "NPCtoken18"
+name = "Whattso Token"
+
+[[item]]
+item = "NPCtoken5"
+name = "Woodsman Token"
+
+[[item]]
+item = "NPCtoken36"
+name = "Yondergreen Token"

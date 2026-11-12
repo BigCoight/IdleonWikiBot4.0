@@ -24,6 +24,7 @@ sum it names. A branch that returns nothing is refused.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -140,7 +141,9 @@ def rules_fact(
     Args:
         page_inputs: Per key, the terms a page sets rather than the game, by the name the page
             calls them (``{"Cost_FountainUPG": {"L": "Holes[31][t][i]"}}``: the upgrade's level is
-            the page's ``L``). A declared term the rule no longer reads refuses the fact.
+            the page's ``L``). A term may be one a branch of this fact the rule calls reads, in that
+            branch's own names (``TomePTS`` reads ``DNSM.h.TomeQTY[t]`` through ``TomePCT``). A
+            declared term no branch reaching it reads refuses the fact.
         place: The system whose code the branches are (:attr:`Fact.place`).
     """
 
@@ -164,21 +167,38 @@ class RulesRead:
 
     def __call__(self, body: Node, source: bytes) -> Record:
         rules: dict[str, Json] = {}
-        for branch in self.branches(body, source):
-            found = rule_reads.branch_reads(branch)
-            rule: dict[str, Json] = {**rule_of_branch(branch, source), "reads": found.record()}
-            self._check_inputs(branch.key, found, rule)
+        branches = self.branches(body, source)
+        reads: dict[str, rule_reads.Reads] = {}
+        for branch in branches:
+            reads[branch.key] = rule_reads.branch_reads(branch)
+        for branch in branches:
+            rule: dict[str, Json] = {**rule_of_branch(branch, source), "reads": reads[branch.key].record()}
+            self._check_inputs(branch.key, self._reached(branch.key, reads), rule)
             rules[branch.key] = rule
         return {"block": self.block, "rules": rules}
+
+    def _reached(self, key: str, reads: Mapping[str, rule_reads.Reads]) -> set[str]:
+        """The terms the branch ``key`` reads, with those of the fact's own branches it calls, and theirs."""
+        terms: set[str] = set()
+        todo: list[str] = [key]
+        seen: set[str] = set()
+        while todo:
+            one = todo.pop()
+            if one in seen or one not in reads:
+                continue
+            seen.add(one)
+            terms |= reads[one].terms
+            todo.extend(call.removeprefix(f"{self.block}.") for call in reads[one].calls)
+        return terms
 
     def set_by_page(self, key: str) -> set[str]:
         """The terms a page sets for the branch ``key``."""
         return {term for at, _name, term in self.page_inputs if at == key}
 
-    def _check_inputs(self, key: str, found: rule_reads.Reads, rule: dict[str, Json]) -> None:
-        """Store the page inputs declared for ``key``, refusing one the rule does not read."""
+    def _check_inputs(self, key: str, terms: set[str], rule: dict[str, Json]) -> None:
+        """Store the page inputs declared for ``key``, refusing one neither it nor a branch of this fact it calls reads."""
         inputs = {name: term for at, name, term in self.page_inputs if at == key}
-        unread = sorted(term for term in inputs.values() if term not in found.terms)
+        unread = sorted(term for term in inputs.values() if term not in terms)
         if unread:
             raise FactNotFound(f"branch {key!r} no longer reads its page input {', '.join(unread)}")
         if inputs:

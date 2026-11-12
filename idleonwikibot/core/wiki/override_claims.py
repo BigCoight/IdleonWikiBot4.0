@@ -26,6 +26,9 @@ from idleonwikibot.models.overrides.tables.enemy_pages import EnemyPagesFile
 from idleonwikibot.models.overrides.tables.enemy_tables import EnemyTablesFile
 from idleonwikibot.models.overrides.tables.flurbo_keychains import FlurboKeychainsFile
 from idleonwikibot.models.overrides.tables.gem_shop import GemShopFile
+from idleonwikibot.models.overrides.tables.pack_mule_hard_items import (
+    PackMuleHardItemsFile,
+)
 from idleonwikibot.models.overrides.tables.skill_drops import SkillDropsFile
 from idleonwikibot.models.overrides.wiki.arcade_rotations import ArcadeRotationsFile
 from idleonwikibot.models.overrides.wiki.talent_names import TalentNamesFile
@@ -123,6 +126,9 @@ def table_claims(version: Version) -> list[str]:
     for counted in override_file(ArcadeCurrenciesFile).currency:
         if counted.counter in counters and counted.currency.item is not None and items.get(counted.currency.item) is None:
             out.append(f"arcade_currencies: counter {counted.counter} names {counted.currency.item}, not an item of the build")
+    for hard in override_file(PackMuleHardItemsFile).item:
+        if items.get(hard.item) is None:
+            out.append(f"pack_mule_hard_items: {hard.item} ({hard.name}) is not an item of the build")
     for dice in override_file(FlurboKeychainsFile).dice:
         if items.get(dice.item) is None:
             out.append(f"flurbo_keychains: {dice.item} is not an item of the build")

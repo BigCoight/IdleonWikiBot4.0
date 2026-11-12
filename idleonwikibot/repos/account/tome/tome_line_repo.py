@@ -69,6 +69,7 @@ class TomeLineRepo(Repository[TomeLine]):
                 name,
                 TomeLine(
                     name=name,
+                    index=index,
                     key_quantity=whole_of(row[KEY_QUANTITY]),
                     scaling=scaling,
                     scaling_id=which,

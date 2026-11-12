@@ -13,7 +13,8 @@ branches the rule calls. :class:`Environment` answers each kind:
 - **call**: another rule runs its stored branch with the call's arguments;
 - **engine**: the profile's value (the scene a finished tutorial leaves the player in); the seeded generator,
   ``makeRandom(seed)`` then ``getRandom()``, runs with the build's own constants (:attr:`Build.rng`);
-- **input**: a term the fact declares a page input reads the value the page passes.
+- **input**: a term the fact declares a page input reads the value the page passes, in the rule and in every
+  rule it calls; a term under a scratch map (``DNSM.h.TomeQTY[t]``) is an entry that map holds.
 
 Anything else is refused by name (:class:`RuleRefused`).
 """
@@ -31,7 +32,7 @@ from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate_body import NO_RETURN, Unreturned
 from idleonwikibot.core.extract.evaluate_values import js_truthy
 from idleonwikibot.core.extract.evaluated import Evaluated, HostValue
-from idleonwikibot.core.logic import new_account
+from idleonwikibot.core.logic import new_account, page_inputs
 from idleonwikibot.core.logic.run_rule import (
     ATTRIBUTE_CALLS,
     BLOCK,
@@ -183,11 +184,15 @@ class Environment:
 class EnvironmentRunner(RuleRunner):
     """The rule runner reading its terms from an :class:`Environment`."""
 
-    def __init__(self, scope: Mapping[str, GameValue], environment: Environment, scratch: dict[str, GameValue] | None = None) -> None:
-        super().__init__(scope)
+    def __init__(self, scope: Mapping[str, GameValue], environment: Environment, scratch: dict[str, GameValue] | None = None,
+                 inputs: Mapping[str, GameValue] | None = None, passed: Mapping[str, GameValue] | None = None) -> None:
+        super().__init__({**(inputs or {}), **scope})
         self.environment = environment
+        #: The page's inputs by term this run passes on to the rules it calls (`page_inputs.passed_on`).
+        self.inputs = dict(inputs or {} if passed is None else passed)
         #: The game's scratch maps, shared with every rule this run calls.
         self.scratch = scratch if scratch is not None else {}
+        page_inputs.held_inputs(self.scratch, self.inputs, environment.build.scratch)
         #: The generator ``makeRandom`` seeded in this run.
         self.rng: SeededRandom | None = None
 
@@ -242,11 +247,7 @@ class EnvironmentRunner(RuleRunner):
 
     def _ended(self, value: GameValue, node: Node) -> GameValue:
         """``value``, answered by the profile where ``node`` is not read further."""
-        holder = node.parent
-        while holder is not None and holder.type == "parenthesized_expression":
-            node, holder = holder, holder.parent
-        read_further = holder is not None and holder.type in {"subscript_expression", "member_expression"} and holder.child_by_field_name("object") == node
-        return value if read_further or not isinstance(value, Fresh) else self.environment.value(value)
+        return value if nodes.read_into(node) or not isinstance(value, Fresh) else self.environment.value(value)
 
     def _member(self, node: Node, target: GameValue, key: GameValue) -> GameValue:
         if isinstance(target, Fresh):
@@ -352,7 +353,7 @@ class EnvironmentRunner(RuleRunner):
                 answer: GameValue = family(*arguments)
                 return answer
             raise RuleRefused(f"`{term_name(node) or name}` calls a rule the fact does not store")
-        return run_branch(branch, arguments[1:] if keyed else arguments, self.environment, self.scratch)
+        return run_branch(branch, arguments[1:] if keyed else arguments, self.environment, self.scratch, self.inputs)
 
 
 def _keyed(held: Mapping[str, GameValue] | Mapping[int, GameValue], step: int | str) -> GameValue:
@@ -405,10 +406,10 @@ def run_branch(
     Raises:
         RuleRefused: If the rule reads a term no kind answers, or a construct the evaluator does not run.
     """
-    scope: dict[str, GameValue] = dict(inputs or {})
-    scope.update(zip(branch.inputs, arguments, strict=False))
+    scope = dict(zip(branch.inputs, arguments, strict=False))
     try:
-        runner = EnvironmentRunner(scope, environment, scratch)
+        passed = page_inputs.passed_on(inputs or {}, branch.expression, branch.statements, branch.inputs)
+        runner = EnvironmentRunner(scope, environment, scratch, inputs, passed)
         if branch.statements:
             _tree, block = parsed_statements(tuple(branch.statements))
             runner.run_body(block)

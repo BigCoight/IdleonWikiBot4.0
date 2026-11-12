@@ -21,6 +21,8 @@ class RulePrice(Model):
     #: The name the formula writes that input as, where it is not its own: a row's own count the rule reads at
     #: a second slot (Infinite Resources' ``Holes[21][7]``) is still the row's ``L``.
     named: str | None = None
+    #: The rule's other page inputs, at their values for this row (a Tome line's account level, at its unlock).
+    page: dict[str, float] = {}
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} in {self.input}"

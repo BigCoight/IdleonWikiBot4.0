@@ -1601,9 +1601,6 @@
 "reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 2
 
-["idleonwikibot/repos/account/tome/tome_rules_facts.py"]
-"reportArgumentType" = 6
-
 ["idleonwikibot/repos/enemies/deathnote/death_note_monster_repo.py"]
 "reportUnknownArgumentType" = 5
 "reportUnknownVariableType" = 2
@@ -1908,22 +1905,6 @@
 
 ["idleonwikibot/repos/world_7/the_clamworks/clamworks_fill_repo.py"]
 "reportUnknownLambdaType" = 2
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule.py"]
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule_hard.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule_search.py"]
-"reportUnknownArgumentType" = 5
-"reportUnknownVariableType" = 8
-
-["idleonwikibot/subjects/account/tome.py"]
-"reportUnknownMemberType" = 1
 
 ["idleonwikibot/subjects/events/box_text.py"]
 "reportUnknownArgumentType" = 1

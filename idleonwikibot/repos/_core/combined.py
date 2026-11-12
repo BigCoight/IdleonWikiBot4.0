@@ -115,14 +115,17 @@ class AnyCombined(AnyRepository):
         return [keyed.get(id(row)) for row in primary.as_list]
 
     def _named_on(self, one: Join, on: str, source: AnyRepository) -> dict[str, str]:
-        """The source key each primary row's field ``on`` names, under the primary's key: the key itself, or with
-        ``to="position"`` the source row at that position."""
+        """The source key each primary row's field ``on`` names, under the primary's key: the key itself, the source
+        row whose field ``by`` holds it (``on="upgrade", by="index"``), or with ``to="position"`` the source row at that
+        position."""
         keys = list(source.by_key)
+        held = {str(field_value(row, one.by)): key for key, row in source.by_key.items()} if one.by is not None else None
         found: dict[str, str] = {}
         for key, row in self.built_sources()[self.primary].items():
             value = row_key(on, key, row) if "{" in on else field_value(row, on)
             at = position_of(value) if one.to == "position" else None
             named = (keys[at] if at is not None and 0 <= at < len(keys) else None) if one.to == "position" else str(value)
+            named = held.get(str(value)) if held is not None and one.to != "position" else named
             if named is not None and named in source.by_key:
                 found[key] = named
         return found

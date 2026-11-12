@@ -753,8 +753,6 @@
 "subjects/_core/boxes.py" = 8
 "subjects/_core/editions.py" = 14
 "subjects/_core/uses.py" = 5
-"subjects/account/pack_mule/pack_mule.py" = 7
-"subjects/account/tome.py" = 9
 "subjects/events/birthday_card.py" = 5
 "subjects/events/box_text.py" = 6
 "subjects/events/event_shop/event_shop.py" = 9

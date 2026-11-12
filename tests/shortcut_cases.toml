@@ -23,34 +23,6 @@
 "rounding" = 1
 "untyped read" = 2
 
-["subjects"."subjects/account/pack_mule/pack_mule.py"]
-"formula" = 3
-"lambda" = 5
-"lookup" = 6
-"method" = 13
-"rounding" = 2
-"untyped read" = 2
-
-["subjects"."subjects/account/pack_mule/pack_mule_hard.py"]
-"formula" = 4
-"method" = 2
-
-["subjects"."subjects/account/pack_mule/pack_mule_search.py"]
-"lambda" = 3
-"lookup" = 3
-"method" = 10
-"rounding" = 1
-
-["subjects"."subjects/account/tome.py"]
-"formula" = 6
-"game code" = 1
-"game table" = 1
-"lambda" = 1
-"lookup" = 12
-"method" = 9
-"rounding" = 5
-"untyped read" = 8
-
 ["subjects"."subjects/account/upgrade_vault.py"]
 "lookup" = 3
 "method" = 4
@@ -680,9 +652,6 @@
 
 ["repositories"."repos/account/tasks/task_repo.py"]
 "game table" = 1
-
-["repositories"."repos/account/tome/tome_rules_facts.py"]
-"hand join" = 1
 
 ["repositories"."repos/cards/card_drop_chance_repo.py"]
 "hand join" = 1

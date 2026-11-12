@@ -2,12 +2,6 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.account.upgrade_vault.vault_listing import (
-    GlimboListing as GlimboListing,
-)
-from idleonwikibot.models.account.upgrade_vault.vault_listing import (
-    GlimboListingRow as GlimboListingRow,
-)
 from idleonwikibot.models.world_7.minehead.minehead_glimbo_trade import (
     MineheadGlimboTrade as MineheadGlimboTrade,
 )

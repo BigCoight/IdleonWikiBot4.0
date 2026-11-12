@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.types import Count, DisplayText
 from idleonwikibot.models.account.upgrade_vault.vault_most_upgrade import (
     VaultMostUpgrade,
 )
@@ -39,12 +38,6 @@ class VaultListing(VaultTraded):
     listed: bool = False
 
 
-class VaultListingRow(VaultListing):
-    """An upgrade with ``VaultUpgCost`` at level ``L`` before discounts, and summed to its raised max."""
-
-    cost: RulePrice | None = None
-    total_cost: Numeric | None = None
-
 
 class VaultRaise(Model):
     """What raises the vault's max levels past their own: the bundle (by its key, and the companion it gives,
@@ -61,13 +54,3 @@ class VaultRaise(Model):
     unreached: list[DisplayText]
 
 
-class GlimboListing(MineheadGlimboTrade):
-    """One of Glimbo's trades, with the vault upgrade it raises; None past the vault's upgrades."""
-
-    upgrade: VaultUpgrade | None = None
-
-
-class GlimboListingRow(GlimboListing):
-    """A trade with ``Glimbo_Cost`` after ``L`` trades, before discounts."""
-
-    cost: RulePrice | None = None

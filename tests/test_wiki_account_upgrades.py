@@ -16,6 +16,10 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.guild_bonuses.guild_giftbox_facts import (
     GuildGiftboxFacts,
 )
+from idleonwikibot.repos.account.tome.tome_listing_repo import (
+    TomeListingRepo,
+    TomeListingRepoRow,
+)
 from idleonwikibot.repos.world_2.arcade.arcade_buckets import ArcadeBucketRepo
 from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import (
@@ -191,6 +195,25 @@ def test_the_tomes_bonuses_are_its_rules(cut: Cut) -> None:
     assert [one["name"] for one in bonuses["bubbles"]] == [
         "TOME STRENGTH", "TOME AGILITY", "TOME WISDOM", "CROP CHAPTER", "STEALTH CHAPTER", "ESSENCE CHAPTER"]
     assert (len(bonuses["epilogue"]), bonuses["epilogue"][0]["most"], bonuses["epilogue"][0]["half"]) == (10, 420, 25)
+
+
+def test_each_tome_line_opens_at_its_rule_and_scores_by_its_quantity(cut: Cut) -> None:
+    source = Source.for_version(build := cut())
+    lines = sorted(TomeListingRepo.load(build).as_list, key=_place)
+    # TomeLvReq: 40 levels a place from 350, more past each breakpoint.
+    assert [one.unlock_level for one in lines[:2]] == [350, 390]
+    assert all(one.points is not None and one.points.page == {"accountLevel": one.unlock_level} for one in lines)
+    first = lines[0].points
+    assert first is not None
+    formula = written(first, source)
+    # A decay line reaches its total points a little past its key quantity, and grows on past it.
+    key, total = int(lines[0].key_quantity), int(lines[0].total_value)
+    assert cost_formula.at(formula, 0) == 0
+    assert cost_formula.at(formula, key) < total < cost_formula.at(formula, 2 * key)
+
+
+def _place(line: TomeListingRepoRow) -> int:
+    return int(line.ui_position)
 
 
 def test_weekly_digit_tasks_carry_the_least_count(cut: Cut) -> None:

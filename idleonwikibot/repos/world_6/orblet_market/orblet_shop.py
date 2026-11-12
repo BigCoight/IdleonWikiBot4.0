@@ -59,7 +59,11 @@ class OrbletOfferRepo(Repository[OrbletOffer]):
             self.add(str(index + 1), _offer(index, one, found))
 
 
-class OrbletShop(Combined[OrbletOfferRow]):
+class OrbletShopRow(OrbletOfferRow):
+    """An upgrade with its price at level ``L`` (``OrbletMarketCost``) and the price to its highest level (`OrbletOfferRow`)."""
+
+
+class OrbletShop(Combined[OrbletShopRow]):
     """Each upgrade of `OrbletOfferRepo` with ``OrbletMarketCost`` by level and summed over its levels."""
 
     primary = OrbletOfferRepo

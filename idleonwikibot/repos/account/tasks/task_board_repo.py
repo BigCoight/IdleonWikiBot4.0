@@ -5,12 +5,11 @@ from __future__ import annotations
 import math
 
 from idleonwikibot.facts.account.merit_shops.task_rules import TASK_RULES
-from idleonwikibot.models._core.types import shipped, spaced_words
+from idleonwikibot.models._core.types import Numeric, shipped, spaced_words
 from idleonwikibot.models.account.tasks.task import Task
 from idleonwikibot.models.account.tasks.task_listing import (
     TaskDaily,
     TaskTier,
-    TaskTierRow,
 )
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.base import Repository
@@ -103,7 +102,13 @@ class TaskTierRepo(Repository[TaskTier]):
         return counts
 
 
-class TaskBoard(Combined[TaskTierRow]):
+class TaskBoardRow(TaskTier):
+    """A tier with the merits it gives (``MeritsGiven``)."""
+
+    merits: Numeric | None = None
+
+
+class TaskBoard(Combined[TaskBoardRow]):
     """Each tier of `TaskTierRepo` with the merits it gives: ``MeritsGiven`` at the tier from 0."""
 
     primary = TaskTierRepo
