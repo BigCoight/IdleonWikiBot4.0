@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from functools import cache
 from typing import Any
 
+from idleonwikibot.core.wiki.row_patterns import ABBREVIATIONS
 from idleonwikibot.core.wiki.row_patterns import cased as _cased
 from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
@@ -116,4 +117,4 @@ def paged(source: Source, system: System, place: int | None, label: str) -> str:
 
 def named(system: System, row: dict[str, Any], key: str, slot: int | None = None) -> str:
     name = _filled(system.name, row, 0, slot).strip() or key
-    return _cased(name) if system.case == "title" else name
+    return _cased(name, ABBREVIATIONS) if system.case == "title" else name
