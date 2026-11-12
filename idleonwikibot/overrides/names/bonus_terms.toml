@@ -28,6 +28,8 @@
 #   slot       = 2                   # the argument saying which of the row's
 #                                    #   effects is read, where it has several
 #   slot_from  = 1                   # what the game numbers the first effect
+#   slot_per   = 3                   # values the slot's argument counts per effect
+#   effect     = 0                   # the effect read where the call names none
 #   repository = "CompassUpgradeRepo"
 #   match      = "#position"         # the row's place (the game's row number);
 #                                    #   "#key" the repository's key; or a field
@@ -98,19 +100,22 @@ evidence = "GetTalentNumber(1, 142): the second argument indexes TalentIconNames
 [[source]]
 call = "TalentCalc"
 key = 0
+effect = 0
 repository = "TalentRepo"
 match = "id"
 text = "detail.description"
-evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids)."
+evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids); TalentCalc(t) computes TalentDescriptions[t][1][0..2] at the talent's level, its first bonus."
 
 [[source]]
 save = "CustomLists"
 dispatch = "TalentDescriptions"
 key = 1
+slot = 3
+slot_per = 3
 repository = "TalentRepo"
 match = "id"
 text = "detail.description"
-evidence = "WorkbenchStuff(\"PlayerBuildSpd\") multiplies by 1 + ArbitraryCode5Inputs(TalentDescriptions[131][1][2], [131][1][0], [131][1][1], SkillLevels[131]) * (AtomBonuses(1) + getLOG(Refinery1)) / 100: TalentDescriptions[n] is talent n's scaling, read at the player's level of it (131 is Redox Rates)."
+evidence = "WorkbenchStuff(\"PlayerBuildSpd\") multiplies by 1 + ArbitraryCode5Inputs(TalentDescriptions[131][1][2], [131][1][0], [131][1][1], SkillLevels[131]) * (AtomBonuses(1) + getLOG(Refinery1)) / 100: TalentDescriptions[n][1] is talent n's scaling, read at the player's level of it (131 is Redox Rates): entries 0 to 2 are its first bonus (as GetTalentNumber(1, n) reads them), 3 to 5 its second."
 
 [[source]]
 call = "getbonus2"
@@ -356,10 +361,11 @@ evidence = "DNSM.MealBonusesS[\"ResearchXP\"] holds MealBonus(key)'s totals by t
 
 [[source]]
 table = "CalcTalentMAP"
+effect = 0
 repository = "TalentRepo"
 match = "id"
 text = "detail.description"
-evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds each talent's computed value by its number."
+evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds TalentCalc(t), talent t's first bonus, by its number; a second index ([42][0]) picks a skill, not a bonus."
 
 [[source]]
 table = "StarSigns"
