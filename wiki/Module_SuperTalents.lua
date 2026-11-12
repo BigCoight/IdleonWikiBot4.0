@@ -18,7 +18,8 @@ local SUBJECT = 'SuperTalents'
 
 -- A talent as a card, five to a row on a wide screen as the game lays out a
 -- tab: its picture and its name, each linked to its card on its class's
--- article (a special tab's on Special Talents), and the tab.
+-- article (a special tab's on Special Talents), what it does at each level
+-- as the class pages write it, and the tab.
 local function talentLayout()
     return {
         form = 'upgrade',
@@ -27,6 +28,13 @@ local function talentLayout()
         columns = {
             { kind = 'picture', head = 'Image', id = 'image', field = 'picture', role = 'image', link = { field = 'link' } },
             { kind = 'link', head = 'Talent', id = 'name', field = 'name', to = { field = 'link' } },
+            {
+                kind = 'text', head = 'Description', id = 'description', field = 'description', role = 'long',
+                fill = {
+                    ['{'] = { kind = 'perLevel', field = 'curve' },
+                    ['}'] = { kind = 'perLevel', field = 'secondCurve' },
+                },
+            },
             { kind = 'plain', head = 'Tab', id = 'tab', field = 'tab', chip = 'small' },
         },
     }
