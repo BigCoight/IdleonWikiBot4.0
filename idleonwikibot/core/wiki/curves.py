@@ -307,3 +307,32 @@ def curve_text(one: PerLevel, form: str = "value") -> str:
     if one.round == "down":
         return "{floor(" + _expression(one) + ")}"
     return "{" + _expression(one) + "}"
+
+
+def curve_formula(one: LevelCurve) -> str:
+    """A curve as a calculator formula of the level ``L``: ``70 * L / (200 + L)`` for ``decay``
+    70, 200. Floored where the curve is.
+
+    Raises:
+        ValueError: For a curve kind the calculator has no arithmetic for here.
+    """
+    if one.formula:
+        return one.formula
+    x1, x2, per, base = (figure(value) for value in (one.x1, one.x2, one.per, one.base))
+    written = {
+        "constant": base,
+        "add": f"{per} * L" if one.base == 0 else f"{base} + {per} * L",
+        "decay": f"{x1} * L / ({x2} + L)" if one.base == 0 else f"{base} + {x1} * L / ({x2} + L)",
+        "decayMulti": f"1 + {x1} * L / ({x2} + L)",
+        "intervalAdd": f"{x1} + floor(L / {x2})",
+        "addRising": f"{x1} * L + {x2} * L * (L + 1) / 2",
+        "power": f"pow({per}, L)",
+    }.get(one.kind)
+    if written is None:
+        raise ValueError(f"no calculator formula for a {one.kind} curve")
+    return f"floor({written})" if one.round == "down" else written
+
+
+def power_of_ten(per: float, base: float, counter: str) -> PerLevel:
+    """``10^(base + per × count)`` as a fill: an amount the game counts in digits, as the amount."""
+    return curve("add", per=per, base=base, counter=counter, formula=f"pow(10, {figure(base)} + {figure(per)} * L)")

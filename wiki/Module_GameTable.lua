@@ -1607,6 +1607,15 @@ function KINDS.text(value, part, row)
     return out
 end
 
+-- A colour (a "#rrggbb" code) as a square swatch, or with shape 'fill' as a bar across its cell.
+function KINDS.swatch(value, part)
+    if not value or not tostring(value):match('^#%x%x%x%x%x%x$') then return '' end
+    local size = part.shape == 'fill' and 'display:block;width:100%;height:1.5em;' or
+        'display:inline-block;width:2em;height:2em;vertical-align:middle;'
+    return '<span class="gt-swatch" style="' .. size .. 'border:1px solid var(--contrast-3);border-radius:4px;' ..
+        'background-color:' .. value .. '"></span>'
+end
+
 function KINDS.picture(value, part, row)
     if not value or value == '' then return '' end
     -- A picture the wiki may not have yet is drawn only where its file exists.
@@ -1709,13 +1718,20 @@ function KINDS.template(_, part, row)
     return table.concat(out, '|') .. '}}'
 end
 
+-- `format` is how the gadget writes the fill once a level is typed ('bits': as the game writes bits).
 function KINDS.perLevel(value, part)
     if value == nil then return nil end
     local PerLevel = require('Module:PerLevel')
+    local out
     if type(value) == 'number' then
-        return PerLevel.text({ kind = 'add', per = value * (part.scale or 1) }, part.form)
+        out = PerLevel.text({ kind = 'add', per = value * (part.scale or 1) }, part.form)
+    else
+        out = PerLevel.text(value, part.form)
     end
-    return PerLevel.text(value, part.form)
+    if part.format then
+        out = out:gsub('^<span ', '<span data-calculator-format="' .. part.format .. '" ', 1)
+    end
+    return out
 end
 
 -- A GameCalculator field (MediaWiki:Gadget-GameCalculator.js): `attrs` its

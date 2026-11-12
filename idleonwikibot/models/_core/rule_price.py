@@ -33,6 +33,9 @@ class RuleFormula(Model):
     fact: str
     rule: str
     arguments: list[float | str]
+    #: Page inputs the row fixes at a number, where the rule reads more than the page sets: the
+    #: character a page stands for, the one playing.
+    bound: dict[str, float] = {}
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)}"

@@ -965,12 +965,10 @@ function p.braverySword(frame)
     local one = T.values('Caverns', 'values').braverySword[1]
     local words = {}
     for _, out in ipairs(one.outputs) do
-        words[#words + 1] = "*  .. out.label ..  = " .. out.words
+        words[#words + 1] = "* '''" .. out.label .. "''' = " .. out.words
     end
-    return T.calculator({ name = 'bravery', inputs = one.inputs, outputs = one.outputs }) .. '
-' ..
-        table.concat(words, '
-')
+    return T.calculator({ name = 'bravery', inputs = one.inputs, outputs = one.outputs }) .. '\n' ..
+        table.concat(words, '\n')
 end
 
 -- The Gambit's bonuses, each with what it gives at the Total Gambit Points typed above the

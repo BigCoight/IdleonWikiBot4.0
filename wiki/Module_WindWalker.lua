@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:WindWalker|<table>}}. The tables: abominations, compass.
+-- An article draws a table with {{#invoke:WindWalker|<table>}}. The tables: abominations, compass, tempestGear.
 
 local T = require('Module:GameTable')
 
@@ -104,6 +104,22 @@ layout.compass = {
             },
         },
         { kind = 'amount', head = 'Max Lv.', id = 'max', field = 'max_shown' },
+    },
+}
+
+layout.tempestGear = {
+    caption = 'Tempest Weapons and Rings',
+    collapsible = true,
+    columns = {
+        { kind = 'item', head = 'Item', id = 'name', field = 'name' },
+        { kind = 'plain', head = 'Misc Bonus', id = 'misc', field = 'misc' },
+        { kind = 'text', head = 'Maps', id = 'maps', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'map_least' }, ['$'] = { kind = 'amount', field = 'map_most' } } },
+        { kind = 'text', head = 'Weapon Power', id = 'power', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'power_least' }, ['$'] = { kind = 'amount', field = 'power_most' } } },
+        { kind = 'text', head = 'Misc', id = 'miscRange', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'misc_least' }, ['$'] = { kind = 'amount', field = 'misc_most' } } },
+        { kind = 'plain', head = 'Stone', id = 'stone', field = 'stone' },
+        { kind = 'text', head = 'Weapon Power, all slots', id = 'stonedPower', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'stoned_power_least' }, ['$'] = { kind = 'amount', field = 'stoned_power_most' } } },
+        { kind = 'text', head = 'Misc, all slots', id = 'stonedMisc', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'stoned_misc_least' }, ['$'] = { kind = 'amount', field = 'stoned_misc_most' } } },
+        { kind = 'list', head = 'Formula', id = 'formulas', field = 'formulas', each = { kind = 'plain' } },
     },
 }
 

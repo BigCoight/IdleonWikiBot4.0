@@ -277,3 +277,8 @@ def _ceiled(digits: str, dropped: int) -> Decimal:
 def exact(value: float) -> str:
     """An exact figure in full, with separators: a price the reader pays."""
     return f"{int(value):,}" if float(value).is_integer() else f"{value:,}"
+
+
+def colour_code(red: int, green: int, blue: int) -> str:
+    """A colour as the page writes one: ``#959494`` for 149, 148, 148."""
+    return "#" + "".join(format(one, "02x") for one in (red, green, blue))

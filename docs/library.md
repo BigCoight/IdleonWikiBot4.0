@@ -31,6 +31,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string
 - `exact` (`core.wiki.numbers`): An exact figure in full, with separators: a price the reader pays
+- `colour_code` (`core.wiki.numbers`): A colour as the page writes one: ``#959494`` for 149, 148, 148
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
 
 ## Places, worlds and names

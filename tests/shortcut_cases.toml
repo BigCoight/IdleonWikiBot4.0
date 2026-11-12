@@ -874,7 +874,7 @@
 ["subjects"."subjects/world_7/luminous_menagerie/menagerie.py"]
 "formula" = 2
 "lookup" = 8
-"method" = 9
+"method" = 8
 "rounding" = 6
 
 ["subjects"."subjects/world_7/meritocracy/multi_meritocracy.py"]

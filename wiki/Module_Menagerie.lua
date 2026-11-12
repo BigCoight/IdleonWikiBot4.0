@@ -88,7 +88,11 @@ layout.missions = {
             field = 'text',
             fill = {
                 ['{'] = { kind = 'perLevel', field = 'requirement' },
-                ['$'] = { kind = 'perLevel', field = 'requirement', before = '10<sup>', after = '</sup>' },
+                ['$'] = {
+                    kind = 'perLevel', field = 'requirement', before = '10<sup>', after = '</sup>',
+                    -- A requirement in Gaming bits: the same amount as the game writes bits.
+                    ['then'] = { { kind = 'perLevel', field = 'bits_requirement', format = 'bits', before = ' (', after = ')' } },
+                },
             },
         },
     },
