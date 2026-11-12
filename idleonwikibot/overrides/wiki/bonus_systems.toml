@@ -745,3 +745,12 @@ name = "Tome Epilogue {index+1}"
 repository = "CookingMasteryRepo"
 page = "Cooking"
 case = "title"
+
+[[system]]
+repository = "ForgeUpgradeRepo"
+page = "Forging"
+case = "title"
+
+[[system]]
+repository = "TaskRepo"
+page = "Tasks"
