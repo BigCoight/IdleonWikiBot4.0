@@ -3,12 +3,9 @@
 The ``upgrade_caps`` code fact holds every ``min(cap, expression)`` and ``max(cap,
 expression)`` whose expression reads an upgrade's amount (``Minehead("UpgradeQTY", 3,
 0)``), and the caps a branch puts on one upgrade's own amount. Each capped expression is
-run in the build's environment (a fresh account: every other bonus at its new-account
-value, every other upgrade at none) with the upgrade's amount set, and the amount at which
-the cap is reached is found by halving: ``min`` caps where the expression first reaches
-``cap``, ``max`` where it first falls to it. A random draw is set to 0, so a chance capped
-at one draw caps where the chance is whole. An expression that is at its cap with no
-amount, or never reaches it, caps nothing; one the environment cannot run is reported.
+run at amounts of the upgrade (:mod:`views.upgrade_cap_parts`) for the amount its cap is met at. An
+expression that is at its cap with no amount, never reaches it or reaches it by a jump caps
+nothing; one the environment cannot run is reported.
 
 A cap the upgrade's amount meets alone is kept only where the amount reaches it: at its
 most (:func:`row_tops`, None where it grows without a top), or with its doubler
@@ -22,17 +19,11 @@ from __future__ import annotations
 import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import NamedTuple, Protocol
+from typing import NamedTuple
 
-from idleonwikibot.core.extract import nodes
-from idleonwikibot.core.logic.run_rule import RuleRefused, parsed_expression, term_name
-from idleonwikibot.facts._core.rules import GameRule
+from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.models._core.common.level_curve import LevelCurve
-from idleonwikibot.models.plumbing.rules.upgrade_caps import CappedCall, UpgradeCap
-from idleonwikibot.overrides.constants import bot_parameter
-from idleonwikibot.repos._core.base import AnyRepository
-from idleonwikibot.repos._core.rule_runs import environment
-from idleonwikibot.repos._core.version import Version
+from idleonwikibot.models.plumbing.rules.upgrade_caps import CappedCall
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.rules.organic_labels_facts import OrganicLabelsFacts
 from idleonwikibot.repos.plumbing.rules.upgrade_caps_facts import UpgradeCapsFacts
@@ -53,16 +44,13 @@ from idleonwikibot.repos.world_7.minehead.minehead_upgrade_repo import MineheadU
 from idleonwikibot.repos.world_7.sushi_station.sushi_station_upgrade_repo import (
     SushiStationUpgradeRepo,
 )
-
-
-class Repositories(Protocol):
-    """What the caps read: one build's repositories (a subject's ``Source``)."""
-
-    @property
-    def version(self) -> Version: ...
-
-    def repo[T: AnyRepository](self, repo_class: type[T]) -> T: ...
-
+from idleonwikibot.views.upgrade_cap_parts import (
+    Part,
+    Repositories,
+    capped_parts,
+    capped_run,
+    solved,
+)
 
 #: The branch answering an Exotic Market upgrade's amount, and a Palette colour's.
 EXOTIC, PALETTE = ("FarmingStuffs", "ExoticBonusQTY"), ("GamingStatType", "PaletteBonus")
@@ -90,17 +78,6 @@ OWNED = {
 #: ``Block('key', number, ...)``: a grant's term, as the bonus flow writes it.
 TERM = re.compile(r"^(?P<block>\w+)\('(?P<key>[^']*)', (?P<number>\d+)")
 
-#: The engine's draw, as a rule names it.
-DRAW = "random.randomFloat()"
-
-#: The largest amount a cap is looked for below.
-LARGEST = bot_parameter(1e15, why="an amount past every upgrade's reach; a cap not met below it caps nothing")
-#: The halvings that find the amount a cap is met at: past a float's own precision.
-HALVINGS = bot_parameter(200, why="enough halvings to reach a float's precision from LARGEST")
-#: What the amount looked at grows by until a cap is met, before the halving.
-GROWTH = bot_parameter(10, why="a step that brackets the cap's amount in few runs")
-
-
 class Doubling(NamedTuple):
     """An upgrade system's doubler: its name in the game, and what it multiplies an amount by at most."""
 
@@ -117,6 +94,8 @@ class Cap:
     doubled_by: str | None = None
     shared: tuple[str, ...] = ()
     others: int = 0
+    #: The doubler, where the upgrade reaches the cap alone, so the doubler adds nothing past it.
+    spends: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,10 +103,18 @@ class Caps:
     """Each upgrade's caps by its number, lowest first."""
 
     by_number: Mapping[int, tuple[Cap, ...]] = field(default_factory=dict[int, tuple[Cap, ...]])
+    #: Each upgrade's capped places read with no other upgrade or bonus (:mod:`views.upgrade_cap_parts`).
+    parts: Mapping[int, tuple[Part, ...]] = field(default_factory=dict[int, tuple[Part, ...]])
+    #: Whether the build holds the caps: a build without them has no places to check its words against.
+    read: bool = False
 
     def of(self, number: int) -> tuple[Cap, ...]:
         """The upgrade's caps; none where it has none."""
         return self.by_number.get(number, ())
+
+    def parts_of(self, number: int) -> tuple[Part, ...] | None:
+        """The upgrade's capped places; None where the build holds no caps to read them from."""
+        return self.parts.get(number, ()) if self.read else None
 
 
 def curve_top(curve: LevelCurve | None, most_level: float | None) -> float | None:
@@ -176,45 +163,6 @@ def doubled_most(most: float | None, doubled: Doubling | None) -> float | None:
     return None if most is None else most * (1.0 if doubled is None else doubled.times)
 
 
-def _term(expression: str, call: CappedCall) -> str:
-    """The call's term name, as the rule runner names it in ``expression``."""
-    _tree, node = parsed_expression(expression)
-    lead = "".join((call.block, '("', call.key, '",', str(call.number)))
-    for one in nodes.walk(node):
-        name = term_name(one) if one.type == "call_expression" else None
-        if name is not None and (name.startswith(lead + ",") or name == lead + ")"):
-            return name
-    raise RuleRefused("the capped expression makes no call " + lead + "...)")
-
-
-def _solved(source: Repositories, cap: UpgradeCap, call: CappedCall) -> float | None:
-    """The amount at which ``cap`` is reached, or None where it caps nothing."""
-    # Every other upgrade it reads is at a new account's amount, none.
-    others = {"other " + str(at): _term(cap.rule.expression, one) for at, one in enumerate(cap.calls) if one != call}
-    rule = GameRule(name=call.block + "." + call.key + " cap", inputs=tuple(cap.rule.inputs), statements=(),
-                    expression=cap.rule.expression,
-                    page_inputs={"amount": _term(cap.rule.expression, call), "draw": DRAW, **others})
-    held = environment(source.repo(UpgradeCapsFacts))
-    zero = dict.fromkeys(others, 0)
-
-    def capped(amount: float) -> bool:
-        value = rule.at(held, amount=amount, draw=0, **zero)
-        return value >= cap.cap if cap.bound == "min" else value <= cap.cap
-
-    if capped(0):
-        return None
-    high = 1.0
-    while not capped(high):
-        high *= GROWTH
-        if high > LARGEST:
-            return None
-    low = 0.0
-    for _ in range(HALVINGS):
-        middle = (low + high) / 2
-        low, high = (low, middle) if capped(middle) else (middle, high)
-    return high
-
-
 def _namer(source: Repositories) -> Callable[[CappedCall], str | None]:
     """A call's name: its upgrade system's row, else the bonus flow's grant by its term."""
     granted: dict[tuple[str, str, int], str] = {}
@@ -256,7 +204,10 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
         if top is not None and top * times < amount:
             return
         short = doubled is not None and top is not None and top < amount
-        held = Cap(amount, doubled.name if doubled is not None and short else None, shared, others)
+        # Reached alone, a cap leaves the doubler nothing to add.
+        spent = doubled is not None and top is not None and top >= amount
+        held = Cap(amount, doubled.name if doubled is not None and short else None, shared, others,
+                   doubled.name if doubled is not None and spent else None)
         found.setdefault(number, {})[held] = None
 
     for cap in record.caps:
@@ -264,7 +215,7 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
             if (call.block, call.key) != (block, key) or call.number is None:
                 continue
             try:
-                amount = _solved(source, cap, call)
+                amount = solved(capped_run(source, cap, call), cap)
             except RuleRefused as error:
                 source.version.problem("upgrade cap " + _term_text(call) + ": " + str(error))
                 continue
@@ -275,7 +226,8 @@ def upgrade_caps(source: Repositories, block: str, key: str, tops: Mapping[int, 
     for own in record.own:
         if (own.block, own.key) == (block, key):
             note(own.number, own.cap, (), 0)
-    return Caps({number: tuple(sorted(held, key=_by_cap)) for number, held in sorted(found.items())})
+    return Caps({number: tuple(sorted(held, key=_by_cap)) for number, held in sorted(found.items())},
+                capped_parts(source, block, key), read=True)
 
 
 def _once(names: list[str]) -> tuple[str, ...]:

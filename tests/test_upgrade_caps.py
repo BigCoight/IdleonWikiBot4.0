@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+import math
+
+import pytest
+
 from idleonwikibot.core.extract.facts import Record
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.wiki.upgrade_caps import cap_fields
+from idleonwikibot.core.wiki.upgrade_caps import cap_fields, cap_lines
 from idleonwikibot.facts.plumbing.rules.upgrade_caps import UPGRADE_CAPS
 from idleonwikibot.facts.shapes.values import rows, table
+from idleonwikibot.models.plumbing.rules.upgrade_caps import CapRule, UpgradeCap
+from idleonwikibot.views.upgrade_cap_parts import Part, shaped, solved
 from idleonwikibot.views.upgrade_caps import Cap
 
 G = "a.engine.getGameAttribute"
@@ -62,13 +68,52 @@ def test_each_doubler_is_read_and_two_black_stars_give_four_times() -> None:
     }
 
 
-def test_the_note_names_the_doubler_and_the_bonuses_a_cap_is_shared_with() -> None:
-    assert cap_fields(()) == {"caps": None, "capNote": None}
-    note = cap_fields((Cap(50, doubled_by="Organic Labels"), Cap(75, shared=("Shakin' It",), others=2)))["capNote"]
-    assert note == ("Capped at {{Numdisplay|50}}, reached only with Organic Labels; at {{Numdisplay|75}}, "
-                    "counted together with Shakin' It and 2 other bonuses.")
+def test_the_note_says_each_cap_plainly() -> None:
+    assert cap_fields(()) == {"caps": None, "capNote": None, "capLines": None}
+    note = cap_fields((Cap(50, doubled_by="Organic Labels"), Cap(75, shared=("Shakin' It",), others=2),
+                       Cap(1, spends="Sushi Doublers")))["capNote"]
+    assert note == ("Stops at {{Numdisplay|50}}, which it reaches only with Organic Labels. "
+                    "Shares a limit of {{Numdisplay|75}} with Shakin' It and 2 other bonuses. "
+                    "Stops at {{Numdisplay|1}}, so Sushi Doublers add nothing to it.")
 
 
 def test_a_shared_name_the_game_writes_in_capitals_is_shown_as_a_table_shows_it() -> None:
     note = cap_fields((Cap(100, shared=("BUD COURIER",)),))["capNote"]
-    assert note == "Capped at {{Numdisplay|100}}, counted together with Bud Courier."
+    assert note == "Shares a limit of {{Numdisplay|100}} with Bud Courier."
+
+
+def test_a_capped_place_is_fitted_to_a_line_or_a_growth_toward_a_top_and_a_step_to_neither() -> None:
+    line = shaped(lambda amount: amount / 150, "min", 12, 1800)
+    assert line.per == pytest.approx(1 / 150)
+    assert line.most is None
+    growth = shaped(lambda amount: amount / (amount + 1500) * .5, "min", .5, None)
+    assert growth.most == pytest.approx(.5)
+    assert growth.half == pytest.approx(1500)
+    step = shaped(lambda amount: float(math.floor(amount / 9)), "min", 1, None)
+    assert (step.per, step.most) == (None, None)
+
+
+def _cap(cap: float, expression: str = "x") -> UpgradeCap:
+    return UpgradeCap(bound="min", cap=cap, rule=CapRule(inputs=[], expression=expression), calls=[], others=[])
+
+
+def test_a_step_is_no_cap() -> None:
+    assert solved(lambda amount: float(math.floor(amount / 9)), _cap(1)) is None
+    drawn = _cap(3, "Math.floor(c.randomFloat()+x)")
+    assert solved(lambda amount: float(math.floor(amount / 100)), drawn) == pytest.approx(300)
+    assert solved(lambda amount: amount / 150, _cap(12)) == pytest.approx(1800)
+
+
+def test_each_capped_place_is_a_line_in_the_wiki_words_with_its_per_level_formula() -> None:
+    start, flat = Part("min", 12, 1800, 0, per=1 / 150), Part("min", .06, 120, 0, per=1 / 2000)
+    parts = (start, flat, Part("min", .5, None, 0, most=.5, half=1500))
+    assert cap_lines("Bettah Numbahs", parts, 10) == [
+        "Starting tile number: +{0.06667 per level}, up to +{{Numdisplay|12}} at level 180.",
+        "Chance for a tile number to go up: +{0.5 per level}%, up to +{{Numdisplay|6}}% at level 12.",
+        "More chance for a tile number to go up: +{50 × level ÷ (150 + level)}%, never reaching its {{Numdisplay|50}}% limit.",
+    ]
+    assert cap_lines("Numbahs", (), 1) is None
+    with pytest.raises(ValueError, match="name its place capped at 7"):
+        cap_lines("Bettah Numbahs", (*parts, Part("min", 7, 70, 0, per=.1)), 10)
+    with pytest.raises(ValueError, match="caps no place"):
+        cap_lines("Bettah Numbahs", (start, flat), 10)
