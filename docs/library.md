@@ -99,10 +99,12 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row
 - class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
 - class `Picked` (`repos._core.declared`): A rule that picks one of the game's named choices, run on each row of ``over``
+- class `Tested` (`repos._core.declared`): A yes-or-no rule run on each row of ``over``, on a fresh account
 - class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
 - class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
 - class `PickedRepo` (`repos._core.declared`): A rule's choice on each row of another repository (:class:`Picked`)
+- class `TestedRepo` (`repos._core.declared`): A yes-or-no rule's answer on each row of another repository (:class:`Tested`)
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 
