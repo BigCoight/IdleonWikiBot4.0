@@ -1206,6 +1206,13 @@ end
 ---   label     shown before the box
 ---   min, max  its limits (default 0, none)
 function p.pageInput(spec)
+    if spec.checked then
+        -- A box the reader ticks: the formula reads `checked` while it is ticked, 0 while not.
+        return "<div class=\"gt-page-input\" style=\"margin:0.5em 0\"><span class=\"gt-level\">" ..
+            '<span class="gtc-field" id="gtc-field-' .. spec.name .. '" data-calculator-type="checkbox"' ..
+            ' data-calculator-value="' .. string.format('%.15g', spec.checked) .. '"></span> ' .. spec.label ..
+            '</span></div>[[Category:Pages using gadget GameCalculator]]'
+    end
     local least = string.format('%d', spec.min or 0)
     return "<div class=\"gt-page-input\" style=\"margin:0.5em 0\"><span class=\"gt-level\">'''" .. spec.label ..
         "''' <span class=\"gtc-field\" id=\"gtc-field-" .. spec.name .. '" data-calculator-type="number"' ..
@@ -1732,17 +1739,20 @@ function p.formulaField(spec)
     return calculatorField(spec.id, attrs, spec.shown or '&ndash;', spec.label)
 end
 
---- A calculator of the page's own inputs: a box for each input ({ name, label, min, max }), then
---- each output ({ label, formula, format, after }) worked out from them. `name` keeps its
---- outputs' ids apart from another calculator's on the page.
+--- A calculator of the page's own inputs: a box for each input ({ name, label, min, max }, or
+--- { name, label, checked } for a tick box worth `checked` while ticked), then each output
+--- ({ label, formula, format, after, id }) worked out from them. `name` keeps its outputs' ids apart
+--- from another calculator's on the page; an output's own `id` names it for a later output's formula.
 function p.calculator(spec)
     local parts = { '<div class="gtc-container" style="margin:0.5em 0">' }
     for _, one in ipairs(spec.inputs) do
-        parts[#parts + 1] = p.pageInput({ name = one.name, label = one.label, min = one.min, max = one.max })
+        parts[#parts + 1] = p.pageInput({ name = one.name, label = one.label, min = one.min, max = one.max,
+            checked = one.checked })
     end
     for at, one in ipairs(spec.outputs) do
         parts[#parts + 1] = '<div><span class="gt-level"><b>' .. one.label .. ':</b> ' ..
-            p.formulaField({ id = (spec.name or 'calc') .. '_' .. at, formula = one.formula, format = one.format }) ..
+            p.formulaField({ id = one.id or ((spec.name or 'calc') .. '_' .. at), formula = one.formula,
+                format = one.format }) ..
             (one.after or '') .. '</span></div>'
     end
     parts[#parts + 1] = '</div>'
