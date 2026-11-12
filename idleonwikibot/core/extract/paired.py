@@ -53,7 +53,7 @@ from dataclasses import dataclass, field
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract import nodes
-from idleonwikibot.core.extract.indexes import Shape, peel, shape_of, walk
+from idleonwikibot.core.extract.index_expressions import Shape, peel, shape_of, walk
 from idleonwikibot.core.extract.save_keys import find_save_entries
 from idleonwikibot.core.extract.writes import attribute_of
 

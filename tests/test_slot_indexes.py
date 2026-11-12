@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.extract.indexes import Shape, find_indirect_slots, shape_of
+from idleonwikibot.core.extract.index_expressions import Shape, shape_of
+from idleonwikibot.core.extract.indexes import find_indirect_slots
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.writes import find_slot_writes
 
