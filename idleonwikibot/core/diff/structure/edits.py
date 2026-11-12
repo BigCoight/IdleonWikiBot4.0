@@ -8,16 +8,12 @@ from typing import TYPE_CHECKING
 
 from idleonwikibot.core.diff import reading
 from idleonwikibot.core.diff.canonical import mask
-from idleonwikibot.core.diff.reading import (
-    Call,
-    Negated,
-    Node,
-)
+from idleonwikibot.core.diff.fragment_nodes import Call, Negated, Node
 from idleonwikibot.core.diff.structure.term_edits import _TermEdits
 from idleonwikibot.core.diff.structure.terms import Context, _Rewrite
 
 if TYPE_CHECKING:
-    from idleonwikibot.core.diff.logic import TermEdit
+    from idleonwikibot.core.diff.term_edit import TermEdit
 from idleonwikibot.core.diff.structure.parse import (
     Case,
     Choice,
@@ -55,14 +51,14 @@ _LOWER_IS_BETTER = re.compile(r"Cost|REQ|Req|Time|ToNext")
 
 def edits(before: str, after: str, context: Context | None = None) -> list[TermEdit] | None:
     """What changed between two builds of a rule, or None to show it whole."""
-    from idleonwikibot.core.diff.logic import _dedupe
+    from idleonwikibot.core.diff.term_runs import deduped
 
     reader = _Reader(context or Context())
     try:
         found = reader.statements(statements(before), statements(after), "")
     except _Rewrite:
         return None
-    return _noted_once(_dedupe(found))
+    return _noted_once(deduped(found))
 
 
 def _noted_once(found: list[TermEdit]) -> list[TermEdit]:
