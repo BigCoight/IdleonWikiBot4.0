@@ -166,7 +166,7 @@ class Gaming(Subject):
     bogLog = Table("bog_rows", key="guess", notes=False)
     # Each import: its texts, its bonus per level with a level box, its unlock
     # price and what each level costs in Bits.
-    imports = Table("import_rows", key="name", files={"picture_file": lambda row: import_picture(row["name"])})
+    imports = Table("import_rows", key="name", files={"picture_file": "{picture}"})
     # The Autumn Squirrel's three acorn upgrades and King Rat's three, each with
     # a level box, priced in acorns and King Tokens.
     acornShop = Table("acorn_rows", key="name")
@@ -195,7 +195,7 @@ class Gaming(Subject):
                  "style": f" background-color: rgba({one['rgb'][0]}, {one['rgb'][1]}, {one['rgb'][2]}, 0.5);",
                  "box": f"palette{one['index']}", "name": one["name"], "effect": one["effect"].replace("₣", " Bits"),
                  "curve": one["curve"], "level_up_formula": one["levelUpFormula"], "unlock": one["unlock"],
-                 "level_up": one["levelUp"], "level_up_scale": one["levelUpScale"]}
+                 "level_up": one["levelUp"], "level_up_scale": one["levelUpScale"], "caps": one["caps"], "cap_note": one["capNote"]}
                 for one in palette(self.source)]
 
     def mutation_rows(self) -> list[dict[str, Any]]:
@@ -284,7 +284,8 @@ class Gaming(Subject):
             upgrade = upgrades.get(int(one.index))
             if upgrade is None:
                 continue
-            out.append({"name": spaced(one.name), "flavour": gaming_text(spaced(one.flavour)),
+            out.append({"name": spaced(one.name), "picture": import_picture(spaced(one.name)),
+                        "flavour": gaming_text(spaced(one.flavour)),
                         "effect": gaming_text(spaced(one.effect).replace("|", "@")),
                         "bonus": upgrade_text(upgrade),
                         # A bonus with no amount in its words ("No bonus. It's all skill.") has no line.

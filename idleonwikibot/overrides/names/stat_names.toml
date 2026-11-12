@@ -711,6 +711,10 @@ rule = "MenagerieStuff.OrganicLabelOwned"
 name = "Organic Labels"
 
 [[stat]]
+rule = "MenagerieStuff.BlackStarsOwned"
+name = "Black Stars"
+
+[[stat]]
 rule = "Spelunk.SpelunkingExpMulti"
 name = "Spelunking EXP"
 
