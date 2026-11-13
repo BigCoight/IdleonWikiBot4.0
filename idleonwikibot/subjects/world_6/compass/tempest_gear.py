@@ -16,11 +16,12 @@ SPAN = "# – $"
 
 
 class TempestGearRow(Shown[TempestGear]):
-    """A Tempest weapon or ring as the table draws it: its name and misc bonus, the maps it drops on,
+    """A Tempest weapon or ring as the table draws it: its name and misc bonus (the game's words), the maps it drops on,
     each stat's least and most as it drops and with every slot filled, the stone, and each stat's
     formula in words, and a box working out the weapon power on a typed map."""
 
     name: str
+    misc: str
     span: str
     map_least: float
     map_most: float
@@ -40,7 +41,7 @@ class TempestGearRow(Shown[TempestGear]):
     @classmethod
     def of(cls, one: TempestGear, source: Source) -> Self:
         return cls(
-            name=spaced(one.name), span=SPAN,
+            name=spaced(one.name), misc=spaced(one.misc), span=SPAN,
             map_least=one.maps.least, map_most=one.maps.most,
             power_least=one.weapon_power.least, power_most=one.weapon_power.most,
             misc_least=one.misc_bonus.least, misc_most=one.misc_bonus.most,

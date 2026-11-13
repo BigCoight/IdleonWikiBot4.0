@@ -3324,6 +3324,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Caverns/sandbox2",
+  "revid": 107965,
+  "summary": "Draft for review: Monument of Bravery sword damage calculator",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/sandbox2/data.json",
+  "revid": 107964,
+  "summary": "Draft data for review",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Changelog",
   "revid": 105136,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
@@ -4764,6 +4776,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Divinity/sandbox",
+  "revid": 107966,
+  "summary": "Draft for review: minor link and Polytheism calculators",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Dungeon/doc",
   "revid": 103368,
   "summary": "What this module is, and where its help is",
@@ -4896,9 +4914,21 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:GameTable/sandbox2",
+  "revid": 107963,
+  "summary": "Draft for review: new table kinds and calculator options",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Gaming/doc",
   "revid": 103501,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox",
+  "revid": 107970,
+  "summary": "Draft for review: palette notes",
   "how": "created by the bot"
  },
  {
@@ -6001,8 +6031,8 @@
  },
  {
   "title": "Module:Menagerie/sandbox",
-  "revid": 105403,
-  "summary": "Menagerie draft: the rank box from GameTable",
+  "revid": 107969,
+  "summary": "Draft for review: mission bits display",
   "how": "created by the bot"
  },
  {
@@ -6187,8 +6217,8 @@
  },
  {
   "title": "Module:Research/sandbox",
-  "revid": 106818,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107968,
+  "summary": "Draft for review: observation colours",
   "how": "created by the bot"
  },
  {
@@ -6511,8 +6541,8 @@
  },
  {
   "title": "Module:WindWalker/sandbox",
-  "revid": 106831,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107967,
+  "summary": "Draft for review: Tempest weapons and rings table",
   "how": "created by the bot"
  },
  {
