@@ -6,3 +6,4 @@
 4. Coral Kid upgrade 4: the calculator shows the screen's figure and the applied factor, with a generated note on the difference; reported to issue #2.
 5. Polytheism: the calculator is drawn on both the Divinity article and the Elemental Sorcerer article (2026-11-13).
 6. Data pages move to 1.25 with the sandbox pass, Divinity, WindWalker, Caverns and Research included (2026-11-13).
+7. Polytheism in the Divinity Gain bonus list: a note on its row (Data:Skilling Bonus Notes) with the formula and the calculator itself in the cell (2026-11-13).
