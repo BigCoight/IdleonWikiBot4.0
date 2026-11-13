@@ -459,7 +459,7 @@ rule = "Sailing.LootMulti"
 name = "Loot Value"
 
 [[stat]]
-rule = "GamingStatType.SproutValueNonPlantMulti"
+rule = "GamingStatType.SproutValueTOTAL"
 name = "Gaming Bits"
 
 [[stat]]
