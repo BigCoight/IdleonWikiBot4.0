@@ -1547,6 +1547,10 @@ table.gt-ncards.gt-as-cards > tbody > tr > td .gt-level {
 	float: none;
 	margin: 0;
 }
+/* A box over a row's own values (an at-level box in a cell) stays in its cell. */
+table.gt-ncards.gt-as-cards > tbody > tr > td .gt-at .gt-level {
+	position: static;
+}
 table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level]::after {
 	content: "";
 	order: 0;
@@ -1574,6 +1578,9 @@ table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title {
 		z-index: 2;
 		float: none;
 		margin: 0;
+	}
+	table.gt-ncards:not(.gt-as-table) > tbody > tr > td .gt-at .gt-level {
+		position: static;
 	}
 	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level]::after {
 		content: "";
