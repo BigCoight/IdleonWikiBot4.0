@@ -54,6 +54,13 @@ layout.palette = {
                     },
                 },
                 {
+                    -- The generated note where the game's text and its code differ.
+                    kind = 'plain',
+                    field = 'note',
+                    before = "<br><small>",
+                    after = '</small>',
+                },
+                {
                     kind = 'chance',
                     field = 'unlock',
                     before = "<br><small>'''Unlock Chance:''' ",

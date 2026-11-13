@@ -473,7 +473,7 @@ Editors write the same with {{tl|Tab Box}}, {{tl|Tab Box/Tab}} and {{tl|Tab Box/
 |-
 | <code>T.formulaField(spec)</code> || A value the calculator works out from a formula reading the page's inputs: <code>id</code>, <code>formula</code>, <code>format</code> (<code>game</code> by default), <code>nan</code> (shown where the formula is NaN), <code>shown</code>, <code>label</code>.
 |-
-| <code>T.calculator(spec)</code> || A box for each of the page's own inputs (<code>{ name, label, min, max }</code>) and each output worked out from them (<code>{ label, formula, format, after }</code>); <code>name</code> keeps its ids apart from another calculator's.
+| <code>T.calculator(spec)</code> || A box for each of the page's own inputs (<code>{ name, label, min, max }</code>, or <code>{ name, label, checked }</code> for a tick box worth <code>checked</code> while ticked) and each output worked out from them (<code>{ label, formula, format, after, id }</code>); <code>name</code> keeps its ids apart from another calculator's, and an output's <code>id</code> names it for a later output's formula.
 |}
 
 == Styling ==

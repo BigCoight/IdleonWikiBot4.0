@@ -663,7 +663,7 @@
 
 ["subjects"."subjects/world_5/gaming/gaming.py"]
 "formula" = 25
-"lambda" = 2
+"lambda" = 1
 "lookup" = 25
 "method" = 23
 "pending" = 1
@@ -874,7 +874,7 @@
 ["subjects"."subjects/world_7/luminous_menagerie/menagerie.py"]
 "formula" = 2
 "lookup" = 8
-"method" = 9
+"method" = 8
 "rounding" = 6
 
 ["subjects"."subjects/world_7/meritocracy/multi_meritocracy.py"]

@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import PerLevel, curve, per_level
+from idleonwikibot.core.wiki.effect_notes import palette_note
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
@@ -74,5 +75,6 @@ def palette(source: Source) -> list[dict[str, Any]]:
             "unlock": 1 / float(one.unlock_chance_base),
             "levelUp": 1 / float(one.level_up_base),
             "levelUpScale": max(rule.scale_least, float(one.level_up_exponent) - rule.scale_less),
+            "note": palette_note(one.read),
         })
     return rows
