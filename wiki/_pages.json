@@ -620,6 +620,10 @@
   "title": "Module:JellyOperator"
  },
  {
+  "file": "Module_JellySlots.lua",
+  "title": "Module:JellySlots"
+ },
+ {
   "file": "Module_Killroy.lua",
   "title": "Module:Killroy"
  },
@@ -1514,6 +1518,10 @@
  {
   "file": "Module_JellyOperator_doc.wiki",
   "title": "Module:JellyOperator/doc"
+ },
+ {
+  "file": "Module_JellySlots_doc.wiki",
+  "title": "Module:JellySlots/doc"
  },
  {
   "file": "Module_Laboratory_doc.wiki",

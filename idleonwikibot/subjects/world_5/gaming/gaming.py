@@ -198,7 +198,7 @@ class Gaming(Subject):
                  "style": f" background-color: rgba({one['rgb'][0]}, {one['rgb'][1]}, {one['rgb'][2]}, 0.5);",
                  "box": f"palette{one['index']}", "name": one["name"], "effect": one["effect"].replace("₣", " Bits"),
                  "curve": one["curve"], "level_up_formula": one["levelUpFormula"], "unlock": one["unlock"],
-                 "level_up": one["levelUp"], "level_up_scale": one["levelUpScale"], "note": one["note"]}
+                 "level_up": one["levelUp"], "level_up_scale": one["levelUpScale"], "note": one["note"], "caps": one["caps"], "cap_note": one["capNote"]}
                 for one in palette(self.source)]
 
     def mutation_rows(self) -> list[dict[str, Any]]:

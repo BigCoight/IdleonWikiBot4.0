@@ -4861,8 +4861,14 @@
  },
  {
   "title": "Module:Farming/sandbox",
-  "revid": 105890,
-  "summary": "Sandbox copy: what an Organic Label does, from the game",
+  "revid": 107971,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Farming/sandbox/data.json",
+  "revid": 107972,
+  "summary": "Sandbox draft: upgrade caps and their notes",
   "how": "created by the bot"
  },
  {
@@ -4935,6 +4941,24 @@
   "title": "Module:Gaming/sandbox2",
   "revid": 108004,
   "summary": "Draft for review: calculators as tables, colour cards",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox/data.json",
+  "revid": 107974,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/test",
+  "revid": 108036,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/test/data.json",
+  "revid": 108035,
+  "summary": "Sandbox draft: upgrade caps and their notes",
   "how": "created by the bot"
  },
  {
@@ -5916,6 +5940,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:JellyOperator/sandbox",
+  "revid": 107979,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellyOperator/sandbox/data.json",
+  "revid": 107980,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Killroy/doc",
   "revid": 103333,
   "summary": "What this module is, and where its help is",
@@ -6012,6 +6048,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Max Level/sandbox",
+  "revid": 107981,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Mechanics/doc",
   "revid": 103428,
   "summary": "What this module is, and where its help is",
@@ -6055,8 +6097,14 @@
  },
  {
   "title": "Module:Minehead/sandbox",
-  "revid": 106813,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107977,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minehead/sandbox/data.json",
+  "revid": 107978,
+  "summary": "Sandbox draft: upgrade caps and their notes",
   "how": "created by the bot"
  },
  {
@@ -6379,8 +6427,14 @@
  },
  {
   "title": "Module:SushiStation/sandbox",
-  "revid": 106825,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107975,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SushiStation/sandbox/data.json",
+  "revid": 107976,
+  "summary": "Sandbox draft: upgrade caps and their notes",
   "how": "created by the bot"
  },
  {
@@ -7677,6 +7731,18 @@
   "title": "User:BigCoight/sandbox/Help Game Tables",
   "revid": 103262,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps",
+  "revid": 107982,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps Changes",
+  "revid": 107983,
+  "summary": "Sandbox draft: upgrade caps and their notes",
   "how": "created by the bot"
  },
  {
