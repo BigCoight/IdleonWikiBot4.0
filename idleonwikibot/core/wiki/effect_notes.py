@@ -29,7 +29,10 @@ from idleonwikibot.core.bonuses.text_effect import (
     term_names,
     vault_reads,
 )
+from idleonwikibot.core.wiki.cost_formula import at
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.row import Shown
+from idleonwikibot.core.wiki.rule_pricing import CHECKED_INPUTS
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models._core.last_only import LastOnlyStats
@@ -203,3 +206,21 @@ def armory_notes(upgrades: Sequence[object]) -> list[str | None]:
         if not any(one.covers(found) for one in agreed):
             notes[int(found.key)] = mismatch_note(found)
     return notes
+
+
+def shown_more_note(shown: str, applied: str, inputs: Sequence[str]) -> str | None:
+    """The note where a screen's figure (``shown``) is the factor the code applies (``applied``) plus
+    one constant, both formulas over the page's ``inputs``; None where they agree or differ otherwise."""
+    gaps = {at(shown, 0, {name: start + place for place, name in enumerate(inputs)})
+            - at(applied, 0, {name: start + place for place, name in enumerate(inputs)}) for start in CHECKED_INPUTS}
+    if len(gaps) != 1 or (gap := gaps.pop()) == 0:
+        return None
+    return f"The game's screen shows {figure(gap)} more than the factor its code applies, which is the one used."
+
+
+def palette_note(read: bool | None) -> str | None:
+    """A palette colour's generated note where no read of the code names it; None where one does, or
+    the build has no record of the reads (``read`` None)."""
+    if read is False:
+        return mismatch_note(Mismatch(kind=UNREAD, repository="GamingPalette", key="", name="", text="", stats=()))
+    return None

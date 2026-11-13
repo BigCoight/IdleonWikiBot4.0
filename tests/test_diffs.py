@@ -12,8 +12,11 @@ from idleonwikibot.core.diff.assets import diff_assets
 from idleonwikibot.core.diff.canonical import normalise, unbracketed
 from idleonwikibot.core.diff.changelog.logic_pages import logic_pages
 from idleonwikibot.core.diff.data import diff_exports, diff_keyed, diff_repo, load_keyed
-from idleonwikibot.core.diff.logic import NOT_ISOLATED, TermEdit, diff_rules
+from idleonwikibot.core.diff.logic import diff_rules
+from idleonwikibot.core.diff.term_edit import TermEdit
+from idleonwikibot.core.diff.term_runs import NOT_ISOLATED
 from idleonwikibot.core.diff.whole import marked, runs
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.annotate import Annotator
 from idleonwikibot.core.logic.rules import RuleRecord, load_rules, write_rules
 from idleonwikibot.core.logic.tokens import balanced
@@ -240,8 +243,8 @@ def test_missing_saved_rules_says_how_to_produce_them(tmp_path: Path) -> None:
 def test_rows_are_matched_by_key_not_position() -> None:
     # The game inserts rows mid-array. Matching positionally would call every
     # later row changed, which buries the one that really is.
-    old = {"Alpha": {"cost": 1}, "Gamma": {"cost": 3}}
-    new = {"Alpha": {"cost": 1}, "Beta": {"cost": 2}, "Gamma": {"cost": 3}}
+    old: dict[str, dict[str, Json]] = {"Alpha": {"cost": 1}, "Gamma": {"cost": 3}}
+    new: dict[str, dict[str, Json]] = {"Alpha": {"cost": 1}, "Beta": {"cost": 2}, "Gamma": {"cost": 3}}
     result = diff_repo("R", old, new)
     assert result.added == ["Beta"]
     assert not result.changed
@@ -779,31 +782,31 @@ def test_bracket_only_runs_are_not_counted_as_changes() -> None:
 
 
 def test_a_row_inserted_mid_list_is_one_new_row() -> None:
-    old = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "B", "C"])}
-    new = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "X", "B", "C"])}
+    old: dict[str, dict[str, Json]] = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "B", "C"])}
+    new: dict[str, dict[str, Json]] = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "X", "B", "C"])}
     got = diff_repo("R", old, new)
     assert got.added == ["1"] and got.removed == [] and got.changed == []
     assert got.unchanged == 3
 
 
 def test_a_row_dropped_mid_list_keeps_its_old_position() -> None:
-    old = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "B", "C"])}
-    new = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "C"])}
+    old: dict[str, dict[str, Json]] = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "B", "C"])}
+    new: dict[str, dict[str, Json]] = {str(at): {"index": at, "name": name} for at, name in enumerate(["A", "C"])}
     got = diff_repo("R", old, new)
     assert got.removed == ["old 1"] and got.added == [] and got.changed == []
     assert got.rows["old 1"] == {"index": 1, "name": "B"}
 
 
 def test_rows_renamed_in_place_stay_paired() -> None:
-    old = {"0": {"index": 0, "name": "GLAZED HAM", "text": "x"}, "1": {"index": 1, "name": "PORK CUBE", "text": "y"}}
-    new = {"0": {"index": 0, "name": "GLAZED MEGAFLESH", "text": "x"}, "1": {"index": 1, "name": "PORK MEGAFLESH", "text": "y"}}
+    old: dict[str, dict[str, Json]] = {"0": {"index": 0, "name": "GLAZED HAM", "text": "x"}, "1": {"index": 1, "name": "PORK CUBE", "text": "y"}}
+    new: dict[str, dict[str, Json]] = {"0": {"index": 0, "name": "GLAZED MEGAFLESH", "text": "x"}, "1": {"index": 1, "name": "PORK MEGAFLESH", "text": "y"}}
     got = diff_repo("R", old, new)
     assert [(one.key, [f.field for f in one.fields]) for one in got.changed] == [("0", ["name"]), ("1", ["name"])]
 
 
 def test_a_changed_row_after_an_insertion_pairs_with_itself() -> None:
-    old = {str(at): {"index": at, "name": n, "cost": c} for at, (n, c) in enumerate([("A", 1), ("B", 2), ("C", 3)])}
-    new = {str(at): {"index": at, "name": n, "cost": c} for at, (n, c) in enumerate([("A", 1), ("X", 9), ("B", 5), ("C", 3)])}
+    old: dict[str, dict[str, Json]] = {str(at): {"index": at, "name": n, "cost": c} for at, (n, c) in enumerate([("A", 1), ("B", 2), ("C", 3)])}
+    new: dict[str, dict[str, Json]] = {str(at): {"index": at, "name": n, "cost": c} for at, (n, c) in enumerate([("A", 1), ("X", 9), ("B", 5), ("C", 3)])}
     got = diff_repo("R", old, new)
     assert got.added == ["1"]
     assert [(one.key, [(f.field, f.before, f.after) for f in one.fields]) for one in got.changed] == [("2", [("cost", 2, 5)])]

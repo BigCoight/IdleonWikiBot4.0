@@ -18,6 +18,7 @@ are still guesses. A reader who wants to *use* the tool never needs one.
 | `asset-families.md` | `core.tools.assets.asset_families` |
 | `behaviours.md` | `core.tools.reports.behaviours` |
 | `bonuses.md` | `core.tools.reports.bonuses` |
+| `stat-coverage.md` | `core.tools.reports.stat_coverage` |
 | `logic-inputs.md` | `core.tools.reports.logic_inputs` |
 | `maps.md`, `maps/` | `core.tools.scenes.map_picture` |
 | `named-columns.md` | `core.tools.reports.named_columns` |

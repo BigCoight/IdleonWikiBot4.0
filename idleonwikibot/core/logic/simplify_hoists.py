@@ -25,18 +25,15 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.core.logic.blocks import (
+    NAMES,
     Block,
     Leaf,
     Statement,
     _render,
-    _split_top,
+    split_top,
 )
-from idleonwikibot.core.logic.simplify_scaffolding import (
-    _NAMES,
-    _RANGE_LOOP,
-    PURE_CALLS,
-    _range_counter,
-)
+from idleonwikibot.core.logic.simplify_loops import RANGE_LOOP, range_counter
+from idleonwikibot.core.logic.statement_facts import PURE_CALLS
 
 #: How many times a read has to appear before naming it is a pattern rather
 #: than a coincidence. A read spelled twice is not yet something a reader has
@@ -281,7 +278,7 @@ def _written_prefixes(statements: list[Statement]) -> set[str]:
         if isinstance(statement, Block):
             written |= _written_prefixes(statement.body)
             continue
-        parts = _split_top(statement.text, " = ")
+        parts = split_top(statement.text, " = ")
         if len(parts) < 2:
             continue
         written.add(_prefix(parts[0].strip()))
@@ -344,7 +341,7 @@ def _varies(path: str, statements: list[Statement]) -> bool:
     A loop counter is an assignment like any other, which is what keeps
     `save.Sailing[3][floor(cache.DNSM.SailzDN + index)]` where it is.
     """
-    mentioned = set(_NAMES.findall(path))
+    mentioned = set(NAMES.findall(path))
     return bool(mentioned & _assigned_names(statements))
 
 
@@ -353,15 +350,15 @@ def _assigned_names(statements: list[Statement]) -> set[str]:
     names: set[str] = set()
     for statement in statements:
         if isinstance(statement, Block):
-            counter = _range_counter(statement.header)
+            counter = range_counter(statement.header)
             if counter is not None:
                 names.add(counter)
-            found = _RANGE_LOOP.match(statement.header.strip())
+            found = RANGE_LOOP.match(statement.header.strip())
             if found is not None:
                 names.add(found.group(1))
             names |= _assigned_names(statement.body)
             continue
-        parts = _split_top(statement.text, " = ")
+        parts = split_top(statement.text, " = ")
         if len(parts) < 2:
             continue
         # Bare names only -- a local, a counter, a temporary. A write to

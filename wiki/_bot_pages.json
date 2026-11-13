@@ -3324,6 +3324,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Caverns/sandbox2",
+  "revid": 107965,
+  "summary": "Draft for review: Monument of Bravery sword damage calculator",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/sandbox2/data.json",
+  "revid": 107964,
+  "summary": "Draft data for review",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Changelog",
   "revid": 105136,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
@@ -4764,6 +4776,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Divinity/sandbox",
+  "revid": 107966,
+  "summary": "Draft for review: minor link and Polytheism calculators",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Dungeon/doc",
   "revid": 103368,
   "summary": "What this module is, and where its help is",
@@ -4902,9 +4920,27 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:GameTable/sandbox2",
+  "revid": 107963,
+  "summary": "Draft for review: new table kinds and calculator options",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Gaming/doc",
   "revid": 103501,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox",
+  "revid": 107970,
+  "summary": "Draft for review: palette notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox2",
+  "revid": 108004,
+  "summary": "Draft for review: calculators as tables, colour cards",
   "how": "created by the bot"
  },
  {
@@ -6043,8 +6079,8 @@
  },
  {
   "title": "Module:Menagerie/sandbox",
-  "revid": 105403,
-  "summary": "Menagerie draft: the rank box from GameTable",
+  "revid": 107969,
+  "summary": "Draft for review: mission bits display",
   "how": "created by the bot"
  },
  {
@@ -6235,8 +6271,8 @@
  },
  {
   "title": "Module:Research/sandbox",
-  "revid": 106818,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107968,
+  "summary": "Draft for review: observation colours",
   "how": "created by the bot"
  },
  {
@@ -6369,6 +6405,18 @@
   "title": "Module:Summoning/sandbox",
   "revid": 106824,
   "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SuperTalents",
+  "revid": 107916,
+  "summary": "Module for the Super Talents data page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SuperTalents/data.json",
+  "revid": 107893,
+  "summary": "Generated from 1.25",
   "how": "created by the bot"
  },
  {
@@ -6553,8 +6601,8 @@
  },
  {
   "title": "Module:WindWalker/sandbox",
-  "revid": 106831,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107967,
+  "summary": "Draft for review: Tempest weapons and rings table",
   "how": "created by the bot"
  },
  {
@@ -6630,6 +6678,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Super Talents",
+  "revid": 107952,
+  "summary": "New page: how super talents work, with the generated tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "Tasks/Blunder Hills/Pack Mule Guide",
   "revid": 104514,
   "summary": "Pack Mule Crafter Guide",
@@ -6693,6 +6747,12 @@
   "title": "Template:GameTable/sandbox/styles.css",
   "revid": 103913,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:GameTable/sandbox2/styles.css",
+  "revid": 107994,
+  "summary": "Draft for review: an at-level box in a card's cell stays in its cell",
   "how": "created by the bot"
  },
  {
@@ -7173,6 +7233,60 @@
   "title": "User:BigCoight/sandbox/Calculators",
   "revid": 103264,
   "summary": "Sandbox: how the calculators and per-level values work, with examples",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Caverns",
+  "revid": 107987,
+  "summary": "Sandbox draft: Calculators and tables/Caverns",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Changes",
+  "revid": 107993,
+  "summary": "Sandbox draft: Calculators and tables/Changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Divinity",
+  "revid": 107988,
+  "summary": "Sandbox draft: Calculators and tables/Divinity",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Divinity Gain",
+  "revid": 108033,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Gaming",
+  "revid": 107992,
+  "summary": "Sandbox draft: Calculators and tables/Gaming",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Menagerie",
+  "revid": 107991,
+  "summary": "Sandbox draft: Calculators and tables/Menagerie",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Research",
+  "revid": 107990,
+  "summary": "Sandbox draft: Calculators and tables/Research",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Skilling Bonus Notes",
+  "revid": 108032,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/WindWalker",
+  "revid": 107989,
+  "summary": "Sandbox draft: Calculators and tables/WindWalker",
   "how": "created by the bot"
  },
  {
@@ -8361,6 +8475,12 @@
   "title": "User:BigCoight/sandbox/Subject Modules/Changes",
   "revid": 103261,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Super Talents",
+  "revid": 107917,
+  "summary": "Sandbox draft: Super Talents",
   "how": "created by the bot"
  },
  {

@@ -11,3 +11,59 @@ name = "King Rat crowns found"
 verdict = "proposed"
 source = "write"
 evidence = "its length is read by `GamingStatType.RatBitMulti`, the Bits multiplier of King Rat of Olde's crowns."
+
+[[entry]]
+container = "Research"
+index = 16
+name = "Jelly cell levels"
+verdict = "proposed"
+source = "write"
+evidence = "`CellExpREQ` is `20 * 1.3^save.Research[16][t]` and `CellLV_tot` sums `[16][0..8]`; `MainAtkDMG` scales each of the nine cells by `1 + [16][t] * (1 + UpgradeQTY(17)) / 100`: one level per cell, indexed by cell."
+
+[[entry]]
+container = "Research"
+index = 17
+name = "Jelly upgrade levels"
+verdict = "proposed"
+source = "write"
+evidence = "`UpgradeQTY` is `JellyUPG[t][3] * save.Research[17][t]`; `CanWeBuyUpg` compares `[17][e]` with the cap `JellyUPG[e][1]`, and `UpgCost` raises `JellyUPG[e][2]` to it: the level bought of upgrade `e`."
+
+[[entry]]
+container = "Research"
+index = 18
+name = "Jelly slot purchases made"
+verdict = "proposed"
+source = "write"
+evidence = "`SlotUnlocked` tests `s in save.Research[18]` over the rows of `CustomLists.Research[50]`, and `SlotPurchasesLeft` subtracts `len(save.Research[18])` from the purchases allowed: a list of the slot-group rows bought."
+
+[[entry]]
+container = "Research"
+path = [7, 9]
+name = "Jelly RoG bonus tiers unlocked"
+verdict = "proposed"
+source = "write"
+evidence = "`RoG_BonusQTY` returns `CustomLists.Research[47][t]` only if `save.Research[7][9] > t`, and `SlotUnlocked` adds extra slots at `> 0` and `> 1`: a count of tiers reached."
+
+[[entry]]
+container = "Research"
+path = [7, 11]
+name = "Jelly upgrade currency held"
+verdict = "proposed"
+source = "write"
+evidence = "`CanWeBuyUpg` requires `save.Research[7][11] >= UpgCost(t)`: the balance an upgrade is paid from."
+
+[[entry]]
+container = "Research"
+path = [7, 13]
+name = "Jelly fever active"
+verdict = "proposed"
+source = "write"
+evidence = "`FeverBonus(t)` pays only `if save.Research[7][13] == t` (and fever unlocked): the index of the fever in effect."
+
+[[entry]]
+container = "Research"
+path = [7, 14]
+name = "Jelly bloodcell daily base"
+verdict = "proposed"
+source = "write"
+evidence = "`BloodcellDaily` is `save.Research[7][14] * UpgradeQTY(38) / 100`: the amount the daily gain is a percentage of."

@@ -30,8 +30,12 @@ TOKEN = re.compile(
 PUNCTUATION = frozenset("()[],")
 
 
-def _tokens(body: str) -> list[str]:
+def tokenize(body: str) -> list[str]:
+    """A body's tokens, in the order it was written."""
     return TOKEN.findall(body)
+
+
+_tokens = tokenize
 
 
 #: Where a `-` signs the number after it rather than subtracting from what came
@@ -41,7 +45,7 @@ def _tokens(body: str) -> list[str]:
 SIGNS_A_NUMBER = frozenset("([,+-*/%<>=") | {""}
 
 
-def _render(parts: list[str]) -> str:
+def spaced_tokens(parts: list[str]) -> str:
     """Put tokens back together the way they were written."""
     out = ""
     signing = False
@@ -59,6 +63,9 @@ def _render(parts: list[str]) -> str:
     return out
 
 
+_render = spaced_tokens
+
+
 def balanced(text: str) -> bool:
     """Whether every bracket in a fragment closes, and none closes too early.
 
@@ -72,7 +79,7 @@ def balanced(text: str) -> bool:
     Earlier this module closed such brackets by appending the missing closers.
     That made a broken slice *look* like a term, which is the failure the check
     exists to stop; the closers that are genuinely there are taken by
-    :func:`_span` instead, and the ones that are not are now a finding.
+    :func:`span_text` instead, and the ones that are not are now a finding.
     """
     depth = 0
     for char in text:
@@ -85,7 +92,7 @@ def balanced(text: str) -> bool:
     return depth == 0
 
 
-def _meaningful(parts: list[str]) -> list[tuple[str, int]]:
+def meaningful(parts: list[str]) -> list[tuple[str, int]]:
     """The tokens that carry meaning, with where each sat in the original."""
     return [
         (part, index) for index, part in enumerate(parts) if part not in PUNCTUATION
@@ -96,7 +103,7 @@ def _depth(parts: list[str]) -> int:
     return sum(1 for p in parts if p in "([") - sum(1 for p in parts if p in ")]")
 
 
-def _span(
+def span_text(
     parts: list[str], kept: list[tuple[str, int]], start: int, end: int
 ) -> str:
     """The original text behind a run of meaningful tokens.
@@ -124,5 +131,5 @@ class TokenCursor:
     """A cursor over a list of tokens: the tokens, and the position it has read to."""
 
     def __init__(self, tokens: list[str]) -> None:
-        self.tokens = tokens
-        self.at = 0
+        self.tokens: list[str] = tokens
+        self.at: int = 0

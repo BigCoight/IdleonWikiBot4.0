@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import ClassVar
+from typing import ClassVar, Self
+
+from pydantic import model_validator
 
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.common.scaling import Scaling
@@ -44,6 +46,10 @@ class TalentDetail(BonusCurved):
     name: str
     description: DisplayText = ""
     bonus: DisplayText = ""
+    #: Whether the game gives the talent a description: a number it has not filled holds its blank
+    #: (``_``) there, as in ``TalentIconNames``, or a placeholder name with no description. Set from
+    #: ``description`` as the row is made.
+    real: bool = False
 
     #: How the description's *(Table 1)* grows.
     first: Scaling | None = None
@@ -64,6 +70,12 @@ class TalentDetail(BonusCurved):
         # Keyed by the talent's number, and the game gives it a name. 680 rows
         # were headed `225` over a row reading `Castle Convene`.
         title = "name"
+
+    @model_validator(mode="after")
+    def _real_where_described(self) -> Self:
+        """A talent is real where the game gives it a description; its blank reads as none."""
+        self.real = bool(self.description)
+        return self
 
     def render(self) -> str:
         return self.name

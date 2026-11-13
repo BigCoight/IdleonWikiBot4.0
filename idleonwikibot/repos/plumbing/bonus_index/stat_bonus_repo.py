@@ -58,7 +58,7 @@ COMPUTED_LISTS = {"CalcTalentMAP": TALENT_COMPUTED_LISTS}
 
 
 @dataclass(frozen=True, slots=True)
-class _Direct:
+class OwnReads:
     """What one rule's own formula reads, before other rules are followed."""
 
     grants: list[StatBonusGrant]
@@ -92,8 +92,10 @@ class StatBonusRepo(Repository[StatBonus]):
     max level, and those bonuses add no points.
     """
     place = Place("Bonus Index")
-    #: It reaches other repositories through the loader.
-    source = "derived"
+    source = "derived"  # It reaches other repositories through the loader.
+    #: The formulas read, and each rule's own reads by rule: every rule of the formulas once built.
+    formulas: Formulas
+    own_reads: dict[str, OwnReads]
 
     def build(self) -> None:
         record = self.fact(STAT_FORMULAS)
@@ -105,7 +107,7 @@ class StatBonusRepo(Repository[StatBonus]):
         if screens is not None:
             merged["blocks"].update(screens.model_dump()["blocks"])
             merged["refused"].update(screens.refused)
-        formulas = Formulas.from_record(merged)
+        self.formulas = formulas = Formulas.from_record(merged)
         sources, working = bonus_terms()
         totals = equipment_totals()
         resolver = Resolver(self._repositories({one.repository for one in sources}
@@ -115,7 +117,7 @@ class StatBonusRepo(Repository[StatBonus]):
         for rule, reason in sorted(formulas.refused.items()):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
         names = stat_names()
-        direct: dict[str, _Direct] = {}
+        direct = self.own_reads = {}
         self._lengths: dict[str, dict[str, int]] = {}
         for table, fact in COMPUTED_LISTS.items():
             lists = self.fact(fact)
@@ -123,7 +125,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 self.version.problem(f"{fact.name} was not read: reads of {table} past a list's end are kept")
             self._lengths[table] = dict(lists.lengths) if lists is not None else {}
 
-        def own(rule: str) -> _Direct:
+        def own(rule: str) -> OwnReads:
             if rule not in direct:
                 direct[rule] = self._direct(rule, formulas, resolver, totals)
             return direct[rule]
@@ -181,7 +183,7 @@ class StatBonusRepo(Repository[StatBonus]):
 
     @staticmethod
     def _expanded(
-        rule: str, own: Callable[[str], _Direct], names: Mapping[str, str]
+        rule: str, own: Callable[[str], OwnReads], names: Mapping[str, str]
     ) -> tuple[list[StatBonusGrant], list[str], list[StatBonusTerm], dict[str, list[str]],
                dict[str, list[str]]]:
         """The stat's grants with those of every unnamed rule it reads.
@@ -266,7 +268,7 @@ class StatBonusRepo(Repository[StatBonus]):
         return names
 
     def _direct(self, rule: str, formulas: Formulas, resolver: Resolver,
-                totals: tuple[Total, ...] = ()) -> _Direct:
+                totals: tuple[Total, ...] = ()) -> OwnReads:
         """The rule's own grants, the rules it reads, and its unresolved terms.
 
         A term read in two places is a grant in each (:mod:`core.bonuses.places`).
@@ -296,7 +298,7 @@ class StatBonusRepo(Repository[StatBonus]):
                             includes.append((target, term in percent, where, against, argument))
                 if source is None:
                     continue
-            if term.name in GUARD_CALLS or resolver.is_working(term):
+            if term.name in GUARD_CALLS or resolver.is_working(term, rule):
                 continue
             if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
                 for into in sorted({one.into for one in stacking.get(str(term), set()) if one.kind == "stored"}):
@@ -324,7 +326,7 @@ class StatBonusRepo(Repository[StatBonus]):
         for total in totals:
             if total.rule == rule:
                 grants.extend(self._carriers(total, resolver, formulas, rule))
-        return _Direct(grants, includes, unresolved, found, stored)
+        return OwnReads(grants, includes, unresolved, found, stored)
 
     def _past_end(self, term: Term, row: Row) -> bool:
         """Whether ``term`` reads ``row``'s computed list at an index past the list's end

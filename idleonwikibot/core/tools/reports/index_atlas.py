@@ -31,6 +31,10 @@ from idleonwikibot.core.extract.source import load_bundle
 from idleonwikibot.core.logic.dispatch import branches_of
 from idleonwikibot.core.save.evidence import Corpus, load_corpus
 from idleonwikibot.core.store import generated_files
+from idleonwikibot.core.tools.reports.index_atlas_groups import (
+    ragged_sections,
+    selected_sections,
+)
 from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.repos._core.declared_sections import value_of
 from idleonwikibot.repos._core.overrides import CONFIRMED, path_of, shared_index_names
@@ -90,7 +94,12 @@ class Entry:
 
 
 def build(source: bytes, sections: set[str]) -> dict[tuple[str, int], Entry]:
-    """Every reference to a section index anywhere in the bundle."""
+    """Every reference to a section index anywhere in the bundle.
+
+    In a section the game selects a group from at run time, a rule that reads
+    an entry is reading a member of the group, so it is not that entry's name.
+    """
+    grouped = selected_sections(source, sections)
     tree = parse(source)
     definitions = find_definitions(tree)
 
@@ -125,7 +134,8 @@ def build(source: bytes, sections: set[str]) -> dict[tuple[str, int], Entry]:
 
         for start, end, rule in branch_spans:
             if start <= offset < end:
-                entry.rules.add(rule)
+                if section not in grouped:
+                    entry.rules.add(rule)
                 break
         for start, end, definition in spans:
             if start <= offset < end:
@@ -210,22 +220,6 @@ def used_indexes(fork: Path, ragged: set[str]) -> dict[str, set[int]]:
                 if resolved is not None:
                     wanted[name].add(resolved)
     return wanted
-
-
-def ragged_sections(version: str, sections: set[str]) -> set[str]:
-    """Sections whose entries are tables of differing shape.
-
-    Only these have meaningful indexes: a uniform section is subscripted by row,
-    and a row is not an entry.
-    """
-    ragged = set()
-    for name in sections:
-        rows = json.loads(generated_files.read_bytes(paths.SECTIONS_ROOT / version / f"{name}.json"))
-        if not (isinstance(rows, list) and rows):
-            continue
-        if all(isinstance(r, list) for r in rows) and len({len(r) for r in rows}) > 1:
-            ragged.add(name)
-    return ragged
 
 
 #: One entry as the files hold it: name, evidence, note, verdict, and `first` -- what the

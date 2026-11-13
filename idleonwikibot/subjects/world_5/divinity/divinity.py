@@ -38,7 +38,7 @@ from idleonwikibot.core.wiki.cost_formula import at, check, folded, geometric
 from idleonwikibot.core.wiki.effect_notes import mismatch_note
 from idleonwikibot.core.wiki.max_levels import OWNED, max_level
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, needs
+from idleonwikibot.core.wiki.subject import FactMissing, Subject, Table, Values, needs
 from idleonwikibot.facts.world_5.divinity.divinity_blessing_rule import (
     DIVINITY_BLESSING_RULE,
 )
@@ -58,7 +58,11 @@ from idleonwikibot.repos.world_5.divinity.god_rank_term_repo import (
     flow_term,
     stat_of,
 )
+from idleonwikibot.repos.world_5.divinity.minor_link_repo import MinorLinkRepo
+from idleonwikibot.repos.world_5.divinity.polytheism_repo import PolytheismRepo
 from idleonwikibot.subjects._core.bonus_entries import grant_entries
+from idleonwikibot.subjects.world_5.divinity.minor_link import MinorLinkCalculator
+from idleonwikibot.subjects.world_5.divinity.polytheism import PolytheismCalculator
 
 #: The rule that raises every blessing's max level past its base.
 BLESSING_MAX = "Divinity.BlessingMaxLV"
@@ -163,6 +167,8 @@ class Divinity(Subject):
 
     max_levels = Table("_no_rows", key="key", notes=False, values="max_level_values")
     godRanks = Table("_god_rank_rows", key="order", notes=False)  # noqa: N815 - the module's name for the table
+    minorLink = Values(MinorLinkRepo, row=MinorLinkCalculator)  # noqa: N815 - the module's name for the table
+    polytheism = Values(PolytheismRepo, row=PolytheismCalculator)
 
     def gods(self) -> list[DivinityGod]:
         """Every god, in the game's order."""
