@@ -959,16 +959,11 @@ function p.collectibles(frame)
             { id = 'name', head = heads[1] }, { id = 'bonus', head = heads[2] }, { id = 'page', head = heads[3] } } })
 end
 
--- The Bravery sword's damage: a box for each term the player holds and the damage worked out from
--- them, each formula the bot's from the game's rule (the data page's braverySword), then each in words.
+-- The Bravery sword's damage: a box for each term the player holds, and a table of the damage worked
+-- out from them, each formula the bot's from the game's rule (the data page's braverySword) and in words.
 function p.braverySword(frame)
     local one = T.values('Caverns', 'values').braverySword[1]
-    local words = {}
-    for _, out in ipairs(one.outputs) do
-        words[#words + 1] = "* '''" .. out.label .. "''' = " .. out.words
-    end
-    return T.calculator({ name = 'bravery', inputs = one.inputs, outputs = one.outputs }) .. '\n' ..
-        table.concat(words, '\n')
+    return T.calculator({ name = 'bravery', inputs = one.inputs, outputs = one.outputs, frame = frame })
 end
 
 -- The Gambit's bonuses, each with what it gives at the Total Gambit Points typed above the

@@ -4932,6 +4932,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Gaming/sandbox2",
+  "revid": 108004,
+  "summary": "Draft for review: calculators as tables, colour cards",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Gemshop/sandbox",
   "revid": 106801,
   "summary": "Draft for comparison (sandbox)",
@@ -6690,6 +6696,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Template:GameTable/sandbox2/styles.css",
+  "revid": 107994,
+  "summary": "Draft for review: an at-level box in a card's cell stays in its cell",
+  "how": "created by the bot"
+ },
+ {
   "title": "Template:History",
   "revid": 105725,
   "summary": "History: the section at the foot of an entity's or a system's page",
@@ -7167,6 +7179,48 @@
   "title": "User:BigCoight/sandbox/Calculators",
   "revid": 103264,
   "summary": "Sandbox: how the calculators and per-level values work, with examples",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Caverns",
+  "revid": 107987,
+  "summary": "Sandbox draft: Calculators and tables/Caverns",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Changes",
+  "revid": 107993,
+  "summary": "Sandbox draft: Calculators and tables/Changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Divinity",
+  "revid": 107988,
+  "summary": "Sandbox draft: Calculators and tables/Divinity",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Gaming",
+  "revid": 107992,
+  "summary": "Sandbox draft: Calculators and tables/Gaming",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Menagerie",
+  "revid": 107991,
+  "summary": "Sandbox draft: Calculators and tables/Menagerie",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Research",
+  "revid": 107990,
+  "summary": "Sandbox draft: Calculators and tables/Research",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/WindWalker",
+  "revid": 107989,
+  "summary": "Sandbox draft: Calculators and tables/WindWalker",
   "how": "created by the bot"
  },
  {

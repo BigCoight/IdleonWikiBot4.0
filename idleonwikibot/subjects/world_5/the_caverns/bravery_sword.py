@@ -20,7 +20,7 @@ MOST, STUDY = "braveryMax", "bolaiaStudy"
 
 class BraverySwordCalculator(Shown[BraverySword]):
     """The sword's damage as ``T.calculator`` draws it: a box for each term the player holds, and the
-    most damage, the study's bonus and the least damage, each with its formula and in words."""
+    most and the least damage and the study's bonus the least reads, each with its formula and in words."""
 
     inputs: list[CalculatorInput]
     outputs: list[CalculatorOutput]
@@ -45,9 +45,9 @@ class BraverySwordCalculator(Shown[BraverySword]):
         outputs = [
             CalculatorOutput(id=MOST, label=labels[MOST], formula=written_formula(one.most, source),
                              words=rule_in_words(one.most, source, labels, labels[HOURS])),
-            CalculatorOutput(id=STUDY, label=labels[STUDY], formula=worded(study, {LEVEL: STUDY_LEVEL}),
-                             words=notation(study, counter=labels[STUDY_LEVEL])),
             CalculatorOutput(id="braveryMin", label="Min DMG", formula=written_formula(one.least, source),
                              words=rule_in_words(one.least, source, labels, labels[HOURS])),
+            CalculatorOutput(id=STUDY, label=labels[STUDY], formula=worded(study, {LEVEL: STUDY_LEVEL}),
+                             words=notation(study, counter=labels[STUDY_LEVEL])),
         ]
         return cls(inputs=inputs, outputs=outputs)

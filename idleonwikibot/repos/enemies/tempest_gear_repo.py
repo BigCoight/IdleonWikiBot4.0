@@ -7,7 +7,12 @@ from collections.abc import Callable, Iterable
 
 from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.facts.enemies.tempest_gear_rolls import TEMPEST_GEAR_ROLLS
-from idleonwikibot.models.enemies.tempest_gear import Roll, StatRange, TempestGear
+from idleonwikibot.models.enemies.tempest_gear import (
+    Roll,
+    StatRange,
+    TempestGear,
+    TempestMap,
+)
 from idleonwikibot.models.items.item_kinds import of_kind
 from idleonwikibot.models.items.stat_item import StatItem
 from idleonwikibot.models.items.stone_item import StoneItem
@@ -62,24 +67,27 @@ class TempestGearRepo(Repository[TempestGear]):
                 for item in of_kind([self.equipment.get(f"{GEAR[kind]}{tier}")], StatItem):
                     self._add(kind, item, maps, kind_rolls, stones)
 
-    def _maps(self, drops: Callable[[float], int | None]) -> dict[int, StatRange]:
-        """Each tier's least and most map number, over the fighting monsters that drop it."""
-        found: dict[int, list[float]] = {}
+    def _maps(self, drops: Callable[[float], int | None]) -> dict[int, list[TempestMap]]:
+        """Each tier's maps, in map order, over the fighting monsters that drop it."""
+        found: dict[int, dict[float, TempestMap]] = {}
         for enemy in self.enemies.as_list:
             details, table, place = enemy.details, enemy.drops, enemy.map_data
             if details is None or table is None or place is None or not table.drops or details.afk_type != FIGHTING:
                 continue
             if table.drops[0].item == COINS and (tier := drops(float(table.drops[0].quantity))) is not None:
-                found.setdefault(tier, []).append(float(place.map.id))
-        return {tier: StatRange(least=min(at), most=max(at)) for tier, at in found.items()}
+                number = float(place.map.id)
+                found.setdefault(tier, {})[number] = TempestMap(number=number, name=place.map.name, world=place.world)
+        return {tier: [at[number] for number in sorted(at)] for tier, at in found.items()}
 
-    def _add(self, kind: str, item: StatItem, maps: StatRange, made: list[Roll], stones: Iterable[StoneItem]) -> None:
+    def _add(self, kind: str, item: StatItem, on_maps: list[TempestMap], made: list[Roll],
+             stones: Iterable[StoneItem]) -> None:
         rolls = {one.stat: one for one in made}
         fitting = [one for one in stones if str(item.display_name).startswith(_onto(one))]
         if not fitting:
             self.version.problem(f"TempestGearRepo: no upgrade stone goes onto {item.internal_name}")
             return
         stone = max(fitting, key=adds)
+        maps = StatRange(least=on_maps[0].number, most=on_maps[-1].number)
         slots = int(item.upgrade_slots_left)
         power = rolled(rolls.get(WEAPON_POWER), float(item.weapon_power), maps)
         misc = rolled(rolls.get(MISC_ROLL), float(item.misc_1_value), maps)
@@ -95,6 +103,7 @@ class TempestGearRepo(Repository[TempestGear]):
             power_roll=rolls.get(WEAPON_POWER), misc_roll=rolls.get(MISC_ROLL),
             base_power=float(item.weapon_power), base_misc=float(item.misc_1_value), stone_name=stone.display_name,
             stone_power=stone.effects.get(WEAPON_POWER, 0.0), stone_misc=stone.effects.get(MISC_STONE, 0.0),
+            on_maps=on_maps,
         ))
 
 

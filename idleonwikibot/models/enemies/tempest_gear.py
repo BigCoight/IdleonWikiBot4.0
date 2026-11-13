@@ -27,6 +27,14 @@ class StatRange(Model):
     most: float
 
 
+class TempestMap(Model):
+    """A map a Tempest drop falls on: its number, the name a player sees and its world."""
+
+    number: float
+    name: DisplayText
+    world: str
+
+
 class TempestGear(Model):
     """One Tempest weapon or ring (`item`, `name`, `misc`, the game's words for its first misc bonus),
     the maps its monsters stand on (`maps`, least and most map number), each stat's range as it drops
@@ -55,3 +63,5 @@ class TempestGear(Model):
     #: What one `stone` adds to each.
     stone_power: float = 0
     stone_misc: float = 0
+    #: Each map the item drops on, in map order.
+    on_maps: list[TempestMap] = []

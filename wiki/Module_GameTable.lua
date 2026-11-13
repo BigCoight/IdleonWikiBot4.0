@@ -347,6 +347,8 @@ local function plain(cell)
     local s = tostring(cell or '')
     s = s:gsub('&mdash;', '—')
     s = s:gsub('%[%[File:[^%]]*%]%]', ''):gsub('%[%[[^|%]]*|([^%]]*)%]%]', '%1'):gsub('%[%[([^%]]*)%]%]', '%1')
+    -- A colour swatch shows with no text of its own.
+    s = s:gsub('<span class="gt%-swatch"', 'X%0')
     s = s:gsub('<[^>]*>', ''):gsub('{{[^}]*}}', 'X'):gsub('&[%w#]+;', ' ')
     return mw.text.trim(s)
 end
@@ -1205,7 +1207,15 @@ end
 ---   name      the field's name, as the formulas read it ('promotion')
 ---   label     shown before the box
 ---   min, max  its limits (default 0, none)
+---   mapping   in place of a number box, a select: the gadget's mapping as JSON, each group
+---             (a world) of option names, each worth its number
 function p.pageInput(spec)
+    if spec.mapping then
+        return "<div class=\"gt-page-input\" style=\"margin:0.5em 0\"><span class=\"gt-level\">'''" .. spec.label ..
+            "''' <span class=\"gtc-field\" id=\"gtc-field-" .. spec.name .. '" data-calculator-type="select"' ..
+            ' data-calculator-mapping="' .. mw.text.encode(spec.mapping) .. '"></span></span></div>' ..
+            '[[Category:Pages using gadget GameCalculator]]'
+    end
     if spec.checked then
         -- A box the reader ticks: the formula reads `checked` while it is ticked, 0 while not.
         return "<div class=\"gt-page-input\" style=\"margin:0.5em 0\"><span class=\"gt-level\">" ..
@@ -1757,19 +1767,31 @@ end
 
 --- A calculator of the page's own inputs: a box for each input ({ name, label, min, max }, or
 --- { name, label, checked } for a tick box worth `checked` while ticked), then each output
---- ({ label, formula, format, after, id }) worked out from them. `name` keeps its outputs' ids apart
---- from another calculator's on the page; an output's own `id` names it for a later output's formula.
+--- ({ label, formula, format, after, id, words }) worked out from them. `name` keeps its outputs' ids
+--- apart from another calculator's on the page; an output's own `id` names it for another output's
+--- formula, in any order. With `frame`, the outputs are a table under the boxes: each output, its
+--- value and, where the outputs carry `words`, its formula in words.
 function p.calculator(spec)
     local parts = { '<div class="gtc-container" style="margin:0.5em 0">' }
     for _, one in ipairs(spec.inputs) do
         parts[#parts + 1] = p.pageInput({ name = one.name, label = one.label, min = one.min, max = one.max,
             checked = one.checked })
     end
+    local rows, worded = {}, false
     for at, one in ipairs(spec.outputs) do
-        parts[#parts + 1] = '<div><span class="gt-level"><b>' .. one.label .. ':</b> ' ..
-            p.formulaField({ id = one.id or ((spec.name or 'calc') .. '_' .. at), formula = one.formula,
-                format = one.format }) ..
-            (one.after or '') .. '</span></div>'
+        local field = p.formulaField({ id = one.id or ((spec.name or 'calc') .. '_' .. at), formula = one.formula,
+            format = one.format }) .. (one.after or '')
+        if one.words then worded = true end
+        rows[#rows + 1] = { key = one.label, cells = { label = one.label, value = field, words = one.words or '' } }
+        if not spec.frame then
+            parts[#parts + 1] = '<div><span class="gt-level"><b>' .. one.label .. ':</b> ' .. field .. '</span></div>'
+        end
+    end
+    if spec.frame then
+        local columns = { { id = 'label', head = 'Output' }, { id = 'value', head = 'Value' } }
+        if worded then columns[#columns + 1] = { id = 'words', head = 'Formula' } end
+        parts[#parts + 1] = '\n' .. p.draw(spec.frame, { name = (spec.name or 'calc') .. 'Outputs', rows = rows,
+            title = 'label', columns = columns }) .. '\n'
     end
     parts[#parts + 1] = '</div>'
     return table.concat(parts)
@@ -1883,6 +1905,14 @@ function KINDS.formula(value, part, row)
     local id = box .. '_' .. tostring(part.id or part.field) .. '_' .. tostring(current.key or ''):gsub('[^%w_]', '_')
     return '<span class="gtc-field" id="gtc-field-' .. id .. '" data-calculator-type="plain" data-calculator-formula="' ..
         attribute(formula) .. '" data-calculator-format="game">' .. KINDS.amount(value, part) .. '</span>'
+end
+
+--- A value the gadget works out from the page's inputs: the row's formula (the bot's, in the
+--- gadget's language), shown as a dash until the gadget runs.
+function KINDS.calc(value, part)
+    if type(value) ~= 'string' or value == '' then return nil end
+    local id = tostring(part.id or part.field) .. '_' .. tostring(current.key or ''):gsub('[^%w_]', '_')
+    return p.formulaField({ id = id, formula = value })
 end
 
 function KINDS.costs(_, part, row)

@@ -26,11 +26,11 @@ layout.observations = {
 layout.observationColours = {
     caption = 'Observation Colours',
     view = 'cards only',
+    title = 'level',
     columns = {
-        { kind = 'swatch', head = 'Fill', id = 'fill', field = 'hex', shape = 'fill', card = 'head' },
-        { kind = 'amount', head = 'Level', id = 'level', field = 'level', card = 'head' },
-        { kind = 'swatch', head = 'Colour', id = 'swatch', field = 'hex', card = 'fields' },
-        { kind = 'plain', head = 'Code', id = 'hex', field = 'hex', card = 'fields' },
+        { kind = 'amount', head = 'Level', id = 'level', field = 'level' },
+        { kind = 'swatch', head = 'Colour', id = 'colour', field = 'hex', card = 'fields',
+            ['then'] = { { kind = 'plain', field = 'hex', before = ' ' } } },
     },
 }
 
