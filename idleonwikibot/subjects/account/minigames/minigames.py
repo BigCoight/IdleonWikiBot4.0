@@ -81,8 +81,8 @@ class WindShown(d.Shown[minigames.DartsWind]):
 
     @classmethod
     def of(cls, one: minigames.DartsWind, source: Source, **given: object) -> WindShown:
-        from_off, from_way = off_straight(float(one.direction_low), STRAIGHT)
-        to_off, to_way = off_straight(float(one.direction_high), STRAIGHT)
+        from_off, from_way = off_straight(one.direction_low, STRAIGHT)
+        to_off, to_way = off_straight(one.direction_high, STRAIGHT)
         return super().of(one, source, from_off=from_off, from_way=from_way, to_off=to_off, to_way=to_way,
                           to_kind=straight_or_angle(to_off))
 
@@ -104,7 +104,7 @@ class IntroShown(d.Shown[minigames.DartsPlay]):
 
     @classmethod
     def of(cls, one: minigames.DartsPlay, source: Source, **given: object) -> IntroShown:
-        return super().of(one, source, intro=wind_intro(one.every, float(one.new_wind_chance)))
+        return super().of(one, source, intro=wind_intro(one.every, one.new_wind_chance))
 
 
 class Minigames(d.Subject):
