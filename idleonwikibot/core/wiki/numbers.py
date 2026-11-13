@@ -282,3 +282,8 @@ def exact(value: float) -> str:
 def colour_code(red: int, green: int, blue: int) -> str:
     """A colour as the page writes one: ``#959494`` for 149, 148, 148."""
     return "#" + "".join(format(one, "02x") for one in (red, green, blue))
+
+
+def and_beyond(value: object, beyond: bool) -> str:
+    """A number (:func:`figure`), written ``26+`` where what it holds holds past it too."""
+    return figure(value) + ("+" if beyond else "")

@@ -26,9 +26,10 @@ layout.observations = {
 layout.observationColours = {
     caption = 'Observation Colours',
     view = 'cards only',
+    across = 6,
     title = 'level',
     columns = {
-        { kind = 'amount', head = 'Level', id = 'level', field = 'level' },
+        { kind = 'plain', head = 'Level', id = 'level', field = 'shownLevel' },
         { kind = 'swatch', head = 'Colour', id = 'colour', field = 'hex', card = 'fields',
             ['then'] = { { kind = 'plain', field = 'hex', before = ' ' } } },
     },

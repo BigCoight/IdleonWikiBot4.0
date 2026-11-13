@@ -347,8 +347,8 @@ local function plain(cell)
     local s = tostring(cell or '')
     s = s:gsub('&mdash;', '—')
     s = s:gsub('%[%[File:[^%]]*%]%]', ''):gsub('%[%[[^|%]]*|([^%]]*)%]%]', '%1'):gsub('%[%[([^%]]*)%]%]', '%1')
-    -- A colour swatch shows with no text of its own.
-    s = s:gsub('<span class="gt%-swatch"', 'X%0')
+    -- A colour swatch and a gadget's field show with no text of their own.
+    s = s:gsub('<span class="gt%-swatch"', 'X%0'):gsub('<span class="gtc%-field"', 'X%0')
     s = s:gsub('<[^>]*>', ''):gsub('{{[^}]*}}', 'X'):gsub('&[%w#]+;', ' ')
     return mw.text.trim(s)
 end
@@ -726,6 +726,7 @@ local function drawTable(frame, spec, role, title, filled, cards)
     if cards then slots, chips = slotted(spec) end
     local out = { '{| class="' .. (spec.class or 'wikitable') .. ' gt-table' .. (cards and ' gt-ncards' or '') ..
         (slots and ' gt-slots' or '') .. (chips and ' gt-has-chips' or '') ..
+        ((cards and spec.across) and (' gt-across-' .. string.format('%d', spec.across)) or '') ..
         (spec.subjectClasses and (' ' .. spec.subjectClasses) or '') ..
         (anyLevel and ' gtc-container' or '') .. '"' ..
         (spec.style and (' style="' .. spec.style .. '"') or '') .. (spec.attrs and (' ' .. spec.attrs) or '') }

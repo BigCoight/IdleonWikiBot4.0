@@ -12,3 +12,5 @@ class ObservationColour(Model):
     red: int
     green: int
     blue: int
+    #: The colour every later level keeps: the last level that changes it.
+    settled: bool = False

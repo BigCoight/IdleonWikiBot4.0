@@ -36,7 +36,8 @@ class ObservationColourRepo(Repository[ObservationColour]):
         level = 0
         while True:
             red, green, blue = colour_at(rules, level)
-            self.add(str(level), ObservationColour(level=level, red=red, green=green, blue=blue))
-            if level >= rules.last and colour_at(rules, level + 1) == (red, green, blue):
+            settled = level >= rules.last and colour_at(rules, level + 1) == (red, green, blue)
+            self.add(str(level), ObservationColour(level=level, red=red, green=green, blue=blue, settled=settled))
+            if settled:
                 return
             level += 1
