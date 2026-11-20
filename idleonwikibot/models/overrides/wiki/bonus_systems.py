@@ -25,6 +25,7 @@ class BonusSystemsSystem(OverrideRow):
     page: str
     name: str | None = None
     curve: str | None = None
+    formula: str | None = None
     amount: str | None = None
     text: str | None = None
     tiers: str | None = None
@@ -47,6 +48,16 @@ class BonusSystemsSystem(OverrideRow):
     offset: int | None = None
 
 
+class BonusSystemsWording(OverrideRow):
+    """A row of ``[[wording]]``: the wiki's words for rows whose screen draws none."""
+
+    repository: str
+    where: str
+    text: str
+    counter: str = ""
+    at: float | None = None
+
+
 class BonusSystemsFile(OverrideFile):
     """``overrides/wiki/bonus_systems``."""
 
@@ -56,5 +67,6 @@ class BonusSystemsFile(OverrideFile):
     #: The bonus list page's own settings (`[list]`).
     bonus_list: BonusSystemsList = Field(alias="list")
     system: list[BonusSystemsSystem] = []
+    wording: list[BonusSystemsWording] = []
     #: Names for a repository's rows where the game names none, by place (`[names]`).
     names: dict[str, list[str]] = {}

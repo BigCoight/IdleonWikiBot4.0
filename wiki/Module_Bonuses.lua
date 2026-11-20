@@ -171,6 +171,9 @@ local function nameCell(name, bonus)
     return shown
 end
 
+-- Hover text of the wiki's words.
+local WIKI_WORDING = "Wiki's words, not the game's"
+
 local function textCell(bonus)
     if not bonus.text or bonus.text == '' then return '&mdash;' end
     local fill = {}
@@ -202,6 +205,10 @@ local function textCell(bonus)
     local text = T.withoutTotals(bonus.text)
     -- `[` is a golden food's amount, which T.text does not take as a mark.
     if bonus.amount then text = text:gsub('%[', function() return T.amount(bonus.amount) end) end
+    -- The wiki's own words (`wording`).
+    if bonus.wording == 'bot' then
+        return '<abbr class="gt-help" title="' .. WIKI_WORDING .. '">' .. "''" .. T.text(text, fill) .. "''</abbr>"
+    end
     return T.text(text, fill)
 end
 

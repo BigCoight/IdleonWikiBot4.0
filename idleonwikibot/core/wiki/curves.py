@@ -8,18 +8,20 @@ shape is added to both, and to the gadget, or to none.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from typing import Literal, Self, overload
 
 from pydantic import BaseModel, ConfigDict
 
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.wiki.cost_formula import folded
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 
 #: The shapes a per-level fill takes (:data:`CURVES` names the fields each needs).
 CurveKind = Literal["add", "addDecay", "decay", "decayMulti", "double", "ceil", "cheaper", "power",
-                    "intervalAdd", "addRising", "charm"]
+                    "intervalAdd", "addRising", "charm", "formula"]
 
 #: A number a published curve holds: whole where it is whole (``160``, not ``160.0``).
 Figure = int | float
@@ -105,6 +107,7 @@ CURVES: dict[CurveKind, tuple[str, ...]] = {
     "intervalAdd": ("x1", "x2"),
     "addRising": ("x1", "x2"),
     "charm": ("x1", "x2"),
+    "formula": (),
 }
 
 #: The game's ``addDECAY`` is ``per`` a level up to this level, and slows after it.
@@ -149,6 +152,8 @@ def curve(
     if kind not in CURVES:
         raise ValueError(f"no per-level curve {kind!r}; the shapes are {sorted(CURVES)}")
     missing = [name for name in CURVES[kind] if given[name] is None]
+    if kind == "formula" and not formula:
+        missing.append("formula")
     if missing:
         raise ValueError(f"a {kind!r} curve needs {', '.join(missing)}")
     return PerLevel(kind=kind, **{name: whole(value) for name, value in given.items() if value is not None},
@@ -179,6 +184,9 @@ def fitted_curve(found: LevelCurve | None) -> PerLevel | None:
     """
     if found is None or found.kind == "constant":
         return None
+    if found.kind == "formula":
+        # Written with the bonuses read at none folded away: ``5000 / (1 + 2 * L / 100)``.
+        return curve("formula", formula=folded(found.formula), round=found.round)
     return _fitted(found).model_copy(update={"round": found.round, "formula": found.formula})
 
 
@@ -236,6 +244,8 @@ def _expression(one: PerLevel, scale: float = 1, lead: float = 0) -> str:
     """
     n, kind = notation_figure, one.kind
     counter, term = _counters(one)
+    if kind == "formula":
+        return readable(one.formula, counter)
     if kind == "intervalAdd":
         start = lead + one.number("x1") * scale
         head = f"{n(start)} + " if start else ""
@@ -283,7 +293,9 @@ def curve_text(one: PerLevel, form: str = "value") -> str:
     - ``up``: ``{ceil(5 × level ÷ (1000 + level))}``, the value rounded up.
 
     A curve the game floors (``round`` ``down``) writes its value as
-    ``{floor(42.5 + 7.5 per level)}``.
+    ``{floor(42.5 + 7.5 per level)}``. A ``formula`` curve, a value no shape
+    here draws, writes its formula as a reader follows it (:func:`readable`):
+    ``{1 + level^0.5 ÷ 100}``, and ``{1 + (…) ÷ 100}`` as a multiplier.
 
     **A multiplier is written without its ``x``.** The game's own text carries
     it after the mark (``}x higher Fuel Capacity``, ``{x Worship Charge``), so
@@ -297,6 +309,8 @@ def curve_text(one: PerLevel, form: str = "value") -> str:
     """
     if form not in FORMS:
         raise ValueError(f"no fill form {form!r}; the forms are {FORMS}")
+    if one.kind == "formula" and form == "multi":
+        return "{1 + (" + _expression(one) + ") ÷ 100}"
     if one.kind == "intervalAdd" and form == "multi":
         return "{" + _expression(one, 0.01, lead=1) + "}"
     if one.kind == "decayMulti" or form == "multi":
@@ -307,6 +321,22 @@ def curve_text(one: PerLevel, form: str = "value") -> str:
     if one.round == "down":
         return "{floor(" + _expression(one) + ")}"
     return "{" + _expression(one) + "}"
+
+
+def _powered(found: re.Match[str]) -> str:
+    """``pow(a, b)`` as ``a^b``, each in brackets where it is a sum."""
+    return "^".join(f"({one})" if " " in one else one for one in found.expand(r"\1,\2").split(","))
+
+
+def readable(formula: str, counter: str = "level") -> str:
+    """A formula in the gadget's language as a reader follows it: ``pow(a, b)`` of two plain terms
+    is ``a^b`` (each in brackets where it is a sum), ``*``, ``/`` and ``-`` are ``×``, ``÷`` and ``−``,
+    ``jsround`` is ``round`` and ``L`` the counter.
+    ``Module:PerLevel`` writes a ``formula`` curve the same way."""
+    text = re.sub(r"pow\(([^(),]+), ([^(),]+)\)", _powered, formula)
+    text = text.replace(" * ", " × ").replace(" / ", " ÷ ").replace(" - ", " − ")
+    text = re.sub(r"\bjs(round)\b", r"\1", text)
+    return re.sub(r"(?<![A-Za-z0-9_])L(?![A-Za-z0-9_])", counter, text)
 
 
 def curve_formula(one: LevelCurve) -> str:

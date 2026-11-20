@@ -164,7 +164,9 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
         try:
             bonus_formula = level_formula(bonus, terms, inputs, arguments, others)
             cost_formula = level_formula(cost, terms, inputs, arguments, others) if cost else ""
-            curve = _exact(fit_level_curve(lambda level: value_at(bonus_formula, level)), bonus_formula)
+            # A value no shape draws is its formula, which the calculator works.
+            curve = (_exact(fit_level_curve(lambda level: value_at(bonus_formula, level)), bonus_formula)
+                     or LevelCurve(kind="formula", formula=bonus_formula))
         except RuleRefused as error:
             self.refused(f"{GAMING_SHOP_RULES.name} {shop} {index}", error)
             return

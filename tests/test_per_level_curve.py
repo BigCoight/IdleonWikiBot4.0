@@ -47,6 +47,11 @@ CASES = [
     (curve("add", per=7.5, base=42.5, round="down"), "value", "{floor(42.5 + 7.5 per level)}"),
     (curve("charm", x1=20, x2=1000), "value",
      "{min(20 + 1000 × level ÷ (50 + level), 1000) + 1000 × level ÷ (900 + level)}"),
+    (curve("formula", formula="max(1 + pow(L, 0.5) / 100, 1)", counter="high score"), "value",
+     "{max(1 + high score^0.5 ÷ 100, 1)}"),
+    (curve("formula", formula="max(1, pow(1.2, L - 1))"), "value", "{max(1, 1.2^(level − 1))}"),
+    (curve("formula", formula="13 * floor(L / 10)", counter="total waves"), "multi",
+     "{1 + (13 × floor(total waves ÷ 10)) ÷ 100}"),
 ]
 
 
@@ -87,3 +92,8 @@ def test_a_repeating_fraction_is_cut_and_an_exact_one_is_not() -> None:
 def test_a_curve_may_carry_a_formula_over_the_level() -> None:
     assert curve("add", per=5, formula="L * 50").formula == "L * 50"
     assert "formula" not in curve("add", per=5).published()
+
+
+def test_a_formula_curve_needs_its_formula() -> None:
+    with pytest.raises(ValueError, match="formula"):
+        curve("formula")

@@ -31,6 +31,8 @@
 #                                        #   text the term reads (a god's passive or
 #                                        #   blessing). A scaling or a number a level
 #                                        #   is still read, for the
+#   formula    = "bonusFormula"          # the row's rule as a calculator formula,
+#                                        #   its curve where `curve` gives none
 #   dollar     = "dollarCurve"           # the curve `$` stands for (a fill's)
 #   marks      = "markCurves"            # a curve for each mark of the text, each
 #                                        #   filled from its own (a Lamp wish's {}~)
@@ -54,7 +56,8 @@
 #   mark_where = "kind=gemstone"         # mark, brace and counter for these rows only
 #   strip      = "*{&"                   # marks in the text that are display marks
 #                                        #   and not fills (an achievement's reward)
-#   cut_from   = "AFK Time to next Lv"   # a phrase the screen fills from a save:
+#   cut_from   = "AFK Time to next Lv"   # a phrase the screen fills from a save
+#                                        #   (several split by "|", in any case):
 #                                        #   the text is cut from it to the end
 #   offset     = -1                      # added to the level the box reads, where the
 #                                        #   item shows a level one past its upgrades
@@ -121,6 +124,80 @@ CoralReefUpgradeRepo = ["Brain Coral", "Carnation Coral", "Anemone Coral", "Pill
 # places are pictured by ({n} the world's number), and the vial bottle and its
 # overlay a vial's item is drawn in (the game draws them per vial level; a list
 # shows level 1's).
+
+# The wiki's words for a row whose screen draws none, by repository and the
+# row's `field=value` (several, comma-separated). A row given these carries `wording = "bot"`, and
+# Module:Bonuses marks them as the wiki's. `counter` names what the row's curve
+# grows with; `at` fixes the row at that count, its curve's value there (a
+# switch, on at 1). A row with the game's own words keeps them; an entry that
+# matches no row on the newest build fails tests/test_wiki_bonuses.py.
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=nugget"
+text = "x{ Bits, by the size of the biggest gold nugget found"
+counter = "nugget size"
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=palette"
+text = "x{ Bits while the Palette screen is on"
+at = 1
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=logbook"
+text = "x{ Bits, by the species the Log Book shows discovered"
+counter = "species"
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=poing"
+text = "x{ Bits, by the POiNG high score"
+counter = "high score"
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=crowns"
+text = "x{ Bits, by the crowns King Rat of Olde has found"
+counter = "crowns"
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=log"
+text = "x{ Bits, by the Bog Log's highest round"
+counter = "round"
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=snail, index=2"
+text = "x{ Bits, by the Immortal Snail's level"
+counter = "snail level"
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=mutate"
+text = "{ chance (1 is certain) for a sprout to evolve each growth cycle"
+
+[[wording]]
+repository = "MsaBonusFacts"
+where = "index=0"
+text = "+{% Damage"
+
+[[wording]]
+repository = "MsaBonusFacts"
+where = "index=6"
+text = "+{% Farming EXP"
+
+[[wording]]
+repository = "MsaBonusFacts"
+where = "index=7"
+text = "+{% Jade Coin gain"
+
+[[wording]]
+repository = "MsaBonusFacts"
+where = "index=8"
+text = "+{% All Essence gain"
 
 [list]
 targets = { boss = "bosses", worship = "worship mobs", "bug nest" = "bug nests" }
@@ -246,6 +323,8 @@ page = "Gaming"
 # The wiki's names for the screen's pages; which page a bit is on is the game's layout.
 pages = ["Superbits", "Duperbits", "Zuperbits"]
 pages_from = "GamingSuperbitPlaceRepo"
+# The screen fills the count after "(" and the running total from a save.
+cut_from = "(}) | Total Bonus"
 
 [[system]]
 repository = "PostOfficeBox"
@@ -482,16 +561,20 @@ curve = "bonusCurve"
 [[system]]
 repository = "GamingUpgradeRepo"
 page = "Gaming"
+curve = "bonusCurve"
 
 [[system]]
 repository = "GamingShopUpgradeRepo"
 page = "Gaming"
 curve = "bonusCurve"
+formula = "bonusFormula"
 
 [[system]]
 repository = "MsaBonusFacts"
 page = "Gaming"
 name = "MSA Bonus"
+curve = "bonusCurve"
+counter = "total waves"
 
 [[system]]
 repository = "DivinityGodRepo"

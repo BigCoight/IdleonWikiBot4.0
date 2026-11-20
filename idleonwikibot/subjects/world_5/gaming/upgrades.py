@@ -5,16 +5,8 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.core.wiki.cost_formula import check
-from idleonwikibot.core.wiki.curves import curve_text, fitted_curve
+from idleonwikibot.core.wiki.curves import curve_text, fitted_curve, readable
 from idleonwikibot.models.world_5.gaming.gaming_shop_upgrade import GamingShopUpgrade
-
-
-def readable(formula: str) -> str:
-    """A formula in the gadget's language as a reader follows it."""
-    text = re.sub(r"pow\(([^(),]+), ([^(),]+)\)",
-                  lambda found: (f"({found[1]})" if " " in found[1] else found[1]) + f"^{found[2]}", formula)
-    text = text.replace(" * ", " × ").replace(" / ", " ÷ ").replace("jsround(", "round(")
-    return re.sub(r"(?<![A-Za-z0-9_])L(?![A-Za-z0-9_])", "level", text)
 
 
 def upgrade_text(one: GamingShopUpgrade) -> str:
