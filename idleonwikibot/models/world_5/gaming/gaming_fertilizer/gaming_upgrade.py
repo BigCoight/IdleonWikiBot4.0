@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class GamingUpgrade(Model):
-    """One GamingUpgrade row."""
+class GamingUpgrade(BonusCurved, Model):
+    """One GamingUpgrade row; its effect by level is ``bonus_curve``, set by the repository."""
 
     name: DisplayText = column(0)
     #: Unread: nothing in the game reads column 1, which is `1` in all three rows.

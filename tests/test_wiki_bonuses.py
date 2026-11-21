@@ -4,12 +4,21 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Callable
+import tomllib
+from collections import Counter
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from idleonwikibot.core.extract.game_values import JsonLike, is_entry
+from idleonwikibot.core.wiki.bonus_wording import (
+    unwritten,
+    unwritten_by_system,
+    worded,
+    wordings,
+)
 from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
 from idleonwikibot.core.wiki.row_patterns import cased as _cased
 from idleonwikibot.core.wiki.row_patterns import filled as _filled
@@ -91,6 +100,43 @@ def page(cut: Callable[..., Version]) -> dict[str, Any]:
             patch.setattr(PictureIndex, "for_version", classmethod(lambda cls, version: cls({})))
             loaded = _payload(Source.for_version(version), version.version)
     return loaded
+
+
+def _rows_of(page: Mapping[str, object]) -> list[Mapping[str, JsonLike]]:
+    """The page's bonus rows, typed."""
+    held = page.get("bonuses")
+    return [one for one in held.values() if is_entry(one)] if is_entry(held) else []
+
+
+#: The rows not yet written, per system and kind (`bonus_text_cases.toml`); each count only falls.
+UNWRITTEN: dict[str, dict[str, int]] = tomllib.loads((Path(__file__).parent / "bonus_text_cases.toml").read_text(encoding="utf-8"))
+
+
+def test_a_row_with_no_text_or_an_unfilled_mark_is_listed(newest: Callable[[], Version]) -> None:
+    version = newest()
+    try:
+        rows = _rows_of(_payload(Source.for_version(version), version.version))
+    except MissingIndex:
+        pytest.skip("the newest build has no picture index (`wiki-pictures`)")
+    found = unwritten_by_system(rows)
+    over = [f"{system}: {kind} {count} (listed {UNWRITTEN.get(system, {}).get(kind, 0)})"
+            for system, kinds in found.items() for kind, count in kinds.items()
+            if count != UNWRITTEN.get(system, {}).get(kind, 0)]
+    loose = [f"{system}: {kind} listed, none found" for system, kinds in UNWRITTEN.items() for kind in kinds
+             if not found.get(system, Counter()).get(kind)]
+    assert not over + loose, "write these rows, or lower the listed counts:\n" + "\n".join(over + loose)
+    # Each [[wording]] entry names one row of the newest build.
+    assert sum(1 for one in rows if one.get("wording") == "bot") == len(wordings())
+
+
+def test_a_mark_is_filled_by_its_field_and_the_wikis_words_say_so() -> None:
+    assert unwritten({"text": ""}) == "no text"
+    assert unwritten({"text": "+{% Damage"}) == "unfilled"
+    assert unwritten({"text": "+{% Damage", "curve": {"kind": "add", "per": 1}}) is None
+    assert unwritten({"text": "}x Luck", "fixed": 2}) is None
+    assert worded("MsaBonusFacts", {"index": 0}, "", None, "bonusCurve") == ("+{% Damage", None, {"wording": "bot"})
+    assert worded("GamingSuperbit", {}, "x1.03 Bits per Achievement (}). Total bonus: x{", None, "",
+                  "(}) | Total Bonus")[0] == "x1.03 Bits per Achievement"
 
 
 def test_the_maintainers_example_list_is_three_game_rows(page: dict[str, Any]) -> None:
@@ -246,12 +292,13 @@ def test_a_talent_fills_its_braces_from_its_two_scalings(page: dict[str, Any]) -
 
 
 def test_a_fixed_amount_and_display_marks(page: dict[str, Any]) -> None:
-    sushi = [one for one in page["bonuses"].values() if one.get("system") == "Sushi Station" and "fixed" in one]
+    rows = _rows_of(page)
+    sushi = [one for one in rows if one.get("system") == "Sushi Station" and "fixed" in one]
     assert sushi and all("curve" not in one for one in sushi)
-    jewels = [one for one in page["bonuses"].values() if one.get("system") == "Lab Jewels"]
+    jewels = [one for one in rows if one.get("system") == "Lab Jewels"]
     assert jewels and all(one.get("fixedRaw") for one in jewels if "fixed" in one)
-    achievements = [one for one in page["bonuses"].values() if one.get("system") == "Achievements"]
-    assert achievements and not any(mark in one.get("text", "") for one in achievements for mark in "*{&")
+    achievements = [one for one in rows if one.get("system") == "Achievements"]
+    assert achievements and not any(mark in str(one.get("text", "")) for one in achievements for mark in "*{&")
 
 
 def test_tiers_gemstones_and_gods(page: dict[str, Any]) -> None:

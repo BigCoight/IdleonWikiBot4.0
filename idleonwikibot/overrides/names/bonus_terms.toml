@@ -1091,6 +1091,7 @@ dispatch = "MSA_Bonus"
 key = 1
 repository = "MsaBonusFacts"
 match = "index"
+text = "text"
 evidence = "GamingStatType(\"MSA_Bonus\", t): bonus t, gated on its superbit (bonus 0 on superbit 7)."
 
 [[source]]

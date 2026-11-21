@@ -328,15 +328,15 @@ def _catalogued(
     """The image rows worth writing, recording why each of the rest is not.
 
     What comes out is the real denominator for the run: every scale copy has
-    already been left out, so a progress bar counted against it is counted
-    against what will actually be written.
+    already been left out, so a progress bar counts what will be written.
     """
     keeping = []
+    shipped = frozenset(row.id for row in assets)
     for row in assets:
         if row.kind != IMAGE_KIND:
             continue
         identifier = row.id
-        reason = _left_out(identifier)
+        reason = _left_out(identifier, shipped)
         if reason:
             result.excluded[identifier] = reason
         else:
@@ -603,18 +603,18 @@ def _path(name: str | None) -> Path | None:
     return Path(*parts) if parts else None
 
 
-def _left_out(identifier: str) -> str:
+def _left_out(identifier: str, shipped: frozenset[str]) -> str:
     """Why this picture is not exported, or "" if it is.
 
-    Two spellings of one thing. 2,244 files say it themselves by ending
-    ``_x1``; the ``Cards*`` families are the same idea written differently and
+    Two spellings of one thing. An ``_x1`` file whose standard copy ``shipped``
+    holds says it itself (one with none is the picture); the ``Cards*`` families are the same idea written differently and
     can only be known by being told (:func:`repos.overrides.scale_families`).
     Both stay in the catalogue -- the asset diff reads that to say what a patch
     redrew, and a copy missing from it would hide a redraw.
     """
     stem = file_stem(identifier)
     if stem.endswith(SCALE_SUFFIX):
-        return SCALE_REASON
+        return SCALE_REASON if identifier.replace(stem, stem.removesuffix(SCALE_SUFFIX)) in shipped else ""
     family, _index = split_family(stem)
     if family is not None and family in scale_families():
         return FAMILY_REASON

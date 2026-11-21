@@ -680,9 +680,8 @@
 "method" = 2
 
 ["subjects"."subjects/world_5/gaming/upgrades.py"]
-"formula" = 7
-"lambda" = 1
-"method" = 4
+"formula" = 5
+"method" = 3
 "rounding" = 1
 
 ["subjects"."subjects/world_5/sailing/sailing.py"]

@@ -9,6 +9,7 @@ from typing import Any
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
 from idleonwikibot.core.extract.game_values import is_entry
+from idleonwikibot.core.wiki.bonus_wording import worded
 from idleonwikibot.core.wiki.curves import Figure, fitted_curve
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.row_names import row_name
@@ -124,17 +125,17 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
         if bonus in worn and not text:
             text = _worn_text(row)
-        if system.cut_from and system.cut_from in text:
-            text = text[:text.find(system.cut_from)].rstrip(" @")
         if system.strip:
             # `&` is the game's line break; the other marks are dropped.
             kept = "".join(" " if one == "&" else "" if one in system.strip else one for one in text)
             text = re.sub(r"\s+", " ", kept).strip()
         # `₣` is the game's picture of a bit, drawn in its font.
         text = re.sub(r"\s*₣", " Bits", text).strip()
+        text, made, gained = worded(bonus.repository, row, text, row_curve(system, row, bonus.slot, source, bonus.text),
+                                    system.curve, system.cut_from)
+        entry.update(gained)
         if text:
             entry["text"] = text
-        made = row_curve(system, row, bonus.slot, source, bonus.text)
         field, _, value = system.mark_where.partition("=")
         marked = not system.mark_where or str(_field(row, field, bonus.slot)) == value
         if made is not None and marked and system.mark == "}":

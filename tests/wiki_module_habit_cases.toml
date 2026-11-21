@@ -30,9 +30,9 @@
 "prose" = 1
 
 ["Module_Bonuses.lua"]
-"markup" = 8
+"markup" = 6
 "prose" = 12
-"style" = 7
+"style" = 5
 
 ["Module_Bosses.lua"]
 "category" = 1

@@ -470,7 +470,6 @@
 "subjects/world_4/cooking/cooking.py" = 1
 "subjects/world_4/rift/skill_mastery/skill_mastery.py" = 1
 "subjects/world_5/divinity/divinity.py" = 2
-"subjects/world_5/gaming/upgrades.py" = 1
 "subjects/world_5/sailing/sailing.py" = 1
 "subjects/world_5/the_caverns/buff_caverns.py" = 3
 "subjects/world_5/the_caverns/layers.py" = 2
@@ -786,7 +785,6 @@
 "repos/plumbing/assets/asset_naming.py" = 2
 "repos/plumbing/bonus_index/stat_bonus_repo.py" = 3
 "repos/plumbing/rules/cost_rule_repo.py" = 2
-"repos/plumbing/text/display_name_repo.py" = 2
 "repos/plumbing/text/text_mark_readout_repo.py" = 6
 "repos/talents/talent_book_library/talent_book_code.py" = 4
 "repos/talents/talent_book_library/talent_book_levels.py" = 2
