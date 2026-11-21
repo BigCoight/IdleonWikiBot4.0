@@ -74,6 +74,7 @@ from idleonwikibot.repos._core.overrides.names import (
     asset_families,
     bound_asset_families,
     code_grant_names,
+    filler_item_names,
     item_routes,
     logic_inputs,
 )
@@ -137,6 +138,7 @@ __all__ = [
     "load",
     "_load_directory",
     "placeholder_names",
+    "filler_item_names",
     "unpublished_repositories",
     "shared_index_names",
     "shared_identities",

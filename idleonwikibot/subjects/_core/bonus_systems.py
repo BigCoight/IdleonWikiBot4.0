@@ -14,6 +14,10 @@ from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import place_of
 from idleonwikibot.repos._core.registry import all_repositories
 
+#: A ``[[system]]`` key another reader takes: the row's rule as a calculator formula
+#: (:func:`core.wiki.bonus_wording.formula_field`).
+READ_ELSEWHERE = frozenset({"formula"})
+
 
 @dataclass(frozen=True, slots=True)
 class System:
@@ -94,7 +98,7 @@ def bonus_systems() -> tuple[dict[str, System], dict[str, tuple[str, str]]]:
         one = System(**{
             "system": placed.name,
             "family": placed.area.family,
-            **entry,
+            **{key: value for key, value in entry.items() if key not in READ_ELSEWHERE},
             "pages": tuple(entry.get("pages", ())),
         })
         if one.repository in systems:

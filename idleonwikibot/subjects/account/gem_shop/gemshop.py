@@ -67,7 +67,6 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
     # Asked of the renderer rather than read off the row: what the wiki calls a
     # thing is the renderer's answer, and a page taking the repository's instead
     # would print the game's name beside another page printing the wiki's.
-    named = {key: source.item_name(key) for key, _ in source.repo(ItemRepo).items()}
     rows: list[dict[str, Any]] = []
     order = 0
     for _key, one in source.repo(GemShopItemRepo).items():
@@ -80,7 +79,7 @@ def gem_shop_rows(source: Source) -> list[dict[str, Any]]:
                 "name": name,
                 "nameKey": name_key(name),
                 "internalName": str(one.item),
-                "itemDisplayName": _item_named(named, str(one.item)),
+                "itemDisplayName": _item_named(source, str(one.item)),
                 "tab": one.tab,
                 "section": one.section,
                 "sectionKey": name_key(one.section),
@@ -122,7 +121,7 @@ def _described(source: Source, item: str, text: str) -> str:
     return f"{text}<br>{FROM_CODE}{summary}"
 
 
-def _item_named(named: dict[str, str], item: str) -> str:
+def _item_named(source: Source, item: str) -> str:
     """The item's own name, where the game actually holds one.
 
     **The shop's own ids carry a placeholder rather than a name.** Every
@@ -139,9 +138,9 @@ def _item_named(named: dict[str, str], item: str) -> str:
     the purchase's own. The renderer hands back the id where nothing names a
     row, so that is what "no name" looks like here.
     """
-    if item.startswith(PLACEHOLDER_IDS):
+    if item.startswith(PLACEHOLDER_IDS) or source.repo(ItemRepo).get(item) is None:
         return ""
-    name = named.get(item, "")
+    name = source.item_name(item)
     return "" if name in ("", item) else name
 
 

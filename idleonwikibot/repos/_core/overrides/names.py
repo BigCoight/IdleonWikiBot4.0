@@ -1,4 +1,4 @@
-"""Readers of ``names/``: asset families, item routes, logic inputs and code grants."""
+"""Readers of ``names/``: asset families, item routes, logic inputs, code grants and filler item names."""
 
 from __future__ import annotations
 
@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from enum import StrEnum
 from functools import lru_cache
 
+from idleonwikibot.models.overrides.names.filler_item_names import FillerItemNamesFile
+from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.overrides.loader import CONFIRMED, VERDICTS, load
 
 
@@ -294,3 +296,21 @@ def code_grant_names() -> dict[str, CodeGrantName]:
             raise ValueError(f"{one.handler} is named twice")
         named[one.handler] = one
     return named
+
+
+
+def filler_item_names() -> dict[str, frozenset[str]]:
+    """Each name the item table gives several items in place of their own, lowercased, and the ids it truly names.
+
+    Raises:
+        ValueError: If a name is empty or listed twice.
+    """
+    found: dict[str, frozenset[str]] = {}
+    for entry in override_file(FillerItemNamesFile).filler:
+        name = entry.name.strip().lower()
+        if not name:
+            raise ValueError(f"A filler item name entry has no name: {entry}")
+        if name in found:
+            raise ValueError(f"{name!r} is listed twice")
+        found[name] = frozenset(entry.real)
+    return found

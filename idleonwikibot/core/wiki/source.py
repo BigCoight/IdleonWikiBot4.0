@@ -19,7 +19,7 @@ from idleonwikibot.core.wiki import name_rules
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
-from idleonwikibot.repos._core.overrides import load, placeholder_names
+from idleonwikibot.repos._core.overrides import filler_item_names, load, placeholder_names
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
@@ -77,6 +77,9 @@ class Source:
     _quests: dict[str, tuple[str, str]] | None = None
     _card_sources: frozenset[str] | None = None
     _titles: dict[str, str] | None = None
+    #: Each item a page asked for whose name is the item table's filler
+    #: (``overrides/names/filler_item_names.toml``), in the order asked.
+    filler_read: list[str] = field(default_factory=list)
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -119,6 +122,9 @@ class Source:
         if instead:
             return instead
         found = self.repo(DisplayNameRepo).resolved(source, internal)
+        real = filler_item_names().get(found.strip().lower()) if found else None
+        if source is NameSource.ITEM and real is not None and internal not in real and internal not in self.filler_read:
+            self.filler_read.append(internal)
         if not found or found.strip().lower() in placeholder_names():
             return internal
         return found
