@@ -77,9 +77,6 @@ class Source:
     _quests: dict[str, tuple[str, str]] | None = None
     _card_sources: frozenset[str] | None = None
     _titles: dict[str, str] | None = None
-    #: Each item a page asked for whose name is the item table's filler
-    #: (``overrides/names/filler_item_names.toml``), in the order asked.
-    filler_read: list[str] = field(default_factory=list)
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -122,12 +119,17 @@ class Source:
         if instead:
             return instead
         found = self.repo(DisplayNameRepo).resolved(source, internal)
-        real = filler_item_names().get(found.strip().lower()) if found else None
-        if source is NameSource.ITEM and real is not None and internal not in real and internal not in self.filler_read:
-            self.filler_read.append(internal)
         if not found or found.strip().lower() in placeholder_names():
             return internal
         return found
+
+    def filler_items(self) -> list[str]:
+        """Every item the game names by a shared filler (``overrides/names/filler_item_names.toml``)
+        and not as its own name."""
+        fillers = filler_item_names()
+        prefix = f"{NameSource.ITEM.value}:"
+        return [row.internal_name for key, row in self.repo(DisplayNameRepo).items() if key.startswith(prefix)
+                and row.internal_name not in fillers.get(row.display_name.strip().lower(), {row.internal_name})]
 
     def npc_name(self, name: str) -> str:
         """What the wiki calls an NPC, from the spaced name `NpcRepo` keys it by.
