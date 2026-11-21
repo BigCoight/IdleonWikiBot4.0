@@ -16,6 +16,7 @@ import re
 from dataclasses import dataclass, field
 
 from idleonwikibot.core.wiki import name_rules
+from idleonwikibot.models.plumbing.text.display_name import DecidedBy
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
@@ -130,6 +131,11 @@ class Source:
         prefix = f"{NameSource.ITEM.value}:"
         return [row.internal_name for key, row in self.repo(DisplayNameRepo).items() if key.startswith(prefix)
                 and row.internal_name not in fillers.get(row.display_name.strip().lower(), {row.internal_name})]
+
+    def named_by_its_haul(self, internal: str) -> bool:
+        """Whether an item takes its name from the Spelunking haul it counts, not its item-table row."""
+        row = self.repo(DisplayNameRepo).get(f"{NameSource.ITEM.value}:{internal}")
+        return row is not None and row.decided_by == DecidedBy.HAUL
 
     def npc_name(self, name: str) -> str:
         """What the wiki calls an NPC, from the spaced name `NpcRepo` keys it by.

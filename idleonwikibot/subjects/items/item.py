@@ -61,6 +61,10 @@ ITEM_FIELDS: tuple[str, ...] = (
 )
 
 
+#: What an item named from a Spelunking haul keeps of the item table's filler row: not
+#: its type or description, which are the template's ("Sail Treasure"), not the item's.
+FILLER_ROW_FIELDS = frozenset({"Type", "description"})
+
 def item_data(source: Source, version: str) -> DataPage:
     """Every item the game defines, as the spine the other item tables join to.
 
@@ -113,6 +117,8 @@ def item_data(source: Source, version: str) -> DataPage:
         if "misc2" in held:
             held["misc2"] = misc_2_shown(held["misc2"], held.get("secondBonusRolled"))
         for field in ITEM_FIELDS:
+            if field in FILLER_ROW_FIELDS and source.named_by_its_haul(key):
+                continue
             row.update(item_field(field, held.get(field)))
         rows.append(row)
     payload = {
