@@ -1229,12 +1229,12 @@ def test_the_index_accounts_for_a_1x_copy_and_an_unreadable_file(
             raise FileNotFoundError("not in any store")
         return PNG
 
-    assets = _png_assets("Copper", "Copper_x1", "Broken")
+    assets = _png_assets("Copper", "Copper_x1", "Broken", "W7item0_x1")  # the last ships only at 1x: its picture
     result = export_images(assets, {}, only_the_first, tmp_path)
     index = json.loads((result.root / INDEX).read_text(encoding="utf-8"))
-    assert index["catalogued"] == 3
+    assert index["catalogued"] == 4
     assert "assets/data/Copper.png" in index["written"]
-    assert "assets/data/Copper_x1.png" in index["excluded"]
+    assert "assets/data/Copper_x1.png" in result.excluded and "assets/data/W7item0_x1.png" in result.placed
     assert "assets/data/Broken.png" in index["skipped"]
 
 
