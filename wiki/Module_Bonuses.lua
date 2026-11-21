@@ -146,27 +146,13 @@ local function link(page, words)
     return '[[' .. page .. '|' .. words .. ']]'
 end
 
--- A vial as the game draws one: the bottle, the vial's item 22 of the bottle's
--- 120 pixels lower and centred in its round body, and the glass over both,
--- scaled to a list's 32px picture.
-local VIAL = { width = 32, height = 37, item = 22, drop = 7, inset = 3 }
-
-local function vialPicture(item)
-    local layer = '<span style="position:absolute;left:%dpx;top:%dpx">[[File:%s|%dpx|link=]]</span>'
-    return string.format('<span style="position:relative;display:inline-block;width:%dpx;height:%dpx;' ..
-        'vertical-align:middle">', VIAL.width, VIAL.height) ..
-        string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.bottle, VIAL.width) ..
-        string.format(layer, VIAL.inset, VIAL.drop, item .. '.png', VIAL.item) ..
-        string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.overlay, VIAL.width) .. '</span>'
-end
-
 -- The name cell: the wiki's own picture where the system has one. An item is
 -- drawn as {{ItemDisplay}} draws it, picture and link, without its hover card:
 -- a list of a hundred items spent most of its page's time building cards.
 local function nameCell(name, bonus)
     local shown = bonus.item or name
     if bonus.icon == 'item' then return '[[File:' .. shown .. '.png|36px|link=' .. shown .. ']] [[' .. shown .. ']]' end
-    if bonus.vial then return vialPicture(bonus.vial) .. ' ' .. shown end
+    if bonus.vial then return require('Module:Vial').picture(bonus.vial) .. ' ' .. shown end
     if bonus.picture then return '[[File:' .. bonus.picture .. '|32px|link=]] ' .. shown end
     return shown
 end
