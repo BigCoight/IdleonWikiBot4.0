@@ -36,9 +36,14 @@ layout.upgrades = {
                     },
                 },
             },
-            under = { { kind = 'plain', field = 'dollar_note', small = true, italic = true } },
+            under = {
+                { kind = 'plain', field = 'dollar_note', small = true, italic = true },
+                { kind = 'plain', field = 'capNote', small = true, italic = true },
+                { kind = 'list', field = 'capLines', each = { kind = 'plain' }, small = true, italic = true },
+            },
             costs = {
                 kind = 'costs',
+                today = { kind = 'amount', field = 'first_cost' },
                 formula = { field = 'cost_formula' },
                 max = { field = 'cost_max' },
                 note = { field = 'cost_note' },

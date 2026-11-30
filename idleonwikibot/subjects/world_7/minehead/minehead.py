@@ -4,8 +4,9 @@
   game lists them: picture, name, the most levels, the game's text with its
   `{` and `}` filled from the bonus per level and its `$` as the upgrades
   screen fills it (`MineheadUpgradeFillRepo`), the cost of the next level at
-  level ``L`` before discounts at the server's mine cost (the ``A_MineCost``
-  the server held when the build was read), and the Research level it needs.
+  level ``L`` and of the first level before discounts at the server's mine
+  cost (the ``A_MineCost`` the server held when the build was read), and the
+  Research level it needs.
 - **Opponents** (`MineheadOpponentRepo`, `MineheadOpponentFightRepo`): in the
   fight order, each with its picture, its bonus without the player's own
   figure, its introduction, its hit points and a new account's depth charges;
@@ -21,7 +22,7 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.effect_notes import fill_note
 from idleonwikibot.core.wiki.numbers import figure
-from idleonwikibot.core.wiki.rule_formula import CostRead
+from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.upgrade_caps import cap_fields, cap_lines
@@ -136,12 +137,12 @@ NO_DISCOUNTS: dict[str, object] = {
 }
 
 
-def minehead_cost_formula(source: Source, position: int, growth: float, mine_cost: float, most: int) -> str:
-    """Upgrade ``position``'s next level at level ``L``, before discounts: the
+def minehead_cost(source: Source, position: int, growth: float, mine_cost: float, most: int) -> RuleCost:
+    """Upgrade ``position``'s next level by its level, before discounts: the
     game's Minehead ``UpgCost``, at the server's mine cost."""
     bindings = {**NO_DISCOUNTS, f"server.{MINE_COST}": mine_cost,
                 "CustomLists": {"h": {"MineheadUPG": {position: {2: growth}}}}}
-    return COST.price(source, [position, 0], bindings, most).formula
+    return COST.price(source, [position, 0], bindings, most)
 
 
 def server_mine_cost(source: Source) -> float | None:
@@ -191,8 +192,11 @@ class Minehead(Subject):
                 "dollar": dollar, "dollar_curve": found.get("dollarCurve"), "dollar_unit": found.get("dollarUnit"),
                 "dollar_note": found.get("dollarNote"),
                 "dollar_words": f"{words[1]}{unit} → {words[-1]}{unit}" if words else None,
-                "cost_formula": (minehead_cost_formula(source, at, float(one.cost_exponent), mine_cost, int(one.max_level))
-                                 if mine_cost is not None and one.max_level != 1 else None),
+                # The next level's price by level, and the first level's, shown until a level is typed.
+                "cost_formula": (cost := (
+                    minehead_cost(source, at, float(one.cost_exponent), mine_cost, int(one.max_level))
+                    if mine_cost is not None else None)) and one.max_level != 1 and cost.formula or None,
+                "first_cost": cost and cost.at(0),
                 "cost_max": one.max_level if one.max_level <= 998 else None,
                 "cost_note": f"Before discounts, at the server's mine cost of {figure(mine_cost, 14)}." if mine_cost else None,
                 "research": rules.research_level(at) if rules else None,

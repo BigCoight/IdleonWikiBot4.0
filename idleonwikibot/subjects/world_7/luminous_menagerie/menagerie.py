@@ -120,7 +120,7 @@ class Menagerie(Subject):
     )
     jelly_panels = Table(
         MenagerieJellyPanelRepo, key="name", filters=("jelly",),
-        fields=("jelly", "text", "bonus", "cost_formula", "first_cost", "cost_format", "cost_after"),
+        fields=("jelly", "text", "bonus", "max_level", "cost_formula", "first_cost", "cost_format", "cost_after"),
     )
 
     def number(self, one: MenagerieMission | MenagerieUnlock | MenagerieBoost) -> int:
