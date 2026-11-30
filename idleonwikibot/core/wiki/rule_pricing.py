@@ -165,7 +165,9 @@ def named_formula(
     held = environment.build.server
     server: dict[str, str | float] = {}
     for term in rule.reads.engine:
-        if not term.startswith(SERVER) and environment.profile(term)[0]:
+        # A page input the engine holds (a draw, a screen's own list) is the page's, by its name.
+        set_by_page = any(one == term or one.startswith((f"{term}.", f"{term}[")) for one in rule.page_inputs.values())
+        if set_by_page or (not term.startswith(SERVER) and environment.profile(term)[0]):
             continue
         value = held.get(term.removeprefix(SERVER)) if term.startswith(SERVER) else None
         if not isinstance(value, int | float):

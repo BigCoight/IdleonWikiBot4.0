@@ -64,8 +64,9 @@ class OwnReads:
     grants: list[StatBonusGrant]
     #: The rules it reads, each with whether it reads it inside a percentage,
     #: the place it reads it in ("" wherever the stat counts), and the monsters
-    #: it counts against ("" any), and the argument it is read with (``via_argument``).
-    includes: list[tuple[str, bool, str, str, str]]
+    #: it counts against ("" any), the argument it is read with (``via_argument``), and how
+    #: the read stacks here.
+    includes: list[tuple[str, bool, str, str, str, frozenset[Stacking]]]
     unresolved: list[StatBonusTerm]
     places: RulePlaces
     #: The grants whose value the rule only stores, each with where.
@@ -209,7 +210,7 @@ class StatBonusRepo(Repository[StatBonus]):
         seen = {(rule, "", "", "")}
         queue = list(mine.includes)
         while queue:
-            target, inside, where, against, argument = queue.pop(0)
+            target, inside, where, against, argument, outer = queue.pop(0)
             if (target, where, against, argument) in seen:
                 continue
             seen.add((target, where, against, argument))
@@ -227,12 +228,14 @@ class StatBonusRepo(Repository[StatBonus]):
             grants.extend(one.model_copy(update={"via": target, "via_argument": argument,
                                                  "percent": one.percent or inside,
                                                  "where": where or one.where,
-                                                 "target": against or one.target})
+                                                 "target": against or one.target,
+                                                 **_summed_into(one, outer, rule, target)})
                           for one in theirs.grants)
             unresolved.extend(theirs.unresolved)
             queue.extend((deeper, inside or deeper_inside, where or deeper_where, against or deeper_against,
-                          deeper_argument)
-                         for deeper, deeper_inside, deeper_where, deeper_against, deeper_argument in theirs.includes)
+                          deeper_argument, outer if _factor(outer) else deeper_outer)
+                         for deeper, deeper_inside, deeper_where, deeper_against, deeper_argument, deeper_outer
+                         in theirs.includes)
         return grants, includes, unresolved, held, aimed
 
     @staticmethod
@@ -274,7 +277,7 @@ class StatBonusRepo(Repository[StatBonus]):
         A term read in two places is a grant in each (:mod:`core.bonuses.places`).
         """
         grants: list[StatBonusGrant] = []
-        includes: list[tuple[str, bool, str, str, str]] = []
+        includes: list[tuple[str, bool, str, str, str, frozenset[Stacking]]] = []
         unresolved: list[StatBonusTerm] = []
         stored: list[StatBonusGrant] = []
         percent = formulas.percent(rule)
@@ -294,8 +297,8 @@ class StatBonusRepo(Repository[StatBonus]):
                     argument = _block_argument(term, target)
                     for where in wheres(term):
                         if (target, where, against, argument) not in {
-                                (one, at, on, said) for one, _, at, on, said in includes}:
-                            includes.append((target, term in percent, where, against, argument))
+                                (one, at, on, said) for one, _, at, on, said, _ in includes}:
+                            includes.append((target, term in percent, where, against, argument, frozenset(stacking.get(str(term), ()))))
                 if source is None:
                     continue
             if term.name in GUARD_CALLS or resolver.is_working(term, rule):
@@ -401,4 +404,22 @@ def _stacks(ways: set[Stacking], rule: str) -> dict[str, Any]:
     kinds = sorted({one.kind for one in ways}) or ["unclassified"]
     groups = sorted({one.group for one in ways if one.group})
     return {"stacks": kinds, "group": f"{rule}@{groups[0]}" if groups else "",
+            "divides": any(one.divides for one in ways)}
+
+
+
+def _factor(ways: frozenset[Stacking]) -> str:
+    """The one factor kind (``percent``, ``multiplier``) a read stacks as, or ""."""
+    kinds = {one.kind.removesuffix(" group") for one in ways}
+    return next(iter(kinds)) if len(kinds) == 1 and kinds <= {"percent", "multiplier"} else ""
+
+
+def _summed_into(grant: StatBonusGrant, ways: frozenset[Stacking], rule: str, target: str) -> dict[str, object]:
+    """An included rule's added row, read where the stat makes the rule's value a factor
+    (``1 + Rule / 100``): a member of that factor's group, the read's own place its group."""
+    kind = _factor(ways)
+    if grant.stacks != ["added"] or not kind:
+        return {}
+    groups = sorted({one.group for one in ways if one.group})
+    return {"stacks": [f"{kind} group"], "group": f"{rule}@{groups[0] if groups else target}",
             "divides": any(one.divides for one in ways)}

@@ -966,6 +966,18 @@ function p.braverySword(frame)
     return T.calculator({ name = 'bravery', inputs = one.inputs, outputs = one.outputs, frame = frame })
 end
 
+-- A monument's reward chest level (monument= Bravery, Justice or Wisdom; one per page): a box for
+-- each term the roll reads, and the least and the most level worked out, each formula the bot's from
+-- the game's rule (the data page's monumentChests) and in words.
+function p.monumentChest(frame)
+    for _, one in ipairs(T.values('Caverns', 'values').monumentChests) do
+        if one.monument == frame.args.monument then
+            return T.calculator({ name = 'monument' .. one.monument, inputs = one.inputs, outputs = one.outputs, frame = frame })
+        end
+    end
+    error('no monument chest named ' .. tostring(frame.args.monument))
+end
+
 -- The Gambit's bonuses, each with what it gives at the Total Gambit Points typed above the
 -- table (the data page's atPoints, the game's rule): "locked" below the points it needs.
 function p.gambitBonuses(frame)

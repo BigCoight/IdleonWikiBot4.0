@@ -35,3 +35,7 @@ def test_the_grant_reads_the_slime_and_the_extra_percent(newest: Callable[[], Ve
     grants = loader.get(StatBonusRepo).by_key[rule].grants
     assert any(one.repository == "CompanionRepo" and one.via == "" for one in grants)
     assert any(one.via == "Summoning.ArcadeGballsExtraPCT" for one in grants)
+    # The extra percent is one `1 + sum / 100` factor of the grant: its summed rows are one percent group.
+    summed = [one for one in grants if one.via == "Summoning.ArcadeGballsExtraPCT" and one.stacks != ["multiplier"]]
+    assert summed and {tuple(one.stacks) for one in summed} == {("percent group",)}
+    assert len({one.group for one in summed}) == 1
