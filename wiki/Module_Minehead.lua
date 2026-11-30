@@ -43,7 +43,7 @@ layout.upgrades = {
             },
             costs = {
                 kind = 'costs',
-                today = { kind = 'amount', field = 'first_cost' },
+                today = { kind = 'amount', field = 'first_cost', before = "<br>'''Level 1 cost:''' " },
                 formula = { field = 'cost_formula' },
                 max = { field = 'cost_max' },
                 note = { field = 'cost_note' },
