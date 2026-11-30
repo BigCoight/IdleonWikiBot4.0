@@ -200,12 +200,20 @@ class SiteRule:
     sequence: bool = False
 
     def read(self, root: Node, source: bytes) -> dict[str, Json]:
+        return {"inputs": [], "statements": [], "expression": text_of(self.node(root, source), source).strip()}
+
+    def node(self, root: Node, source: bytes) -> Node:
+        """The rule's expression in the tree.
+
+        Raises:
+            FactNotFound: If ``wanted`` matches no site, or more than one.
+        """
         found, _refused = candidates(pattern(self.wanted), {}, scopes_of(root, source, self.anchor), source)
         spans = sorted({(one.node.start, one.node.end) for one in found})
         sites = [node for start, end in spans if (node := root.descendant_for_byte_range(start, end)) is not None]
         if len(sites) != 1:
             raise FactNotFound(f"{self.wanted} occurs {len(sites)} times")
-        return {"inputs": [], "statements": [], "expression": text_of(enclosing(sites[0], source, self.sequence), source).strip()}
+        return enclosing(sites[0], source, self.sequence)
 
 
 #: ``<test> <op> <then>``: any binary expression, its two sides named.

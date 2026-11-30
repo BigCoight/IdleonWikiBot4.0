@@ -153,6 +153,8 @@ class MenagerieJellyPanel(Model):
     cost_formula: str | None = None
     first_cost: Numeric | None = None
     cost_unit: str | None = None
+    #: The most levels the screen sells, where it caps them.
+    max_level: Count | None = None
 
     class Meta:
         match_on = "name"

@@ -23,6 +23,18 @@ def call_numbers(term: str) -> list[float]:
     return [float(nodes.own_text(one)) for one in nodes.call_arguments(_term(term))[1:]]
 
 
+def call_index(term: str) -> int:
+    """The one number a keyless game call passes: ``Companions(135)`` is 135.
+
+    Raises:
+        ValueError: If the call passes other than one whole number.
+    """
+    given = [nodes.own_text(one) for one in nodes.call_arguments(_term(term))]
+    if len(given) != 1 or not given[0].isdigit():
+        raise ValueError(f"{term} passes {given}, not one whole number")
+    return int(given[0])
+
+
 def slot_of(term: str, bound: Mapping[str, int]) -> tuple[str, tuple[int, ...]]:
     """A save slot a term names, each input in ``bound`` at its value: ``Holes[13][t]`` at ``t`` 24 is
     ``("Holes", (13, 24))``."""

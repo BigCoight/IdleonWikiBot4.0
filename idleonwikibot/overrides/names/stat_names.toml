@@ -907,3 +907,11 @@ name = "Worship Tower Defence Points"
 [[stat]]
 rule = "TowerStats.damage"
 name = "Worship Tower Damage"
+
+[[stat]]
+rule = "CookingR.CookingUpgSpiceCostQty"
+name = "Kitchen Cost Reduction"
+
+[[stat]]
+rule = "Screen.GoldBallGain"
+name = "Gold Ball Gain"

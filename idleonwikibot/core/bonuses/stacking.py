@@ -8,7 +8,7 @@ read from the arithmetic around the term, never from its text:
 - ``percent``: its own ``1 + x / 100`` factor.
 - ``percent group``: summed with others inside one ``1 + (…) / 100`` factor.
 - ``multiplier``: a factor of its own, ``x * …``.
-- ``multiplier group``: summed with others, the sum then a factor.
+- ``multiplier group``: summed with others or a base (``(3 + x) * …``), the sum a factor.
 - ``cap`` / ``floor``: an argument of ``min`` / ``max``.
 - ``power``: the base or exponent of ``pow``.
 - ``gate``: read in a test (``1 == x ? …``, ``2 < x``) or as the index that
@@ -249,7 +249,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                                          divides=inverted)}
                     return {Stacking(kind, divides=inverted)}
                 if not (walk.total and rescaled_field(top, source, names, walk.reads, walk.total)):  # a total summed into itself
-                    members, group = max(members, len(terms)), top.start_byte
+                    members, group = max(members, len(terms) + any(_number(one) and not _is_one(one, source) for one in leaves)), top.start_byte
                 child = top
                 continue
             if op == "/" and left == child and right is not None and _number(right):

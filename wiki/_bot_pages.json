@@ -4938,15 +4938,15 @@
   "how": "created by the bot"
  },
  {
-  "title": "Module:Gaming/sandbox2",
-  "revid": 108004,
-  "summary": "Draft for review: calculators as tables, colour cards",
-  "how": "created by the bot"
- },
- {
   "title": "Module:Gaming/sandbox/data.json",
   "revid": 107974,
   "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox2",
+  "revid": 108004,
+  "summary": "Draft for review: calculators as tables, colour cards",
   "how": "created by the bot"
  },
  {
@@ -6090,6 +6090,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Menagerie/test",
+  "revid": 108095,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/test/data.json",
+  "revid": 108094,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Minehead/doc",
   "revid": 103395,
   "summary": "What this module is, and where its help is",
@@ -6105,6 +6117,18 @@
   "title": "Module:Minehead/sandbox/data.json",
   "revid": 107978,
   "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minehead/test",
+  "revid": 108093,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minehead/test/data.json",
+  "revid": 108092,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
   "how": "created by the bot"
  },
  {
@@ -8100,6 +8124,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Minehead Upgrades",
+  "revid": 108096,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Module:CapeVine",
   "revid": 107615,
   "summary": "Sandbox draft: Module:CapeVine",
@@ -8445,6 +8475,12 @@
   "title": "User:BigCoight/sandbox/Sections",
   "revid": 103919,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Silver Jellyfish",
+  "revid": 108097,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
   "how": "created by the bot"
  },
  {
