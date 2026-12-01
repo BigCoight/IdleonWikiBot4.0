@@ -171,16 +171,19 @@ function p.upgrades(frame)
             drawn[#drawn + 1] = { key = tostring(one.name), maxLevel = one.costToMax and one.maxLevel, cells = {
                 image = '[[File:SushiUpg' .. tostring(one.row) .. '.png|link=]]',
                 research = amount(one.researchLevel), name = "'''" .. tostring(one.name) .. "'''",
-                bonus = said(text, fill) .. generatedNote(one.dollarNote), perLevel = amount(one.bonusPerLevel), max = amount(one.maxLevel),
+                bonus = said(text, fill) .. generatedNote(one.dollarNote) .. generatedNote(one.capNote), perLevel = amount(one.bonusPerLevel), max = amount(one.maxLevel),
                 first = first, mult = amount(one.costExponent), toMax = amount(one.costToMax),
             } }
         end
     end
     return T.draw(frame, { name = 'upgrades', rows = drawn, columns = {
-        { id = 'image', head = 'Image' }, { id = 'research', head = 'Research Lv' }, { id = 'name', head = 'Upgrade' },
-        { id = 'bonus', head = 'Bonus' }, { id = 'perLevel', head = 'Bonus per Lv' }, { id = 'max', head = 'Max Lv' },
-        { id = 'first', head = 'First Cost' }, { id = 'mult', head = 'Cost Mult' },
-        { id = 'toMax', head = 'Cost to Max' } } })
+        { id = 'image', head = 'Image', card = 'head' },
+        { id = 'research', head = 'Research Lv', card = 'chips', cardLabel = 'Research level' },
+        { id = 'name', head = 'Upgrade', card = 'head' }, { id = 'bonus', head = 'Bonus', card = 'body' },
+        { id = 'perLevel', head = 'Bonus per Lv', card = 'chips', cardLabel = 'Bonus per level' },
+        { id = 'max', head = 'Max Lv', card = 'chips', cardLabel = 'Max level' },
+        { id = 'first', head = 'First Cost', card = 'chips' }, { id = 'mult', head = 'Cost Mult', card = 'chips' },
+        { id = 'toMax', head = 'Cost to Max', card = 'foot' } } })
 end
 
 return p
