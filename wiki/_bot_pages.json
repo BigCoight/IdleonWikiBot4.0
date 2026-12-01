@@ -3336,6 +3336,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Caverns/test",
+  "revid": 108102,
+  "summary": "Test module: the monument chest calculators",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/test/data.json",
+  "revid": 108101,
+  "summary": "Test data for the monument chest calculators",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Changelog",
   "revid": 105136,
   "summary": "Set up from the bot's wiki/ folder; this page is yours to maintain",
@@ -7440,6 +7452,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Changes - bonus lists, cards, chests",
+  "revid": 108100,
+  "summary": "Sandbox draft: Changes - bonus lists, cards, chests",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Cooking",
   "revid": 99225,
   "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
@@ -8163,6 +8181,12 @@
   "title": "User:BigCoight/sandbox/Module:Worlds/sandbox",
   "revid": 107512,
   "summary": "Sandbox draft: Module:Worlds/sandbox",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Monument Chests",
+  "revid": 108099,
+  "summary": "Sandbox draft: Monument Chests",
   "how": "created by the bot"
  },
  {
