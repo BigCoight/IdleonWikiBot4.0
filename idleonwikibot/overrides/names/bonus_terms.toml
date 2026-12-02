@@ -1100,6 +1100,7 @@ dispatch = "LogGameMulti"
 repository = "GamingShopUpgradeRepo"
 match = "#all"
 where = "shop=log"
+text = "text"
 evidence = "GamingStatType(\"LogGameMulti\") is max(1, 1.2^(OptionsListAccount[497] - 1)), the Bog Log's multiplier by its highest round."
 
 [[source]]
@@ -1109,6 +1110,7 @@ key = 1
 repository = "GamingShopUpgradeRepo"
 match = "index"
 where = "shop=snail"
+text = "text"
 evidence = "GamingStatType(\"SnailStuff\", t) is the snail's success chance (0), reset chance (1) and bits multiplier (2) by its level GamingSprout[32][1]."
 
 [[source]]
@@ -1117,6 +1119,7 @@ dispatch = "RatBitMulti"
 repository = "GamingShopUpgradeRepo"
 match = "#all"
 where = "shop=crowns"
+text = "text"
 evidence = "GamingStatType(\"RatBitMulti\") reads the length of Research[11], the crowns King Rat of Olde has been given."
 
 [[source]]
@@ -1125,6 +1128,7 @@ dispatch = "GamingPOINGmulti"
 repository = "GamingShopUpgradeRepo"
 match = "#all"
 where = "shop=poing"
+text = "text"
 evidence = "GamingStatType(\"GamingPOINGmulti\") is 1 + Gaming[10]^0.5 / 100, Gaming[10] being the POiNG high score."
 
 [[source]]
@@ -1134,6 +1138,7 @@ rule = "GamingStatType.SproutValueNonPlantMulti"
 repository = "GamingShopUpgradeRepo"
 match = "#all"
 where = "shop=nugget"
+text = "text"
 evidence = "SproutValueNonPlantMulti multiplies by max(1, Gaming[8]); Gaming[8] is the biggest gold nugget (save_indexes/Gaming.toml)."
 
 [[source]]
@@ -1143,6 +1148,7 @@ rule = "GamingStatType.SproutValueNonPlantMulti"
 repository = "GamingShopUpgradeRepo"
 match = "#all"
 where = "shop=palette"
+text = "text"
 evidence = "SproutValueNonPlantMulti multiplies by 1 + 99 * OptionsListAccount[411]; the Gaming screen's palette toggle writes 1 or 0 to it."
 
 [[source]]
@@ -1152,6 +1158,7 @@ rule = "GamingStatType.SproutValueNonPlantMulti"
 repository = "GamingShopUpgradeRepo"
 match = "#all"
 where = "shop=logbook"
+text = "text"
 evidence = "SproutValueNonPlantMulti reads ActorEvents_577._GenINFO[73] of PixelHelperActor[23]; that actor sets it to LogBookBitBonus of the species discovered (the sum of Gaming[11]'s letters)."
 
 [[working]]

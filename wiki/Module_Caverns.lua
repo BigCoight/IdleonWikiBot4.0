@@ -452,6 +452,8 @@ local function drawn(frame, class, caption, head, rows, name)
         columns[i] = { id = 'c' .. i, head = head }
         -- A cost scaling with its formula is long text; its card line keeps its label.
         if head == 'Cost Scaling' then columns[i].role, columns[i].chip = 'plain', 'big' end
+        -- A cost is a labelled chip on a card: its calculator would read as text, whose label a card hides.
+        if head:find('Cost', 1, true) and head ~= 'Cost Scaling' then columns[i].card = 'chips' end
     end
     local width, out, raw = #heads, {}, false
     for k, cells in ipairs(rows) do
@@ -893,7 +895,7 @@ function p.lampWishes(frame)
     return T.draw(frame, { name = 'lampWishes', title = 'name', class = classOf(frame),
         notes = T.notes('Data:Caverns Notes'), caption = frame.args.caption, rows = rows, columns = {
             { id = 'image', head = heads[1] }, { id = 'name', head = heads[2] }, { id = 'unlock', head = heads[3] },
-            { id = 'buff', head = heads[4] }, { id = 'cost', head = heads[5] }, { id = 'notes', head = heads[6] } } })
+            { id = 'buff', head = heads[4] }, { id = 'cost', head = heads[5], card = 'chips' }, { id = 'notes', head = heads[6] } } })
 end
 
 function p.rupies(frame)
@@ -957,13 +959,6 @@ function p.collectibles(frame)
     return T.draw(frame, { name = 'collectibles', title = 'name', class = classOf(frame, 'wikitable mw-collapsible'),
         notes = T.notes('Data:Caverns Notes'), caption = frame.args.caption, rows = rows, columns = {
             { id = 'name', head = heads[1] }, { id = 'bonus', head = heads[2] }, { id = 'page', head = heads[3] } } })
-end
-
--- The Bravery sword's damage: a box for each term the player holds, and a table of the damage worked
--- out from them, each formula the bot's from the game's rule (the data page's braverySword) and in words.
-function p.braverySword(frame)
-    local one = T.values('Caverns', 'values').braverySword[1]
-    return T.calculator({ name = 'bravery', inputs = one.inputs, outputs = one.outputs, frame = frame })
 end
 
 -- The Gambit's bonuses, each with what it gives at the Total Gambit Points typed above the

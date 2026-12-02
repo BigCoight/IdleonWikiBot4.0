@@ -45,12 +45,16 @@ layout.upgrades = {
                 ['$'] = { kind = 'perLevel', field = 'dollarCurve' },
             },
             ['then'] = { { kind = 'plain', field = 'offers' } },
-            under = { { kind = 'plain', field = 'dollarNote', small = true, italic = true } },
+            under = {
+                { kind = 'plain', field = 'dollarNote', small = true, italic = true },
+                { kind = 'plain', field = 'capNote', small = true, italic = true },
+            },
         },
         { kind = 'amount', head = 'Research LV', id = 'research', field = 'researchLevel', align = 'center' },
         {
             kind = 'costs',
             head = 'First Cost',
+            card = 'chips',
             id = 'first',
             align = 'center',
             formula = { field = 'cost_formula' },

@@ -32,6 +32,7 @@ layout.upgrades = {
         {
             kind = 'costs',
             head = 'Bone Type',
+            card = 'chips',
             id = 'bone',
             formula = { field = 'cost_formula' },
             max = { field = 'max_level' },

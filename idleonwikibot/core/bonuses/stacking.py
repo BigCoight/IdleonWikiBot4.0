@@ -45,6 +45,8 @@ from idleonwikibot.core.bonuses.flow import (
     _reads_of,
     _replaced,
     _write_index,
+    behaviour_step,
+    callee,
     rescaled_field,
 )
 from idleonwikibot.core.bonuses.terms import (
@@ -91,18 +93,11 @@ def _op(node: Node, source: bytes) -> str:
     return text_of(found, source) if found is not None else ""
 
 
-def _callee(node: Node | None, source: bytes) -> str:
-    if node is None or node.type != "call_expression":
-        return ""
-    found = node.child_by_field_name("function")
-    return text_of(found, source).rsplit(".", 1)[-1] if found is not None else ""
-
-
 def _up(node: Node, source: bytes) -> Node:
     """``node`` widened over what does not change how it stacks."""
     while node.parent is not None:
         parent = node.parent
-        if parent.type == "arguments" and _callee(parent.parent, source) in ROUNDING + RANGES:
+        if parent.type == "arguments" and callee(parent.parent, source) in ROUNDING + RANGES:
             node = parent.parent  # type: ignore[assignment]
         elif _transparent(parent, node, source):
             node = parent
@@ -114,9 +109,9 @@ def _up(node: Node, source: bytes) -> Node:
 def _transparent(parent: Node, node: Node, source: bytes) -> bool:
     """Whether ``parent`` passes ``node``'s value on unchanged in how it stacks:
     parentheses, a sign, an index or the ``.h`` step of a map read, a branch of
-    a choice, the last value of a comma sequence, ``x|0``."""
+    a choice, the last value of a comma sequence, ``x|0``, an actor's behaviour."""
     holds = parent.child_by_field_name("object") == node
-    if parent.type in ("parenthesized_expression", "unary_expression"):
+    if parent.type in ("parenthesized_expression", "unary_expression") or behaviour_step(parent, node, source):
         return True
     if parent.type == "subscript_expression":
         return holds
@@ -271,7 +266,7 @@ def _kinds(node: Node, walk: _Walk) -> set[Stacking]:
                 return {Stacking("gate")}
             return {Stacking("unclassified", code=text_of(parent, source)[:160])}
         if parent.type == "arguments":
-            called = _callee(parent.parent, source)
+            called = callee(parent.parent, source)
             into = _reaches_store(parent.parent, walk)                 if called in ("min", "max", "pow") and parent.parent is not None else ""
             if into:
                 return {Stacking("stored", into=into)}
@@ -363,7 +358,7 @@ def _reaches_store(call: Node, walk: _Walk) -> str:
             return ""
         if parent.type in ("binary_expression", "parenthesized_expression"):
             node = parent
-        elif parent.type == "arguments" and _callee(parent.parent, source) in ("min", "max", "pow")                 and parent.parent is not None:
+        elif parent.type == "arguments" and callee(parent.parent, source) in ("min", "max", "pow")                 and parent.parent is not None:
             node = parent.parent
         else:
             return ""

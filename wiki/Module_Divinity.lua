@@ -69,6 +69,7 @@ layout.blessings = {
         {
             kind = 'costs',
             head = 'Blessing Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             max = { field = 'blessing_max_level' },
@@ -111,6 +112,7 @@ layout.divines = {
         {
             kind = 'costs',
             head = 'Blessing Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             max = { field = 'blessing_max_level' },

@@ -6,7 +6,7 @@
   ``curve`` is its ``{`` as a curve of the level; where the guild screen
   (`GuildBonusScreenRepo`) writes more, ``inverseCurve`` is its ``}`` (a number
   less the value), ``membersCurve`` its ``]`` (the level plus a number), and
-  ``screenText`` the text with the screen's second line joined to it.
+  ``screenText`` the text with the screen's second line joined to it, as one text.
 - **Tasks** (`GuildTaskRepo`): each task's name, objective and the guild points
   it pays, in the game's order. **A weekly task pays 30 GP, a daily one 10**:
   that is how the game's list tells them apart, and ``kind`` says which. The
@@ -24,6 +24,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.text import continued
 from idleonwikibot.core.wiki.curves import curve, fitted_curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
@@ -65,15 +66,8 @@ def _giftbox(source: Source) -> list[dict[str, Any]]:
     return out
 
 
-#: How the game marks a text it cuts and the line that finishes it.
-CUT = "..."
-
-
 def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
-    """A bonus's fills as curves, and its text joined to the screen's second line.
-
-    The two lines are joined with one ``...``, as the screen shows them in turn.
-    """
+    """A bonus's fills as curves, and its text joined to the screen's second line as one text."""
     if scaling is None:
         return {}
     out: dict[str, Any] = {}
@@ -87,7 +81,7 @@ def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
     if screen.members_from is not None:
         out["membersCurve"] = curve("add", per=1, base=float(screen.members_from))
     if screen.continued:
-        out["screenText"] = f"{text.removesuffix(CUT).rstrip()}{CUT} {screen.continued.removeprefix(CUT).lstrip()}"
+        out["screenText"] = continued(text, screen.continued)
     return out
 
 

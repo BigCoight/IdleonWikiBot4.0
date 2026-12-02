@@ -49,11 +49,12 @@ class BonusSystemsSystem(OverrideRow):
 
 
 class BonusSystemsWording(OverrideRow):
-    """A row of ``[[wording]]``: the wiki's words for rows whose screen draws none."""
+    """A row of ``[[wording]]``: what a row's count is called, and the wiki's words for rows
+    whose screen draws none."""
 
     repository: str
     where: str
-    text: str
+    text: str = ""
     counter: str = ""
     at: float | None = None
 

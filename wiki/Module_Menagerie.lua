@@ -137,6 +137,7 @@ layout.boosts = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             format = 'game',
@@ -193,11 +194,14 @@ layout.jelly_panels = {
                 ['}'] = { kind = 'perLevel', field = 'bonus', form = 'multi' },
             },
         },
+        { kind = 'amount', head = 'Max Level', id = 'max_level', field = 'max_level' },
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
+            max = { field = 'max_level' },
             format = { field = 'cost_format' },
             unit = { field = 'cost_after' },
             today = { kind = 'choose', by = { field = 'cost_format' }, kinds = {

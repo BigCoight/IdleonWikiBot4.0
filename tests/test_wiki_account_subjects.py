@@ -23,7 +23,7 @@ from idleonwikibot.subjects.world_6.grimoire.grimoire import Grimoire
 from idleonwikibot.subjects.world_6.tesseract.tesseract import Tesseract
 from idleonwikibot.subjects.world_7.meritocracy.multi_meritocracy import MultiMeritocracy
 
-BUILDERS = [
+BUILDERS: list[Callable[[Source, str], object]] = [
 ]
 
 
@@ -87,12 +87,12 @@ def test_guilds(cut: Callable[..., Version]) -> None:
     assert bonuses[1]["curve"] == {"kind": "decay", "x1": 40, "x2": 50}
     assert bonuses[17]["curve"] == {"kind": "add", "per": 1}
     # Bonus GP: } is 100 less the decay, ] the level plus 10, and the cut text
-    # is finished with the screen's second line.
+    # is finished with the screen's second line, as one text.
     gp = next(one for one in bonuses if one["name"] == "Bonus GP for small guilds")
     assert gp["inverseCurve"] == {"kind": "decay", "x1": -200, "x2": 50, "base": 100}
     assert gp["membersCurve"] == {"kind": "add", "per": 1, "base": 10}
-    assert gp["screenText"].endswith("or less... Upgrading this DECREASES the bonus % GP, but raises the Cap")
-    assert bonuses[0]["screenText"].endswith("to your... Storage Chest every week.")
+    assert gp["screenText"].endswith("or less. Upgrading this DECREASES the bonus % GP, but raises the Cap")
+    assert bonuses[0]["screenText"].endswith("to your Storage Chest every week.")
     assert "screenText" not in bonuses[1] and "inverseCurve" not in bonuses[1]
 
 
