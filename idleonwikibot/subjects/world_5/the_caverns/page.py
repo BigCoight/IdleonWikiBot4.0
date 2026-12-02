@@ -11,6 +11,9 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_sword_repo import (
     BraverySwordRepo,
 )
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_chest_repo import (
+    MonumentChestRepo,
+)
 from idleonwikibot.subjects.world_5.the_caverns import (
     buff_caverns,
     camp,
@@ -21,6 +24,9 @@ from idleonwikibot.subjects.world_5.the_caverns.bravery_sword import (
     BraverySwordCalculator,
 )
 from idleonwikibot.subjects.world_5.the_caverns.layers import MOST_LAYER, layer_rows
+from idleonwikibot.subjects.world_5.the_caverns.monument_chest import (
+    MonumentChestCalculator,
+)
 from idleonwikibot.subjects.world_5.the_caverns.scaling import grid_rows
 from idleonwikibot.subjects.world_5.the_caverns.villagers import MOST_LEVEL, villager_rows
 
@@ -103,6 +109,7 @@ class Caverns(Subject):
     bellBonuses = Table("_bellBonuses_rows", key="bonus", notes=False)  # noqa: N815 - the module's name for the table
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
     braverySword = Values(BraverySwordRepo, row=BraverySwordCalculator)  # noqa: N815 - the module's name for the table
+    monumentChests = Values(MonumentChestRepo, row=MonumentChestCalculator)  # noqa: N815 - the module's name for the table
 
     built_by = _payload
 

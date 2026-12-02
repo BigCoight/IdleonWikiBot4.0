@@ -90,7 +90,7 @@ EXCEPTIONS: dict[str, int] = {
     "tests/test_cost_formula.py": 428,
     "tests/test_diffs.py": 901,
     "tests/test_enemy_group.py": 445,
-    "tests/test_item_source_repo.py": 1006,
+    "tests/test_item_source_repo.py": 985,
     "tests/test_layout.py": 423,
     "tests/test_logic.py": 1361,
     "tests/test_questions.py": 617,

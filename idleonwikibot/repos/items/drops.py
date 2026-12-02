@@ -19,6 +19,7 @@ from idleonwikibot.models._core.source_named_by import SourceNamedBy
 from idleonwikibot.models.items.item_source import ItemSource
 
 if TYPE_CHECKING:
+    from idleonwikibot.models.cards.card_choice import CardChoicesRecord
     from idleonwikibot.models.world_6.royal_armory.royal_parchment_drops import (
         RoyalParchmentDrops,
     )
@@ -309,3 +310,38 @@ def parchment_drops(rule: RoyalParchmentDrops, class_name: str, monster: Namer, 
                 condition=condition,
             )
         )
+
+
+#: The routes that take a critter's or a soul's own drop list over as theirs.
+TAKEN_OVER = frozenset({SourceKind.Trapping, SourceKind.Worship})
+
+
+def card_choices(choices: CardChoicesRecord, critters: list[tuple[str, str]], totems: list[tuple[int, str]],
+                 held: frozenset[str], map_name: Namer, found: Found) -> None:
+    """The card each trap gives for its critter, and each Worship battle for its totem.
+
+    **A critter's or a soul's own drop list names a card the game never gives
+    from it** (Sentient Cereal Card on most): a trap and a battle pick their
+    card by the critter's number or the totem in a chain of their own
+    (`CardChoicesRecord`). So the cards (``held``) `trapping` and
+    `rewards.worship` took over from those lists are dropped, and each chain's
+    card is added: a trap's named by its critter (its id and name), a battle's
+    by its totem's map (the totem's index and its map's). The roll moves with
+    the trap's time and the battle, and carries no chance.
+
+    Runs after `trapping` and `rewards.worship`.
+    """
+    for card in held & found.keys():
+        found[card] = [one for one in found[card] if not (one.kind in TAKEN_OVER and one.origin == "MonsterDropRepo")]
+    for own, shown in critters:
+        number = choices.trap.number_of(own)
+        card = choices.trap.card(number) if number is not None else ""
+        if card in held:
+            found[card].append(ItemSource(kind=SourceKind.Trapping, reference=own, name=shown,
+                                          named_by=SourceNamedBy.Row, origin="card_choices"))
+    for totem, map_index in totems:
+        card = choices.worship.card(totem)
+        if card in held:
+            name, named_by = map_name(map_index)
+            found[card].append(ItemSource(kind=SourceKind.Worship, reference=str(totem), name=name,
+                                          named_by=named_by, origin="card_choices"))

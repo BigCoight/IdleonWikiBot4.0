@@ -53,6 +53,9 @@ SITES: dict[str, tuple[Anchor, str]] = {
     # The Gaming shovel's nuggets per dig: the nugget count by the time stored, times the percent sum
     # of the Fractal Island, the bribe and the Arcade, and the Meritocracy vote's multiplier.
     "NuggetRegen": (Literal("FractalIslandBonus"), 'RandomEvent("FractalIslandBonus", 4, 999)'),
+    # The Arcade's Gold Balls from one pachinko hole: the hole's balls and the Slime's, times the
+    # extra percent and the server's multiplier, added to the balls owned.
+    "GoldBallGain": (Literal("ArcGballPCT"), '$_ + Companions(7)'),
 }
 
 #: Rules whose site is one step of a comma sequence: the rule is the whole sequence.
