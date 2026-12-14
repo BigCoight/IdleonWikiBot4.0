@@ -6,11 +6,35 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:JellyOperator|<table>}}. The tables: upgrades, tiers, obstructions, cells, cellLevels.
+-- An article draws a table with {{#invoke:JellyOperator|<table>}}. The tables: upgrades, obstructions, cells, cellLevels.
 
 local T = require('Module:GameTable')
 
 local layout = {}
+
+-- The Feverizer's row: a folded table of the fever each level unlocks, under its effect.
+local FEVER_COLUMNS = {
+    { id = 'level', head = 'LV', part = { kind = 'amount', field = 'level', align = 'center' } },
+    {
+        id = 'fever',
+        head = 'Fever Unlocked',
+        part = { kind = 'plain', field = 'name', bold = true, ['then'] = { { kind = 'plain', field = 'effect', before = '<br>' } } },
+    },
+}
+
+local function withFevers(row, drawn)
+    if not row.fevers then return drawn end
+    local rows = {}
+    for _, fever in ipairs(row.fevers) do
+        local cells = {}
+        for _, column in ipairs(FEVER_COLUMNS) do cells[column.id] = T.drawPart(column.part, fever) end
+        rows[#rows + 1] = { key = 'Feverizer ' .. fever.level, cells = cells }
+    end
+    local columns = {}
+    for _, column in ipairs(FEVER_COLUMNS) do columns[#columns + 1] = { id = column.id, head = column.head } end
+    return drawn .. '\n' .. T.draw(mw.getCurrentFrame(), { name = 'fevers', form = 'table', view = 'table only', class = 'wikitable mw-collapsible mw-collapsed',
+        caption = 'Fevers', columns = columns, rows = rows })
+end
 
 layout.upgrades = {
     caption = 'Upgrades',
@@ -39,6 +63,7 @@ layout.upgrades = {
             id = 'effect',
             field = 'effect',
             without_totals = true,
+            draw = withFevers,
             fill = {
                 ['{'] = { kind = 'perLevel', field = 'curve' },
                 ['}'] = { kind = 'perLevel', field = 'curve', form = 'multi' },
@@ -64,46 +89,6 @@ layout.upgrades = {
         },
         { kind = 'amount', head = 'Cost ×/LV', id = 'growth', field = 'growth', align = 'center' },
         { kind = 'amount', head = 'Cost to Max', id = 'total', field = 'costToMax', align = 'center' },
-    },
-}
-
-layout.tiers = {
-    caption = 'Upgrade Tiers',
-    form = 'table',
-    sections = {
-        field = 'upgrade',
-        level = 4,
-        sep = [[
-
-
-]],
-        heading = ' {value} ',
-    },
-    columns = {
-        { kind = 'amount', head = 'LV', id = 'level', field = 'level', align = 'center' },
-        {
-            kind = 'text',
-            head = 'Effect',
-            id = 'effect',
-            field = 'level_text',
-            trim = true,
-            fill = {
-                ['{'] = { kind = 'plain', field = 'bonus' },
-                ['}'] = { kind = 'plain', field = 'times' },
-                ['$'] = { kind = 'plain', field = 'dollar' },
-            },
-        },
-        {
-            kind = 'plain',
-            head = 'Fever Unlocked',
-            id = 'fever',
-            field = 'fever_name',
-            bold = true,
-            trim = true,
-            ['then'] = { { kind = 'plain', field = 'fever_effect', before = '<br>' } },
-        },
-        { kind = 'amount', head = 'Cost of LV', id = 'cost', field = 'cost', align = 'center' },
-        { kind = 'amount', head = 'Total Cost', id = 'total', field = 'costTotal', align = 'center' },
     },
 }
 

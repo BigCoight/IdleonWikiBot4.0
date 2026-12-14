@@ -9,8 +9,6 @@ This module lays out the tables of [[Module:JellyOperator/data.json]], which Idl
 |-
 | upgrades || <code><nowiki>{{#invoke:JellyOperator|upgrades}}</nowiki></code>
 |-
-| tiers || <code><nowiki>{{#invoke:JellyOperator|tiers}}</nowiki></code>
-|-
 | obstructions || <code><nowiki>{{#invoke:JellyOperator|obstructions}}</nowiki></code>
 |-
 | cells || <code><nowiki>{{#invoke:JellyOperator|cells}}</nowiki></code>

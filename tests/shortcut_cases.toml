@@ -852,12 +852,12 @@
 "method" = 2
 
 ["subjects"."subjects/world_7/jelly_operation/jelly_operator.py"]
-"formula" = 6
-"lambda" = 6
-"lookup" = 21
-"method" = 21
+"formula" = 3
+"lambda" = 2
+"lookup" = 17
+"method" = 17
 "pending" = 1
-"rounding" = 20
+"rounding" = 16
 "untyped read" = 4
 
 ["subjects"."subjects/world_7/legend_talents/legend_talents.py"]

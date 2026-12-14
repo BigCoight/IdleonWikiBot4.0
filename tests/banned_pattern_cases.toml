@@ -477,7 +477,7 @@
 "subjects/world_5/the_caverns/villagers.py" = 1
 "subjects/world_5/the_caverns/workshop.py" = 3
 "subjects/world_7/coral_reef/coral_reef.py" = 1
-"subjects/world_7/jelly_operation/jelly_operator.py" = 6
+"subjects/world_7/jelly_operation/jelly_operator.py" = 5
 "subjects/world_7/minehead/minehead.py" = 1
 "subjects/world_7/spelunking/auto.py" = 2
 "subjects/world_7/sushi_station/sushi_station.py" = 3
@@ -941,7 +941,7 @@
 "subjects/world_7/big_fish/big_fish.py" = 3
 "subjects/world_7/coral_reef/coral_reef.py" = 21
 "subjects/world_7/gallery/gallery.py" = 3
-"subjects/world_7/jelly_operation/jelly_operator.py" = 20
+"subjects/world_7/jelly_operation/jelly_operator.py" = 15
 "subjects/world_7/legend_talents/legend_talents.py" = 6
 "subjects/world_7/luminous_menagerie/menagerie.py" = 3
 "subjects/world_7/meritocracy/multi_meritocracy.py" = 2
