@@ -47,3 +47,9 @@ def test_a_plushie_level_is_its_bonus_and_amount_or_text_alone(tmp_path: Path) -
 def test_a_code_keeps_its_letters(tmp_path: Path) -> None:
     (code,) = DailyGiftCodeRepo.load(_build(tmp_path)).as_list
     assert (code.code, str(code.reward)) == ("DIGDUGWOW", "5 Mining Gifts")
+
+
+def test_a_set_lists_its_rewards_in_the_odds_order(tmp_path: Path) -> None:
+    mining = DailyGiftSetRepo.load(_build(tmp_path)).as_list[0]
+    assert mining.rewards()[0] == "Plushie4" and mining.rewards()[-1] == "Misc" and len(mining.rewards()) == 9
+

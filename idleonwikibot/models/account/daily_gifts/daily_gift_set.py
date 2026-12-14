@@ -74,3 +74,8 @@ class DailyGiftSet(Model):
 
     def render(self) -> str:
         return f"set {self.set}: {self.bonus_0.stat}"
+
+    def rewards(self) -> list[str]:
+        """Columns 0 to 8 in order: the reward `RewardType` returns for each place of `RewardOdds`."""
+        return [self.top_plushie, self.nametag, self.cape, self.hat, self.plushie_3, self.plushie_2,
+                self.plushie_1, self.plushie_0, self.misc]
