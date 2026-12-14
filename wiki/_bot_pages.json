@@ -6066,6 +6066,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:JellySlots",
+  "revid": 108189,
+  "summary": "Slot purchases and free slots, laid out from the bot's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots/data.json",
+  "revid": 108197,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots/doc",
+  "revid": 108191,
+  "summary": "The module's tables",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:JellySlots/test",
   "revid": 108127,
   "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
