@@ -3324,6 +3324,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Cards",
+  "revid": 108180,
+  "summary": "Card drop calculator",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cards/data.json",
+  "revid": 108179,
+  "summary": "data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Cards/test2",
   "revid": 108150,
   "summary": "Sandbox copy",
