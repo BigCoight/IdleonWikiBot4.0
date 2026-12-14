@@ -24,22 +24,6 @@ kind = "agrees"
 why = "the building screen fills its { with NotateNumber(1 + Holes(\"B_UPG\", 53) / 100), what SnailStuff multiplies by"
 
 [[row]]
-repository = "KillroySkullShopRepo"
-key = "16"
-text = "Permanently boosts the drops of Masterclasses by {x"
-kind = "shown"
-page = "Killroy's Slaughterhouse"
-why = "the shop shows v; Summoning(\"AllMasterclassDropz\") multiplies by 1 + v/100"
-
-[[row]]
-repository = "TalentRepo"
-key = "237"
-text = "{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars."
-kind = "shown"
-page = "Royal Guardian"
-why = "Spelunk(\"SpelunkingEfficiency\") and SpelunkingSpeed read GetTalentNumber(1/2, 237), the playing character's own SkillLevels; the talents beside it that work on all characters are read with getbonus2(..., -1)"
-
-[[row]]
 repository = "SailingArtifactRepo"
 key = "Dreamcatcher"
 text = "Your loot pile can hold +{ more sailing chests at once! What a dream situation!"
@@ -69,3 +53,211 @@ text = "All equipment gives }x more DEF stat."
 kind = "shown"
 page = "Upgrade Vault"
 why = "TotalStats Defence adds VaultUpgBonus(46) to the AlchBubbles.DefPct sum with card 15 and companion 21, inside one 1 + (...)/100 factor"
+
+[[row]]
+repository = "BallotBonusRepo"
+key = "5"
+text = "}x Kill per Kill, making monster kills worth more for portals and Deathnote"
+kind = "shown"
+page = "Bonus Ballot"
+why = "the text shows the value as its own 1 + v/100; the code reads Summoning('VotingBonusz', 5, 0) as one term of a 1 + (...)/100 sum in Kill Per Kill (ArbitraryCode.KillPerKill), with Tundra Killer Ring, Nebula Killer Ring, Dune Killer Ring, Magma Killer Ring and 6 more, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "CompassUpgrade"
+key = "Circle Supremacy"
+text = "All Circle shaped Compass bonuses give }x higher bonuses!"
+kind = "shown"
+page = "Windwalker"
+why = "the text shows the value as its own 1 + v/100; the code reads Windwalker('CompassBonus', 39, 0) as one term of a 1 + (...)/100 sum in Windwalker.CompassBonus (Windwalker.CompassBonus), with Abomination Slayer XXI, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "EmperorBonusRepo"
+key = "1"
+text = "}x Deathbringer Extra Bones"
+kind = "shown"
+page = "The Emperor"
+why = "the text shows the value as its own 1 + v/100; the code reads Thingies('EmperorBon', 1, 0) as one term of a 1 + (...)/100 sum in Summoning.GrimoireBonesDropDEC (Summoning.GrimoireBonesDropDEC), with BONE BUBBLE, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "EmperorBonusRepo"
+key = "4"
+text = "}x Windwalker Extra Dust"
+kind = "shown"
+page = "The Emperor"
+why = "the text shows the value as its own 1 + v/100; the code reads Thingies('EmperorBon', 4, 0) as one term of a 1 + (...)/100 sum in Compass Dust (Windwalker.ExtraDust), with DUST BUBBLE, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "EmperorBonusRepo"
+key = "6"
+text = "}x Arcane Cultist Extra Tachyons"
+kind = "shown"
+page = "The Emperor"
+why = "the text shows the value as its own 1 + v/100; the code reads Thingies('EmperorBon', 6, 0) as one term of a 1 + (...)/100 sum in Tachyon Gain (ArcaneType.ExtraTachyon), with TACHYON BUBBLE, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "EmperorBonusRepo"
+key = "8"
+text = "}x Summoning Winner Bonuses"
+kind = "shown"
+page = "The Emperor"
+why = "the text shows the value as its own 1 + v/100; the code reads Thingies('EmperorBon', 8, 0) as one term of a 1 + (...)/100 sum in Winner Bonus Multi (Summoning.WinBonus), with 31, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "EquipmentSetRepo"
+key = "GODSHARD_SET"
+text = "}x Higher Winners Bonuses from Summoning"
+kind = "shown"
+page = "Set Bonuses"
+why = "the text shows the value as its own 1 + v/100; the code reads GetSetBonus('GODSHARD_SET', 'Bonus', 0, 0) as one term of a 1 + (...)/100 sum in Winner Bonus Multi (Summoning.WinBonus), with The Winz Lantern, Spectre Stars, Regalis My Beloved, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "EquipmentSetRepo"
+key = "TROLL_SET"
+text = "}x Higher Bonuses from Tome"
+kind = "shown"
+page = "Set Bonuses"
+why = "the text shows the value as its own 1 + v/100; the code reads GetSetBonus('TROLL_SET', 'Bonus', 0, 0) as one term of a 1 + (...)/100 sum in Summoning.TomeBonus (Summoning.TomeBonus); TalentCalc.TalentCalc (TalentCalc.TalentCalc); Thingies.LoreEpiBon (Thingies.LoreEpiBon), with Grey Tome Book, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "GamingShopUpgradeRepo"
+key = "King Rat of Olde (Upgrade 3)"
+text = "}x chance to find Crowns"
+kind = "shown"
+page = "Gaming"
+why = "the text shows the value as its own 1 + v/100; the code reads GamingStatType('RatShopBonuses', 2, 0) as one term of a 1 + (...)/100 sum in King Rat Crown Chance (GamingStatType.RatCrownOdds), with Bonus 65, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "GrimoireUpgradeRepo"
+key = "Grey Tome Book"
+text = "}x higher bonuses from the Tome"
+kind = "shown"
+page = "Grimoire"
+why = "the text shows the value as its own 1 + v/100; the code reads Summoning('GrimoireUpgBonus', 17, 0) as one term of a 1 + (...)/100 sum in Summoning.TomeBonus (Summoning.TomeBonus); TalentCalc.TalentCalc (TalentCalc.TalentCalc); Thingies.LoreEpiBon (Thingies.LoreEpiBon), with TROLL_SET, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "GrimoireUpgradeRepo"
+key = "Superior Crop Research"
+text = "}x higher bonuses from the Crop Scientist"
+kind = "shown"
+page = "Grimoire"
+why = "the text shows the value as its own 1 + v/100; the code reads Summoning('GrimoireUpgBonus', 22, 0) as one term of a 1 + (...)/100 sum in FarmingStuffs.CropSCbonMulti (FarmingStuffs.CropSCbonMulti); FarmingStuffs.CropSCbonus (FarmingStuffs.CropSCbonMulti), with SCIENTERRIFIC, Properly Funded Research, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "JarCollectible"
+key = "16"
+text = "}x Faster study rate for villager Bolaia"
+kind = "shown"
+page = "Jars"
+why = "the text shows the value as its own 1 + v/100; the code reads Holes('JarCollectibleBonus', 16, 0) as one term of a 1 + (...)/100 sum in Holes.BolaiaStudyRate (Holes.BolaiaStudyRate), with Study Hall Stamp, Study All Nighter, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "JellyObstructionRepo"
+key = "14"
+text = "}x Drop Rate"
+kind = "shown"
+page = "Jelly Operator"
+why = "the text shows the value as its own 1 + v/100; the code reads JellyOperation('RoG_BonusQTY', 14, 0) as one term of a 1 + (...)/100 sum in Drop Rate (TotalStats.Drop_Rarity), with Unagi Nigiri, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "JellyObstructionRepo"
+key = "28"
+text = "All earned Emperor Bonuses are }x bigger than before!"
+kind = "shown"
+page = "Jelly Operator"
+why = "the text shows the value as its own 1 + v/100; the code reads JellyOperation('RoG_BonusQTY', 28, 0) as one term of a 1 + (...)/100 sum in Thingies.EmperorBon (Thingies.EmperorBon), with Vicar of the Emperor, Bonus 51, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "LabJewelRepo"
+key = "Black Diamond Rhinestone"
+text = "All meals now give a 1.}x higher bonus! Go ahead and check it out at the Dinner Menu! @ Doesn't apply to the meal that gives Line Width bonus."
+kind = "shown"
+page = "Laboratory"
+why = "the text shows the value as its own 1 + v/100; the code reads MainframeBonus(116) as one term of a 1 + (...)/100 sum in Meal Bonus Multi (CookingR.CookingMealBonusMultioo), with Red Mushroom, Sheepie, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "LabJewelRepo"
+key = "Pyrite Pyramite"
+text = "All players deal 1.}x more damage. This bonus is applied TWICE if all 4 Orange Jewels are active."
+kind = "shown"
+page = "Laboratory"
+why = "the text shows the value as its own 1 + v/100; the code reads MainframeBonus(110) as one term of a 1 + (...)/100 sum in Damage (DamageDealed.Max), with Gilded Sword, Purple Salt, Chizoar Helmet, Skulled Helmet of the Divine and 59 more, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "LegendTalentRepo"
+key = "Davey Jones Returns"
+text = "}x bonus to all the same stats that 'Davey Jones Training' gives, check it in W5 Gemshop. Also, -{% Minimum Travel Time"
+kind = "shown"
+page = "Legend Talents"
+why = "the text shows the value as its own 1 + v/100; the code reads Thingies('LegendPTS_bonus', 11, 0) as one term of a 1 + (...)/100 sum in Artifact Chance (Sailing.DaveyJonesBonus); Captain EXP (Sailing.DaveyJonesBonus); Minimum Sailing Time (Sailing.Minimumtraveltime), with SIEGE BREAKER, Dog, Bonuses/World 5/2, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "ResearchGridBonusRepo"
+key = "149"
+text = "You can now speak to Glimbo, and make trades with him! Also boosts coins dropped by monsters by }x!"
+kind = "shown"
+page = "Research"
+why = "the text shows the value as its own 1 + v/100; the code reads ResearchStuff('Grid_Bonus', 149, 0) as one term of a 1 + (...)/100 sum in Coins (ArbitraryCode.MonsterCash), with Glimbo BOGO Offer, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "SneakingItemRepo"
+key = "NjTrP6"
+text = "}x Kill per Kill"
+kind = "shown"
+page = "Sneaking"
+why = "the text shows the value as its own 1 + v/100; the code reads Ninja('PristineBon', 6, 0) as one term of a 1 + (...)/100 sum in Kill Per Kill (ArbitraryCode.KillPerKill), with Monster Decimator, KILL PER KILL, Fibers of Absence, POTENT HEMLOCK and 3 more, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "SneakingUpgradeRepo"
+key = "Looting Ambition"
+text = "Successfully sneaking now has a small chance of finding items. }x Item Find Chance."
+kind = "shown"
+page = "Sneaking"
+why = "the text shows the value as its own 1 + v/100; the code reads Ninja('NLbonuses', 14, 0) as one term of a 1 + (...)/100 sum in Ninja.ItemFindOdds (Ninja.ItemFindOdds), with Meteorite, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "SneakingUpgradeRepo"
+key = "Thick Skin"
+text = "When detected, getting Knocked Out lasts for }x less time."
+kind = "shown"
+page = "Sneaking"
+why = "the text shows the value as its own 1 + v/100; the code reads Ninja('NLbonuses', 15, 0) as one term of a 1 + (...)/100 sum in Ninja.KOtime (Ninja.KOtime), with Taunting Mark, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "SpelunkingUpgradeRepo"
+key = "Uncanny Ability to Find Narrow Passages"
+text = "You are now }x more likely to find the hole to the next Depth, making it easier to descend! Most of these are barely big enough to squeeze into... which is PERFECT!"
+kind = "shown"
+page = "Spelunking Shop"
+why = "the text shows the value as its own 1 + v/100; the code reads Spelunk('ShopUpgBonus', 18, 0) as one term of a 1 + (...)/100 sum in Spelunk.HolesToNextFloor (Spelunk.HolesToNextFloor), with DEEP DEPTH, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "Sushi"
+key = "Caviar Supreme"
+text = "}x bonuses from ALL Research upgrades"
+kind = "shown"
+page = "Sushi Station"
+why = "the text shows the value as its own 1 + v/100; the code reads SushiStuff('RoG_BonusQTY', 53, 0) as one term of a 1 + (...)/100 sum in ResearchStuff.Grid_Bonus_Allmulti (ResearchStuff.Grid_Bonus_Allmulti), with Pirate Deckhand, 71, 72, 76, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "Sushi"
+key = "Unagi Nigiri"
+text = "}x Drop Rate"
+kind = "shown"
+page = "Sushi Station"
+why = "the text shows the value as its own 1 + v/100; the code reads SushiStuff('RoG_BonusQTY', 48, 0) as one term of a 1 + (...)/100 sum in Drop Rate (TotalStats.Drop_Rarity), with Gold Bangle, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "TesseractUpgradeRepo"
+key = "Gambit Grandmaster"
+text = "}x higher total PTS in the Gambit Cavern"
+kind = "shown"
+page = "Tesseract"
+why = "the text shows the value as its own 1 + v/100; the code reads ArcaneType('ArcaneUpgBonus', 47, 0) as one term of a 1 + (...)/100 sum in Gambit Points (Holes2.GambitPTSmulti), with 13, The Sicilian, 2:7, DEEP BLUE SQUARE and 1 more, so it raises that sum rather than multiplying on its own"
+
+[[row]]
+repository = "TesseractUpgradeRepo"
+key = "Vicar of the Emperor"
+text = "All bonuses from defeating The Emperor are }x higher"
+kind = "shown"
+page = "Tesseract"
+why = "the text shows the value as its own 1 + v/100; the code reads ArcaneType('ArcaneUpgBonus', 48, 0) as one term of a 1 + (...)/100 sum in Thingies.EmperorBon (Thingies.EmperorBon), with Bonus 51, Strabbury, so it raises that sum rather than multiplying on its own"

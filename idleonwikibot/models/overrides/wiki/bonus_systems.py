@@ -33,6 +33,7 @@ class BonusSystemsSystem(OverrideRow):
     case: str | None = None
     second: str | None = None
     dollar: str | None = None
+    reads_save: bool = False
     strip: str | None = None
     fixed: str | None = None
     pages: list[str] = []

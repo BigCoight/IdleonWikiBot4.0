@@ -26,6 +26,7 @@ from idleonwikibot.core.bonuses.text_effect import (
     Mismatch,
     armory_reads,
     judgements,
+    mismatches,
     term_names,
     vault_reads,
 )
@@ -86,6 +87,9 @@ def _others(names: tuple[str, ...]) -> str:
     """The bonuses a row is summed with: those named, then a count of the rest."""
     named = [one for one in names if one]
     rest = len(names) - len(named)
+    if len(named) > 2:  # a note names two; the rest are counted
+        rest += len(named) - 2
+        named = named[:2]
     if rest:
         named.append(f"{rest} other bonus{'es' if rest > 1 else ''}")
     return listed(named)
@@ -193,6 +197,15 @@ def vault_notes(upgrades: Sequence[object], stats: Iterable[StatBonus]) -> list[
             continue
         notes[int(found.key)].append(mismatch_note(found))
     return [" ".join(held) or None for held in notes]
+
+
+def summed_notes(stats: Iterable[StatBonus]) -> dict[tuple[str, str], str]:
+    """The generated note of each bonus row whose text shows its own multiplier where the code adds it
+    to one percentage sum, by repository and key; none where a person judged the text to agree
+    (``overrides/names/text_effect.toml``). ``stats`` is the bonus flow."""
+    agreed = [one for one in judgements() if one.kind == "agrees"]
+    return {(found.repository, found.key): mismatch_note(found) for found in mismatches(stats)
+            if found.kind == SUMMED and not any(one.covers(found) for one in agreed)}
 
 
 def armory_notes(upgrades: Sequence[object]) -> list[str | None]:

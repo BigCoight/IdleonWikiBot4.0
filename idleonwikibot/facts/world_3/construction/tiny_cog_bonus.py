@@ -46,7 +46,7 @@ TINY_COG_BONUS = Fact(
         {
             "rules": InBlock("ResearchStuff", RulesRead("ResearchStuff", ("SmallCogBonus",))),
             "labels": Pieces(
-                (Same("$labels[Number2Letter.indexOf($_)]"),), holes={"labels": Strings()},
+                (Same('"_*" + $_.replace($_, "#", "") + $labels[Number2Letter.indexOf($_)]'),), holes={"labels": Strings()},
                 anchor=Literal("MultiplierInfo"),
             ),
         },

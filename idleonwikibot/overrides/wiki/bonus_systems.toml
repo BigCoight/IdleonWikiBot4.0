@@ -34,6 +34,8 @@
 #   formula    = "bonusFormula"          # the row's rule as a calculator formula,
 #                                        #   its curve where `curve` gives none
 #   dollar     = "dollarCurve"           # the curve `$` stands for (a fill's)
+#   reads_save = true                    # `{` is the player's own save, not a curve of the row
+#                                        #   (the card set bonuses, read through CardSetBonuses)
 #   marks      = "markCurves"            # a curve for each mark of the text, each
 #                                        #   filled from its own (a Lamp wish's {}~)
 #   (curve, formerly)                    # the row's per-level scaling, for
@@ -552,6 +554,7 @@ name = "Gambit Bonus"
 repository = "CardSetBonusRepo"
 page = "Cards"
 name = "Card Set Bonus"
+reads_save = true
 
 [[system]]
 repository = "AtomColliderRepo"
