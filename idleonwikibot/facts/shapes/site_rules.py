@@ -10,6 +10,7 @@ and the terms a page sets. The branches it calls are stored with every rules fac
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -30,7 +31,7 @@ if TYPE_CHECKING:
 
 def site_rules_fact(
     name: str,
-    sites: dict[str, tuple[Anchor, str] | SiteRule],
+    sites: Mapping[str, tuple[Anchor, str] | SiteRule],
     about: str,
     page_inputs: dict[str, dict[str, str]] | None = None,
     *,
