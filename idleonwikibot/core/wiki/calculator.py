@@ -7,6 +7,7 @@ written from the game's rule (`core.wiki.rule_pricing`), and reads the inputs an
 from __future__ import annotations
 
 from idleonwikibot.core.wiki.row import Row
+from idleonwikibot.models._core.rule_price import RuleFormula
 
 
 class CalculatorInput(Row):
@@ -26,3 +27,13 @@ class CalculatorOutput(Row):
     label: str
     formula: str
     words: str
+
+
+class RuleOutput(Row):
+    """An output that is one rule: its formula written from the game's rule when the row is
+    published (``core.wiki.rule_pricing.written_formula``), in the rule's page inputs, which boxes of the
+    same names set."""
+
+    id: str
+    label: str
+    formula: RuleFormula

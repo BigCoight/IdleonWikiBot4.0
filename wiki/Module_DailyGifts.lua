@@ -7,7 +7,8 @@
 -- option.
 --
 -- {{#invoke:DailyGifts|calendar}}         today's gift and the next two weeks, from the date the page is read on.
--- {{#invoke:DailyGifts|rewards|set=<n>}}  a set's rewards with their chances in a gift box (set 0 by default).
+-- {{#invoke:DailyGifts|rewards}}          every open set's rewards with their chances in a gift box, a table each.
+-- {{#invoke:DailyGifts|rewards|set=<n>}}  one set's rewards.
 -- {{#invoke:DailyGifts|boxes}}            how many rewards each kind of box gives.
 -- {{#invoke:DailyGifts|plushies}}         every plushie, with each level's bonus and the copies it needs.
 -- {{#invoke:DailyGifts|bonuses}}          each set's four bonuses and how each is applied.
@@ -127,10 +128,9 @@ end
 -- The set's reward columns, in the order of its chances.
 local REWARD_FIELDS = { 'topPlushie', 'nametag', 'cape', 'hat', 'plushie3', 'plushie2', 'plushie1', 'plushie0', 'misc' }
 
--- A set's rewards with their chances in a gift box.
-function p.rewards(frame)
+-- One set's rewards with their chances in a gift box, captioned with the set's name where asked.
+local function setRewards(frame, set, caption)
     local d = data()
-    local set = tonumber(frame.args.set) or 0
     local row = d.sets[set + 1]
     local rows = {}
     for _, one in ipairs(d.rewards[set + 1] or {}) do
@@ -140,10 +140,21 @@ function p.rewards(frame)
         }
     end
     return T.draw(frame, {
-        name = 'rewards',
+        name = 'rewards' .. set,
+        caption = caption and setName(set) or nil,
         columns = { { id = 'reward', head = 'Reward' }, { id = 'chance', head = 'Chance', align = 'right' } },
         rows = rows,
     })
+end
+
+-- A set's rewards with their chances in a gift box (set=); without set=, every set the calendar
+-- draws from, each its own table under its name.
+function p.rewards(frame)
+    local set = tonumber(frame.args.set)
+    if set then return setRewards(frame, set, false) end
+    local out = {}
+    for each = 0, data().setsOpen - 1 do out[#out + 1] = setRewards(frame, each, true) end
+    return table.concat(out, '\n')
 end
 
 -- How many rewards each kind of box gives.
