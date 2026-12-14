@@ -6,6 +6,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
+from idleonwikibot.core.bonuses.branches import Bound
 from idleonwikibot.core.bonuses.places import (
     RulePlaces,
     cavern_names,
@@ -62,11 +63,10 @@ class OwnReads:
     """What one rule's own formula reads, before other rules are followed."""
 
     grants: list[StatBonusGrant]
-    #: The rules it reads, each with whether it reads it inside a percentage,
-    #: the place it reads it in ("" wherever the stat counts), and the monsters
-    #: it counts against ("" any), the argument it is read with (``via_argument``), and how
-    #: the read stacks here.
-    includes: list[tuple[str, bool, str, str, str, frozenset[Stacking]]]
+    #: The rules it reads, each with whether it reads it inside a percentage, the place it reads it in
+    #: ("" wherever the stat counts), the monsters it counts against ("" any), the argument it is read
+    #: with (``via_argument``), how the read stacks here, and the inputs it binds (:meth:`Formulas.bound`).
+    includes: list[tuple[str, bool, str, str, str, frozenset[Stacking], Bound]]
     unresolved: list[StatBonusTerm]
     places: RulePlaces
     #: The grants whose value the rule only stores, each with where.
@@ -109,6 +109,7 @@ class StatBonusRepo(Repository[StatBonus]):
             merged["blocks"].update(screens.model_dump()["blocks"])
             merged["refused"].update(screens.refused)
         self.formulas = formulas = Formulas.from_record(merged)
+        formulas.inputs = record.inputs() | ({} if screens is None else screens.inputs())
         sources, working = bonus_terms()
         totals = equipment_totals()
         resolver = Resolver(self._repositories({one.repository for one in sources}
@@ -119,6 +120,7 @@ class StatBonusRepo(Repository[StatBonus]):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
         names = stat_names()
         direct = self.own_reads = {}
+        bound_reads: dict[tuple[str, Bound], OwnReads] = {}
         self._lengths: dict[str, dict[str, int]] = {}
         for table, fact in COMPUTED_LISTS.items():
             lists = self.fact(fact)
@@ -126,10 +128,10 @@ class StatBonusRepo(Repository[StatBonus]):
                 self.version.problem(f"{fact.name} was not read: reads of {table} past a list's end are kept")
             self._lengths[table] = dict(lists.lengths) if lists is not None else {}
 
-        def own(rule: str) -> OwnReads:
-            if rule not in direct:
-                direct[rule] = self._direct(rule, formulas, resolver, totals)
-            return direct[rule]
+        def own(rule: str, bound: Bound = ()) -> OwnReads:
+            if (rule, bound) not in bound_reads:
+                bound_reads[rule, bound] = self._direct(rule, formulas, resolver, totals, bound)
+            return bound_reads[rule, bound] if bound else direct.setdefault(rule, bound_reads[rule, bound])
 
         place_names = self._place_names()
         for rule in formulas.rules:
@@ -184,15 +186,14 @@ class StatBonusRepo(Repository[StatBonus]):
 
     @staticmethod
     def _expanded(
-        rule: str, own: Callable[[str], OwnReads], names: Mapping[str, str]
+        rule: str, own: Callable[[str, Bound], OwnReads], names: Mapping[str, str]
     ) -> tuple[list[StatBonusGrant], list[str], list[StatBonusTerm], dict[str, list[str]],
                dict[str, list[str]]]:
         """The stat's grants with those of every unnamed rule it reads.
 
-        A rule with a name is a stat of its own (LUK in Drop Rate) and stays an
-        include. A rule without one is a piece of this stat's formula (Drop
-        Rate's Glunko multiplier) and its rows are this stat's, each saying the
-        rule it came through. A row read inside a percentage factor of this
+        A rule with a name is a stat of its own (LUK in Drop Rate) and stays an include. A rule
+        without one is a piece of this stat's formula (Drop Rate's Glunko multiplier) and its rows
+        are this stat's, each saying the rule it came through. A row read inside a percentage factor of this
         formula is a percentage here, whatever it is inside its own rule; a row
         of a piece read in a place counts in that place.
 
@@ -201,19 +202,19 @@ class StatBonusRepo(Repository[StatBonus]):
             unresolved terms, the named stats read in each place, and those
             read only against some monsters.
         """
-        mine = own(rule)
+        mine = own(rule, ())
         grants = list(mine.grants)
         unresolved = list(mine.unresolved)
         includes: list[str] = []
         held: dict[str, list[str]] = {}
         aimed: dict[str, list[str]] = {}
-        seen = {(rule, "", "", "")}
+        seen: set[tuple[str, str, str, str, Bound]] = {(rule, "", "", "", ())}
         queue = list(mine.includes)
         while queue:
-            target, inside, where, against, argument, outer = queue.pop(0)
-            if (target, where, against, argument) in seen:
+            target, inside, where, against, argument, outer, binding = queue.pop(0)
+            if (target, where, against, argument, binding) in seen:
                 continue
-            seen.add((target, where, against, argument))
+            seen.add((target, where, against, argument, binding))
             if target in names:
                 if against:
                     kept = aimed.setdefault(against, [])
@@ -224,7 +225,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 if target not in kept:
                     kept.append(target)
                 continue
-            theirs = own(target)
+            theirs = own(target, binding)
             grants.extend(one.model_copy(update={"via": target, "via_argument": argument,
                                                  "percent": one.percent or inside,
                                                  "where": where or one.where,
@@ -233,9 +234,9 @@ class StatBonusRepo(Repository[StatBonus]):
                           for one in theirs.grants)
             unresolved.extend(theirs.unresolved)
             queue.extend((deeper, inside or deeper_inside, where or deeper_where, against or deeper_against,
-                          deeper_argument, outer if _factor(outer) else deeper_outer)
-                         for deeper, deeper_inside, deeper_where, deeper_against, deeper_argument, deeper_outer
-                         in theirs.includes)
+                          deeper_argument, outer if _factor(outer) else deeper_outer, deeper_binding)
+                         for deeper, deeper_inside, deeper_where, deeper_against, deeper_argument, deeper_outer,
+                         deeper_binding in theirs.includes)
         return grants, includes, unresolved, held, aimed
 
     @staticmethod
@@ -271,13 +272,11 @@ class StatBonusRepo(Repository[StatBonus]):
         return names
 
     def _direct(self, rule: str, formulas: Formulas, resolver: Resolver,
-                totals: tuple[Total, ...] = ()) -> OwnReads:
-        """The rule's own grants, the rules it reads, and its unresolved terms.
-
-        A term read in two places is a grant in each (:mod:`core.bonuses.places`).
-        """
+                totals: tuple[Total, ...] = (), bound: Bound = ()) -> OwnReads:
+        """The rule's own grants, the rules it reads, and its unresolved terms, in the branches ``bound`` runs.
+        A term read in two places is a grant in each (:mod:`core.bonuses.places`)."""
         grants: list[StatBonusGrant] = []
-        includes: list[tuple[str, bool, str, str, str, frozenset[Stacking]]] = []
+        includes: list[tuple[str, bool, str, str, str, frozenset[Stacking], Bound]] = []
         unresolved: list[StatBonusTerm] = []
         stored: list[StatBonusGrant] = []
         percent = formulas.percent(rule)
@@ -288,17 +287,18 @@ class StatBonusRepo(Repository[StatBonus]):
         def wheres(term: Term) -> list[str]:
             return [str(one) if one is not None else "" for one in found.terms.get(term) or [None]]
 
-        for term in formulas.terms(rule):
+        for term in formulas.terms(rule, bound):
             source = resolver.source_of(term, rule)
             target = formulas.reference(term)
             if target is not None and (source is None or source.descends):
                 if target != rule:
                     against = found.targets.get(term, "")
-                    argument = _block_argument(term, target)
+                    argument, binding = _block_argument(term, target), formulas.bound(term, target)
                     for where in wheres(term):
-                        if (target, where, against, argument) not in {
-                                (one, at, on, said) for one, _, at, on, said, _ in includes}:
-                            includes.append((target, term in percent, where, against, argument, frozenset(stacking.get(str(term), ()))))
+                        if (target, where, against, argument, binding) not in {
+                                (one, at, on, said, bind) for one, _, at, on, said, _, bind in includes}:
+                            includes.append((target, term in percent, where, against, argument,
+                                             frozenset(stacking.get(str(term), ())), binding))
                 if source is None:
                     continue
             if term.name in GUARD_CALLS or resolver.is_working(term, rule):
@@ -389,9 +389,8 @@ class StatBonusRepo(Repository[StatBonus]):
 def _block_argument(term: Term, target: str) -> str:
     """The arguments a whole-block rule is read with (``TalentEnh(79)`` gives ``79``), "" for a keyed rule.
 
-    A keyed rule's argument is its name (``SkillStats.AllSkillxpz``); a block with no
-    dispatch (``TalentEnh.TalentEnh``) branches on its argument inside, and the
-    argument is otherwise lost.
+    A keyed rule's argument is its name (``SkillStats.AllSkillxpz``); a block with no dispatch
+    (``TalentEnh.TalentEnh``) branches on its argument inside, and the argument is otherwise lost.
     """
     if target != f"{term.name}.{term.name}" or not term.args:
         return ""

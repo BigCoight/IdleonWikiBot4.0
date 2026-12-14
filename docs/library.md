@@ -109,7 +109,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
 - class `PickedRepo` (`repos._core.declared`): A rule's choice on each row of another repository (:class:`Picked`)
 - class `TestedRepo` (`repos._core.declared`): A yes-or-no rule's answer on each row of another repository (:class:`Tested`)
-- class `ValuedRepo` (`repos._core.declared`): A rule's number on each row of another repository, or once (:class:`Valued`)
+- class `ValuedRepo` (`repos._core.declared`): A rule's number on each row of another repository, or once (:class:`Valued`); run with the save slots :meth:`given` sets, none by default (a case a page shows, such as an item owned)
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 
