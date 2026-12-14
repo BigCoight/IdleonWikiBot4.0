@@ -8,5 +8,6 @@ export interface TaskModel {
     secondLine: GameText,
     thresholds?: number[],
     group?: number,
+    position?: number,
     targets?: string[]
 }

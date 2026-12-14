@@ -206,6 +206,259 @@ export const initSkillingNodeRepo = () => {
             "nest": ""
         }),
         new SkillingNodeBase(11, <SkillingNodeModel>{
+            "id": "Ore1",
+            "skill": "MINING",
+            "name": "Sparkie",
+            "defence": 75000000000,
+            "exp": 10000000,
+            "firstChance": 18750000000,
+            "everyHit": 749321132813,
+            "moreItems": [
+                12000000000000,
+                60750000000000,
+                192000000000000
+            ],
+            "areas": [
+                "Firespark Gulch"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(12, <SkillingNodeModel>{
+            "id": "Ore2",
+            "skill": "MINING",
+            "name": "Flintil",
+            "defence": 2000000000000,
+            "exp": 25000000,
+            "firstChance": 500000000000,
+            "everyHit": 19981896875000,
+            "moreItems": [
+                320000000000000,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Firespark Gulch"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(13, <SkillingNodeModel>{
+            "id": "Ore3",
+            "skill": "MINING",
+            "name": "Lunarite",
+            "defence": 600000000000000,
+            "exp": 100000000,
+            "firstChance": 150000000000000,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Astronomer Passageway"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(14, <SkillingNodeModel>{
+            "id": "Ore4",
+            "skill": "MINING",
+            "name": "Celestium",
+            "defence": 1e+16,
+            "exp": 500000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Astronomer Passageway"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(15, <SkillingNodeModel>{
+            "id": "Ore5",
+            "skill": "MINING",
+            "name": "Faberge",
+            "defence": 3e+18,
+            "exp": 4000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Dwarven Upper Village"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(16, <SkillingNodeModel>{
+            "id": "Ore6",
+            "skill": "MINING",
+            "name": "Vampirium",
+            "defence": 5e+23,
+            "exp": 30000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Dwarven Upper Village"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(17, <SkillingNodeModel>{
+            "id": "Ore7",
+            "skill": "MINING",
+            "name": "Glausse",
+            "defence": 2.5e+28,
+            "exp": 250000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Dwarven Lower Village"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(18, <SkillingNodeModel>{
+            "id": "Ore8",
+            "skill": "MINING",
+            "name": "Evermere",
+            "defence": 7.5e+31,
+            "exp": 1000000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Dwarven Lower Village",
+                "Blunder Mountain Core"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(19, <SkillingNodeModel>{
+            "id": "Ore9",
+            "skill": "MINING",
+            "name": "Molt",
+            "defence": 1e+38,
+            "exp": 5000000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Crimsondrop Cave"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(20, <SkillingNodeModel>{
+            "id": "Ore10",
+            "skill": "MINING",
+            "name": "Bauble",
+            "defence": 9e+44,
+            "exp": 60000000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Crimsondrop Cave"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(21, <SkillingNodeModel>{
+            "id": "Ore11",
+            "skill": "MINING",
+            "name": "Gemerald",
+            "defence": 2e+48,
+            "exp": 500000000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Glistening Gallows"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(22, <SkillingNodeModel>{
+            "id": "Ore12",
+            "skill": "MINING",
+            "name": "Topazium",
+            "defence": 4e+54,
+            "exp": 1250000000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Glistening Gallows"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(23, <SkillingNodeModel>{
+            "id": "Ore13",
+            "skill": "MINING",
+            "name": "Quartz",
+            "defence": 5e+63,
+            "exp": 7500000000000000,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Blunder Mountain Core"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(24, <SkillingNodeModel>{
+            "id": "Ore14",
+            "skill": "MINING",
+            "name": "Behemoure",
+            "defence": 1e+69,
+            "exp": 5e+16,
+            "firstChance": undefined,
+            "everyHit": undefined,
+            "moreItems": [
+                undefined,
+                undefined,
+                undefined
+            ],
+            "areas": [
+                "Blunder Mountain Core"
+            ],
+            "nest": ""
+        }),
+        new SkillingNodeBase(25, <SkillingNodeModel>{
             "id": "Marble",
             "skill": "MINING",
             "name": "Marble",
@@ -223,7 +476,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(12, <SkillingNodeModel>{
+        new SkillingNodeBase(26, <SkillingNodeModel>{
             "id": "Motherlode",
             "skill": "MINING",
             "name": "Motherlode",
@@ -241,7 +494,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(13, <SkillingNodeModel>{
+        new SkillingNodeBase(27, <SkillingNodeModel>{
             "id": "OakTree",
             "skill": "CHOPPIN",
             "name": "Oak Tree",
@@ -259,7 +512,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(14, <SkillingNodeModel>{
+        new SkillingNodeBase(28, <SkillingNodeModel>{
             "id": "BirchTree",
             "skill": "CHOPPIN",
             "name": "Birch Tree",
@@ -277,7 +530,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(15, <SkillingNodeModel>{
+        new SkillingNodeBase(29, <SkillingNodeModel>{
             "id": "JungleTree",
             "skill": "CHOPPIN",
             "name": "Jungle Tree",
@@ -296,7 +549,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(16, <SkillingNodeModel>{
+        new SkillingNodeBase(30, <SkillingNodeModel>{
             "id": "ForestTree",
             "skill": "CHOPPIN",
             "name": "Forest Tree",
@@ -314,7 +567,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(17, <SkillingNodeModel>{
+        new SkillingNodeBase(31, <SkillingNodeModel>{
             "id": "PalmTree",
             "skill": "CHOPPIN",
             "name": "Palm Tree",
@@ -332,7 +585,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(18, <SkillingNodeModel>{
+        new SkillingNodeBase(32, <SkillingNodeModel>{
             "id": "ToiletTree",
             "skill": "CHOPPIN",
             "name": "Toilet Tree",
@@ -346,11 +599,11 @@ export const initSkillingNodeRepo = () => {
                 8960000
             ],
             "areas": [
-                "Poopy Sewers"
+                "Ploppy Sewers"
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(19, <SkillingNodeModel>{
+        new SkillingNodeBase(33, <SkillingNodeModel>{
             "id": "StumpTree",
             "skill": "CHOPPIN",
             "name": "Stump Tree",
@@ -368,7 +621,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(20, <SkillingNodeModel>{
+        new SkillingNodeBase(34, <SkillingNodeModel>{
             "id": "SaharanFoal",
             "skill": "CHOPPIN",
             "name": "Saharan Foal",
@@ -386,7 +639,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(21, <SkillingNodeModel>{
+        new SkillingNodeBase(35, <SkillingNodeModel>{
             "id": "Tree7",
             "skill": "CHOPPIN",
             "name": "Wispy Tree",
@@ -405,7 +658,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(22, <SkillingNodeModel>{
+        new SkillingNodeBase(36, <SkillingNodeModel>{
             "id": "AlienTree",
             "skill": "CHOPPIN",
             "name": "Alien Tree",
@@ -423,7 +676,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(23, <SkillingNodeModel>{
+        new SkillingNodeBase(37, <SkillingNodeModel>{
             "id": "Tree8",
             "skill": "CHOPPIN",
             "name": "Cubed Tree",
@@ -442,7 +695,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(24, <SkillingNodeModel>{
+        new SkillingNodeBase(38, <SkillingNodeModel>{
             "id": "Tree9",
             "skill": "CHOPPIN",
             "name": "Maple Tree",
@@ -460,7 +713,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(25, <SkillingNodeModel>{
+        new SkillingNodeBase(39, <SkillingNodeModel>{
             "id": "Tree10",
             "skill": "CHOPPIN",
             "name": "Dandelioli Tree",
@@ -478,7 +731,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(26, <SkillingNodeModel>{
+        new SkillingNodeBase(40, <SkillingNodeModel>{
             "id": "Tree11",
             "skill": "CHOPPIN",
             "name": "Equinox Willow",
@@ -496,7 +749,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(27, <SkillingNodeModel>{
+        new SkillingNodeBase(41, <SkillingNodeModel>{
             "id": "Tree12",
             "skill": "CHOPPIN",
             "name": "Bamboo",
@@ -514,7 +767,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(28, <SkillingNodeModel>{
+        new SkillingNodeBase(42, <SkillingNodeModel>{
             "id": "Tree13",
             "skill": "CHOPPIN",
             "name": "Effervescent Eucalyptus",
@@ -532,7 +785,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(29, <SkillingNodeModel>{
+        new SkillingNodeBase(43, <SkillingNodeModel>{
             "id": "Tree14",
             "skill": "CHOPPIN",
             "name": "Ancient Seaweed",
@@ -550,7 +803,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(30, <SkillingNodeModel>{
+        new SkillingNodeBase(44, <SkillingNodeModel>{
             "id": "MotherlodeTREE",
             "skill": "CHOPPIN",
             "name": "Evertree",
@@ -568,7 +821,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(31, <SkillingNodeModel>{
+        new SkillingNodeBase(45, <SkillingNodeModel>{
             "id": "Bug1",
             "skill": "CATCHING",
             "name": "Flies",
@@ -586,7 +839,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Fly Nest"
         }),
-        new SkillingNodeBase(32, <SkillingNodeModel>{
+        new SkillingNodeBase(46, <SkillingNodeModel>{
             "id": "Bug2",
             "skill": "CATCHING",
             "name": "Butterflies",
@@ -604,7 +857,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Butterfly Bar"
         }),
-        new SkillingNodeBase(33, <SkillingNodeModel>{
+        new SkillingNodeBase(47, <SkillingNodeModel>{
             "id": "Bug3",
             "skill": "CATCHING",
             "name": "Sentient Cereal",
@@ -622,7 +875,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Sentient Bowl"
         }),
-        new SkillingNodeBase(34, <SkillingNodeModel>{
+        new SkillingNodeBase(48, <SkillingNodeModel>{
             "id": "Bug4",
             "skill": "CATCHING",
             "name": "Fruitflies",
@@ -640,7 +893,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Grocery Bag"
         }),
-        new SkillingNodeBase(35, <SkillingNodeModel>{
+        new SkillingNodeBase(49, <SkillingNodeModel>{
             "id": "Bug5",
             "skill": "CATCHING",
             "name": "Mosquisnow",
@@ -658,7 +911,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Snowden"
         }),
-        new SkillingNodeBase(36, <SkillingNodeModel>{
+        new SkillingNodeBase(50, <SkillingNodeModel>{
             "id": "Bug6",
             "skill": "CATCHING",
             "name": "Flycicle",
@@ -676,7 +929,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Icicle Nest"
         }),
-        new SkillingNodeBase(37, <SkillingNodeModel>{
+        new SkillingNodeBase(51, <SkillingNodeModel>{
             "id": "Bug7",
             "skill": "CATCHING",
             "name": "Bumble Bee",
@@ -694,7 +947,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Bee Hive"
         }),
-        new SkillingNodeBase(38, <SkillingNodeModel>{
+        new SkillingNodeBase(52, <SkillingNodeModel>{
             "id": "Bug8",
             "skill": "CATCHING",
             "name": "Fairy",
@@ -712,7 +965,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Fairy Hovel"
         }),
-        new SkillingNodeBase(39, <SkillingNodeModel>{
+        new SkillingNodeBase(53, <SkillingNodeModel>{
             "id": "Bug9",
             "skill": "CATCHING",
             "name": "Scarab",
@@ -730,7 +983,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Scarab Nest"
         }),
-        new SkillingNodeBase(40, <SkillingNodeModel>{
+        new SkillingNodeBase(54, <SkillingNodeModel>{
             "id": "Bug10",
             "skill": "CATCHING",
             "name": "Dust Mote",
@@ -748,7 +1001,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Mote Hovel"
         }),
-        new SkillingNodeBase(41, <SkillingNodeModel>{
+        new SkillingNodeBase(55, <SkillingNodeModel>{
             "id": "Bug11",
             "skill": "CATCHING",
             "name": "Dream Particulate",
@@ -766,7 +1019,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Equinox Nest"
         }),
-        new SkillingNodeBase(42, <SkillingNodeModel>{
+        new SkillingNodeBase(56, <SkillingNodeModel>{
             "id": "Bug12",
             "skill": "CATCHING",
             "name": "Ladybug",
@@ -784,7 +1037,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Ladybug Nest"
         }),
-        new SkillingNodeBase(43, <SkillingNodeModel>{
+        new SkillingNodeBase(57, <SkillingNodeModel>{
             "id": "Bug13",
             "skill": "CATCHING",
             "name": "Firefly",
@@ -802,7 +1055,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Firefly Nest"
         }),
-        new SkillingNodeBase(44, <SkillingNodeModel>{
+        new SkillingNodeBase(58, <SkillingNodeModel>{
             "id": "Bug15",
             "skill": "CATCHING",
             "name": "Litterbug",
@@ -820,7 +1073,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Litter Nest"
         }),
-        new SkillingNodeBase(45, <SkillingNodeModel>{
+        new SkillingNodeBase(59, <SkillingNodeModel>{
             "id": "Bug14",
             "skill": "CATCHING",
             "name": "Fractalfly",
@@ -838,7 +1091,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": "Fractal Nest"
         }),
-        new SkillingNodeBase(46, <SkillingNodeModel>{
+        new SkillingNodeBase(60, <SkillingNodeModel>{
             "id": "Spelunking0",
             "skill": "SPELUNKING",
             "name": "Fearful Tunnel",
@@ -856,7 +1109,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(47, <SkillingNodeModel>{
+        new SkillingNodeBase(61, <SkillingNodeModel>{
             "id": "Spelunking1",
             "skill": "SPELUNKING",
             "name": "Decaying Crevasse",
@@ -874,7 +1127,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(48, <SkillingNodeModel>{
+        new SkillingNodeBase(62, <SkillingNodeModel>{
             "id": "Spelunking2",
             "skill": "SPELUNKING",
             "name": "Buried Church",
@@ -892,7 +1145,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(49, <SkillingNodeModel>{
+        new SkillingNodeBase(63, <SkillingNodeModel>{
             "id": "Spelunking3",
             "skill": "SPELUNKING",
             "name": "One Way Opening",
@@ -910,7 +1163,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(50, <SkillingNodeModel>{
+        new SkillingNodeBase(64, <SkillingNodeModel>{
             "id": "Spelunking4",
             "skill": "SPELUNKING",
             "name": "Plunder Cranny",
@@ -928,7 +1181,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(51, <SkillingNodeModel>{
+        new SkillingNodeBase(65, <SkillingNodeModel>{
             "id": "Spelunking5",
             "skill": "SPELUNKING",
             "name": "Kelp Forest",
@@ -946,7 +1199,7 @@ export const initSkillingNodeRepo = () => {
             ],
             "nest": ""
         }),
-        new SkillingNodeBase(52, <SkillingNodeModel>{
+        new SkillingNodeBase(66, <SkillingNodeModel>{
             "id": "Spelunking6",
             "skill": "SPELUNKING",
             "name": "Burned Tunnel",

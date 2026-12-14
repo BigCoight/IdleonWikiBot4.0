@@ -1488,6 +1488,66 @@ export const initArcadeBonusRepo = () => {
             },
             "type": new GameText("%"),
             "lvlUpText": new GameText("}x_Lumi_Gains")
+        }),
+        new ArcadeBonusBase(74, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 100,
+                "round": "",
+                "formula": ""
+            },
+            "effect": new GameText("}x_Mining_EXP_Gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("}x_Mining_EXP")
+        }),
+        new ArcadeBonusBase(75, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 100,
+                "round": "",
+                "formula": ""
+            },
+            "effect": new GameText("}x_Mining_Efficiency"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("}x_Mining_Eff")
+        }),
+        new ArcadeBonusBase(76, <ArcadeBonusModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 100,
+                "round": "",
+                "formula": ""
+            },
+            "effect": new GameText("}x_Ore_Muncher_EXP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("}x_Muncher_XP")
         })    
 ]
 }

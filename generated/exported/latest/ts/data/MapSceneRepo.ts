@@ -76,15 +76,15 @@ export const initMapSceneRepo = () => {
         new MapSceneBase(3, <MapSceneModel>{
             "mapIndex": 3,
             "mainNpc": "",
-            "afkTargetSide": "",
+            "afkTargetSide": "Ore2",
             "transitions": [
                 {
-                    "toMap": 10,
-                    "scene": new GameText("GrasslandaTown")
+                    "toMap": 13,
+                    "scene": new GameText("MininggF")
                 },
                 {
-                    "toMap": 12,
-                    "scene": new GameText("GrasslandaTown")
+                    "toMap": 14,
+                    "scene": new GameText("Miningz2")
                 }
             ],
             "npcNodes": []
@@ -436,11 +436,15 @@ export const initMapSceneRepo = () => {
         new MapSceneBase(25, <MapSceneModel>{
             "mapIndex": 25,
             "mainNpc": "Nothing",
-            "afkTargetSide": "",
+            "afkTargetSide": "Ore4",
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": new GameText("TreeInteriorA")
+                    "scene": new GameText("Miningz1")
+                },
+                {
+                    "toMap": 14,
+                    "scene": new GameText("Miningz3")
                 }
             ],
             "npcNodes": []
@@ -543,6 +547,10 @@ export const initMapSceneRepo = () => {
                 {
                     "toMap": 13,
                     "scene": new GameText("MininggE")
+                },
+                {
+                    "toMap": 14,
+                    "scene": new GameText("Miningz1")
                 }
             ],
             "npcNodes": []
@@ -550,11 +558,15 @@ export const initMapSceneRepo = () => {
         new MapSceneBase(33, <MapSceneModel>{
             "mapIndex": 33,
             "mainNpc": "",
-            "afkTargetSide": "map33",
+            "afkTargetSide": "Ore6",
             "transitions": [
                 {
-                    "toMap": 99,
-                    "scene": new GameText("SewerC")
+                    "toMap": 17,
+                    "scene": new GameText("Miningz2")
+                },
+                {
+                    "toMap": 18,
+                    "scene": new GameText("Miningz4")
                 }
             ],
             "npcNodes": []
@@ -562,11 +574,15 @@ export const initMapSceneRepo = () => {
         new MapSceneBase(34, <MapSceneModel>{
             "mapIndex": 34,
             "mainNpc": "",
-            "afkTargetSide": "map34",
+            "afkTargetSide": "Ore8",
             "transitions": [
                 {
-                    "toMap": 99,
-                    "scene": new GameText("MininggB")
+                    "toMap": 17,
+                    "scene": new GameText("Miningz3")
+                },
+                {
+                    "toMap": 18,
+                    "scene": new GameText("Miningz5")
                 }
             ],
             "npcNodes": []
@@ -574,11 +590,15 @@ export const initMapSceneRepo = () => {
         new MapSceneBase(35, <MapSceneModel>{
             "mapIndex": 35,
             "mainNpc": "",
-            "afkTargetSide": "map35",
+            "afkTargetSide": "Ore10",
             "transitions": [
                 {
-                    "toMap": 99,
-                    "scene": new GameText("MininggD")
+                    "toMap": 19,
+                    "scene": new GameText("Miningz4")
+                },
+                {
+                    "toMap": 20,
+                    "scene": new GameText("Miningz6")
                 }
             ],
             "npcNodes": []
@@ -674,15 +694,33 @@ export const initMapSceneRepo = () => {
         new MapSceneBase(44, <MapSceneModel>{
             "mapIndex": 44,
             "mainNpc": "Z",
-            "afkTargetSide": "Z",
-            "transitions": [],
+            "afkTargetSide": "Ore12",
+            "transitions": [
+                {
+                    "toMap": 15,
+                    "scene": new GameText("Miningz5")
+                },
+                {
+                    "toMap": 16,
+                    "scene": new GameText("Miningz7")
+                }
+            ],
             "npcNodes": []
         }),
         new MapSceneBase(45, <MapSceneModel>{
             "mapIndex": 45,
             "mainNpc": "Z",
-            "afkTargetSide": "Z",
-            "transitions": [],
+            "afkTargetSide": "Ore14",
+            "transitions": [
+                {
+                    "toMap": 13,
+                    "scene": new GameText("Miningz6")
+                },
+                {
+                    "toMap": 14,
+                    "scene": new GameText("Miningz7")
+                }
+            ],
             "npcNodes": []
         }),
         new MapSceneBase(46, <MapSceneModel>{

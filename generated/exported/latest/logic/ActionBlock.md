@@ -1,6 +1,6 @@
 # ActionBlock
 
-22 rules, rewritten from the game bundle.
+23 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -15,6 +15,7 @@
 - [GiveAtoms](#giveatoms)
 - [GiveBreedEXP](#givebreedexp)
 - [GiveCookRibbon](#givecookribbon)
+- [GiveGiftbox](#givegiftbox)
 - [GiveIdleSkillingReward](#giveidleskillingreward)
 - [InitItemDefinitions](#inititemdefinitions)
 - [KillArcaneMobs](#killarcanemobs)
@@ -76,14 +77,14 @@ for index in range(100):
     save.Breeding[3][8] += Breeding("GeneticsPerTrashPet", "0", 0, 0)
     steamachieve(59, 1)
     ActionBlock("GiveBreedEXP", "0", 0, 0)
-    I = 0
-    while I < len(save.Breeding[0]):
-        F = I
-        I += 1
-        if F + 1 == len(save.Breeding[0]):
-            save.Breeding[0][F] = 0
+    f = 0
+    while f < len(save.Breeding[0]):
+        T = f
+        f += 1
+        if T + 1 == len(save.Breeding[0]):
+            save.Breeding[0][T] = 0
         else:
-            save.Breeding[0][F] = save.Breeding[0][F + 1]
+            save.Breeding[0][T] = save.Breeding[0][T + 1]
 ```
 
 **Uses:** `ActionBlock`, `Breeding`, `steamachieve`  
@@ -128,8 +129,8 @@ if save.AchieveReg[34 = Platinum 200G] == -1:
     d = len(g)
     b = 0
     while b < d:
-        N = g[b++]
-        if save.PlayerDATABASE[str(N)].NPCdialogue.Dog_Bone > 5:
+        R = g[b++]
+        if save.PlayerDATABASE[str(R)].NPCdialogue.Dog_Bone > 5:
             save.DummyNumber += 1
     if save.DummyNumber > 0 and save.OptionsListAccount[16] > 0:
         for index in range(floor(min(save.OptionsListAccount[16], 3))):
@@ -141,8 +142,8 @@ if save.AchieveReg[118 = Skill Master] == -1:
     d = len(g)
     b = 0
     while b < d:
-        N = g[b++]
-        if save.PlayerDATABASE[str(N)].NPCdialogue.Djonnut > 5:
+        R = g[b++]
+        if save.PlayerDATABASE[str(R)].NPCdialogue.Djonnut > 5:
             save.DummyNumber += 1
     if save.DummyNumber > 0 and save.OptionsListAccount[31] > 0:
         for index2 in range(floor(min(save.OptionsListAccount[31], 3))):
@@ -154,8 +155,8 @@ if save.AchieveReg[173 = Top Cogs] == -1:
     d = len(g)
     b = 0
     while b < d:
-        N = g[b++]
-        if save.PlayerDATABASE[str(N)].NPCdialogue.Bellows > 8.5:
+        R = g[b++]
+        if save.PlayerDATABASE[str(R)].NPCdialogue.Bellows > 8.5:
             save.DummyNumber += 1
     if save.DummyNumber > 0 and save.OptionsListAccount[80] > 0:
         for index3 in range(floor(min(save.OptionsListAccount[80], 3))):
@@ -248,6 +249,18 @@ for index in range(28):
 
 **Reads:** `OptionsListAccount`, `Ribbon`  
 
+### GiveGiftbox
+
+**Inputs:** `i`, `s`
+
+```python
+save.DailyGifts[3].push(i)
+save.DailyGifts[3].push(s)
+```
+
+**Uses:** `push`  
+**Reads:** `DailyGifts`  
+
 ### GiveIdleSkillingReward
 
 **Inputs:** `i`
@@ -285,8 +298,8 @@ for index in range(len(save.GetPlayersUsernames)):
                     if index3 == 0:
                         for index4 in range(10):
                             DropSomething(
-                                "PremiumGem", 30, 0, index4, 10, H[y].ActorEvents_20._PlayerNode, 0,
-                                (J[S].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
+                                "PremiumGem", 30, 0, index4, 10, H[G].ActorEvents_20._PlayerNode, 0,
+                                (J[L].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
                             )
                     elif index3 == 1:
                         DropSomething(
@@ -316,7 +329,7 @@ for index in range(len(save.GetPlayersUsernames)):
                     elif index3 == 4:
                         DropSomething(
                             "Timecandy9", 5, 0, 0, 3, Ve[We].ActorEvents_20._PlayerNode, 0,
-                            (Ze[Ye].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
+                            (Ye[Ze].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
                         )
                         DropSomething(
                             "Pearl4", 25, 0, 2, 3, Ke[Je].ActorEvents_20._PlayerNode, 0,
@@ -399,8 +412,8 @@ g = keys(save.DummyMap)
 d = len(g)
 b = 0
 while b < d:
-    N = g[b++]
-    save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
+    R = g[b++]
+    save.ItemDefinitionsGET[str(R)] = save.DummyMap[str(R)]
 save.DummyMap = new StringMap()
 r = Engine.engine
 save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions5.get())
@@ -408,8 +421,8 @@ g = keys(save.DummyMap)
 d = len(g)
 b = 0
 while b < d:
-    N = g[b++]
-    save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
+    R = g[b++]
+    save.ItemDefinitionsGET[str(R)] = save.DummyMap[str(R)]
 save.DummyMap = new StringMap()
 r = Engine.engine
 save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions6.get())
@@ -417,8 +430,8 @@ g = keys(save.DummyMap)
 d = len(g)
 b = 0
 while b < d:
-    N = g[b++]
-    save.ItemDefinitionsGET[str(N)] = save.DummyMap[str(N)]
+    R = g[b++]
+    save.ItemDefinitionsGET[str(R)] = save.DummyMap[str(R)]
 save.DummyMap = new StringMap()
 ```
 
@@ -496,9 +509,9 @@ if len(save.RoyalMaps[floor(i)]) < 3:
     save.DummyList2.push(0)
     save.RoyalMaps[floor(i)] = save.DummyList2
     save.DummyList2 = []
-    R = cache.DNSM
+    y = cache.DNSM
     if cache.DNSM.TotKngdSt is set:
-        R = cache.DNSM.TotKngdSt
+        y = cache.DNSM.TotKngdSt
         if cache.DNSM.TotKngdSt["4"] is set:
             if cache.DNSM.TotKngdSt["4"] is set:
                 deleter["4"]
@@ -513,20 +526,20 @@ if len(save.RoyalMaps[floor(i)]) < 3:
 if "PlayerSelect" != getCurrentSceneName()
     and "PlayerSwap" != getCurrentSceneName()
     and "Tutorial" not in getCurrentSceneName():
-    R = cache.DNSM
+    y = cache.DNSM
     temp = new StringMap()
-    R.ChipBbonusz = temp
+    y.ChipBbonusz = temp
     for index in range(7):
         Lab_entry = floor(save.Lab[1
           + save.GetPlayersUsernames.indexOf(save.UserInfo[0])][index])
         if save.Lab[1 + save.GetPlayersUsernames.indexOf(save.UserInfo[0])][index] != -1:
-            R = cache.DNSM.ChipBbonusz
-            y = str(CustomLists.ChipDesc[Lab_entry][10])
+            y = cache.DNSM.ChipBbonusz
+            G = str(CustomLists.ChipDesc[Lab_entry][10])
             temp = cache.DNSM.ChipBbonusz[str(CustomLists.ChipDesc[Lab_entry][10])]
               + CustomLists.ChipDesc[Lab_entry][11]
-            R[y] = temp
-    R = cache.DNSM.ChipBbonusz
-    R.PlayerNAME = save.UserInfo[0]
+            y[G] = temp
+    y = cache.DNSM.ChipBbonusz
+    y.PlayerNAME = save.UserInfo[0]
 ```
 
 **Uses:** `indexOf`  
@@ -546,21 +559,21 @@ g = keys(save.PlayerDATABASE)
 d = len(g)
 b = 0
 while b < d:
-    N = g[b++]
-    if save.UserInfo[0] != N:
-        if save.PlayerDATABASE[str(N)].Lv0[floor(save.DummyNumber5)] > save.DummyNumber3:
-            save.DummyNumber3 = save.PlayerDATABASE[str(N)].Lv0[floor(save.DummyNumber5)]
+    R = g[b++]
+    if save.UserInfo[0] != R:
+        if save.PlayerDATABASE[str(R)].Lv0[floor(save.DummyNumber5)] > save.DummyNumber3:
+            save.DummyNumber3 = save.PlayerDATABASE[str(R)].Lv0[floor(save.DummyNumber5)]
     elif save.Lv0[floor(save.DummyNumber5)] > save.DummyNumber3:
         save.DummyNumber3 = save.Lv0[floor(save.DummyNumber5)]
 g = keys(save.PlayerDATABASE)
 d = len(g)
 b = 0
 while b < d:
-    N = g[b++]
-    if save.UserInfo[0] != N:
-        if save.PlayerDATABASE[str(N)].Lv0[floor(save.DummyNumber5)] == save.DummyNumber3
-            and save.PlayerDATABASE[str(N)].Exp0[floor(save.DummyNumber5)] > save.DummyNumber4:
-            save.DummyNumber4 = save.PlayerDATABASE[str(N)].Exp0[floor(save.DummyNumber5)]
+    R = g[b++]
+    if save.UserInfo[0] != R:
+        if save.PlayerDATABASE[str(R)].Lv0[floor(save.DummyNumber5)] == save.DummyNumber3
+            and save.PlayerDATABASE[str(R)].Exp0[floor(save.DummyNumber5)] > save.DummyNumber4:
+            save.DummyNumber4 = save.PlayerDATABASE[str(R)].Exp0[floor(save.DummyNumber5)]
     elif save.Lv0[floor(save.DummyNumber5)] == save.DummyNumber3
         and save.Exp0[floor(save.DummyNumber5)] > save.DummyNumber4:
         save.DummyNumber4 = save.Exp0[floor(save.DummyNumber5)]
@@ -624,72 +637,72 @@ ItemDefinitionsGET_entry = save.ItemDefinitionsGET[str(save.InventoryOrder[floor
 if i > 0
     and i < len(save.InventoryOrder) - 1
     and "StonePremStatswap" == str(save.InventoryOrder[floor(i)])
-    and (R = save.ItemDefinitionsGET, y = str(save.InventoryOrder[floor(i - 1)]), "PREMIUM_HELMET" == R[y].Type or save.ItemMap[floor(i - 1)].Premiumified == 1)
-    and (R = save.ItemDefinitionsGET, y = str(save.InventoryOrder[floor(i + 1)]), "PREMIUM_HELMET" == R[y].Type or save.ItemMap[floor(i + 1)].Premiumified == 1):
+    and (y = save.ItemDefinitionsGET, G = str(save.InventoryOrder[floor(i - 1)]), "PREMIUM_HELMET" == y[G].Type or save.ItemMap[floor(i - 1)].Premiumified == 1)
+    and (y = save.ItemDefinitionsGET, G = str(save.InventoryOrder[floor(i + 1)]), "PREMIUM_HELMET" == y[G].Type or save.ItemMap[floor(i + 1)].Premiumified == 1):
     cache.DNSM.PremSwapUQtxt = "0"
     cache.DNSM.PremSwapUQval = 0
-    R = save.ItemDefinitionsGET
-    if "PREMIUM_HELMET" == R[str(save.InventoryOrder[floor(i - 1)])].Type:
+    y = save.ItemDefinitionsGET
+    if "PREMIUM_HELMET" == y[str(save.InventoryOrder[floor(i - 1)])].Type:
         if save.ItemMap[floor(i - 1)].UQ2val != 0
             or save.ItemMap[floor(i - 1)].UQ1val < 0:
-            R = cache.DNSM
-            R.PremSwapUQtxt = str(save.ItemMap[floor(i - 1)].UQ2txt)
-            R = cache.DNSM
-            R.PremSwapUQval = save.ItemMap[floor(i - 1)].UQ2val
+            y = cache.DNSM
+            y.PremSwapUQtxt = str(save.ItemMap[floor(i - 1)].UQ2txt)
+            y = cache.DNSM
+            y.PremSwapUQval = save.ItemMap[floor(i - 1)].UQ2val
         else:
-            R = cache.DNSM
-            R.PremSwapUQtxt = str(ItemDefinitionsGET_entry.UQ1txt)
-            R = cache.DNSM
-            R.PremSwapUQval = ItemDefinitionsGET_entry.UQ1val
-        R = save.ItemDefinitionsGET
-        if "0" != str(R[str(save.InventoryOrder[floor(i - 1)])].UQ1txt):
-            R = save.ItemMap[floor(i - 1)]
+            y = cache.DNSM
+            y.PremSwapUQtxt = str(ItemDefinitionsGET_entry.UQ1txt)
+            y = cache.DNSM
+            y.PremSwapUQval = ItemDefinitionsGET_entry.UQ1val
+        y = save.ItemDefinitionsGET
+        if "0" != str(y[str(save.InventoryOrder[floor(i - 1)])].UQ1txt):
+            y = save.ItemMap[floor(i - 1)]
             temp = round(-1 * ItemDefinitionsGET_entry.UQ1val)
-            R.UQ1val = temp
+            y.UQ1val = temp
     elif save.ItemMap[floor(i - 1)].UQ2val > 0:
-        R = cache.DNSM
-        R.PremSwapUQtxt = str(save.ItemMap[floor(i - 1)].UQ2txt)
-        R = cache.DNSM
-        R.PremSwapUQval = save.ItemMap[floor(i - 1)].UQ2val
+        y = cache.DNSM
+        y.PremSwapUQtxt = str(save.ItemMap[floor(i - 1)].UQ2txt)
+        y = cache.DNSM
+        y.PremSwapUQval = save.ItemMap[floor(i - 1)].UQ2val
     save.ItemMap[floor(i - 1)].UQ2txt = "0"
     save.ItemMap[floor(i - 1)].UQ2val = 0
-    R = save.ItemDefinitionsGET
-    if "PREMIUM_HELMET" == R[str(save.InventoryOrder[floor(i + 1)])].Type:
+    y = save.ItemDefinitionsGET
+    if "PREMIUM_HELMET" == y[str(save.InventoryOrder[floor(i + 1)])].Type:
         if save.ItemMap[floor(i + 1)].UQ2val != 0
             or save.ItemMap[floor(i + 1)].UQ1val < 0:
-            R = save.ItemMap[floor(i - 1)]
-            R.UQ2txt = str(save.ItemMap[floor(i + 1)].UQ2txt)
-            R = save.ItemMap[floor(i - 1)]
-            R.UQ2val = save.ItemMap[floor(i + 1)].UQ2val
+            y = save.ItemMap[floor(i - 1)]
+            y.UQ2txt = str(save.ItemMap[floor(i + 1)].UQ2txt)
+            y = save.ItemMap[floor(i - 1)]
+            y.UQ2val = save.ItemMap[floor(i + 1)].UQ2val
         else:
-            R = save.ItemMap[floor(i - 1)]
-            R.UQ2txt = str(ItemDefinitionsGET_entry2.UQ1txt)
-            R = save.ItemMap[floor(i - 1)]
-            R.UQ2val = ItemDefinitionsGET_entry2.UQ1val
-        R = save.ItemDefinitionsGET
-        if "0" != str(R[str(save.InventoryOrder[floor(i + 1)])].UQ1txt):
-            R = save.ItemMap[floor(i + 1)]
+            y = save.ItemMap[floor(i - 1)]
+            y.UQ2txt = str(ItemDefinitionsGET_entry2.UQ1txt)
+            y = save.ItemMap[floor(i - 1)]
+            y.UQ2val = ItemDefinitionsGET_entry2.UQ1val
+        y = save.ItemDefinitionsGET
+        if "0" != str(y[str(save.InventoryOrder[floor(i + 1)])].UQ1txt):
+            y = save.ItemMap[floor(i + 1)]
             temp = round(-1 * ItemDefinitionsGET_entry2.UQ1val)
-            R.UQ1val = temp
+            y.UQ1val = temp
     else:
         save.ItemMap[floor(i + 1)].UQ2val
-        R = save.ItemMap[floor(i + 1)]
+        y = save.ItemMap[floor(i + 1)]
         if "UQ2txt" in save.ItemMap[floor(i + 1)]:
-            R = save.ItemMap[floor(i - 1)]
-            R.UQ2txt = str(save.ItemMap[floor(i + 1)].UQ2txt)
+            y = save.ItemMap[floor(i - 1)]
+            y.UQ2txt = str(save.ItemMap[floor(i + 1)].UQ2txt)
         else:
             save.ItemMap[floor(i - 1)].UQ2txt = "0"
-        R = save.ItemMap[floor(i - 1)]
-        R.UQ2val = save.ItemMap[floor(i + 1)].UQ2val
-    R = save.ItemDefinitionsGET
-    K = "PREMIUM_HELMET" != R[str(save.InventoryOrder[floor(i - 1)])].Type
+        y = save.ItemMap[floor(i - 1)]
+        y.UQ2val = save.ItemMap[floor(i + 1)].UQ2val
+    y = save.ItemDefinitionsGET
+    K = "PREMIUM_HELMET" != y[str(save.InventoryOrder[floor(i - 1)])].Type
         and save.ItemMap[floor(i + 1)].UQ2val == 0
-    R = save.ItemMap[floor(i + 1)]
-    R.UQ2txt = str(cache.DNSM.PremSwapUQtxt)
-    R = save.ItemMap[floor(i + 1)]
-    R.UQ2val = cache.DNSM.PremSwapUQval
-    R = save.ItemDefinitionsGET
-    K = "PREMIUM_HELMET" != R[str(save.InventoryOrder[floor(i + 1)])].Type
+    y = save.ItemMap[floor(i + 1)]
+    y.UQ2txt = str(cache.DNSM.PremSwapUQtxt)
+    y = save.ItemMap[floor(i + 1)]
+    y.UQ2val = cache.DNSM.PremSwapUQval
+    y = save.ItemDefinitionsGET
+    K = "PREMIUM_HELMET" != y[str(save.InventoryOrder[floor(i + 1)])].Type
         and cache.DNSM.PremSwapUQval == 0
     save.DummyPixelType = 10
     save.DummyNumber = randomInt(120, 140)

@@ -17,7 +17,8 @@ export const initSkillRepo = () => {
                 new GameText("Ore_Value_Per_Drop:"),
                 new GameText("EXP_Multiplier:"),
                 new GameText("Minigame_Reward_Multi:"),
-                new GameText("Chance@To_Mine_Current@Rock:")
+                new GameText("Chance_To_Mine_Rock:"),
+                new GameText("Max_Ores_per_Slot:")
             ]
         }),
         new SkillBase(1, <SkillModel>{
@@ -40,7 +41,8 @@ export const initSkillRepo = () => {
                 new GameText("Log_Value_Per_Drop:"),
                 new GameText("EXP_Multiplier:"),
                 new GameText("Minigame_Reward_Multi:"),
-                new GameText("Chance@To_Chop_Current@Tree:")
+                new GameText("Chance_To_Chop_Tree:"),
+                new GameText("Max_Logs_per_Slot:")
             ]
         }),
         new SkillBase(3, <SkillModel>{
@@ -52,7 +54,8 @@ export const initSkillRepo = () => {
                 new GameText("Multi-Fish_Chance:"),
                 new GameText("Fish_Value_Per_Drop:"),
                 new GameText("EXP_Multiplier:"),
-                new GameText("Minigame_Reward_Multi:")
+                new GameText("Minigame_Reward_Multi:"),
+                new GameText("Max_Fish_per_Slot:")
             ]
         }),
         new SkillBase(4, <SkillModel>{
@@ -74,7 +77,8 @@ export const initSkillRepo = () => {
                 new GameText("Multi-Bug_Chance:"),
                 new GameText("Bug_Value_Per_Drop:"),
                 new GameText("EXP_Multiplier:"),
-                new GameText("Minigame_Reward_Multi:")
+                new GameText("Minigame_Reward_Multi:"),
+                new GameText("Max_Bugs_per_Slot:")
             ]
         }),
         new SkillBase(6, <SkillModel>{

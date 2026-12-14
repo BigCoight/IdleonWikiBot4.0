@@ -831,6 +831,7 @@ min(
     * (1 + Holes("MonumentROGbonuses", 0, 4) / 100)
     * (1 + 15 * RiftStuff("RiftSkillBonus,14", 1) / 100)
     * (1 + GamingStatType("MSA_Bonus", 3, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 0, 4) / 100)
     * max(1, GamingStatType("SnailStuff", 2, 0))
     * (1 + 20 * RunCodeOfTypeXforThingY("CardLv", "w7b2") / 100)
     * max(1, GamingStatType("AcornShopBonus", 0, 0))
@@ -876,7 +877,7 @@ min(
     * (1 + Summoning("VaultUpgBonus", 68, 0) / 100)
 ```
 
-**Uses:** `AchieveStatus`, `Companions`, `FarmingStuffs`, `GamingStatType`, `Holes`, `MealBonus`, `ResearchStuff`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Summoning`, `Summoning2`, `SushiStuff`, `Thingies`, `getbonus2`  
+**Uses:** `AchieveStatus`, `Companions`, `FarmingStuffs`, `GamingStatType`, `Holes`, `MealBonus`, `OreMunch`, `ResearchStuff`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `Sailing`, `Summoning`, `Summoning2`, `SushiStuff`, `Thingies`, `getbonus2`  
 **Reads:** `DNSM`, `Gaming`, `GamingSprout`, `Lv0`, `OptionsListAccount`, `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`

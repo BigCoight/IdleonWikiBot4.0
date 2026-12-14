@@ -133,9 +133,10 @@ Breeding("ShinyBonusS", "Nah", 22, -1)
 (1 + Summoning2("MeritocBonusz", 10, 0) / 100)
     * (1 + Thingies("LegendPTS_bonus", 20, 0) / 100)
     * (1 + Companions(32 = Whale))
+    * (1 + CardSetBonuses(0 = {% EXP if below Lv 50, "13") / 100)
 ```
 
-**Uses:** `Companions`, `Summoning2`, `Thingies`  
+**Uses:** `CardSetBonuses`, `Companions`, `Summoning2`, `Thingies`  
 
 ### AllSkillxpz
 
@@ -948,8 +949,10 @@ cache.DNSM.SkillStatsDN += TotalStats("Mining_Power")
 cache.DNSM.TotStatSkMAP[e] = 12
   + (pow(cache.DNSM.SkillStatsDN, 1.3)
   + (pow(TotalStats("STR") + 1, 0.6)
-  * (1 + Talent(1, 142 = SKILL STRENGTHEN) / 100)
-  + (StampBonus("BaseMinEff") + SkillStats("AllBaseSkillEff"))))
+  * (1 + Talent(1, 142 = SKILL STRENGTHEN)
+  / 100) + (StampBonus("BaseMinEff")
+  + SkillStats("AllBaseSkillEff")
+  + Stuff2("ResFund_BonTOT", 0, 0))))
     * (1 + save.Lv0[1] / 200)
     * (
         1
@@ -972,6 +975,7 @@ cache.DNSM.TotStatSkMAP[e] = 12
             + 10 * RiftStuff("RiftSkillBonus,0", 1)
             + Summoning("VotingBonusz", 7, 0)
             + GetSetBonus("COPPER_SET", "Bonus", 0, 0)
+            + Stuff2("ResFund_BonTOT", 0, 1)
         ) / 100
     )
     * (
@@ -984,6 +988,21 @@ cache.DNSM.TotStatSkMAP[e] = 12
         ) / 100
     )
     * (1 + cache.DNSM.SkillStatsDN / 100)
+    * (1 + Stuff2("ResFund_BonTOT", 0, 2) / 100)
+    * (1 + 0.25 * RunCodeOfTypeXforThingY("CardLv", "Ore1"))
+    * (1 + EtcBonus("110" = % MINING EFF MULTI) / 100)
+    * (1 + EtcBonus("112" = % EXTRA MINING EFF) / 100)
+    * (1 + 0.5 * RunCodeOfTypeXforThingY("CardLv", "Ore3"))
+    * (1 + ArcadeBonus(75 = }x Mining Efficiency) / 100)
+    * (1 + 0.75 * RunCodeOfTypeXforThingY("CardLv", "Ore6"))
+    * (1 + RunCodeOfTypeXforThingY("CardLv", "Ore7"))
+    * (1 + 1.5 * RunCodeOfTypeXforThingY("CardLv", "Ore11"))
+    * (1 + 2 * RunCodeOfTypeXforThingY("CardLv", "Ore13"))
+    * (1 + OreMunch("UpgBonus", 1, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 3, 0) / 100)
+    * (1 + DailyGifts("BonusQtyTOTAL", 0, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 5, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 6, 0) / 100)
     * cache.DNSM.ExtraMinEff
     * (1 + cache.DNSM.AlchBubbles.MinEff / 100)
     * (
@@ -998,7 +1017,7 @@ cache.DNSM.TotStatSkMAP[e] = 12
 return cache.DNSM.TotStatSkMAP[e]
 ```
 
-**Uses:** `AtomCollider`, `CardBonus`, `EtcBonus`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `RiftStuff`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`, `TotalStats`, `getLOG`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `CardBonus`, `DailyGifts`, `EtcBonus`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `OreMunch`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `SkillStats`, `StampBonus`, `Stuff2`, `Summoning`, `Talent`, `TotalStats`, `getLOG`  
 **Reads:** `DNSM`, `DummyNumbersStatManager`, `Lv0`, `PixelHelperActor`  
 
 **Follows on to:** [AllBaseSkillEff](#allbaseskilleff), [AllEfficiencies](#allefficiencies), [Mining_Power](TotalStats.md#mining_power), [STR](TotalStats.md#str)
@@ -1020,7 +1039,19 @@ else:
 t.SkillageDN = i
 t = cache.DNSM.TotStatSkMAP
 t[e] = max(0.1, SkillStats("AllSkillxpMULTI")
-  * (1 + (Talent(1, 104 = TEMPESTUOUS EMOTIONS)
+  * (1 + EtcBonus("109" = % MINING XP MULTI)
+  / 100) * (1 + Stuff2("ResFund_BonTOT", 0, 6)
+  / 100) * (1 + 0.8 * RunCodeOfTypeXforThingY("CardLv", "Ore2"))
+  * (1 + 1.5 * RunCodeOfTypeXforThingY("CardLv", "Ore5"))
+  * (1 + 2.5 * RunCodeOfTypeXforThingY("CardLv", "Ore8"))
+  * (1 + 3 * RunCodeOfTypeXforThingY("CardLv", "Ore10"))
+  * (1 + 5 * RunCodeOfTypeXforThingY("CardLv", "Ore12"))
+  * (1 + ArcadeBonus(74 = }x Mining EXP Gain)
+  / 100) * (1 + OreMunch("UpgBonus", 0, 0)
+  / 100) * (1 + OreMunch("UpgBonus", 2, 0)
+  / 100) * (1 + OreMunch("UpgBonus", 4, 0)
+  / 100) * (1 + DailyGifts("BonusQtyTOTAL", 0, 1)
+  / 100) * (1 + (Talent(1, 104 = TEMPESTUOUS EMOTIONS)
   + (StampBonus("MinExp") + (CardBonus(25 = +{% Mining EXP) + (cache.DNSM.SkillageDN + (Talent(1, 75 = HAPPY DUDE) + ArcadeBonus(3 = +{% Mining EXP gain)) + (AchieveStatus(27 = Minecart Maniac) + (EtcBonus("55" = % MINING XP GAIN) + (25 * RiftStuff("RiftSkillBonus,0", 0) + Summoning("VotingBonusz", 7, 0))))))))
   / 100 + (SkillStats("AllSkillxpz")
   + cache.DNSM.CalcTalentMAP[42][0])
@@ -1028,7 +1059,7 @@ t[e] = max(0.1, SkillStats("AllSkillxpMULTI")
 return cache.DNSM.TotStatSkMAP[e]
 ```
 
-**Uses:** `AchieveStatus`, `ArcadeBonus`, `CardBonus`, `EtcBonus`, `RiftStuff`, `SkillStats`, `StampBonus`, `Summoning`, `Talent`  
+**Uses:** `AchieveStatus`, `ArcadeBonus`, `CardBonus`, `DailyGifts`, `EtcBonus`, `OreMunch`, `RiftStuff`, `RunCodeOfTypeXforThingY`, `SkillStats`, `StampBonus`, `Stuff2`, `Summoning`, `Talent`  
 **Reads:** `DNSM`, `DummyNumbersStatManager`, `Lv0`  
 
 **Follows on to:** [AllSkillxpMULTI](#allskillxpmulti), [AllSkillxpz](#allskillxpz)
@@ -1075,7 +1106,14 @@ else:
           / 100)) + (cache.DNSM.AlchBubbles.MiningACTIVE
           + cache.DNSM.StarSigns.MultiOre)
     t.SkillageDN = i
-    if cache.DNSM.AlchBubbles.MiningACTIVE < 20:
+    if str(save.CurrentMap) in "3 25 33 34 35 44 45".split(" "):
+        t = cache.DNSM.TotStatSkMAP
+        i = min(
+            500, 5 * RunCodeOfTypeXforThingY("CardLv", "Ore4")
+            + 7 * RunCodeOfTypeXforThingY("CardLv", "Ore9")
+            + 18 * RunCodeOfTypeXforThingY("CardLv", "Ore14")
+        )
+    elif cache.DNSM.AlchBubbles.MiningACTIVE < 20:
         t = cache.DNSM.TotStatSkMAP
         i = min(
             100
@@ -1093,8 +1131,8 @@ else:
     return cache.DNSM.TotStatSkMAP[e]
 ```
 
-**Uses:** `Holes`, `StampBonus`, `Talent`  
-**Reads:** `DNSM`, `DummyNumbersStatManager`, `Lv0`  
+**Uses:** `Holes`, `RunCodeOfTypeXforThingY`, `StampBonus`, `Talent`, `split`  
+**Reads:** `CurrentMap`, `DNSM`, `DummyNumbersStatManager`, `Lv0`  
 
 ### MiningOreValue
 
@@ -1120,36 +1158,7 @@ if "MINING" == t[save.AFKtarget].AFKtype:
 ```python
 cache.DNSM.SkillStatsDN = 0
 cache.DNSM.SkillageDN = 0
-t = save.ItemDefinitionsGET
-if t[str(save.EquipmentOrder[1][0])].Speed < 3:
-    t = cache.DNSM.TotStatSkMAP
-    i = max(
-        (
-            5.7
-            + pow(
-                4
-                - save.ItemDefinitionsGET[str(save.EquipmentOrder[1][0])].Speed, 2.2
-            )
-            - (
-                0.9
-                * pow(save.Lv0[1], 0.5)
-                / (pow(save.Lv0[1], 0.5) + 250) + 0.6
-                * save.Lv0[1]
-                / (save.Lv0[1] + 40)
-            )
-        )
-        / (
-            1
-            + (
-                TotalFoodBonuses("MiningSpeedBoosts")
-                + CardBonus(34 = +{% Mining Speed)
-                + Talent(1, 637 = ACTION FRENZY)
-                + EtcBonus("61" = % ALL SKILL SPEED)
-                + round(MainframeBonus(112) / 20)
-            ) / 100
-        ), 0.57
-    )
-else:
+if str(save.CurrentMap) in "3 25 33 34 35 44 45".split(" "):
     t = cache.DNSM.TotStatSkMAP
     i = max(
         (
@@ -1171,14 +1180,68 @@ else:
                 + EtcBonus("61" = % ALL SKILL SPEED)
                 + round(MainframeBonus(112) / 20)
             ) / 100
-        ), 0.57
+        ), 1.9949999999999999
     )
+else:
+    t = save.ItemDefinitionsGET
+    if t[str(save.EquipmentOrder[1][0])].Speed < 3:
+        t = cache.DNSM.TotStatSkMAP
+        i = max(
+            (
+                5.7
+                + pow(
+                    4
+                    - save.ItemDefinitionsGET[str(save.EquipmentOrder[1][0])].Speed, 2.2
+                )
+                - (
+                    0.9
+                    * pow(save.Lv0[1], 0.5)
+                    / (pow(save.Lv0[1], 0.5) + 250) + 0.6
+                    * save.Lv0[1]
+                    / (save.Lv0[1] + 40)
+                )
+            )
+            / (
+                1
+                + (
+                    TotalFoodBonuses("MiningSpeedBoosts")
+                    + CardBonus(34 = +{% Mining Speed)
+                    + Talent(1, 637 = ACTION FRENZY)
+                    + EtcBonus("61" = % ALL SKILL SPEED)
+                    + round(MainframeBonus(112) / 20)
+                ) / 100
+            ), 0.57
+        )
+    else:
+        t = cache.DNSM.TotStatSkMAP
+        i = max(
+            (
+                5.7
+                - (
+                    0.2 * pow(
+                        save.ItemDefinitionsGET[str(save.EquipmentOrder[1][0])].Speed, 1.3
+                    )
+                    + 0.9 * pow(save.Lv0[1], 0.5) / (pow(save.Lv0[1], 0.5) + 250)
+                    + 0.6 * save.Lv0[1] / (save.Lv0[1] + 40)
+                )
+            )
+            / (
+                1
+                + (
+                    TotalFoodBonuses("MiningSpeedBoosts")
+                    + CardBonus(34 = +{% Mining Speed)
+                    + Talent(1, 637 = ACTION FRENZY)
+                    + EtcBonus("61" = % ALL SKILL SPEED)
+                    + round(MainframeBonus(112) / 20)
+                ) / 100
+            ), 0.57
+        )
 t[e] = i
 return cache.DNSM.TotStatSkMAP[e]
 ```
 
-**Uses:** `CardBonus`, `EtcBonus`, `MainframeBonus`, `Talent`, `TotalFoodBonuses`  
-**Reads:** `DNSM`, `DummyNumbersStatManager`, `EquipmentOrder`, `ItemDefinitionsGET`, `Lv0`  
+**Uses:** `CardBonus`, `EtcBonus`, `MainframeBonus`, `Talent`, `TotalFoodBonuses`, `split`  
+**Reads:** `CurrentMap`, `DNSM`, `DummyNumbersStatManager`, `EquipmentOrder`, `ItemDefinitionsGET`, `Lv0`  
 
 ### SmithingEfficiency
 

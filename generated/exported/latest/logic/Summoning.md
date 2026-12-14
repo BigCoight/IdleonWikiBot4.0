@@ -109,6 +109,7 @@ else:
 max(1, RandomEvent("KillroyBonuses", 4, 0))
     * (1 + Spelunk("ShopUpgBonus", 49, 0) / 100)
     * (1 + cache.DNSM.AlchVials["7masta"] / 100)
+    * (1 + OreMunch("UpgBonus", 1, 4) / 100)
     * (1 + Minehead("Button_Bonuses", 4, 0) / 100)
     * (1 + Companions(38 = Balloonfish))
     * (1 + EtcBonus("101" = % MASTERCLASS DROPS) / 100)
@@ -116,7 +117,7 @@ max(1, RandomEvent("KillroyBonuses", 4, 0))
     * (1 + min(RunCodeOfTypeXforThingY("CardLv", "fm_rat"), 25) / 100)
 ```
 
-**Uses:** `Companions`, `EtcBonus`, `Minehead`, `RandomEvent`, `RunCodeOfTypeXforThingY`, `Spelunk`  
+**Uses:** `Companions`, `EtcBonus`, `Minehead`, `OreMunch`, `RandomEvent`, `RunCodeOfTypeXforThingY`, `Spelunk`  
 **Reads:** `DNSM`  
 
 ### ArcadeGballsExtraPCT
@@ -768,6 +769,7 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
     * (1 + Summoning("VaultUpgBonus", 45, 0) / 100)
     * (1 + 3 * Breeding("PetArenaCrucBonus", "0", 7 = 4X POPPY FISH GAINS, 0))
     * (1 + Holes("GambitBonuses", 8, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 4, 2) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 20, 0) / 100)
     * (1 + Holes2("Fountain_BonTOT", 1, 18) / 100)
     * (1 + Summoning2("MeritocBonusz", 12, 0) / 100)
@@ -786,7 +788,7 @@ return if t == -1 then 0 else cache.DNSM.RooBonus[floor(t)]
     * (1 + 8 * save.OptionsListAccount[299] / 100)
 ```
 
-**Uses:** `Breeding`, `Holes`, `Holes2`, `JellyOperation`, `Summoning`, `Summoning2`  
+**Uses:** `Breeding`, `Holes`, `Holes2`, `JellyOperation`, `OreMunch`, `Summoning`, `Summoning2`  
 **Reads:** `OptionsListAccount`  
 
 ### RooCatchRate

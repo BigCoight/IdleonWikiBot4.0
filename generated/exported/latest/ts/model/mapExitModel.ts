@@ -6,5 +6,6 @@ export interface MapExitModel {
     x?: number,
     y?: number,
     portalId?: number,
-    requirement?: number
+    requirement?: number,
+    portal?: number
 }

@@ -1062,6 +1062,90 @@ export const initCardDropChanceRepo = () => {
             "sourceKind": "",
             "displayName": "Crystal Cuttlefish Card"
         }),
+        new CardDropChanceBase("CardsK1", <CardDropChanceModel>{
+            "dropChance": 1e-07,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Sparkie Ore Card"
+        }),
+        new CardDropChanceBase("CardsK10", <CardDropChanceModel>{
+            "dropChance": 1e-10,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Bauble Ore Card"
+        }),
+        new CardDropChanceBase("CardsK11", <CardDropChanceModel>{
+            "dropChance": 2e-11,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Gemerald Ore Card"
+        }),
+        new CardDropChanceBase("CardsK12", <CardDropChanceModel>{
+            "dropChance": 1e-11,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Topazium Ore Card"
+        }),
+        new CardDropChanceBase("CardsK13", <CardDropChanceModel>{
+            "dropChance": 7e-12,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Quartz Ore Card"
+        }),
+        new CardDropChanceBase("CardsK14", <CardDropChanceModel>{
+            "dropChance": 3e-12,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Behemoure Ore Card"
+        }),
+        new CardDropChanceBase("CardsK2", <CardDropChanceModel>{
+            "dropChance": 6e-08,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Flintil Ore Card"
+        }),
+        new CardDropChanceBase("CardsK3", <CardDropChanceModel>{
+            "dropChance": 4e-08,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Lunarite Ore Card"
+        }),
+        new CardDropChanceBase("CardsK4", <CardDropChanceModel>{
+            "dropChance": 2e-08,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Celestium Ore Card"
+        }),
+        new CardDropChanceBase("CardsK5", <CardDropChanceModel>{
+            "dropChance": 1e-08,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Faberge Ore Card"
+        }),
+        new CardDropChanceBase("CardsK6", <CardDropChanceModel>{
+            "dropChance": 5e-09,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Vampirium Ore Card"
+        }),
+        new CardDropChanceBase("CardsK7", <CardDropChanceModel>{
+            "dropChance": 2e-09,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Glausse Ore Card"
+        }),
+        new CardDropChanceBase("CardsK8", <CardDropChanceModel>{
+            "dropChance": 8e-10,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Evermere Ore Card"
+        }),
+        new CardDropChanceBase("CardsK9", <CardDropChanceModel>{
+            "dropChance": 5e-10,
+            "source": "",
+            "sourceKind": "",
+            "displayName": "Molt Ore Card"
+        }),
         new CardDropChanceBase("CardsX0", <CardDropChanceModel>{
             "dropChance": 0.004,
             "source": "frogP",

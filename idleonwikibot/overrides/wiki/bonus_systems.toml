@@ -122,7 +122,7 @@ CoralReefUpgradeRepo = ["Brain Coral", "Carnation Coral", "Anemone Coral", "Pill
 "Hatchet" = ["Tools", "Tools"]
 "Fishing Rod" = ["Tools", "Tools"]
 "Bug Catching Net" = ["Tools", "Tools"]
-"Trap" = ["Tools", "Tools"]
+"Trap Box Set" = ["Tools", "Tools"]
 "Worship Skull" = ["Tools", "Tools"]
 
 # How a list writes what the game leaves to a code or a picture: the target a
@@ -146,44 +146,15 @@ counter = "nugget size"
 
 [[wording]]
 repository = "GamingShopUpgradeRepo"
-where = "shop=mutate"
-text = "{ chance (1 is certain) for a sprout to evolve each growth cycle"
-
-[[wording]]
-repository = "GamingShopUpgradeRepo"
 where = "shop=palette"
 text = "x{ Bits while the Palette screen is on"
 at = 1
 
 [[wording]]
 repository = "GamingShopUpgradeRepo"
-where = "shop=logbook"
-text = "x{ Bits, by the species the Log Book shows discovered"
-counter = "species"
-
-[[wording]]
-repository = "GamingShopUpgradeRepo"
 where = "shop=poing"
 text = "x{ Bits, by the POiNG high score"
 counter = "high score"
-
-[[wording]]
-repository = "GamingShopUpgradeRepo"
-where = "shop=crowns"
-text = "x{ Bits, by the crowns King Rat of Olde has found"
-counter = "crowns"
-
-[[wording]]
-repository = "GamingShopUpgradeRepo"
-where = "shop=log"
-text = "x{ Bits, by the Bog Log's highest round"
-counter = "round"
-
-[[wording]]
-repository = "GamingShopUpgradeRepo"
-where = "shop=snail, index=2"
-text = "x{ Bits, by the Immortal Snail's level"
-counter = "snail level"
 
 [[wording]]
 repository = "MsaBonusFacts"
@@ -631,6 +602,13 @@ curve = "bonusCurve"
 repository = "MenagerieBoostRepo"
 page = "Luminous Menagerie"
 name = "Menagerie Boost {position+1}"
+curve = "perLevel"
+
+[[system]]
+repository = "MenagerieJellyPanelRepo"
+system = "Luminous Menagerie"
+page = "Luminous Menagerie"
+name = "{jelly} Jellyfish: {name}"
 curve = "perLevel"
 
 # Bonuses the game names nowhere (overrides/names/named_bonuses.toml): each

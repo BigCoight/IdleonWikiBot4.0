@@ -1469,6 +1469,34 @@ export const initScenePictureRepo = () => {
         new ScenePictureBase(365, <ScenePictureModel>{
             "map": 324,
             "picture": "Jelliefish"
+        }),
+        new ScenePictureBase(366, <ScenePictureModel>{
+            "map": 3,
+            "picture": "OreMunchA"
+        }),
+        new ScenePictureBase(367, <ScenePictureModel>{
+            "map": 33,
+            "picture": "OreMunchC"
+        }),
+        new ScenePictureBase(368, <ScenePictureModel>{
+            "map": 25,
+            "picture": "OreMunchB"
+        }),
+        new ScenePictureBase(369, <ScenePictureModel>{
+            "map": 34,
+            "picture": "OreMunchD"
+        }),
+        new ScenePictureBase(370, <ScenePictureModel>{
+            "map": 35,
+            "picture": "OreMunchE"
+        }),
+        new ScenePictureBase(371, <ScenePictureModel>{
+            "map": 44,
+            "picture": "OreMunchF"
+        }),
+        new ScenePictureBase(372, <ScenePictureModel>{
+            "map": 45,
+            "picture": "OreMunchG"
         })    
 ]
 }

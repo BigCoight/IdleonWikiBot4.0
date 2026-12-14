@@ -68,7 +68,14 @@ layout.items = {
             head = 'Item',
             id = 'item',
             by = { field = 'item_kind' },
-            kinds = { item = { kind = 'item', field = 'item' }, name = { kind = 'plain', field = 'name' } },
+            kinds = {
+                item = { kind = 'item', field = 'item' },
+                name = { kind = 'plain', field = 'name' },
+                talent = {
+                    kind = 'picture', field = 'book_file', size = 36, link = { field = 'talent_link' },
+                    ['then'] = { { kind = 'link', field = 'talent', to = { field = 'talent_link' }, before = ' ' } },
+                },
+            },
         },
         {
             kind = 'amount',

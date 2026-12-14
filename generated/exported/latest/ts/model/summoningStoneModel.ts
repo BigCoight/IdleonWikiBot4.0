@@ -3,5 +3,7 @@ export interface SummoningStoneModel {
     opponents?: number[],
     boss?: number,
     bossDamage?: number,
-    bossHp?: number
+    bossHp?: number,
+    essenceFont?: number,
+    essenceGlyph?: string
 }

@@ -7,5 +7,6 @@ export interface MenagerieJellyPanelModel {
     base?: number,
     costFormula?: string,
     firstCost?: number,
-    costUnit?: string
+    costUnit?: string,
+    maxLevel?: number
 }

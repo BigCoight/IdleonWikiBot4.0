@@ -357,6 +357,7 @@ ResearchStuff("Grid_Bonus", 129, 0)
     * (1 + ResearchStuff("Grid_Bonus", 148, 0) / 100)
     * max(1, RoyalG("OutpostROGbon", 3, 0))
     * (1 + SushiStuff("RoG_BonusQTY", 12, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 2, 4) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 8, 0) / 100)
     * (1 + Thingies("Have_ban_j", 0, 0))
     * (1 + 10 * save.Tasks[2][6][4] / 100)
@@ -389,7 +390,7 @@ ResearchStuff("Grid_Bonus", 129, 0)
     )
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `CompLV2`, `Companions`, `JellyOperation`, `Minehead`, `ResearchStuff`, `RoyalG`, `Summoning`, `SushiStuff`, `Thingies`, `getLOG`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `CompLV2`, `Companions`, `JellyOperation`, `Minehead`, `OreMunch`, `ResearchStuff`, `RoyalG`, `Summoning`, `SushiStuff`, `Thingies`, `getLOG`  
 **Reads:** `DNSM`, `Research`, `Tasks`  
 
 ### CurrentOutgoingDMG

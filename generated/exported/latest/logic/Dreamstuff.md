@@ -44,6 +44,7 @@ max(1, min(4, 1 + 100 * Sailing("ArtifactBonus", 31, 0) / 100))
     * (1 + ArcaneType("ArcaneUpgBonus", 37, 0) / 100)
     * (1 + RoyalG("ArmoryUpgBonus", 76, 0) / 100)
     * (1 + 3 * Dreamstuff("CloudBonus", 45) / 100)
+    * (1 + OreMunch("UpgBonus", 0, 3) / 100)
     * (1 + 5 * Dreamstuff("CloudBonus", 49) / 100)
     * (1 + 6 * Dreamstuff("CloudBonus", 52) / 100)
     * (1 + 7 * Dreamstuff("CloudBonus", 59) / 100)
@@ -80,7 +81,7 @@ max(1, min(4, 1 + 100 * Sailing("ArtifactBonus", 31, 0) / 100))
     )
 ```
 
-**Uses:** `ArcadeBonus`, `ArcaneType`, `Companions`, `Dreamstuff`, `Holes`, `ResearchStuff`, `RoyalG`, `Summoning`, `Thingies`  
+**Uses:** `ArcadeBonus`, `ArcaneType`, `Companions`, `Dreamstuff`, `Holes`, `OreMunch`, `ResearchStuff`, `RoyalG`, `Summoning`, `Thingies`  
 **Reads:** `BundlesReceived`, `DNSM`, `OptionsListAccount`  
 
 ### BarFillReq

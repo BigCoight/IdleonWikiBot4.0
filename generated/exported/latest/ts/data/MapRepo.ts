@@ -44,7 +44,8 @@ export const initMapRepo = () => {
                 14,
                 17,
                 18
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("GrasslandsA", <MapModel>{
             "id": 1,
@@ -68,7 +69,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("GrasslandsB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("GrasslandsB", <MapModel>{
             "id": 2,
@@ -96,32 +98,34 @@ export const initMapRepo = () => {
                     "scene": new GameText("GrasslandsE")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
-        new MapBase("JungleZ", <MapModel>{
+        new MapBase("Miningz1", <MapModel>{
             "id": 3,
-            "internalName": "JungleZ",
-            "name": new GameText("JungleZ"),
+            "internalName": "Miningz1",
+            "name": new GameText("Firespark Gulch"),
             "world": "Blunder Hills",
-            "enemy": "JungleZ",
+            "enemy": "Ore1",
             "portalRequirements": [
-                150,
+                100,
                 10
             ],
             "maxOnScreen": 34,
             "mainNpc": "",
-            "afkTargetSide": "",
+            "afkTargetSide": "Ore2",
             "transitions": [
                 {
-                    "toMap": 10,
-                    "scene": new GameText("GrasslandaTown")
+                    "toMap": 13,
+                    "scene": new GameText("MininggF")
                 },
                 {
-                    "toMap": 12,
-                    "scene": new GameText("GrasslandaTown")
+                    "toMap": 14,
+                    "scene": new GameText("Miningz2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("PlayerSelect", <MapModel>{
             "id": 4,
@@ -141,7 +145,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("GrasslandaTown")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("MininggA", <MapModel>{
             "id": 6,
@@ -167,7 +172,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 4
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("MininggB", <MapModel>{
             "id": 7,
@@ -196,12 +202,15 @@ export const initMapRepo = () => {
                     "scene": new GameText("GrasslandsH")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": [
+                new GameText("The Royal Castle")
+            ]
         }),
         new MapBase("SewerA", <MapModel>{
             "id": 8,
             "internalName": "SewerA",
-            "name": new GameText("Poopy Sewers"),
+            "name": new GameText("Ploppy Sewers"),
             "world": "Blunder Hills",
             "enemy": "poopSmall",
             "portalRequirements": [
@@ -220,7 +229,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("SewerB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("SewerC", <MapModel>{
             "id": 9,
@@ -244,7 +254,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("SewerD")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("MininggC", <MapModel>{
             "id": 10,
@@ -268,7 +279,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("MininggD")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("MininggD", <MapModel>{
             "id": 11,
@@ -297,7 +309,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("MininggE")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("MininggE", <MapModel>{
             "id": 12,
@@ -323,7 +336,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 2
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("TreeInteriorA", <MapModel>{
             "id": 13,
@@ -352,7 +366,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("TreeInteriorD")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("GrasslandsC", <MapModel>{
             "id": 14,
@@ -381,7 +396,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("GrasslandsD")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("SewerB", <MapModel>{
             "id": 15,
@@ -405,7 +421,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("SewerC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("JungleA", <MapModel>{
             "id": 16,
@@ -434,7 +451,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("TreeInteriorA")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("GrasslandsD", <MapModel>{
             "id": 17,
@@ -454,7 +472,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("GrasslandsC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("TreeInteriorB", <MapModel>{
             "id": 18,
@@ -478,7 +497,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("TreeInteriorC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("JungleB", <MapModel>{
             "id": 19,
@@ -502,7 +522,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("JungleC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("TutorialA", <MapModel>{
             "id": 20,
@@ -526,7 +547,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("TutorialB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("TutorialB", <MapModel>{
             "id": 21,
@@ -550,7 +572,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("TutorialC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("TutorialC", <MapModel>{
             "id": 22,
@@ -570,7 +593,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("TreeInteriorA")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("TutorialD", <MapModel>{
             "id": 23,
@@ -590,7 +614,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("JungleZ")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("JungleC", <MapModel>{
             "id": 24,
@@ -619,27 +644,35 @@ export const initMapRepo = () => {
                     "scene": new GameText("JungleGAME")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": [
+                new GameText("Spike Surprise")
+            ]
         }),
-        new MapBase("JungleX", <MapModel>{
+        new MapBase("Miningz2", <MapModel>{
             "id": 25,
-            "internalName": "JungleX",
-            "name": new GameText("JungleX"),
+            "internalName": "Miningz2",
+            "name": new GameText("Astronomer Passageway"),
             "world": "Blunder Hills",
-            "enemy": "",
+            "enemy": "Ore3",
             "portalRequirements": [
-                0
+                200
             ],
-            "maxOnScreen": 0,
+            "maxOnScreen": 19,
             "mainNpc": "Nothing",
-            "afkTargetSide": "",
+            "afkTargetSide": "Ore4",
             "transitions": [
                 {
                     "toMap": 13,
-                    "scene": new GameText("TreeInteriorA")
+                    "scene": new GameText("Miningz1")
+                },
+                {
+                    "toMap": 14,
+                    "scene": new GameText("Miningz3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ForestA", <MapModel>{
             "id": 26,
@@ -663,7 +696,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ForestB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ForestB", <MapModel>{
             "id": 27,
@@ -696,6 +730,9 @@ export const initMapRepo = () => {
                 12,
                 13,
                 16
+            ],
+            "sideRooms": [
+                new GameText("Spike Surprise")
             ]
         }),
         new MapBase("ForestC", <MapModel>{
@@ -716,7 +753,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ForestB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ForestBOSS", <MapModel>{
             "id": 29,
@@ -736,7 +774,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ForestB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("TreeInteriorD", <MapModel>{
             "id": 30,
@@ -756,7 +795,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("TreeInteriorA")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("TreeInteriorC", <MapModel>{
             "id": 31,
@@ -778,7 +818,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 8
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("MininggF", <MapModel>{
             "id": 32,
@@ -796,69 +837,89 @@ export const initMapRepo = () => {
                 {
                     "toMap": 13,
                     "scene": new GameText("MininggE")
+                },
+                {
+                    "toMap": 14,
+                    "scene": new GameText("Miningz1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
-        new MapBase("NOTHINGLOL", <MapModel>{
+        new MapBase("Miningz3", <MapModel>{
             "id": 33,
-            "internalName": "NOTHINGLOL",
-            "name": new GameText("How Did u get here"),
+            "internalName": "Miningz3",
+            "name": new GameText("Dwarven Upper Village"),
             "world": "Blunder Hills",
-            "enemy": "Z",
+            "enemy": "Ore5",
             "portalRequirements": [
-                0
+                350
             ],
             "maxOnScreen": 0,
             "mainNpc": "",
-            "afkTargetSide": "map33",
+            "afkTargetSide": "Ore6",
             "transitions": [
                 {
-                    "toMap": 99,
-                    "scene": new GameText("SewerC")
+                    "toMap": 17,
+                    "scene": new GameText("Miningz2")
+                },
+                {
+                    "toMap": 18,
+                    "scene": new GameText("Miningz4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
-        new MapBase("Miningg1", <MapModel>{
+        new MapBase("Miningz4", <MapModel>{
             "id": 34,
-            "internalName": "Miningg1",
-            "name": new GameText("Miningg1"),
+            "internalName": "Miningz4",
+            "name": new GameText("Dwarven Lower Village"),
             "world": "Blunder Hills",
-            "enemy": "Z",
+            "enemy": "Ore7",
             "portalRequirements": [
-                0
+                500
             ],
             "maxOnScreen": 0,
             "mainNpc": "",
-            "afkTargetSide": "map34",
+            "afkTargetSide": "Ore8",
             "transitions": [
                 {
-                    "toMap": 99,
-                    "scene": new GameText("MininggB")
+                    "toMap": 17,
+                    "scene": new GameText("Miningz3")
+                },
+                {
+                    "toMap": 18,
+                    "scene": new GameText("Miningz5")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
-        new MapBase("Miningg2", <MapModel>{
+        new MapBase("Miningz5", <MapModel>{
             "id": 35,
-            "internalName": "Miningg2",
-            "name": new GameText("Miningg2"),
+            "internalName": "Miningz5",
+            "name": new GameText("Crimsondrop Cave"),
             "world": "Blunder Hills",
-            "enemy": "Z",
+            "enemy": "Ore9",
             "portalRequirements": [
-                0
+                750
             ],
             "maxOnScreen": 0,
             "mainNpc": "",
-            "afkTargetSide": "map35",
+            "afkTargetSide": "Ore10",
             "transitions": [
                 {
-                    "toMap": 99,
-                    "scene": new GameText("MininggD")
+                    "toMap": 19,
+                    "scene": new GameText("Miningz4")
+                },
+                {
+                    "toMap": 20,
+                    "scene": new GameText("Miningz6")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ColosseumA", <MapModel>{
             "id": 36,
@@ -878,7 +939,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("GrasslandsB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("JungleGAME", <MapModel>{
             "id": 37,
@@ -898,7 +960,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("PREVIOUSMAP")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("SewerD", <MapModel>{
             "id": 38,
@@ -918,7 +981,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("SewerC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("GrasslandsE", <MapModel>{
             "id": 39,
@@ -940,7 +1004,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 4
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("Dungeon1", <MapModel>{
             "id": 40,
@@ -955,7 +1020,8 @@ export const initMapRepo = () => {
             "mainNpc": "Toadstall",
             "afkTargetSide": "",
             "transitions": [],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("GrasslandsF", <MapModel>{
             "id": 41,
@@ -970,7 +1036,8 @@ export const initMapRepo = () => {
             "mainNpc": "Pet_Dog",
             "afkTargetSide": "Z",
             "transitions": [],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("GrasslandsG", <MapModel>{
             "id": 42,
@@ -990,7 +1057,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("GrasslandsD")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("GrasslandsH", <MapModel>{
             "id": 43,
@@ -1010,7 +1078,58 @@ export const initMapRepo = () => {
                     "scene": new GameText("PREVIOUSMAP")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
+        }),
+        new MapBase("Miningz6", <MapModel>{
+            "id": 44,
+            "internalName": "Miningz6",
+            "name": new GameText("Glistening Gallows"),
+            "world": "Blunder Hills",
+            "enemy": "Ore11",
+            "portalRequirements": [
+                1000
+            ],
+            "maxOnScreen": 0,
+            "mainNpc": "Z",
+            "afkTargetSide": "Ore12",
+            "transitions": [
+                {
+                    "toMap": 15,
+                    "scene": new GameText("Miningz5")
+                },
+                {
+                    "toMap": 16,
+                    "scene": new GameText("Miningz7")
+                }
+            ],
+            "npcNodes": [],
+            "sideRooms": []
+        }),
+        new MapBase("Miningz7", <MapModel>{
+            "id": 45,
+            "internalName": "Miningz7",
+            "name": new GameText("Blunder Mountain Core"),
+            "world": "Blunder Hills",
+            "enemy": "Ore13",
+            "portalRequirements": [
+                1500
+            ],
+            "maxOnScreen": 0,
+            "mainNpc": "Z",
+            "afkTargetSide": "Ore14",
+            "transitions": [
+                {
+                    "toMap": 13,
+                    "scene": new GameText("Miningz6")
+                },
+                {
+                    "toMap": 14,
+                    "scene": new GameText("Miningz7")
+                }
+            ],
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertaTown", <MapModel>{
             "id": 50,
@@ -1052,7 +1171,8 @@ export const initMapRepo = () => {
                 12,
                 13,
                 14
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("zDesertCalmA", <MapModel>{
             "id": 51,
@@ -1076,7 +1196,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertCalmB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertCalmB", <MapModel>{
             "id": 52,
@@ -1105,7 +1226,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertCavernA")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertCalmC", <MapModel>{
             "id": 53,
@@ -1129,7 +1251,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertMildA")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zFishingA", <MapModel>{
             "id": 54,
@@ -1155,7 +1278,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 8
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("zFishingB", <MapModel>{
             "id": 55,
@@ -1181,7 +1305,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 11
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("zDesertMildA", <MapModel>{
             "id": 57,
@@ -1205,7 +1330,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertMildB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertMildB", <MapModel>{
             "id": 58,
@@ -1229,7 +1355,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertMildC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertMildC", <MapModel>{
             "id": 59,
@@ -1253,7 +1380,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertMildD")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertMildD", <MapModel>{
             "id": 60,
@@ -1278,7 +1406,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertNightA")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zFishingC", <MapModel>{
             "id": 61,
@@ -1300,7 +1429,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 11
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("zDesertNightA", <MapModel>{
             "id": 62,
@@ -1324,7 +1454,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertNightB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertNightB", <MapModel>{
             "id": 63,
@@ -1348,7 +1479,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertNightC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertNightC", <MapModel>{
             "id": 64,
@@ -1376,7 +1508,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertMummy")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertNightD", <MapModel>{
             "id": 65,
@@ -1396,7 +1529,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertNightC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertNightZboss", <MapModel>{
             "id": 66,
@@ -1418,7 +1552,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 6
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("zDesertCavernA", <MapModel>{
             "id": 67,
@@ -1442,7 +1577,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertCavernB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ColosseumB", <MapModel>{
             "id": 68,
@@ -1462,7 +1598,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertCalmB")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertMummy", <MapModel>{
             "id": 69,
@@ -1482,7 +1619,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertNightC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zDesertCavernB", <MapModel>{
             "id": 70,
@@ -1504,7 +1642,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 7
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("Dungeon2", <MapModel>{
             "id": 71,
@@ -1524,7 +1663,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertCavernA")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("zFishingD", <MapModel>{
             "id": 72,
@@ -1546,7 +1686,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 1
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("zDesertCalmD", <MapModel>{
             "id": 73,
@@ -1566,7 +1707,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("zDesertCalmC")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowaTown", <MapModel>{
             "id": 100,
@@ -1617,7 +1759,8 @@ export const initMapRepo = () => {
                 21,
                 22,
                 23
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("ySnowA1", <MapModel>{
             "id": 101,
@@ -1641,7 +1784,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowZ1", <MapModel>{
             "id": 102,
@@ -1661,7 +1805,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowaTown")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowA2", <MapModel>{
             "id": 103,
@@ -1685,7 +1830,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowA3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowA3", <MapModel>{
             "id": 104,
@@ -1714,7 +1860,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowD1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowB1", <MapModel>{
             "id": 105,
@@ -1738,7 +1885,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowB2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowB2", <MapModel>{
             "id": 106,
@@ -1762,7 +1910,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowB3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowB3", <MapModel>{
             "id": 107,
@@ -1786,7 +1935,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowB4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowB4", <MapModel>{
             "id": 108,
@@ -1810,7 +1960,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowB5")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowB5", <MapModel>{
             "id": 109,
@@ -1834,7 +1985,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowC1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowC1", <MapModel>{
             "id": 110,
@@ -1858,7 +2010,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowC2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowC2", <MapModel>{
             "id": 111,
@@ -1882,7 +2035,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowC3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowC3", <MapModel>{
             "id": 112,
@@ -1906,7 +2060,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowC4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowC4", <MapModel>{
             "id": 113,
@@ -1926,7 +2081,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowC3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowCBOSS", <MapModel>{
             "id": 114,
@@ -1946,7 +2102,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowC4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ColosseumC", <MapModel>{
             "id": 115,
@@ -1966,7 +2123,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowD1", <MapModel>{
             "id": 116,
@@ -1990,7 +2148,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowD2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowD2", <MapModel>{
             "id": 117,
@@ -2010,7 +2169,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowD1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowA4", <MapModel>{
             "id": 118,
@@ -2032,7 +2192,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 4
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("Dungeon3", <MapModel>{
             "id": 119,
@@ -2052,7 +2213,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowA4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ySnowD3", <MapModel>{
             "id": 120,
@@ -2072,7 +2234,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("ySnowD2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceaaTown", <MapModel>{
             "id": 150,
@@ -2108,7 +2271,8 @@ export const initMapRepo = () => {
                 16,
                 18,
                 19
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("xSpaceA1", <MapModel>{
             "id": 151,
@@ -2132,7 +2296,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceA2", <MapModel>{
             "id": 152,
@@ -2156,7 +2321,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceA3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceA3", <MapModel>{
             "id": 153,
@@ -2180,7 +2346,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceA4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceA4", <MapModel>{
             "id": 154,
@@ -2204,7 +2371,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceB1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceB1", <MapModel>{
             "id": 155,
@@ -2228,7 +2396,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceB2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceB2", <MapModel>{
             "id": 156,
@@ -2252,7 +2421,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceB3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceB3", <MapModel>{
             "id": 157,
@@ -2276,7 +2446,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceB4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceB4", <MapModel>{
             "id": 158,
@@ -2300,7 +2471,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceB5")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceB5", <MapModel>{
             "id": 159,
@@ -2324,7 +2496,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceC1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceC1", <MapModel>{
             "id": 160,
@@ -2348,7 +2521,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceC2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceC2", <MapModel>{
             "id": 161,
@@ -2372,7 +2546,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceC3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceC3", <MapModel>{
             "id": 162,
@@ -2396,7 +2571,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceC4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceC4", <MapModel>{
             "id": 163,
@@ -2416,7 +2592,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceC3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ColosseumD", <MapModel>{
             "id": 164,
@@ -2436,7 +2613,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceCBOSS", <MapModel>{
             "id": 165,
@@ -2456,7 +2634,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceC4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("xSpaceRift", <MapModel>{
             "id": 166,
@@ -2476,7 +2655,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("xSpaceC2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaaTown", <MapModel>{
             "id": 200,
@@ -2511,7 +2691,8 @@ export const initMapRepo = () => {
                 19,
                 22,
                 23
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("wLavaA1", <MapModel>{
             "id": 201,
@@ -2535,7 +2716,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaA2", <MapModel>{
             "id": 202,
@@ -2559,7 +2741,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaA3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaA3", <MapModel>{
             "id": 203,
@@ -2587,7 +2770,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaAhole")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaA4", <MapModel>{
             "id": 204,
@@ -2611,7 +2795,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaA5")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaA5", <MapModel>{
             "id": 205,
@@ -2635,7 +2820,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaB1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaB1", <MapModel>{
             "id": 206,
@@ -2659,7 +2845,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaB2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaB2", <MapModel>{
             "id": 207,
@@ -2683,7 +2870,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaB3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaB3", <MapModel>{
             "id": 208,
@@ -2707,7 +2895,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaB4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaB4", <MapModel>{
             "id": 209,
@@ -2731,7 +2920,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaB5")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaB5", <MapModel>{
             "id": 210,
@@ -2755,7 +2945,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaB6")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaB6", <MapModel>{
             "id": 211,
@@ -2779,7 +2970,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaC1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaC1", <MapModel>{
             "id": 212,
@@ -2803,7 +2995,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaC2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaC2", <MapModel>{
             "id": 213,
@@ -2823,7 +3016,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaC1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaCBOSS", <MapModel>{
             "id": 214,
@@ -2843,7 +3037,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaB6")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ColosseumE", <MapModel>{
             "id": 215,
@@ -2863,7 +3058,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("wLavaAhole", <MapModel>{
             "id": 216,
@@ -2883,7 +3079,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("wLavaA3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritaTown", <MapModel>{
             "id": 250,
@@ -2918,7 +3115,8 @@ export const initMapRepo = () => {
                 19,
                 22,
                 23
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("vSpiritA1", <MapModel>{
             "id": 251,
@@ -2942,7 +3140,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritA2", <MapModel>{
             "id": 252,
@@ -2966,7 +3165,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritA3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritA3", <MapModel>{
             "id": 253,
@@ -2990,7 +3190,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritA4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritA4", <MapModel>{
             "id": 254,
@@ -3014,7 +3215,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritA5")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritA5", <MapModel>{
             "id": 255,
@@ -3038,7 +3240,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritB1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritB1", <MapModel>{
             "id": 256,
@@ -3062,7 +3265,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritB2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritB2", <MapModel>{
             "id": 257,
@@ -3086,7 +3290,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritB3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritB3", <MapModel>{
             "id": 258,
@@ -3110,7 +3315,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritB4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritB4", <MapModel>{
             "id": 259,
@@ -3134,7 +3340,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritC1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritC1", <MapModel>{
             "id": 260,
@@ -3158,7 +3365,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritC2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritC2", <MapModel>{
             "id": 261,
@@ -3182,7 +3390,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritD1")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritD1", <MapModel>{
             "id": 262,
@@ -3206,7 +3415,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritD2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritD2", <MapModel>{
             "id": 263,
@@ -3230,7 +3440,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritD3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritD3", <MapModel>{
             "id": 264,
@@ -3250,7 +3461,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritD2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("ColosseumF", <MapModel>{
             "id": 265,
@@ -3270,7 +3482,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("vSpiritCBOSS", <MapModel>{
             "id": 266,
@@ -3290,7 +3503,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("vSpiritD3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaaTown", <MapModel>{
             "id": 300,
@@ -3327,7 +3541,8 @@ export const initMapRepo = () => {
                 19,
                 22,
                 23
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("uAquaA1", <MapModel>{
             "id": 301,
@@ -3351,7 +3566,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA2", <MapModel>{
             "id": 302,
@@ -3375,7 +3591,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA3", <MapModel>{
             "id": 303,
@@ -3404,7 +3621,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA4", <MapModel>{
             "id": 304,
@@ -3428,7 +3646,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA5")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA5", <MapModel>{
             "id": 305,
@@ -3457,7 +3676,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA6")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA6", <MapModel>{
             "id": 306,
@@ -3477,7 +3697,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA5")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA7", <MapModel>{
             "id": 307,
@@ -3506,7 +3727,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA8")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA8", <MapModel>{
             "id": 308,
@@ -3530,7 +3752,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA9")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA9", <MapModel>{
             "id": 309,
@@ -3550,7 +3773,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA8")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA10", <MapModel>{
             "id": 310,
@@ -3579,7 +3803,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA10")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA11", <MapModel>{
             "id": 311,
@@ -3603,7 +3828,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA12")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA12", <MapModel>{
             "id": 312,
@@ -3623,7 +3849,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA11")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA13", <MapModel>{
             "id": 313,
@@ -3643,7 +3870,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA10")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaA14", <MapModel>{
             "id": 314,
@@ -3663,7 +3891,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaA2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB1", <MapModel>{
             "id": 315,
@@ -3687,7 +3916,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB2")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB2", <MapModel>{
             "id": 316,
@@ -3711,7 +3941,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB3")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB3", <MapModel>{
             "id": 317,
@@ -3740,7 +3971,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB4")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB4", <MapModel>{
             "id": 318,
@@ -3766,7 +3998,8 @@ export const initMapRepo = () => {
             ],
             "npcNodes": [
                 0
-            ]
+            ],
+            "sideRooms": []
         }),
         new MapBase("uAquaB5", <MapModel>{
             "id": 319,
@@ -3790,7 +4023,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB6")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB6", <MapModel>{
             "id": 320,
@@ -3814,7 +4048,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB7")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB7", <MapModel>{
             "id": 321,
@@ -3838,7 +4073,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB8")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB8", <MapModel>{
             "id": 322,
@@ -3862,7 +4098,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB9")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB9", <MapModel>{
             "id": 323,
@@ -3886,7 +4123,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB10")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB10", <MapModel>{
             "id": 324,
@@ -3910,7 +4148,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB10")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB11", <MapModel>{
             "id": 325,
@@ -3934,7 +4173,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB12")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         }),
         new MapBase("uAquaB12", <MapModel>{
             "id": 326,
@@ -3954,7 +4194,8 @@ export const initMapRepo = () => {
                     "scene": new GameText("uAquaB11")
                 }
             ],
-            "npcNodes": []
+            "npcNodes": [],
+            "sideRooms": []
         })    
 ]
 }

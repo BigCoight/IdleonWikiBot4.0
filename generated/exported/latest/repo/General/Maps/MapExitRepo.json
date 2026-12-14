@@ -7,7 +7,8 @@
     "x": 3,
     "y": 234,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "0:1": {
     "map": 0,
@@ -17,7 +18,8 @@
     "x": 800,
     "y": 131,
     "portalId": 0,
-    "requirement": 1
+    "requirement": 1,
+    "portal": 0
   },
   "0:2": {
     "map": 0,
@@ -27,7 +29,8 @@
     "x": 906,
     "y": 344,
     "portalId": 1,
-    "requirement": 0
+    "requirement": 0,
+    "portal": 1
   },
   "1:0": {
     "map": 1,
@@ -37,7 +40,8 @@
     "x": 8,
     "y": 291,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "1:1": {
     "map": 1,
@@ -47,7 +51,8 @@
     "x": 900,
     "y": 291,
     "portalId": 0,
-    "requirement": 21
+    "requirement": 21,
+    "portal": 0
   },
   "2:0": {
     "map": 2,
@@ -57,7 +62,8 @@
     "x": 74,
     "y": 308,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "2:1": {
     "map": 2,
@@ -67,7 +73,8 @@
     "x": 879,
     "y": 506,
     "portalId": 0,
-    "requirement": 25
+    "requirement": 25,
+    "portal": 0
   },
   "2:2": {
     "map": 2,
@@ -77,7 +84,30 @@
     "x": 232,
     "y": 836,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
+  },
+  "3:0": {
+    "map": 3,
+    "exit": 0,
+    "toMap": 32,
+    "toScene": "MininggF",
+    "x": 1143,
+    "y": 266,
+    "portalId": null,
+    "requirement": null,
+    "portal": -1
+  },
+  "3:1": {
+    "map": 3,
+    "exit": 1,
+    "toMap": 25,
+    "toScene": "Miningz2",
+    "x": 19,
+    "y": 790,
+    "portalId": 0,
+    "requirement": 100,
+    "portal": 0
   },
   "6:0": {
     "map": 6,
@@ -87,7 +117,8 @@
     "x": 904,
     "y": 352,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "6:1": {
     "map": 6,
@@ -97,7 +128,8 @@
     "x": 22,
     "y": 346,
     "portalId": 0,
-    "requirement": 10
+    "requirement": 10,
+    "portal": 0
   },
   "7:0": {
     "map": 7,
@@ -107,7 +139,8 @@
     "x": 902,
     "y": 102,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "7:1": {
     "map": 7,
@@ -117,7 +150,8 @@
     "x": 7,
     "y": 996,
     "portalId": 0,
-    "requirement": 25
+    "requirement": 25,
+    "portal": 0
   },
   "7:2": {
     "map": 7,
@@ -127,7 +161,8 @@
     "x": 872,
     "y": 1022,
     "portalId": 1,
-    "requirement": 81
+    "requirement": 81,
+    "portal": 1
   },
   "8:0": {
     "map": 8,
@@ -137,7 +172,8 @@
     "x": 1625,
     "y": 55,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "8:1": {
     "map": 8,
@@ -147,7 +183,8 @@
     "x": 10,
     "y": 331,
     "portalId": 0,
-    "requirement": 20000
+    "requirement": 20000,
+    "portal": 0
   },
   "9:0": {
     "map": 9,
@@ -157,7 +194,8 @@
     "x": 900,
     "y": 351,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "9:1": {
     "map": 9,
@@ -167,7 +205,8 @@
     "x": 862,
     "y": 23,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": null
   },
   "10:0": {
     "map": 10,
@@ -177,7 +216,8 @@
     "x": 1348,
     "y": 97,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "10:1": {
     "map": 10,
@@ -187,7 +227,8 @@
     "x": 171,
     "y": 331,
     "portalId": 0,
-    "requirement": 40
+    "requirement": 40,
+    "portal": 0
   },
   "11:0": {
     "map": 11,
@@ -197,17 +238,19 @@
     "x": 242,
     "y": 70,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "11:1": {
     "map": 11,
     "exit": 1,
-    "toMap": 35,
+    "toMap": null,
     "toScene": "Miningg2",
     "x": 1457,
     "y": 366,
     "portalId": 0,
-    "requirement": 50
+    "requirement": 50,
+    "portal": 0
   },
   "11:2": {
     "map": 11,
@@ -217,7 +260,8 @@
     "x": 31,
     "y": 804,
     "portalId": 1,
-    "requirement": 60
+    "requirement": 60,
+    "portal": 1
   },
   "12:0": {
     "map": 12,
@@ -227,7 +271,8 @@
     "x": 831,
     "y": 133,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "12:1": {
     "map": 12,
@@ -237,7 +282,8 @@
     "x": 464,
     "y": 593,
     "portalId": 0,
-    "requirement": 60
+    "requirement": 60,
+    "portal": 0
   },
   "13:0": {
     "map": 13,
@@ -247,7 +293,8 @@
     "x": 642,
     "y": 692,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "13:1": {
     "map": 13,
@@ -257,7 +304,8 @@
     "x": 203,
     "y": 48,
     "portalId": 0,
-    "requirement": 2500
+    "requirement": 2500,
+    "portal": 0
   },
   "13:2": {
     "map": 13,
@@ -267,7 +315,8 @@
     "x": 735,
     "y": 968,
     "portalId": 1,
-    "requirement": 50000
+    "requirement": 50000,
+    "portal": 1
   },
   "14:0": {
     "map": 14,
@@ -277,7 +326,8 @@
     "x": 316,
     "y": 521,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "14:1": {
     "map": 14,
@@ -287,7 +337,8 @@
     "x": 625,
     "y": 961,
     "portalId": 0,
-    "requirement": 50
+    "requirement": 50,
+    "portal": 0
   },
   "14:2": {
     "map": 14,
@@ -297,7 +348,8 @@
     "x": 74,
     "y": 909,
     "portalId": 1,
-    "requirement": 2000
+    "requirement": 2000,
+    "portal": 1
   },
   "15:0": {
     "map": 15,
@@ -307,7 +359,8 @@
     "x": 825,
     "y": 74,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "15:1": {
     "map": 15,
@@ -317,7 +370,8 @@
     "x": 34,
     "y": 944,
     "portalId": 0,
-    "requirement": 35000
+    "requirement": 35000,
+    "portal": 0
   },
   "16:0": {
     "map": 16,
@@ -327,7 +381,8 @@
     "x": 529,
     "y": 354,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "16:1": {
     "map": 16,
@@ -337,7 +392,8 @@
     "x": 31,
     "y": 238,
     "portalId": 0,
-    "requirement": 60
+    "requirement": 60,
+    "portal": 0
   },
   "16:2": {
     "map": 16,
@@ -347,7 +403,8 @@
     "x": 1468,
     "y": 89,
     "portalId": 1,
-    "requirement": 3000
+    "requirement": 3000,
+    "portal": 1
   },
   "17:0": {
     "map": 17,
@@ -357,7 +414,8 @@
     "x": 817,
     "y": 244,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "18:0": {
     "map": 18,
@@ -367,7 +425,8 @@
     "x": 446,
     "y": 955,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "18:1": {
     "map": 18,
@@ -377,7 +436,8 @@
     "x": 498,
     "y": 52,
     "portalId": 0,
-    "requirement": 5000
+    "requirement": 5000,
+    "portal": 0
   },
   "19:0": {
     "map": 19,
@@ -387,7 +447,8 @@
     "x": 883,
     "y": 273,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "19:1": {
     "map": 19,
@@ -397,7 +458,8 @@
     "x": 87,
     "y": 597,
     "portalId": 0,
-    "requirement": 90
+    "requirement": 90,
+    "portal": 0
   },
   "20:0": {
     "map": 20,
@@ -407,7 +469,8 @@
     "x": 20,
     "y": 324,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "20:1": {
     "map": 20,
@@ -417,7 +480,8 @@
     "x": 905,
     "y": 274,
     "portalId": 0,
-    "requirement": 7
+    "requirement": 7,
+    "portal": 0
   },
   "21:0": {
     "map": 21,
@@ -427,7 +491,8 @@
     "x": 18,
     "y": 211,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "21:1": {
     "map": 21,
@@ -437,7 +502,8 @@
     "x": 905,
     "y": 319,
     "portalId": 0,
-    "requirement": 5
+    "requirement": 5,
+    "portal": 0
   },
   "22:0": {
     "map": 22,
@@ -447,7 +513,8 @@
     "x": 10,
     "y": 318,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "24:0": {
     "map": 24,
@@ -457,7 +524,8 @@
     "x": 1440,
     "y": 352,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "24:1": {
     "map": 24,
@@ -467,7 +535,8 @@
     "x": 69,
     "y": 458,
     "portalId": 0,
-    "requirement": 120
+    "requirement": 120,
+    "portal": 0
   },
   "24:2": {
     "map": 24,
@@ -477,7 +546,30 @@
     "x": 115,
     "y": 115,
     "portalId": 1,
-    "requirement": 2000
+    "requirement": 2000,
+    "portal": 1
+  },
+  "25:0": {
+    "map": 25,
+    "exit": 0,
+    "toMap": 3,
+    "toScene": "Miningz1",
+    "x": 1518,
+    "y": 83,
+    "portalId": null,
+    "requirement": null,
+    "portal": -1
+  },
+  "25:1": {
+    "map": 25,
+    "exit": 1,
+    "toMap": 33,
+    "toScene": "Miningz3",
+    "x": 53,
+    "y": 358,
+    "portalId": 0,
+    "requirement": 200,
+    "portal": 0
   },
   "26:0": {
     "map": 26,
@@ -487,7 +579,8 @@
     "x": 477,
     "y": 44,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "26:1": {
     "map": 26,
@@ -497,7 +590,8 @@
     "x": 433,
     "y": 1135,
     "portalId": 0,
-    "requirement": 130
+    "requirement": 130,
+    "portal": 0
   },
   "27:0": {
     "map": 27,
@@ -507,7 +601,8 @@
     "x": 231,
     "y": 61,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "27:1": {
     "map": 27,
@@ -517,7 +612,8 @@
     "x": 780,
     "y": 280,
     "portalId": 0,
-    "requirement": 30
+    "requirement": 30,
+    "portal": 0
   },
   "27:2": {
     "map": 27,
@@ -527,7 +623,8 @@
     "x": 43,
     "y": 833,
     "portalId": 1,
-    "requirement": 4200
+    "requirement": 4200,
+    "portal": 1
   },
   "28:0": {
     "map": 28,
@@ -537,7 +634,8 @@
     "x": 820,
     "y": 69,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "29:0": {
     "map": 29,
@@ -547,7 +645,8 @@
     "x": 16,
     "y": 471,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "30:0": {
     "map": 30,
@@ -557,7 +656,8 @@
     "x": 514,
     "y": 90,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "31:0": {
     "map": 31,
@@ -567,7 +667,8 @@
     "x": 37,
     "y": 361,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": null
   },
   "32:0": {
     "map": 32,
@@ -577,7 +678,85 @@
     "x": 152,
     "y": 89,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
+  },
+  "32:1": {
+    "map": 32,
+    "exit": 1,
+    "toMap": 3,
+    "toScene": "Miningz1",
+    "x": 573,
+    "y": 583,
+    "portalId": 0,
+    "requirement": 0,
+    "portal": 0
+  },
+  "33:0": {
+    "map": 33,
+    "exit": 0,
+    "toMap": 25,
+    "toScene": "Miningz2",
+    "x": 822,
+    "y": 264,
+    "portalId": null,
+    "requirement": null,
+    "portal": -1
+  },
+  "33:1": {
+    "map": 33,
+    "exit": 1,
+    "toMap": 34,
+    "toScene": "Miningz4",
+    "x": 539,
+    "y": 692,
+    "portalId": 0,
+    "requirement": 350,
+    "portal": 0
+  },
+  "34:0": {
+    "map": 34,
+    "exit": 0,
+    "toMap": 33,
+    "toScene": "Miningz3",
+    "x": 447,
+    "y": 166,
+    "portalId": null,
+    "requirement": null,
+    "portal": -1
+  },
+  "34:1": {
+    "map": 34,
+    "exit": 1,
+    "toMap": 35,
+    "toScene": "Miningz5",
+    "x": 221,
+    "y": 895,
+    "portalId": 0,
+    "requirement": 500,
+    "portal": 0
+  },
+  "35:0": {
+    "map": 35,
+    "exit": 0,
+    "toMap": 34,
+    "toScene": "Miningz4",
+    "x": 312,
+    "y": 427,
+    "portalId": null,
+    "requirement": null,
+    "portal": -1
+  },
+  "35:1": {
+    "map": 35,
+    "exit": 1,
+    "toMap": 44,
+    "toScene": "Miningz6",
+    "x": 1024,
+    "y": 424,
+    "portalId": 0,
+    "requirement": 750,
+    "portal": 0
   },
   "36:0": {
     "map": 36,
@@ -587,7 +766,8 @@
     "x": 718,
     "y": 288,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "37:0": {
     "map": 37,
@@ -597,7 +777,8 @@
     "x": 426,
     "y": 582,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "38:0": {
     "map": 38,
@@ -607,7 +788,8 @@
     "x": 806,
     "y": 95,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "39:0": {
     "map": 39,
@@ -617,7 +799,8 @@
     "x": 17,
     "y": 345,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "42:0": {
     "map": 42,
@@ -627,7 +810,8 @@
     "x": 60,
     "y": 306,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "43:0": {
     "map": 43,
@@ -637,7 +821,52 @@
     "x": 12,
     "y": 532,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
+  },
+  "44:0": {
+    "map": 44,
+    "exit": 0,
+    "toMap": 35,
+    "toScene": "Miningz5",
+    "x": 141,
+    "y": 94,
+    "portalId": null,
+    "requirement": null,
+    "portal": -1
+  },
+  "44:1": {
+    "map": 44,
+    "exit": 1,
+    "toMap": 45,
+    "toScene": "Miningz7",
+    "x": 854,
+    "y": 599,
+    "portalId": 0,
+    "requirement": 1000,
+    "portal": 0
+  },
+  "45:0": {
+    "map": 45,
+    "exit": 0,
+    "toMap": 44,
+    "toScene": "Miningz6",
+    "x": 442,
+    "y": 79,
+    "portalId": null,
+    "requirement": null,
+    "portal": -1
+  },
+  "45:1": {
+    "map": 45,
+    "exit": 1,
+    "toMap": 45,
+    "toScene": "Miningz7",
+    "x": 292,
+    "y": 786,
+    "portalId": 0,
+    "requirement": 1500,
+    "portal": 0
   },
   "50:0": {
     "map": 50,
@@ -647,7 +876,8 @@
     "x": 12,
     "y": 342,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "50:1": {
     "map": 50,
@@ -657,7 +887,8 @@
     "x": 327,
     "y": 105,
     "portalId": 0,
-    "requirement": 1
+    "requirement": 1,
+    "portal": 0
   },
   "50:2": {
     "map": 50,
@@ -667,7 +898,8 @@
     "x": 1019,
     "y": 341,
     "portalId": 1,
-    "requirement": 0
+    "requirement": 0,
+    "portal": 1
   },
   "50:3": {
     "map": 50,
@@ -677,7 +909,8 @@
     "x": 640,
     "y": 341,
     "portalId": 2,
-    "requirement": 0
+    "requirement": 0,
+    "portal": 2
   },
   "51:0": {
     "map": 51,
@@ -687,7 +920,8 @@
     "x": 6,
     "y": 323,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "51:1": {
     "map": 51,
@@ -697,7 +931,8 @@
     "x": 1150,
     "y": 271,
     "portalId": 0,
-    "requirement": 100
+    "requirement": 100,
+    "portal": 0
   },
   "52:0": {
     "map": 52,
@@ -707,7 +942,8 @@
     "x": 6,
     "y": 255,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "52:1": {
     "map": 52,
@@ -717,7 +953,8 @@
     "x": 905,
     "y": 254,
     "portalId": 0,
-    "requirement": 120
+    "requirement": 120,
+    "portal": 0
   },
   "52:2": {
     "map": 52,
@@ -727,7 +964,8 @@
     "x": 425,
     "y": 927,
     "portalId": 1,
-    "requirement": 1000
+    "requirement": 1000,
+    "portal": 1
   },
   "53:0": {
     "map": 53,
@@ -737,7 +975,8 @@
     "x": 8,
     "y": 599,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "53:1": {
     "map": 53,
@@ -747,7 +986,8 @@
     "x": 1059,
     "y": 232,
     "portalId": 0,
-    "requirement": 150
+    "requirement": 150,
+    "portal": 0
   },
   "54:0": {
     "map": 54,
@@ -757,7 +997,8 @@
     "x": 1191,
     "y": 220,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "54:1": {
     "map": 54,
@@ -767,7 +1008,8 @@
     "x": 5,
     "y": 301,
     "portalId": 0,
-    "requirement": 15
+    "requirement": 15,
+    "portal": 0
   },
   "55:0": {
     "map": 55,
@@ -777,7 +1019,8 @@
     "x": 1482,
     "y": 299,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "55:1": {
     "map": 55,
@@ -787,7 +1030,8 @@
     "x": 13,
     "y": 302,
     "portalId": 0,
-    "requirement": 30
+    "requirement": 30,
+    "portal": 0
   },
   "57:0": {
     "map": 57,
@@ -797,7 +1041,8 @@
     "x": 1229,
     "y": 359,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "57:1": {
     "map": 57,
@@ -807,7 +1052,8 @@
     "x": 39,
     "y": 105,
     "portalId": 0,
-    "requirement": 200
+    "requirement": 200,
+    "portal": 0
   },
   "58:0": {
     "map": 58,
@@ -817,7 +1063,8 @@
     "x": 896,
     "y": 515,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "58:1": {
     "map": 58,
@@ -827,7 +1074,8 @@
     "x": 18,
     "y": 196,
     "portalId": 0,
-    "requirement": 250
+    "requirement": 250,
+    "portal": 0
   },
   "59:0": {
     "map": 59,
@@ -837,7 +1085,8 @@
     "x": 1228,
     "y": 597,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "59:1": {
     "map": 59,
@@ -847,7 +1096,8 @@
     "x": 10,
     "y": 203,
     "portalId": 0,
-    "requirement": 300
+    "requirement": 300,
+    "portal": 0
   },
   "60:0": {
     "map": 60,
@@ -857,7 +1107,8 @@
     "x": 21,
     "y": 156,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "60:1": {
     "map": 60,
@@ -866,8 +1117,9 @@
     "toScene": "zDesertNightA",
     "x": 1725,
     "y": 117,
-    "portalId": null,
-    "requirement": null
+    "portalId": 0,
+    "requirement": 500,
+    "portal": 0
   },
   "61:0": {
     "map": 61,
@@ -877,7 +1129,8 @@
     "x": 1282,
     "y": 239,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "62:0": {
     "map": 62,
@@ -887,7 +1140,8 @@
     "x": 259,
     "y": 496,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "62:1": {
     "map": 62,
@@ -897,7 +1151,8 @@
     "x": 1277,
     "y": 462,
     "portalId": 0,
-    "requirement": 1000
+    "requirement": 1000,
+    "portal": 0
   },
   "63:0": {
     "map": 63,
@@ -907,7 +1162,8 @@
     "x": 19,
     "y": 105,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "63:1": {
     "map": 63,
@@ -917,7 +1173,8 @@
     "x": 1523,
     "y": 328,
     "portalId": 0,
-    "requirement": 2000
+    "requirement": 2000,
+    "portal": 0
   },
   "64:0": {
     "map": 64,
@@ -927,7 +1184,8 @@
     "x": 503,
     "y": 687,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "64:1": {
     "map": 64,
@@ -936,8 +1194,9 @@
     "toScene": "zDesertNightD",
     "x": 1170,
     "y": 894,
-    "portalId": null,
-    "requirement": null
+    "portalId": 0,
+    "requirement": 3000,
+    "portal": 0
   },
   "64:2": {
     "map": 64,
@@ -947,7 +1206,8 @@
     "x": 236,
     "y": 538,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": null
   },
   "65:0": {
     "map": 65,
@@ -957,7 +1217,8 @@
     "x": 432,
     "y": 196,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "66:0": {
     "map": 66,
@@ -967,7 +1228,8 @@
     "x": 1329,
     "y": 352,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "67:0": {
     "map": 67,
@@ -977,7 +1239,8 @@
     "x": 565,
     "y": 337,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "67:1": {
     "map": 67,
@@ -987,7 +1250,8 @@
     "x": 799,
     "y": 331,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": null
   },
   "68:0": {
     "map": 68,
@@ -997,7 +1261,8 @@
     "x": 840,
     "y": 130,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "69:0": {
     "map": 69,
@@ -1007,7 +1272,8 @@
     "x": 195,
     "y": 72,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "70:0": {
     "map": 70,
@@ -1017,7 +1283,8 @@
     "x": 833,
     "y": 336,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": null
   },
   "71:0": {
     "map": 71,
@@ -1027,7 +1294,8 @@
     "x": 1139,
     "y": 530,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": null
   },
   "72:0": {
     "map": 72,
@@ -1037,7 +1305,8 @@
     "x": 1211,
     "y": 184,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": null
   },
   "73:0": {
     "map": 73,
@@ -1047,7 +1316,8 @@
     "x": 118,
     "y": 334,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "100:0": {
     "map": 100,
@@ -1057,17 +1327,19 @@
     "x": 1221,
     "y": 435,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "100:1": {
     "map": 100,
     "exit": 1,
     "toMap": 150,
     "toScene": "xSpaceaaTown",
-    "x": 135,
+    "x": 77,
     "y": 105,
-    "portalId": null,
-    "requirement": null
+    "portalId": 0,
+    "requirement": 1,
+    "portal": 0
   },
   "100:2": {
     "map": 100,
@@ -1076,8 +1348,9 @@
     "toScene": "ySnowZ1",
     "x": 22,
     "y": 668,
-    "portalId": null,
-    "requirement": null
+    "portalId": 1,
+    "requirement": 0,
+    "portal": 1
   },
   "100:3": {
     "map": 100,
@@ -1086,8 +1359,9 @@
     "toScene": "zDesertaTown",
     "x": 964,
     "y": 668,
-    "portalId": null,
-    "requirement": null
+    "portalId": 2,
+    "requirement": null,
+    "portal": 2
   },
   "100:4": {
     "map": 100,
@@ -1097,7 +1371,8 @@
     "x": 598,
     "y": 599,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": null
   },
   "101:0": {
     "map": 101,
@@ -1107,7 +1382,8 @@
     "x": 557,
     "y": 601,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "101:1": {
     "map": 101,
@@ -1117,7 +1393,8 @@
     "x": 581,
     "y": 88,
     "portalId": 0,
-    "requirement": 1000
+    "requirement": 1000,
+    "portal": 0
   },
   "102:0": {
     "map": 102,
@@ -1127,7 +1404,8 @@
     "x": 1284,
     "y": 534,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "103:0": {
     "map": 103,
@@ -1137,7 +1415,8 @@
     "x": 83,
     "y": 508,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "103:1": {
     "map": 103,
@@ -1147,7 +1426,8 @@
     "x": 891,
     "y": 144,
     "portalId": 0,
-    "requirement": 2000
+    "requirement": 2000,
+    "portal": 0
   },
   "104:0": {
     "map": 104,
@@ -1157,7 +1437,8 @@
     "x": 125,
     "y": 371,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "104:1": {
     "map": 104,
@@ -1167,7 +1448,8 @@
     "x": 1145,
     "y": 563,
     "portalId": 0,
-    "requirement": 3000
+    "requirement": 3000,
+    "portal": 0
   },
   "104:2": {
     "map": 104,
@@ -1177,7 +1459,8 @@
     "x": 645,
     "y": 59,
     "portalId": 1,
-    "requirement": 100000
+    "requirement": 100000,
+    "portal": 1
   },
   "105:0": {
     "map": 105,
@@ -1187,7 +1470,8 @@
     "x": 43,
     "y": 46,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "105:1": {
     "map": 105,
@@ -1197,7 +1481,8 @@
     "x": 890,
     "y": 265,
     "portalId": 0,
-    "requirement": 4000
+    "requirement": 4000,
+    "portal": 0
   },
   "106:0": {
     "map": 106,
@@ -1207,7 +1492,8 @@
     "x": 92,
     "y": 142,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "106:1": {
     "map": 106,
@@ -1217,7 +1503,8 @@
     "x": 833,
     "y": 482,
     "portalId": 0,
-    "requirement": 6000
+    "requirement": 6000,
+    "portal": 0
   },
   "107:0": {
     "map": 107,
@@ -1227,7 +1514,8 @@
     "x": 9,
     "y": 24,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "107:1": {
     "map": 107,
@@ -1237,7 +1525,8 @@
     "x": 1830,
     "y": 385,
     "portalId": 0,
-    "requirement": 8000
+    "requirement": 8000,
+    "portal": 0
   },
   "108:0": {
     "map": 108,
@@ -1247,7 +1536,8 @@
     "x": 12,
     "y": 351,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "108:1": {
     "map": 108,
@@ -1257,7 +1547,8 @@
     "x": 1166,
     "y": 87,
     "portalId": 0,
-    "requirement": 11000
+    "requirement": 11000,
+    "portal": 0
   },
   "109:0": {
     "map": 109,
@@ -1267,7 +1558,8 @@
     "x": 532,
     "y": 925,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "109:1": {
     "map": 109,
@@ -1277,7 +1569,8 @@
     "x": 648,
     "y": 112,
     "portalId": 0,
-    "requirement": 15000
+    "requirement": 15000,
+    "portal": 0
   },
   "110:0": {
     "map": 110,
@@ -1287,7 +1580,8 @@
     "x": 855,
     "y": 529,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "110:1": {
     "map": 110,
@@ -1297,7 +1591,8 @@
     "x": 40,
     "y": 50,
     "portalId": 0,
-    "requirement": 18000
+    "requirement": 18000,
+    "portal": 0
   },
   "111:0": {
     "map": 111,
@@ -1307,7 +1602,8 @@
     "x": 1139,
     "y": 530,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "111:1": {
     "map": 111,
@@ -1317,7 +1613,8 @@
     "x": 81,
     "y": 105,
     "portalId": 0,
-    "requirement": 22000
+    "requirement": 22000,
+    "portal": 0
   },
   "112:0": {
     "map": 112,
@@ -1327,7 +1624,8 @@
     "x": 800,
     "y": 773,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "112:1": {
     "map": 112,
@@ -1337,7 +1635,8 @@
     "x": 574,
     "y": 601,
     "portalId": 0,
-    "requirement": 35000
+    "requirement": 35000,
+    "portal": 0
   },
   "113:0": {
     "map": 113,
@@ -1347,7 +1646,8 @@
     "x": 269,
     "y": 443,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "114:0": {
     "map": 114,
@@ -1357,7 +1657,8 @@
     "x": 1336,
     "y": 464,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "115:0": {
     "map": 115,
@@ -1367,7 +1668,8 @@
     "x": 77,
     "y": 382,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "116:0": {
     "map": 116,
@@ -1377,7 +1679,8 @@
     "x": 732,
     "y": 638,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "116:1": {
     "map": 116,
@@ -1387,7 +1690,8 @@
     "x": 104,
     "y": 75,
     "portalId": 0,
-    "requirement": 250000
+    "requirement": 250000,
+    "portal": 0
   },
   "117:0": {
     "map": 117,
@@ -1397,7 +1701,8 @@
     "x": 314,
     "y": 368,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "118:0": {
     "map": 118,
@@ -1407,7 +1712,8 @@
     "x": 900,
     "y": 348,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "119:0": {
     "map": 119,
@@ -1417,7 +1723,8 @@
     "x": 580,
     "y": 925,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "120:0": {
     "map": 120,
@@ -1427,7 +1734,8 @@
     "x": 522,
     "y": 377,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "150:0": {
     "map": 150,
@@ -1437,7 +1745,8 @@
     "x": 1239,
     "y": 785,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "150:1": {
     "map": 150,
@@ -1447,7 +1756,8 @@
     "x": 1867,
     "y": 343,
     "portalId": 0,
-    "requirement": 1
+    "requirement": 1,
+    "portal": 0
   },
   "150:2": {
     "map": 150,
@@ -1457,7 +1767,8 @@
     "x": 1235,
     "y": 307,
     "portalId": 1,
-    "requirement": 0
+    "requirement": 0,
+    "portal": 1
   },
   "151:0": {
     "map": 151,
@@ -1467,7 +1778,8 @@
     "x": 879,
     "y": 188,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "151:1": {
     "map": 151,
@@ -1477,7 +1789,8 @@
     "x": 30,
     "y": 330,
     "portalId": 0,
-    "requirement": 5000
+    "requirement": 5000,
+    "portal": 0
   },
   "152:0": {
     "map": 152,
@@ -1487,7 +1800,8 @@
     "x": 1139,
     "y": 132,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "152:1": {
     "map": 152,
@@ -1497,7 +1811,8 @@
     "x": 468,
     "y": 570,
     "portalId": 0,
-    "requirement": 12000
+    "requirement": 12000,
+    "portal": 0
   },
   "153:0": {
     "map": 153,
@@ -1507,7 +1822,8 @@
     "x": 830,
     "y": 530,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "153:1": {
     "map": 153,
@@ -1517,7 +1833,8 @@
     "x": 30,
     "y": 240,
     "portalId": 0,
-    "requirement": 18000
+    "requirement": 18000,
+    "portal": 0
   },
   "154:0": {
     "map": 154,
@@ -1527,7 +1844,8 @@
     "x": 1335,
     "y": 352,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "154:1": {
     "map": 154,
@@ -1537,7 +1855,8 @@
     "x": 113,
     "y": 283,
     "portalId": 0,
-    "requirement": 25000
+    "requirement": 25000,
+    "portal": 0
   },
   "155:0": {
     "map": 155,
@@ -1547,7 +1866,8 @@
     "x": 1044,
     "y": 194,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "155:1": {
     "map": 155,
@@ -1557,7 +1877,8 @@
     "x": 44,
     "y": 307,
     "portalId": 0,
-    "requirement": 40000
+    "requirement": 40000,
+    "portal": 0
   },
   "156:0": {
     "map": 156,
@@ -1567,7 +1888,8 @@
     "x": 611,
     "y": 452,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "156:1": {
     "map": 156,
@@ -1577,7 +1899,8 @@
     "x": 522,
     "y": 146,
     "portalId": 0,
-    "requirement": 60000
+    "requirement": 60000,
+    "portal": 0
   },
   "157:0": {
     "map": 157,
@@ -1587,7 +1910,8 @@
     "x": 1264,
     "y": 334,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "157:1": {
     "map": 157,
@@ -1597,7 +1921,8 @@
     "x": 65,
     "y": 163,
     "portalId": 0,
-    "requirement": 90000
+    "requirement": 90000,
+    "portal": 0
   },
   "158:0": {
     "map": 158,
@@ -1607,7 +1932,8 @@
     "x": 15,
     "y": 441,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "158:1": {
     "map": 158,
@@ -1617,7 +1943,8 @@
     "x": 1323,
     "y": 392,
     "portalId": 0,
-    "requirement": 120000
+    "requirement": 120000,
+    "portal": 0
   },
   "159:0": {
     "map": 159,
@@ -1627,7 +1954,8 @@
     "x": 52,
     "y": 363,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "159:1": {
     "map": 159,
@@ -1637,7 +1965,8 @@
     "x": 1424,
     "y": 68,
     "portalId": 0,
-    "requirement": 150000
+    "requirement": 150000,
+    "portal": 0
   },
   "160:0": {
     "map": 160,
@@ -1647,7 +1976,8 @@
     "x": 64,
     "y": 338,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "160:1": {
     "map": 160,
@@ -1657,7 +1987,8 @@
     "x": 951,
     "y": 197,
     "portalId": 0,
-    "requirement": 190000
+    "requirement": 190000,
+    "portal": 0
   },
   "161:0": {
     "map": 161,
@@ -1667,7 +1998,8 @@
     "x": 695,
     "y": 996,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "161:1": {
     "map": 161,
@@ -1677,7 +2009,8 @@
     "x": 755,
     "y": 665,
     "portalId": 0,
-    "requirement": 250000
+    "requirement": 250000,
+    "portal": 0
   },
   "162:0": {
     "map": 162,
@@ -1687,7 +2020,8 @@
     "x": 72,
     "y": 113,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "162:1": {
     "map": 162,
@@ -1697,7 +2031,8 @@
     "x": 681,
     "y": 491,
     "portalId": 0,
-    "requirement": 300000
+    "requirement": 300000,
+    "portal": 0
   },
   "163:0": {
     "map": 163,
@@ -1707,7 +2042,8 @@
     "x": 446,
     "y": 144,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "164:0": {
     "map": 164,
@@ -1717,7 +2053,8 @@
     "x": 829,
     "y": 351,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "165:0": {
     "map": 165,
@@ -1727,7 +2064,8 @@
     "x": 0,
     "y": 336,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "166:0": {
     "map": 166,
@@ -1737,7 +2075,8 @@
     "x": 10,
     "y": 999,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "200:0": {
     "map": 200,
@@ -1747,7 +2086,8 @@
     "x": 970,
     "y": 582,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "200:1": {
     "map": 200,
@@ -1757,7 +2097,8 @@
     "x": 1385,
     "y": 342,
     "portalId": 0,
-    "requirement": 1
+    "requirement": 1,
+    "portal": 0
   },
   "200:2": {
     "map": 200,
@@ -1767,7 +2108,8 @@
     "x": 329,
     "y": 805,
     "portalId": 1,
-    "requirement": 0
+    "requirement": 0,
+    "portal": 1
   },
   "201:0": {
     "map": 201,
@@ -1777,7 +2119,8 @@
     "x": 859,
     "y": 166,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "201:1": {
     "map": 201,
@@ -1787,7 +2130,8 @@
     "x": 60,
     "y": 480,
     "portalId": 0,
-    "requirement": 15000
+    "requirement": 15000,
+    "portal": 0
   },
   "202:0": {
     "map": 202,
@@ -1797,7 +2141,8 @@
     "x": 350,
     "y": 215,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "202:1": {
     "map": 202,
@@ -1807,7 +2152,8 @@
     "x": 675,
     "y": 783,
     "portalId": 0,
-    "requirement": 25000
+    "requirement": 25000,
+    "portal": 0
   },
   "203:0": {
     "map": 203,
@@ -1817,7 +2163,8 @@
     "x": 168,
     "y": 195,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "203:1": {
     "map": 203,
@@ -1827,7 +2174,8 @@
     "x": 91,
     "y": 617,
     "portalId": 0,
-    "requirement": 40000
+    "requirement": 40000,
+    "portal": 0
   },
   "203:2": {
     "map": 203,
@@ -1837,7 +2185,8 @@
     "x": 800,
     "y": 278,
     "portalId": 1,
-    "requirement": null
+    "requirement": null,
+    "portal": 1
   },
   "204:0": {
     "map": 204,
@@ -1847,7 +2196,8 @@
     "x": 891,
     "y": 274,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "204:1": {
     "map": 204,
@@ -1857,7 +2207,8 @@
     "x": 21,
     "y": 334,
     "portalId": 0,
-    "requirement": 50000
+    "requirement": 50000,
+    "portal": 0
   },
   "205:0": {
     "map": 205,
@@ -1867,7 +2218,8 @@
     "x": 1296,
     "y": 564,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "205:1": {
     "map": 205,
@@ -1877,7 +2229,8 @@
     "x": 77,
     "y": 631,
     "portalId": 0,
-    "requirement": 75000
+    "requirement": 75000,
+    "portal": 0
   },
   "206:0": {
     "map": 206,
@@ -1887,7 +2240,8 @@
     "x": 1186,
     "y": 222,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "206:1": {
     "map": 206,
@@ -1897,7 +2251,8 @@
     "x": 19,
     "y": 226,
     "portalId": 0,
-    "requirement": 100000
+    "requirement": 100000,
+    "portal": 0
   },
   "207:0": {
     "map": 207,
@@ -1907,7 +2262,8 @@
     "x": 886,
     "y": 567,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "207:1": {
     "map": 207,
@@ -1917,7 +2273,8 @@
     "x": 31,
     "y": 58,
     "portalId": 0,
-    "requirement": 200000
+    "requirement": 200000,
+    "portal": 0
   },
   "208:0": {
     "map": 208,
@@ -1927,7 +2284,8 @@
     "x": 1209,
     "y": 142,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "208:1": {
     "map": 208,
@@ -1937,7 +2295,8 @@
     "x": 75,
     "y": 332,
     "portalId": 0,
-    "requirement": 300000
+    "requirement": 300000,
+    "portal": 0
   },
   "209:0": {
     "map": 209,
@@ -1947,7 +2306,8 @@
     "x": 853,
     "y": 565,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "209:1": {
     "map": 209,
@@ -1957,7 +2317,8 @@
     "x": 17,
     "y": 521,
     "portalId": 0,
-    "requirement": 450000
+    "requirement": 450000,
+    "portal": 0
   },
   "210:0": {
     "map": 210,
@@ -1967,7 +2328,8 @@
     "x": 1330,
     "y": 310,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "210:1": {
     "map": 210,
@@ -1977,7 +2339,8 @@
     "x": 94,
     "y": 250,
     "portalId": 0,
-    "requirement": 600000
+    "requirement": 600000,
+    "portal": 0
   },
   "211:0": {
     "map": 211,
@@ -1987,7 +2350,8 @@
     "x": 1211,
     "y": 184,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "211:1": {
     "map": 211,
@@ -1997,7 +2361,8 @@
     "x": 1157,
     "y": 655,
     "portalId": 0,
-    "requirement": 1000000
+    "requirement": 1000000,
+    "portal": 0
   },
   "212:0": {
     "map": 212,
@@ -2007,7 +2372,8 @@
     "x": 101,
     "y": 67,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "212:1": {
     "map": 212,
@@ -2017,7 +2383,8 @@
     "x": 1237,
     "y": 351,
     "portalId": 0,
-    "requirement": 3000000
+    "requirement": 3000000,
+    "portal": 0
   },
   "213:0": {
     "map": 213,
@@ -2027,7 +2394,8 @@
     "x": 506,
     "y": 154,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "214:0": {
     "map": 214,
@@ -2037,7 +2405,8 @@
     "x": 140,
     "y": 586,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "215:0": {
     "map": 215,
@@ -2047,7 +2416,8 @@
     "x": 550,
     "y": 750,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "216:0": {
     "map": 216,
@@ -2057,7 +2427,8 @@
     "x": 905,
     "y": 297,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "250:0": {
     "map": 250,
@@ -2067,7 +2438,8 @@
     "x": 1095,
     "y": 788,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "250:1": {
     "map": 250,
@@ -2077,7 +2449,8 @@
     "x": 2164,
     "y": 818,
     "portalId": 0,
-    "requirement": 1
+    "requirement": 1,
+    "portal": 0
   },
   "250:2": {
     "map": 250,
@@ -2087,7 +2460,8 @@
     "x": 31,
     "y": 813,
     "portalId": 1,
-    "requirement": 0
+    "requirement": 0,
+    "portal": 1
   },
   "251:0": {
     "map": 251,
@@ -2097,7 +2471,8 @@
     "x": 1315,
     "y": 430,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "251:1": {
     "map": 251,
@@ -2107,7 +2482,8 @@
     "x": 23,
     "y": 400,
     "portalId": 0,
-    "requirement": 30000
+    "requirement": 30000,
+    "portal": 0
   },
   "252:0": {
     "map": 252,
@@ -2117,7 +2493,8 @@
     "x": 1154,
     "y": 260,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "252:1": {
     "map": 252,
@@ -2127,7 +2504,8 @@
     "x": 23,
     "y": 750,
     "portalId": 0,
-    "requirement": 50000
+    "requirement": 50000,
+    "portal": 0
   },
   "253:0": {
     "map": 253,
@@ -2137,7 +2515,8 @@
     "x": 1345,
     "y": 461,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "253:1": {
     "map": 253,
@@ -2147,7 +2526,8 @@
     "x": 23,
     "y": 458,
     "portalId": 0,
-    "requirement": 100000
+    "requirement": 100000,
+    "portal": 0
   },
   "254:0": {
     "map": 254,
@@ -2157,7 +2537,8 @@
     "x": 1345,
     "y": 548,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "254:1": {
     "map": 254,
@@ -2167,7 +2548,8 @@
     "x": 14,
     "y": 576,
     "portalId": 0,
-    "requirement": 250000
+    "requirement": 250000,
+    "portal": 0
   },
   "255:0": {
     "map": 255,
@@ -2177,7 +2559,8 @@
     "x": 1358,
     "y": 470,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "255:1": {
     "map": 255,
@@ -2187,7 +2570,8 @@
     "x": 51,
     "y": 204,
     "portalId": 0,
-    "requirement": 400000
+    "requirement": 400000,
+    "portal": 0
   },
   "256:0": {
     "map": 256,
@@ -2197,7 +2581,8 @@
     "x": 834,
     "y": 950,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "256:1": {
     "map": 256,
@@ -2207,7 +2592,8 @@
     "x": 869,
     "y": 386,
     "portalId": 0,
-    "requirement": 1100000
+    "requirement": 1100000,
+    "portal": 0
   },
   "257:0": {
     "map": 257,
@@ -2217,7 +2603,8 @@
     "x": 38,
     "y": 426,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "257:1": {
     "map": 257,
@@ -2227,7 +2614,8 @@
     "x": 1357,
     "y": 426,
     "portalId": 0,
-    "requirement": 3200000
+    "requirement": 3200000,
+    "portal": 0
   },
   "258:0": {
     "map": 258,
@@ -2237,7 +2625,8 @@
     "x": 653,
     "y": 490,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "258:1": {
     "map": 258,
@@ -2247,7 +2636,8 @@
     "x": 1126,
     "y": 143,
     "portalId": 0,
-    "requirement": 8000000
+    "requirement": 8000000,
+    "portal": 0
   },
   "259:0": {
     "map": 259,
@@ -2257,7 +2647,8 @@
     "x": 688,
     "y": 950,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "259:1": {
     "map": 259,
@@ -2267,7 +2658,8 @@
     "x": 30,
     "y": 302,
     "portalId": 0,
-    "requirement": 12000000
+    "requirement": 12000000,
+    "portal": 0
   },
   "260:0": {
     "map": 260,
@@ -2277,7 +2669,8 @@
     "x": 1205,
     "y": 456,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "260:1": {
     "map": 260,
@@ -2287,7 +2680,8 @@
     "x": 36,
     "y": 500,
     "portalId": 0,
-    "requirement": 25000000
+    "requirement": 25000000,
+    "portal": 0
   },
   "261:0": {
     "map": 261,
@@ -2297,7 +2691,8 @@
     "x": 1166,
     "y": 364,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "261:1": {
     "map": 261,
@@ -2307,7 +2702,8 @@
     "x": 35,
     "y": 543,
     "portalId": 0,
-    "requirement": 70000000
+    "requirement": 70000000,
+    "portal": 0
   },
   "262:0": {
     "map": 262,
@@ -2317,7 +2713,8 @@
     "x": 894,
     "y": 711,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "262:1": {
     "map": 262,
@@ -2327,7 +2724,8 @@
     "x": 311,
     "y": 78,
     "portalId": 0,
-    "requirement": 100000000
+    "requirement": 100000000,
+    "portal": 0
   },
   "263:0": {
     "map": 263,
@@ -2337,7 +2735,8 @@
     "x": 24,
     "y": 613,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "263:1": {
     "map": 263,
@@ -2347,7 +2746,8 @@
     "x": 1201,
     "y": 402,
     "portalId": 0,
-    "requirement": 150000000
+    "requirement": 150000000,
+    "portal": 0
   },
   "264:0": {
     "map": 264,
@@ -2357,7 +2757,8 @@
     "x": 131,
     "y": 1099,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "265:0": {
     "map": 265,
@@ -2367,7 +2768,8 @@
     "x": 433,
     "y": 584,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "266:0": {
     "map": 266,
@@ -2377,7 +2779,8 @@
     "x": 6,
     "y": 580,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "300:0": {
     "map": 300,
@@ -2387,7 +2790,8 @@
     "x": 1248,
     "y": 794,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "300:1": {
     "map": 300,
@@ -2397,7 +2801,8 @@
     "x": 1000,
     "y": 0,
     "portalId": 0,
-    "requirement": 1
+    "requirement": 1,
+    "portal": 0
   },
   "300:2": {
     "map": 300,
@@ -2407,7 +2812,8 @@
     "x": 2745,
     "y": 808,
     "portalId": 1,
-    "requirement": 0
+    "requirement": 0,
+    "portal": 1
   },
   "301:0": {
     "map": 301,
@@ -2417,7 +2823,8 @@
     "x": 72,
     "y": 280,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "301:1": {
     "map": 301,
@@ -2427,7 +2834,8 @@
     "x": 100,
     "y": 602,
     "portalId": 0,
-    "requirement": 100000
+    "requirement": 100000,
+    "portal": 0
   },
   "302:0": {
     "map": 302,
@@ -2437,7 +2845,8 @@
     "x": 1222,
     "y": 369,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "302:1": {
     "map": 302,
@@ -2447,7 +2856,8 @@
     "x": 1349,
     "y": 1013,
     "portalId": 0,
-    "requirement": 250000
+    "requirement": 250000,
+    "portal": 0
   },
   "303:0": {
     "map": 303,
@@ -2457,7 +2867,8 @@
     "x": 415,
     "y": 371,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "303:1": {
     "map": 303,
@@ -2467,7 +2878,8 @@
     "x": 1743,
     "y": 587,
     "portalId": 0,
-    "requirement": 10000000
+    "requirement": 10000000,
+    "portal": 0
   },
   "303:2": {
     "map": 303,
@@ -2477,7 +2889,8 @@
     "x": 49,
     "y": 581,
     "portalId": 1,
-    "requirement": 1500000
+    "requirement": 1500000,
+    "portal": 1
   },
   "304:0": {
     "map": 304,
@@ -2487,7 +2900,8 @@
     "x": 831,
     "y": 247,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "304:1": {
     "map": 304,
@@ -2497,7 +2911,8 @@
     "x": 800,
     "y": 772,
     "portalId": 0,
-    "requirement": 5000000
+    "requirement": 5000000,
+    "portal": 0
   },
   "305:0": {
     "map": 305,
@@ -2507,7 +2922,8 @@
     "x": 1238,
     "y": 309,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "305:1": {
     "map": 305,
@@ -2517,7 +2933,8 @@
     "x": 1177,
     "y": 1034,
     "portalId": 0,
-    "requirement": 20000000
+    "requirement": 20000000,
+    "portal": 0
   },
   "305:2": {
     "map": 305,
@@ -2527,7 +2944,8 @@
     "x": 70,
     "y": 39,
     "portalId": 1,
-    "requirement": 1000000
+    "requirement": 1000000,
+    "portal": 1
   },
   "306:0": {
     "map": 306,
@@ -2537,7 +2955,8 @@
     "x": 897,
     "y": 374,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "307:0": {
     "map": 307,
@@ -2547,7 +2966,8 @@
     "x": 24,
     "y": 482,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "307:1": {
     "map": 307,
@@ -2557,7 +2977,8 @@
     "x": 1275,
     "y": 388,
     "portalId": 0,
-    "requirement": 250000000
+    "requirement": 250000000,
+    "portal": 0
   },
   "307:2": {
     "map": 307,
@@ -2567,7 +2988,8 @@
     "x": 187,
     "y": 70,
     "portalId": 1,
-    "requirement": 20000000
+    "requirement": 20000000,
+    "portal": 1
   },
   "308:0": {
     "map": 308,
@@ -2577,7 +2999,8 @@
     "x": 805,
     "y": 735,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "308:1": {
     "map": 308,
@@ -2587,7 +3010,8 @@
     "x": 271,
     "y": 207,
     "portalId": 0,
-    "requirement": 60000000
+    "requirement": 60000000,
+    "portal": 0
   },
   "309:0": {
     "map": 309,
@@ -2597,7 +3021,8 @@
     "x": 790,
     "y": 1027,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "310:0": {
     "map": 310,
@@ -2607,7 +3032,8 @@
     "x": 1065,
     "y": 502,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "310:1": {
     "map": 310,
@@ -2617,7 +3043,8 @@
     "x": 29,
     "y": 397,
     "portalId": 0,
-    "requirement": 500000000
+    "requirement": 500000000,
+    "portal": 0
   },
   "310:2": {
     "map": 310,
@@ -2627,7 +3054,8 @@
     "x": 1970,
     "y": 460,
     "portalId": 1,
-    "requirement": 75000000
+    "requirement": 75000000,
+    "portal": 1
   },
   "311:0": {
     "map": 311,
@@ -2637,7 +3065,8 @@
     "x": 1347,
     "y": 605,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "311:1": {
     "map": 311,
@@ -2647,7 +3076,8 @@
     "x": 714,
     "y": 322,
     "portalId": 0,
-    "requirement": 1000000000
+    "requirement": 1000000000,
+    "portal": 0
   },
   "312:0": {
     "map": 312,
@@ -2657,7 +3087,8 @@
     "x": 806,
     "y": 740,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "315:0": {
     "map": 315,
@@ -2667,7 +3098,8 @@
     "x": 96,
     "y": 245,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "315:1": {
     "map": 315,
@@ -2677,7 +3109,8 @@
     "x": 1149,
     "y": 1252,
     "portalId": 0,
-    "requirement": 2000000
+    "requirement": 2000000,
+    "portal": 0
   },
   "316:0": {
     "map": 316,
@@ -2687,7 +3120,8 @@
     "x": 33,
     "y": 573,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "316:1": {
     "map": 316,
@@ -2697,7 +3131,8 @@
     "x": 1818,
     "y": 310,
     "portalId": 0,
-    "requirement": 6000000
+    "requirement": 6000000,
+    "portal": 0
   },
   "317:0": {
     "map": 317,
@@ -2707,7 +3142,8 @@
     "x": 39,
     "y": 413,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "317:1": {
     "map": 317,
@@ -2717,7 +3153,8 @@
     "x": 518,
     "y": 787,
     "portalId": 0,
-    "requirement": 1000000000
+    "requirement": 1000000000,
+    "portal": 0
   },
   "317:2": {
     "map": 317,
@@ -2727,7 +3164,8 @@
     "x": 1233,
     "y": 430,
     "portalId": 1,
-    "requirement": 40000000
+    "requirement": 40000000,
+    "portal": 1
   },
   "318:0": {
     "map": 318,
@@ -2737,7 +3175,8 @@
     "x": 25,
     "y": 692,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "318:1": {
     "map": 318,
@@ -2747,7 +3186,8 @@
     "x": 1526,
     "y": 535,
     "portalId": 0,
-    "requirement": 60000000
+    "requirement": 60000000,
+    "portal": 0
   },
   "319:0": {
     "map": 319,
@@ -2757,7 +3197,8 @@
     "x": 10,
     "y": 685,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "319:1": {
     "map": 319,
@@ -2767,7 +3208,8 @@
     "x": 1466,
     "y": 136,
     "portalId": 0,
-    "requirement": 125000000
+    "requirement": 125000000,
+    "portal": 0
   },
   "320:0": {
     "map": 320,
@@ -2777,7 +3219,8 @@
     "x": 77,
     "y": 540,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "320:1": {
     "map": 320,
@@ -2787,7 +3230,8 @@
     "x": 1425,
     "y": 657,
     "portalId": 0,
-    "requirement": 250000000
+    "requirement": 250000000,
+    "portal": 0
   },
   "321:0": {
     "map": 321,
@@ -2797,7 +3241,8 @@
     "x": 146,
     "y": 302,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "321:1": {
     "map": 321,
@@ -2807,7 +3252,8 @@
     "x": 58,
     "y": 1022,
     "portalId": 0,
-    "requirement": 350000000
+    "requirement": 350000000,
+    "portal": 0
   },
   "322:0": {
     "map": 322,
@@ -2817,7 +3263,8 @@
     "x": 1290,
     "y": 124,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "322:1": {
     "map": 322,
@@ -2827,7 +3274,8 @@
     "x": 92,
     "y": 812,
     "portalId": 0,
-    "requirement": 500000000
+    "requirement": 500000000,
+    "portal": 0
   },
   "323:0": {
     "map": 323,
@@ -2837,7 +3285,8 @@
     "x": 1305,
     "y": 224,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "323:1": {
     "map": 323,
@@ -2847,7 +3296,8 @@
     "x": 514,
     "y": 588,
     "portalId": 0,
-    "requirement": 750000000
+    "requirement": 750000000,
+    "portal": 0
   },
   "324:0": {
     "map": 324,
@@ -2857,7 +3307,8 @@
     "x": 820,
     "y": 337,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "324:1": {
     "map": 324,
@@ -2867,7 +3318,8 @@
     "x": 316,
     "y": 969,
     "portalId": 0,
-    "requirement": 1000000000
+    "requirement": 1000000000,
+    "portal": 0
   },
   "325:0": {
     "map": 325,
@@ -2877,7 +3329,8 @@
     "x": 991,
     "y": 99,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   },
   "325:1": {
     "map": 325,
@@ -2887,7 +3340,8 @@
     "x": 1395,
     "y": 723,
     "portalId": 0,
-    "requirement": 2000000000
+    "requirement": 2000000000,
+    "portal": 0
   },
   "326:0": {
     "map": 326,
@@ -2897,6 +3351,7 @@
     "x": 42,
     "y": 256,
     "portalId": null,
-    "requirement": null
+    "requirement": null,
+    "portal": -1
   }
 }

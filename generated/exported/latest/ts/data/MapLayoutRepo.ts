@@ -863,7 +863,7 @@ export const initMapLayoutRepo = () => {
                     "spriteId": 84,
                     "spriteName": "NPCs",
                     "animations": [],
-                    "x": 258,
+                    "x": 293,
                     "y": 269,
                     "layer": 5,
                     "orderInLayer": 1,
@@ -1017,9 +1017,9 @@ export const initMapLayoutRepo = () => {
                 "Region 9": {
                     "id": 9,
                     "name": "Region 9",
-                    "x": 240,
+                    "x": 266,
                     "y": 186,
-                    "width": 122,
+                    "width": 100,
                     "height": 136,
                     "corners": 4
                 },
@@ -12904,7 +12904,7 @@ export const initMapLayoutRepo = () => {
                     "animations": [
                         "Carpenter_Cardinal"
                     ],
-                    "x": 63,
+                    "x": 153,
                     "y": 98,
                     "layer": 4,
                     "orderInLayer": 4,
@@ -13352,7 +13352,7 @@ export const initMapLayoutRepo = () => {
                 "Region 6": {
                     "id": 6,
                     "name": "Region 6",
-                    "x": 81,
+                    "x": 24,
                     "y": 90,
                     "width": 90,
                     "height": 130,
@@ -28135,8 +28135,8 @@ export const initMapLayoutRepo = () => {
                 "Region 6": {
                     "id": 6,
                     "name": "Region 6",
-                    "x": 744,
-                    "y": 392,
+                    "x": 545,
+                    "y": 560,
                     "width": 82,
                     "height": 102,
                     "corners": 4
@@ -33918,6 +33918,1236 @@ export const initMapLayoutRepo = () => {
                     "settings": [
                         0,
                         0
+                    ]
+                }
+            }
+        }),
+        new MapLayoutBase(162, <MapLayoutModel>{
+            "id": 163,
+            "name": "Miningz1",
+            "width": 1536,
+            "height": 1024,
+            "tileWidth": 32,
+            "tileHeight": 32,
+            "groundFromCode": "Plat205.png",
+            "layers": {
+                "Drawing": {
+                    "id": 0,
+                    "name": "Drawing",
+                    "order": 2,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Middlee": {
+                    "id": 5,
+                    "name": "Middlee",
+                    "order": 1,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Fronte": {
+                    "id": 4,
+                    "name": "Fronte",
+                    "order": 0,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                }
+            },
+            "actors": {
+                "Backgrounds 1": {
+                    "instance": 1,
+                    "name": "Backgrounds 1",
+                    "typeId": 67,
+                    "typeName": "Backgrounds",
+                    "spriteId": 68,
+                    "spriteName": "Backgrounds",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        0,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "StaticBG 2": {
+                    "instance": 2,
+                    "name": "StaticBG 2",
+                    "typeId": 81,
+                    "typeName": "StaticBG",
+                    "spriteId": 82,
+                    "spriteName": "StaticBG",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 1,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "Scenery3 3": {
+                    "instance": 3,
+                    "name": "Scenery3 3",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "OreMunchA"
+                    ],
+                    "x": 420,
+                    "y": 276,
+                    "layer": 4,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                }
+            },
+            "regions": {
+                "Region 1": {
+                    "id": 1,
+                    "name": "Region 1",
+                    "x": 20,
+                    "y": 788,
+                    "width": 106,
+                    "height": 124,
+                    "corners": 4
+                },
+                "Region 2": {
+                    "id": 2,
+                    "name": "Region 2",
+                    "x": 1124,
+                    "y": 258,
+                    "width": 104,
+                    "height": 138,
+                    "corners": 4
+                },
+                "Region 3": {
+                    "id": 3,
+                    "name": "Region 3",
+                    "x": 208,
+                    "y": 34,
+                    "width": 158,
+                    "height": 149,
+                    "corners": 4
+                },
+                "Region 4": {
+                    "id": 4,
+                    "name": "Region 4",
+                    "x": 70,
+                    "y": 196,
+                    "width": 91,
+                    "height": 238,
+                    "corners": 4
+                },
+                "Region 5": {
+                    "id": 5,
+                    "name": "Region 5",
+                    "x": 505,
+                    "y": 575,
+                    "width": 91,
+                    "height": 298,
+                    "corners": 4
+                }
+            },
+            "backdropFromCode": "36bg.png",
+            "createdFromCode": {
+                "OriginDummyPixel at 0,0": {
+                    "typeId": 69,
+                    "typeName": "OriginDummyPixel",
+                    "x": 0,
+                    "y": 0,
+                    "settings": [
+                        0,
+                        0
+                    ]
+                }
+            }
+        }),
+        new MapLayoutBase(163, <MapLayoutModel>{
+            "id": 164,
+            "name": "Miningz3",
+            "width": 1280,
+            "height": 896,
+            "tileWidth": 32,
+            "tileHeight": 32,
+            "groundFromCode": "Plat207.png",
+            "layers": {
+                "Drawing": {
+                    "id": 0,
+                    "name": "Drawing",
+                    "order": 2,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Middlee": {
+                    "id": 5,
+                    "name": "Middlee",
+                    "order": 1,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Fronte": {
+                    "id": 4,
+                    "name": "Fronte",
+                    "order": 0,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                }
+            },
+            "actors": {
+                "Backgrounds 1": {
+                    "instance": 1,
+                    "name": "Backgrounds 1",
+                    "typeId": 67,
+                    "typeName": "Backgrounds",
+                    "spriteId": 68,
+                    "spriteName": "Backgrounds",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        0,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "StaticBG 2": {
+                    "instance": 2,
+                    "name": "StaticBG 2",
+                    "typeId": 81,
+                    "typeName": "StaticBG",
+                    "spriteId": 82,
+                    "spriteName": "StaticBG",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 1,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "Scenery3 3": {
+                    "instance": 3,
+                    "name": "Scenery3 3",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "OreMunchC"
+                    ],
+                    "x": 78,
+                    "y": 536,
+                    "layer": 4,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                }
+            },
+            "regions": {
+                "Region 0": {
+                    "id": 0,
+                    "name": "Region 0",
+                    "x": 166,
+                    "y": 62,
+                    "width": 62,
+                    "height": 247,
+                    "corners": 4
+                },
+                "Region 1": {
+                    "id": 1,
+                    "name": "Region 1",
+                    "x": 38,
+                    "y": 754,
+                    "width": 130,
+                    "height": 125,
+                    "corners": 4
+                },
+                "Region 2": {
+                    "id": 2,
+                    "name": "Region 2",
+                    "x": 522,
+                    "y": 688,
+                    "width": 119,
+                    "height": 159,
+                    "corners": 4
+                },
+                "Region 3": {
+                    "id": 3,
+                    "name": "Region 3",
+                    "x": 808,
+                    "y": 270,
+                    "width": 130,
+                    "height": 148,
+                    "corners": 4
+                },
+                "Region 4": {
+                    "id": 4,
+                    "name": "Region 4",
+                    "x": 70,
+                    "y": 196,
+                    "width": 91,
+                    "height": 238,
+                    "corners": 4
+                },
+                "Region 5": {
+                    "id": 5,
+                    "name": "Region 5",
+                    "x": 41,
+                    "y": 57,
+                    "width": 91,
+                    "height": 298,
+                    "corners": 4
+                }
+            },
+            "backdropFromCode": "38bg.png",
+            "createdFromCode": {
+                "OriginDummyPixel at 0,0": {
+                    "typeId": 69,
+                    "typeName": "OriginDummyPixel",
+                    "x": 0,
+                    "y": 0,
+                    "settings": [
+                        0,
+                        0
+                    ]
+                }
+            }
+        }),
+        new MapLayoutBase(164, <MapLayoutModel>{
+            "id": 165,
+            "name": "Miningz2",
+            "width": 1600,
+            "height": 544,
+            "tileWidth": 32,
+            "tileHeight": 32,
+            "groundFromCode": "Plat206.png",
+            "layers": {
+                "Drawing": {
+                    "id": 0,
+                    "name": "Drawing",
+                    "order": 2,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Middlee": {
+                    "id": 5,
+                    "name": "Middlee",
+                    "order": 1,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Fronte": {
+                    "id": 4,
+                    "name": "Fronte",
+                    "order": 0,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                }
+            },
+            "actors": {
+                "Backgrounds 1": {
+                    "instance": 1,
+                    "name": "Backgrounds 1",
+                    "typeId": 67,
+                    "typeName": "Backgrounds",
+                    "spriteId": 68,
+                    "spriteName": "Backgrounds",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        0,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "StaticBG 3": {
+                    "instance": 3,
+                    "name": "StaticBG 3",
+                    "typeId": 81,
+                    "typeName": "StaticBG",
+                    "spriteId": 82,
+                    "spriteName": "StaticBG",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 1,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "Scenery3 4": {
+                    "instance": 4,
+                    "name": "Scenery3 4",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "OreMunchB"
+                    ],
+                    "x": 1270,
+                    "y": 233,
+                    "layer": 4,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                }
+            },
+            "regions": {
+                "Region 3": {
+                    "id": 3,
+                    "name": "Region 3",
+                    "x": 36,
+                    "y": 345,
+                    "width": 88,
+                    "height": 126,
+                    "corners": 4
+                },
+                "Region 4": {
+                    "id": 4,
+                    "name": "Region 4",
+                    "x": 1492,
+                    "y": 68,
+                    "width": 82,
+                    "height": 117,
+                    "corners": 4
+                }
+            },
+            "backdropFromCode": "37bg.png",
+            "createdFromCode": {
+                "OriginDummyPixel at 0,0": {
+                    "typeId": 69,
+                    "typeName": "OriginDummyPixel",
+                    "x": 0,
+                    "y": 0,
+                    "settings": [
+                        0,
+                        0
+                    ]
+                }
+            }
+        }),
+        new MapLayoutBase(165, <MapLayoutModel>{
+            "id": 166,
+            "name": "Miningz4",
+            "width": 960,
+            "height": 1056,
+            "tileWidth": 32,
+            "tileHeight": 32,
+            "groundFromCode": "Plat208.png",
+            "layers": {
+                "Drawing": {
+                    "id": 0,
+                    "name": "Drawing",
+                    "order": 2,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Middlee": {
+                    "id": 5,
+                    "name": "Middlee",
+                    "order": 1,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Fronte": {
+                    "id": 4,
+                    "name": "Fronte",
+                    "order": 0,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                }
+            },
+            "actors": {
+                "Backgrounds 6": {
+                    "instance": 6,
+                    "name": "Backgrounds 6",
+                    "typeId": 67,
+                    "typeName": "Backgrounds",
+                    "spriteId": 68,
+                    "spriteName": "Backgrounds",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        0,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "StaticBG 8": {
+                    "instance": 8,
+                    "name": "StaticBG 8",
+                    "typeId": 81,
+                    "typeName": "StaticBG",
+                    "spriteId": 82,
+                    "spriteName": "StaticBG",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 1,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        -100,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "Scenery3 9": {
+                    "instance": 9,
+                    "name": "Scenery3 9",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "OreMunchD"
+                    ],
+                    "x": 175,
+                    "y": 777,
+                    "layer": 4,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                }
+            },
+            "regions": {
+                "Region 2": {
+                    "id": 2,
+                    "name": "Region 2",
+                    "x": 432,
+                    "y": 174,
+                    "width": 88,
+                    "height": 126,
+                    "corners": 4
+                },
+                "Region 4": {
+                    "id": 4,
+                    "name": "Region 4",
+                    "x": 34,
+                    "y": 190,
+                    "width": 100,
+                    "height": 250,
+                    "corners": 4
+                },
+                "Region 5": {
+                    "id": 5,
+                    "name": "Region 5",
+                    "x": 234,
+                    "y": 905,
+                    "width": 96,
+                    "height": 132,
+                    "corners": 4
+                },
+                "Region 6": {
+                    "id": 6,
+                    "name": "Region 6",
+                    "x": 37,
+                    "y": 30,
+                    "width": 192,
+                    "height": 123,
+                    "corners": 4
+                },
+                "Region 7": {
+                    "id": 7,
+                    "name": "Region 7",
+                    "x": 70,
+                    "y": 675,
+                    "width": 84,
+                    "height": 186,
+                    "corners": 4
+                }
+            },
+            "backdropFromCode": "38bg.png",
+            "createdFromCode": {
+                "OriginDummyPixel at 0,0": {
+                    "typeId": 69,
+                    "typeName": "OriginDummyPixel",
+                    "x": 0,
+                    "y": 0,
+                    "settings": [
+                        0,
+                        0
+                    ]
+                }
+            }
+        }),
+        new MapLayoutBase(166, <MapLayoutModel>{
+            "id": 167,
+            "name": "Miningz5",
+            "width": 1408,
+            "height": 832,
+            "tileWidth": 32,
+            "tileHeight": 32,
+            "groundFromCode": "Plat209.png",
+            "layers": {
+                "Drawing": {
+                    "id": 0,
+                    "name": "Drawing",
+                    "order": 2,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Middlee": {
+                    "id": 5,
+                    "name": "Middlee",
+                    "order": 1,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Fronte": {
+                    "id": 4,
+                    "name": "Fronte",
+                    "order": 0,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                }
+            },
+            "actors": {
+                "Backgrounds 1": {
+                    "instance": 1,
+                    "name": "Backgrounds 1",
+                    "typeId": 67,
+                    "typeName": "Backgrounds",
+                    "spriteId": 68,
+                    "spriteName": "Backgrounds",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        0,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "StaticBG 2": {
+                    "instance": 2,
+                    "name": "StaticBG 2",
+                    "typeId": 81,
+                    "typeName": "StaticBG",
+                    "spriteId": 82,
+                    "spriteName": "StaticBG",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 1,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "Scenery3 3": {
+                    "instance": 3,
+                    "name": "Scenery3 3",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "OreMunchE"
+                    ],
+                    "x": 1234,
+                    "y": 466,
+                    "layer": 4,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                }
+            },
+            "regions": {
+                "Region 0": {
+                    "id": 0,
+                    "name": "Region 0",
+                    "x": 285,
+                    "y": 386,
+                    "width": 100,
+                    "height": 146,
+                    "corners": 4
+                },
+                "Region 3": {
+                    "id": 3,
+                    "name": "Region 3",
+                    "x": 993,
+                    "y": 384,
+                    "width": 102,
+                    "height": 142,
+                    "corners": 4
+                },
+                "Region 4": {
+                    "id": 4,
+                    "name": "Region 4",
+                    "x": 158,
+                    "y": 31,
+                    "width": 91,
+                    "height": 238,
+                    "corners": 4
+                },
+                "Region 5": {
+                    "id": 5,
+                    "name": "Region 5",
+                    "x": 41,
+                    "y": 57,
+                    "width": 91,
+                    "height": 298,
+                    "corners": 4
+                }
+            },
+            "backdropFromCode": "39bg.png",
+            "createdFromCode": {
+                "OriginDummyPixel at 0,0": {
+                    "typeId": 69,
+                    "typeName": "OriginDummyPixel",
+                    "x": 0,
+                    "y": 0,
+                    "settings": [
+                        0,
+                        0
+                    ]
+                }
+            }
+        }),
+        new MapLayoutBase(167, <MapLayoutModel>{
+            "id": 168,
+            "name": "Miningz6",
+            "width": 1344,
+            "height": 800,
+            "tileWidth": 32,
+            "tileHeight": 32,
+            "groundFromCode": "Plat210.png",
+            "layers": {
+                "Drawing": {
+                    "id": 0,
+                    "name": "Drawing",
+                    "order": 2,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Middlee": {
+                    "id": 5,
+                    "name": "Middlee",
+                    "order": 1,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Fronte": {
+                    "id": 4,
+                    "name": "Fronte",
+                    "order": 0,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                }
+            },
+            "actors": {
+                "Backgrounds 1": {
+                    "instance": 1,
+                    "name": "Backgrounds 1",
+                    "typeId": 67,
+                    "typeName": "Backgrounds",
+                    "spriteId": 68,
+                    "spriteName": "Backgrounds",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        0,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "StaticBG 2": {
+                    "instance": 2,
+                    "name": "StaticBG 2",
+                    "typeId": 81,
+                    "typeName": "StaticBG",
+                    "spriteId": 82,
+                    "spriteName": "StaticBG",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 1,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "Scenery3 3": {
+                    "instance": 3,
+                    "name": "Scenery3 3",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "OreMunchF"
+                    ],
+                    "x": 118,
+                    "y": 638,
+                    "layer": 4,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                }
+            },
+            "regions": {
+                "Region 0": {
+                    "id": 0,
+                    "name": "Region 0",
+                    "x": 118,
+                    "y": 82,
+                    "width": 100,
+                    "height": 146,
+                    "corners": 4
+                },
+                "Region 3": {
+                    "id": 3,
+                    "name": "Region 3",
+                    "x": 832,
+                    "y": 586,
+                    "width": 102,
+                    "height": 142,
+                    "corners": 4
+                },
+                "Region 4": {
+                    "id": 4,
+                    "name": "Region 4",
+                    "x": 158,
+                    "y": 31,
+                    "width": 91,
+                    "height": 238,
+                    "corners": 4
+                },
+                "Region 5": {
+                    "id": 5,
+                    "name": "Region 5",
+                    "x": 41,
+                    "y": 57,
+                    "width": 91,
+                    "height": 298,
+                    "corners": 4
+                }
+            },
+            "backdropFromCode": "41bg.png",
+            "createdFromCode": {
+                "OriginDummyPixel at 0,0": {
+                    "typeId": 69,
+                    "typeName": "OriginDummyPixel",
+                    "x": 0,
+                    "y": 0,
+                    "settings": [
+                        0,
+                        1
+                    ]
+                }
+            }
+        }),
+        new MapLayoutBase(168, <MapLayoutModel>{
+            "id": 169,
+            "name": "Miningz7",
+            "width": 960,
+            "height": 1088,
+            "tileWidth": 32,
+            "tileHeight": 32,
+            "groundFromCode": "Plat211.png",
+            "layers": {
+                "Drawing": {
+                    "id": 0,
+                    "name": "Drawing",
+                    "order": 2,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Middlee": {
+                    "id": 5,
+                    "name": "Middlee",
+                    "order": 1,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                },
+                "Fronte": {
+                    "id": 4,
+                    "name": "Fronte",
+                    "order": 0,
+                    "opacity": 100,
+                    "blendMode": "normal",
+                    "visible": true,
+                    "kind": "MbsInteractiveLayer",
+                    "resourceId": undefined
+                }
+            },
+            "actors": {
+                "Backgrounds 6": {
+                    "instance": 6,
+                    "name": "Backgrounds 6",
+                    "typeId": 67,
+                    "typeName": "Backgrounds",
+                    "spriteId": 68,
+                    "spriteName": "Backgrounds",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        0,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "StaticBG 8": {
+                    "instance": 8,
+                    "name": "StaticBG 8",
+                    "typeId": 81,
+                    "typeName": "StaticBG",
+                    "spriteId": 82,
+                    "spriteName": "StaticBG",
+                    "animations": [],
+                    "x": 0,
+                    "y": 0,
+                    "layer": 0,
+                    "orderInLayer": 1,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [
+                        -100,
+                        0
+                    ],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "back",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                },
+                "Scenery3 9": {
+                    "instance": 9,
+                    "name": "Scenery3 9",
+                    "typeId": 672,
+                    "typeName": "Scenery3",
+                    "spriteId": 673,
+                    "spriteName": "Scenery3",
+                    "animations": [
+                        "OreMunchG"
+                    ],
+                    "x": 188,
+                    "y": 661,
+                    "layer": 4,
+                    "orderInLayer": 0,
+                    "angle": 0,
+                    "scaleX": 1,
+                    "scaleY": 1,
+                    "movedToFromCode": [],
+                    "grownFromCode": [],
+                    "frameFromCode": undefined,
+                    "orderFromCode": "",
+                    "removedFromCode": "",
+                    "maybeRemovedFromCode": "",
+                    "tintedFromCode": undefined,
+                    "besideFromCode": []
+                }
+            },
+            "regions": {
+                "Region 2": {
+                    "id": 2,
+                    "name": "Region 2",
+                    "x": 432,
+                    "y": 68,
+                    "width": 88,
+                    "height": 126,
+                    "corners": 4
+                },
+                "Region 4": {
+                    "id": 4,
+                    "name": "Region 4",
+                    "x": 34,
+                    "y": 190,
+                    "width": 100,
+                    "height": 250,
+                    "corners": 4
+                },
+                "Region 5": {
+                    "id": 5,
+                    "name": "Region 5",
+                    "x": 288,
+                    "y": 777,
+                    "width": 96,
+                    "height": 132,
+                    "corners": 4
+                },
+                "Region 6": {
+                    "id": 6,
+                    "name": "Region 6",
+                    "x": 37,
+                    "y": 30,
+                    "width": 192,
+                    "height": 123,
+                    "corners": 4
+                },
+                "Region 7": {
+                    "id": 7,
+                    "name": "Region 7",
+                    "x": 70,
+                    "y": 675,
+                    "width": 84,
+                    "height": 186,
+                    "corners": 4
+                }
+            },
+            "backdropFromCode": "40bg.png",
+            "createdFromCode": {
+                "OriginDummyPixel at 0,0": {
+                    "typeId": 69,
+                    "typeName": "OriginDummyPixel",
+                    "x": 0,
+                    "y": 0,
+                    "settings": [
+                        0,
+                        1
                     ]
                 }
             }

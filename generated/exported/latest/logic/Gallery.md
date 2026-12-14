@@ -142,7 +142,7 @@ if i:
         for o in range(len(str(cache.DNSM.GalleryDT).split(","))):
             temp = cache.DNSM.CapeVineBonTOT
             n = str(str(cache.DNSM.GalleryDT).split(",")[o])
-            s = cache.DNSM.PremHatBonTOT
+            s = cache.DNSM.CapeVineBonTOT
             d = str(str(cache.DNSM.GalleryDT).split(",")[o])
             d = s[d]
             u = Gallery(

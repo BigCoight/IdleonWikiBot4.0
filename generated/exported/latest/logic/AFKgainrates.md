@@ -222,14 +222,23 @@ cache.DNSM.AFKgainzzDNz = (
         + cache.DNSM.StarSigns.SkillAFK
         + GetBribeBonus("24" = AFKeylogging)
         + cache.DNSM.AlchBubbles.MinFshAFK
+        + Stuff2("ResFund_BonTOT", 0, 7)
+        + EtcBonus("111" = % MINING AFK GAIN)
+        + DailyGifts("BonusQtyTOTAL", 0, 3)
     ) / 100
 )
     * cache.DNSM.AFKgainzzALLmulti
+if str(save.CurrentMap) in "3 25 33 34 35 44 45".split(" ")
+    and cache.DNSM.AFKgainzzDNz > 1:
+    cache.DNSM.AFKgainzzDNz = Stuff2(
+        "AFK_Hardmode",
+        cache.DNSM.AFKgainzzDNz, 0
+    )
 return max(0.01, cache.DNSM.AFKgainzzDNz)
 ```
 
-**Uses:** `CardBonus`, `GetBribeBonus`, `Talent`, `TrappingStuffs`  
-**Reads:** `DNSM`  
+**Uses:** `CardBonus`, `DailyGifts`, `EtcBonus`, `GetBribeBonus`, `Stuff2`, `Talent`, `TrappingStuffs`, `split`  
+**Reads:** `CurrentMap`, `DNSM`  
 
 ### Research
 

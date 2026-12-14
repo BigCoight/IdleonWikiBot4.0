@@ -1,5 +1,6 @@
 import { CoralReefUpgradeModel } from '../model/coralReefUpgradeModel';
 import { GameText } from '../model/gameText';
+import { LevelCurveModel } from '../model/levelCurveModel';
 
 export class CoralReefUpgradeBase { constructor(public index: number, public data: CoralReefUpgradeModel) { } }
 
@@ -20,7 +21,19 @@ export const initCoralReefUpgradeRepo = () => {
             "levelOffsetX": 19,
             "levelOffsetY": 31,
             "descriptionX": 171,
-            "descriptionY": 389
+            "descriptionY": 389,
+            "markCurves": {
+                "{": {
+                    "kind": "add",
+                    "per": 10,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                }
+            }
         }),
         new CoralReefUpgradeBase(1, <CoralReefUpgradeModel>{
             "desc": new GameText("Instantly_gives_+{_Shells_for_the_Luminous_Menagerie!"),
@@ -35,7 +48,19 @@ export const initCoralReefUpgradeRepo = () => {
             "levelOffsetX": 20,
             "levelOffsetY": 38,
             "descriptionX": 480,
-            "descriptionY": 176
+            "descriptionY": 176,
+            "markCurves": {
+                "{": {
+                    "kind": "add",
+                    "per": 1,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                }
+            }
         }),
         new CoralReefUpgradeBase(2, <CoralReefUpgradeModel>{
             "desc": new GameText("Adds_a_new_bonus_to_your_Tome's_Epilogue_in_World_4,_which_goes_up_with_your_Tome_Score!"),
@@ -50,7 +75,8 @@ export const initCoralReefUpgradeRepo = () => {
             "levelOffsetX": 25,
             "levelOffsetY": 0,
             "descriptionX": 479,
-            "descriptionY": 381
+            "descriptionY": 381,
+            "markCurves": {}
         }),
         new CoralReefUpgradeBase(3, <CoralReefUpgradeModel>{
             "desc": new GameText("Adds_a_new_mini_'Ninja_Knowledge'_upgrade,_level_it_up_with_your_Jade!"),
@@ -65,7 +91,8 @@ export const initCoralReefUpgradeRepo = () => {
             "levelOffsetX": 24,
             "levelOffsetY": 0,
             "descriptionX": 789,
-            "descriptionY": 384
+            "descriptionY": 384,
+            "markCurves": {}
         }),
         new CoralReefUpgradeBase(4, <CoralReefUpgradeModel>{
             "desc": new GameText("The_Gallery_gives_+{%_higher_bonuses,_@_and_has_+}_more_slots_for_Trophies"),
@@ -80,7 +107,29 @@ export const initCoralReefUpgradeRepo = () => {
             "levelOffsetX": 28,
             "levelOffsetY": 13,
             "descriptionX": 164,
-            "descriptionY": 189
+            "descriptionY": 189,
+            "markCurves": {
+                "}": {
+                    "kind": "ceil",
+                    "per": 1,
+                    "base": 0,
+                    "every": 4,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "{": {
+                    "kind": "add",
+                    "per": 3,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                }
+            }
         }),
         new CoralReefUpgradeBase(5, <CoralReefUpgradeModel>{
             "desc": new GameText("Blue..."),
@@ -95,7 +144,8 @@ export const initCoralReefUpgradeRepo = () => {
             "levelOffsetX": 20,
             "levelOffsetY": 0,
             "descriptionX": 400,
-            "descriptionY": 400
+            "descriptionY": 400,
+            "markCurves": {}
         })    
 ]
 }

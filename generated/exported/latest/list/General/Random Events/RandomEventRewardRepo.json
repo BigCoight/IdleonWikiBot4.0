@@ -1,9 +1,72 @@
 [
-  {"item": "EquipmentHats78", "oneIn": 80, "event": 0, "boss": "Meteor"},
-  {"item": "EquipmentRingsChat10", "oneIn": 100, "event": 0, "boss": "Meteor"},
-  {"item": "EquipmentToolsHatchet11", "oneIn": 120, "event": 1, "boss": "rocky"},
-  {"item": "EquipmentHats79", "oneIn": 60, "event": 2, "boss": "iceknight"},
-  {"item": "ObolKnight", "oneIn": 60, "event": 2, "boss": "iceknight"},
-  {"item": "EquipmentTools13", "oneIn": 120, "event": 3, "boss": "snakeZ"},
-  {"item": "ObolFrog", "oneIn": 60, "event": 4, "boss": "frogGR"}
+  {
+    "item": "EquipmentHats78",
+    "oneIn": 80,
+    "event": 0,
+    "boss": "Meteor",
+    "creditChance": null,
+    "creditQuantity": null,
+    "flurboChance": null,
+    "flurboQuantity": null
+  },
+  {
+    "item": "EquipmentRingsChat10",
+    "oneIn": 100,
+    "event": 0,
+    "boss": "Meteor",
+    "creditChance": null,
+    "creditQuantity": null,
+    "flurboChance": null,
+    "flurboQuantity": null
+  },
+  {
+    "item": "EquipmentToolsHatchet11",
+    "oneIn": 120,
+    "event": 1,
+    "boss": "rocky",
+    "creditChance": 0.016,
+    "creditQuantity": 1,
+    "flurboChance": 0.0025,
+    "flurboQuantity": 1
+  },
+  {
+    "item": "EquipmentHats79",
+    "oneIn": 60,
+    "event": 2,
+    "boss": "iceknight",
+    "creditChance": 0.2,
+    "creditQuantity": 1,
+    "flurboChance": 0.08,
+    "flurboQuantity": 1
+  },
+  {
+    "item": "ObolKnight",
+    "oneIn": 60,
+    "event": 2,
+    "boss": "iceknight",
+    "creditChance": 0.2,
+    "creditQuantity": 1,
+    "flurboChance": 0.08,
+    "flurboQuantity": 1
+  },
+  {
+    "item": "EquipmentTools13",
+    "oneIn": 120,
+    "event": 3,
+    "boss": "snakeZ",
+    "creditChance": 0.8,
+    "creditQuantity": 1,
+    "flurboChance": 0.8,
+    "flurboQuantity": 1
+  },
+  {
+    "item": "ObolFrog",
+    "oneIn": 60,
+    "event": 4,
+    "boss": "frogGR",
+    "creditChance": 0.8,
+    "creditQuantity": 1,
+    "flurboChance": 0.8,
+    "flurboQuantity": 1
+  }
 ]

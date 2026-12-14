@@ -1,0 +1,17 @@
+[
+  {
+    "source": "start",
+    "number": 0,
+    "slots": [77, 95, 78, 96]
+  },
+  {
+    "source": "obstruction",
+    "number": 1,
+    "slots": [76, 94]
+  },
+  {
+    "source": "obstruction",
+    "number": 2,
+    "slots": [75, 93]
+  }
+]

@@ -3951,6 +3951,27 @@ export const initCompanionRepo = () => {
             "bundle": "",
             "chances": [],
             "displayName": "Guppy"
+        }),
+        new CompanionBase(179, <CompanionModel>{
+            "id": "OM1",
+            "desc": new GameText("2x_all_Ore_Muncher_EXP_Gain"),
+            "bonus": 100,
+            "spriteOffsetY": -40,
+            "largeSpriteOffsetY": 0,
+            "spriteOffsetX": -25,
+            "recycleCrystals": 1,
+            "tournamentPower": 210,
+            "upgradeCost": 3900,
+            "tournamentPowerPlus": 300,
+            "desc2": new GameText("3.5x_all_Ore_Muncher_EXP_Gain"),
+            "bonus2": 250,
+            "order": 179,
+            "pool": 3,
+            "group": "Exclusive Pets",
+            "band": undefined,
+            "bundle": "",
+            "chances": [],
+            "displayName": "Ore Muncher"
         })    
 ]
 }

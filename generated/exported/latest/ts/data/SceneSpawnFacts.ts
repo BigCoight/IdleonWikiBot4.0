@@ -889,6 +889,156 @@ export const initSceneSpawnFacts = () => {
             }
         }),
         new SceneSpawnBase(88, <SceneSpawnModel>{
+            "enemy": "Ore1",
+            "scene": 163,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 3,
+                "internalName": "Miningz1",
+                "name": new GameText("Firespark_Gulch")
+            }
+        }),
+        new SceneSpawnBase(89, <SceneSpawnModel>{
+            "enemy": "Ore2",
+            "scene": 163,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 3,
+                "internalName": "Miningz1",
+                "name": new GameText("Firespark_Gulch")
+            }
+        }),
+        new SceneSpawnBase(90, <SceneSpawnModel>{
+            "enemy": "Ore5",
+            "scene": 164,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 33,
+                "internalName": "Miningz3",
+                "name": new GameText("Dwarven_Upper_Village")
+            }
+        }),
+        new SceneSpawnBase(91, <SceneSpawnModel>{
+            "enemy": "Ore6",
+            "scene": 164,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 33,
+                "internalName": "Miningz3",
+                "name": new GameText("Dwarven_Upper_Village")
+            }
+        }),
+        new SceneSpawnBase(92, <SceneSpawnModel>{
+            "enemy": "Ore3",
+            "scene": 165,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 25,
+                "internalName": "Miningz2",
+                "name": new GameText("Astronomer_Passageway")
+            }
+        }),
+        new SceneSpawnBase(93, <SceneSpawnModel>{
+            "enemy": "Ore4",
+            "scene": 165,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 25,
+                "internalName": "Miningz2",
+                "name": new GameText("Astronomer_Passageway")
+            }
+        }),
+        new SceneSpawnBase(94, <SceneSpawnModel>{
+            "enemy": "Ore7",
+            "scene": 166,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 34,
+                "internalName": "Miningz4",
+                "name": new GameText("Dwarven_Lower_Village")
+            }
+        }),
+        new SceneSpawnBase(95, <SceneSpawnModel>{
+            "enemy": "Ore8",
+            "scene": 166,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 34,
+                "internalName": "Miningz4",
+                "name": new GameText("Dwarven_Lower_Village")
+            }
+        }),
+        new SceneSpawnBase(96, <SceneSpawnModel>{
+            "enemy": "Ore9",
+            "scene": 167,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 35,
+                "internalName": "Miningz5",
+                "name": new GameText("Crimsondrop_Cave")
+            }
+        }),
+        new SceneSpawnBase(97, <SceneSpawnModel>{
+            "enemy": "Ore10",
+            "scene": 167,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 35,
+                "internalName": "Miningz5",
+                "name": new GameText("Crimsondrop_Cave")
+            }
+        }),
+        new SceneSpawnBase(98, <SceneSpawnModel>{
+            "enemy": "Ore11",
+            "scene": 168,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 44,
+                "internalName": "Miningz6",
+                "name": new GameText("Glistening_Gallows")
+            }
+        }),
+        new SceneSpawnBase(99, <SceneSpawnModel>{
+            "enemy": "Ore12",
+            "scene": 168,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 44,
+                "internalName": "Miningz6",
+                "name": new GameText("Glistening_Gallows")
+            }
+        }),
+        new SceneSpawnBase(100, <SceneSpawnModel>{
+            "enemy": "Ore13",
+            "scene": 169,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 45,
+                "internalName": "Miningz7",
+                "name": new GameText("Blunder_Mountain_Core")
+            }
+        }),
+        new SceneSpawnBase(101, <SceneSpawnModel>{
+            "enemy": "Ore14",
+            "scene": 169,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 45,
+                "internalName": "Miningz7",
+                "name": new GameText("Blunder_Mountain_Core")
+            }
+        }),
+        new SceneSpawnBase(102, <SceneSpawnModel>{
+            "enemy": "Ore8",
+            "scene": 169,
+            "world": "Blunder Hills",
+            "map": {
+                "id": 45,
+                "internalName": "Miningz7",
+                "name": new GameText("Blunder_Mountain_Core")
+            }
+        }),
+        new SceneSpawnBase(103, <SceneSpawnModel>{
             "enemy": "babayaga",
             "scene": 17,
             "world": "Blunder Hills",
@@ -898,7 +1048,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Birch_Enclave")
             }
         }),
-        new SceneSpawnBase(89, <SceneSpawnModel>{
+        new SceneSpawnBase(104, <SceneSpawnModel>{
             "enemy": "mushR",
             "scene": 17,
             "world": "Blunder Hills",
@@ -908,7 +1058,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Birch_Enclave")
             }
         }),
-        new SceneSpawnBase(90, <SceneSpawnModel>{
+        new SceneSpawnBase(105, <SceneSpawnModel>{
             "enemy": "acorn",
             "scene": 18,
             "world": "Blunder Hills",
@@ -918,7 +1068,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Hollowed_Trunk")
             }
         }),
-        new SceneSpawnBase(91, <SceneSpawnModel>{
+        new SceneSpawnBase(106, <SceneSpawnModel>{
             "enemy": "StumpTree",
             "scene": 18,
             "world": "Blunder Hills",
@@ -928,7 +1078,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Hollowed_Trunk")
             }
         }),
-        new SceneSpawnBase(92, <SceneSpawnModel>{
+        new SceneSpawnBase(107, <SceneSpawnModel>{
             "enemy": "mushPtutorial",
             "scene": 20,
             "world": "Blunder Hills",
@@ -938,7 +1088,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("TutorialA")
             }
         }),
-        new SceneSpawnBase(93, <SceneSpawnModel>{
+        new SceneSpawnBase(108, <SceneSpawnModel>{
             "enemy": "demonPtutorial",
             "scene": 21,
             "world": "Blunder Hills",
@@ -948,7 +1098,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("TutorialB")
             }
         }),
-        new SceneSpawnBase(94, <SceneSpawnModel>{
+        new SceneSpawnBase(109, <SceneSpawnModel>{
             "enemy": "Starlight",
             "scene": 21,
             "world": "Blunder Hills",
@@ -958,7 +1108,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("TutorialB")
             }
         }),
-        new SceneSpawnBase(95, <SceneSpawnModel>{
+        new SceneSpawnBase(110, <SceneSpawnModel>{
             "enemy": "AlienTreetutorial",
             "scene": 21,
             "world": "Blunder Hills",
@@ -968,7 +1118,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("TutorialB")
             }
         }),
-        new SceneSpawnBase(96, <SceneSpawnModel>{
+        new SceneSpawnBase(111, <SceneSpawnModel>{
             "enemy": "behemoth",
             "scene": 22,
             "world": "Blunder Hills",
@@ -978,7 +1128,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("TutorialC")
             }
         }),
-        new SceneSpawnBase(97, <SceneSpawnModel>{
+        new SceneSpawnBase(112, <SceneSpawnModel>{
             "enemy": "thermostat",
             "scene": 23,
             "world": "Blunder Hills",
@@ -988,7 +1138,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("TutorialD")
             }
         }),
-        new SceneSpawnBase(98, <SceneSpawnModel>{
+        new SceneSpawnBase(113, <SceneSpawnModel>{
             "enemy": "potato",
             "scene": 23,
             "world": "Blunder Hills",
@@ -998,7 +1148,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("TutorialD")
             }
         }),
-        new SceneSpawnBase(99, <SceneSpawnModel>{
+        new SceneSpawnBase(114, <SceneSpawnModel>{
             "enemy": "snakeG",
             "scene": 24,
             "world": "Blunder Hills",
@@ -1008,7 +1158,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Winding_Willows")
             }
         }),
-        new SceneSpawnBase(100, <SceneSpawnModel>{
+        new SceneSpawnBase(115, <SceneSpawnModel>{
             "enemy": "carrotO",
             "scene": 25,
             "world": "Blunder Hills",
@@ -1018,7 +1168,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Vegetable_Patch")
             }
         }),
-        new SceneSpawnBase(101, <SceneSpawnModel>{
+        new SceneSpawnBase(116, <SceneSpawnModel>{
             "enemy": "JungleTree",
             "scene": 25,
             "world": "Blunder Hills",
@@ -1028,7 +1178,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Vegetable_Patch")
             }
         }),
-        new SceneSpawnBase(102, <SceneSpawnModel>{
+        new SceneSpawnBase(117, <SceneSpawnModel>{
             "enemy": "goblinG",
             "scene": 26,
             "world": "Blunder Hills",
@@ -1038,7 +1188,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Forest_Outskirts")
             }
         }),
-        new SceneSpawnBase(103, <SceneSpawnModel>{
+        new SceneSpawnBase(118, <SceneSpawnModel>{
             "enemy": "plank",
             "scene": 27,
             "world": "Blunder Hills",
@@ -1048,7 +1198,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Encroaching_Forest_Villas")
             }
         }),
-        new SceneSpawnBase(104, <SceneSpawnModel>{
+        new SceneSpawnBase(119, <SceneSpawnModel>{
             "enemy": "frogBIG",
             "scene": 28,
             "world": "Blunder Hills",
@@ -1058,7 +1208,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Tucked_Away")
             }
         }),
-        new SceneSpawnBase(105, <SceneSpawnModel>{
+        new SceneSpawnBase(120, <SceneSpawnModel>{
             "enemy": "goblinG",
             "scene": 28,
             "world": "Blunder Hills",
@@ -1068,7 +1218,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Tucked_Away")
             }
         }),
-        new SceneSpawnBase(106, <SceneSpawnModel>{
+        new SceneSpawnBase(121, <SceneSpawnModel>{
             "enemy": "ForestTree",
             "scene": 28,
             "world": "Blunder Hills",
@@ -1078,7 +1228,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Tucked_Away")
             }
         }),
-        new SceneSpawnBase(107, <SceneSpawnModel>{
+        new SceneSpawnBase(122, <SceneSpawnModel>{
             "enemy": "jarSand",
             "scene": 31,
             "world": "Yum-Yum Desert",
@@ -1088,7 +1238,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Jar_Bridge")
             }
         }),
-        new SceneSpawnBase(108, <SceneSpawnModel>{
+        new SceneSpawnBase(123, <SceneSpawnModel>{
             "enemy": "BugNest1",
             "scene": 31,
             "world": "Yum-Yum Desert",
@@ -1098,7 +1248,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Jar_Bridge")
             }
         }),
-        new SceneSpawnBase(109, <SceneSpawnModel>{
+        new SceneSpawnBase(124, <SceneSpawnModel>{
             "enemy": "mimicA",
             "scene": 32,
             "world": "Yum-Yum Desert",
@@ -1108,7 +1258,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Mimic_Hole")
             }
         }),
-        new SceneSpawnBase(110, <SceneSpawnModel>{
+        new SceneSpawnBase(125, <SceneSpawnModel>{
             "enemy": "crabcake",
             "scene": 33,
             "world": "Yum-Yum Desert",
@@ -1118,7 +1268,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Dessert_Dunes")
             }
         }),
-        new SceneSpawnBase(111, <SceneSpawnModel>{
+        new SceneSpawnBase(126, <SceneSpawnModel>{
             "enemy": "PalmTree",
             "scene": 33,
             "world": "Yum-Yum Desert",
@@ -1128,7 +1278,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Dessert_Dunes")
             }
         }),
-        new SceneSpawnBase(112, <SceneSpawnModel>{
+        new SceneSpawnBase(127, <SceneSpawnModel>{
             "enemy": "FishSmall",
             "scene": 35,
             "world": "Yum-Yum Desert",
@@ -1138,7 +1288,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Salty_Shores")
             }
         }),
-        new SceneSpawnBase(113, <SceneSpawnModel>{
+        new SceneSpawnBase(128, <SceneSpawnModel>{
             "enemy": "FishSmall",
             "scene": 36,
             "world": "Yum-Yum Desert",
@@ -1148,7 +1298,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Faraway_Piers")
             }
         }),
-        new SceneSpawnBase(114, <SceneSpawnModel>{
+        new SceneSpawnBase(129, <SceneSpawnModel>{
             "enemy": "coconut",
             "scene": 37,
             "world": "Yum-Yum Desert",
@@ -1158,7 +1308,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Grandioso_Canyon")
             }
         }),
-        new SceneSpawnBase(115, <SceneSpawnModel>{
+        new SceneSpawnBase(130, <SceneSpawnModel>{
             "enemy": "sandcastle",
             "scene": 38,
             "world": "Yum-Yum Desert",
@@ -1168,7 +1318,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Shifty_Sandbox")
             }
         }),
-        new SceneSpawnBase(116, <SceneSpawnModel>{
+        new SceneSpawnBase(131, <SceneSpawnModel>{
             "enemy": "pincermin",
             "scene": 39,
             "world": "Yum-Yum Desert",
@@ -1178,7 +1328,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Pincer_Plateau")
             }
         }),
-        new SceneSpawnBase(117, <SceneSpawnModel>{
+        new SceneSpawnBase(132, <SceneSpawnModel>{
             "enemy": "BugNest3",
             "scene": 39,
             "world": "Yum-Yum Desert",
@@ -1188,7 +1338,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Pincer_Plateau")
             }
         }),
-        new SceneSpawnBase(118, <SceneSpawnModel>{
+        new SceneSpawnBase(133, <SceneSpawnModel>{
             "enemy": "Copper",
             "scene": 4,
             "world": "Blunder Hills",
@@ -1198,7 +1348,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Tunnels_Entrance")
             }
         }),
-        new SceneSpawnBase(119, <SceneSpawnModel>{
+        new SceneSpawnBase(134, <SceneSpawnModel>{
             "enemy": "potato",
             "scene": 40,
             "world": "Yum-Yum Desert",
@@ -1208,7 +1358,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Slamabam_Straightaway")
             }
         }),
-        new SceneSpawnBase(120, <SceneSpawnModel>{
+        new SceneSpawnBase(135, <SceneSpawnModel>{
             "enemy": "steak",
             "scene": 41,
             "world": "Yum-Yum Desert",
@@ -1218,7 +1368,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Ring")
             }
         }),
-        new SceneSpawnBase(121, <SceneSpawnModel>{
+        new SceneSpawnBase(136, <SceneSpawnModel>{
             "enemy": "sandgiant",
             "scene": 42,
             "world": "Yum-Yum Desert",
@@ -1228,7 +1378,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Sands_of_Time")
             }
         }),
-        new SceneSpawnBase(122, <SceneSpawnModel>{
+        new SceneSpawnBase(137, <SceneSpawnModel>{
             "enemy": "moonman",
             "scene": 43,
             "world": "Yum-Yum Desert",
@@ -1238,7 +1388,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Up_Up_Down_Down")
             }
         }),
-        new SceneSpawnBase(123, <SceneSpawnModel>{
+        new SceneSpawnBase(138, <SceneSpawnModel>{
             "enemy": "BugNest4",
             "scene": 43,
             "world": "Yum-Yum Desert",
@@ -1248,7 +1398,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Up_Up_Down_Down")
             }
         }),
-        new SceneSpawnBase(124, <SceneSpawnModel>{
+        new SceneSpawnBase(139, <SceneSpawnModel>{
             "enemy": "snailZ",
             "scene": 44,
             "world": "Yum-Yum Desert",
@@ -1258,7 +1408,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Djonnuttown")
             }
         }),
-        new SceneSpawnBase(125, <SceneSpawnModel>{
+        new SceneSpawnBase(140, <SceneSpawnModel>{
             "enemy": "mimicA",
             "scene": 45,
             "world": "Yum-Yum Desert",
@@ -1268,7 +1418,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Bandit_Bob's_Hideout")
             }
         }),
-        new SceneSpawnBase(126, <SceneSpawnModel>{
+        new SceneSpawnBase(141, <SceneSpawnModel>{
             "enemy": "BugNest2",
             "scene": 45,
             "world": "Yum-Yum Desert",
@@ -1278,7 +1428,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Bandit_Bob's_Hideout")
             }
         }),
-        new SceneSpawnBase(127, <SceneSpawnModel>{
+        new SceneSpawnBase(142, <SceneSpawnModel>{
             "enemy": "Gold",
             "scene": 5,
             "world": "Blunder Hills",
@@ -1288,7 +1438,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Freefall_Caverns")
             }
         }),
-        new SceneSpawnBase(128, <SceneSpawnModel>{
+        new SceneSpawnBase(143, <SceneSpawnModel>{
             "enemy": "Iron",
             "scene": 5,
             "world": "Blunder Hills",
@@ -1298,7 +1448,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Freefall_Caverns")
             }
         }),
-        new SceneSpawnBase(129, <SceneSpawnModel>{
+        new SceneSpawnBase(144, <SceneSpawnModel>{
             "enemy": "poopD",
             "scene": 50,
             "world": "Blunder Hills",
@@ -1308,7 +1458,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Meel's_Crypt")
             }
         }),
-        new SceneSpawnBase(130, <SceneSpawnModel>{
+        new SceneSpawnBase(145, <SceneSpawnModel>{
             "enemy": "mushG",
             "scene": 51,
             "world": "Yum-Yum Desert",
@@ -1318,7 +1468,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Mummy_Memorial")
             }
         }),
-        new SceneSpawnBase(131, <SceneSpawnModel>{
+        new SceneSpawnBase(146, <SceneSpawnModel>{
             "enemy": "mushW",
             "scene": 52,
             "world": "Blunder Hills",
@@ -1328,7 +1478,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Where_the_Branches_End")
             }
         }),
-        new SceneSpawnBase(132, <SceneSpawnModel>{
+        new SceneSpawnBase(147, <SceneSpawnModel>{
             "enemy": "sheep",
             "scene": 54,
             "world": "Frostbite Tundra",
@@ -1338,7 +1488,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Steep_Sheep_Ledge")
             }
         }),
-        new SceneSpawnBase(133, <SceneSpawnModel>{
+        new SceneSpawnBase(148, <SceneSpawnModel>{
             "enemy": "SaharanFoal",
             "scene": 54,
             "world": "Frostbite Tundra",
@@ -1348,7 +1498,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Steep_Sheep_Ledge")
             }
         }),
-        new SceneSpawnBase(134, <SceneSpawnModel>{
+        new SceneSpawnBase(149, <SceneSpawnModel>{
             "enemy": "flake",
             "scene": 55,
             "world": "Frostbite Tundra",
@@ -1358,7 +1508,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Snowfield_Outskirts")
             }
         }),
-        new SceneSpawnBase(135, <SceneSpawnModel>{
+        new SceneSpawnBase(150, <SceneSpawnModel>{
             "enemy": "stache",
             "scene": 56,
             "world": "Frostbite Tundra",
@@ -1368,7 +1518,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Stache_Split")
             }
         }),
-        new SceneSpawnBase(136, <SceneSpawnModel>{
+        new SceneSpawnBase(151, <SceneSpawnModel>{
             "enemy": "bloque",
             "scene": 57,
             "world": "Frostbite Tundra",
@@ -1378,7 +1528,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Refrigeration_Station")
             }
         }),
-        new SceneSpawnBase(137, <SceneSpawnModel>{
+        new SceneSpawnBase(152, <SceneSpawnModel>{
             "enemy": "mamoth",
             "scene": 58,
             "world": "Frostbite Tundra",
@@ -1388,7 +1538,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Mamooooth_Mountain")
             }
         }),
-        new SceneSpawnBase(138, <SceneSpawnModel>{
+        new SceneSpawnBase(153, <SceneSpawnModel>{
             "enemy": "BugNest5",
             "scene": 58,
             "world": "Frostbite Tundra",
@@ -1398,7 +1548,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Mamooooth_Mountain")
             }
         }),
-        new SceneSpawnBase(139, <SceneSpawnModel>{
+        new SceneSpawnBase(154, <SceneSpawnModel>{
             "enemy": "snowball",
             "scene": 59,
             "world": "Frostbite Tundra",
@@ -1408,27 +1558,27 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Rollin'_Tundra")
             }
         }),
-        new SceneSpawnBase(140, <SceneSpawnModel>{
+        new SceneSpawnBase(155, <SceneSpawnModel>{
             "enemy": "poopSmall",
             "scene": 6,
             "world": "Blunder Hills",
             "map": {
                 "id": 8,
                 "internalName": "SewerA",
-                "name": new GameText("Poopy_Sewers")
+                "name": new GameText("Ploppy_Sewers")
             }
         }),
-        new SceneSpawnBase(141, <SceneSpawnModel>{
+        new SceneSpawnBase(156, <SceneSpawnModel>{
             "enemy": "ToiletTree",
             "scene": 6,
             "world": "Blunder Hills",
             "map": {
                 "id": 8,
                 "internalName": "SewerA",
-                "name": new GameText("Poopy_Sewers")
+                "name": new GameText("Ploppy_Sewers")
             }
         }),
-        new SceneSpawnBase(142, <SceneSpawnModel>{
+        new SceneSpawnBase(157, <SceneSpawnModel>{
             "enemy": "penguin",
             "scene": 60,
             "world": "Frostbite Tundra",
@@ -1438,7 +1588,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Signature_Slopes")
             }
         }),
-        new SceneSpawnBase(143, <SceneSpawnModel>{
+        new SceneSpawnBase(158, <SceneSpawnModel>{
             "enemy": "thermostat",
             "scene": 61,
             "world": "Frostbite Tundra",
@@ -1448,7 +1598,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Thermonuclear_Climb")
             }
         }),
-        new SceneSpawnBase(144, <SceneSpawnModel>{
+        new SceneSpawnBase(159, <SceneSpawnModel>{
             "enemy": "glass",
             "scene": 62,
             "world": "Frostbite Tundra",
@@ -1458,7 +1608,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Waterlogged_Entrance")
             }
         }),
-        new SceneSpawnBase(145, <SceneSpawnModel>{
+        new SceneSpawnBase(160, <SceneSpawnModel>{
             "enemy": "Tree7",
             "scene": 62,
             "world": "Frostbite Tundra",
@@ -1468,7 +1618,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Waterlogged_Entrance")
             }
         }),
-        new SceneSpawnBase(146, <SceneSpawnModel>{
+        new SceneSpawnBase(161, <SceneSpawnModel>{
             "enemy": "snakeB",
             "scene": 63,
             "world": "Frostbite Tundra",
@@ -1478,7 +1628,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Cryo_Catacombs")
             }
         }),
-        new SceneSpawnBase(147, <SceneSpawnModel>{
+        new SceneSpawnBase(162, <SceneSpawnModel>{
             "enemy": "speaker",
             "scene": 64,
             "world": "Frostbite Tundra",
@@ -1488,7 +1638,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Overpass_of_Sound")
             }
         }),
-        new SceneSpawnBase(148, <SceneSpawnModel>{
+        new SceneSpawnBase(163, <SceneSpawnModel>{
             "enemy": "BugNest6",
             "scene": 64,
             "world": "Frostbite Tundra",
@@ -1498,7 +1648,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Overpass_of_Sound")
             }
         }),
-        new SceneSpawnBase(149, <SceneSpawnModel>{
+        new SceneSpawnBase(164, <SceneSpawnModel>{
             "enemy": "eye",
             "scene": 65,
             "world": "Frostbite Tundra",
@@ -1508,7 +1658,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Crystal_Basecamp")
             }
         }),
-        new SceneSpawnBase(150, <SceneSpawnModel>{
+        new SceneSpawnBase(165, <SceneSpawnModel>{
             "enemy": "ram",
             "scene": 68,
             "world": "Frostbite Tundra",
@@ -1518,7 +1668,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Wam_Wonderland")
             }
         }),
-        new SceneSpawnBase(151, <SceneSpawnModel>{
+        new SceneSpawnBase(166, <SceneSpawnModel>{
             "enemy": "acorn",
             "scene": 69,
             "world": "Blunder Hills",
@@ -1528,7 +1678,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Roots")
             }
         }),
-        new SceneSpawnBase(152, <SceneSpawnModel>{
+        new SceneSpawnBase(167, <SceneSpawnModel>{
             "enemy": "poopSmall",
             "scene": 7,
             "world": "Blunder Hills",
@@ -1538,7 +1688,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Office")
             }
         }),
-        new SceneSpawnBase(153, <SceneSpawnModel>{
+        new SceneSpawnBase(168, <SceneSpawnModel>{
             "enemy": "poopBig",
             "scene": 7,
             "world": "Blunder Hills",
@@ -1548,7 +1698,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Office")
             }
         }),
-        new SceneSpawnBase(154, <SceneSpawnModel>{
+        new SceneSpawnBase(169, <SceneSpawnModel>{
             "enemy": "skele2",
             "scene": 70,
             "world": "Frostbite Tundra",
@@ -1558,7 +1708,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Hell_Hath_Frozen_Over")
             }
         }),
-        new SceneSpawnBase(155, <SceneSpawnModel>{
+        new SceneSpawnBase(170, <SceneSpawnModel>{
             "enemy": "frogG",
             "scene": 71,
             "world": "Blunder Hills",
@@ -1568,7 +1718,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Grandfrog's_Backyard")
             }
         }),
-        new SceneSpawnBase(156, <SceneSpawnModel>{
+        new SceneSpawnBase(171, <SceneSpawnModel>{
             "enemy": "Critter1",
             "scene": 71,
             "world": "Blunder Hills",
@@ -1578,7 +1728,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Grandfrog's_Backyard")
             }
         }),
-        new SceneSpawnBase(157, <SceneSpawnModel>{
+        new SceneSpawnBase(172, <SceneSpawnModel>{
             "enemy": "JungleTree",
             "scene": 72,
             "world": "Blunder Hills",
@@ -1588,7 +1738,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Grandfrog's_Gazebo")
             }
         }),
-        new SceneSpawnBase(158, <SceneSpawnModel>{
+        new SceneSpawnBase(173, <SceneSpawnModel>{
             "enemy": "mimicA",
             "scene": 73,
             "world": "Yum-Yum Desert",
@@ -1598,7 +1748,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Heaty_Hole")
             }
         }),
-        new SceneSpawnBase(159, <SceneSpawnModel>{
+        new SceneSpawnBase(174, <SceneSpawnModel>{
             "enemy": "Critter3",
             "scene": 73,
             "world": "Yum-Yum Desert",
@@ -1608,7 +1758,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Heaty_Hole")
             }
         }),
-        new SceneSpawnBase(160, <SceneSpawnModel>{
+        new SceneSpawnBase(175, <SceneSpawnModel>{
             "enemy": "rockS",
             "scene": 74,
             "world": "Yum-Yum Desert",
@@ -1618,7 +1768,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Gravel_Tomb")
             }
         }),
-        new SceneSpawnBase(161, <SceneSpawnModel>{
+        new SceneSpawnBase(176, <SceneSpawnModel>{
             "enemy": "Tree7",
             "scene": 76,
             "world": "Frostbite Tundra",
@@ -1628,7 +1778,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Igloo's_Basement")
             }
         }),
-        new SceneSpawnBase(162, <SceneSpawnModel>{
+        new SceneSpawnBase(177, <SceneSpawnModel>{
             "enemy": "Plat",
             "scene": 76,
             "world": "Frostbite Tundra",
@@ -1638,7 +1788,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Igloo's_Basement")
             }
         }),
-        new SceneSpawnBase(163, <SceneSpawnModel>{
+        new SceneSpawnBase(178, <SceneSpawnModel>{
             "enemy": "FishSmall",
             "scene": 76,
             "world": "Frostbite Tundra",
@@ -1648,7 +1798,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Igloo's_Basement")
             }
         }),
-        new SceneSpawnBase(164, <SceneSpawnModel>{
+        new SceneSpawnBase(179, <SceneSpawnModel>{
             "enemy": "sheep",
             "scene": 77,
             "world": "Frostbite Tundra",
@@ -1658,7 +1808,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Inside_the_Igloo")
             }
         }),
-        new SceneSpawnBase(165, <SceneSpawnModel>{
+        new SceneSpawnBase(180, <SceneSpawnModel>{
             "enemy": "Critter6",
             "scene": 77,
             "world": "Frostbite Tundra",
@@ -1668,7 +1818,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Inside_the_Igloo")
             }
         }),
-        new SceneSpawnBase(166, <SceneSpawnModel>{
+        new SceneSpawnBase(181, <SceneSpawnModel>{
             "enemy": "mushP",
             "scene": 79,
             "world": "Hyperion Nebula",
@@ -1678,7 +1828,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Spaceway_Raceway")
             }
         }),
-        new SceneSpawnBase(167, <SceneSpawnModel>{
+        new SceneSpawnBase(182, <SceneSpawnModel>{
             "enemy": "Plat",
             "scene": 8,
             "world": "Blunder Hills",
@@ -1688,7 +1838,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Ol'_Straightaway")
             }
         }),
-        new SceneSpawnBase(168, <SceneSpawnModel>{
+        new SceneSpawnBase(183, <SceneSpawnModel>{
             "enemy": "Dementia",
             "scene": 8,
             "world": "Blunder Hills",
@@ -1698,7 +1848,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Ol'_Straightaway")
             }
         }),
-        new SceneSpawnBase(169, <SceneSpawnModel>{
+        new SceneSpawnBase(184, <SceneSpawnModel>{
             "enemy": "w4a2",
             "scene": 80,
             "world": "Hyperion Nebula",
@@ -1708,7 +1858,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("TV_Outpost")
             }
         }),
-        new SceneSpawnBase(170, <SceneSpawnModel>{
+        new SceneSpawnBase(185, <SceneSpawnModel>{
             "enemy": "w4a3",
             "scene": 81,
             "world": "Hyperion Nebula",
@@ -1718,7 +1868,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Donut_Drive-In")
             }
         }),
-        new SceneSpawnBase(171, <SceneSpawnModel>{
+        new SceneSpawnBase(186, <SceneSpawnModel>{
             "enemy": "demonP",
             "scene": 82,
             "world": "Hyperion Nebula",
@@ -1728,7 +1878,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Outskirts_of_Fallstar_Isle")
             }
         }),
-        new SceneSpawnBase(172, <SceneSpawnModel>{
+        new SceneSpawnBase(187, <SceneSpawnModel>{
             "enemy": "AlienTree",
             "scene": 82,
             "world": "Hyperion Nebula",
@@ -1738,7 +1888,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Outskirts_of_Fallstar_Isle")
             }
         }),
-        new SceneSpawnBase(173, <SceneSpawnModel>{
+        new SceneSpawnBase(188, <SceneSpawnModel>{
             "enemy": "w4b2",
             "scene": 83,
             "world": "Hyperion Nebula",
@@ -1748,7 +1898,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Mountainous_Deugh")
             }
         }),
-        new SceneSpawnBase(174, <SceneSpawnModel>{
+        new SceneSpawnBase(189, <SceneSpawnModel>{
             "enemy": "w4b1",
             "scene": 84,
             "world": "Hyperion Nebula",
@@ -1758,7 +1908,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Wurm_Highway")
             }
         }),
-        new SceneSpawnBase(175, <SceneSpawnModel>{
+        new SceneSpawnBase(190, <SceneSpawnModel>{
             "enemy": "w4b3",
             "scene": 85,
             "world": "Hyperion Nebula",
@@ -1768,7 +1918,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Jelly_Cube_Bridge")
             }
         }),
-        new SceneSpawnBase(176, <SceneSpawnModel>{
+        new SceneSpawnBase(191, <SceneSpawnModel>{
             "enemy": "BugNest7",
             "scene": 85,
             "world": "Hyperion Nebula",
@@ -1778,7 +1928,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Jelly_Cube_Bridge")
             }
         }),
-        new SceneSpawnBase(177, <SceneSpawnModel>{
+        new SceneSpawnBase(192, <SceneSpawnModel>{
             "enemy": "Critter10",
             "scene": 86,
             "world": "Hyperion Nebula",
@@ -1788,7 +1938,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Cocoa_Tunnel")
             }
         }),
-        new SceneSpawnBase(178, <SceneSpawnModel>{
+        new SceneSpawnBase(193, <SceneSpawnModel>{
             "enemy": "w4b4",
             "scene": 86,
             "world": "Hyperion Nebula",
@@ -1798,7 +1948,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Cocoa_Tunnel")
             }
         }),
-        new SceneSpawnBase(179, <SceneSpawnModel>{
+        new SceneSpawnBase(194, <SceneSpawnModel>{
             "enemy": "w4b5",
             "scene": 88,
             "world": "Hyperion Nebula",
@@ -1808,7 +1958,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Standstill_Plains")
             }
         }),
-        new SceneSpawnBase(180, <SceneSpawnModel>{
+        new SceneSpawnBase(195, <SceneSpawnModel>{
             "enemy": "Tree8",
             "scene": 88,
             "world": "Hyperion Nebula",
@@ -1818,7 +1968,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Standstill_Plains")
             }
         }),
-        new SceneSpawnBase(181, <SceneSpawnModel>{
+        new SceneSpawnBase(196, <SceneSpawnModel>{
             "enemy": "w4c1",
             "scene": 89,
             "world": "Hyperion Nebula",
@@ -1828,7 +1978,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Shelled_Shores")
             }
         }),
-        new SceneSpawnBase(182, <SceneSpawnModel>{
+        new SceneSpawnBase(197, <SceneSpawnModel>{
             "enemy": "BugNest8",
             "scene": 89,
             "world": "Hyperion Nebula",
@@ -1838,7 +1988,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Shelled_Shores")
             }
         }),
-        new SceneSpawnBase(183, <SceneSpawnModel>{
+        new SceneSpawnBase(198, <SceneSpawnModel>{
             "enemy": "Void",
             "scene": 9,
             "world": "Blunder Hills",
@@ -1848,7 +1998,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Echoing_Egress")
             }
         }),
-        new SceneSpawnBase(184, <SceneSpawnModel>{
+        new SceneSpawnBase(199, <SceneSpawnModel>{
             "enemy": "Lustre",
             "scene": 9,
             "world": "Blunder Hills",
@@ -1858,7 +2008,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Echoing_Egress")
             }
         }),
-        new SceneSpawnBase(185, <SceneSpawnModel>{
+        new SceneSpawnBase(200, <SceneSpawnModel>{
             "enemy": "w4c2",
             "scene": 90,
             "world": "Hyperion Nebula",
@@ -1868,7 +2018,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Untraveled_Octopath")
             }
         }),
-        new SceneSpawnBase(186, <SceneSpawnModel>{
+        new SceneSpawnBase(201, <SceneSpawnModel>{
             "enemy": "w4c3",
             "scene": 91,
             "world": "Hyperion Nebula",
@@ -1878,7 +2028,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Flamboyant_Bayou")
             }
         }),
-        new SceneSpawnBase(187, <SceneSpawnModel>{
+        new SceneSpawnBase(202, <SceneSpawnModel>{
             "enemy": "w4c4",
             "scene": 92,
             "world": "Hyperion Nebula",
@@ -1888,7 +2038,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Enclave_of_Eyes")
             }
         }),
-        new SceneSpawnBase(188, <SceneSpawnModel>{
+        new SceneSpawnBase(203, <SceneSpawnModel>{
             "enemy": "FishMed",
             "scene": 93,
             "world": "Yum-Yum Desert",
@@ -1898,7 +2048,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Deepwater_Docks")
             }
         }),
-        new SceneSpawnBase(189, <SceneSpawnModel>{
+        new SceneSpawnBase(204, <SceneSpawnModel>{
             "enemy": "w5a1",
             "scene": 96,
             "world": "Smolderin' Plateau",
@@ -1908,7 +2058,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Naut_Sake_Perimeter")
             }
         }),
-        new SceneSpawnBase(190, <SceneSpawnModel>{
+        new SceneSpawnBase(205, <SceneSpawnModel>{
             "enemy": "w5a2",
             "scene": 97,
             "world": "Smolderin' Plateau",
@@ -1918,7 +2068,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("Niagrilled_Falls")
             }
         }),
-        new SceneSpawnBase(191, <SceneSpawnModel>{
+        new SceneSpawnBase(206, <SceneSpawnModel>{
             "enemy": "w5a3",
             "scene": 98,
             "world": "Smolderin' Plateau",
@@ -1928,7 +2078,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Killer_Roundabout")
             }
         }),
-        new SceneSpawnBase(192, <SceneSpawnModel>{
+        new SceneSpawnBase(207, <SceneSpawnModel>{
             "enemy": "Tree9",
             "scene": 98,
             "world": "Smolderin' Plateau",
@@ -1938,7 +2088,7 @@ export const initSceneSpawnFacts = () => {
                 "name": new GameText("The_Killer_Roundabout")
             }
         }),
-        new SceneSpawnBase(193, <SceneSpawnModel>{
+        new SceneSpawnBase(208, <SceneSpawnModel>{
             "enemy": "w5a4",
             "scene": 99,
             "world": "Smolderin' Plateau",

@@ -19,5 +19,6 @@ export interface VaultUpgradeModel {
     extraLevels?: number[][],
     everyLevels?: number[],
     costMultiplier?: number,
-    hints?: GameText[]
+    hints?: GameText[],
+    reads?: string[]
 }

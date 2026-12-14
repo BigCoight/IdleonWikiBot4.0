@@ -1,0 +1,8 @@
+{
+  "upgrade 9": {"kind": "upgrade", "reference": "9", "each": null, "per": null, "cap": null},
+  "upgrade 8": {"kind": "upgrade", "reference": "8", "each": null, "per": null, "cap": null},
+  "obstruction 44": {"kind": "obstruction", "reference": "44", "each": null, "per": null, "cap": null},
+  "bundle ban_j": {"kind": "bundle", "reference": "ban_j", "each": null, "per": null, "cap": null},
+  "legend talent 41": {"kind": "legend talent", "reference": "41", "each": null, "per": 2, "cap": 3},
+  "event shop 57": {"kind": "event shop", "reference": "57", "each": 3, "per": null, "cap": null}
+}

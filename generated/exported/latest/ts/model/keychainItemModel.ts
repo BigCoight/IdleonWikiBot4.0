@@ -22,6 +22,7 @@ export interface KeychainItemModel {
     defence: number,
     misc1: string,
     misc2: string,
+    misc1Value?: number,
     upgradeSlotsLeft: number,
     secondBonusRolled?: boolean
 }

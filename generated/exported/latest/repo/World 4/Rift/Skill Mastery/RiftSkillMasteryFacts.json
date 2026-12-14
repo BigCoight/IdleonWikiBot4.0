@@ -2,6 +2,7 @@
   "0:0": {
     "skill": 0,
     "skillWord": "MINING",
+    "skillName": "Mining",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% MINING EXP GAIN"
@@ -9,6 +10,7 @@
   "0:1": {
     "skill": 0,
     "skillWord": "MINING",
+    "skillName": "Mining",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+10% MINING EFFICIENCY"
@@ -16,6 +18,7 @@
   "0:2": {
     "skill": 0,
     "skillWord": "MINING",
+    "skillName": "Mining",
     "line": 2,
     "levelRequired": 300,
     "bonus": "ALL MINING CARDS ARE NOW PASSIVE"
@@ -23,6 +26,7 @@
   "0:3": {
     "skill": 0,
     "skillWord": "MINING",
+    "skillName": "Mining",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -30,6 +34,7 @@
   "0:4": {
     "skill": 0,
     "skillWord": "MINING",
+    "skillName": "Mining",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -37,6 +42,7 @@
   "0:5": {
     "skill": 0,
     "skillWord": "MINING",
+    "skillName": "Mining",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -44,6 +50,7 @@
   "0:6": {
     "skill": 0,
     "skillWord": "MINING",
+    "skillName": "Mining",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -51,6 +58,7 @@
   "1:0": {
     "skill": 1,
     "skillWord": "SMITHING",
+    "skillName": "Smithing",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% SMITHING EXP GAIN"
@@ -58,6 +66,7 @@
   "1:1": {
     "skill": 1,
     "skillWord": "SMITHING",
+    "skillName": "Smithing",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+25% FORGE ORE CAPACITY"
@@ -65,6 +74,7 @@
   "1:2": {
     "skill": 1,
     "skillWord": "SMITHING",
+    "skillName": "Smithing",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -72,6 +82,7 @@
   "1:3": {
     "skill": 1,
     "skillWord": "SMITHING",
+    "skillName": "Smithing",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -79,6 +90,7 @@
   "1:4": {
     "skill": 1,
     "skillWord": "SMITHING",
+    "skillName": "Smithing",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -86,6 +98,7 @@
   "1:5": {
     "skill": 1,
     "skillWord": "SMITHING",
+    "skillName": "Smithing",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -93,6 +106,7 @@
   "1:6": {
     "skill": 1,
     "skillWord": "SMITHING",
+    "skillName": "Smithing",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -100,6 +114,7 @@
   "2:0": {
     "skill": 2,
     "skillWord": "CHOPPING",
+    "skillName": "Chopping",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% CHOPPING EXP GAIN"
@@ -107,6 +122,7 @@
   "2:1": {
     "skill": 2,
     "skillWord": "CHOPPING",
+    "skillName": "Chopping",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+10% CHOPPING EFFICIENCY"
@@ -114,6 +130,7 @@
   "2:2": {
     "skill": 2,
     "skillWord": "CHOPPING",
+    "skillName": "Chopping",
     "line": 2,
     "levelRequired": 300,
     "bonus": "ALL CHOPPING CARDS ARE NOW PASSIVE"
@@ -121,6 +138,7 @@
   "2:3": {
     "skill": 2,
     "skillWord": "CHOPPING",
+    "skillName": "Chopping",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -128,6 +146,7 @@
   "2:4": {
     "skill": 2,
     "skillWord": "CHOPPING",
+    "skillName": "Chopping",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -135,6 +154,7 @@
   "2:5": {
     "skill": 2,
     "skillWord": "CHOPPING",
+    "skillName": "Chopping",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -142,6 +162,7 @@
   "2:6": {
     "skill": 2,
     "skillWord": "CHOPPING",
+    "skillName": "Chopping",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -149,6 +170,7 @@
   "3:0": {
     "skill": 3,
     "skillWord": "FISHING",
+    "skillName": "Fishing",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% FISHING EXP GAIN"
@@ -156,6 +178,7 @@
   "3:1": {
     "skill": 3,
     "skillWord": "FISHING",
+    "skillName": "Fishing",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+10% FISHING EFFICIENCY"
@@ -163,6 +186,7 @@
   "3:2": {
     "skill": 3,
     "skillWord": "FISHING",
+    "skillName": "Fishing",
     "line": 2,
     "levelRequired": 300,
     "bonus": "ALL FISHING CARDS ARE NOW PASSIVE"
@@ -170,6 +194,7 @@
   "3:3": {
     "skill": 3,
     "skillWord": "FISHING",
+    "skillName": "Fishing",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -177,6 +202,7 @@
   "3:4": {
     "skill": 3,
     "skillWord": "FISHING",
+    "skillName": "Fishing",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -184,6 +210,7 @@
   "3:5": {
     "skill": 3,
     "skillWord": "FISHING",
+    "skillName": "Fishing",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -191,6 +218,7 @@
   "3:6": {
     "skill": 3,
     "skillWord": "FISHING",
+    "skillName": "Fishing",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -198,6 +226,7 @@
   "4:0": {
     "skill": 4,
     "skillWord": "ALCHEMY",
+    "skillName": "Alchemy",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% ALCHEMY EXP GAIN"
@@ -205,6 +234,7 @@
   "4:1": {
     "skill": 4,
     "skillWord": "ALCHEMY",
+    "skillName": "Alchemy",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+5% ALL LIQUID CAP"
@@ -212,6 +242,7 @@
   "4:2": {
     "skill": 4,
     "skillWord": "ALCHEMY",
+    "skillName": "Alchemy",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -219,6 +250,7 @@
   "4:3": {
     "skill": 4,
     "skillWord": "ALCHEMY",
+    "skillName": "Alchemy",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -226,6 +258,7 @@
   "4:4": {
     "skill": 4,
     "skillWord": "ALCHEMY",
+    "skillName": "Alchemy",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -233,6 +266,7 @@
   "4:5": {
     "skill": 4,
     "skillWord": "ALCHEMY",
+    "skillName": "Alchemy",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -240,6 +274,7 @@
   "4:6": {
     "skill": 4,
     "skillWord": "ALCHEMY",
+    "skillName": "Alchemy",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -247,6 +282,7 @@
   "5:0": {
     "skill": 5,
     "skillWord": "CATCHING",
+    "skillName": "Catching",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% CATCHING EXP GAIN"
@@ -254,6 +290,7 @@
   "5:1": {
     "skill": 5,
     "skillWord": "CATCHING",
+    "skillName": "Catching",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+10% CATCHING EFFICIENCY"
@@ -261,6 +298,7 @@
   "5:2": {
     "skill": 5,
     "skillWord": "CATCHING",
+    "skillName": "Catching",
     "line": 2,
     "levelRequired": 300,
     "bonus": "ALL CATCHING CARDS ARE NOW PASSIVE"
@@ -268,6 +306,7 @@
   "5:3": {
     "skill": 5,
     "skillWord": "CATCHING",
+    "skillName": "Catching",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -275,6 +314,7 @@
   "5:4": {
     "skill": 5,
     "skillWord": "CATCHING",
+    "skillName": "Catching",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -282,6 +322,7 @@
   "5:5": {
     "skill": 5,
     "skillWord": "CATCHING",
+    "skillName": "Catching",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -289,6 +330,7 @@
   "5:6": {
     "skill": 5,
     "skillWord": "CATCHING",
+    "skillName": "Catching",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -296,6 +338,7 @@
   "6:0": {
     "skill": 6,
     "skillWord": "TRAPPING",
+    "skillName": "Trapping",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% TRAPPING EXP GAIN"
@@ -303,6 +346,7 @@
   "6:1": {
     "skill": 6,
     "skillWord": "TRAPPING",
+    "skillName": "Trapping",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+10% TRAPPING EFFICIENCY"
@@ -310,6 +354,7 @@
   "6:2": {
     "skill": 6,
     "skillWord": "TRAPPING",
+    "skillName": "Trapping",
     "line": 2,
     "levelRequired": 300,
     "bonus": "ALL TRAPPING CARDS ARE NOW PASSIVE"
@@ -317,6 +362,7 @@
   "6:3": {
     "skill": 6,
     "skillWord": "TRAPPING",
+    "skillName": "Trapping",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -324,6 +370,7 @@
   "6:4": {
     "skill": 6,
     "skillWord": "TRAPPING",
+    "skillName": "Trapping",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -331,6 +378,7 @@
   "6:5": {
     "skill": 6,
     "skillWord": "TRAPPING",
+    "skillName": "Trapping",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -338,6 +386,7 @@
   "6:6": {
     "skill": 6,
     "skillWord": "TRAPPING",
+    "skillName": "Trapping",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -345,6 +394,7 @@
   "7:0": {
     "skill": 7,
     "skillWord": "CONSTRUCTION",
+    "skillName": "Construction",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% CONSTRUCTION EXP GAIN"
@@ -352,6 +402,7 @@
   "7:1": {
     "skill": 7,
     "skillWord": "CONSTRUCTION",
+    "skillName": "Construction",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+15% SHRINE LV UP RATE"
@@ -359,6 +410,7 @@
   "7:2": {
     "skill": 7,
     "skillWord": "CONSTRUCTION",
+    "skillName": "Construction",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -366,6 +418,7 @@
   "7:3": {
     "skill": 7,
     "skillWord": "CONSTRUCTION",
+    "skillName": "Construction",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -373,6 +426,7 @@
   "7:4": {
     "skill": 7,
     "skillWord": "CONSTRUCTION",
+    "skillName": "Construction",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -380,6 +434,7 @@
   "7:5": {
     "skill": 7,
     "skillWord": "CONSTRUCTION",
+    "skillName": "Construction",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -387,6 +442,7 @@
   "7:6": {
     "skill": 7,
     "skillWord": "CONSTRUCTION",
+    "skillName": "Construction",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -394,6 +450,7 @@
   "8:0": {
     "skill": 8,
     "skillWord": "WORSHIP",
+    "skillName": "Worship",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% WORSHIP EXP GAIN"
@@ -401,6 +458,7 @@
   "8:1": {
     "skill": 8,
     "skillWord": "WORSHIP",
+    "skillName": "Worship",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+10% WORSHIP EFFICIENCY"
@@ -408,6 +466,7 @@
   "8:2": {
     "skill": 8,
     "skillWord": "WORSHIP",
+    "skillName": "Worship",
     "line": 2,
     "levelRequired": 300,
     "bonus": "ALL WORSHIP CARDS ARE NOW PASSIVE"
@@ -415,6 +474,7 @@
   "8:3": {
     "skill": 8,
     "skillWord": "WORSHIP",
+    "skillName": "Worship",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -422,6 +482,7 @@
   "8:4": {
     "skill": 8,
     "skillWord": "WORSHIP",
+    "skillName": "Worship",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -429,6 +490,7 @@
   "8:5": {
     "skill": 8,
     "skillWord": "WORSHIP",
+    "skillName": "Worship",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -436,6 +498,7 @@
   "8:6": {
     "skill": 8,
     "skillWord": "WORSHIP",
+    "skillName": "Worship",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -443,6 +506,7 @@
   "9:0": {
     "skill": 9,
     "skillWord": "COOKING",
+    "skillName": "Cooking",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% COOKING EXP GAIN"
@@ -450,6 +514,7 @@
   "9:1": {
     "skill": 9,
     "skillWord": "COOKING",
+    "skillName": "Cooking",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+10% COOKING EFFICIENCY"
@@ -457,6 +522,7 @@
   "9:2": {
     "skill": 9,
     "skillWord": "COOKING",
+    "skillName": "Cooking",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -464,6 +530,7 @@
   "9:3": {
     "skill": 9,
     "skillWord": "COOKING",
+    "skillName": "Cooking",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -471,6 +538,7 @@
   "9:4": {
     "skill": 9,
     "skillWord": "COOKING",
+    "skillName": "Cooking",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -478,6 +546,7 @@
   "9:5": {
     "skill": 9,
     "skillWord": "COOKING",
+    "skillName": "Cooking",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -485,6 +554,7 @@
   "9:6": {
     "skill": 9,
     "skillWord": "COOKING",
+    "skillName": "Cooking",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -492,6 +562,7 @@
   "10:0": {
     "skill": 10,
     "skillWord": "BREEDING",
+    "skillName": "Breeding",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% BREEDING EXP GAIN"
@@ -499,6 +570,7 @@
   "10:1": {
     "skill": 10,
     "skillWord": "BREEDING",
+    "skillName": "Breeding",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+15% EGG INCUBATION SPEED"
@@ -506,6 +578,7 @@
   "10:2": {
     "skill": 10,
     "skillWord": "BREEDING",
+    "skillName": "Breeding",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -513,6 +586,7 @@
   "10:3": {
     "skill": 10,
     "skillWord": "BREEDING",
+    "skillName": "Breeding",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -520,6 +594,7 @@
   "10:4": {
     "skill": 10,
     "skillWord": "BREEDING",
+    "skillName": "Breeding",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -527,6 +602,7 @@
   "10:5": {
     "skill": 10,
     "skillWord": "BREEDING",
+    "skillName": "Breeding",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -534,6 +610,7 @@
   "10:6": {
     "skill": 10,
     "skillWord": "BREEDING",
+    "skillName": "Breeding",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -541,6 +618,7 @@
   "11:0": {
     "skill": 11,
     "skillWord": "LABORATORY",
+    "skillName": "Laboratory",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% LABORATORY EXP GAIN"
@@ -548,6 +626,7 @@
   "11:1": {
     "skill": 11,
     "skillWord": "LABORATORY",
+    "skillName": "Laboratory",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+10% LABORATORY EFFICIENCY"
@@ -555,6 +634,7 @@
   "11:2": {
     "skill": 11,
     "skillWord": "LABORATORY",
+    "skillName": "Laboratory",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -562,6 +642,7 @@
   "11:3": {
     "skill": 11,
     "skillWord": "LABORATORY",
+    "skillName": "Laboratory",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -569,6 +650,7 @@
   "11:4": {
     "skill": 11,
     "skillWord": "LABORATORY",
+    "skillName": "Laboratory",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -576,6 +658,7 @@
   "11:5": {
     "skill": 11,
     "skillWord": "LABORATORY",
+    "skillName": "Laboratory",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -583,6 +666,7 @@
   "11:6": {
     "skill": 11,
     "skillWord": "LABORATORY",
+    "skillName": "Laboratory",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -590,6 +674,7 @@
   "12:0": {
     "skill": 12,
     "skillWord": "SAILING",
+    "skillName": "Sailing",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% SAILING EXP GAIN"
@@ -597,6 +682,7 @@
   "12:1": {
     "skill": 12,
     "skillWord": "SAILING",
+    "skillName": "Sailing",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+15% BOAT SAILING SPEED"
@@ -604,6 +690,7 @@
   "12:2": {
     "skill": 12,
     "skillWord": "SAILING",
+    "skillName": "Sailing",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -611,6 +698,7 @@
   "12:3": {
     "skill": 12,
     "skillWord": "SAILING",
+    "skillName": "Sailing",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -618,6 +706,7 @@
   "12:4": {
     "skill": 12,
     "skillWord": "SAILING",
+    "skillName": "Sailing",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -625,6 +714,7 @@
   "12:5": {
     "skill": 12,
     "skillWord": "SAILING",
+    "skillName": "Sailing",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -632,6 +722,7 @@
   "12:6": {
     "skill": 12,
     "skillWord": "SAILING",
+    "skillName": "Sailing",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -639,6 +730,7 @@
   "13:0": {
     "skill": 13,
     "skillWord": "DIVINITY",
+    "skillName": "Divinity",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% DIVINITY EXP GAIN"
@@ -646,6 +738,7 @@
   "13:1": {
     "skill": 13,
     "skillWord": "DIVINITY",
+    "skillName": "Divinity",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+15% DIVINITY PTS GAINED"
@@ -653,6 +746,7 @@
   "13:2": {
     "skill": 13,
     "skillWord": "DIVINITY",
+    "skillName": "Divinity",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -660,6 +754,7 @@
   "13:3": {
     "skill": 13,
     "skillWord": "DIVINITY",
+    "skillName": "Divinity",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -667,6 +762,7 @@
   "13:4": {
     "skill": 13,
     "skillWord": "DIVINITY",
+    "skillName": "Divinity",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -674,6 +770,7 @@
   "13:5": {
     "skill": 13,
     "skillWord": "DIVINITY",
+    "skillName": "Divinity",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -681,6 +778,7 @@
   "13:6": {
     "skill": 13,
     "skillWord": "DIVINITY",
+    "skillName": "Divinity",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -688,6 +786,7 @@
   "14:0": {
     "skill": 14,
     "skillWord": "GAMING",
+    "skillName": "Gaming",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% GAMING EXP GAIN"
@@ -695,6 +794,7 @@
   "14:1": {
     "skill": 14,
     "skillWord": "GAMING",
+    "skillName": "Gaming",
     "line": 1,
     "levelRequired": 200,
     "bonus": "1.15X GAMING BITS GAINED"
@@ -702,6 +802,7 @@
   "14:2": {
     "skill": 14,
     "skillWord": "GAMING",
+    "skillName": "Gaming",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -709,6 +810,7 @@
   "14:3": {
     "skill": 14,
     "skillWord": "GAMING",
+    "skillName": "Gaming",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -716,6 +818,7 @@
   "14:4": {
     "skill": 14,
     "skillWord": "GAMING",
+    "skillName": "Gaming",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -723,6 +826,7 @@
   "14:5": {
     "skill": 14,
     "skillWord": "GAMING",
+    "skillName": "Gaming",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -730,6 +834,7 @@
   "14:6": {
     "skill": 14,
     "skillWord": "GAMING",
+    "skillName": "Gaming",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -737,6 +842,7 @@
   "15:0": {
     "skill": 15,
     "skillWord": "FARMING",
+    "skillName": "Farming",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% FARMING EXP GAIN"
@@ -744,6 +850,7 @@
   "15:1": {
     "skill": 15,
     "skillWord": "FARMING",
+    "skillName": "Farming",
     "line": 1,
     "levelRequired": 200,
     "bonus": "1.15X CROP EVO CHANCE"
@@ -751,6 +858,7 @@
   "15:2": {
     "skill": 15,
     "skillWord": "FARMING",
+    "skillName": "Farming",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -758,6 +866,7 @@
   "15:3": {
     "skill": 15,
     "skillWord": "FARMING",
+    "skillName": "Farming",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -765,6 +874,7 @@
   "15:4": {
     "skill": 15,
     "skillWord": "FARMING",
+    "skillName": "Farming",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -772,6 +882,7 @@
   "15:5": {
     "skill": 15,
     "skillWord": "FARMING",
+    "skillName": "Farming",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -779,6 +890,7 @@
   "15:6": {
     "skill": 15,
     "skillWord": "FARMING",
+    "skillName": "Farming",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -786,6 +898,7 @@
   "16:0": {
     "skill": 16,
     "skillWord": "SNEAKING",
+    "skillName": "Sneaking",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% SNEAKING EXP GAIN"
@@ -793,6 +906,7 @@
   "16:1": {
     "skill": 16,
     "skillWord": "SNEAKING",
+    "skillName": "Sneaking",
     "line": 1,
     "levelRequired": 200,
     "bonus": "1.10X JADE COIN GAIN"
@@ -800,6 +914,7 @@
   "16:2": {
     "skill": 16,
     "skillWord": "SNEAKING",
+    "skillName": "Sneaking",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -807,6 +922,7 @@
   "16:3": {
     "skill": 16,
     "skillWord": "SNEAKING",
+    "skillName": "Sneaking",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -814,6 +930,7 @@
   "16:4": {
     "skill": 16,
     "skillWord": "SNEAKING",
+    "skillName": "Sneaking",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -821,6 +938,7 @@
   "16:5": {
     "skill": 16,
     "skillWord": "SNEAKING",
+    "skillName": "Sneaking",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -828,6 +946,7 @@
   "16:6": {
     "skill": 16,
     "skillWord": "SNEAKING",
+    "skillName": "Sneaking",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -835,6 +954,7 @@
   "17:0": {
     "skill": 17,
     "skillWord": "SUMMONING",
+    "skillName": "Summoning",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% SUMMONING EXP GAIN"
@@ -842,6 +962,7 @@
   "17:1": {
     "skill": 17,
     "skillWord": "SUMMONING",
+    "skillName": "Summoning",
     "line": 1,
     "levelRequired": 200,
     "bonus": "1.10X ESSENCE GAIN"
@@ -849,6 +970,7 @@
   "17:2": {
     "skill": 17,
     "skillWord": "SUMMONING",
+    "skillName": "Summoning",
     "line": 2,
     "levelRequired": 300,
     "bonus": "+5% TOTAL DAMAGE"
@@ -856,6 +978,7 @@
   "17:3": {
     "skill": 17,
     "skillWord": "SUMMONING",
+    "skillName": "Summoning",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+10% ALL SKILL EXP"
@@ -863,6 +986,7 @@
   "17:4": {
     "skill": 17,
     "skillWord": "SUMMONING",
+    "skillName": "Summoning",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+5% ALL SKILL EFFICIENCY"
@@ -870,6 +994,7 @@
   "17:5": {
     "skill": 17,
     "skillWord": "SUMMONING",
+    "skillName": "Summoning",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+1% PRINTER OUTPUT"
@@ -877,6 +1002,7 @@
   "17:6": {
     "skill": 17,
     "skillWord": "SUMMONING",
+    "skillName": "Summoning",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+25% ALL SKILL EXP"
@@ -884,6 +1010,7 @@
   "18:0": {
     "skill": 18,
     "skillWord": null,
+    "skillName": "Spelunking",
     "line": 0,
     "levelRequired": 150,
     "bonus": "+25% SPELUNKING EXP"
@@ -891,6 +1018,7 @@
   "18:1": {
     "skill": 18,
     "skillWord": null,
+    "skillName": "Spelunking",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+30% SPELUNKING EFFICIENCY"
@@ -898,6 +1026,7 @@
   "18:2": {
     "skill": 18,
     "skillWord": null,
+    "skillName": "Spelunking",
     "line": 2,
     "levelRequired": 300,
     "bonus": "ALL SPELUNKING CARDS ARE NOW PASSIVE"
@@ -905,6 +1034,7 @@
   "18:3": {
     "skill": 18,
     "skillWord": null,
+    "skillName": "Spelunking",
     "line": 3,
     "levelRequired": 400,
     "bonus": "+15 MAX STAMINA FOR EVERYONE"
@@ -912,6 +1042,7 @@
   "18:4": {
     "skill": 18,
     "skillWord": null,
+    "skillName": "Spelunking",
     "line": 4,
     "levelRequired": 500,
     "bonus": "+3 DAILY PAGE READS"
@@ -919,6 +1050,7 @@
   "18:5": {
     "skill": 18,
     "skillWord": null,
+    "skillName": "Spelunking",
     "line": 5,
     "levelRequired": 750,
     "bonus": "+10% STAMINA REGEN RATE"
@@ -926,25 +1058,63 @@
   "18:6": {
     "skill": 18,
     "skillWord": null,
+    "skillName": "Spelunking",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "1.50X ALL AMBER GAIN"
   },
-  "19:0": {"skill": 19, "skillWord": null, "line": 0, "levelRequired": 150, "bonus": "+10% RESEARCH EXP"},
+  "19:0": {
+    "skill": 19,
+    "skillWord": null,
+    "skillName": "Research",
+    "line": 0,
+    "levelRequired": 150,
+    "bonus": "+10% RESEARCH EXP"
+  },
   "19:1": {
     "skill": 19,
     "skillWord": null,
+    "skillName": "Research",
     "line": 1,
     "levelRequired": 200,
     "bonus": "+1 MINIMUM ROLL FOR OBSERVATIONS"
   },
-  "19:2": {"skill": 19, "skillWord": null, "line": 2, "levelRequired": 300, "bonus": "+1 RESEARCH PTS"},
-  "19:3": {"skill": 19, "skillWord": null, "line": 3, "levelRequired": 400, "bonus": "+15% RESEARCH EXP"},
-  "19:4": {"skill": 19, "skillWord": null, "line": 4, "levelRequired": 500, "bonus": "+1 RESEARCH PTS"},
-  "19:5": {"skill": 19, "skillWord": null, "line": 5, "levelRequired": 750, "bonus": "1.10X RESEARCH EXP"},
+  "19:2": {
+    "skill": 19,
+    "skillWord": null,
+    "skillName": "Research",
+    "line": 2,
+    "levelRequired": 300,
+    "bonus": "+1 RESEARCH PTS"
+  },
+  "19:3": {
+    "skill": 19,
+    "skillWord": null,
+    "skillName": "Research",
+    "line": 3,
+    "levelRequired": 400,
+    "bonus": "+15% RESEARCH EXP"
+  },
+  "19:4": {
+    "skill": 19,
+    "skillWord": null,
+    "skillName": "Research",
+    "line": 4,
+    "levelRequired": 500,
+    "bonus": "+1 RESEARCH PTS"
+  },
+  "19:5": {
+    "skill": 19,
+    "skillWord": null,
+    "skillName": "Research",
+    "line": 5,
+    "levelRequired": 750,
+    "bonus": "1.10X RESEARCH EXP"
+  },
   "19:6": {
     "skill": 19,
     "skillWord": null,
+    "skillName": "Research",
     "line": 6,
     "levelRequired": 1000,
     "bonus": "+1 MAX ROLL FOR OBSERVATIONS"

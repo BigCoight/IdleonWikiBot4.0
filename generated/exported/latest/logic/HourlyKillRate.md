@@ -60,8 +60,8 @@ t.D = DamageDealed("Max")
     )
     * (
         1
-        + (CritDamage() - 1)
-        * (CritChance() / 100)
+        + (min(5, CritDamage()) - 1)
+        * min(1, CritChance() / 100)
     )
     * (ArbitraryCode("HitChancePCT") / 100)
     * max(afkAttackBonses("D", 0), 1)

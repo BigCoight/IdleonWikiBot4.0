@@ -19,7 +19,7 @@ export const initEventBoxDropRepo = () => {
                 "-1==c.getCurrentSceneName().indexOf(\"Tutorial\")",
                 "20>a.engine.getGameAttribute(\"CurrentMap\")||23<a.engine.getGameAttribute(\"CurrentMap\")",
                 "1!=this._IsWorshipMob",
-                "\"On\"==\"\"+p._customBlock_eventStatus()",
+                "\"On\"==\"\"+q._customBlock_eventStatus()",
                 "-1==c.getCurrentSceneName().indexOf(\"Tutorial\")",
                 "20>a.engine.getGameAttribute(\"CurrentMap\")||23<a.engine.getGameAttribute(\"CurrentMap\")",
                 "12<c.asNumber(a.engine.getGameAttribute(\"Lv0\")[0])",

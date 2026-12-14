@@ -53,13 +53,14 @@ if not s:
                         if save.CurrentMap == 160:
                             ProgressStarsign(40, 100)
                         r = Engine.engine
-                        save.dummyCritDmgMulti = CritDamage() + max(
-                            2,
-                            min(6, Talent(2, 640 = MEGA CRIT) / 100)
+                        save.dummyCritDmgMulti = min(
+                            6,
+                            CritDamage()
+                            + max(2, min(6, Talent(2, 640 = MEGA CRIT) / 100))
                         )
                     else:
                         r = Engine.engine
-                        save.dummyCritDmgMulti = CritDamage()
+                        save.dummyCritDmgMulti = min(5, CritDamage())
                 else:
                     save.dummyCritDmgMulti = 1
             elif save.dummyCritDmgMulti == -1:

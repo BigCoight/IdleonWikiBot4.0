@@ -33,7 +33,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 21,
             "shelfCostType": 10,
-            "shelfRequires": 270
+            "shelfRequires": 270,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(1, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -69,7 +71,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 63,
             "shelfCostType": 34,
-            "shelfRequires": 2250
+            "shelfRequires": 2250,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(2, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -96,7 +100,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 17,
             "shelfCostType": 5,
-            "shelfRequires": 170
+            "shelfRequires": 170,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(3, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -123,7 +129,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 36,
             "shelfCostType": 15,
-            "shelfRequires": 710
+            "shelfRequires": 710,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(4, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -150,7 +158,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 54,
             "shelfCostType": 26,
-            "shelfRequires": 1750
+            "shelfRequires": 1750,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(5, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -177,7 +187,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(6, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -204,7 +216,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(7, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -231,7 +245,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(8, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -258,7 +274,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(9, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -285,7 +303,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 4,
             "shelfCostType": 0,
-            "shelfRequires": 15
+            "shelfRequires": 15,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(10, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -312,7 +332,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 23,
             "shelfCostType": 11,
-            "shelfRequires": 300
+            "shelfRequires": 300,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(11, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -339,7 +361,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 39,
             "shelfCostType": 20,
-            "shelfRequires": 850
+            "shelfRequires": 850,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(12, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -366,7 +390,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 56,
             "shelfCostType": 30,
-            "shelfRequires": 1850
+            "shelfRequires": 1850,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(13, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -393,7 +419,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(14, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -420,7 +448,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(15, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -447,7 +477,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(16, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -474,7 +506,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(17, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -501,7 +535,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 51,
             "shelfCostType": 24,
-            "shelfRequires": 1600
+            "shelfRequires": 1600,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(18, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -528,7 +564,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 38,
             "shelfCostType": 20,
-            "shelfRequires": 800
+            "shelfRequires": 800,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(19, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -564,7 +602,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 15,
             "shelfCostType": 3,
-            "shelfRequires": 115
+            "shelfRequires": 115,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(20, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -600,7 +640,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 12,
             "shelfCostType": 4,
-            "shelfRequires": 80
+            "shelfRequires": 80,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(21, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -636,7 +678,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 26,
             "shelfCostType": 12,
-            "shelfRequires": 380
+            "shelfRequires": 380,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(22, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -672,7 +716,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 44,
             "shelfCostType": 22,
-            "shelfRequires": 1200
+            "shelfRequires": 1200,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(23, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -708,7 +754,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 20,
             "shelfCostType": 5,
-            "shelfRequires": 260
+            "shelfRequires": 260,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(24, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -744,7 +792,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 29,
             "shelfCostType": 13,
-            "shelfRequires": 450
+            "shelfRequires": 450,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(25, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -780,7 +830,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 50,
             "shelfCostType": 24,
-            "shelfRequires": 1550
+            "shelfRequires": 1550,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(26, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -816,7 +868,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 58,
             "shelfCostType": 31,
-            "shelfRequires": 1950
+            "shelfRequires": 1950,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(27, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -843,7 +897,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 10,
             "shelfCostType": 1,
-            "shelfRequires": 70
+            "shelfRequires": 70,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(28, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -870,7 +926,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 25,
             "shelfCostType": 12,
-            "shelfRequires": 340
+            "shelfRequires": 340,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(29, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -897,7 +955,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 42,
             "shelfCostType": 21,
-            "shelfRequires": 1000
+            "shelfRequires": 1000,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(30, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -924,7 +984,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 0,
             "shelfCostType": 0,
-            "shelfRequires": 0
+            "shelfRequires": 0,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(31, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -951,7 +1013,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 3,
             "shelfCostType": 0,
-            "shelfRequires": 10
+            "shelfRequires": 10,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(32, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -978,7 +1042,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 14,
             "shelfCostType": 2,
-            "shelfRequires": 101
+            "shelfRequires": 101,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(33, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1005,7 +1071,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 52,
             "shelfCostType": 25,
-            "shelfRequires": 1650
+            "shelfRequires": 1650,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(34, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1032,7 +1100,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(35, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1059,7 +1129,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 9,
             "shelfCostType": 2,
-            "shelfRequires": 50
+            "shelfRequires": 50,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(36, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1086,7 +1158,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 41,
             "shelfCostType": 22,
-            "shelfRequires": 950
+            "shelfRequires": 950,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(37, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1113,7 +1187,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 7,
             "shelfCostType": 2,
-            "shelfRequires": 40
+            "shelfRequires": 40,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(38, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1140,7 +1216,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 32,
             "shelfCostType": 14,
-            "shelfRequires": 560
+            "shelfRequires": 560,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(39, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1176,7 +1254,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 53,
             "shelfCostType": 26,
-            "shelfRequires": 1700
+            "shelfRequires": 1700,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(40, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1212,7 +1292,9 @@ export const initArmoryUpgradeRepo = () => {
             },
             "shelf": 62,
             "shelfCostType": 33,
-            "shelfRequires": 2150
+            "shelfRequires": 2150,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(41, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1239,7 +1321,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 5,
             "shelfCostType": 0,
-            "shelfRequires": 16
+            "shelfRequires": 16,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(42, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1266,7 +1350,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 34,
             "shelfCostType": 14,
-            "shelfRequires": 630
+            "shelfRequires": 630,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(43, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1293,7 +1379,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 35,
             "shelfCostType": 15,
-            "shelfRequires": 660
+            "shelfRequires": 660,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(44, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1320,7 +1408,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 46,
             "shelfCostType": 22,
-            "shelfRequires": 1350
+            "shelfRequires": 1350,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(45, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1347,7 +1437,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 67,
             "shelfCostType": 36,
-            "shelfRequires": 2600
+            "shelfRequires": 2600,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(46, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1374,7 +1466,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 1,
             "shelfCostType": 0,
-            "shelfRequires": 1
+            "shelfRequires": 1,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(47, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1401,7 +1495,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 22,
             "shelfCostType": 11,
-            "shelfRequires": 280
+            "shelfRequires": 280,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(48, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1428,7 +1524,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 48,
             "shelfCostType": 23,
-            "shelfRequires": 1450
+            "shelfRequires": 1450,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(49, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1455,7 +1553,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 61,
             "shelfCostType": 32,
-            "shelfRequires": 2100
+            "shelfRequires": 2100,
+            "read": true,
+            "shopRead": 68
         }),
         new ArmoryUpgradeBase(50, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1482,7 +1582,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 30,
             "shelfCostType": 14,
-            "shelfRequires": 480
+            "shelfRequires": 480,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(51, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1509,7 +1611,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 64,
             "shelfCostType": 35,
-            "shelfRequires": 2300
+            "shelfRequires": 2300,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(52, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1536,7 +1640,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 40,
             "shelfCostType": 21,
-            "shelfRequires": 900
+            "shelfRequires": 900,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(53, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1563,7 +1669,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 60,
             "shelfCostType": 33,
-            "shelfRequires": 2050
+            "shelfRequires": 2050,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(54, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1590,7 +1698,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(55, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1617,7 +1727,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 68,
             "shelfCostType": 37,
-            "shelfRequires": 2700
+            "shelfRequires": 2700,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(56, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1644,7 +1756,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 31,
             "shelfCostType": 13,
-            "shelfRequires": 520
+            "shelfRequires": 520,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(57, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1671,7 +1785,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 19,
             "shelfCostType": 10,
-            "shelfRequires": 230
+            "shelfRequires": 230,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(58, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1698,7 +1814,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 2,
             "shelfCostType": 0,
-            "shelfRequires": 4
+            "shelfRequires": 4,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(59, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1725,7 +1843,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 66,
             "shelfCostType": 36,
-            "shelfRequires": 2500
+            "shelfRequires": 2500,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(60, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1752,7 +1872,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 13,
             "shelfCostType": 2,
-            "shelfRequires": 100
+            "shelfRequires": 100,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(61, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1779,7 +1901,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 18,
             "shelfCostType": 10,
-            "shelfRequires": 200
+            "shelfRequires": 200,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(62, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1806,7 +1930,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 37,
             "shelfCostType": 20,
-            "shelfRequires": 750
+            "shelfRequires": 750,
+            "read": false,
+            "shopRead": 68
         }),
         new ArmoryUpgradeBase(63, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1833,7 +1959,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 55,
             "shelfCostType": 30,
-            "shelfRequires": 1800
+            "shelfRequires": 1800,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(64, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1860,7 +1988,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(65, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1887,7 +2017,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": 68
         }),
         new ArmoryUpgradeBase(66, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1914,7 +2046,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(67, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1941,7 +2075,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": undefined,
             "shelfCostType": undefined,
-            "shelfRequires": undefined
+            "shelfRequires": undefined,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(68, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1968,7 +2104,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 27,
             "shelfCostType": 10,
-            "shelfRequires": 400
+            "shelfRequires": 400,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(69, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -1995,7 +2133,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 47,
             "shelfCostType": 23,
-            "shelfRequires": 1400
+            "shelfRequires": 1400,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(70, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2022,7 +2162,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 6,
             "shelfCostType": 1,
-            "shelfRequires": 25
+            "shelfRequires": 25,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(71, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2049,7 +2191,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 11,
             "shelfCostType": 2,
-            "shelfRequires": 75
+            "shelfRequires": 75,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(72, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2076,7 +2220,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 43,
             "shelfCostType": 21,
-            "shelfRequires": 1100
+            "shelfRequires": 1100,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(73, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2103,7 +2249,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 28,
             "shelfCostType": 13,
-            "shelfRequires": 420
+            "shelfRequires": 420,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(74, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2130,7 +2278,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 49,
             "shelfCostType": 24,
-            "shelfRequires": 1500
+            "shelfRequires": 1500,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(75, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2157,7 +2307,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 57,
             "shelfCostType": 31,
-            "shelfRequires": 1900
+            "shelfRequires": 1900,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(76, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2184,7 +2336,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 45,
             "shelfCostType": 22,
-            "shelfRequires": 1300
+            "shelfRequires": 1300,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(77, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2211,7 +2365,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 59,
             "shelfCostType": 32,
-            "shelfRequires": 2000
+            "shelfRequires": 2000,
+            "read": false,
+            "shopRead": 68
         }),
         new ArmoryUpgradeBase(78, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2238,7 +2394,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 8,
             "shelfCostType": 1,
-            "shelfRequires": 45
+            "shelfRequires": 45,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(79, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2265,7 +2423,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 16,
             "shelfCostType": 4,
-            "shelfRequires": 140
+            "shelfRequires": 140,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(80, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2292,7 +2452,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 24,
             "shelfCostType": 11,
-            "shelfRequires": 320
+            "shelfRequires": 320,
+            "read": false,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(81, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2319,7 +2481,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 33,
             "shelfCostType": 15,
-            "shelfRequires": 590
+            "shelfRequires": 590,
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(82, <ArmoryUpgradeModel>{
             "bonusCurve": {
@@ -2346,7 +2510,9 @@ export const initArmoryUpgradeRepo = () => {
             "dollarCurve": undefined,
             "shelf": 65,
             "shelfCostType": 35,
-            "shelfRequires": 2400
+            "shelfRequires": 2400,
+            "read": true,
+            "shopRead": undefined
         })    
 ]
 }

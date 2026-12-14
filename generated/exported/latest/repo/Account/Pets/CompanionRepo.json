@@ -3736,5 +3736,26 @@
     "bundle": "",
     "chances": [],
     "displayName": "Guppy"
+  },
+  "OM1": {
+    "id": "OM1",
+    "desc": "2x all Ore Muncher EXP Gain",
+    "bonus": 100,
+    "spriteOffsetY": -40,
+    "largeSpriteOffsetY": 0,
+    "spriteOffsetX": -25,
+    "recycleCrystals": 1,
+    "tournamentPower": 210,
+    "upgradeCost": 3900,
+    "tournamentPowerPlus": 300,
+    "desc2": "3.5x all Ore Muncher EXP Gain",
+    "bonus2": 250,
+    "order": 179,
+    "pool": 3,
+    "group": "Exclusive Pets",
+    "band": null,
+    "bundle": "",
+    "chances": [],
+    "displayName": "Ore Muncher"
   }
 }

@@ -978,13 +978,15 @@ return 1
 ### MiningProwess
 
 ```python
-cache.DNSM.BoxRewards.MinProw / 100 * 0.1
+if str(save.CurrentMap) in "3 25 33 34 35 44 45".split(" ") then -0.17
+    else cache.DNSM.BoxRewards.MinProw / 100 * 0.1
     / (
         cache.DNSM.BoxRewards.MinProw / 100 + 10
     ) + cache.DNSM.ProwessALL
 ```
 
-**Reads:** `DNSM`  
+**Uses:** `split`  
+**Reads:** `CurrentMap`, `DNSM`  
 
 ### MonsterCash
 

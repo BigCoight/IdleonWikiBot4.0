@@ -77,6 +77,90 @@ export const initForgeOreRepo = () => {
             "bar": "PrehistriumBar",
             "oresPerBar": 20000,
             "secondsPerBar": 15000
+        }),
+        new ForgeOreBase(12, <ForgeOreModel>{
+            "item": "Ore1",
+            "bar": "Ore1Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 25000
+        }),
+        new ForgeOreBase(13, <ForgeOreModel>{
+            "item": "Ore2",
+            "bar": "Ore2Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 50000
+        }),
+        new ForgeOreBase(14, <ForgeOreModel>{
+            "item": "Ore3",
+            "bar": "Ore3Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 100000
+        }),
+        new ForgeOreBase(15, <ForgeOreModel>{
+            "item": "Ore4",
+            "bar": "Ore4Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 250000
+        }),
+        new ForgeOreBase(16, <ForgeOreModel>{
+            "item": "Ore5",
+            "bar": "Ore5Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 1000000
+        }),
+        new ForgeOreBase(17, <ForgeOreModel>{
+            "item": "Ore6",
+            "bar": "Ore6Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 2000000
+        }),
+        new ForgeOreBase(18, <ForgeOreModel>{
+            "item": "Ore7",
+            "bar": "Ore7Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 5000000
+        }),
+        new ForgeOreBase(19, <ForgeOreModel>{
+            "item": "Ore8",
+            "bar": "Ore8Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 10000000
+        }),
+        new ForgeOreBase(20, <ForgeOreModel>{
+            "item": "Ore9",
+            "bar": "Ore9Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 30000000
+        }),
+        new ForgeOreBase(21, <ForgeOreModel>{
+            "item": "Ore10",
+            "bar": "Ore10Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 125000000
+        }),
+        new ForgeOreBase(22, <ForgeOreModel>{
+            "item": "Ore11",
+            "bar": "Ore11Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 250000000
+        }),
+        new ForgeOreBase(23, <ForgeOreModel>{
+            "item": "Ore12",
+            "bar": "Ore12Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 800000000
+        }),
+        new ForgeOreBase(24, <ForgeOreModel>{
+            "item": "Ore13",
+            "bar": "Ore13Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 1200000000
+        }),
+        new ForgeOreBase(25, <ForgeOreModel>{
+            "item": "Ore14",
+            "bar": "Ore14Bar",
+            "oresPerBar": 2,
+            "secondsPerBar": 2000000000
         })    
 ]
 }

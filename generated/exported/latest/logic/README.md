@@ -1,6 +1,6 @@
 # Game logic
 
-Rewritten from the game bundle, version **1.25**.
+Rewritten from the game bundle, version **1.26**.
 
 The game keeps its rules in large functions. Most of those dispatch on a
 string, and each named rule inside one is a section here; the rest compute
@@ -11,7 +11,7 @@ guessed, and anything that could not be simplified is shown as it was.
 Numeric ids are resolved to names where `overrides/names/logic_ids.toml` knows
 how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 
-**306 of 1807 rules still carry engine residue**, flagged in place and listed in `_residue.json`.
+**310 of 1848 rules still carry engine residue**, flagged in place and listed in `_residue.json`.
 
 | Function | Rules |
 | --- | ---: |
@@ -38,16 +38,17 @@ how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 | [PetStuff](PetStuff.md) | 29 |
 | [Breeding](Breeding.md) | 29 |
 | [Ninja](Ninja.md) | 28 |
+| [Stuff2](Stuff2.md) | 28 |
 | [Summoning2](Summoning2.md) | 27 |
 | [GrowImgInstREAL](GrowImgInstREAL.md) | 25 |
 | [DungeonStat](DungeonStat.md) | 25 |
+| [RunCodeOfType](RunCodeOfType.md) | 23 |
 | [skillstats2](skillstats2.md) | 23 |
-| [ActionBlock](ActionBlock.md) | 22 |
+| [ActionBlock](ActionBlock.md) | 23 |
 | [DungeonCalc](DungeonCalc.md) | 21 |
-| [RunCodeOfType](RunCodeOfType.md) | 20 |
-| [Stuff2](Stuff2.md) | 19 |
+| [RunCodeOfTypeXforThingY](RunCodeOfTypeXforThingY.md) | 19 |
 | [Gallery](Gallery.md) | 19 |
-| [RunCodeOfTypeXforThingY](RunCodeOfTypeXforThingY.md) | 18 |
+| [DailyGifts](DailyGifts.md) | 17 |
 | [CookingR](CookingR.md) | 17 |
 | [WorshipStuff](WorshipStuff.md) | 16 |
 | [TrappingStuffs](TrappingStuffs.md) | 16 |
@@ -59,7 +60,7 @@ how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 | [killmonsterQuest](killmonsterQuest.md) | 14 |
 | [FishingToolkit](FishingToolkit.md) | 14 |
 | [Divinity](Divinity.md) | 14 |
-| [fontorealz](fontorealz.md) | 13 |
+| [fontorealz](fontorealz.md) | 14 |
 | [MaxCapacity](MaxCapacity.md) | 11 |
 | [Dreamstuff](Dreamstuff.md) | 11 |
 | [AFKgainrates](AFKgainrates.md) | 10 |
@@ -67,6 +68,7 @@ how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 | [AFKgains](AFKgains.md) | 10 |
 | [RandomEvent](RandomEvent.md) | 10 |
 | [WeeklyBoss](WeeklyBoss.md) | 10 |
+| [OreMunch](OreMunch.md) | 9 |
 | [DungAction](DungAction.md) | 9 |
 | [RNGitemdrop](RNGitemdrop.md) | 8 |
 | [HourlyKillRate](HourlyKillRate.md) | 7 |
@@ -206,4 +208,4 @@ how — so `Talent(1, 26)` reads `Talent(1, 26 = CMON OUT CRYSTALS)`.
 | [IsPointInPolygon](IsPointInPolygon.md) | 1 |
 | [RomanNumeralDisp](RomanNumeralDisp.md) | 1 |
 
-**1807 rules across 190 functions.**
+**1848 rules across 192 functions.**

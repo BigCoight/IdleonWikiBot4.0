@@ -1882,5 +1882,21 @@
  {
   "file": "Module_SuperTalents.lua",
   "title": "Module:SuperTalents"
+ },
+ {
+  "file": "Module_Cards.lua",
+  "title": "Module:Cards"
+ },
+ {
+  "file": "Module_DailyGifts.lua",
+  "title": "Module:DailyGifts"
+ },
+ {
+  "file": "Module_OreMunch.lua",
+  "title": "Module:OreMunch"
+ },
+ {
+  "file": "Module_ResourceFund.lua",
+  "title": "Module:ResourceFund"
  }
 ]

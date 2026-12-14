@@ -149,12 +149,14 @@ save.Rift[0] - 70
 
 ```python
 5000000
+    * pow(10, 3 * max(0, min(1, save.Rift[0] - 64)))
     * pow(
         1.11
         + 0.02 * min(1, save.Rift[0] / 10)
         + (0.08 * min(1, max(0, save.Rift[0] - 10) / 20)
           + 0.18 * min(1, max(0, save.Rift[0] - 20) / 23)), save.Rift[0]
     )
+    * pow(4.5, max(0, save.Rift[0] - 64))
 ```
 
 **Reads:** `Rift`  

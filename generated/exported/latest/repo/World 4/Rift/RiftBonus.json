@@ -15,7 +15,7 @@
     "opensAt": 11,
     "description": "Permanently_transforms_Star_Signs_into_Infinite_Star_Signs,_which_always_give_their_bonus_AND_don't_give_the_negatives._Infinite_Star_Signs_are_indicated_by_a_little_infinity_icon,_and_are_transformed_in_a_specific_order,_so_you_don't_get_to_choose._Get_more_from_Shiny_Pets_in_Breeding..."
   },
-  "Skill Mastery": {"index": 2, "x": 314, "y": 259, "name": "Skill Mastery", "opensAt": 16, "description": null},
+  "Skill Mastery": {"index": 2, "x": 377, "y": 259, "name": "Skill Mastery", "opensAt": 16, "description": null},
   "Eclipse Skulls": {
     "index": 3,
     "x": 476,
@@ -34,7 +34,7 @@
   },
   "Eldritch Artifact": {
     "index": 5,
-    "x": 192,
+    "x": 279,
     "y": 259,
     "name": "Eldritch Artifact",
     "opensAt": 31,
@@ -48,11 +48,18 @@
     "opensAt": 36,
     "description": "Each_Lv_13_'Gold_Crown_Vial'_you_have_now_gives_you_a_1.02x_boost_to_ALL_Vial_Bonuses!"
   },
-  "Construct Mastery": {"index": 7, "x": 68, "y": 259, "name": "Construct Mastery", "opensAt": 41, "description": null},
+  "Construct Mastery": {
+    "index": 7,
+    "x": 173,
+    "y": 259,
+    "name": "Construct Mastery",
+    "opensAt": 41,
+    "description": null
+  },
   "Ruby Cards": {
     "index": 8,
     "x": 5,
-    "y": 472,
+    "y": 452,
     "name": "Ruby Cards",
     "opensAt": 46,
     "description": "You_can_now_level_up_your_cards_to_Lv_6._Yea,_you'd_think_it_would_be_Lv_5_but_remember,_0_stars_is_actually_Lv_1._So_yea,_Ruby_Cards_are_5_star_cards,_which_means_they_are_technically_lv_6!"
@@ -81,12 +88,20 @@
     "opensAt": 61,
     "description": "The_Meal_Menu_in_W4_now_has_the_MASTERY_shelf!_Gain_Mastery_EXP_to_rank_up,_each_rank_gives_you_Pink_and_Yellow_PTS._Pink_are_spent_boosting_Cooking_in_various_ways,_Yellow_are_spent_boosting_Meals_directly._@_Your_Max_Ribbon_Rank_has_been_raised_by_+5"
   },
-  "Rift Guy": {
+  "Celestial Skulls": {
     "index": 12,
     "x": 560,
     "y": 574,
-    "name": "Rift Guy",
+    "name": "Celestial Skulls",
     "opensAt": 66,
+    "description": null
+  },
+  "Rift Guy": {
+    "index": 13,
+    "x": 55,
+    "y": 259,
+    "name": "Rift Guy",
+    "opensAt": 71,
     "description": "Hey,_it's_me,_the_Rift_Guy._I_know_I_know,_I'm_kind_of_a_big_deal..._anyway,_so_like,_there_isn't_anything_else_to_unlock_in_the_Rift_at_the_moment._But_it_won't_be_this_way_forever,_so_don't_forget_about_me._Not_like_you_would,_I_mean_who_could_forget_this_handsome_face."
   }
 }

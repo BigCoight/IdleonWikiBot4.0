@@ -104,6 +104,104 @@
     "displayName": "Prehistrium Ore",
     "decidedBy": "game"
   },
+  "item:Ore1": {
+    "key": "item:Ore1",
+    "namespace": "item",
+    "internalName": "Ore1",
+    "displayName": "Sparkie Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore2": {
+    "key": "item:Ore2",
+    "namespace": "item",
+    "internalName": "Ore2",
+    "displayName": "Flintil Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore3": {
+    "key": "item:Ore3",
+    "namespace": "item",
+    "internalName": "Ore3",
+    "displayName": "Lunarite Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore4": {
+    "key": "item:Ore4",
+    "namespace": "item",
+    "internalName": "Ore4",
+    "displayName": "Celestium Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore5": {
+    "key": "item:Ore5",
+    "namespace": "item",
+    "internalName": "Ore5",
+    "displayName": "Faberge Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore6": {
+    "key": "item:Ore6",
+    "namespace": "item",
+    "internalName": "Ore6",
+    "displayName": "Vampirium Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore7": {
+    "key": "item:Ore7",
+    "namespace": "item",
+    "internalName": "Ore7",
+    "displayName": "Glausse Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore8": {
+    "key": "item:Ore8",
+    "namespace": "item",
+    "internalName": "Ore8",
+    "displayName": "Evermere Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore9": {
+    "key": "item:Ore9",
+    "namespace": "item",
+    "internalName": "Ore9",
+    "displayName": "Molt Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore10": {
+    "key": "item:Ore10",
+    "namespace": "item",
+    "internalName": "Ore10",
+    "displayName": "Bauble Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore11": {
+    "key": "item:Ore11",
+    "namespace": "item",
+    "internalName": "Ore11",
+    "displayName": "Gemerald Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore12": {
+    "key": "item:Ore12",
+    "namespace": "item",
+    "internalName": "Ore12",
+    "displayName": "Topazium Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore13": {
+    "key": "item:Ore13",
+    "namespace": "item",
+    "internalName": "Ore13",
+    "displayName": "Quartz Ore",
+    "decidedBy": "game"
+  },
+  "item:Ore14": {
+    "key": "item:Ore14",
+    "namespace": "item",
+    "internalName": "Ore14",
+    "displayName": "Behemoure Ore",
+    "decidedBy": "game"
+  },
   "item:Motherlode": {
     "key": "item:Motherlode",
     "namespace": "item",
@@ -202,6 +300,13 @@
     "displayName": "Godshard Bar",
     "decidedBy": "game"
   },
+  "item:MarbleBar": {
+    "key": "item:MarbleBar",
+    "namespace": "item",
+    "internalName": "MarbleBar",
+    "displayName": "Marble Bar",
+    "decidedBy": "game"
+  },
   "item:PrehistriumBar": {
     "key": "item:PrehistriumBar",
     "namespace": "item",
@@ -209,11 +314,102 @@
     "displayName": "Prehistrium Bar",
     "decidedBy": "game"
   },
-  "item:MarbleBar": {
-    "key": "item:MarbleBar",
+  "item:Ore1Bar": {
+    "key": "item:Ore1Bar",
     "namespace": "item",
-    "internalName": "MarbleBar",
-    "displayName": "Marble Bar",
+    "internalName": "Ore1Bar",
+    "displayName": "Sparkie Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore2Bar": {
+    "key": "item:Ore2Bar",
+    "namespace": "item",
+    "internalName": "Ore2Bar",
+    "displayName": "Flintil Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore3Bar": {
+    "key": "item:Ore3Bar",
+    "namespace": "item",
+    "internalName": "Ore3Bar",
+    "displayName": "Lunarite Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore4Bar": {
+    "key": "item:Ore4Bar",
+    "namespace": "item",
+    "internalName": "Ore4Bar",
+    "displayName": "Celestium Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore5Bar": {
+    "key": "item:Ore5Bar",
+    "namespace": "item",
+    "internalName": "Ore5Bar",
+    "displayName": "Faberge Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore6Bar": {
+    "key": "item:Ore6Bar",
+    "namespace": "item",
+    "internalName": "Ore6Bar",
+    "displayName": "Vampirium Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore7Bar": {
+    "key": "item:Ore7Bar",
+    "namespace": "item",
+    "internalName": "Ore7Bar",
+    "displayName": "Glausse Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore8Bar": {
+    "key": "item:Ore8Bar",
+    "namespace": "item",
+    "internalName": "Ore8Bar",
+    "displayName": "Evermere Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore9Bar": {
+    "key": "item:Ore9Bar",
+    "namespace": "item",
+    "internalName": "Ore9Bar",
+    "displayName": "Molt Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore10Bar": {
+    "key": "item:Ore10Bar",
+    "namespace": "item",
+    "internalName": "Ore10Bar",
+    "displayName": "Bauble Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore11Bar": {
+    "key": "item:Ore11Bar",
+    "namespace": "item",
+    "internalName": "Ore11Bar",
+    "displayName": "Gemerald Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore12Bar": {
+    "key": "item:Ore12Bar",
+    "namespace": "item",
+    "internalName": "Ore12Bar",
+    "displayName": "Topazium Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore13Bar": {
+    "key": "item:Ore13Bar",
+    "namespace": "item",
+    "internalName": "Ore13Bar",
+    "displayName": "Quartz Bar",
+    "decidedBy": "game"
+  },
+  "item:Ore14Bar": {
+    "key": "item:Ore14Bar",
+    "namespace": "item",
+    "internalName": "Ore14Bar",
+    "displayName": "Behemoure Bar",
     "decidedBy": "game"
   },
   "item:OilBarrel1": {
@@ -1476,6 +1672,13 @@
     "displayName": "Talon of the Hawk",
     "decidedBy": "game"
   },
+  "item:EquipmentPunching13": {
+    "key": "item:EquipmentPunching13",
+    "namespace": "item",
+    "internalName": "EquipmentPunching13",
+    "displayName": "Brimstone Bruisers",
+    "decidedBy": "game"
+  },
   "item:TestObj1": {
     "key": "item:TestObj1",
     "namespace": "item",
@@ -1565,6 +1768,13 @@
     "namespace": "item",
     "internalName": "EquipmentSword10",
     "displayName": "Sabertoothed Gorehacker",
+    "decidedBy": "game"
+  },
+  "item:EquipmentSword11": {
+    "key": "item:EquipmentSword11",
+    "namespace": "item",
+    "internalName": "EquipmentSword11",
+    "displayName": "Brimstone Warraxe",
     "decidedBy": "game"
   },
   "item:TestObj4": {
@@ -1714,6 +1924,13 @@
     "displayName": "Raptor Shardslinger",
     "decidedBy": "game"
   },
+  "item:EquipmentBows16": {
+    "key": "item:EquipmentBows16",
+    "namespace": "item",
+    "internalName": "EquipmentBows16",
+    "displayName": "Brimstone Launcher",
+    "decidedBy": "game"
+  },
   "item:EquipmentWands1": {
     "key": "item:EquipmentWands1",
     "namespace": "item",
@@ -1803,6 +2020,13 @@
     "namespace": "item",
     "internalName": "EquipmentWands14",
     "displayName": "Beastly Orblauncher",
+    "decidedBy": "game"
+  },
+  "item:EquipmentWands15": {
+    "key": "item:EquipmentWands15",
+    "namespace": "item",
+    "internalName": "EquipmentWands15",
+    "displayName": "Brimstone Aegistaff",
     "decidedBy": "game"
   },
   "item:EquipmentWands4": {
@@ -2099,6 +2323,13 @@
     "displayName": "Prehistoric Parka",
     "decidedBy": "game"
   },
+  "item:EquipmentShirts42": {
+    "key": "item:EquipmentShirts42",
+    "namespace": "item",
+    "internalName": "EquipmentShirts42",
+    "displayName": "Brimstone Armament",
+    "decidedBy": "game"
+  },
   "item:EquipmentPants1": {
     "key": "item:EquipmentPants1",
     "namespace": "item",
@@ -2314,6 +2545,13 @@
     "namespace": "item",
     "internalName": "EquipmentPants32",
     "displayName": "Prehistoric Pantaloons",
+    "decidedBy": "game"
+  },
+  "item:EquipmentPants33": {
+    "key": "item:EquipmentPants33",
+    "namespace": "item",
+    "internalName": "EquipmentPants33",
+    "displayName": "Brimstone Stronguards",
     "decidedBy": "game"
   },
   "item:EquipmentShoes1": {
@@ -2601,6 +2839,13 @@
     "namespace": "item",
     "internalName": "EquipmentShoes41",
     "displayName": "Prehistoric Bracers",
+    "decidedBy": "game"
+  },
+  "item:EquipmentShoes42": {
+    "key": "item:EquipmentShoes42",
+    "namespace": "item",
+    "internalName": "EquipmentShoes42",
+    "displayName": "Brimstone Battleboots",
     "decidedBy": "game"
   },
   "item:EquipmentPendant1": {
@@ -3399,6 +3644,13 @@
     "namespace": "item",
     "internalName": "EquipmentCape23",
     "displayName": "Lovely Balloon",
+    "decidedBy": "game"
+  },
+  "item:EquipmentCape24": {
+    "key": "item:EquipmentCape24",
+    "namespace": "item",
+    "internalName": "EquipmentCape24",
+    "displayName": "Haven Pickaxe",
     "decidedBy": "game"
   },
   "item:StampA1": {
@@ -5673,29 +5925,29 @@
     "key": "item:W7item0",
     "namespace": "item",
     "internalName": "W7item0",
-    "displayName": "Strung Jewels",
-    "decidedBy": "game"
+    "displayName": "Rockenstone",
+    "decidedBy": "haul"
   },
   "item:W7item1": {
     "key": "item:W7item1",
     "namespace": "item",
     "internalName": "W7item1",
-    "displayName": "Strung Jewels",
-    "decidedBy": "game"
+    "displayName": "Sheetmetal",
+    "decidedBy": "haul"
   },
   "item:W7item2": {
     "key": "item:W7item2",
     "namespace": "item",
     "internalName": "W7item2",
-    "displayName": "Strung Jewels",
-    "decidedBy": "game"
+    "displayName": "Popcorn",
+    "decidedBy": "haul"
   },
   "item:W7item3": {
     "key": "item:W7item3",
     "namespace": "item",
     "internalName": "W7item3",
-    "displayName": "Strung Jewels",
-    "decidedBy": "game"
+    "displayName": "Pillario",
+    "decidedBy": "haul"
   },
   "item:Ladle": {
     "key": "item:Ladle",
@@ -9568,6 +9820,13 @@
     "displayName": "Prehistoric Pickaxe",
     "decidedBy": "game"
   },
+  "item:EquipmentTools17": {
+    "key": "item:EquipmentTools17",
+    "namespace": "item",
+    "internalName": "EquipmentTools17",
+    "displayName": "Brimstone Pickaxe",
+    "decidedBy": "game"
+  },
   "item:EquipmentTools10": {
     "key": "item:EquipmentTools10",
     "namespace": "item",
@@ -9687,6 +9946,13 @@
     "displayName": "Prehistoric Choppah",
     "decidedBy": "game"
   },
+  "item:EquipmentToolsHatchet14": {
+    "key": "item:EquipmentToolsHatchet14",
+    "namespace": "item",
+    "internalName": "EquipmentToolsHatchet14",
+    "displayName": "Brimstone Choppah",
+    "decidedBy": "game"
+  },
   "item:FishingRod1": {
     "key": "item:FishingRod1",
     "namespace": "item",
@@ -9776,6 +10042,13 @@
     "namespace": "item",
     "internalName": "FishingRod13",
     "displayName": "Prehistoric Rod",
+    "decidedBy": "game"
+  },
+  "item:FishingRod14": {
+    "key": "item:FishingRod14",
+    "namespace": "item",
+    "internalName": "FishingRod14",
+    "displayName": "Brimstone Rod",
     "decidedBy": "game"
   },
   "item:CatchingNet1": {
@@ -9869,6 +10142,13 @@
     "displayName": "Prehistoric Netting",
     "decidedBy": "game"
   },
+  "item:CatchingNet14": {
+    "key": "item:CatchingNet14",
+    "namespace": "item",
+    "internalName": "CatchingNet14",
+    "displayName": "Brimstone Netting",
+    "decidedBy": "game"
+  },
   "item:TrapBoxSet1": {
     "key": "item:TrapBoxSet1",
     "namespace": "item",
@@ -9944,6 +10224,13 @@
     "namespace": "item",
     "internalName": "TrapBoxSet11",
     "displayName": "Prehistoric Traps",
+    "decidedBy": "game"
+  },
+  "item:TrapBoxSet12": {
+    "key": "item:TrapBoxSet12",
+    "namespace": "item",
+    "internalName": "TrapBoxSet12",
+    "displayName": "Brimstone Traps",
     "decidedBy": "game"
   },
   "item:WorshipSkull1": {
@@ -10028,6 +10315,13 @@
     "namespace": "item",
     "internalName": "WorshipSkull12",
     "displayName": "Prehistoric Skull",
+    "decidedBy": "game"
+  },
+  "item:WorshipSkull13": {
+    "key": "item:WorshipSkull13",
+    "namespace": "item",
+    "internalName": "WorshipSkull13",
+    "displayName": "Brimstone Skull",
     "decidedBy": "game"
   },
   "item:DNAgun0": {
@@ -11661,6 +11955,13 @@
     "displayName": "Anvil Tab 7",
     "decidedBy": "game"
   },
+  "item:EquipmentSmithingTabs8": {
+    "key": "item:EquipmentSmithingTabs8",
+    "namespace": "item",
+    "internalName": "EquipmentSmithingTabs8",
+    "displayName": "Anvil Tab 8",
+    "decidedBy": "game"
+  },
   "item:EquipmentStatues1": {
     "key": "item:EquipmentStatues1",
     "namespace": "item",
@@ -12149,6 +12450,13 @@
     "namespace": "item",
     "internalName": "ArcBallOmega",
     "displayName": "Omega Arcade Ball",
+    "decidedBy": "game"
+  },
+  "item:Quest121": {
+    "key": "item:Quest121",
+    "namespace": "item",
+    "internalName": "Quest121",
+    "displayName": "Crystal Skull",
     "decidedBy": "game"
   },
   "item:Tach0": {
@@ -14419,6 +14727,13 @@
     "displayName": "Spooky Scary Nametag",
     "decidedBy": "game"
   },
+  "item:EquipmentNametag45": {
+    "key": "item:EquipmentNametag45",
+    "namespace": "item",
+    "internalName": "EquipmentNametag45",
+    "displayName": "Evermine Nametag",
+    "decidedBy": "game"
+  },
   "item:EquipmentNametagReplica0": {
     "key": "item:EquipmentNametagReplica0",
     "namespace": "item",
@@ -14732,6 +15047,13 @@
     "namespace": "item",
     "internalName": "EquipmentNametagReplica44",
     "displayName": "Spooky Scary Nametag",
+    "decidedBy": "game"
+  },
+  "item:EquipmentNametagReplica45": {
+    "key": "item:EquipmentNametagReplica45",
+    "namespace": "item",
+    "internalName": "EquipmentNametagReplica45",
+    "displayName": "Evermine Nametag",
     "decidedBy": "game"
   },
   "item:EquipmentHats31": {
@@ -15243,6 +15565,13 @@
     "namespace": "item",
     "internalName": "EquipmentHats147",
     "displayName": "Warlock Hat",
+    "decidedBy": "game"
+  },
+  "item:EquipmentHats152": {
+    "key": "item:EquipmentHats152",
+    "namespace": "item",
+    "internalName": "EquipmentHats152",
+    "displayName": "Diggy Diggy Hat",
     "decidedBy": "game"
   },
   "item:EquipmentHats136": {
@@ -17233,6 +17562,13 @@
     "displayName": "Catherine",
     "decidedBy": "game"
   },
+  "monster:OM1": {
+    "key": "monster:OM1",
+    "namespace": "monster",
+    "internalName": "OM1",
+    "displayName": "Ore Muncher",
+    "decidedBy": "game"
+  },
   "monster:fm_frog": {
     "key": "monster:fm_frog",
     "namespace": "monster",
@@ -17420,6 +17756,104 @@
     "namespace": "monster",
     "internalName": "Prehistrium",
     "displayName": "Prehistrium",
+    "decidedBy": "game"
+  },
+  "monster:Ore1": {
+    "key": "monster:Ore1",
+    "namespace": "monster",
+    "internalName": "Ore1",
+    "displayName": "Sparkie",
+    "decidedBy": "game"
+  },
+  "monster:Ore2": {
+    "key": "monster:Ore2",
+    "namespace": "monster",
+    "internalName": "Ore2",
+    "displayName": "Flintil",
+    "decidedBy": "game"
+  },
+  "monster:Ore3": {
+    "key": "monster:Ore3",
+    "namespace": "monster",
+    "internalName": "Ore3",
+    "displayName": "Lunarite",
+    "decidedBy": "game"
+  },
+  "monster:Ore4": {
+    "key": "monster:Ore4",
+    "namespace": "monster",
+    "internalName": "Ore4",
+    "displayName": "Celestium",
+    "decidedBy": "game"
+  },
+  "monster:Ore5": {
+    "key": "monster:Ore5",
+    "namespace": "monster",
+    "internalName": "Ore5",
+    "displayName": "Faberge",
+    "decidedBy": "game"
+  },
+  "monster:Ore6": {
+    "key": "monster:Ore6",
+    "namespace": "monster",
+    "internalName": "Ore6",
+    "displayName": "Vampirium",
+    "decidedBy": "game"
+  },
+  "monster:Ore7": {
+    "key": "monster:Ore7",
+    "namespace": "monster",
+    "internalName": "Ore7",
+    "displayName": "Glausse",
+    "decidedBy": "game"
+  },
+  "monster:Ore8": {
+    "key": "monster:Ore8",
+    "namespace": "monster",
+    "internalName": "Ore8",
+    "displayName": "Evermere",
+    "decidedBy": "game"
+  },
+  "monster:Ore9": {
+    "key": "monster:Ore9",
+    "namespace": "monster",
+    "internalName": "Ore9",
+    "displayName": "Molt",
+    "decidedBy": "game"
+  },
+  "monster:Ore10": {
+    "key": "monster:Ore10",
+    "namespace": "monster",
+    "internalName": "Ore10",
+    "displayName": "Bauble",
+    "decidedBy": "game"
+  },
+  "monster:Ore11": {
+    "key": "monster:Ore11",
+    "namespace": "monster",
+    "internalName": "Ore11",
+    "displayName": "Gemerald",
+    "decidedBy": "game"
+  },
+  "monster:Ore12": {
+    "key": "monster:Ore12",
+    "namespace": "monster",
+    "internalName": "Ore12",
+    "displayName": "Topazium",
+    "decidedBy": "game"
+  },
+  "monster:Ore13": {
+    "key": "monster:Ore13",
+    "namespace": "monster",
+    "internalName": "Ore13",
+    "displayName": "Quartz",
+    "decidedBy": "game"
+  },
+  "monster:Ore14": {
+    "key": "monster:Ore14",
+    "namespace": "monster",
+    "internalName": "Ore14",
+    "displayName": "Behemoure",
     "decidedBy": "game"
   },
   "monster:Marble": {
@@ -21914,6 +22348,202 @@
     "namespace": "item",
     "internalName": "CardsJ99",
     "displayName": "Crystal Cuttlefish Card",
+    "decidedBy": "card"
+  },
+  "card:K1": {
+    "key": "card:K1",
+    "namespace": "card",
+    "internalName": "K1",
+    "displayName": "Sparkie Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK1": {
+    "key": "item:CardsK1",
+    "namespace": "item",
+    "internalName": "CardsK1",
+    "displayName": "Sparkie Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K2": {
+    "key": "card:K2",
+    "namespace": "card",
+    "internalName": "K2",
+    "displayName": "Flintil Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK2": {
+    "key": "item:CardsK2",
+    "namespace": "item",
+    "internalName": "CardsK2",
+    "displayName": "Flintil Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K3": {
+    "key": "card:K3",
+    "namespace": "card",
+    "internalName": "K3",
+    "displayName": "Lunarite Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK3": {
+    "key": "item:CardsK3",
+    "namespace": "item",
+    "internalName": "CardsK3",
+    "displayName": "Lunarite Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K4": {
+    "key": "card:K4",
+    "namespace": "card",
+    "internalName": "K4",
+    "displayName": "Celestium Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK4": {
+    "key": "item:CardsK4",
+    "namespace": "item",
+    "internalName": "CardsK4",
+    "displayName": "Celestium Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K5": {
+    "key": "card:K5",
+    "namespace": "card",
+    "internalName": "K5",
+    "displayName": "Faberge Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK5": {
+    "key": "item:CardsK5",
+    "namespace": "item",
+    "internalName": "CardsK5",
+    "displayName": "Faberge Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K6": {
+    "key": "card:K6",
+    "namespace": "card",
+    "internalName": "K6",
+    "displayName": "Vampirium Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK6": {
+    "key": "item:CardsK6",
+    "namespace": "item",
+    "internalName": "CardsK6",
+    "displayName": "Vampirium Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K7": {
+    "key": "card:K7",
+    "namespace": "card",
+    "internalName": "K7",
+    "displayName": "Glausse Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK7": {
+    "key": "item:CardsK7",
+    "namespace": "item",
+    "internalName": "CardsK7",
+    "displayName": "Glausse Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K8": {
+    "key": "card:K8",
+    "namespace": "card",
+    "internalName": "K8",
+    "displayName": "Evermere Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK8": {
+    "key": "item:CardsK8",
+    "namespace": "item",
+    "internalName": "CardsK8",
+    "displayName": "Evermere Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K9": {
+    "key": "card:K9",
+    "namespace": "card",
+    "internalName": "K9",
+    "displayName": "Molt Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK9": {
+    "key": "item:CardsK9",
+    "namespace": "item",
+    "internalName": "CardsK9",
+    "displayName": "Molt Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K10": {
+    "key": "card:K10",
+    "namespace": "card",
+    "internalName": "K10",
+    "displayName": "Bauble Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK10": {
+    "key": "item:CardsK10",
+    "namespace": "item",
+    "internalName": "CardsK10",
+    "displayName": "Bauble Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K11": {
+    "key": "card:K11",
+    "namespace": "card",
+    "internalName": "K11",
+    "displayName": "Gemerald Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK11": {
+    "key": "item:CardsK11",
+    "namespace": "item",
+    "internalName": "CardsK11",
+    "displayName": "Gemerald Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K12": {
+    "key": "card:K12",
+    "namespace": "card",
+    "internalName": "K12",
+    "displayName": "Topazium Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK12": {
+    "key": "item:CardsK12",
+    "namespace": "item",
+    "internalName": "CardsK12",
+    "displayName": "Topazium Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K13": {
+    "key": "card:K13",
+    "namespace": "card",
+    "internalName": "K13",
+    "displayName": "Quartz Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK13": {
+    "key": "item:CardsK13",
+    "namespace": "item",
+    "internalName": "CardsK13",
+    "displayName": "Quartz Ore Card",
+    "decidedBy": "card"
+  },
+  "card:K14": {
+    "key": "card:K14",
+    "namespace": "card",
+    "internalName": "K14",
+    "displayName": "Behemoure Ore Card",
+    "decidedBy": "card"
+  },
+  "item:CardsK14": {
+    "key": "item:CardsK14",
+    "namespace": "item",
+    "internalName": "CardsK14",
+    "displayName": "Behemoure Ore Card",
     "decidedBy": "card"
   },
   "card:X0": {

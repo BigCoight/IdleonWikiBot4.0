@@ -1,0 +1,74 @@
+{
+  "29:boss:wolfA": {
+    "map": 29,
+    "area": "End Of The Road",
+    "world": "Blunder Hills",
+    "kind": "boss",
+    "name": "Amarok",
+    "id": "wolfA",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  "66:boss:Boss2A": {
+    "map": 66,
+    "area": "Efaunt's Tomb",
+    "world": "Yum-Yum Desert",
+    "kind": "boss",
+    "name": "Efaunt",
+    "id": "Boss2A",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  "114:boss:Boss3A": {
+    "map": 114,
+    "area": "Chizoar's Cavern",
+    "world": "Frostbite Tundra",
+    "kind": "boss",
+    "name": "Chizoar",
+    "id": "Boss3A",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  "165:boss:Boss4A": {
+    "map": 165,
+    "area": "Enclave a la Troll",
+    "world": "Hyperion Nebula",
+    "kind": "boss",
+    "name": "Massive Troll",
+    "id": "Boss4A",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  "214:boss:Boss5A": {
+    "map": 214,
+    "area": "KattleKruk's Volcano",
+    "world": "Smolderin' Plateau",
+    "kind": "boss",
+    "name": "Kattlekruk",
+    "id": "Boss5A",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  "266:boss:Boss6A": {
+    "map": 266,
+    "area": "Emperor's Castle",
+    "world": "Spirited Valley",
+    "kind": "boss",
+    "name": "Emperor",
+    "id": "Boss6A",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  }
+}

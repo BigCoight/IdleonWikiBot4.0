@@ -183,6 +183,146 @@ export const initSpecificItemRepo = () => {
             "craftCategory": undefined,
             "description": "Smelt down 20000 Ores into 1 Bar at the Forge. Smelting will take 15000 Seconds per Bar using Forge Slot 1. "
         }),
+        new BaseItemBase("Ore1", <OreItemModel>{
+            "internalName": "Ore1",
+            "displayName": "Sparkie Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 25000 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore2", <OreItemModel>{
+            "internalName": "Ore2",
+            "displayName": "Flintil Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 50000 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore3", <OreItemModel>{
+            "internalName": "Ore3",
+            "displayName": "Lunarite Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 100000 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore4", <OreItemModel>{
+            "internalName": "Ore4",
+            "displayName": "Celestium Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 250000 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore5", <OreItemModel>{
+            "internalName": "Ore5",
+            "displayName": "Faberge Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 1e+06 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore6", <OreItemModel>{
+            "internalName": "Ore6",
+            "displayName": "Vampirium Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 2e+06 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore7", <OreItemModel>{
+            "internalName": "Ore7",
+            "displayName": "Glausse Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 5e+06 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore8", <OreItemModel>{
+            "internalName": "Ore8",
+            "displayName": "Evermere Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 1e+07 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore9", <OreItemModel>{
+            "internalName": "Ore9",
+            "displayName": "Molt Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 3e+07 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore10", <OreItemModel>{
+            "internalName": "Ore10",
+            "displayName": "Bauble Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 1.25e+08 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore11", <OreItemModel>{
+            "internalName": "Ore11",
+            "displayName": "Gemerald Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 2.5e+08 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore12", <OreItemModel>{
+            "internalName": "Ore12",
+            "displayName": "Topazium Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 8e+08 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore13", <OreItemModel>{
+            "internalName": "Ore13",
+            "displayName": "Quartz Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 1.2e+09 Seconds per Bar using Forge Slot 1. "
+        }),
+        new BaseItemBase("Ore14", <OreItemModel>{
+            "internalName": "Ore14",
+            "displayName": "Behemoure Ore",
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "craftCategory": undefined,
+            "description": "Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 2e+09 Seconds per Bar using Forge Slot 1. "
+        }),
         new BaseItemBase("Motherlode", <DescItemModel>{
             "internalName": "Motherlode",
             "displayName": "Motherlode Ore",
@@ -313,6 +453,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Item",
             "craftCategory": undefined
         }),
+        new BaseItemBase("MarbleBar", <BaseItemModel>{
+            "internalName": "MarbleBar",
+            "displayName": "Marble Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
         new BaseItemBase("PrehistriumBar", <BaseItemModel>{
             "internalName": "PrehistriumBar",
             "displayName": "Prehistrium Bar",
@@ -322,9 +471,126 @@ export const initSpecificItemRepo = () => {
             "kind": "Item",
             "craftCategory": undefined
         }),
-        new BaseItemBase("MarbleBar", <BaseItemModel>{
-            "internalName": "MarbleBar",
-            "displayName": "Marble Bar",
+        new BaseItemBase("Ore1Bar", <BaseItemModel>{
+            "internalName": "Ore1Bar",
+            "displayName": "Sparkie Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore2Bar", <BaseItemModel>{
+            "internalName": "Ore2Bar",
+            "displayName": "Flintil Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore3Bar", <BaseItemModel>{
+            "internalName": "Ore3Bar",
+            "displayName": "Lunarite Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore4Bar", <BaseItemModel>{
+            "internalName": "Ore4Bar",
+            "displayName": "Celestium Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore5Bar", <BaseItemModel>{
+            "internalName": "Ore5Bar",
+            "displayName": "Faberge Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore6Bar", <BaseItemModel>{
+            "internalName": "Ore6Bar",
+            "displayName": "Vampirium Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore7Bar", <BaseItemModel>{
+            "internalName": "Ore7Bar",
+            "displayName": "Glausse Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore8Bar", <BaseItemModel>{
+            "internalName": "Ore8Bar",
+            "displayName": "Evermere Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore9Bar", <BaseItemModel>{
+            "internalName": "Ore9Bar",
+            "displayName": "Molt Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore10Bar", <BaseItemModel>{
+            "internalName": "Ore10Bar",
+            "displayName": "Bauble Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore11Bar", <BaseItemModel>{
+            "internalName": "Ore11Bar",
+            "displayName": "Gemerald Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore12Bar", <BaseItemModel>{
+            "internalName": "Ore12Bar",
+            "displayName": "Topazium Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore13Bar", <BaseItemModel>{
+            "internalName": "Ore13Bar",
+            "displayName": "Quartz Bar",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "Type": "Bar",
+            "kind": "Item",
+            "craftCategory": undefined
+        }),
+        new BaseItemBase("Ore14Bar", <BaseItemModel>{
+            "internalName": "Ore14Bar",
+            "displayName": "Behemoure Bar",
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bBar,
             "Type": "Bar",
@@ -1284,6 +1550,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -1307,6 +1574,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -1330,6 +1598,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "25% Money",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -1353,6 +1622,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "15% XP From Monsters",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -1376,6 +1646,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1399,6 +1670,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1422,6 +1694,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1445,6 +1718,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1468,6 +1742,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1491,6 +1766,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1514,6 +1790,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% Masterclass Drops",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1537,6 +1814,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -1560,6 +1838,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -1583,6 +1862,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -1606,6 +1886,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -1629,6 +1910,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1652,6 +1934,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10000,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1675,6 +1958,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "5% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "Choppin",
             "skillPower": 5
@@ -1698,6 +1982,7 @@ export const initSpecificItemRepo = () => {
             "defence": 7,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1721,6 +2006,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -1744,6 +2030,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "3% Defence",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -1767,6 +2054,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -1790,6 +2078,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "5% Defence",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -1813,6 +2102,7 @@ export const initSpecificItemRepo = () => {
             "defence": 34,
             "misc1": "6% Defence",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -1836,6 +2126,7 @@ export const initSpecificItemRepo = () => {
             "defence": 38,
             "misc1": "5% Drop Rate",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -1859,6 +2150,7 @@ export const initSpecificItemRepo = () => {
             "defence": 46,
             "misc1": "8% Defence",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -1882,6 +2174,7 @@ export const initSpecificItemRepo = () => {
             "defence": 60,
             "misc1": "15% Total Damage",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 7,
             "skill": "",
             "skillPower": 0
@@ -1905,6 +2198,7 @@ export const initSpecificItemRepo = () => {
             "defence": 72,
             "misc1": "12% Defence",
             "misc2": "",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -1928,6 +2222,7 @@ export const initSpecificItemRepo = () => {
             "defence": 90,
             "misc1": "16% Defence",
             "misc2": "",
+            "misc1Value": 16,
             "upgradeSlotsLeft": 8,
             "skill": "",
             "skillPower": 0
@@ -1951,6 +2246,7 @@ export const initSpecificItemRepo = () => {
             "defence": 100,
             "misc1": "4% All Stats",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 9,
             "skill": "",
             "skillPower": 0
@@ -1974,6 +2270,7 @@ export const initSpecificItemRepo = () => {
             "defence": 125,
             "misc1": "6% All Stats",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 9,
             "skill": "",
             "skillPower": 0
@@ -1997,6 +2294,7 @@ export const initSpecificItemRepo = () => {
             "defence": 160,
             "misc1": "30% Total Damage",
             "misc2": "10% Drop Rate",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 10,
             "skill": "",
             "skillPower": 0
@@ -2020,6 +2318,7 @@ export const initSpecificItemRepo = () => {
             "defence": 175,
             "misc1": "12% All Stats",
             "misc2": "35% Money",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 10,
             "skill": "",
             "skillPower": 0
@@ -2043,6 +2342,7 @@ export const initSpecificItemRepo = () => {
             "defence": 210,
             "misc1": "15% Drop Rate",
             "misc2": "22% Multikill Per Tier",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 11,
             "skill": "",
             "skillPower": 0
@@ -2066,6 +2366,7 @@ export const initSpecificItemRepo = () => {
             "defence": 270,
             "misc1": "25% Drop Rate",
             "misc2": "30% Multikill Per Tier",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 12,
             "skill": "",
             "skillPower": 0
@@ -2081,14 +2382,15 @@ export const initSpecificItemRepo = () => {
             "levelReqToCraft": 5,
             "levelReqToEquip": 650,
             "itemClass": ClassTypeEnum.All,
-            "weaponPower": 32,
-            "strength": 140,
-            "agility": 140,
-            "wisdom": 140,
-            "luck": 140,
-            "defence": 450,
-            "misc1": "25% All Afk Gain",
-            "misc2": "30% Class Exp Multi",
+            "weaponPower": 50,
+            "strength": 210,
+            "agility": 210,
+            "wisdom": 210,
+            "luck": 210,
+            "defence": 600,
+            "misc1": "70% Drop Rate",
+            "misc2": "50% Class Exp Multi",
+            "misc1Value": 70,
             "upgradeSlotsLeft": 12,
             "skill": "",
             "skillPower": 0
@@ -2112,6 +2414,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -2135,6 +2438,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -2158,6 +2462,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -2181,6 +2486,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -2204,6 +2510,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -2227,6 +2534,7 @@ export const initSpecificItemRepo = () => {
             "defence": 100,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -2250,6 +2558,7 @@ export const initSpecificItemRepo = () => {
             "defence": 7,
             "misc1": "15% Gold Food Effect",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -2273,6 +2582,7 @@ export const initSpecificItemRepo = () => {
             "defence": 12,
             "misc1": "5% Fishin Efficincy",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -2296,6 +2606,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "10% Mana Regen",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2319,6 +2630,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "25 Base Damage",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -2342,6 +2654,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "7% XP From Monsters",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -2365,6 +2678,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2388,6 +2702,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "10% XP From Monsters",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2411,6 +2726,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2434,6 +2750,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2457,6 +2774,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% XP From Monsters",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -2480,6 +2798,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "4% XP From Monsters",
             "misc2": "3% Drop Rate",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2503,6 +2822,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% XP From Monsters",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2526,6 +2846,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2549,6 +2870,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Multikill",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -2572,6 +2894,7 @@ export const initSpecificItemRepo = () => {
             "defence": 60,
             "misc1": "20% Money",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 7,
             "skill": "",
             "skillPower": 0
@@ -2595,6 +2918,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "15% Skill Exp",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -2618,6 +2942,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% Family",
             "misc2": "",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 8,
             "skill": "",
             "skillPower": 0
@@ -2641,6 +2966,7 @@ export const initSpecificItemRepo = () => {
             "defence": 6,
             "misc1": "100% Orange",
             "misc2": "",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2664,6 +2990,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -2687,6 +3014,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "6% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -2710,6 +3038,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -2733,6 +3062,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -2756,6 +3086,7 @@ export const initSpecificItemRepo = () => {
             "defence": 11,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -2779,6 +3110,7 @@ export const initSpecificItemRepo = () => {
             "defence": 21,
             "misc1": "10% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2802,6 +3134,7 @@ export const initSpecificItemRepo = () => {
             "defence": 55,
             "misc1": "12% Defence",
             "misc2": "10% Str",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2825,6 +3158,7 @@ export const initSpecificItemRepo = () => {
             "defence": 9,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -2848,6 +3182,7 @@ export const initSpecificItemRepo = () => {
             "defence": 18,
             "misc1": "10% Catch Efficincy",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2871,6 +3206,7 @@ export const initSpecificItemRepo = () => {
             "defence": 47,
             "misc1": "8% Movement Speed",
             "misc2": "10% Agi",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2894,6 +3230,7 @@ export const initSpecificItemRepo = () => {
             "defence": 7,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -2917,6 +3254,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "10% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -2940,6 +3278,7 @@ export const initSpecificItemRepo = () => {
             "defence": 40,
             "misc1": "30% Crit Damage",
             "misc2": "10% Wis",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -2963,6 +3302,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 55
@@ -2986,6 +3326,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 5,
             "reach": 60
@@ -3009,6 +3350,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "speed": 7,
             "reach": 65
@@ -3032,6 +3374,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "speed": 8,
             "reach": 65
@@ -3055,6 +3398,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Crit Chance",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "speed": 9,
             "reach": 85
@@ -3078,6 +3422,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Total Damage",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 4,
             "speed": 9,
             "reach": 85
@@ -3101,6 +3446,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Mob Respawn",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 4,
             "speed": 9,
             "reach": 96
@@ -3124,6 +3470,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Total Damage",
             "misc2": "10% Mob Respawn",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "speed": 9,
             "reach": 96
@@ -3147,6 +3494,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Total Damage",
             "misc2": "15% Mob Respawn",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 6,
             "speed": 10,
             "reach": 96
@@ -3170,6 +3518,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Total Damage",
             "misc2": "60% Money",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 6,
             "speed": 10,
             "reach": 96
@@ -3193,6 +3542,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "120% Total Damage",
             "misc2": "40% Drop Rate",
+            "misc1Value": 120,
             "upgradeSlotsLeft": 7,
             "speed": 10,
             "reach": 96
@@ -3216,6 +3566,31 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Damage Bonus",
             "misc2": "30% Class Exp Multi",
+            "misc1Value": 50,
+            "upgradeSlotsLeft": 7,
+            "speed": 10,
+            "reach": 96
+        }),
+        new BaseItemBase("EquipmentPunching13", <WeaponItemModel>{
+            "internalName": "EquipmentPunching13",
+            "displayName": "Brimstone Bruisers",
+            "sellPrice": 7800,
+            "typeGen": TypeGenEnum.aWeapon,
+            "Type": "Fisticuff",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 10,
+            "levelReqToEquip": 1000,
+            "itemClass": ClassTypeEnum.Beginner,
+            "weaponPower": 135,
+            "strength": 0,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 125,
+            "defence": 0,
+            "misc1": "75% Damage Bonus",
+            "misc2": "50% Class Exp Multi",
+            "misc1Value": 75,
             "upgradeSlotsLeft": 7,
             "speed": 10,
             "reach": 96
@@ -3239,6 +3614,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "speed": 5,
             "reach": 70
@@ -3262,6 +3638,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 5,
             "reach": 62
@@ -3285,6 +3662,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "speed": 5,
             "reach": 95
@@ -3308,6 +3686,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "speed": 5,
             "reach": 80
@@ -3331,6 +3710,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Crit Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "speed": 5,
             "reach": 76
@@ -3354,6 +3734,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Crit Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "speed": 6,
             "reach": 88
@@ -3377,6 +3758,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% Total Damage",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 5,
             "speed": 6,
             "reach": 92
@@ -3400,6 +3782,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Mob Respawn",
             "misc2": "6% Total Damage",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 5,
             "speed": 7,
             "reach": 92
@@ -3423,6 +3806,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Total Damage",
             "misc2": "10% Mob Respawn",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 5,
             "speed": 7,
             "reach": 92
@@ -3446,6 +3830,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Total Damage",
             "misc2": "12% Mob Respawn",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 6,
             "speed": 8,
             "reach": 116
@@ -3469,6 +3854,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Total Damage",
             "misc2": "30% Money",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 6,
             "speed": 8,
             "reach": 116
@@ -3492,6 +3878,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "60% Total Damage",
             "misc2": "20% Drop Rate",
+            "misc1Value": 60,
             "upgradeSlotsLeft": 7,
             "speed": 9,
             "reach": 132
@@ -3515,9 +3902,34 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Damage Bonus",
             "misc2": "25% Class Exp Multi",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 7,
             "speed": 9,
             "reach": 106
+        }),
+        new BaseItemBase("EquipmentSword11", <WeaponItemModel>{
+            "internalName": "EquipmentSword11",
+            "displayName": "Brimstone Warraxe",
+            "sellPrice": 26000,
+            "typeGen": TypeGenEnum.aWeapon,
+            "Type": "Spear",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 50,
+            "levelReqToEquip": 1000,
+            "itemClass": ClassTypeEnum.Warrior,
+            "weaponPower": 180,
+            "strength": 175,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "50% Damage Bonus",
+            "misc2": "40% Class Exp Multi",
+            "misc1Value": 50,
+            "upgradeSlotsLeft": 7,
+            "speed": 9,
+            "reach": 112
         }),
         new BaseItemBase("TestObj4", <WeaponItemModel>{
             "internalName": "TestObj4",
@@ -3538,6 +3950,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 3,
             "reach": 100
@@ -3561,6 +3974,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 10,
             "reach": 84
@@ -3584,6 +3998,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 7,
             "reach": 74
@@ -3607,6 +4022,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 7,
             "reach": 76
@@ -3630,6 +4046,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 8,
             "reach": 78
@@ -3653,6 +4070,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 10,
             "reach": 78
@@ -3676,6 +4094,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 2,
             "reach": 90
@@ -3699,6 +4118,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "speed": 5,
             "reach": 150
@@ -3722,6 +4142,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 6,
             "reach": 170
@@ -3745,6 +4166,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 2,
             "reach": 225
@@ -3768,6 +4190,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "speed": 6,
             "reach": 175
@@ -3791,6 +4214,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "speed": 6,
             "reach": 200
@@ -3814,6 +4238,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Crit Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "speed": 6,
             "reach": 205
@@ -3837,6 +4262,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Crit Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "speed": 7,
             "reach": 230
@@ -3860,6 +4286,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% Total Damage",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 5,
             "speed": 7,
             "reach": 255
@@ -3883,6 +4310,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Mob Respawn",
             "misc2": "6% Total Damage",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 5,
             "speed": 8,
             "reach": 300
@@ -3906,6 +4334,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Total Damage",
             "misc2": "10% Mob Respawn",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 5,
             "speed": 8,
             "reach": 320
@@ -3929,6 +4358,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Total Damage",
             "misc2": "12% Mob Respawn",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 6,
             "speed": 9,
             "reach": 340
@@ -3952,6 +4382,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Total Damage",
             "misc2": "30% Money",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 6,
             "speed": 9,
             "reach": 350
@@ -3975,6 +4406,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "60% Total Damage",
             "misc2": "20% Drop Rate",
+            "misc1Value": 60,
             "upgradeSlotsLeft": 7,
             "speed": 10,
             "reach": 370
@@ -3998,6 +4430,31 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Damage Bonus",
             "misc2": "25% Class Exp Multi",
+            "misc1Value": 30,
+            "upgradeSlotsLeft": 7,
+            "speed": 10,
+            "reach": 370
+        }),
+        new BaseItemBase("EquipmentBows16", <WeaponItemModel>{
+            "internalName": "EquipmentBows16",
+            "displayName": "Brimstone Launcher",
+            "sellPrice": 15000,
+            "typeGen": TypeGenEnum.aWeapon,
+            "Type": "Bow",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 22,
+            "levelReqToEquip": 1000,
+            "itemClass": ClassTypeEnum.Archer,
+            "weaponPower": 180,
+            "strength": 75,
+            "agility": 160,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "50% Damage Bonus",
+            "misc2": "40% Class Exp Multi",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 7,
             "speed": 10,
             "reach": 370
@@ -4021,6 +4478,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "speed": 5,
             "reach": 115
@@ -4044,6 +4502,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "speed": 4,
             "reach": 120
@@ -4067,6 +4526,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "speed": 4,
             "reach": 145
@@ -4090,6 +4550,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Movement Speed",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "speed": 5,
             "reach": 160
@@ -4113,6 +4574,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Crit Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "speed": 5,
             "reach": 155
@@ -4136,6 +4598,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Crit Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "speed": 6,
             "reach": 170
@@ -4159,6 +4622,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% Total Damage",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 5,
             "speed": 6,
             "reach": 195
@@ -4182,6 +4646,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Mob Respawn",
             "misc2": "6% Total Damage",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 5,
             "speed": 7,
             "reach": 250
@@ -4205,6 +4670,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Total Damage",
             "misc2": "10% Mob Respawn",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 5,
             "speed": 8,
             "reach": 275
@@ -4228,6 +4694,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Total Damage",
             "misc2": "12% Mob Respawn",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 6,
             "speed": 8,
             "reach": 300
@@ -4251,6 +4718,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Total Damage",
             "misc2": "30% Money",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 6,
             "speed": 8,
             "reach": 310
@@ -4274,6 +4742,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "60% Total Damage",
             "misc2": "20% Drop Rate",
+            "misc1Value": 60,
             "upgradeSlotsLeft": 7,
             "speed": 9,
             "reach": 80
@@ -4297,6 +4766,31 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Damage Bonus",
             "misc2": "25% Class Exp Multi",
+            "misc1Value": 30,
+            "upgradeSlotsLeft": 7,
+            "speed": 9,
+            "reach": 80
+        }),
+        new BaseItemBase("EquipmentWands15", <WeaponItemModel>{
+            "internalName": "EquipmentWands15",
+            "displayName": "Brimstone Aegistaff",
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aWeapon,
+            "Type": "Wand",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 22,
+            "levelReqToEquip": 1000,
+            "itemClass": ClassTypeEnum.Mage,
+            "weaponPower": 193,
+            "strength": 0,
+            "agility": 75,
+            "wisdom": 200,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "50% Damage Bonus",
+            "misc2": "40% Class Exp Multi",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 7,
             "speed": 9,
             "reach": 80
@@ -4320,6 +4814,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Movement Speed",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "speed": 8,
             "reach": 160
@@ -4343,6 +4838,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -4366,6 +4862,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -4389,6 +4886,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4412,6 +4910,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4435,6 +4934,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -4458,6 +4958,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -4481,6 +4982,7 @@ export const initSpecificItemRepo = () => {
             "defence": 7,
             "misc1": "15% XP From Monsters",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -4504,6 +5006,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -4527,6 +5030,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -4550,6 +5054,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -4573,6 +5078,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -4596,6 +5102,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -4619,6 +5126,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -4642,6 +5150,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -4665,6 +5174,7 @@ export const initSpecificItemRepo = () => {
             "defence": 13,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4688,6 +5198,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -4711,6 +5222,7 @@ export const initSpecificItemRepo = () => {
             "defence": 16,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -4734,6 +5246,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4757,6 +5270,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -4780,6 +5294,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4803,6 +5318,7 @@ export const initSpecificItemRepo = () => {
             "defence": 19,
             "misc1": "20% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4826,6 +5342,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "20% Fishin Efficincy",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4849,6 +5366,7 @@ export const initSpecificItemRepo = () => {
             "defence": 19,
             "misc1": "20% Catch Efficincy",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4872,6 +5390,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "20% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -4895,6 +5414,7 @@ export const initSpecificItemRepo = () => {
             "defence": 40,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -4918,6 +5438,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "4% Mastery",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -4941,6 +5462,7 @@ export const initSpecificItemRepo = () => {
             "defence": 55,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -4964,6 +5486,7 @@ export const initSpecificItemRepo = () => {
             "defence": 40,
             "misc1": "15% XP From Monsters",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -4987,6 +5510,7 @@ export const initSpecificItemRepo = () => {
             "defence": 60,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -5010,6 +5534,7 @@ export const initSpecificItemRepo = () => {
             "defence": 53,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -5033,6 +5558,7 @@ export const initSpecificItemRepo = () => {
             "defence": 47,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -5056,6 +5582,7 @@ export const initSpecificItemRepo = () => {
             "defence": 70,
             "misc1": "7% Mastery",
             "misc2": "3% Total Damage",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -5079,6 +5606,7 @@ export const initSpecificItemRepo = () => {
             "defence": 80,
             "misc1": "6% Defence",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -5102,6 +5630,7 @@ export const initSpecificItemRepo = () => {
             "defence": 90,
             "misc1": "11% Defence",
             "misc2": "",
+            "misc1Value": 11,
             "upgradeSlotsLeft": 7,
             "skill": "",
             "skillPower": 0
@@ -5125,6 +5654,7 @@ export const initSpecificItemRepo = () => {
             "defence": 100,
             "misc1": "3% All Stats",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 8,
             "skill": "",
             "skillPower": 0
@@ -5148,6 +5678,7 @@ export const initSpecificItemRepo = () => {
             "defence": 115,
             "misc1": "4% All Stats",
             "misc2": "4% Total Damage",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 8,
             "skill": "",
             "skillPower": 0
@@ -5171,6 +5702,7 @@ export const initSpecificItemRepo = () => {
             "defence": 135,
             "misc1": "8% Mob Respawn",
             "misc2": "6% Total Damage",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 9,
             "skill": "",
             "skillPower": 0
@@ -5194,6 +5726,7 @@ export const initSpecificItemRepo = () => {
             "defence": 170,
             "misc1": "8% All Stats",
             "misc2": "26% Money",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 9,
             "skill": "",
             "skillPower": 0
@@ -5217,6 +5750,7 @@ export const initSpecificItemRepo = () => {
             "defence": 220,
             "misc1": "30% Drop Rate",
             "misc2": "16% Multikill Per Tier",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 10,
             "skill": "",
             "skillPower": 0
@@ -5240,6 +5774,7 @@ export const initSpecificItemRepo = () => {
             "defence": 300,
             "misc1": "40% Drop Rate",
             "misc2": "25% Multikill Per Tier",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 11,
             "skill": "",
             "skillPower": 0
@@ -5263,7 +5798,32 @@ export const initSpecificItemRepo = () => {
             "defence": 400,
             "misc1": "20% All Afk Gain",
             "misc2": "25% Class Exp Multi",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 11,
+            "skill": "",
+            "skillPower": 0
+        }),
+        new BaseItemBase("EquipmentShirts42", <ArmourItemModel>{
+            "internalName": "EquipmentShirts42",
+            "displayName": "Brimstone Armament",
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aShirt,
+            "Type": "Shirt",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 1000,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 40,
+            "strength": 200,
+            "agility": 200,
+            "wisdom": 200,
+            "luck": 200,
+            "defence": 500,
+            "misc1": "60% Drop Rate",
+            "misc2": "40% Class Exp Multi",
+            "misc1Value": 60,
+            "upgradeSlotsLeft": 12,
             "skill": "",
             "skillPower": 0
         }),
@@ -5286,6 +5846,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -5309,6 +5870,7 @@ export const initSpecificItemRepo = () => {
             "defence": 6,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -5332,6 +5894,7 @@ export const initSpecificItemRepo = () => {
             "defence": 11,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -5355,6 +5918,7 @@ export const initSpecificItemRepo = () => {
             "defence": 16,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -5378,6 +5942,7 @@ export const initSpecificItemRepo = () => {
             "defence": 18,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -5401,6 +5966,7 @@ export const initSpecificItemRepo = () => {
             "defence": 23,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -5424,6 +5990,7 @@ export const initSpecificItemRepo = () => {
             "defence": 28,
             "misc1": "3% Defence",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -5447,6 +6014,7 @@ export const initSpecificItemRepo = () => {
             "defence": 32,
             "misc1": "5% Defence",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -5470,6 +6038,7 @@ export const initSpecificItemRepo = () => {
             "defence": 38,
             "misc1": "7% Defence",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -5493,6 +6062,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -5516,6 +6086,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -5539,6 +6110,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -5562,6 +6134,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -5585,6 +6158,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -5608,6 +6182,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -5631,6 +6206,7 @@ export const initSpecificItemRepo = () => {
             "defence": 11,
             "misc1": "5% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -5654,6 +6230,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -5677,6 +6254,7 @@ export const initSpecificItemRepo = () => {
             "defence": 12,
             "misc1": "5% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -5700,6 +6278,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "10% Defence",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -5723,6 +6302,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "12% Fishin Efficincy",
             "misc2": "",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -5746,6 +6326,7 @@ export const initSpecificItemRepo = () => {
             "defence": 14,
             "misc1": "12% Catch Efficincy",
             "misc2": "",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -5769,6 +6350,7 @@ export const initSpecificItemRepo = () => {
             "defence": 52,
             "misc1": "7% Mastery",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -5792,6 +6374,7 @@ export const initSpecificItemRepo = () => {
             "defence": 54,
             "misc1": "9% Defence",
             "misc2": "",
+            "misc1Value": 9,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -5815,6 +6398,7 @@ export const initSpecificItemRepo = () => {
             "defence": 65,
             "misc1": "13% Defence",
             "misc2": "",
+            "misc1Value": 13,
             "upgradeSlotsLeft": 7,
             "skill": "",
             "skillPower": 0
@@ -5838,6 +6422,7 @@ export const initSpecificItemRepo = () => {
             "defence": 70,
             "misc1": "3% All Stats",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 8,
             "skill": "",
             "skillPower": 0
@@ -5861,6 +6446,7 @@ export const initSpecificItemRepo = () => {
             "defence": 95,
             "misc1": "4% All Stats",
             "misc2": "4% Total Damage",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 8,
             "skill": "",
             "skillPower": 0
@@ -5884,6 +6470,7 @@ export const initSpecificItemRepo = () => {
             "defence": 112,
             "misc1": "4% Mob Respawn",
             "misc2": "6% Total Damage",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 9,
             "skill": "",
             "skillPower": 0
@@ -5907,6 +6494,7 @@ export const initSpecificItemRepo = () => {
             "defence": 140,
             "misc1": "7% All Stats",
             "misc2": "22% Money",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 9,
             "skill": "",
             "skillPower": 0
@@ -5930,6 +6518,7 @@ export const initSpecificItemRepo = () => {
             "defence": 190,
             "misc1": "25% Drop Rate",
             "misc2": "14% Multikill Per Tier",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 10,
             "skill": "",
             "skillPower": 0
@@ -5953,6 +6542,7 @@ export const initSpecificItemRepo = () => {
             "defence": 250,
             "misc1": "35% Drop Rate",
             "misc2": "20% Multikill Per Tier",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 11,
             "skill": "",
             "skillPower": 0
@@ -5976,7 +6566,32 @@ export const initSpecificItemRepo = () => {
             "defence": 300,
             "misc1": "15% All Afk Gain",
             "misc2": "20% Class Exp Multi",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 11,
+            "skill": "",
+            "skillPower": 0
+        }),
+        new BaseItemBase("EquipmentPants33", <ArmourItemModel>{
+            "internalName": "EquipmentPants33",
+            "displayName": "Brimstone Stronguards",
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aPants,
+            "Type": "Pants",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 1000,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 30,
+            "strength": 190,
+            "agility": 190,
+            "wisdom": 190,
+            "luck": 190,
+            "defence": 375,
+            "misc1": "50% Drop Rate",
+            "misc2": "30% Class Exp Multi",
+            "misc1Value": 50,
+            "upgradeSlotsLeft": 12,
             "skill": "",
             "skillPower": 0
         }),
@@ -5999,6 +6614,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -6022,6 +6638,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Movement Speed",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -6045,6 +6662,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Movement Speed",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -6068,6 +6686,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% Movement Speed",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -6091,6 +6710,7 @@ export const initSpecificItemRepo = () => {
             "defence": 40,
             "misc1": "5% Movement Speed",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6114,6 +6734,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -6137,6 +6758,7 @@ export const initSpecificItemRepo = () => {
             "defence": 8,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6160,6 +6782,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "3% Defence",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6183,6 +6806,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "5% Defence",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6206,6 +6830,7 @@ export const initSpecificItemRepo = () => {
             "defence": 22,
             "misc1": "7% Defence",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -6229,6 +6854,7 @@ export const initSpecificItemRepo = () => {
             "defence": 18,
             "misc1": "2% Movement Speed",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -6252,6 +6878,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "8% Defence",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -6275,6 +6902,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -6298,6 +6926,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Money",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6321,6 +6950,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -6344,6 +6974,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% XP From Monsters",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -6367,6 +6998,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "30% Alchemy Exp",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6390,6 +7022,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "20% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6413,6 +7046,7 @@ export const initSpecificItemRepo = () => {
             "defence": 6,
             "misc1": "20% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6436,6 +7070,7 @@ export const initSpecificItemRepo = () => {
             "defence": 8,
             "misc1": "20% Fishin Efficincy",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6459,6 +7094,7 @@ export const initSpecificItemRepo = () => {
             "defence": 8,
             "misc1": "20% Catch Efficincy",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -6482,6 +7118,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "100% Novelty",
             "misc2": "",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -6505,6 +7142,7 @@ export const initSpecificItemRepo = () => {
             "defence": 48,
             "misc1": "5% Mastery",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6528,6 +7166,7 @@ export const initSpecificItemRepo = () => {
             "defence": 32,
             "misc1": "35% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6551,6 +7190,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "35% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6574,6 +7214,7 @@ export const initSpecificItemRepo = () => {
             "defence": 29,
             "misc1": "35% Fishin Efficincy",
             "misc2": "",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6597,6 +7238,7 @@ export const initSpecificItemRepo = () => {
             "defence": 29,
             "misc1": "35% Catch Efficincy",
             "misc2": "",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6620,6 +7262,7 @@ export const initSpecificItemRepo = () => {
             "defence": 40,
             "misc1": "300 Cooking Efficncy",
             "misc2": "",
+            "misc1Value": 300,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6643,6 +7286,7 @@ export const initSpecificItemRepo = () => {
             "defence": 45,
             "misc1": "800 Cooking Efficncy",
             "misc2": "",
+            "misc1Value": 800,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6666,6 +7310,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "300 Lab Efficiency",
             "misc2": "",
+            "misc1Value": 300,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6689,6 +7334,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "700 Lab Efficiency",
             "misc2": "",
+            "misc1Value": 700,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6712,6 +7358,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "42% Divinity Exp",
             "misc2": "",
+            "misc1Value": 42,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6735,6 +7382,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "10% Defence",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -6758,6 +7406,7 @@ export const initSpecificItemRepo = () => {
             "defence": 60,
             "misc1": "13% Defence",
             "misc2": "",
+            "misc1Value": 13,
             "upgradeSlotsLeft": 6,
             "skill": "",
             "skillPower": 0
@@ -6781,6 +7430,7 @@ export const initSpecificItemRepo = () => {
             "defence": 65,
             "misc1": "3% All Stats",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 7,
             "skill": "",
             "skillPower": 0
@@ -6804,6 +7454,7 @@ export const initSpecificItemRepo = () => {
             "defence": 90,
             "misc1": "4% All Stats",
             "misc2": "4% Total Damage",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 7,
             "skill": "",
             "skillPower": 0
@@ -6827,6 +7478,7 @@ export const initSpecificItemRepo = () => {
             "defence": 100,
             "misc1": "15% Drop Rate",
             "misc2": "8% Total Damage",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 8,
             "skill": "",
             "skillPower": 0
@@ -6850,6 +7502,7 @@ export const initSpecificItemRepo = () => {
             "defence": 110,
             "misc1": "7% All Stats",
             "misc2": "25% Money",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 8,
             "skill": "",
             "skillPower": 0
@@ -6873,6 +7526,7 @@ export const initSpecificItemRepo = () => {
             "defence": 120,
             "misc1": "30% Drop Rate",
             "misc2": "12% Multikill Per Tier",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 9,
             "skill": "",
             "skillPower": 0
@@ -6896,6 +7550,7 @@ export const initSpecificItemRepo = () => {
             "defence": 150,
             "misc1": "40% Drop Rate",
             "misc2": "20% Multikill Per Tier",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 10,
             "skill": "",
             "skillPower": 0
@@ -6919,7 +7574,32 @@ export const initSpecificItemRepo = () => {
             "defence": 250,
             "misc1": "10% All Afk Gain",
             "misc2": "15% Class Exp Multi",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 10,
+            "skill": "",
+            "skillPower": 0
+        }),
+        new BaseItemBase("EquipmentShoes42", <ArmourItemModel>{
+            "internalName": "EquipmentShoes42",
+            "displayName": "Brimstone Battleboots",
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aShoes,
+            "Type": "Shoes",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 1000,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 20,
+            "strength": 150,
+            "agility": 150,
+            "wisdom": 150,
+            "luck": 150,
+            "defence": 350,
+            "misc1": "50% Drop Rate",
+            "misc2": "35% Class Exp Multi",
+            "misc1Value": 50,
+            "upgradeSlotsLeft": 11,
             "skill": "",
             "skillPower": 0
         }),
@@ -6942,6 +7622,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% XP From Monsters",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -6965,6 +7646,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% XP From Monsters",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -6988,6 +7670,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% XP From Monsters",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -7011,6 +7694,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% XP From Monsters",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -7034,6 +7718,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -7057,6 +7742,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Afk Gains Multi",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -7080,6 +7766,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% XP From Monsters",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7103,6 +7790,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% XP From Monsters",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7126,6 +7814,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -7149,6 +7838,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7172,6 +7862,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7195,6 +7886,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7218,6 +7910,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7241,6 +7934,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "30 Purple Depth",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7264,6 +7958,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7287,6 +7982,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7310,6 +8006,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Total Damage",
             "misc2": "5% Drop Rate",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -7333,6 +8030,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Drop Rate",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -7356,6 +8054,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "13 Accuracy",
             "misc2": "",
+            "misc1Value": 13,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -7379,6 +8078,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Fishing XP Gain",
             "misc2": "15 Purple Depth",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7402,6 +8102,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Mob Respawn",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7425,6 +8126,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Multikill",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7448,6 +8150,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Skill Afk Gain",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -7471,6 +8174,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "27% Total Damage",
             "misc2": "3% Mob Respawn",
+            "misc1Value": 27,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7494,6 +8198,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "40% Total Damage",
             "misc2": "5% Mob Respawn",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -7517,6 +8222,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7540,6 +8246,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Fish Afk Gain",
             "misc2": "40 Purple Depth",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7563,6 +8270,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "42% XP From Monsters",
             "misc2": "5% Mob Respawn",
+            "misc1Value": 42,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -7586,6 +8294,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "20% Total Damage",
             "misc2": "5% All Stats",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -7609,6 +8318,7 @@ export const initSpecificItemRepo = () => {
             "defence": 35,
             "misc1": "25% All Afk Gain",
             "misc2": "20% Mob Respawn",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 11,
             "skill": "",
             "skillPower": 0
@@ -7632,6 +8342,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Damage Multi",
             "misc2": "20% Mob Respawn",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -7655,6 +8366,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "15% Total Damage",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7678,6 +8390,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "200% Bonus Money",
             "misc2": "",
+            "misc1Value": 200,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -7701,6 +8414,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "25% Money",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -7724,6 +8438,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Skill Afk Gain",
             "misc2": "25% Skill Efficiency",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 7,
             "skill": "",
             "skillPower": 0
@@ -7747,6 +8462,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Catch Afk Gain",
             "misc2": "10% Catch Efficincy",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7770,6 +8486,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7793,6 +8510,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -7816,6 +8534,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -7839,6 +8558,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7862,6 +8582,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7885,6 +8606,7 @@ export const initSpecificItemRepo = () => {
             "defence": 6,
             "misc1": "5% Boss Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -7908,6 +8630,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Boss Damage",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7931,6 +8654,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "0% Boss Damage",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7954,6 +8678,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "0% Boss Damage",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -7977,6 +8702,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -8000,6 +8726,7 @@ export const initSpecificItemRepo = () => {
             "defence": 12,
             "misc1": "4% Defence",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -8023,6 +8750,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20 Yellow Depth",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
             "skillPower": 4
@@ -8046,6 +8774,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30 Red Depth",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
             "skillPower": 8
@@ -8069,6 +8798,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "40 Purple Depth",
             "misc2": "",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
             "skillPower": 14
@@ -8092,6 +8822,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "35 Accuracy",
             "misc2": "",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -8115,6 +8846,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Fight Afk Gain",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8138,6 +8870,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "5% Money",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8161,6 +8894,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "1% Movement Speed",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -8184,6 +8918,7 @@ export const initSpecificItemRepo = () => {
             "defence": 8,
             "misc1": "2% Crit Chance",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -8207,6 +8942,7 @@ export const initSpecificItemRepo = () => {
             "defence": 7,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -8230,6 +8966,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "5% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -8253,6 +8990,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8276,6 +9014,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% Total Damage",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -8299,6 +9038,7 @@ export const initSpecificItemRepo = () => {
             "defence": 8,
             "misc1": "6% All Stats",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8322,6 +9062,7 @@ export const initSpecificItemRepo = () => {
             "defence": 11,
             "misc1": "4% Total Damage",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -8345,6 +9086,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "350 Lab Efficiency",
             "misc2": "15% Lab Efficiency",
+            "misc1Value": 350,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -8368,6 +9110,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "400 Cooking Efficncy",
             "misc2": "15% Cooking Efficncy",
+            "misc1Value": 400,
             "upgradeSlotsLeft": 2,
             "skill": "",
             "skillPower": 0
@@ -8391,6 +9134,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "8% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8414,6 +9158,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "6% Defence",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8437,6 +9182,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "2% Fight Afk Gain",
             "misc2": "3% Basic Atk Speed",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8460,6 +9206,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Skill Afk Gain",
             "misc2": "1% Skill Efficiency",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8483,6 +9230,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "25% Lab Exp",
             "misc2": "35% Lab Efficiency",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8506,6 +9254,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "30% Kills In World 3",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8529,6 +9278,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "30% Kills In World 4",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8552,6 +9302,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "30% Kills In World 2",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8575,6 +9326,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "30% Kills In World 5",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8598,6 +9350,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "4% All Afk Gain",
             "misc2": "5% Skill Efficiency",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 4,
             "skill": "",
             "skillPower": 0
@@ -8621,6 +9374,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "10% All Stats",
             "misc2": "1% Damage Multi",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -8644,6 +9398,7 @@ export const initSpecificItemRepo = () => {
             "defence": 6,
             "misc1": "30% Kills In World 6",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8667,6 +9422,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "7% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -8690,6 +9446,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "69% Love",
             "misc2": "",
+            "misc1Value": 69,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8713,6 +9470,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% All Natural",
             "misc2": "",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8736,6 +9494,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "777% Coolness",
             "misc2": "",
+            "misc1Value": 777,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8759,6 +9518,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "808% Bob",
             "misc2": "",
+            "misc1Value": 808,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8782,6 +9542,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "0% Pop Chance",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8805,6 +9566,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "666% Pure Evil",
             "misc2": "",
+            "misc1Value": 666,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8828,6 +9590,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "-1% Self Esteem",
             "misc2": "",
+            "misc1Value": -1,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8851,6 +9614,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% Honk",
             "misc2": "",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8874,6 +9638,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "100% Cheese",
             "misc2": "17% Gravity",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8897,6 +9662,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "10% All Stats",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -8920,6 +9686,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8943,6 +9710,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8966,6 +9734,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -8989,6 +9758,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9012,6 +9782,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "11% All Afk Gain",
             "misc2": "",
+            "misc1Value": 11,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9035,6 +9806,7 @@ export const initSpecificItemRepo = () => {
             "defence": 11,
             "misc1": "100% Awesome",
             "misc2": "100% Epic",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9058,6 +9830,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "10% Total Damage",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9081,6 +9854,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "10% Defence",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9104,6 +9878,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9127,6 +9902,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Total Damage",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9150,6 +9926,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% All Stats",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9173,6 +9950,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "30% Drop Rate",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9196,6 +9974,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "7% All Afk Gain",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9219,6 +9998,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "10% All Stats",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9242,6 +10022,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "13% All Afk Gain",
             "misc2": "",
+            "misc1Value": 13,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9265,6 +10046,7 @@ export const initSpecificItemRepo = () => {
             "defence": 60,
             "misc1": "20% Total Damage",
             "misc2": "4% All Afk Gain",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9288,6 +10070,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "50% XP From Monsters",
             "misc2": "50% Skill Exp",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9311,6 +10094,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "40% Skill Exp",
             "misc2": "3% All Afk Gain",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9334,6 +10118,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Damage Multi",
             "misc2": "60% Money",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9357,6 +10142,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% XP From Monsters",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9380,6 +10166,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "40% All Afk Gain",
             "misc2": "",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9403,6 +10190,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Class Exp Multi",
             "misc2": "10% Drop Rate",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9426,6 +10214,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "100% Class Exp Multi",
             "misc2": "40% Drop Rate Multi",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9449,6 +10238,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "100% More Kills",
             "misc2": "100% Bigger Damage",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9472,6 +10262,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "300% Bigger Damage",
             "misc2": "10% Afk Gains Multi",
+            "misc1Value": 300,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9495,6 +10286,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "200% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 200,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9518,6 +10310,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "500% Bigger Damage",
             "misc2": "",
+            "misc1Value": 500,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -9541,6 +10334,31 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "250% Drop Rate",
             "misc2": "",
+            "misc1Value": 250,
+            "upgradeSlotsLeft": 0,
+            "skill": "",
+            "skillPower": 0
+        }),
+        new BaseItemBase("EquipmentCape24", <ArmourItemModel>{
+            "internalName": "EquipmentCape24",
+            "displayName": "Haven Pickaxe",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aCape,
+            "Type": "Cape",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 1,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 10,
+            "strength": 0,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "300% Mining XP Multi",
+            "misc2": "",
+            "misc1Value": 300,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -15058,7 +15876,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +1 Weapon Power, +2 Defence. Success Chance; 25% Uses up 1 slots only if Successful ",
-            "tier": "Easter"
+            "tier": "Easter",
+            "effects": {
+                "Weapon_Power": 1,
+                "Defence": 2
+            },
+            "success": 25,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneWeb", <StoneItemModel>{
             "internalName": "StoneWeb",
@@ -15069,7 +15893,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +3 Weapon Power, +2 Defence. Success Chance; 40% Uses up 1 slots only if Successful ",
-            "tier": "Summer"
+            "tier": "Summer",
+            "effects": {
+                "Weapon_Power": 3,
+                "Defence": 2
+            },
+            "success": 40,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW1", <StoneItemModel>{
             "internalName": "StoneW1",
@@ -15080,7 +15910,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +1 Weapon Power. Success Chance; 100% Uses up 1 slots only if Successful ",
-            "tier": "I"
+            "tier": "I",
+            "effects": {
+                "Weapon_Power": 1
+            },
+            "success": 100,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW2", <StoneItemModel>{
             "internalName": "StoneW2",
@@ -15091,7 +15926,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +1 Weapon Power, +1 Random Stat. Success Chance; 80% Uses up 1 slots only if Successful ",
-            "tier": "II"
+            "tier": "II",
+            "effects": {
+                "Weapon_Power": 1,
+                "Random_Stat": 1
+            },
+            "success": 80,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW3", <StoneItemModel>{
             "internalName": "StoneW3",
@@ -15102,7 +15943,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +2 Weapon Power, +1 Random Stat. Success Chance; 50% Uses up 1 slots only if Successful ",
-            "tier": "III"
+            "tier": "III",
+            "effects": {
+                "Weapon_Power": 2,
+                "Random_Stat": 1
+            },
+            "success": 50,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW3b", <StoneItemModel>{
             "internalName": "StoneW3b",
@@ -15113,7 +15960,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +6 Weapon Power. Success Chance; 60% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "C"
+            "tier": "C",
+            "effects": {
+                "Weapon_Power": 6
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW6", <StoneItemModel>{
             "internalName": "StoneW6",
@@ -15124,7 +15976,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +3 Weapon Power, +4 Random Stat. Success Chance; 50% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "Warped"
+            "tier": "Warped",
+            "effects": {
+                "Weapon_Power": 3,
+                "Random_Stat": 4
+            },
+            "success": 50,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW4", <StoneItemModel>{
             "internalName": "StoneW4",
@@ -15135,7 +15993,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +4 Weapon Power, +3 Main Stat. Success Chance; 20% Uses up 1 slots only if Successful ",
-            "tier": "IV"
+            "tier": "IV",
+            "effects": {
+                "Weapon_Power": 4,
+                "Main_Stat": 3
+            },
+            "success": 20,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW5", <StoneItemModel>{
             "internalName": "StoneW5",
@@ -15146,7 +16010,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +5 Weapon Power, +5 Main Stat. Success Chance; 30% Uses up 1 slots only if Successful ",
-            "tier": "V"
+            "tier": "V",
+            "effects": {
+                "Weapon_Power": 5,
+                "Main_Stat": 5
+            },
+            "success": 30,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW7", <StoneItemModel>{
             "internalName": "StoneW7",
@@ -15157,7 +16027,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +7 Weapon Power, +6 Main Stat. Success Chance; 60% Uses up 1 slots only if Successful ",
-            "tier": "SK"
+            "tier": "SK",
+            "effects": {
+                "Weapon_Power": 7,
+                "Main_Stat": 6
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW8", <StoneItemModel>{
             "internalName": "StoneW8",
@@ -15168,7 +16044,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +8 Weapon Power, +7 Main Stat. Success Chance; 75% Uses up 1 slots only if Successful ",
-            "tier": "VI"
+            "tier": "VI",
+            "effects": {
+                "Weapon_Power": 8,
+                "Main_Stat": 7
+            },
+            "success": 75,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneW9", <StoneItemModel>{
             "internalName": "StoneW9",
@@ -15179,7 +16061,14 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Weapon to apply. +10 Weapon Power, +10 Main Stat, +3 Misc Bonus. Success Chance; 25% Uses up 1 slots only if Successful ",
-            "tier": "VII"
+            "tier": "VII",
+            "effects": {
+                "Weapon_Power": 10,
+                "Main_Stat": 10,
+                "Misc_Bonus": 3
+            },
+            "success": 25,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneAe", <StoneItemModel>{
             "internalName": "StoneAe",
@@ -15190,7 +16079,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +1 Defence, +3 Random Stat. Success Chance; 30% Uses up 1 slots only if Successful ",
-            "tier": "Easter"
+            "tier": "Easter",
+            "effects": {
+                "Defence": 1,
+                "Random_Stat": 3
+            },
+            "success": 30,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneAeB", <StoneItemModel>{
             "internalName": "StoneAeB",
@@ -15201,7 +16096,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +3 Defence, +1 Random Stat. Success Chance; 60% Uses up 1 slots only if Successful ",
-            "tier": "Summer"
+            "tier": "Summer",
+            "effects": {
+                "Defence": 3,
+                "Random_Stat": 1
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA1", <StoneItemModel>{
             "internalName": "StoneA1",
@@ -15212,7 +16113,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +2 Defence, +1 Random Stat. Success Chance; 100% Uses up 1 slots only if Successful ",
-            "tier": "I"
+            "tier": "I",
+            "effects": {
+                "Defence": 2,
+                "Random_Stat": 1
+            },
+            "success": 100,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA1b", <StoneItemModel>{
             "internalName": "StoneA1b",
@@ -15223,7 +16130,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +4 Random Stat. Success Chance; 42% Uses up 1 slots only if Successful ",
-            "tier": "G"
+            "tier": "G",
+            "effects": {
+                "Random_Stat": 4
+            },
+            "success": 42,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA2", <StoneItemModel>{
             "internalName": "StoneA2",
@@ -15234,7 +16146,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +3 Defence, +2 Random Stat. Success Chance; 80% Uses up 1 slots only if Successful ",
-            "tier": "II"
+            "tier": "II",
+            "effects": {
+                "Defence": 3,
+                "Random_Stat": 2
+            },
+            "success": 80,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA2b", <StoneItemModel>{
             "internalName": "StoneA2b",
@@ -15245,7 +16163,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +5 Defence. Success Chance; 45% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "B"
+            "tier": "B",
+            "effects": {
+                "Defence": 5
+            },
+            "success": 45,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA3", <StoneItemModel>{
             "internalName": "StoneA3",
@@ -15256,7 +16179,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +4 Defence, +4 Random Stat. Success Chance; 50% Uses up 1 slots only if Successful ",
-            "tier": "III"
+            "tier": "III",
+            "effects": {
+                "Defence": 4,
+                "Random_Stat": 4
+            },
+            "success": 50,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA3b", <StoneItemModel>{
             "internalName": "StoneA3b",
@@ -15267,7 +16196,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +1 Weapon Power, +3 Random Stat. Success Chance; 60% Uses up 1 slots only if Successful ",
-            "tier": "C"
+            "tier": "C",
+            "effects": {
+                "Weapon_Power": 1,
+                "Random_Stat": 3
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA4", <StoneItemModel>{
             "internalName": "StoneA4",
@@ -15278,7 +16213,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +7 Defence, +4 Main Stat. Success Chance; 20% Uses up 1 slots only if Successful ",
-            "tier": "IV"
+            "tier": "IV",
+            "effects": {
+                "Defence": 7,
+                "Main_Stat": 4
+            },
+            "success": 20,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA5", <StoneItemModel>{
             "internalName": "StoneA5",
@@ -15289,7 +16230,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +10 Defence, +6 Main Stat. Success Chance; 30% Uses up 1 slots only if Successful ",
-            "tier": "V"
+            "tier": "V",
+            "effects": {
+                "Defence": 10,
+                "Main_Stat": 6
+            },
+            "success": 30,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA6", <StoneItemModel>{
             "internalName": "StoneA6",
@@ -15300,7 +16247,14 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +1 Weapon Power, +13 Defence, +8 Main Stat. Success Chance; 60% Uses up 1 slots only if Successful ",
-            "tier": "SK"
+            "tier": "SK",
+            "effects": {
+                "Weapon_Power": 1,
+                "Defence": 13,
+                "Main_Stat": 8
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA7", <StoneItemModel>{
             "internalName": "StoneA7",
@@ -15311,7 +16265,14 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +1 Weapon Power, +15 Defence, +10 Main Stat. Success Chance; 75% Uses up 1 slots only if Successful ",
-            "tier": "VI"
+            "tier": "VI",
+            "effects": {
+                "Weapon_Power": 1,
+                "Defence": 15,
+                "Main_Stat": 10
+            },
+            "success": 75,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneA8", <StoneItemModel>{
             "internalName": "StoneA8",
@@ -15322,7 +16283,15 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Armor to apply. +2 Weapon Power, +20 Defence, +15 Main Stat, +1 Misc Bonus. Success Chance; 25% Uses up 1 slots only if Successful ",
-            "tier": "VII"
+            "tier": "VII",
+            "effects": {
+                "Weapon_Power": 2,
+                "Defence": 20,
+                "Main_Stat": 15,
+                "Misc_Bonus": 1
+            },
+            "success": 25,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneTe", <StoneItemModel>{
             "internalName": "StoneTe",
@@ -15333,7 +16302,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +3 Random Stat. Success Chance; 30% Uses up 1 slots only if Successful ",
-            "tier": "Easter"
+            "tier": "Easter",
+            "effects": {
+                "Random_Stat": 3
+            },
+            "success": 30,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT1", <StoneItemModel>{
             "internalName": "StoneT1",
@@ -15344,7 +16318,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +1 Tool Skill Power, +1 Random Stat. Success Chance; 100% Uses up 1 slots only if Successful ",
-            "tier": "I"
+            "tier": "I",
+            "effects": {
+                "Weapon_Power": 1,
+                "Random_Stat": 1
+            },
+            "success": 100,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT1e", <StoneItemModel>{
             "internalName": "StoneT1e",
@@ -15355,7 +16335,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +4 Random Stat. Success Chance; 60% Uses up 1 slots only if Successful ",
-            "tier": "Giftmas"
+            "tier": "Giftmas",
+            "effects": {
+                "Random_Stat": 4
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT1eb", <StoneItemModel>{
             "internalName": "StoneT1eb",
@@ -15366,7 +16351,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +2 Tool Skill Power, +3 Defence. Success Chance; 50% Uses up 1 slots only if Successful ",
-            "tier": "Summer"
+            "tier": "Summer",
+            "effects": {
+                "Weapon_Power": 2,
+                "Defence": 3
+            },
+            "success": 50,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT2", <StoneItemModel>{
             "internalName": "StoneT2",
@@ -15377,7 +16368,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +2 Tool Skill Power, +2 Random Stat. Success Chance; 80% Uses up 1 slots only if Successful ",
-            "tier": "II"
+            "tier": "II",
+            "effects": {
+                "Weapon_Power": 2,
+                "Random_Stat": 2
+            },
+            "success": 80,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT3", <StoneItemModel>{
             "internalName": "StoneT3",
@@ -15388,7 +16385,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +3 Tool Skill Power, +4 Random Stat. Success Chance; 50% Uses up 1 slots only if Successful ",
-            "tier": "III"
+            "tier": "III",
+            "effects": {
+                "Weapon_Power": 3,
+                "Random_Stat": 4
+            },
+            "success": 50,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT4", <StoneItemModel>{
             "internalName": "StoneT4",
@@ -15399,7 +16402,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +5 Tool Skill Power, +4 Main Stat. Success Chance; 20% Uses up 1 slots only if Successful ",
-            "tier": "IV"
+            "tier": "IV",
+            "effects": {
+                "Weapon_Power": 5,
+                "Main_Stat": 4
+            },
+            "success": 20,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT5", <StoneItemModel>{
             "internalName": "StoneT5",
@@ -15410,7 +16419,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +6 Tool Skill Power, +6 Main Stat. Success Chance; 30% Uses up 1 slots only if Successful ",
-            "tier": "V"
+            "tier": "V",
+            "effects": {
+                "Weapon_Power": 6,
+                "Main_Stat": 6
+            },
+            "success": 30,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT6", <StoneItemModel>{
             "internalName": "StoneT6",
@@ -15421,7 +16436,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +8 Tool Skill Power, +9 Main Stat. Success Chance; 60% Uses up 1 slots only if Successful ",
-            "tier": "SK"
+            "tier": "SK",
+            "effects": {
+                "Weapon_Power": 8,
+                "Main_Stat": 9
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT7", <StoneItemModel>{
             "internalName": "StoneT7",
@@ -15432,7 +16453,13 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +9 Tool Skill Power, +12 Main Stat. Success Chance; 75% Uses up 1 slots only if Successful ",
-            "tier": "VI"
+            "tier": "VI",
+            "effects": {
+                "Weapon_Power": 9,
+                "Main_Stat": 12
+            },
+            "success": 75,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneT8", <StoneItemModel>{
             "internalName": "StoneT8",
@@ -15443,7 +16470,14 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Tool to apply. +12 Tool Skill Power, +15 Main Stat, +2 Misc Bonus. Success Chance; 25% Uses up 1 slots only if Successful ",
-            "tier": "VII"
+            "tier": "VII",
+            "effects": {
+                "Weapon_Power": 12,
+                "Main_Stat": 15,
+                "Misc_Bonus": 2
+            },
+            "success": 25,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneHelm1", <StoneItemModel>{
             "internalName": "StoneHelm1",
@@ -15454,7 +16488,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Helmet to apply. +3 Random Stat. Success Chance; 70% Uses up 1 slots only if Successful ",
-            "tier": "I"
+            "tier": "I",
+            "effects": {
+                "Random_Stat": 3
+            },
+            "success": 70,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneHelm6", <StoneItemModel>{
             "internalName": "StoneHelm6",
@@ -15465,7 +16504,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Helmet to apply. +5 Random Stat. Success Chance; 50% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "Warped"
+            "tier": "Warped",
+            "effects": {
+                "Random_Stat": 5
+            },
+            "success": 50,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneHelm1b", <StoneItemModel>{
             "internalName": "StoneHelm1b",
@@ -15476,7 +16520,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Helmet to apply. +4 Random Stat. Success Chance; 60% Uses up 1 item slots. ",
-            "tier": "Giftmas"
+            "tier": "Giftmas",
+            "effects": {
+                "Random_Stat": 4
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneHelm7", <StoneItemModel>{
             "internalName": "StoneHelm7",
@@ -15487,7 +16536,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Helmet to apply. +14 Random Stat. Success Chance; 60% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "SK"
+            "tier": "SK",
+            "effects": {
+                "Random_Stat": 14
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneZ1", <StoneItemModel>{
             "internalName": "StoneZ1",
@@ -15498,7 +16552,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Equip to apply. +3 Mystery Stat. Success Chance; 100% Uses up 1 slots only if Successful. WARNING:Mystery Stat has a chance to be Negative, and reduce stats! ",
-            "tier": "I"
+            "tier": "I",
+            "effects": {
+                "Mystery_Stat": 3
+            },
+            "success": 100,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneZ2", <StoneItemModel>{
             "internalName": "StoneZ2",
@@ -15509,7 +16568,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Equip to apply. +4 Mystery Stat. Success Chance; 60% Uses up 1 slots only if Successful. WARNING:Mystery Stat has a chance to be Negative, and reduce stats! ",
-            "tier": "II"
+            "tier": "II",
+            "effects": {
+                "Mystery_Stat": 4
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneZ3", <StoneItemModel>{
             "internalName": "StoneZ3",
@@ -15520,7 +16584,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Equip to apply. +10 Mystery Stat. Success Chance; 50% Uses up 1 slots only if Successful. WARNING:Mystery Stat has a chance to be Negative, and reduce stats! ",
-            "tier": "III"
+            "tier": "III",
+            "effects": {
+                "Mystery_Stat": 10
+            },
+            "success": 50,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneZ4", <StoneItemModel>{
             "internalName": "StoneZ4",
@@ -15531,7 +16600,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Equip to apply. +20 Mystery Stat. Success Chance; 40% Uses up 1 slots only if Successful. WARNING:Mystery Stat has a chance to be Negative, and reduce stats! ",
-            "tier": "IV"
+            "tier": "IV",
+            "effects": {
+                "Mystery_Stat": 20
+            },
+            "success": 40,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StonePremSTR", <StoneItemModel>{
             "internalName": "StonePremSTR",
@@ -15542,7 +16616,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Equip to apply. +5 STR. Success Chance; 101% Can only be used on Premium Equips! ",
-            "tier": "Premium"
+            "tier": "Premium",
+            "effects": {
+                "STR": 5
+            },
+            "success": 101,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StonePremAGI", <StoneItemModel>{
             "internalName": "StonePremAGI",
@@ -15553,7 +16632,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Equip to apply. +5 AGI. Success Chance; 101% Can only be used on Premium Equips! ",
-            "tier": "Premium"
+            "tier": "Premium",
+            "effects": {
+                "AGI": 5
+            },
+            "success": 101,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StonePremWIS", <StoneItemModel>{
             "internalName": "StonePremWIS",
@@ -15564,7 +16648,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Equip to apply. +5 WIS. Success Chance; 101% Can only be used on Premium Equips! ",
-            "tier": "Premium"
+            "tier": "Premium",
+            "effects": {
+                "WIS": 5
+            },
+            "success": 101,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StonePremLUK", <StoneItemModel>{
             "internalName": "StonePremLUK",
@@ -15575,7 +16664,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto any Equip to apply. +5 LUK. Success Chance; 101% Can only be used on Premium Equips! ",
-            "tier": "Premium"
+            "tier": "Premium",
+            "effects": {
+                "LUK": 5
+            },
+            "success": 101,
+            "slotsUsed": 1
         }),
         new BaseItemBase("IceMountains2", <DescItemModel>{
             "internalName": "IceMountains2",
@@ -15635,6 +16729,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 9,
             "reach": 70
@@ -17541,7 +18636,7 @@ export const initSpecificItemRepo = () => {
         }),
         new BaseItemBase("W7item0", <DescItemModel>{
             "internalName": "W7item0",
-            "displayName": "Strung Jewels",
+            "displayName": "Rockenstone",
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "Type": "Sail Treasure",
@@ -17551,7 +18646,7 @@ export const initSpecificItemRepo = () => {
         }),
         new BaseItemBase("W7item1", <DescItemModel>{
             "internalName": "W7item1",
-            "displayName": "Strung Jewels",
+            "displayName": "Sheetmetal",
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "Type": "Sail Treasure",
@@ -17561,7 +18656,7 @@ export const initSpecificItemRepo = () => {
         }),
         new BaseItemBase("W7item2", <DescItemModel>{
             "internalName": "W7item2",
-            "displayName": "Strung Jewels",
+            "displayName": "Popcorn",
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "Type": "Sail Treasure",
@@ -17571,7 +18666,7 @@ export const initSpecificItemRepo = () => {
         }),
         new BaseItemBase("W7item3", <DescItemModel>{
             "internalName": "W7item3",
-            "displayName": "Strung Jewels",
+            "displayName": "Pillario",
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dQuest,
             "Type": "Sail Treasure",
@@ -20028,6 +21123,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% Drop Rate",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 0,
             "family": "STR",
             "rarity": "Hyper",
@@ -20053,6 +21149,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% All Stats",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "AGI",
             "rarity": "Hyper",
@@ -20078,6 +21175,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Total Damage",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "family": "WIS",
             "rarity": "Hyper",
@@ -20103,6 +21201,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Multikill Per Tier",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "LUK",
             "rarity": "Hyper",
@@ -20128,6 +21227,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Drop Rate",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "family": "STR",
             "rarity": "Hyper",
@@ -20153,6 +21253,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% All Stats",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "family": "AGI",
             "rarity": "Hyper",
@@ -20178,6 +21279,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Total Damage",
             "misc2": "",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 0,
             "family": "WIS",
             "rarity": "Hyper",
@@ -20203,6 +21305,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% Multikill Per Tier",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 0,
             "family": "LUK",
             "rarity": "Hyper",
@@ -20228,6 +21331,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "STR",
             "rarity": "Bronze",
@@ -20253,6 +21357,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "STR",
             "rarity": "Silver",
@@ -20278,6 +21383,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "STR",
             "rarity": "Gold",
@@ -20303,6 +21409,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "STR",
             "rarity": "Platinum",
@@ -20328,6 +21435,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "STR",
             "rarity": "Dementia",
@@ -20353,6 +21461,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "AGI",
             "rarity": "Bronze",
@@ -20378,6 +21487,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "AGI",
             "rarity": "Silver",
@@ -20403,6 +21513,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "AGI",
             "rarity": "Gold",
@@ -20428,6 +21539,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "AGI",
             "rarity": "Platinum",
@@ -20453,6 +21565,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "AGI",
             "rarity": "Dementia",
@@ -20478,6 +21591,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "WIS",
             "rarity": "Bronze",
@@ -20503,6 +21617,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "WIS",
             "rarity": "Silver",
@@ -20528,6 +21643,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "WIS",
             "rarity": "Gold",
@@ -20553,6 +21669,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "WIS",
             "rarity": "Platinum",
@@ -20578,6 +21695,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "WIS",
             "rarity": "Dementia",
@@ -20603,6 +21721,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "LUK",
             "rarity": "Bronze",
@@ -20628,6 +21747,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "LUK",
             "rarity": "Silver",
@@ -20653,6 +21773,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "LUK",
             "rarity": "Gold",
@@ -20678,6 +21799,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "LUK",
             "rarity": "Platinum",
@@ -20703,6 +21825,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "LUK",
             "rarity": "Dementia",
@@ -20728,6 +21851,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5 Base Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "family": "Damage",
             "rarity": "Bronze",
@@ -20753,6 +21877,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10 Base Damage",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "family": "Damage",
             "rarity": "Silver",
@@ -20778,6 +21903,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20 Base Damage",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "family": "Damage",
             "rarity": "Golden",
@@ -20803,6 +21929,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50 Base Damage",
             "misc2": "",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "family": "Damage",
             "rarity": "Platinum",
@@ -20828,6 +21955,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100 Base Damage",
             "misc2": "",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "family": "Damage",
             "rarity": "Dementia",
@@ -20853,6 +21981,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Movement Speed",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Speed",
             "rarity": "Platinum",
@@ -20878,6 +22007,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% Money",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 0,
             "family": "Money",
             "rarity": "Silver",
@@ -20903,6 +22033,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Money",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "family": "Money",
             "rarity": "Golden",
@@ -20928,6 +22059,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Mining",
             "rarity": "Bronze",
@@ -20953,6 +22085,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Mining",
             "rarity": "Silver",
@@ -20978,6 +22111,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Mining",
             "rarity": "Golden",
@@ -21003,6 +22137,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Mining",
             "rarity": "Platinum",
@@ -21028,6 +22163,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 0,
             "family": "Mining",
             "rarity": "Dementia",
@@ -21053,6 +22189,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Choppin",
             "rarity": "Bronze",
@@ -21078,6 +22215,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Choppin",
             "rarity": "Silver",
@@ -21103,6 +22241,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Choppin",
             "rarity": "Golden",
@@ -21128,6 +22267,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Choppin",
             "rarity": "Platinum",
@@ -21153,6 +22293,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 0,
             "family": "Choppin",
             "rarity": "Dementia",
@@ -21178,6 +22319,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Fishing",
             "rarity": "Bronze",
@@ -21203,6 +22345,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Fishing",
             "rarity": "Silver",
@@ -21228,6 +22371,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Fishing",
             "rarity": "Golden",
@@ -21253,6 +22397,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Fishin Efficincy",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Fishing",
             "rarity": "Platinum",
@@ -21278,6 +22423,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Fishin Efficincy",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 0,
             "family": "Fishing",
             "rarity": "Dementia",
@@ -21303,6 +22449,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Catching",
             "rarity": "Bronze",
@@ -21328,6 +22475,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Catching",
             "rarity": "Silver",
@@ -21353,6 +22501,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Catching",
             "rarity": "Golden",
@@ -21378,6 +22527,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Catch Efficincy",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Catching",
             "rarity": "Platinum",
@@ -21403,6 +22553,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Catch Efficincy",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 0,
             "family": "Catching",
             "rarity": "Dementia",
@@ -21428,6 +22579,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Drop Rate",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "family": "Sixes",
             "rarity": "Silver",
@@ -21453,6 +22605,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "7% Drop Rate",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 0,
             "family": "Sixes",
             "rarity": "Golden",
@@ -21478,6 +22631,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Drop Rate",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "family": "Sixes",
             "rarity": "Platinum",
@@ -21503,6 +22657,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Drop Rate",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "family": "Sixes",
             "rarity": "Dementia",
@@ -21528,6 +22683,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "2% Drop Rate",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Pop",
             "rarity": "Bronze",
@@ -21553,6 +22709,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "3% Drop Rate",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "family": "Pop",
             "rarity": "Silver",
@@ -21578,6 +22735,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "4% Drop Rate",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 0,
             "family": "Pop",
             "rarity": "Golden",
@@ -21603,6 +22761,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "6% Drop Rate",
             "misc2": "",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 0,
             "family": "Pop",
             "rarity": "Platinum",
@@ -21628,6 +22787,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "9% Drop Rate",
             "misc2": "",
+            "misc1Value": 9,
             "upgradeSlotsLeft": 0,
             "family": "Pop",
             "rarity": "Dementia",
@@ -21653,6 +22813,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Multikill",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 0,
             "family": "Multikill",
             "rarity": "Bronze",
@@ -21678,6 +22839,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Multikill",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Multikill",
             "rarity": "Silver",
@@ -21703,6 +22865,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Multikill",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "family": "Multikill",
             "rarity": "Golden",
@@ -21728,6 +22891,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Multikill",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "family": "Multikill",
             "rarity": "Platinum",
@@ -21753,6 +22917,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Multikill",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "family": "Multikill",
             "rarity": "Dementia",
@@ -21778,6 +22943,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% XP From Monsters",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 0,
             "family": "Experience",
             "rarity": "Bronze",
@@ -21803,6 +22969,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% XP From Monsters",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 0,
             "family": "Experience",
             "rarity": "Silver",
@@ -21828,6 +22995,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% XP From Monsters",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Experience",
             "rarity": "Golden",
@@ -21853,6 +23021,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% XP From Monsters",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "family": "Experience",
             "rarity": "Platinum",
@@ -21878,6 +23047,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% XP From Monsters",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 0,
             "family": "Experience",
             "rarity": "Dementia",
@@ -21903,6 +23073,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Card Drop Chance",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 0,
             "family": "Card",
             "rarity": "Bronze",
@@ -21928,6 +23099,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Card Drop Chance",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "family": "Card",
             "rarity": "Silver",
@@ -21953,6 +23125,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Card Drop Chance",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "family": "Card",
             "rarity": "Golden",
@@ -21978,6 +23151,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "7% Card Drop Chance",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 0,
             "family": "Card",
             "rarity": "Platinum",
@@ -22003,6 +23177,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Card Drop Chance",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "family": "Card",
             "rarity": "Dementia",
@@ -22028,6 +23203,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Defence",
             "rarity": "Bronze",
@@ -22053,6 +23229,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Defence",
             "rarity": "Silver",
@@ -22078,6 +23255,7 @@ export const initSpecificItemRepo = () => {
             "defence": 6,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Defence",
             "rarity": "Golden",
@@ -22103,6 +23281,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Defence",
             "rarity": "Platinum",
@@ -22128,6 +23307,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Defence",
             "rarity": "Dementia",
@@ -22153,6 +23333,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Trapping",
             "rarity": "Bronze",
@@ -22178,6 +23359,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Trapping",
             "rarity": "Silver",
@@ -22203,6 +23385,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Trapping",
             "rarity": "Golden",
@@ -22228,6 +23411,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Trapping",
             "rarity": "Platinum",
@@ -22253,6 +23437,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Trapping",
             "rarity": "Dementia",
@@ -22278,6 +23463,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Build Spd",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 0,
             "family": "Construction",
             "rarity": "Bronze",
@@ -22303,6 +23489,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Build Spd",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "family": "Construction",
             "rarity": "Silver",
@@ -22328,6 +23515,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Build Spd",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "family": "Construction",
             "rarity": "Golden",
@@ -22353,6 +23541,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Build Spd",
             "misc2": "",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 0,
             "family": "Construction",
             "rarity": "Platinum",
@@ -22378,6 +23567,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Build Spd",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "family": "Construction",
             "rarity": "Dementia",
@@ -22403,6 +23593,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Worship",
             "rarity": "Bronze",
@@ -22428,6 +23619,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Worship",
             "rarity": "Silver",
@@ -22453,6 +23645,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Worship",
             "rarity": "Golden",
@@ -22478,6 +23671,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Worship",
             "rarity": "Platinum",
@@ -22503,6 +23697,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "family": "Worship",
             "rarity": "Dementia",
@@ -22528,6 +23723,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "4% Defence",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 0,
             "family": "Bosses",
             "rarity": "Granite",
@@ -22553,6 +23749,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Boss Damage",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "family": "Bosses",
             "rarity": "Skeletal",
@@ -22578,6 +23775,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "4% Total Damage",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 0,
             "family": "Bosses",
             "rarity": "Frozen",
@@ -22603,6 +23801,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "family": "Slush",
             "rarity": "Slushy",
@@ -22628,6 +23827,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "14% Drop Rate",
             "misc2": "",
+            "misc1Value": 14,
             "upgradeSlotsLeft": 0,
             "family": "Lava",
             "rarity": "Magma",
@@ -22653,6 +23853,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "3% All Stats",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "family": "Troll",
             "rarity": "Jagged",
@@ -22678,6 +23879,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "12% Money",
             "misc2": "1% Drop Rate",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 0,
             "family": "Frog",
             "rarity": "Grumpy",
@@ -22703,6 +23905,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "8% Drop Rate",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 0,
             "family": "Knight",
             "rarity": "Vigilant",
@@ -22728,6 +23931,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% All Afk Gain",
             "misc2": "2% Total Damage",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "family": "Kruk",
             "rarity": "Molten",
@@ -22753,6 +23957,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "10% All Stats",
             "misc2": "10% Skill Efficiency",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "family": "Emp",
             "rarity": "Gilded",
@@ -24350,6 +25555,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "163 Frames",
             "misc2": "",
+            "misc1Value": 163,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24373,6 +25579,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "100% Damage Bonus",
             "misc2": "60% Drop Rate",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24396,6 +25603,7 @@ export const initSpecificItemRepo = () => {
             "defence": 40,
             "misc1": "60% All Afk Gain",
             "misc2": "50% Damage Bonus",
+            "misc1Value": 60,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24419,6 +25627,7 @@ export const initSpecificItemRepo = () => {
             "defence": 40,
             "misc1": "100% Bonus Class Exp",
             "misc2": "75% Drop Rate",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24442,6 +25651,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "100% Bonus Kills",
             "misc2": "25% Afk Gains Multi",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24465,6 +25675,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "50% Bonus Drop Rate",
             "misc2": "300% Extra Money",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24488,6 +25699,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "200% Damage Bonus",
             "misc2": "150% Bonus Kills",
+            "misc1Value": 200,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24511,6 +25723,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "300% Bonus Mc Drops",
             "misc2": "",
+            "misc1Value": 300,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24534,6 +25747,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "250% Bonus Kills",
             "misc2": "",
+            "misc1Value": 250,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24557,6 +25771,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "200% Bonus Drop Rate",
             "misc2": "",
+            "misc1Value": 200,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -24580,6 +25795,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "+[1, 2, 5] Base Defence",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24602,6 +25818,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "+[2, 3, 5] Accuracy",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24624,6 +25841,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "+[1, 1.5, 2] % Movement Speed",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24646,6 +25864,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "+[5, 10, 20] Base Damage",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24668,6 +25887,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "+[3, 6, 10] % Card Drop Chance",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24690,6 +25910,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "+[4, 7, 10] % Money",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24712,6 +25933,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "+[2, 4, 6] Str OR +[2, 4, 6] Agi",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24734,6 +25956,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "+[2, 4, 6] Wis OR +[2, 4, 6] Luk",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24756,6 +25979,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[1, 2, 4] % Defence",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24778,6 +26002,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[8, 12, 20] % Mining Xp Gain",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24800,6 +26025,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[1.5, 2.5, 3] % Total Damage",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24822,6 +26048,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[3, 5, 8] % Drop Rate",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24844,6 +26071,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[3, 4, 6] % Basic Atk Speed",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24866,6 +26094,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[1.5, 2.5, 3] % Crit Chance",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24888,6 +26117,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[8, 12, 20] % Fishing Xp Gain",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24910,6 +26140,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[4, 6, 10] % Xp From Monsters",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24932,6 +26163,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "+[5, 7, 12] % Multikill",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24954,6 +26186,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "+[3, 5, 8] % Defence",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24976,6 +26209,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "+[2, 4, 6] % Str OR +[2, 4, 6] % Agi",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -24998,6 +26232,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "+[2, 3, 5] % All Afk Gain",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -25020,6 +26255,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "+[3, 4, 7] % Total Damage",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -25042,6 +26278,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "+[2, 4, 6] % Wis OR +[2, 4, 6] % Luk",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -25064,6 +26301,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "+[3, 4, 6] % Mob Respawn",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -25086,6 +26324,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "+[1, 1.5, 2] % All Skill Speed",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -25108,6 +26347,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "+[1, 2.5, 4] % All Stats",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": true
         }),
@@ -25130,6 +26370,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": false
         }),
@@ -25152,6 +26393,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": false
         }),
@@ -25174,6 +26416,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": false
         }),
@@ -25196,6 +26439,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": false
         }),
@@ -25218,6 +26462,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "30% Money",
             "misc2": "5% Damage Multi",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "secondBonusRolled": false
         }),
@@ -25240,6 +26485,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "Mining",
             "skillPower": 2,
@@ -25264,6 +26510,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Mining",
             "skillPower": 6,
@@ -25288,6 +26535,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Mining",
             "skillPower": 10,
@@ -25312,6 +26560,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Mining",
             "skillPower": 13,
@@ -25336,6 +26585,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 3,
             "skill": "Mining",
             "skillPower": 16,
@@ -25360,6 +26610,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 3,
             "skill": "Mining",
             "skillPower": 19,
@@ -25384,6 +26635,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 4,
             "skill": "Mining",
             "skillPower": 24,
@@ -25408,6 +26660,7 @@ export const initSpecificItemRepo = () => {
             "defence": 7,
             "misc1": "12% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 4,
             "skill": "Mining",
             "skillPower": 30,
@@ -25432,6 +26685,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "16% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 16,
             "upgradeSlotsLeft": 5,
             "skill": "Mining",
             "skillPower": 35,
@@ -25456,6 +26710,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "20% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 5,
             "skill": "Mining",
             "skillPower": 42,
@@ -25480,6 +26735,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "25% Mining Efficincy",
             "misc2": "10% Money",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 6,
             "skill": "Mining",
             "skillPower": 51,
@@ -25504,6 +26760,7 @@ export const initSpecificItemRepo = () => {
             "defence": 35,
             "misc1": "35% Mining Efficincy",
             "misc2": "10% Drop Rate",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 7,
             "skill": "Mining",
             "skillPower": 62,
@@ -25528,9 +26785,35 @@ export const initSpecificItemRepo = () => {
             "defence": 45,
             "misc1": "50% Mining Efficincy",
             "misc2": "2% Damage Bonus",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 8,
             "skill": "Mining",
             "skillPower": 75,
+            "speed": 8
+        }),
+        new BaseItemBase("EquipmentTools17", <ToolItemModel>{
+            "internalName": "EquipmentTools17",
+            "displayName": "Brimstone Pickaxe",
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aPick,
+            "Type": "Pickaxe",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 130,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 100,
+            "agility": 40,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 50,
+            "misc1": "75% Mining Efficincy",
+            "misc2": "10% Damage Bonus",
+            "misc1Value": 75,
+            "upgradeSlotsLeft": 8,
+            "skill": "Mining",
+            "skillPower": 90,
             "speed": 8
         }),
         new BaseItemBase("EquipmentTools10", <ToolItemModel>{
@@ -25552,6 +26835,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "2% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 6,
             "skill": "Mining",
             "skillPower": 18,
@@ -25576,6 +26860,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Chop Efficiency",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 6,
             "skill": "Mining",
             "skillPower": 5,
@@ -25600,6 +26885,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "Choppin",
             "skillPower": 3,
@@ -25624,6 +26910,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Choppin",
             "skillPower": 7,
@@ -25648,6 +26935,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Choppin",
             "skillPower": 10,
@@ -25672,6 +26960,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 6,
             "skill": "Choppin",
             "skillPower": 18,
@@ -25696,6 +26985,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Choppin",
             "skillPower": 14,
@@ -25720,6 +27010,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Choppin",
             "skillPower": 18,
@@ -25744,6 +27035,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Choppin",
             "skillPower": 23,
@@ -25768,6 +27060,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Choppin",
             "skillPower": 26,
@@ -25792,6 +27085,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Choppin",
             "skillPower": 29,
@@ -25816,6 +27110,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "Choppin",
             "skillPower": 35,
@@ -25840,6 +27135,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "Choppin",
             "skillPower": 40,
@@ -25864,6 +27160,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Chop Efficiency",
             "misc2": "10% Money",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 6,
             "skill": "Choppin",
             "skillPower": 50,
@@ -25888,6 +27185,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Chop Efficiency",
             "misc2": "10% Drop Rate",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 7,
             "skill": "Choppin",
             "skillPower": 62,
@@ -25912,6 +27210,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Mining Efficincy",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 6,
             "skill": "Choppin",
             "skillPower": 5,
@@ -25936,9 +27235,35 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Chop Efficiency",
             "misc2": "2% Damage Bonus",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 8,
             "skill": "Choppin",
             "skillPower": 75,
+            "speed": 9
+        }),
+        new BaseItemBase("EquipmentToolsHatchet14", <ToolItemModel>{
+            "internalName": "EquipmentToolsHatchet14",
+            "displayName": "Brimstone Choppah",
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aHatchet,
+            "Type": "Hatchet",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 15,
+            "levelReqToEquip": 130,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 0,
+            "agility": 0,
+            "wisdom": 120,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "50% Chop Efficiency",
+            "misc2": "10% Damage Bonus",
+            "misc1Value": 50,
+            "upgradeSlotsLeft": 8,
+            "skill": "Choppin",
+            "skillPower": 90,
             "speed": 9
         }),
         new BaseItemBase("FishingRod1", <ToolItemModel>{
@@ -25960,6 +27285,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
             "skillPower": 3,
@@ -25984,6 +27310,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
             "skillPower": 8,
@@ -26008,6 +27335,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Fishing",
             "skillPower": 13,
@@ -26032,6 +27360,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Fishing",
             "skillPower": 19,
@@ -26056,6 +27385,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Fishing",
             "skillPower": 25,
@@ -26080,6 +27410,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Fishing",
             "skillPower": 30,
@@ -26104,6 +27435,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Fishing",
             "skillPower": 36,
@@ -26128,6 +27460,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Fishing",
             "skillPower": 43,
@@ -26152,6 +27485,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "Fishing",
             "skillPower": 50,
@@ -26176,6 +27510,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "Fishing",
             "skillPower": 60,
@@ -26200,6 +27535,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Fishin Efficincy",
             "misc2": "10% Money",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 6,
             "skill": "Fishing",
             "skillPower": 72,
@@ -26224,6 +27560,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Fishin Efficincy",
             "misc2": "10% Drop Rate",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 7,
             "skill": "Fishing",
             "skillPower": 85,
@@ -26248,9 +27585,35 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Fishin Efficincy",
             "misc2": "2% Damage Bonus",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 8,
             "skill": "Fishing",
             "skillPower": 110,
+            "speed": 8
+        }),
+        new BaseItemBase("FishingRod14", <ToolItemModel>{
+            "internalName": "FishingRod14",
+            "displayName": "Brimstone Rod",
+            "sellPrice": 10000,
+            "typeGen": TypeGenEnum.aFishingRod,
+            "Type": "Fishing Rod",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 15,
+            "levelReqToEquip": 130,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 125,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "50% Fishin Efficincy",
+            "misc2": "10% Damage Bonus",
+            "misc1Value": 50,
+            "upgradeSlotsLeft": 8,
+            "skill": "Fishing",
+            "skillPower": 140,
             "speed": 8
         }),
         new BaseItemBase("CatchingNet1", <ToolItemModel>{
@@ -26272,6 +27635,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Catching",
             "skillPower": 4,
@@ -26296,6 +27660,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Catching",
             "skillPower": 9,
@@ -26320,6 +27685,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Catching",
             "skillPower": 14,
@@ -26344,6 +27710,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Catching",
             "skillPower": 20,
@@ -26368,6 +27735,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Catching",
             "skillPower": 26,
@@ -26392,6 +27760,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Catching",
             "skillPower": 31,
@@ -26416,6 +27785,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Catching",
             "skillPower": 37,
@@ -26440,6 +27810,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Catching",
             "skillPower": 45,
@@ -26464,6 +27835,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "Catching",
             "skillPower": 55,
@@ -26488,6 +27860,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "Catching",
             "skillPower": 65,
@@ -26512,6 +27885,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Catch Efficincy",
             "misc2": "15% Money",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 6,
             "skill": "Catching",
             "skillPower": 78,
@@ -26536,6 +27910,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Catch Efficincy",
             "misc2": "10% Drop Rate",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 7,
             "skill": "Catching",
             "skillPower": 92,
@@ -26560,6 +27935,32 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Catch Efficincy",
             "misc2": "2% Damage Bonus",
+            "misc1Value": 25,
+            "upgradeSlotsLeft": 8,
+            "skill": "Catching",
+            "skillPower": 110,
+            "speed": 8
+        }),
+        new BaseItemBase("CatchingNet14", <ToolItemModel>{
+            "internalName": "CatchingNet14",
+            "displayName": "Brimstone Netting",
+            "sellPrice": 17000,
+            "typeGen": TypeGenEnum.aBugNet,
+            "Type": "Bug Catching Net",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 1,
+            "levelReqToEquip": 130,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 25,
+            "agility": 70,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "50% Catch Efficincy",
+            "misc2": "10% Damage Bonus",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 8,
             "skill": "Catching",
             "skillPower": 110,
@@ -26584,6 +27985,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "Trapping",
             "skillPower": 4,
@@ -26637,6 +28039,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "Trapping",
             "skillPower": 8,
@@ -26696,6 +28099,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Trapping",
             "skillPower": 13,
@@ -26755,6 +28159,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Trapping",
             "skillPower": 20,
@@ -26808,6 +28213,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Trapping",
             "skillPower": 26,
@@ -26861,6 +28267,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Trapping",
             "skillPower": 34,
@@ -26914,6 +28321,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Trapping",
             "skillPower": 45,
@@ -26979,6 +28387,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Trapping",
             "skillPower": 55,
@@ -27044,6 +28453,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Money",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 5,
             "skill": "Trapping",
             "skillPower": 67,
@@ -27109,6 +28519,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% All Afk Gain",
             "misc2": "10% Drop Rate",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 6,
             "skill": "Trapping",
             "skillPower": 80,
@@ -27174,9 +28585,76 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% All Afk Gain",
             "misc2": "5% Damage Bonus",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 7,
             "skill": "Trapping",
             "skillPower": 110,
+            "speed": 4,
+            "trapBox": {
+                "times": [
+                    {
+                        "time": 1200,
+                        "qtyX": 2,
+                        "expX": 0,
+                        "shinyX": 4
+                    },
+                    {
+                        "time": 3600,
+                        "qtyX": 4,
+                        "expX": 0,
+                        "shinyX": 8
+                    },
+                    {
+                        "time": 36000,
+                        "qtyX": 21,
+                        "expX": 0,
+                        "shinyX": 38
+                    },
+                    {
+                        "time": 144000,
+                        "qtyX": 70,
+                        "expX": 0,
+                        "shinyX": 125
+                    },
+                    {
+                        "time": 576000,
+                        "qtyX": 250,
+                        "expX": 0,
+                        "shinyX": 375
+                    },
+                    {
+                        "time": 2419000,
+                        "qtyX": 550,
+                        "expX": 0,
+                        "shinyX": 1150
+                    }
+                ],
+                "displayName": "Royal Traps"
+            }
+        }),
+        new BaseItemBase("TrapBoxSet12", <TrapBoxItemModel>{
+            "internalName": "TrapBoxSet12",
+            "displayName": "Brimstone Traps",
+            "sellPrice": 6,
+            "typeGen": TypeGenEnum.aTrap,
+            "Type": "Trap Box Set",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 1,
+            "levelReqToEquip": 130,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 0,
+            "agility": 150,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "10% All Afk Gain",
+            "misc2": "20% Damage Bonus",
+            "misc1Value": 10,
+            "upgradeSlotsLeft": 7,
+            "skill": "Trapping",
+            "skillPower": 140,
             "speed": 4,
             "trapBox": {
                 "times": [
@@ -27239,6 +28717,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "Worship",
             "skillPower": 4,
@@ -27264,6 +28743,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 1,
             "skill": "Worship",
             "skillPower": 8,
@@ -27289,6 +28769,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Worship",
             "skillPower": 13,
@@ -27314,6 +28795,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 2,
             "skill": "Worship",
             "skillPower": 20,
@@ -27339,6 +28821,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Worship",
             "skillPower": 26,
@@ -27364,6 +28847,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Worship",
             "skillPower": 34,
@@ -27389,6 +28873,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Worship",
             "skillPower": 45,
@@ -27414,6 +28899,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "250 Base Damage",
             "misc2": "2% All Stats",
+            "misc1Value": 250,
             "upgradeSlotsLeft": 0,
             "skill": "Worship",
             "skillPower": 10,
@@ -27439,6 +28925,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Total Damage",
             "misc2": "3% All Stats",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 5,
             "skill": "Worship",
             "skillPower": 55,
@@ -27464,6 +28951,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Money",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 5,
             "skill": "Worship",
             "skillPower": 63,
@@ -27489,6 +28977,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% All Afk Gain",
             "misc2": "10% Drop Rate",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 6,
             "skill": "Worship",
             "skillPower": 70,
@@ -27514,9 +29003,36 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "6% All Afk Gain",
             "misc2": "5% Damage Bonus",
+            "misc1Value": 6,
             "upgradeSlotsLeft": 7,
             "skill": "Worship",
             "skillPower": 90,
+            "speed": 10,
+            "maxCharge": 6000
+        }),
+        new BaseItemBase("WorshipSkull13", <SkullItemModel>{
+            "internalName": "WorshipSkull13",
+            "displayName": "Brimstone Skull",
+            "sellPrice": 100,
+            "typeGen": TypeGenEnum.aSkull,
+            "Type": "Worship Skull",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 6000,
+            "levelReqToEquip": 180,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 0,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "10% All Afk Gain",
+            "misc2": "20% Damage Bonus",
+            "misc1Value": 10,
+            "upgradeSlotsLeft": 7,
+            "skill": "Worship",
+            "skillPower": 115,
             "speed": 10,
             "maxCharge": 6000
         }),
@@ -27539,6 +29055,7 @@ export const initSpecificItemRepo = () => {
             "defence": 10,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Laboratory",
             "skillPower": 50,
@@ -27563,6 +29080,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 3,
             "skill": "Laboratory",
             "skillPower": 70,
@@ -27587,6 +29105,7 @@ export const initSpecificItemRepo = () => {
             "defence": 23,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Laboratory",
             "skillPower": 100,
@@ -27611,6 +29130,7 @@ export const initSpecificItemRepo = () => {
             "defence": 35,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 4,
             "skill": "Laboratory",
             "skillPower": 150,
@@ -30054,6 +31574,16 @@ export const initSpecificItemRepo = () => {
             "craftCategory": undefined,
             "description": "Unlocks the 7th tab of craftable items for all anvils! "
         }),
+        new BaseItemBase("EquipmentSmithingTabs8", <DescItemModel>{
+            "internalName": "EquipmentSmithingTabs8",
+            "displayName": "Anvil Tab 8",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dQuest,
+            "Type": "Anvil Expansion",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "description": "Unlocks the 8th tab of craftable items for all anvils! "
+        }),
         new BaseItemBase("EquipmentStatues1", <StatueItemModel>{
             "internalName": "EquipmentStatues1",
             "displayName": "Power Statue",
@@ -30997,6 +32527,16 @@ export const initSpecificItemRepo = () => {
             "craftCategory": undefined,
             "description": "You shouldnt be reading this... "
         }),
+        new BaseItemBase("Quest121", <DescItemModel>{
+            "internalName": "Quest121",
+            "displayName": "Crystal Skull",
+            "sellPrice": 50,
+            "typeGen": TypeGenEnum.dQuest,
+            "Type": "Dungeon Evaporate",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "description": "You shouldnt be reading this... "
+        }),
         new BaseItemBase("Tach0", <DescItemModel>{
             "internalName": "Tach0",
             "displayName": "Singulon",
@@ -31109,6 +32649,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Arcanist Dmg",
             "misc2": "1% Extra Tachyons",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 80
@@ -31132,6 +32673,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Arcanist Acc",
             "misc2": "1% Extra Tachyons",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -31155,6 +32697,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Extra Dust",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 5,
             "speed": 5,
             "reach": 220
@@ -31178,6 +32721,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Ice Element Dmg",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 5,
             "speed": 5,
             "reach": 220
@@ -31201,6 +32745,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Fire Element Dmg",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 5,
             "speed": 5,
             "reach": 220
@@ -31224,6 +32769,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Wind Element Dmg",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 5,
             "speed": 5,
             "reach": 220
@@ -31247,6 +32793,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Grass Element Dmg",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 5,
             "speed": 5,
             "reach": 220
@@ -31270,6 +32817,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Grass Element Dmg",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -31293,6 +32841,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Ice Element Dmg",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -31316,6 +32865,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Fire Element Dmg",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -31339,6 +32889,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Wind Element Dmg",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -31362,6 +32913,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Tempest Damage",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -31385,6 +32937,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Tempest Defence",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -31408,6 +32961,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Extra Dust",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -31431,6 +32985,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Tempest Crit Dmg",
             "misc2": "",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 3,
             "skill": "",
             "skillPower": 0
@@ -31454,6 +33009,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Tempest Atk Spd",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 1,
             "skill": "",
             "skillPower": 0
@@ -31467,7 +33023,12 @@ export const initSpecificItemRepo = () => {
             "kind": "Consumable",
             "craftCategory": undefined,
             "description": "Drag onto Tempest Ring to apply. +5 Misc Bonus. Success Chance; 60% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "Tempest"
+            "tier": "Tempest",
+            "effects": {
+                "Misc_Bonus": 5
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneTempestR1", <StoneItemModel>{
             "internalName": "StoneTempestR1",
@@ -31477,8 +33038,14 @@ export const initSpecificItemRepo = () => {
             "Type": "Upgrade",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Drag onto Tempest Ring to apply. +1 Tool Skill Power, +9 Misc Bonus. Success Chance; 30% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "Tempest"
+            "description": "Drag onto Tempest Ring to apply. +1 Weapon Power, +9 Misc Bonus. Success Chance; 30% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
+            "tier": "Tempest",
+            "effects": {
+                "Weapon_Power": 1,
+                "Misc_Bonus": 9
+            },
+            "success": 30,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneTempestR2", <StoneItemModel>{
             "internalName": "StoneTempestR2",
@@ -31488,8 +33055,14 @@ export const initSpecificItemRepo = () => {
             "Type": "Upgrade",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Drag onto Tempest Ring to apply. +3 Tool Skill Power, +25 Misc Bonus. Success Chance; 10% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "Tempest"
+            "description": "Drag onto Tempest Ring to apply. +3 Weapon Power, +25 Misc Bonus. Success Chance; 10% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
+            "tier": "Tempest",
+            "effects": {
+                "Weapon_Power": 3,
+                "Misc_Bonus": 25
+            },
+            "success": 10,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneTempestB0", <StoneItemModel>{
             "internalName": "StoneTempestB0",
@@ -31499,8 +33072,14 @@ export const initSpecificItemRepo = () => {
             "Type": "Upgrade",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Drag onto Tempest Bow to apply. +3 Tool Skill Power, +10 Misc Bonus. Success Chance; 60% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "Tempest"
+            "description": "Drag onto Tempest Bow to apply. +3 Weapon Power, +10 Misc Bonus. Success Chance; 60% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
+            "tier": "Tempest",
+            "effects": {
+                "Weapon_Power": 3,
+                "Misc_Bonus": 10
+            },
+            "success": 60,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneTempestB1", <StoneItemModel>{
             "internalName": "StoneTempestB1",
@@ -31510,8 +33089,14 @@ export const initSpecificItemRepo = () => {
             "Type": "Upgrade",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Drag onto Tempest Bow to apply. +5 Tool Skill Power, +15 Misc Bonus. Success Chance; 30% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "Tempest"
+            "description": "Drag onto Tempest Bow to apply. +5 Weapon Power, +15 Misc Bonus. Success Chance; 30% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
+            "tier": "Tempest",
+            "effects": {
+                "Weapon_Power": 5,
+                "Misc_Bonus": 15
+            },
+            "success": 30,
+            "slotsUsed": 1
         }),
         new BaseItemBase("StoneTempestB2", <StoneItemModel>{
             "internalName": "StoneTempestB2",
@@ -31521,8 +33106,14 @@ export const initSpecificItemRepo = () => {
             "Type": "Upgrade",
             "kind": "Consumable",
             "craftCategory": undefined,
-            "description": "Drag onto Tempest Bow to apply. +12 Tool Skill Power, +50 Misc Bonus. Success Chance; 10% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
-            "tier": "Tempest"
+            "description": "Drag onto Tempest Bow to apply. +12 Weapon Power, +50 Misc Bonus. Success Chance; 10% Uses up 1 item slots. WARNING:Slots are used up even if the Upgrade fails! ",
+            "tier": "Tempest",
+            "effects": {
+                "Weapon_Power": 12,
+                "Misc_Bonus": 50
+            },
+            "success": 10,
+            "slotsUsed": 1
         }),
         new BaseItemBase("DungWeaponPunchA1", <WeaponItemModel>{
             "internalName": "DungWeaponPunchA1",
@@ -31543,6 +33134,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 55
@@ -31566,6 +33158,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 55
@@ -31589,6 +33182,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 55
@@ -31612,6 +33206,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 55
@@ -31635,6 +33230,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 55
@@ -31658,6 +33254,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 55
@@ -31681,6 +33278,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 55
@@ -31704,6 +33302,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 55
@@ -31727,6 +33326,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 55
@@ -31750,6 +33350,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 55
@@ -31773,6 +33374,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 55
@@ -31796,6 +33398,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 55
@@ -31819,6 +33422,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 55
@@ -31842,6 +33446,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 55
@@ -31865,6 +33470,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 55
@@ -31888,6 +33494,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 8,
             "reach": 55
@@ -31911,6 +33518,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 8,
             "reach": 55
@@ -31934,6 +33542,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 8,
             "reach": 55
@@ -31957,6 +33566,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 8,
             "reach": 55
@@ -31980,6 +33590,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 8,
             "reach": 55
@@ -32003,6 +33614,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 9,
             "reach": 55
@@ -32026,6 +33638,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 9,
             "reach": 55
@@ -32049,6 +33662,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 9,
             "reach": 55
@@ -32072,6 +33686,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 9,
             "reach": 55
@@ -32095,6 +33710,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 9,
             "reach": 55
@@ -32118,6 +33734,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 10,
             "reach": 55
@@ -32141,6 +33758,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 10,
             "reach": 55
@@ -32164,6 +33782,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 10,
             "reach": 55
@@ -32187,6 +33806,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 10,
             "reach": 55
@@ -32210,6 +33830,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 10,
             "reach": 55
@@ -32233,6 +33854,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 70
@@ -32256,6 +33878,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 70
@@ -32279,6 +33902,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 70
@@ -32302,6 +33926,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 70
@@ -32325,6 +33950,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 70
@@ -32348,6 +33974,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 62
@@ -32371,6 +33998,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 62
@@ -32394,6 +34022,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 62
@@ -32417,6 +34046,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 62
@@ -32440,6 +34070,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 62
@@ -32463,6 +34094,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 95
@@ -32486,6 +34118,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 95
@@ -32509,6 +34142,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 95
@@ -32532,6 +34166,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 95
@@ -32555,6 +34190,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 95
@@ -32578,6 +34214,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 80
@@ -32601,6 +34238,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 80
@@ -32624,6 +34262,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 80
@@ -32647,6 +34286,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 80
@@ -32670,6 +34310,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 80
@@ -32693,6 +34334,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 76
@@ -32716,6 +34358,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 76
@@ -32739,6 +34382,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 76
@@ -32762,6 +34406,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 76
@@ -32785,6 +34430,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 76
@@ -32808,6 +34454,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 88
@@ -32831,6 +34478,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 88
@@ -32854,6 +34502,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 88
@@ -32877,6 +34526,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 88
@@ -32900,6 +34550,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 88
@@ -32923,6 +34574,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 150
@@ -32946,6 +34598,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 150
@@ -32969,6 +34622,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 150
@@ -32992,6 +34646,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 150
@@ -33015,6 +34670,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 150
@@ -33038,6 +34694,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 170
@@ -33061,6 +34718,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 170
@@ -33084,6 +34742,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 170
@@ -33107,6 +34766,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 170
@@ -33130,6 +34790,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 170
@@ -33153,6 +34814,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 175
@@ -33176,6 +34838,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 175
@@ -33199,6 +34862,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 175
@@ -33222,6 +34886,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 175
@@ -33245,6 +34910,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 175
@@ -33268,6 +34934,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 200
@@ -33291,6 +34958,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 200
@@ -33314,6 +34982,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 200
@@ -33337,6 +35006,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 200
@@ -33360,6 +35030,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 200
@@ -33383,6 +35054,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 205
@@ -33406,6 +35078,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 205
@@ -33429,6 +35102,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 205
@@ -33452,6 +35126,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 205
@@ -33475,6 +35150,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 205
@@ -33498,6 +35174,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 230
@@ -33521,6 +35198,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 230
@@ -33544,6 +35222,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 230
@@ -33567,6 +35246,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 230
@@ -33590,6 +35270,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 230
@@ -33613,6 +35294,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 115
@@ -33636,6 +35318,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 115
@@ -33659,6 +35342,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 115
@@ -33682,6 +35366,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 115
@@ -33705,6 +35390,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 115
@@ -33728,6 +35414,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 120
@@ -33751,6 +35438,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 120
@@ -33774,6 +35462,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 120
@@ -33797,6 +35486,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 120
@@ -33820,6 +35510,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 120
@@ -33843,6 +35534,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 145
@@ -33866,6 +35558,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 145
@@ -33889,6 +35582,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 145
@@ -33912,6 +35606,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 145
@@ -33935,6 +35630,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 145
@@ -33958,6 +35654,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 160
@@ -33981,6 +35678,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 160
@@ -34004,6 +35702,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 160
@@ -34027,6 +35726,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 160
@@ -34050,6 +35750,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 6,
             "reach": 160
@@ -34073,6 +35774,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 155
@@ -34096,6 +35798,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 155
@@ -34119,6 +35822,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 155
@@ -34142,6 +35846,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 155
@@ -34165,6 +35870,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 155
@@ -34188,6 +35894,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 170
@@ -34211,6 +35918,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 170
@@ -34234,6 +35942,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 170
@@ -34257,6 +35966,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 170
@@ -34280,6 +35990,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 7,
             "reach": 170
@@ -34303,6 +36014,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 70
@@ -34326,6 +36038,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 70
@@ -34349,6 +36062,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "speed": 5,
             "reach": 70
@@ -34372,6 +36086,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34395,6 +36110,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34418,6 +36134,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34441,6 +36158,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34464,6 +36182,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34487,6 +36206,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34510,6 +36230,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34533,6 +36254,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34556,6 +36278,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34579,6 +36302,7 @@ export const initSpecificItemRepo = () => {
             "defence": 6,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34602,6 +36326,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34625,6 +36350,7 @@ export const initSpecificItemRepo = () => {
             "defence": 2,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34648,6 +36374,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34671,6 +36398,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34694,6 +36422,7 @@ export const initSpecificItemRepo = () => {
             "defence": 6,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34717,6 +36446,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34740,6 +36470,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34763,6 +36494,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34786,6 +36518,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34809,6 +36542,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34832,6 +36566,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34855,6 +36590,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34878,6 +36614,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34901,6 +36638,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34924,6 +36662,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34947,6 +36686,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34970,6 +36710,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -34993,6 +36734,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35016,6 +36758,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35039,6 +36782,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35529,6 +37273,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "20% Food Effect",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35552,6 +37297,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "7% Drop Rate",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35575,6 +37321,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "3% XP From Monsters",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35598,6 +37345,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% Player Height",
             "misc2": "42% Red Colouring",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35621,6 +37369,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Luk",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35644,6 +37393,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "3% Skill Afk Gain",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35667,6 +37417,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% XP From Monsters",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35690,6 +37441,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% XP From Monsters",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35713,6 +37465,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "3% Drop Rate",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35736,6 +37489,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Agi",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35759,6 +37513,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "12% Boss Damage",
             "misc2": "",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35782,6 +37537,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "15% Crit Chance",
             "misc2": "10% Total Damage",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35805,6 +37561,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "35% Skill Exp",
             "misc2": "",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35828,6 +37585,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Money",
             "misc2": "",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35851,6 +37609,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "8% Total Damage",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35874,6 +37633,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35897,6 +37657,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "42% Drop Rate",
             "misc2": "35% Total Damage",
+            "misc1Value": 42,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35920,6 +37681,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% All Afk Gain",
             "misc2": "70% Skill Exp",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35943,6 +37705,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Skill Exp",
             "misc2": "",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35966,6 +37729,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Drop Rate",
             "misc2": "5% Luk",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -35989,6 +37753,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "3% All Stats",
             "misc2": "3% All Afk Gain",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36012,6 +37777,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Damage Multi",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36035,6 +37801,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "10% Afk Gains Multi",
             "misc2": "20% Damage Multi",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36058,6 +37825,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "9% Drop Rate Multi",
             "misc2": "9% Afk Gains Multi",
+            "misc1Value": 9,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36081,6 +37849,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "777% Drop Rate",
             "misc2": "",
+            "misc1Value": 777,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36104,6 +37873,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36127,6 +37897,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "20% Food Effect",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36150,6 +37921,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "7% Drop Rate",
             "misc2": "",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36173,6 +37945,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "3% XP From Monsters",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36196,6 +37969,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% Player Height",
             "misc2": "42% Red Colouring",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36219,6 +37993,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Luk",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36242,6 +38017,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "3% Skill Afk Gain",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36265,6 +38041,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% XP From Monsters",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36288,6 +38065,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% XP From Monsters",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36311,6 +38089,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "3% Drop Rate",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36334,6 +38113,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Agi",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36357,6 +38137,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "12% Boss Damage",
             "misc2": "",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36380,6 +38161,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "15% Crit Chance",
             "misc2": "10% Total Damage",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36403,6 +38185,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "35% Skill Exp",
             "misc2": "",
+            "misc1Value": 35,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36426,6 +38209,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Money",
             "misc2": "",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36449,6 +38233,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "8% Total Damage",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36472,6 +38257,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36495,6 +38281,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "42% Drop Rate",
             "misc2": "35% Total Damage",
+            "misc1Value": 42,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36518,6 +38305,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% All Afk Gain",
             "misc2": "70% Skill Exp",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36541,6 +38329,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Skill Exp",
             "misc2": "",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36564,6 +38353,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Drop Rate",
             "misc2": "5% Luk",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36587,6 +38377,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "3% All Stats",
             "misc2": "3% All Afk Gain",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36610,6 +38401,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Damage Multi",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36633,6 +38425,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "10% Afk Gains Multi",
             "misc2": "20% Damage Multi",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36656,6 +38449,7 @@ export const initSpecificItemRepo = () => {
             "defence": 50,
             "misc1": "9% Drop Rate Multi",
             "misc2": "9% Afk Gains Multi",
+            "misc1Value": 9,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36679,6 +38473,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "777% Drop Rate",
             "misc2": "",
+            "misc1Value": 777,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36702,6 +38497,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% XP From Monsters",
             "misc2": "",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36725,6 +38521,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "20% Skill",
             "misc2": "15% Power Of Will",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36748,6 +38545,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "40% Drop Rate",
             "misc2": "",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36771,6 +38569,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Multikill Per Tier",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36794,6 +38593,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Skill Exp",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36817,6 +38617,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "200% Fishing XP Gain",
             "misc2": "",
+            "misc1Value": 200,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36840,6 +38641,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Fight Afk Gain",
             "misc2": "5% Fishin Efficincy",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36863,6 +38665,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% XP From Monsters",
             "misc2": "4% All Stats",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36886,6 +38689,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Mining XP Gain",
             "misc2": "3% Skill Afk Gain",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36909,6 +38713,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "3% All Afk Gain",
             "misc2": "3% Drop Rate",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36932,6 +38737,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "4% All Afk Gain",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36955,6 +38761,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Damage Multi",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -36978,6 +38785,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "40% Damage Multi",
             "misc2": "",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37001,6 +38809,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "3% All Afk Gain",
             "misc2": "3% Damage Multi",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37024,6 +38833,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "25% All Afk Gain",
             "misc2": "15% Damage Multi",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37047,6 +38857,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "60% Damage Bonus",
             "misc2": "200% Money",
+            "misc1Value": 60,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37070,6 +38881,7 @@ export const initSpecificItemRepo = () => {
             "defence": 44,
             "misc1": "144% Class Exp Multi",
             "misc2": "44% All Afk Gain",
+            "misc1Value": 144,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37093,6 +38905,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "14% All Afk Gain",
             "misc2": "14% Damage Multi",
+            "misc1Value": 14,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37116,6 +38929,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "80% All Afk Gain",
             "misc2": "10% Drop Rate",
+            "misc1Value": 80,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37139,6 +38953,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "25% Drop Rate Multi",
             "misc2": "35% Drop Rate",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37162,6 +38977,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "25% Drop Rate",
             "misc2": "25% Money",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37185,6 +39001,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Drop Rate",
             "misc2": "5% Money",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37208,6 +39025,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "7% Fight Afk Gain",
             "misc2": "7% Skill Afk Gain",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37231,6 +39049,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Total Damage",
             "misc2": "10% Mob Respawn",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37254,6 +39073,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Damage Multi",
             "misc2": "12% Multikill Per Tier",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37277,6 +39097,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Class Exp Multi",
             "misc2": "15% Bonus Money",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37300,6 +39121,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "17% Bonus Kills",
             "misc2": "17% All Stats",
+            "misc1Value": 17,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37323,6 +39145,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Drop Rate Multi",
             "misc2": "20% Afk Gains Multi",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37346,6 +39169,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Drop Rate Multi",
             "misc2": "20% Afk Gains Multi",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37369,6 +39193,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Bonus Class Exp",
             "misc2": "80% XP From Monsters",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37392,6 +39217,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Damage Multi",
             "misc2": "50% Total Damage",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37415,6 +39241,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% XP From Monsters",
             "misc2": "10% Drop Rate",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37438,6 +39265,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Drop Rate Multi",
             "misc2": "100% Money",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37461,6 +39289,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Kills In World 6",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37484,6 +39313,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "5% Drop Rate Multi",
             "misc2": "5% Damage Multi",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37507,6 +39337,7 @@ export const initSpecificItemRepo = () => {
             "defence": 55,
             "misc1": "25% Kills In World 7",
             "misc2": "55% Class Exp Multi",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37530,6 +39361,7 @@ export const initSpecificItemRepo = () => {
             "defence": 70,
             "misc1": "25% Afk Gains Multi",
             "misc2": "25% Bigger Damage",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37553,6 +39385,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "250% XP From Monsters",
             "misc2": "50% Class Exp Multi",
+            "misc1Value": 250,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37576,6 +39409,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Damage Bonus",
             "misc2": "10% Kills In World 7",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37599,6 +39433,31 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% Research Exp",
             "misc2": "",
+            "misc1Value": 100,
+            "upgradeSlotsLeft": 0,
+            "skill": "",
+            "skillPower": 0
+        }),
+        new BaseItemBase("EquipmentNametag45", <ArmourItemModel>{
+            "internalName": "EquipmentNametag45",
+            "displayName": "Evermine Nametag",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "Type": "Nametag",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 1,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 0,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "400% Mining Eff Multi",
+            "misc2": "",
+            "misc1Value": 400,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37622,6 +39481,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37645,6 +39505,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% XP From Monsters",
             "misc2": "",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37668,6 +39529,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "20% Skill",
             "misc2": "15% Power Of Will",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37691,6 +39553,7 @@ export const initSpecificItemRepo = () => {
             "defence": 20,
             "misc1": "40% Drop Rate",
             "misc2": "",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37714,6 +39577,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Multikill Per Tier",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37737,6 +39601,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Skill Exp",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37760,6 +39625,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "200% Fishing XP Gain",
             "misc2": "",
+            "misc1Value": 200,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37783,6 +39649,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Fight Afk Gain",
             "misc2": "5% Fishin Efficincy",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37806,6 +39673,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% XP From Monsters",
             "misc2": "4% All Stats",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37829,6 +39697,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Mining XP Gain",
             "misc2": "3% Skill Afk Gain",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37852,6 +39721,7 @@ export const initSpecificItemRepo = () => {
             "defence": 3,
             "misc1": "3% All Afk Gain",
             "misc2": "3% Drop Rate",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37875,6 +39745,7 @@ export const initSpecificItemRepo = () => {
             "defence": 1,
             "misc1": "4% All Afk Gain",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37898,6 +39769,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Damage Multi",
             "misc2": "",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37921,6 +39793,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "40% Damage Multi",
             "misc2": "",
+            "misc1Value": 40,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37944,6 +39817,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "3% All Afk Gain",
             "misc2": "3% Damage Multi",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37967,6 +39841,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "25% All Afk Gain",
             "misc2": "15% Damage Multi",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -37990,6 +39865,7 @@ export const initSpecificItemRepo = () => {
             "defence": 25,
             "misc1": "60% Damage Bonus",
             "misc2": "200% Money",
+            "misc1Value": 60,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38013,6 +39889,7 @@ export const initSpecificItemRepo = () => {
             "defence": 44,
             "misc1": "144% Class Exp Multi",
             "misc2": "44% All Afk Gain",
+            "misc1Value": 144,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38036,6 +39913,7 @@ export const initSpecificItemRepo = () => {
             "defence": 4,
             "misc1": "14% All Afk Gain",
             "misc2": "14% Damage Multi",
+            "misc1Value": 14,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38059,6 +39937,7 @@ export const initSpecificItemRepo = () => {
             "defence": 30,
             "misc1": "80% All Afk Gain",
             "misc2": "10% Drop Rate",
+            "misc1Value": 80,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38082,6 +39961,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "25% Drop Rate Multi",
             "misc2": "35% Drop Rate",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38105,6 +39985,7 @@ export const initSpecificItemRepo = () => {
             "defence": 15,
             "misc1": "25% Drop Rate",
             "misc2": "25% Money",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38128,6 +40009,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Drop Rate",
             "misc2": "5% Money",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38151,6 +40033,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "7% Fight Afk Gain",
             "misc2": "7% Skill Afk Gain",
+            "misc1Value": 7,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38174,6 +40057,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Total Damage",
             "misc2": "10% Mob Respawn",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38197,6 +40081,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "12% Damage Multi",
             "misc2": "12% Multikill Per Tier",
+            "misc1Value": 12,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38220,6 +40105,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Class Exp Multi",
             "misc2": "15% Bonus Money",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38243,6 +40129,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "17% Bonus Kills",
             "misc2": "17% All Stats",
+            "misc1Value": 17,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38266,6 +40153,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Drop Rate Multi",
             "misc2": "20% Afk Gains Multi",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38289,6 +40177,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "20% Drop Rate Multi",
             "misc2": "20% Afk Gains Multi",
+            "misc1Value": 20,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38312,6 +40201,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Bonus Class Exp",
             "misc2": "80% XP From Monsters",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38335,6 +40225,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Damage Multi",
             "misc2": "50% Total Damage",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38358,6 +40249,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% XP From Monsters",
             "misc2": "10% Drop Rate",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38381,6 +40273,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Drop Rate Multi",
             "misc2": "100% Money",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38404,6 +40297,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Kills In World 6",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38427,6 +40321,7 @@ export const initSpecificItemRepo = () => {
             "defence": 5,
             "misc1": "5% Drop Rate Multi",
             "misc2": "5% Damage Multi",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38450,6 +40345,7 @@ export const initSpecificItemRepo = () => {
             "defence": 55,
             "misc1": "25% Kills In World 7",
             "misc2": "55% Class Exp Multi",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38473,6 +40369,7 @@ export const initSpecificItemRepo = () => {
             "defence": 70,
             "misc1": "25% Afk Gains Multi",
             "misc2": "25% Bigger Damage",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38496,6 +40393,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38519,6 +40417,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38542,6 +40441,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38565,6 +40465,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "250% XP From Monsters",
             "misc2": "50% Class Exp Multi",
+            "misc1Value": 250,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38588,6 +40489,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Damage Bonus",
             "misc2": "10% Kills In World 7",
+            "misc1Value": 50,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38611,6 +40513,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% Best Ever",
             "misc2": "",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38634,6 +40537,31 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% Research Exp",
             "misc2": "",
+            "misc1Value": 100,
+            "upgradeSlotsLeft": 0,
+            "skill": "",
+            "skillPower": 0
+        }),
+        new BaseItemBase("EquipmentNametagReplica45", <ArmourItemModel>{
+            "internalName": "EquipmentNametagReplica45",
+            "displayName": "Evermine Nametag",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "Type": "Replica Nametag",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 55,
+            "levelReqToEquip": 1,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 0,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "400% Mining Eff Multi",
+            "misc2": "",
+            "misc1Value": 400,
             "upgradeSlotsLeft": 0,
             "skill": "",
             "skillPower": 0
@@ -38657,6 +40585,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38680,6 +40609,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Drop Rate",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38703,6 +40633,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Bonus Money",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38726,6 +40657,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Drop Rate",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38749,6 +40681,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "8% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 8,
             "upgradeSlotsLeft": 7,
             "skill": "",
             "skillPower": 0
@@ -38772,6 +40705,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38795,6 +40729,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Drop Rate",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38818,6 +40753,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38841,6 +40777,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38864,6 +40801,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "4% Drop Rate",
             "misc2": "",
+            "misc1Value": 4,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38887,6 +40825,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Damage Multi",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38910,6 +40849,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38933,6 +40873,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Afk Gains Multi",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38956,6 +40897,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Drop Rate",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -38979,6 +40921,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39002,6 +40945,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% XP From Monsters",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39025,6 +40969,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "11% XP From Monsters",
             "misc2": "",
+            "misc1Value": 11,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39048,6 +40993,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "11% XP From Monsters",
             "misc2": "",
+            "misc1Value": 11,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39071,6 +41017,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% XP From Monsters",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39094,6 +41041,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% All Afk Gain",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39117,6 +41065,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39140,6 +41089,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39163,6 +41113,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Drop Rate",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39186,6 +41137,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% All Stats",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39209,6 +41161,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Bonus Kills",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39232,6 +41185,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Drop Rate Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39255,6 +41209,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39278,6 +41233,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Bonus Kills",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39301,6 +41257,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39324,6 +41281,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Drop Rate",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39347,6 +41305,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Skill Efficiency",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39370,6 +41329,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Afk Gains Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39393,6 +41353,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39416,6 +41377,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Divinity Exp",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39439,6 +41401,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39462,6 +41425,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Drop Rate Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39485,6 +41449,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Bonus Money",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39508,6 +41473,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% Masterclass Drops",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39531,6 +41497,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Afk Gains Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39554,6 +41521,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39577,6 +41545,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39600,6 +41569,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Drop Rate Multi",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39623,6 +41593,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Masterclass Drops",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39646,6 +41617,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39669,6 +41641,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Bonus Kills",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39692,6 +41665,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Extra Bones",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39715,6 +41689,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "5% XP From Monsters",
             "misc2": "",
+            "misc1Value": 5,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39738,6 +41713,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "150% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 150,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39761,6 +41737,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Damage Multi",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39784,6 +41761,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Drop Rate",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39807,6 +41785,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% All Stats",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39830,6 +41809,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Dust Multi",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39853,6 +41833,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Bonus Money",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39876,6 +41857,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "15% Skill Exp",
             "misc2": "",
+            "misc1Value": 15,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39899,6 +41881,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "25% Extra Tachyons",
             "misc2": "",
+            "misc1Value": 25,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39922,6 +41905,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "10% Damage Multi",
             "misc2": "",
+            "misc1Value": 10,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39945,6 +41929,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39968,6 +41953,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Divinity Exp",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -39991,6 +41977,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "100% Drop Rate",
             "misc2": "",
+            "misc1Value": 100,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40014,6 +42001,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40037,6 +42025,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Drop Rate",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40060,6 +42049,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "2% Drop Rate",
             "misc2": "",
+            "misc1Value": 2,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40083,6 +42073,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40106,6 +42097,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "30% Class Exp Multi",
             "misc2": "30% Bonus Kills",
+            "misc1Value": 30,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40129,6 +42121,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Skill Exp",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40152,6 +42145,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Drop Rate",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40175,6 +42169,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40198,6 +42193,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40221,6 +42217,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "3% Marble Drop",
             "misc2": "",
+            "misc1Value": 3,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40244,6 +42241,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Damage Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40267,6 +42265,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Class Exp Multi",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40290,6 +42289,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "1% Drop Rate",
             "misc2": "",
+            "misc1Value": 1,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40313,6 +42313,31 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "50% Damage Multi",
             "misc2": "50% Class Exp Multi",
+            "misc1Value": 50,
+            "upgradeSlotsLeft": 5,
+            "skill": "",
+            "skillPower": 0
+        }),
+        new BaseItemBase("EquipmentHats152", <ArmourItemModel>{
+            "internalName": "EquipmentHats152",
+            "displayName": "Diggy Diggy Hat",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "craftCategory": undefined,
+            "levelReqToCraft": 5,
+            "levelReqToEquip": 1,
+            "itemClass": ClassTypeEnum.All,
+            "weaponPower": 0,
+            "strength": 5,
+            "agility": 0,
+            "wisdom": 0,
+            "luck": 0,
+            "defence": 0,
+            "misc1": "400% Extra Mining Eff",
+            "misc2": "",
+            "misc1Value": 400,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40336,6 +42361,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40359,6 +42385,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40382,6 +42409,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40405,6 +42433,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40428,6 +42457,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40451,6 +42481,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40474,6 +42505,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40497,6 +42529,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -40520,6 +42553,7 @@ export const initSpecificItemRepo = () => {
             "defence": 0,
             "misc1": "",
             "misc2": "",
+            "misc1Value": 0,
             "upgradeSlotsLeft": 5,
             "skill": "",
             "skillPower": 0
@@ -47035,6 +49069,454 @@ export const initSpecificItemRepo = () => {
                 "order": 25
             },
             "dropChance": 1e-06,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK1", <CardItemModel>{
+            "internalName": "CardsK1",
+            "displayName": "Sparkie Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 25,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore1",
+                "id": "K1",
+                "tierRequirement": 10000,
+                "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+                "bonus": 25,
+                "displayName": "Sparkie Ore Card",
+                "category": "Extreme Resources",
+                "order": 1
+            },
+            "dropChance": 1e-07,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK2", <CardItemModel>{
+            "internalName": "CardsK2",
+            "displayName": "Flintil Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 80,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore2",
+                "id": "K2",
+                "tierRequirement": 20000,
+                "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+                "bonus": 80,
+                "displayName": "Flintil Ore Card",
+                "category": "Extreme Resources",
+                "order": 2
+            },
+            "dropChance": 6e-08,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK3", <CardItemModel>{
+            "internalName": "CardsK3",
+            "displayName": "Lunarite Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 50,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore3",
+                "id": "K3",
+                "tierRequirement": 50000,
+                "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+                "bonus": 50,
+                "displayName": "Lunarite Ore Card",
+                "category": "Extreme Resources",
+                "order": 3
+            },
+            "dropChance": 4e-08,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK4", <CardItemModel>{
+            "internalName": "CardsK4",
+            "displayName": "Celestium Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 5,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore4",
+                "id": "K4",
+                "tierRequirement": 100000,
+                "effect": new GameText("+{%_Multi_Ore_Drop_(Passive)"),
+                "bonus": 5,
+                "displayName": "Celestium Ore Card",
+                "category": "Extreme Resources",
+                "order": 4
+            },
+            "dropChance": 2e-08,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK5", <CardItemModel>{
+            "internalName": "CardsK5",
+            "displayName": "Faberge Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 150,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore5",
+                "id": "K5",
+                "tierRequirement": 200000,
+                "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+                "bonus": 150,
+                "displayName": "Faberge Ore Card",
+                "category": "Extreme Resources",
+                "order": 5
+            },
+            "dropChance": 1e-08,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK6", <CardItemModel>{
+            "internalName": "CardsK6",
+            "displayName": "Vampirium Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 75,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore6",
+                "id": "K6",
+                "tierRequirement": 350000,
+                "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+                "bonus": 75,
+                "displayName": "Vampirium Ore Card",
+                "category": "Extreme Resources",
+                "order": 6
+            },
+            "dropChance": 5e-09,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK7", <CardItemModel>{
+            "internalName": "CardsK7",
+            "displayName": "Glausse Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 100,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore7",
+                "id": "K7",
+                "tierRequirement": 500000,
+                "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+                "bonus": 100,
+                "displayName": "Glausse Ore Card",
+                "category": "Extreme Resources",
+                "order": 7
+            },
+            "dropChance": 2e-09,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK8", <CardItemModel>{
+            "internalName": "CardsK8",
+            "displayName": "Evermere Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 250,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore8",
+                "id": "K8",
+                "tierRequirement": 1000000,
+                "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+                "bonus": 250,
+                "displayName": "Evermere Ore Card",
+                "category": "Extreme Resources",
+                "order": 8
+            },
+            "dropChance": 8e-10,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK9", <CardItemModel>{
+            "internalName": "CardsK9",
+            "displayName": "Molt Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 7,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore9",
+                "id": "K9",
+                "tierRequirement": 2000000,
+                "effect": new GameText("+{%_Multi_Ore_Drop_(Passive)"),
+                "bonus": 7,
+                "displayName": "Molt Ore Card",
+                "category": "Extreme Resources",
+                "order": 9
+            },
+            "dropChance": 5e-10,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK10", <CardItemModel>{
+            "internalName": "CardsK10",
+            "displayName": "Bauble Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 300,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore10",
+                "id": "K10",
+                "tierRequirement": 2500000,
+                "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+                "bonus": 300,
+                "displayName": "Bauble Ore Card",
+                "category": "Extreme Resources",
+                "order": 10
+            },
+            "dropChance": 1e-10,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK11", <CardItemModel>{
+            "internalName": "CardsK11",
+            "displayName": "Gemerald Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 150,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore11",
+                "id": "K11",
+                "tierRequirement": 5000000,
+                "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+                "bonus": 150,
+                "displayName": "Gemerald Ore Card",
+                "category": "Extreme Resources",
+                "order": 11
+            },
+            "dropChance": 2e-11,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK12", <CardItemModel>{
+            "internalName": "CardsK12",
+            "displayName": "Topazium Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 500,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore12",
+                "id": "K12",
+                "tierRequirement": 10000000,
+                "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+                "bonus": 500,
+                "displayName": "Topazium Ore Card",
+                "category": "Extreme Resources",
+                "order": 12
+            },
+            "dropChance": 1e-11,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK13", <CardItemModel>{
+            "internalName": "CardsK13",
+            "displayName": "Quartz Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 200,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore13",
+                "id": "K13",
+                "tierRequirement": 20000000,
+                "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+                "bonus": 200,
+                "displayName": "Quartz Ore Card",
+                "category": "Extreme Resources",
+                "order": 13
+            },
+            "dropChance": 7e-12,
+            "dropSource": "",
+            "dropSourceKind": ""
+        }),
+        new BaseItemBase("CardsK14", <CardItemModel>{
+            "internalName": "CardsK14",
+            "displayName": "Behemoure Ore Card",
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "Type": "Card",
+            "kind": "Quest",
+            "craftCategory": undefined,
+            "cardData": {
+                "bonusCurve": {
+                    "kind": "add",
+                    "per": 18,
+                    "base": 0,
+                    "every": 0,
+                    "x1": 0,
+                    "x2": 0,
+                    "round": "",
+                    "formula": ""
+                },
+                "monster": "Ore14",
+                "id": "K14",
+                "tierRequirement": 35000000,
+                "effect": new GameText("+{%_Multi_Ore_Drop_(Passive)"),
+                "bonus": 18,
+                "displayName": "Behemoure Ore Card",
+                "category": "Extreme Resources",
+                "order": 14
+            },
+            "dropChance": 3e-12,
             "dropSource": "",
             "dropSourceKind": ""
         }),

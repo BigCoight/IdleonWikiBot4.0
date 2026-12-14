@@ -12,7 +12,10 @@
     "levelOffsetX": 19,
     "levelOffsetY": 31,
     "descriptionX": 171,
-    "descriptionY": 389
+    "descriptionY": 389,
+    "markCurves": {
+      "{": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
+    }
   },
   {
     "desc": "Instantly gives +{ Shells for the Luminous Menagerie!",
@@ -27,7 +30,10 @@
     "levelOffsetX": 20,
     "levelOffsetY": 38,
     "descriptionX": 480,
-    "descriptionY": 176
+    "descriptionY": 176,
+    "markCurves": {
+      "{": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
+    }
   },
   {
     "desc": "Adds a new bonus to your Tome's Epilogue in World 4, which goes up with your Tome Score!",
@@ -42,7 +48,8 @@
     "levelOffsetX": 25,
     "levelOffsetY": 0,
     "descriptionX": 479,
-    "descriptionY": 381
+    "descriptionY": 381,
+    "markCurves": {}
   },
   {
     "desc": "Adds a new mini 'Ninja Knowledge' upgrade, level it up with your Jade!",
@@ -57,7 +64,8 @@
     "levelOffsetX": 24,
     "levelOffsetY": 0,
     "descriptionX": 789,
-    "descriptionY": 384
+    "descriptionY": 384,
+    "markCurves": {}
   },
   {
     "desc": "The Gallery gives +{% higher bonuses, @ and has +} more slots for Trophies",
@@ -72,7 +80,11 @@
     "levelOffsetX": 28,
     "levelOffsetY": 13,
     "descriptionX": 164,
-    "descriptionY": 189
+    "descriptionY": 189,
+    "markCurves": {
+      "}": {"kind": "ceil", "per": 1, "base": 0, "every": 4, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "{": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
+    }
   },
   {
     "desc": "Blue...",
@@ -87,6 +99,7 @@
     "levelOffsetX": 20,
     "levelOffsetY": 0,
     "descriptionX": 400,
-    "descriptionY": 400
+    "descriptionY": 400,
+    "markCurves": {}
   }
 ]

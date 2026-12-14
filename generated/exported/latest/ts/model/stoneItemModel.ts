@@ -10,5 +10,8 @@ export interface StoneItemModel {
     kind?: string,
     craftCategory?: string,
     description: string,
-    tier: string
+    tier: string,
+    effects?: Record<string, number>,
+    success?: number,
+    slotsUsed?: number
 }

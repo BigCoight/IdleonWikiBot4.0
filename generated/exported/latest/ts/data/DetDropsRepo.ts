@@ -380,6 +380,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
@@ -885,6 +997,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0,
                     "quantity": 1,
@@ -6212,6 +6436,118 @@ export const initDetDropsRepo = () => {
                     "rolls": undefined
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 0,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.Direct,
                     "chance": 0,
@@ -9334,6 +9670,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0001794599999999996,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.1963999999999975e-10,
@@ -10652,6 +11100,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 5.910000000000004e-10,
@@ -10851,6 +11411,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.0008865000000000006,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.0008865000000000006,
                     "quantity": 1,
@@ -11160,6 +11832,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 2.698785000000092e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.7991900000000616e-11,
@@ -11351,6 +12135,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 0.005399999999999998,
+                    "quantity": 5,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 0.005399999999999998,
                     "quantity": 5,
@@ -11556,6 +12452,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 4.49966249999989e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 2.999774999999927e-12,
@@ -11747,6 +12755,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 3.462998962500019e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 3.462998962500019e-05,
                     "quantity": 1,
@@ -12583,6 +13703,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.3991899999993316e-08,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 5.3991899999993316e-08,
                     "quantity": 1,
@@ -14540,6 +15772,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.2159000000000008e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 8.106000000000006e-12,
@@ -16490,6 +17834,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 3623100,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.1399999999999997e-11,
@@ -16995,6 +18451,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 362450,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.7099999999999992e-05,
                     "quantity": 362450,
@@ -17585,6 +19153,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 1.7099999999999992e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 1.7099999999999992e-05,
                     "quantity": 1,
@@ -19318,6 +20998,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 6.749999999999999e-05,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 4.5e-11,
@@ -19844,6 +21636,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.580697499999992e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 3.720464999999995e-12,
@@ -20355,6 +22259,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.763644774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 5.763644774999996e-06,
                     "quantity": 1,
@@ -20880,6 +22896,118 @@ export const initDetDropsRepo = () => {
                     "rolls": 2
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 5.397551774999996e-06,
+                    "quantity": 1,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 3.5983678499999973e-12,
@@ -21391,6 +23519,118 @@ export const initDetDropsRepo = () => {
                 },
                 {
                     "source": "Prehistrium",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.SharedTable,
+                    "chance": 8.7975e-05,
+                    "quantity": 2,
+                    "table": "DropTable4",
+                    "rolls": 2
+                },
+                {
+                    "source": "Ore14",
                     "route": DropRouteEnum.SharedTable,
                     "chance": 8.7975e-05,
                     "quantity": 2,
@@ -38620,6 +40860,118 @@ export const initDetDropsRepo = () => {
                     "rolls": undefined
                 },
                 {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
                     "source": "Motherlode",
                     "route": DropRouteEnum.Direct,
                     "chance": 1e-08,
@@ -51007,6 +53359,202 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Prehistrium Ore Card"
+        }),
+        new DetDropsBase("CardsK1", <DetDropsModel>{
+            "item": "CardsK1",
+            "sources": [
+                {
+                    "source": "Ore1",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1e-07,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Sparkie Ore Card"
+        }),
+        new DetDropsBase("CardsK2", <DetDropsModel>{
+            "item": "CardsK2",
+            "sources": [
+                {
+                    "source": "Ore2",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 6e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Flintil Ore Card"
+        }),
+        new DetDropsBase("CardsK3", <DetDropsModel>{
+            "item": "CardsK3",
+            "sources": [
+                {
+                    "source": "Ore3",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 4e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Lunarite Ore Card"
+        }),
+        new DetDropsBase("CardsK4", <DetDropsModel>{
+            "item": "CardsK4",
+            "sources": [
+                {
+                    "source": "Ore4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 2e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Celestium Ore Card"
+        }),
+        new DetDropsBase("CardsK5", <DetDropsModel>{
+            "item": "CardsK5",
+            "sources": [
+                {
+                    "source": "Ore5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1e-08,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Faberge Ore Card"
+        }),
+        new DetDropsBase("CardsK6", <DetDropsModel>{
+            "item": "CardsK6",
+            "sources": [
+                {
+                    "source": "Ore6",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 5e-09,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Vampirium Ore Card"
+        }),
+        new DetDropsBase("CardsK7", <DetDropsModel>{
+            "item": "CardsK7",
+            "sources": [
+                {
+                    "source": "Ore7",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 2e-09,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Glausse Ore Card"
+        }),
+        new DetDropsBase("CardsK8", <DetDropsModel>{
+            "item": "CardsK8",
+            "sources": [
+                {
+                    "source": "Ore8",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 8e-10,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Evermere Ore Card"
+        }),
+        new DetDropsBase("CardsK9", <DetDropsModel>{
+            "item": "CardsK9",
+            "sources": [
+                {
+                    "source": "Ore9",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 5e-10,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Molt Ore Card"
+        }),
+        new DetDropsBase("CardsK10", <DetDropsModel>{
+            "item": "CardsK10",
+            "sources": [
+                {
+                    "source": "Ore10",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1e-10,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Bauble Ore Card"
+        }),
+        new DetDropsBase("CardsK11", <DetDropsModel>{
+            "item": "CardsK11",
+            "sources": [
+                {
+                    "source": "Ore11",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 2e-11,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Gemerald Ore Card"
+        }),
+        new DetDropsBase("CardsK12", <DetDropsModel>{
+            "item": "CardsK12",
+            "sources": [
+                {
+                    "source": "Ore12",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 1e-11,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Topazium Ore Card"
+        }),
+        new DetDropsBase("CardsK13", <DetDropsModel>{
+            "item": "CardsK13",
+            "sources": [
+                {
+                    "source": "Ore13",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 7e-12,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Quartz Ore Card"
+        }),
+        new DetDropsBase("CardsK14", <DetDropsModel>{
+            "item": "CardsK14",
+            "sources": [
+                {
+                    "source": "Ore14",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 3e-12,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Behemoure Ore Card"
         }),
         new DetDropsBase("CardsC4", <DetDropsModel>{
             "item": "CardsC4",
