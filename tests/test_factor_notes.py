@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
-from idleonwikibot.core.wiki.factor_notes import add_factor_notes, where_kinds
+from idleonwikibot.core.wiki.factor_notes import (
+    add_factor_notes,
+    last_only_note,
+    where_kinds,
+)
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus, StatBonusGrant
 
 
@@ -23,3 +27,8 @@ def test_each_declared_factor_notes_the_kinds_its_total_sums() -> None:
     add_factor_notes([StatBonus(id=total.rule, grants=[grant, other])], entries, kinds, lambda one: one.key)
     assert entries["k"]["note"] == "Multiplies only what things add to a stat, not the whole stat."
     assert "note" not in entries["other"]
+
+
+def test_a_last_only_note_names_the_stats_and_the_total_they_start_from() -> None:
+    note = last_only_note(["Weapon_Power", "STR"], "Hat Rack")
+    assert "Weapon Power and STR" in note and "the Hat Rack's total" in note

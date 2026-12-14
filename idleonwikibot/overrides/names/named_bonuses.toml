@@ -107,3 +107,39 @@ page = "Arcane Cultist"
 family = "Account"
 text = "The current map's Arcane Crystal multiplier, which grows with the kills on that map"
 evidence = "ArcaneType(\"ArcaneMapMulti_bon\", t) is DNSM.ArcMultBon[t]: for each of the map's bonuses (MapBon[map]), min(ArcaneMapMulti_bonMAX, ArcaneMapMulti(kills)); the game calls it the Arcane Crystal bonus (\"The max Arcane Crystal bonus is +$x higher\")."
+
+[[bonus]]
+key = "CelestialSkullBonus:0"
+name = "Celestial Skulls (Class EXP)"
+system = "Deathnote"
+page = "Deathnote"
+family = "World 3"
+text = "+5% Class EXP multiplier for each Celestial Skull"
+evidence = "Stuff2(\"CelestialSkullBonus\", 0) is max(1, 1 + 5 * OptionsListAccount[670] / 100); CelestSkullBon shows it as \"x Class EXP\". OptionsListAccount[670] is the Celestial Skulls collected: the Deathnote screen says \"Complete all 5 tasks to get that monster's Celestial Skull in Deathnote! These skulls give an accountwide bonus of CelestSkullBon, and also raise the max Multikill DMG Tier\"."
+
+[[bonus]]
+key = "CelestialSkullBonus:1"
+name = "Celestial Skulls (Drop Rarity)"
+system = "Deathnote"
+page = "Deathnote"
+family = "World 3"
+text = "+1% Drop Rarity multiplier for each Celestial Skull past 19"
+evidence = "Stuff2(\"CelestialSkullBonus\", 1) is max(1, 1 + (OptionsListAccount[670] - 19) / 100); CelestSkullBon lists it from 20 skulls. OptionsListAccount[670] is the Celestial Skulls collected: the Deathnote screen says \"Complete all 5 tasks to get that monster's Celestial Skull in Deathnote! These skulls give an accountwide bonus of CelestSkullBon, and also raise the max Multikill DMG Tier\"."
+
+[[bonus]]
+key = "CelestialSkullBonus:2"
+name = "Celestial Skulls (Research EXP)"
+system = "Deathnote"
+page = "Deathnote"
+family = "World 3"
+text = "+3% Research EXP multiplier for each Celestial Skull past 39"
+evidence = "Stuff2(\"CelestialSkullBonus\", 2) is max(1, 1 + 3 * (OptionsListAccount[670] - 39) / 100), read by ResearchStuff(\"ResearchEXPmulti\"); CelestSkullBon lists it from 40 skulls. OptionsListAccount[670] is the Celestial Skulls collected: the Deathnote screen says \"Complete all 5 tasks to get that monster's Celestial Skull in Deathnote! These skulls give an accountwide bonus of CelestSkullBon, and also raise the max Multikill DMG Tier\"."
+
+[[bonus]]
+key = "CelestialSkulls:670"
+name = "Celestial Skulls (Multikill Tier)"
+system = "Deathnote"
+page = "Deathnote"
+family = "World 3"
+text = "+1 max Multikill damage tier for each Celestial Skull"
+evidence = "RunCodeOfTypeXforThingY(\"MaxOverkillTierz\") is round(49 + OptionsListAccount[670]). OptionsListAccount[670] is the Celestial Skulls collected: the Deathnote screen says \"Complete all 5 tasks to get that monster's Celestial Skull in Deathnote! These skulls give an accountwide bonus of CelestSkullBon, and also raise the max Multikill DMG Tier\"."
