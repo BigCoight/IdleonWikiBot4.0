@@ -837,3 +837,18 @@ case = "title"
 [[system]]
 repository = "TaskRepo"
 page = "Tasks"
+
+[[system]]
+repository = "DailyGiftSetRepo"
+page = "Daily Gifts"
+name = "Plushies"
+
+[[system]]
+repository = "OreMunchFoodRepo"
+page = "Ore Munch"
+curve = "bonusCurve"
+
+[[system]]
+repository = "ResourceFundBonusLineRepo"
+page = "Resource Fund"
+name = "Resource Fund"

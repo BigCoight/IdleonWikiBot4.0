@@ -8,7 +8,7 @@ from pydantic import BeforeValidator
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.types import Count, DisplayText, ItemId, Numeric
 
 #: How a set's bonus total is applied, as the set's own cell names it after `|`: `pct` adds the
 #: total as a percent, `multi` multiplies by 1 + total/100, `base` adds the total itself.
@@ -46,11 +46,11 @@ class DailyGiftSet(Model):
     #: The rarest reward: `RewardOdds` adds the odds of gear already owned to this one.
     top_plushie: DisplayText = column(0)
     #: The nametag reward; its odds move to column 0 once the nametag reaches level 5.
-    nametag: DisplayText = column(1)
+    nametag: ItemId = column(1)
     #: The cape reward; its odds move to column 0 once the cape is owned.
-    cape: DisplayText = column(2)
+    cape: ItemId = column(2)
     #: The hat reward; its odds move to column 0 once the hat is owned.
-    hat: DisplayText = column(3)
+    hat: ItemId = column(3)
     plushie_3: DisplayText = column(4)
     plushie_2: DisplayText = column(5)
     plushie_1: DisplayText = column(6)

@@ -1,0 +1,236 @@
+-- Module:DailyGifts: lays out the tables of Module:DailyGifts/data.json.
+--
+-- IdleonWikiBot writes the data page from the game's own files: the rows, and
+-- nothing about how they look. This module is the wiki's: it says how each
+-- table looks, and IdleonWikiBot never rewrites it. Help:Bot Data/Modules shows how
+-- to change a table, with worked examples; Module:GameTable/doc lists every
+-- option.
+--
+-- {{#invoke:DailyGifts|calendar}}         today's gift and the next two weeks, from the date the page is read on.
+-- {{#invoke:DailyGifts|rewards|set=<n>}}  a set's rewards with their chances in a gift box (set 0 by default).
+-- {{#invoke:DailyGifts|boxes}}            how many rewards each kind of box gives.
+-- {{#invoke:DailyGifts|plushies}}         every plushie, with each level's bonus and the copies it needs.
+-- {{#invoke:DailyGifts|bonuses}}          each set's four bonuses and how each is applied.
+-- {{#invoke:DailyGifts|codes}}            every code the code screen holds, with its text.
+--
+-- The calendar runs the game's own day and draw on the numbers the data page
+-- holds: the day is floor((now - dayStart) / dayLength), the week starts on
+-- weekLength * floor((day + weekShift) / weekLength) - weekShift, and a day's
+-- draw is the fraction of scale * sin(frequency * day). Reading the date through
+-- formatDate keeps the page's parse at most an hour, so the calendar turns
+-- with the game's day without a data send.
+
+local T = require('Module:GameTable')
+
+local SUBJECT = 'DailyGifts'
+
+-- The days the calendar shows: the game's own week, and the one after it.
+local WEEKS_SHOWN = 2
+
+local p = T.subject(SUBJECT, {})
+
+local loaded = nil
+
+-- The page's values, read once per page.
+local function data()
+    if not loaded then
+        local values = T.values(SUBJECT, 'values')
+        loaded = {
+            calendar = values.calendar[1],
+            setsOpen = values.setsOpen[1].value,
+            sets = values.sets,
+            rewards = values.rewards,
+            boxes = values.boxes,
+            levels = values.plushieLevels,
+            codes = values.codes,
+            plushies = T.rows(SUBJECT, 'plushies'),
+        }
+    end
+    return loaded
+end
+
+-- The game's DayRNG: the fraction of scale * sin(frequency * day).
+local function dayDraw(day)
+    local c = data().calendar
+    local x = c.scale * math.sin(c.frequency * day)
+    return x - math.floor(x)
+end
+
+-- Math.round as the game's code calls it: halves round up.
+local function rounded(x)
+    return math.floor(x + 0.5)
+end
+
+-- A type drawn for a day, as Calendar_GiftBoxType and Calendar_GiftSkillType draw it, from 0.
+local function drawn(day)
+    local d = data()
+    return math.min(math.floor(dayDraw(rounded(day)) * d.setsOpen), d.calendar.mostType)
+end
+
+-- The game's day number now, read through formatDate so the parse expires within the hour.
+local function today()
+    local c = data().calendar
+    local now = tonumber(mw.getContentLanguage():formatDate('U'))
+    return math.floor((now - c.dayStart) / c.dayLength)
+end
+
+-- A set's name as the page names it: its first bonus's stat.
+local function setName(set)
+    local row = data().sets[set + 1]
+    return row and row.bonus0.stat or tostring(set)
+end
+
+-- The calendar: each day of the game's week and the next, its box and its set.
+function p.calendar(frame)
+    local d = data()
+    local c = d.calendar
+    local now = today()
+    local root = c.weekLength * math.floor((now + c.weekShift) / c.weekLength) - c.weekShift
+    local lang = mw.getContentLanguage()
+    local rows = {}
+    for day = root, root + c.weekLength * WEEKS_SHOWN - 1 do
+        local box = d.boxes[drawn(day) + 1]
+        local starts = c.dayStart + day * c.dayLength
+        rows[#rows + 1] = {
+            key = tostring(day),
+            cells = {
+                date = lang:formatDate('D j M', '@' .. starts),
+                today = day == now and '✔' or '',
+                set = setName(drawn(day + c.skillShift)),
+                rewards = box and T.amount(box.quantity) or '&mdash;',
+            },
+        }
+    end
+    return T.draw(frame, {
+        name = 'calendar',
+        columns = {
+            { id = 'date', head = 'Day' },
+            { id = 'today', head = 'Today', align = 'center' },
+            { id = 'set', head = 'Set' },
+            { id = 'rewards', head = 'Rewards', align = 'right' },
+        },
+        rows = rows,
+    })
+end
+
+-- A reward's name: a plushie by its number, an item by its name, else as the game writes it.
+local function rewardName(name)
+    local number = tostring(name):match('^Plushie(%d+)$')
+    if number then
+        local plushie = data().plushies[tonumber(number) + 1]
+        return plushie and T.name(plushie.name) or name
+    end
+    return T.name(name)
+end
+
+-- The set's reward columns, in the order of its chances.
+local REWARD_FIELDS = { 'topPlushie', 'nametag', 'cape', 'hat', 'plushie3', 'plushie2', 'plushie1', 'plushie0', 'misc' }
+
+-- A set's rewards with their chances in a gift box.
+function p.rewards(frame)
+    local d = data()
+    local set = tonumber(frame.args.set) or 0
+    local row = d.sets[set + 1]
+    local rows = {}
+    for _, one in ipairs(d.rewards[set + 1] or {}) do
+        rows[#rows + 1] = {
+            key = tostring(one.slot),
+            cells = { reward = rewardName(row[REWARD_FIELDS[one.slot + 1]]), chance = T.chance(one.chance) },
+        }
+    end
+    return T.draw(frame, {
+        name = 'rewards',
+        columns = { { id = 'reward', head = 'Reward' }, { id = 'chance', head = 'Chance', align = 'right' } },
+        rows = rows,
+    })
+end
+
+-- How many rewards each kind of box gives.
+function p.boxes(frame)
+    local rows = {}
+    for _, one in ipairs(data().boxes) do
+        rows[#rows + 1] = { key = tostring(#rows), cells = { box = T.amount(#rows), rewards = T.amount(one.quantity) } }
+    end
+    return T.draw(frame, {
+        name = 'boxes',
+        columns = { { id = 'box', head = 'Box' }, { id = 'rewards', head = 'Rewards', align = 'right' } },
+        rows = rows,
+    })
+end
+
+-- A plushie level's bonus: the amount for {, and its set's bonus stat for $.
+local function levelText(plushie, level)
+    local set = data().sets[plushie.set + 1]
+    local stat = level.bonus.bonus and set and set['bonus' .. level.bonus.bonus].stat
+    return T.text(level.bonus.text, {
+        ['{'] = level.bonus.amount and T.amount(level.bonus.amount) or nil,
+        ['$'] = stat,
+    })
+end
+
+-- Every plushie, with each level's bonus and the copies it needs.
+function p.plushies(frame)
+    local d = data()
+    local rows = {}
+    for at, plushie in ipairs(d.plushies) do
+        for _, level in ipairs(d.levels[at] or {}) do
+            rows[#rows + 1] = {
+                key = plushie.plushie .. ':' .. level.level,
+                cells = {
+                    plushie = level.level == 0 and T.name(plushie.name) or '',
+                    level = T.amount(level.level + 1),
+                    copies = T.amount(level.copies),
+                    bonus = levelText(plushie, level),
+                },
+            }
+        end
+    end
+    return T.draw(frame, {
+        name = 'plushies',
+        columns = {
+            { id = 'plushie', head = 'Plushie' },
+            { id = 'level', head = 'Level', align = 'right' },
+            { id = 'copies', head = 'Copies', align = 'right' },
+            { id = 'bonus', head = 'Bonus', role = 'long' },
+        },
+        rows = rows,
+    })
+end
+
+-- Each set's four bonuses: the stat, how its total applies, and the totals its colour steps at.
+function p.bonuses(frame)
+    local rows = {}
+    for at, set in ipairs(data().sets) do
+        for n = 0, 3 do
+            local bonus = set['bonus' .. n]
+            rows[#rows + 1] = {
+                key = (at - 1) .. ':' .. n,
+                cells = { stat = T.name(bonus.stat), kind = bonus.kind, step = T.amount(set['colourStep' .. n]) },
+            }
+        end
+    end
+    return T.draw(frame, {
+        name = 'bonuses',
+        columns = {
+            { id = 'stat', head = 'Bonus' },
+            { id = 'kind', head = 'Applied as' },
+            { id = 'step', head = 'Colour step', align = 'right' },
+        },
+        rows = rows,
+    })
+end
+
+-- Every code, with its text.
+function p.codes(frame)
+    local rows = {}
+    for _, one in ipairs(data().codes) do
+        rows[#rows + 1] = { key = one.code, cells = { code = one.code, reward = T.text(one.reward) } }
+    end
+    return T.draw(frame, {
+        name = 'codes',
+        columns = { { id = 'code', head = 'Code' }, { id = 'reward', head = 'Text', role = 'long' } },
+        rows = rows,
+    })
+end
+
+return p
