@@ -9,13 +9,13 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki.subject import Subject, Values
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_7.ore_munch_food_rows import OreMunchFoods
+from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows import OreMunchFoods
 
 
 class OreMunch(Subject):
     """The Ore Munchers' foods, data only: ``Module:OreMunch`` lays them out."""
 
-    place = Place("Ore Munch")
+    place = Place("Ore Muncher")
     table_notes = False
 
     foods = Values(OreMunchFoods, group="muncher")

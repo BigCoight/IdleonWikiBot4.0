@@ -921,6 +921,10 @@ rule = "Windwalker.StampDoubler"
 name = "Exalted Stamp Multi"
 
 [[stat]]
+rule = "StampBonusOfTypeX.StampBonusOfTypeX"
+name = "Stamp Bonus Multi"
+
+[[stat]]
 rule = "ArcaneType.PrismaBonusMult"
 name = "Prisma Multi"
 

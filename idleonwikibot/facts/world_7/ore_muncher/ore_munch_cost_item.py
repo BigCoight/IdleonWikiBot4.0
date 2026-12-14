@@ -35,5 +35,5 @@ ORE_MUNCH_COST_ITEM = Fact(
         checks=("storage",),
     ),
     gives=OreMunchCostItem,
-    place=Place("Ore Munch"),
+    place=Place("Ore Muncher"),
 )
