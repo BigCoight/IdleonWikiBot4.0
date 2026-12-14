@@ -350,8 +350,8 @@ class Resolver:
         repositories, each for its own keys."""
         return [one for one in self.sources if one.reads(term, rule)]
 
-    def is_working(self, term: Term) -> bool:
-        return any(one.reads(term) for one in self.working)
+    def is_working(self, term: Term, rule: str = "") -> bool:
+        return any(one.reads(term, rule) for one in self.working)
 
     def _index(
         self, repository: str, match: str, normalise: str, where: Source | None = None

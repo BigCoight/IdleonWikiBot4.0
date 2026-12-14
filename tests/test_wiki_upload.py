@@ -26,9 +26,11 @@ from idleonwikibot.core.diff.changelog.pages import (
 from idleonwikibot.core.diff.changelog.patch import build
 from idleonwikibot.core.diff.data import ExportDiff, FieldChange, RepoDiff, RowChange
 from idleonwikibot.core.diff.presentation.model_style import style_for
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store.report import AT_THE_TIME, REDERIVED
 from idleonwikibot.core.wiki import changes, client, handover, omit, trees, upload
 from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE, data_title
+from idleonwikibot.paths import main_checkout
 
 VERSION = "1.20d"
 
@@ -609,13 +611,12 @@ class TestACredentialInAFile:
     def test_the_default_lives_outside_the_project(self) -> None:
         # Beside the checkout, not in it: `check_safe` refuses a credentials
         # file anywhere under a `.git`, and the default has to be somewhere that
-        # refusal does not fire. Worktrees are siblings of the checkout, so this
-        # is one file for all of them.
-        checkout = Path(upload.__file__).parents[3]
+        # refusal does not fire. A worktree, even one inside the main checkout,
+        # finds the same file beside the main checkout.
+        main = main_checkout(Path(upload.__file__).parents[3])
         home = upload.credentials_home()
         assert home.name == upload.CREDENTIALS
-        assert checkout not in home.parents
-        assert home.parent == checkout.parent
+        assert main not in home.parents and home.parent == main.parent
 
 
 class TestWhatIsNotForTheWiki:
@@ -908,7 +909,7 @@ class TestWhatAPageIsCalled:
         assert changes.page_title("1.20", "AnvilProductionRepo") == "Changelog/1.20/Anvil Production"
 
 
-def _one_field_changed(field: str, before: object, after: object) -> Any:
+def _one_field_changed(field: str, before: Json, after: Json) -> Any:
     """One repository, one row, one field that moved. Enough to render a page."""
     diff = ExportDiff(old_version="1.19", new_version="1.20")
     repo = RepoDiff(name="ItemRepo", category="Item")

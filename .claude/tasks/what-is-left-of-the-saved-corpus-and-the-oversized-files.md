@@ -1,0 +1,10 @@
+# What is left of L1
+
+Parts 1, 2, 4 and 6 are done. Part 5 is open.
+
+- **Part 5** has no tool to satisfy it: the sweep that produced `gather(...).unclassified` and the "Unclassified fields" section was removed with the word-matching route (`4e475eeb3`), and `reports/bonuses.md` still lists 19 fields from before it. `bonus_fields.toml` is now read by `repos/_core/overrides/bonuses.py` and the labelling tools only. Decide whether the 21 fields still need entries, or the stale report section goes.
+- **Part 6** left two section-index entries a rule named inside a world group: `TaskShopDesc[3]` = `Dist` and `[5]` = `coin` (`overrides/names/section_indexes/TaskShopDesc.toml`). The tool no longer writes them; the writer keeps existing entries, so they stay until someone removes them.
+- **`tools/reports/question_finders.py`** (756 lines) is the one of the six largest source files that was not split: about 100 of its expressions are `Any` (JSON rows, the override loader, `re` groups), and a function moved to a new file would put those errors in a file the Any list does not hold. Typing its readers (a typed `load`, a typed row access) comes first.
+- **Files over the cap**: 108 remain over 400 lines after this task; the three largest are tests (`tests/test_archive_inputs.py` 1,422, `tests/test_logic.py` 1,361, `tests/test_wiki_upload.py` 1,281). Splitting a test file regroups tests; the check is the same count of passing tests, and the three are the next candidates.
+- **Private token helpers**: `_tokens` and `_render` in `logic/tokens.py` are still imported by `diff/canonical.py`, `diff/structure/parse.py`, `diff/structure/terms.py`, `extract/save_keys.py`, `logic/blocks.py`, `logic/values.py` and `logic/simplify*.py`; the public `tokenize` and `spaced_tokens` exist.
+- **Two failing tests on main** unrelated to L1: `tests/test_changelog_pages.py::test_only_the_models_that_need_it_declare_a_title` and `tests/test_changelog_hiding.py::test_every_bookkeeping_field_is_confirmed_by_its_model` (models added by other tasks: `SuperTalent`, `CapeVineRules`, `AreaFeature`, `MapStation`, `RulePick`).

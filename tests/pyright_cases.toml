@@ -410,11 +410,6 @@
 "reportUnknownMemberType" = 8
 "reportUnknownVariableType" = 13
 
-["idleonwikibot/core/diff/logic.py"]
-"reportPrivateUsage" = 3
-"reportUnknownMemberType" = 1
-"reportUnknownVariableType" = 1
-
 ["idleonwikibot/core/diff/pictures.py"]
 "reportOperatorIssue" = 1
 
@@ -425,21 +420,13 @@
 "reportUnknownMemberType" = 3
 "reportUnknownVariableType" = 3
 
-["idleonwikibot/core/diff/reading.py"]
-"reportPrivateUsage" = 2
-"reportUnknownArgumentType" = 1
-"reportUnknownMemberType" = 6
-"reportUnknownVariableType" = 2
-
 ["idleonwikibot/core/diff/structure/edits.py"]
-"reportPrivateUsage" = 19
+"reportPrivateUsage" = 18
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 1
 
 ["idleonwikibot/core/diff/structure/parse.py"]
 "reportPrivateUsage" = 3
-"reportUnknownMemberType" = 3
-"reportUnknownVariableType" = 1
 
 ["idleonwikibot/core/diff/structure/term_edits.py"]
 "reportPrivateUsage" = 13
@@ -525,10 +512,6 @@
 ["idleonwikibot/core/extract/facts_pass.py"]
 "reportUnknownArgumentType" = 2
 "reportUnknownVariableType" = 2
-
-["idleonwikibot/core/extract/indexes.py"]
-"reportUnknownArgumentType" = 1
-"reportUnknownVariableType" = 1
 
 ["idleonwikibot/core/extract/manifest.py"]
 "reportUnknownArgumentType" = 7
@@ -655,13 +638,9 @@
 ["idleonwikibot/core/logic/blocks.py"]
 "reportUnknownMemberType" = 4
 "reportUnknownVariableType" = 2
-"reportUnusedFunction" = 6
 
 ["idleonwikibot/core/logic/canonical.py"]
 "reportArgumentType" = 1
-
-["idleonwikibot/core/logic/guards.py"]
-"reportPrivateUsage" = 1
 
 ["idleonwikibot/core/logic/handlers.py"]
 "reportUnknownArgumentType" = 1
@@ -689,13 +668,13 @@
 "reportDeprecated" = 1
 
 ["idleonwikibot/core/logic/rewrite.py"]
-"reportPrivateUsage" = 2
+"reportPrivateUsage" = 1
 
 ["idleonwikibot/core/logic/rewrite_base.py"]
 "reportUnusedFunction" = 4
 
 ["idleonwikibot/core/logic/rewrite_effects.py"]
-"reportPrivateUsage" = 4
+"reportPrivateUsage" = 3
 "reportUnknownArgumentType" = 1
 "reportUnknownMemberType" = 1
 "reportUnusedFunction" = 1
@@ -710,7 +689,7 @@
 "reportPrivateUsage" = 3
 
 ["idleonwikibot/core/logic/rewrite_returns.py"]
-"reportPrivateUsage" = 3
+"reportPrivateUsage" = 2
 
 ["idleonwikibot/core/logic/rewrite_sequences.py"]
 "reportPrivateUsage" = 6
@@ -739,26 +718,16 @@
 "reportPrivateUsage" = 1
 
 ["idleonwikibot/core/logic/shorthand.py"]
-"reportPrivateUsage" = 2
+"reportPrivateUsage" = 1
 
 ["idleonwikibot/core/logic/simplify.py"]
-"reportPrivateUsage" = 14
+"reportPrivateUsage" = 4
 
 ["idleonwikibot/core/logic/simplify_hoists.py"]
-"reportPrivateUsage" = 5
-
-["idleonwikibot/core/logic/simplify_scaffolding.py"]
-"reportPrivateUsage" = 8
-"reportUnusedFunction" = 1
-
-["idleonwikibot/core/logic/spans.py"]
-"reportPrivateUsage" = 2
-
-["idleonwikibot/core/logic/tokens.py"]
-"reportUnusedFunction" = 3
+"reportPrivateUsage" = 1
 
 ["idleonwikibot/core/logic/values.py"]
-"reportPrivateUsage" = 2
+"reportPrivateUsage" = 1
 
 ["idleonwikibot/core/naming/collect.py"]
 "reportUnknownArgumentType" = 1
@@ -1088,9 +1057,9 @@
 "reportUnknownVariableType" = 2
 
 ["idleonwikibot/core/tools/reports/repo_overlap.py"]
-"reportUnknownArgumentType" = 5
-"reportUnknownMemberType" = 3
-"reportUnknownVariableType" = 9
+"reportUnknownArgumentType" = 2
+"reportUnknownMemberType" = 1
+"reportUnknownVariableType" = 1
 
 ["idleonwikibot/core/tools/reports/unnamed_columns.py"]
 "reportUnknownArgumentType" = 4

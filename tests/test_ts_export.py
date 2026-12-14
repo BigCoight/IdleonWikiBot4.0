@@ -7,6 +7,7 @@ import re
 from collections.abc import Callable
 from enum import StrEnum
 from pathlib import Path
+from typing import Literal
 
 import pytest
 from pydantic import Field
@@ -24,7 +25,7 @@ from idleonwikibot.core.export.ts_export import (
 )
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
+from idleonwikibot.models._core.types import Count, DisplayText, ItemId, MaybeNumeric
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.version import Version
 
@@ -141,6 +142,20 @@ class TestInterface:
     def test_optionals_are_marked(self) -> None:
         source, _ = interface(Gadget)
         assert "tuning?: number" in source
+
+    def test_literals_become_unions_of_their_values(self) -> None:
+        class Bounded(Model):
+            bound: Literal["min", "max"]
+
+        source, _ = interface(Bounded)
+        assert 'bound: "min" | "max"' in source
+
+    def test_an_item_id_is_a_string(self) -> None:
+        class Held(Model):
+            item: ItemId
+
+        source, _ = interface(Held)
+        assert "item: string" in source
 
     def test_an_unknown_annotation_raises_rather_than_becoming_any(self) -> None:
         class Odd(Model):

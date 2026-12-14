@@ -29,15 +29,27 @@ def factors(node: Node) -> list[Node]:
     return [node]
 
 
+def arms(node: Node) -> list[Node]:
+    """The values ``node`` may come to: each side of a choice, the last of a sequence, else itself."""
+    node = nodes.unwrapped(node)
+    if node.type == "ternary_expression":
+        return arms(nodes.field(node, "consequence")) + arms(nodes.field(node, "alternative"))
+    if node.type == "sequence_expression":
+        return arms(node.named_children[-1])
+    return [node]
+
+
 def factor_reading(expression: str, term: str) -> str:
-    """The text of the factor of ``expression`` that reads ``term`` (a ``term_name``).
+    """The text of the factor of ``expression`` that reads ``term`` (a ``term_name``). A rule that
+    chooses between products (``999 == i ? a * b : a * c``) is read in each, and must give one text.
 
     Raises:
         RuleRefused: If no factor, or more than one, reads the term.
     """
     tree = parse(f"({expression});".encode())
     top = tree.root_node.named_children[0].named_children[0]
-    found = [one for one in factors(top) if any(term_name(inner) == term for inner in nodes.every_node(one))]
+    found = {nodes.own_text(one) for arm in arms(top) for one in factors(arm)
+             if any(term_name(inner) == term for inner in nodes.every_node(one))}
     if len(found) != 1:
         raise RuleRefused(f"{len(found)} factors of the rule read {term}")
-    return nodes.own_text(found[0])
+    return found.pop()

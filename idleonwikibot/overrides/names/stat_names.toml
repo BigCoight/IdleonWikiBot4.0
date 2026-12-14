@@ -459,7 +459,7 @@ rule = "Sailing.LootMulti"
 name = "Loot Value"
 
 [[stat]]
-rule = "GamingStatType.SproutValueNonPlantMulti"
+rule = "GamingStatType.SproutValueTOTAL"
 name = "Gaming Bits"
 
 [[stat]]
@@ -711,6 +711,10 @@ rule = "MenagerieStuff.OrganicLabelOwned"
 name = "Organic Labels"
 
 [[stat]]
+rule = "MenagerieStuff.BlackStarsOwned"
+name = "Black Stars"
+
+[[stat]]
 rule = "Spelunk.SpelunkingExpMulti"
 name = "Spelunking EXP"
 
@@ -903,3 +907,11 @@ name = "Worship Tower Defence Points"
 [[stat]]
 rule = "TowerStats.damage"
 name = "Worship Tower Damage"
+
+[[stat]]
+rule = "CookingR.CookingUpgSpiceCostQty"
+name = "Kitchen Cost Reduction"
+
+[[stat]]
+rule = "Screen.GoldBallGain"
+name = "Gold Ball Gain"

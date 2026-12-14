@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.facts.world_7.spelunking.spelunking_material_hauls import (
+    SPELUNKING_MATERIAL_HAULS,
+)
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.cards.card import Card
 from idleonwikibot.models.plumbing.text.display_name import DecidedBy, DisplayName
-from idleonwikibot.repos._core.base import AnyRepository, Repository
+from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
@@ -16,6 +18,9 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
+from idleonwikibot.repos.world_7.spelunking.spelunking_haul_repo import (
+    SpelunkingHaulRepo,
+)
 
 #: What the item table calls a row it has not written. 278 items carry it, all
 #: cards, which are named after what they depict instead.
@@ -88,12 +93,17 @@ class DisplayNameRepo(Repository[DisplayName]):
     def build(self) -> None:
         loader = Loader.for_version(self.version)
         self._types: dict[str, str] = {}
-        for internal_name, detail in self._rows(loader, ItemDetailRepo):
+        items = self._rows(loader, ItemDetailRepo)
+        hauled = self._hauled(loader, [internal_name for internal_name, _ in items])
+        for internal_name, detail in items:
             # A card's row is added once, by `_name_the_cards`. The item table
             # calls every one of them `DONTFILL`, so recording that first would
             # be a duplicate key holding the placeholder the second pass exists
             # to replace.
             if internal_name.startswith(CARD_PREFIX):
+                continue
+            if internal_name in hauled:
+                self._record(NameSource.ITEM, internal_name, hauled[internal_name], DecidedBy.HAUL)
                 continue
             self._record(
                 NameSource.ITEM,
@@ -111,6 +121,34 @@ class DisplayNameRepo(Repository[DisplayName]):
                 NameSource.NPC, str(npc.internal_name), str(name), DecidedBy.GAME
             )
         self._name_the_cards()
+
+    def _hauled(self, loader: Loader, items: list[str]) -> dict[str, str]:
+        """Each item the game counts from a Spelunking haul, and the haul's name.
+
+        The item table names ``W7item0``.. by one filler shared with other items;
+        the game counts ``<prefix><t>`` from the haul at index ``t + offset``
+        (:data:`SPELUNKING_MATERIAL_HAULS`), and that haul's name is what the
+        game shows for it.
+        """
+        hauls = self._rows(loader, SpelunkingHaulRepo)
+        if not hauls:
+            return {}
+        counted = self.fact(SPELUNKING_MATERIAL_HAULS)
+        if counted is None:
+            self.version.problem("DisplayNameRepo: no spelunking_material_hauls record; W7 materials keep the item table's name")
+            return {}
+        by_index = {int(haul.position) - 1: str(haul.name) for _, haul in hauls}
+        found: dict[str, str] = {}
+        for internal_name in items:
+            slot = internal_name.removeprefix(counted.prefix)
+            if slot == internal_name or not slot.isdigit():
+                continue
+            named = by_index.get(int(slot) + counted.offset)
+            if named is None:
+                self.version.problem(f"DisplayNameRepo: {internal_name} counts haul {int(slot) + counted.offset}, which Spelunky does not name")
+                continue
+            found[internal_name] = named
+        return found
 
     def _name_the_cards(self) -> None:
         """A card is *of* something, and takes that thing's name plus ` Card`.
@@ -152,7 +190,7 @@ class DisplayNameRepo(Repository[DisplayName]):
                     found.append(card)
         return found
 
-    def _rows(self, loader: Loader, repo_cls: type[AnyRepository]) -> list[Any]:
+    def _rows[M: Model](self, loader: Loader, repo_cls: type[Repository[M]]) -> list[tuple[str, M]]:
         """One source repository's rows, or nothing where this build lacks it."""
         if not repo_cls(self.version).sections_present():
             return []

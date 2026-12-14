@@ -33,6 +33,9 @@ class RuleFormula(Model):
     fact: str
     rule: str
     arguments: list[float | str]
+    #: Page inputs the row fixes at a number, where the rule reads more than the page sets: the
+    #: character a page stands for, the one playing.
+    bound: dict[str, float] = {}
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)}"
@@ -74,3 +77,18 @@ class RuleStep(Model):
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot_attribute}{self.slot_path}"
+
+
+class RuleTest(Model):
+    """Whether a yes-or-no rule holds for a row, on a fresh account (`repos._core.declared.Tested`).
+
+    ``row`` is the key of the row it was run on.
+    """
+
+    fact: str
+    rule: str
+    row: str
+    holds: bool
+
+    def render(self) -> str:
+        return f"{self.fact}.{self.rule} on {self.row}: {'yes' if self.holds else 'no'}"

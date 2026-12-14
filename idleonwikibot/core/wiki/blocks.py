@@ -26,19 +26,29 @@ from idleonwikibot.core.wiki.row import Shown, published, shown_row
 from idleonwikibot.core.wiki.sampled import Sample, Sampled, Series
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import published_value
-from idleonwikibot.core.wiki.table import RowOf
+from idleonwikibot.core.wiki.table import RowOf, Where
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.field_reads import field_value
+from idleonwikibot.models._core.field_reads import field_value, is_model
 from idleonwikibot.repos._core.base import AnyRepository
 
 #: A block's source: a repository class, or a `Sampled` range over stepped rules.
 type Rows = type[AnyRepository] | Sampled
 
 
-def rows_from(source: Source, rows: Rows, where: str | None = None,
+def holds(one: BaseModel, path: str) -> bool:
+    """Whether ``one``'s field at the dotted ``path`` holds (is truthy); a step that is not a model does not."""
+    held: object = one
+    for part in path.split("."):
+        if not is_model(held):
+            return False
+        held = field_value(held, part)
+    return bool(held)
+
+
+def rows_from(source: Source, rows: Rows, where: Where | None = None,
               order: str | tuple[str, ...] | None = None) -> Sequence[Model]:
     """A declared source's rows: a `Sampled`'s steps or series, else a repository's in its order; only
-    those whose field ``where`` holds, sorted by ``order`` where one is declared."""
+    those whose ``where`` fields all hold, sorted by ``order`` where one is declared."""
     found: list[Model]
     if isinstance(rows, Sampled):
         sampled: list[Sample] | list[Series] = rows.rows(source)
@@ -46,7 +56,8 @@ def rows_from(source: Source, rows: Rows, where: str | None = None,
     else:
         found = [one for _key, one in source.repo(rows).items()]
     if where is not None:
-        found = [one for one in found if field_value(one, where)]
+        paths = (where,) if isinstance(where, str) else where
+        found = [one for one in found if all(holds(one, path) for path in paths)]
     return found if order is None else sorted(found, key=attrgetter(*((order,) if isinstance(order, str) else order)))
 
 
@@ -81,7 +92,7 @@ class Values:
         key: Rows keyed by this field; ``group``: gathered in lists by this field; neither, a list.
         under: The dotted path the block sits at; the attribute's name, camel-cased, by default.
         row: A row model adding a display column (`Shown`), typed by the block's rows.
-        where: Only the rows whose field of this name holds (``made``).
+        where: Only the rows whose field of this name holds (``made``), or whose fields all hold.
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
     """
 
@@ -91,7 +102,7 @@ class Values:
     group: str | None = None
     under: str | None = None
     row: RowOf[Never] | None = None
-    where: str | None = None
+    where: Where | None = None
     order: str | tuple[str, ...] | None = None
 
     def published(self, source: Source) -> Json:

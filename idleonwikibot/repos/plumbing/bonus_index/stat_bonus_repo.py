@@ -58,14 +58,15 @@ COMPUTED_LISTS = {"CalcTalentMAP": TALENT_COMPUTED_LISTS}
 
 
 @dataclass(frozen=True, slots=True)
-class _Direct:
+class OwnReads:
     """What one rule's own formula reads, before other rules are followed."""
 
     grants: list[StatBonusGrant]
     #: The rules it reads, each with whether it reads it inside a percentage,
     #: the place it reads it in ("" wherever the stat counts), and the monsters
-    #: it counts against ("" any), and the argument it is read with (``via_argument``).
-    includes: list[tuple[str, bool, str, str, str]]
+    #: it counts against ("" any), the argument it is read with (``via_argument``), and how
+    #: the read stacks here.
+    includes: list[tuple[str, bool, str, str, str, frozenset[Stacking]]]
     unresolved: list[StatBonusTerm]
     places: RulePlaces
     #: The grants whose value the rule only stores, each with where.
@@ -92,8 +93,10 @@ class StatBonusRepo(Repository[StatBonus]):
     max level, and those bonuses add no points.
     """
     place = Place("Bonus Index")
-    #: It reaches other repositories through the loader.
-    source = "derived"
+    source = "derived"  # It reaches other repositories through the loader.
+    #: The formulas read, and each rule's own reads by rule: every rule of the formulas once built.
+    formulas: Formulas
+    own_reads: dict[str, OwnReads]
 
     def build(self) -> None:
         record = self.fact(STAT_FORMULAS)
@@ -105,7 +108,7 @@ class StatBonusRepo(Repository[StatBonus]):
         if screens is not None:
             merged["blocks"].update(screens.model_dump()["blocks"])
             merged["refused"].update(screens.refused)
-        formulas = Formulas.from_record(merged)
+        self.formulas = formulas = Formulas.from_record(merged)
         sources, working = bonus_terms()
         totals = equipment_totals()
         resolver = Resolver(self._repositories({one.repository for one in sources}
@@ -115,7 +118,7 @@ class StatBonusRepo(Repository[StatBonus]):
         for rule, reason in sorted(formulas.refused.items()):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
         names = stat_names()
-        direct: dict[str, _Direct] = {}
+        direct = self.own_reads = {}
         self._lengths: dict[str, dict[str, int]] = {}
         for table, fact in COMPUTED_LISTS.items():
             lists = self.fact(fact)
@@ -123,7 +126,7 @@ class StatBonusRepo(Repository[StatBonus]):
                 self.version.problem(f"{fact.name} was not read: reads of {table} past a list's end are kept")
             self._lengths[table] = dict(lists.lengths) if lists is not None else {}
 
-        def own(rule: str) -> _Direct:
+        def own(rule: str) -> OwnReads:
             if rule not in direct:
                 direct[rule] = self._direct(rule, formulas, resolver, totals)
             return direct[rule]
@@ -181,7 +184,7 @@ class StatBonusRepo(Repository[StatBonus]):
 
     @staticmethod
     def _expanded(
-        rule: str, own: Callable[[str], _Direct], names: Mapping[str, str]
+        rule: str, own: Callable[[str], OwnReads], names: Mapping[str, str]
     ) -> tuple[list[StatBonusGrant], list[str], list[StatBonusTerm], dict[str, list[str]],
                dict[str, list[str]]]:
         """The stat's grants with those of every unnamed rule it reads.
@@ -207,7 +210,7 @@ class StatBonusRepo(Repository[StatBonus]):
         seen = {(rule, "", "", "")}
         queue = list(mine.includes)
         while queue:
-            target, inside, where, against, argument = queue.pop(0)
+            target, inside, where, against, argument, outer = queue.pop(0)
             if (target, where, against, argument) in seen:
                 continue
             seen.add((target, where, against, argument))
@@ -225,12 +228,14 @@ class StatBonusRepo(Repository[StatBonus]):
             grants.extend(one.model_copy(update={"via": target, "via_argument": argument,
                                                  "percent": one.percent or inside,
                                                  "where": where or one.where,
-                                                 "target": against or one.target})
+                                                 "target": against or one.target,
+                                                 **_summed_into(one, outer, rule, target)})
                           for one in theirs.grants)
             unresolved.extend(theirs.unresolved)
             queue.extend((deeper, inside or deeper_inside, where or deeper_where, against or deeper_against,
-                          deeper_argument)
-                         for deeper, deeper_inside, deeper_where, deeper_against, deeper_argument in theirs.includes)
+                          deeper_argument, outer if _factor(outer) else deeper_outer)
+                         for deeper, deeper_inside, deeper_where, deeper_against, deeper_argument, deeper_outer
+                         in theirs.includes)
         return grants, includes, unresolved, held, aimed
 
     @staticmethod
@@ -266,13 +271,13 @@ class StatBonusRepo(Repository[StatBonus]):
         return names
 
     def _direct(self, rule: str, formulas: Formulas, resolver: Resolver,
-                totals: tuple[Total, ...] = ()) -> _Direct:
+                totals: tuple[Total, ...] = ()) -> OwnReads:
         """The rule's own grants, the rules it reads, and its unresolved terms.
 
         A term read in two places is a grant in each (:mod:`core.bonuses.places`).
         """
         grants: list[StatBonusGrant] = []
-        includes: list[tuple[str, bool, str, str, str]] = []
+        includes: list[tuple[str, bool, str, str, str, frozenset[Stacking]]] = []
         unresolved: list[StatBonusTerm] = []
         stored: list[StatBonusGrant] = []
         percent = formulas.percent(rule)
@@ -292,11 +297,11 @@ class StatBonusRepo(Repository[StatBonus]):
                     argument = _block_argument(term, target)
                     for where in wheres(term):
                         if (target, where, against, argument) not in {
-                                (one, at, on, said) for one, _, at, on, said in includes}:
-                            includes.append((target, term in percent, where, against, argument))
+                                (one, at, on, said) for one, _, at, on, said, _ in includes}:
+                            includes.append((target, term in percent, where, against, argument, frozenset(stacking.get(str(term), ()))))
                 if source is None:
                     continue
-            if term.name in GUARD_CALLS or resolver.is_working(term):
+            if term.name in GUARD_CALLS or resolver.is_working(term, rule):
                 continue
             if _stacks(stacking.get(str(term), set()), rule)["stacks"] == ["stored"]:
                 for into in sorted({one.into for one in stacking.get(str(term), set()) if one.kind == "stored"}):
@@ -324,7 +329,7 @@ class StatBonusRepo(Repository[StatBonus]):
         for total in totals:
             if total.rule == rule:
                 grants.extend(self._carriers(total, resolver, formulas, rule))
-        return _Direct(grants, includes, unresolved, found, stored)
+        return OwnReads(grants, includes, unresolved, found, stored)
 
     def _past_end(self, term: Term, row: Row) -> bool:
         """Whether ``term`` reads ``row``'s computed list at an index past the list's end
@@ -399,4 +404,22 @@ def _stacks(ways: set[Stacking], rule: str) -> dict[str, Any]:
     kinds = sorted({one.kind for one in ways}) or ["unclassified"]
     groups = sorted({one.group for one in ways if one.group})
     return {"stacks": kinds, "group": f"{rule}@{groups[0]}" if groups else "",
+            "divides": any(one.divides for one in ways)}
+
+
+
+def _factor(ways: frozenset[Stacking]) -> str:
+    """The one factor kind (``percent``, ``multiplier``) a read stacks as, or ""."""
+    kinds = {one.kind.removesuffix(" group") for one in ways}
+    return next(iter(kinds)) if len(kinds) == 1 and kinds <= {"percent", "multiplier"} else ""
+
+
+def _summed_into(grant: StatBonusGrant, ways: frozenset[Stacking], rule: str, target: str) -> dict[str, object]:
+    """An included rule's added row, read where the stat makes the rule's value a factor
+    (``1 + Rule / 100``): a member of that factor's group, the read's own place its group."""
+    kind = _factor(ways)
+    if grant.stacks != ["added"] or not kind:
+        return {}
+    groups = sorted({one.group for one in ways if one.group})
+    return {"stacks": [f"{kind} group"], "group": f"{rule}@{groups[0] if groups else target}",
             "divides": any(one.divides for one in ways)}

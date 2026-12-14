@@ -1,6 +1,6 @@
 """Holes that gather values from across their code: a product's number, the
 members an object's block names, a chain's limits, a subscript's indexes, a
-number written as a string, the numbers a test holds at.
+number written as a string, the numbers a test holds at, the calls a rule makes.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.logic.canonical import Canon, and_parts, text
-from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, number_of
+from idleonwikibot.facts.shapes.holes import HoleRefused, HoleType, Raw, number_of
 
 
 @dataclass(frozen=True, slots=True)
@@ -259,3 +259,47 @@ def _holds(node: Canon, local: str, value: int) -> float | bool:
 
 #: The comparisons a test evaluated by :class:`Holding` may make (the canonical tree faces them one way).
 COMPARED = {"==": float.__eq__, "!=": float.__ne__, ">": float.__gt__, ">=": float.__ge__}
+
+
+def _start(node: Canon) -> int:
+    return node.start
+
+
+@dataclass(frozen=True, slots=True)
+class Calling:
+    """Code that calls a branch ``calls`` names (``(block, key)``), read as a rule as the
+    bundle writes it (:class:`~facts.shapes.holes.Raw` with ``inputs``), with each such call
+    by its block, key and number, and every other keyed call it makes, its number None where
+    it passes none: ``{"inputs", "expression", "calls": [{"block", "key", "number"}],
+    "others": [...]}``. Code that calls none refuses."""
+
+    calls: frozenset[tuple[str, str]]
+
+    def _called(self, node: Canon) -> tuple[list[Json], list[Json]]:
+        """The calls of ``calls`` with a whole number, and every other keyed call."""
+        found: list[Json] = []
+        others: list[Json] = []
+        for one in sorted(node.walk(), key=_start):
+            if one.kind != "call" or not one.children or one.children[0].kind != "str":
+                continue
+            key = str(one.children[0].value)
+            given = one.children[1] if len(one.children) > 1 else None
+            number = int(number_of(given)) if given is not None and given.kind == "num" and float(number_of(given)).is_integer() else None
+            called: Json = {"block": one.label, "key": key, "number": number}
+            (found if (one.label, key) in self.calls and number is not None else others).append(called)
+        return found, others
+
+    def read(self, node: Canon) -> Json:
+        raise HoleRefused("a calling hole needs the bundle it was matched in")
+
+    def read_from(self, node: Canon, source: bytes) -> Json:
+        called, others = self._called(node)
+        if not called:
+            raise HoleRefused(f"`{text(node)[:60]}` calls none of {sorted(self.calls)}")
+        rule = Raw(inputs=True).read_from(node, source)
+        if not isinstance(rule, dict):
+            raise HoleRefused("a calling hole reads a rule")
+        return {**rule, "calls": called, "others": others}
+
+    def describe(self) -> str:
+        return f"code calling {', '.join(f'{block}({key!r})' for block, key in sorted(self.calls))}"

@@ -11,11 +11,11 @@ while its row is on it. The game's own rules say which list is which doubler:
 from __future__ import annotations
 
 import re
-from typing import Any
 
 from idleonwikibot.core.extract.arithmetic import whole
 from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.logic import new_account
+from idleonwikibot.facts._core.rules import GameRule
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import (
     MENAGERIE_DOUBLER_RULES,
 )
@@ -34,8 +34,30 @@ BOOST = "BoostQTY"
 _LEAD = re.compile(r"^[+{_\s]+")
 
 
-def _zero(*_: Any) -> int:
+def _zero(*_: Evaluated) -> int:
     return 0
+
+
+def _named(owned: GameRule, texts: dict[int, str]) -> str | None:
+    """The doubler's name: the text of the Menagerie boost its owned count reads."""
+    asked: list[tuple[Evaluated, Evaluated]] = []
+
+    def menagerie(*arguments: Evaluated) -> Evaluated:
+        asked.append((arguments[0], arguments[1] if len(arguments) > 1 else 0))
+        return 0
+
+    owned.run(0, 0, bindings={"MenagerieStuff(...)": menagerie, "Thingies(...)": _zero, "Summoning(...)": _zero,
+                              "Companions(...)": _zero})
+    boost = next((whole(t) for name, t in asked if name == BOOST), None)
+    return spaced(_LEAD.sub("", texts[boost])).strip() if boost in texts else None
+
+
+def doubler_name(repo: AnyRepository, boosts: MenagerieBoostRepo, owned: str) -> str | None:
+    """The name of the doubler whose owned count is the ``MenagerieStuff`` branch ``owned``
+    (``OrganicLabelOwned``), or None where the build has none."""
+    rules = repo.rules(MENAGERIE_DOUBLER_RULES)
+    rule = None if rules is None else rules.get(owned)
+    return None if rule is None else _named(rule, {int(one.position): str(one.text) for one in boosts.as_list})
 
 
 def doubler_names(repo: AnyRepository, boosts: MenagerieBoostRepo) -> dict[str, str]:
@@ -55,16 +77,8 @@ def doubler_names(repo: AnyRepository, boosts: MenagerieBoostRepo) -> dict[str, 
             continue
         with new_account.recording(boundary=True) as lists:
             left.run(0, 0, bindings={"MenagerieStuff(...)": _zero})
-        asked: list[tuple[Evaluated, Evaluated]] = []
-
-        def menagerie(*arguments: Evaluated, asked: list[tuple[Evaluated, Evaluated]] = asked) -> Evaluated:
-            asked.append((arguments[0], arguments[1] if len(arguments) > 1 else 0))
-            return 0
-
-        owned.run(0, 0, bindings={"MenagerieStuff(...)": menagerie, "Thingies(...)": _zero})
-        boost = next((whole(t) for name, t in asked if name == BOOST), None)
-        if boost in texts:
-            name = spaced(_LEAD.sub("", texts[boost])).strip()
+        name = _named(owned, texts)
+        if name is not None:
             found.update(dict.fromkeys(lists, name))
     return found
 

@@ -1,4 +1,4 @@
-"""Every multiplier the Bits rule reads from a save value is a bonus of the Bits stat."""
+"""Every multiplier the Bits rule reads from a save value, and the sprout's own Bits Per Achievement superbit, is a bonus of the Bits stat."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_shop_upgrade_repo import (
     GamingShopUpgradeRepo,
 )
 
-BITS = "GamingStatType.SproutValueNonPlantMulti"
+BITS = "GamingStatType.SproutValueTOTAL"
 SHOPS = ("nugget", "palette", "poing", "crowns", "logbook")
 
 
@@ -26,3 +26,11 @@ def test_each_save_read_multiplier_is_a_row_the_bits_stat_reads(newest: Callable
     assert set(rows) == set(SHOPS)
     granted = {grant.name for grant in loader.get(StatBonusRepo).by_key[BITS].grants}
     assert {row.name for row in rows.values()} <= granted
+
+
+def test_bits_per_achievement_is_a_bits_source(newest: Callable[[], Version]) -> None:
+    stat = Loader(newest()).get(StatBonusRepo).by_key[BITS]
+    assert stat.name == "Gaming Bits"
+    assert any(grant.repository == "GamingSuperbit" and grant.term.startswith("GamingStatType('SuperBitType'")
+               for grant in stat.grants)
+    assert not stat.unresolved

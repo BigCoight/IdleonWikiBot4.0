@@ -656,9 +656,6 @@
 ["idleonwikibot/core/logic/simplify_hoists.py"]
 "misc" = 9
 
-["idleonwikibot/core/logic/simplify_scaffolding.py"]
-"misc" = 15
-
 ["idleonwikibot/core/logic/spans.py"]
 "misc" = 2
 
@@ -4702,7 +4699,7 @@
 "misc" = 3
 
 ["tests/test_diffs.py"]
-"misc" = 20
+"misc" = 8
 
 ["tests/test_display_names.py"]
 "explicit-any" = 1

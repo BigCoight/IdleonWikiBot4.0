@@ -31,6 +31,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string
 - `exact` (`core.wiki.numbers`): An exact figure in full, with separators: a price the reader pays
+- `colour_code` (`core.wiki.numbers`): A colour as the page writes one: ``#959494`` for 149, 148, 148
+- `and_beyond` (`core.wiki.numbers`): A number (:func:`figure`), written ``26+`` where what it holds holds past it too
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
 
 ## Places, worlds and names
@@ -100,10 +102,12 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row
 - class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
 - class `Picked` (`repos._core.declared`): A rule that picks one of the game's named choices, run on each row of ``over``
+- class `Tested` (`repos._core.declared`): A yes-or-no rule run on each row of ``over``, on a fresh account
 - class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
 - class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
 - class `PickedRepo` (`repos._core.declared`): A rule's choice on each row of another repository (:class:`Picked`)
+- class `TestedRepo` (`repos._core.declared`): A yes-or-no rule's answer on each row of another repository (:class:`Tested`)
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 

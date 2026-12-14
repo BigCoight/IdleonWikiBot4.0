@@ -14,6 +14,10 @@ from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import place_of
 from idleonwikibot.repos._core.registry import all_repositories
 
+#: A ``[[system]]`` key another reader takes: the row's rule as a calculator formula
+#: (:func:`core.wiki.bonus_wording.formula_field`).
+READ_ELSEWHERE = frozenset({"formula"})
+
 
 @dataclass(frozen=True, slots=True)
 class System:
@@ -48,8 +52,9 @@ class System:
     #: Characters of the text that are display marks, not fills (an
     #: achievement's reward writes ``*``, ``{`` and ``&`` around a fixed amount).
     strip: str = ""
-    #: A phrase the screen fills from a save, cut with everything after it (a
-    #: shrine's "AFK Time to next Lv", whose ``}`` is the hours left).
+    #: Phrases the screen fills from a save, split by ``|`` and in any case, the
+    #: text cut at the first with everything after it (a shrine's "AFK Time to
+    #: next Lv", whose ``}`` is the hours left; :func:`core.wiki.bonus_wording.cut`).
     cut_from: str = ""
     #: The amount at each tier, where it grows by tier and not by level (a
     #: sigil's five): ``{`` reads them all, as ``Module:Alchemy`` writes them.
@@ -93,7 +98,7 @@ def bonus_systems() -> tuple[dict[str, System], dict[str, tuple[str, str]]]:
         one = System(**{
             "system": placed.name,
             "family": placed.area.family,
-            **entry,
+            **{key: value for key, value in entry.items() if key not in READ_ELSEWHERE},
             "pages": tuple(entry.get("pages", ())),
         })
         if one.repository in systems:

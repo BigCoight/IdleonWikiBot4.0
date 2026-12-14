@@ -10,13 +10,12 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.core.tools.reports import repo_overlap
-from idleonwikibot.core.tools.reports.repo_overlap import (
+from idleonwikibot.core.tools.reports.repo_overlap import classify, shared_sections
+from idleonwikibot.core.tools.reports.repo_overlap_kinds import (
     Kind,
     Overlap,
     SharedSection,
-    classify,
     positional,
-    shared_sections,
 )
 from idleonwikibot.repos._core.overrides import shared_identities
 
@@ -197,7 +196,7 @@ def test_what_a_reader_loses_is_counted_from_the_rows_not_reached() -> None:
     # The number that decides whether the carried repository still needs
     # publishing. `TalentRepo` carries 92 of `ActiveTalentRepo`'s 93, and the
     # 93rd is why that file stays.
-    from idleonwikibot.core.tools.reports.repo_overlap import Embedded
+    from idleonwikibot.core.tools.reports.repo_overlap_kinds import Embedded
 
     whole = Embedded("EnemyRepo", "navigation", "EnemyNavRepo", carried=146, rows=146)
     assert whole.unreached == 0

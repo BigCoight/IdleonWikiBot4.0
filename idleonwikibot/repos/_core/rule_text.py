@@ -19,7 +19,7 @@ instead, the form a calculator evaluates: ``pow``, ``max``, ``min``, ``floor``,
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from contextvars import ContextVar
 from decimal import Decimal
 from types import MappingProxyType
@@ -27,6 +27,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.evaluate_values import parse_number
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.logic.rule_math import CONVERSIONS
@@ -131,6 +132,9 @@ FUNCTIONS = {"pow": "pow", "max": "max", "min": "min", "floor": "floor", "ceil":
 #: The game functions a formula writes out as their own body (:func:`level_formula`'s ``helpers``),
 #: for the formula being written.
 _HELPERS: ContextVar[Mapping[str, GameRule]] = ContextVar("_HELPERS", default=MappingProxyType({}))
+#: Whether a test no named term reaches holds, as the rule's own environment runs it
+#: (:func:`level_formula`'s ``decide``), for the formula being written.
+_DECIDE: ContextVar[Callable[[str], bool] | None] = ContextVar("_DECIDE", default=None)
 
 #: The joins a test is settled through, one side at a time.
 LOGICAL = ("||", "&&")
@@ -146,6 +150,7 @@ def level_formula(
     arguments: Sequence[Any] = (),
     others: float | None = None,
     helpers: Mapping[str, GameRule] | None = None,
+    decide: Callable[[str], bool] | None = None,
 ) -> str:
     """``expression`` as plain arithmetic, for one choice of the rule's inputs.
 
@@ -165,6 +170,9 @@ def level_formula(
         helpers: Game functions written out as their own body where the formula
             calls them, by name without ``_customBlock_`` (``getLOG``, ``Log2``),
             each a one-input rule read from the bundle.
+        decide: Where given, how a choice whose test reads no term ``terms`` writes as a symbol
+            is taken when its numbers alone cannot settle it (the scene outside the tutorial,
+            the character the page stands for): the test's code to whether it holds.
 
     A choice joined by ``||`` or ``&&`` drops a side the inputs and the numeric
     terms settle: ``tutorial || points < need`` outside the tutorial is a choice on
@@ -179,16 +187,17 @@ def level_formula(
     node = tree.root_node.named_children[0].named_children[0]
     while node.type == "parenthesized_expression" and node.named_children:
         node = node.named_children[0]
-    held = _HELPERS.set({**_HELPERS.get(), **(helpers or {})})
+    held, deciding = _HELPERS.set({**_HELPERS.get(), **(helpers or {})}), _DECIDE.set(decide)
     try:
         return _plain(node, terms, bound, others)
     finally:
         _HELPERS.reset(held)
+        _DECIDE.reset(deciding)
 
 
 def _plain(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any],
            others: float | None = None) -> str:
-    named = _specialised(node, bound)
+    named = _specialised(node, bound) or term_name(node)
     if named is not None and named in terms:
         written = terms[named]
         return written if isinstance(written, str) else _full(written)
@@ -307,7 +316,14 @@ def _holds(test: Node | None, bound: Mapping[str, Any], terms: Mapping[str, str 
     if test is None:
         raise RuleRefused("a choice has no test")
     numbers = {name: value for name, value in (terms or {}).items() if not isinstance(value, str)}
-    return bool(run_rule(_raw(test), tuple(bound), tuple(bound.values()), numbers))
+    try:
+        return bool(run_rule(_raw(test), tuple(bound), tuple(bound.values()), numbers))
+    except RuleRefused:
+        decide = _DECIDE.get()
+        symbols = {name for name, value in (terms or {}).items() if isinstance(value, str)}
+        if decide is None or any(term_name(one) in symbols for one in nodes.every_node(test)):
+            raise
+        return decide(_raw(test))
 
 
 def _settled(test: Node | None, terms: Mapping[str, str | float], bound: Mapping[str, Any]) -> Node | None:

@@ -21,15 +21,20 @@ from pydantic import BaseModel
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import rule_reads
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
-from idleonwikibot.core.extract.rule_expressions import RulesRead, rule_of_branch
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.rule_expressions import (
+    RulesRead,
+    rule_of_branch,
+    set_by_page,
+)
 from idleonwikibot.facts._core.rules import RuleCalls, Rules
+from idleonwikibot.facts.shapes.site_rules import SiteRulesRead
 from idleonwikibot.repos._core.places import Place
 
 
 def _is_rules(fact: Fact[BaseModel]) -> TypeGuard[Fact[Rules]]:
     """Whether ``fact`` reads rules and gives them as :class:`Rules`."""
-    return isinstance(fact.read, RulesRead) and issubclass(fact.gives, Rules)
+    return isinstance(fact.read, RulesRead | SiteRulesRead) and issubclass(fact.gives, Rules)
 
 
 def every_rules_fact() -> list[Fact[Rules]]:
@@ -51,6 +56,8 @@ class CalledRules:
         roots: set[str] = set()
         for fact in self.facts():
             read = fact.read
+            if isinstance(read, SiteRulesRead):
+                roots |= _site_calls(read, root, source)
             if not isinstance(read, RulesRead):
                 continue
             for key in read.keys:
@@ -59,6 +66,15 @@ class CalledRules:
                     roots |= rule_reads.branch_reads(branch).followed(read.set_by_page(key))
         calls, unanswered = rule_reads.called_branches(roots, bundle, lambda one: rule_of_branch(one, source))
         return {"calls": calls, "unanswered": [*unanswered]}
+
+
+def _site_calls(read: SiteRulesRead, root: Node, source: bytes) -> set[str]:
+    """The calls the site rules make; none of a site this build no longer holds (its fact refuses)."""
+    try:
+        return {call for key, node in read.nodes(root, source)
+                for call in rule_reads.rule_reads(node, ()).followed(set_by_page(read.page_inputs, key))}
+    except FactNotFound:
+        return set()
 
 
 RULE_CALLS = Fact(

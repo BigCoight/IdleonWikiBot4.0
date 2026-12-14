@@ -66,6 +66,9 @@ class LevelCurve(Model):
     A repository holds a bonus's curve as one of these (``bonus_curve``), built
     from the game's formula columns, so every page reads the same curve.
 
+    ``formula`` is a value no shape here draws (a square root, a capped power): its
+    ``formula`` field holds it in the calculator's language, and the calculator works it.
+
     ``round`` is ``down`` where the game floors the value (a shrine's
     ``floor((level - 1) * increment + base)``).
     """
@@ -91,6 +94,8 @@ class LevelCurve(Model):
         return float(math.floor(value)) if self.round == "down" else value
 
     def _unrounded(self, level: float) -> float:
+        if self.kind == "formula":
+            raise ValueError(f"a formula curve is worked by the calculator: {self.formula}")
         if self.kind == "intervalAdd":
             return evaluate("intervalAdd", self.x1, self.x2, level)
         if self.kind == "decayMulti":

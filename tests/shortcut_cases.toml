@@ -663,7 +663,7 @@
 
 ["subjects"."subjects/world_5/gaming/gaming.py"]
 "formula" = 25
-"lambda" = 2
+"lambda" = 1
 "lookup" = 25
 "method" = 23
 "pending" = 1
@@ -680,9 +680,8 @@
 "method" = 2
 
 ["subjects"."subjects/world_5/gaming/upgrades.py"]
-"formula" = 7
-"lambda" = 1
-"method" = 4
+"formula" = 5
+"method" = 3
 "rounding" = 1
 
 ["subjects"."subjects/world_5/sailing/sailing.py"]
@@ -854,8 +853,8 @@
 "method" = 2
 
 ["subjects"."subjects/world_7/jelly_operation/jelly_operator.py"]
-"formula" = 7
-"lambda" = 7
+"formula" = 6
+"lambda" = 6
 "lookup" = 21
 "method" = 21
 "pending" = 1
@@ -874,7 +873,7 @@
 ["subjects"."subjects/world_7/luminous_menagerie/menagerie.py"]
 "formula" = 2
 "lookup" = 8
-"method" = 9
+"method" = 8
 "rounding" = 6
 
 ["subjects"."subjects/world_7/meritocracy/multi_meritocracy.py"]

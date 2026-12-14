@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.cards.card_choices import CARD_CHOICES
 from idleonwikibot.facts.general.random_events.random_event_loot import RANDOM_EVENT_LOOT
 from idleonwikibot.facts.talents.away_candy_talent import AWAY_CANDY_TALENT
 from idleonwikibot.facts.world_1.dungeons.keychains.flurbo_keychains import (
@@ -24,6 +25,12 @@ from idleonwikibot.facts.world_2.alchemy.level_up_gift import LEVEL_UP_GIFT
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
+from idleonwikibot.models.cards.card_choice import (
+    CardArm,
+    CardChain,
+    CardChoicesRecord,
+    TrapCards,
+)
 from idleonwikibot.models.items.item_source import ItemSource
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import (
     AlchemyShopReward,
@@ -94,9 +101,7 @@ def _repo() -> ItemSourceRepo:
     repo.enemies = _Rows(  # type: ignore[assignment]
         {"mushG": SimpleNamespace(monster="mushG", drops=[_drop("Copper")])}
     )
-    repo.tables = _Rows(  # type: ignore[assignment]
-        {"DropTable1": SimpleNamespace(drops=[_drop("Iron")])}
-    )
+    repo.tables = _Rows({"DropTable1": SimpleNamespace(drops=[_drop("Iron")])})  # type: ignore[assignment]
     repo.sub_tables = _Rows(  # type: ignore[assignment]
         {
             "DropTable1": SimpleNamespace(
@@ -108,9 +113,7 @@ def _repo() -> ItemSourceRepo:
         {"Bow": SimpleNamespace(internal_name="Bow", craft_number=1, tab=1)}
     )
     repo.anvil = _Rows({"Thread": SimpleNamespace(item="Thread")})  # type: ignore[assignment]
-    repo.refinery = _Rows(  # type: ignore[assignment]
-        {"Refinery1": SimpleNamespace(name="Refinery1")}
-    )
+    repo.refinery = _Rows({"Refinery1": SimpleNamespace(name="Refinery1")})  # type: ignore[assignment]
     repo.fishing = _Rows(  # type: ignore[assignment]
         {
             "FishSmall": SimpleNamespace(
@@ -145,9 +148,7 @@ def _repo() -> ItemSourceRepo:
             )
         }
     )
-    repo.task_shop = _Rows(  # type: ignore[assignment]
-        {"0:0": SimpleNamespace(reward="TaskSa1", shop=0)}
-    )
+    repo.task_shop = _Rows({"0:0": SimpleNamespace(reward="TaskSa1", shop=0)})  # type: ignore[assignment]
     repo.quests = _Rows(  # type: ignore[assignment]
         {
             "Scripticus": SimpleNamespace(
@@ -189,12 +190,8 @@ def _repo() -> ItemSourceRepo:
             )
         }
     )
-    repo.monsters = _Rows(  # type: ignore[assignment]
-        {"mushG": SimpleNamespace(name="Green Mushroom")}
-    )
-    repo.maps = _Rows(  # type: ignore[assignment]
-        {"GrasslandaTown": SimpleNamespace(id=0, name="Blunder Hills")}
-    )
+    repo.monsters = _Rows({"mushG": SimpleNamespace(name="Green Mushroom")})  # type: ignore[assignment]
+    repo.maps = _Rows({"GrasslandaTown": SimpleNamespace(id=0, name="Blunder Hills")})  # type: ignore[assignment]
     repo.timely = _Rows(  # type: ignore[assignment]
         {
             "EventBox:Quest49:Quest50": SimpleNamespace(
@@ -233,9 +230,7 @@ def _repo() -> ItemSourceRepo:
     repo.liquid_rewards = _Rows(  # type: ignore[assignment]
         {"2": AlchemyShopReward(index=2, item="PureWater", quantity=1.0)}
     )
-    repo.liquid_purchases = _Rows(  # type: ignore[assignment]
-        {"2:0": SimpleNamespace(item=2, name="DISTILLED WATER")}
-    )
+    repo.liquid_purchases = _Rows({"2:0": SimpleNamespace(item=2, name="DISTILLED WATER")})  # type: ignore[assignment]
     gift = SimpleNamespace(
         bands=[SimpleNamespace(items=["ExpBalloon1"], otherwise=None, bands=None)],
         also="Quest26",
@@ -245,6 +240,8 @@ def _repo() -> ItemSourceRepo:
         LEVEL_UP_GIFT: gift,
         FLURBO_KEYCHAINS: SimpleNamespace(tiers=[1]),
         AWAY_CANDY_TALENT: SimpleNamespace(talent=25, hours=29.8, items=["Timecandy1"]),
+        CARD_CHOICES: CardChoicesRecord(trap=TrapCards(prefix="Critter", arms=[CardArm(kind="one", card="CardsX0")]),
+                                        worship=CardChain(arms=[CardArm(kind="one", card="CardsX0")])),
         RANDOM_EVENT_LOOT: SimpleNamespace(
             drops=[SimpleNamespace(item="Pearl4", chance=0.06, quantity=1, world=1)],
             families=[SimpleNamespace(family="EquipmentStatues", high=18, per_world=6)],
@@ -264,9 +261,7 @@ def _repo() -> ItemSourceRepo:
     repo.arcade_grants = _Rows(  # type: ignore[assignment]
         {"a10": SimpleNamespace(items=[SimpleNamespace(item="Timecandy1", qty=1)])}
     )
-    repo.arcade_draws = _Rows(  # type: ignore[assignment]
-        {"1:a10": SimpleNamespace(reward="a10", bucket="Copper")}
-    )
+    repo.arcade_draws = _Rows({"1:a10": SimpleNamespace(reward="a10", bucket="Copper")})  # type: ignore[assignment]
     repo.crossover = _Rows(  # type: ignore[assignment]
         {
             "0": SimpleNamespace(
@@ -285,9 +280,7 @@ def _repo() -> ItemSourceRepo:
     repo.critters = _Rows(  # type: ignore[assignment]
         {"Critter1": SimpleNamespace(internal_name="Critter1", display_name="Froge")}
     )
-    repo.ores = _Rows(  # type: ignore[assignment]
-        {"Copper": SimpleNamespace(item="Copper", bar="CopperBar")}
-    )
+    repo.ores = _Rows({"Copper": SimpleNamespace(item="Copper", bar="CopperBar")})  # type: ignore[assignment]
     repo.obols = _Rows(  # type: ignore[assignment]
         {"ObolBronze0": SimpleNamespace(item="ObolBronze0", tier=0, combine_chance=0.25)}
     )
@@ -301,9 +294,7 @@ def _repo() -> ItemSourceRepo:
         {"EquipmentKeychain0": SimpleNamespace(name="EquipmentKeychain0", tier=1)}
     )
     repo.totems = _Rows({"0": SimpleNamespace(index=0, map_index=0)})  # type: ignore[assignment]
-    repo.box_drops = _Rows(  # type: ignore[assignment]
-        {"drop": SimpleNamespace(item="Quest109", tokens=[])}
-    )
+    repo.box_drops = _Rows({"drop": SimpleNamespace(item="Quest109", tokens=[])})  # type: ignore[assignment]
     repo.dungeon_kills = _Rows(  # type: ignore[assignment]
         {"1": SimpleNamespace(dungeon=1, monsters=["frogP"], items=["DungeonA1"])}
     )
@@ -391,6 +382,7 @@ ROUTES = (
     ("_obol_stacks", "ObolStackRepo"),
     ("_random_event_loot", "random_event_loot"),
     ("_worship", "WorshipTotemRepo"),
+    ("_card_choices", "card_choices"),
     ("_away_candy", "away_candy_talent"),
     ("_star_sign_drops", "StarSignRepo"),
     ("_loot_dice", "DungeonKeychainBonusRepo"),
@@ -570,9 +562,7 @@ def test_a_scene_handler_is_named_by_the_map_it_runs_in() -> None:
     repo.version = _Version(  # type: ignore[assignment]
         {"_scenes": [{"id": 27, "name": "ForestB"}]}
     )
-    repo.maps = _Rows(  # type: ignore[assignment]
-        {"ForestB": SimpleNamespace(id=27, name="Shifty Sandbox")}
-    )
+    repo.maps = _Rows({"ForestB": SimpleNamespace(id=27, name="Shifty Sandbox")})  # type: ignore[assignment]
     repo.code = _Rows(  # type: ignore[assignment]
         {
             "Key1": SimpleNamespace(
@@ -841,9 +831,7 @@ def test_a_random_liquid_shop_purchase_gives_each_item_at_its_share_of_the_roll(
             )
         }
     )
-    repo.liquid_purchases = _Rows(  # type: ignore[assignment]
-        {"0:0": SimpleNamespace(item=0, name="MEDIOCRE OBOLS")}
-    )
+    repo.liquid_purchases = _Rows({"0:0": SimpleNamespace(item=0, name="MEDIOCRE OBOLS")})  # type: ignore[assignment]
     found = _DefaultDict()
     repo._liquid_shop(found)
     assert {item: sources[0].chance for item, sources in found.items()} == {
@@ -990,9 +978,7 @@ def test_an_item_the_shop_always_sells_is_not_a_limited_special() -> None:
 
 def test_a_totem_battle_rewards_the_soul_after_its_index_named_by_its_map() -> None:
     repo = _repo()
-    repo.totems = _Rows(  # type: ignore[assignment]
-        {"0": SimpleNamespace(index=0, map_index=0)}
-    )
+    repo.totems = _Rows({"0": SimpleNamespace(index=0, map_index=0)})  # type: ignore[assignment]
     found = _DefaultDict()
     repo._worship(found)
     [one] = found["Soul1"]

@@ -33,6 +33,9 @@ from idleonwikibot.repos.account.pets.companion_repo import CompanionRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_5.the_caverns.occurrence_repo import OccurrenceRepo
 from idleonwikibot.repos.world_7.legend_talents.legend_talent_repo import LegendTalentRepo
+from idleonwikibot.repos.world_7.research.observation_colour_repo import (
+    ObservationColourRepo,
+)
 from idleonwikibot.repos.world_7.research.research_grid_bonus_repo import (
     ResearchGridBonusRepo,
 )
@@ -50,6 +53,9 @@ from idleonwikibot.repos.world_7.research.research_posty_note_repo import (
 )
 from idleonwikibot.repos.world_7.research.research_shape_repo import ResearchShapeRepo
 from idleonwikibot.subjects._core.shared import without_phrases
+from idleonwikibot.subjects.world_7.research.observation_colour_row import (
+    ObservationColourRow,
+)
 
 #: What the grid screen fills from a save: cut to the end of the line.
 GRID_SAVED = ("Total Bonus", "Total Boost", "Total Reduction")
@@ -138,6 +144,8 @@ class Research(Subject):
         fields=("description", "screen_text", "bonus", "multiplier"),
         files={"image_file": "Research Shape {name}.png"},
     )
+    # Each observation level's tint, up to the level it stops changing at.
+    observationColours = Table(ObservationColourRepo, key="level", row=ObservationColourRow, notes=False)  # noqa: N815 - the module's name for the table
     grid = Table("grid_squares", key="square", notes=False)
     lenses = Table(
         ResearchMagnifierRepo,

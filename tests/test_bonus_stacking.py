@@ -158,7 +158,15 @@ def test_values_pushed_and_multiplied_back_are_numbered_by_push() -> None:
     code = (f"return {DNSM}.h.L=[],{DNSM}.h.L.push(10+{A}),{DNSM}.h.L.push(1+{B}/100),"
             f"c.asNumber({DNSM}.h.L[0])*c.asNumber({DNSM}.h.L[1])")
     found = _named(code)
-    assert found["Bonus('A', 0, 0)"] == {"multiplier"}
+    # A is summed with the base 10, and the sum is the factor.
+    assert found["Bonus('A', 0, 0)"] == {"multiplier group"}
+    assert found["Bonus('B', 0, 0)"] == {"percent"}
+
+
+def test_a_term_added_to_a_constant_base_is_a_group_with_it() -> None:
+    # A Gold Ball reward is (3 + the Slime's) times the extra percent: the Slime is no factor of its own.
+    found = _named(f"return Math.round((3+{A})*(1+{B}/100))")
+    assert found["Bonus('A', 0, 0)"] == {"multiplier group"}
     assert found["Bonus('B', 0, 0)"] == {"percent"}
 
 

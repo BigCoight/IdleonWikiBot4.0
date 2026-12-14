@@ -64,8 +64,13 @@ class Working:
     #: The second index, where only one slot of the list is the state (``Menagerie[0][2]``).
     key: str = ""
     reason: str = ""
+    #: The one rule whose reads this describes (``<block>.<branch>``); "" in every rule.
+    rule: str = ""
 
-    def reads(self, term: Term) -> bool:
+    def reads(self, term: Term, rule: str = "") -> bool:
+        """Whether ``term``, read in ``rule``, is this kind of term."""
+        if self.rule and self.rule != rule:
+            return False
         name = {"call": self.call, "table": self.table, "save": self.save}[term.kind]
         if not name or term.name != name:
             return False

@@ -11,6 +11,10 @@ from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_ladles import (
     MENAGERIE_LADLES,
 )
 from idleonwikibot.facts.world_7.luminous_menagerie.menagerie_rules import MENAGERIE_RULES
+from idleonwikibot.facts.world_7.luminous_menagerie.silver_jelly_max_levels import (
+    SILVER_JELLY_MAX_LEVELS,
+    SilverJellyMaxLevelsRecord,
+)
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import (
     MenagerieJelly,
     MenagerieJellyPanel,
@@ -141,7 +145,8 @@ class MenagerieJellyPanelRepo(Repository[MenagerieJellyPanel]):
     Silver upgrades its Obols' MISC multiplier and the fragments an auto trash
     earns (``ObolMISCmulti``, ``ObolAutoTrashRate``, ``SilverJellyCosts``);
     Yellow builds four bonuses (``ConstBuildBONUSES``), their cost shared
-    (``MenagerieJellyRepo``'s box). Each bonus a level and cost is the rule's.
+    (``MenagerieJellyRepo``'s box). Each bonus a level and cost is the rule's;
+    a Silver upgrade's most levels are the screen's (``silver_jelly_max_levels``).
     """
 
     place = Place("Luminous Menagerie")
@@ -151,14 +156,15 @@ class MenagerieJellyPanelRepo(Repository[MenagerieJellyPanel]):
         rules = self.fact(MENAGERIE_RULES)
         if rules is None:
             return
+        caps = self.fact(SILVER_JELLY_MAX_LEVELS)
         try:
-            for one in self._panels(rules):
+            for one in self._panels(rules, caps):
                 self.add(f"{one.jelly}: {one.name}", one)
         except (RuleRefused, ValueError) as error:
             self.refused("Menagerie jelly panels", error)
 
     @staticmethod
-    def _panels(rules: Any) -> list[MenagerieJellyPanel]:
+    def _panels(rules: Any, caps: SilverJellyMaxLevelsRecord | None) -> list[MenagerieJellyPanel]:
         panels: list[MenagerieJellyPanel] = []
         for at_, (name, text, slot) in enumerate((
             ("Shell", "Gives you +1 Shell for your Luminous Menagerie", 3),
@@ -177,7 +183,8 @@ class MenagerieJellyPanelRepo(Repository[MenagerieJellyPanel]):
             cost = _formula(rules, "SilverJellyCosts", at_, {SLOT.format(slot): "L"})
             panels.append(MenagerieJellyPanel(jelly="Silver", position=at_, name=name, text=text, per_level=per,
                                               base=base, cost_formula=cost, first_cost=round(at(cost, 0)),
-                                              cost_unit=" Obol Fragments"))
+                                              cost_unit=" Obol Fragments",
+                                              max_level=caps.most_of(at_) if caps is not None else None))
         for at_, label in enumerate(BUILDS):
             per = float(run(rules, "ConstBuildBONUSES", at_, bindings={"Menagerie[0]": [0] * (11 + at_) + [1]}))
             panels.append(MenagerieJellyPanel(jelly="Yellow", position=at_, name=f"Build {at_ + 1}",

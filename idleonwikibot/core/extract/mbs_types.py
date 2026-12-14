@@ -38,7 +38,7 @@ from dataclasses import dataclass, field
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError
-from idleonwikibot.core.extract.indexes import walk
+from idleonwikibot.core.extract.index_expressions import walk
 from idleonwikibot.core.extract.nodes import call_arguments, own_text
 
 #: The three types the header itself is made of. They are declared like any

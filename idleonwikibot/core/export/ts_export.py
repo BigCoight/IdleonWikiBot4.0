@@ -15,6 +15,7 @@ thrown away.
 
 from __future__ import annotations
 
+import json
 import types
 import typing
 from dataclasses import dataclass
@@ -27,29 +28,29 @@ from pydantic.fields import FieldInfo
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
-from idleonwikibot.models._core.types import GameText, TwoForms, writes_as_integer
+from idleonwikibot.models._core.types import GameText, ItemId, TwoForms, writes_as_integer
 from idleonwikibot.repos._core.base import AnyRepository
 
 #: The class the export ships so a consumer gets both forms of the game's text
 #: and the rule that turns one into the other.
 TEXT_CLASS = "GameText"
 
+#: `Literal` as a plain object, so an origin compares against it as a value.
+_LITERAL: object = typing.Literal
+
 SCALARS: dict[Any, str] = {
     str: "string",
+    ItemId: "string",
     int: "number",
     float: "number",
     bool: "boolean",
 }
 
 
-#: The `GameText` class, shipped with every export. It carries the rule that
-#: turns the game's text into readable text, so a consumer derives the readable
-#: form the same way this project does rather than being handed two strings
-#: that can drift.
-#:
-#: It extends `String`, so `${text}`, `text.split(...)` and `text.length` all
-#: work on the readable form. **`text === "..."` does not**, because the value
-#: is an object; `text == "..."`, `text.text` and `String(text)` do.
+#: The `GameText` class, shipped with every export: the rule from the game's text to readable text,
+#: so a consumer derives it as this project does. It extends `String`, so `${text}`, `.split` and
+#: `.length` work on the readable form; **`text === "..."` does not** (the value is an object), while
+#: `text == "..."`, `text.text` and `String(text)` do.
 TEXT_SOURCE = """
 export class GameText extends String {
     /** The text as the game ships it, underscores and all. */
@@ -148,29 +149,27 @@ def ts_type(annotation: Any, imports: set[str], model: str, field: str) -> str:
             ``any``: a generated ``any`` compiles, looks like an answer, and is
             not one -- so an unmapped field stops the export instead.
     """
-    # Asked of the annotation as written, because the marker is metadata that
-    # stripping is about to throw away -- and what it marks is a `str`, so the
-    # scalar table would answer `string` and quietly publish half the value.
+    # Asked as written: stripping drops the marker, and the `str` it marks would answer `string`.
     if _two_formed(annotation):
         imports.add(f"model/{TEXT_CLASS}")
         return TEXT_CLASS
 
-    # Asked before stripping, for the same reason: the marker is metadata and
-    # what it marks is the union's *root*, so the table below would answer with
-    # the base and quietly publish a type narrower than the data.
+    # Asked before stripping too: what it marks is the union's root, a type narrower than the data.
     held = _any_shaped(annotation)
     if held is not None:
         imports.add(f"model/{held.__name__}Model|{union_name(held)}")
         return union_name(held)
 
     annotation = _strip_annotated(annotation)
-    inner, _ = _split_optional(annotation)
-    annotation = inner
+    annotation, _ = _split_optional(annotation)
 
     if annotation in SCALARS:
         return SCALARS[annotation]
 
     origin = typing.get_origin(annotation)
+    if origin is _LITERAL:
+        values: tuple[str | int | bool, ...] = typing.get_args(annotation)
+        return " | ".join(json.dumps(one) for one in values)
     if origin in (list, set, tuple):
         (item,) = typing.get_args(annotation)[:1]
         return ts_type(item, imports, model, field) + "[]"
@@ -413,8 +412,7 @@ def data_source(repo: AnyRepository) -> str:
     key_type = "string" if repo.ts_keyed else "number"
     key_field = "id" if repo.ts_keyed else "index"
 
-    # Rows are rendered first: writing an enum value adds an import, so the import
-    # block cannot be emitted until every row has been seen.
+    # Rows first: an enum value adds an import, so the import block waits for every row.
     # Each row is asserted as the model it actually is. Asserting a weapon as
     # the base would make `reach` an excess property and `tsc` would reject the
     # file -- which is the whole reason the union exists.

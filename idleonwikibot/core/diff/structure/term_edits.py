@@ -4,12 +4,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from idleonwikibot.core.diff import reading
-from idleonwikibot.core.diff.reading import Binary, Literal, Node, Number, Reference
+from idleonwikibot.core.diff import fragment_nodes, reading
+from idleonwikibot.core.diff.fragment_nodes import (
+    Binary,
+    Literal,
+    Node,
+    Number,
+    Reference,
+)
 from idleonwikibot.core.wiki.numbers import figure
 
 if TYPE_CHECKING:
-    from idleonwikibot.core.diff.logic import TermEdit
+    from idleonwikibot.core.diff.term_edit import TermEdit
 from idleonwikibot.core.diff.structure.parse import Choice
 from idleonwikibot.core.diff.structure.terms import (
     Context,
@@ -140,12 +146,12 @@ class _TermEdits:
 
     def switch(self, node: Node) -> bool:
         """Whether every call in a node is a rule that returns only 0 or 1."""
-        found = reading.references(node)
+        found = fragment_nodes.references(node)
         return bool(found) and all(_is_switch(self.context.rules.get(_rule_name(one), "")) for one in found)
 
     def fresh_calls(self, node: Node) -> str:
         notes = []
-        for one in reading.references(node):
+        for one in fragment_nodes.references(node):
             name = _rule_name(one)
             if name in self.context.fresh:
                 body = reading.tidy(" ".join(self.context.rules.get(name, "").split()))
@@ -153,6 +159,6 @@ class _TermEdits:
         return "".join(notes)
 
     def told(self, kind: str, before: str, after: str, said: str) -> TermEdit:
-        from idleonwikibot.core.diff.logic import TermEdit
+        from idleonwikibot.core.diff.term_edit import TermEdit
 
         return TermEdit(kind, before, after, told=said)

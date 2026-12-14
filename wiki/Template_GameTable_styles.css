@@ -1229,6 +1229,10 @@ table.gt-table th.headerSort::after {
 table.gt-ncards.gt-slots.gt-as-cards > tbody {
 	grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
 }
+/* Small cards (across=6): six to a row where the page is wide enough. */
+table.gt-ncards.gt-slots.gt-as-cards.gt-across-6 > tbody {
+	grid-template-columns: repeat(auto-fill, minmax(max(150px, calc((100% - 40px) / 6)), 1fr));
+}
 table.gt-ncards.gt-slots.gt-as-cards > tbody > tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
@@ -1378,6 +1382,9 @@ table.gt-ncards.gt-slots.gt-as-cards > tbody > tr > td.gt-empty {
 @media screen and (max-width: 850px) {
 table.gt-ncards.gt-slots:not(.gt-as-table) > tbody {
 	grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+table.gt-ncards.gt-slots.gt-across-6:not(.gt-as-table) > tbody {
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
 }
 table.gt-ncards.gt-slots:not(.gt-as-table) > tbody > tr:not(.gt-headrow):not(.gt-group):not(.gt-subhead) {
 	display: grid;
@@ -1547,6 +1554,10 @@ table.gt-ncards.gt-as-cards > tbody > tr > td .gt-level {
 	float: none;
 	margin: 0;
 }
+/* A box over a row's own values (an at-level box in a cell) stays in its cell. */
+table.gt-ncards.gt-as-cards > tbody > tr > td .gt-at .gt-level {
+	position: static;
+}
 table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level]::after {
 	content: "";
 	order: 0;
@@ -1574,6 +1585,9 @@ table.gt-ncards.gt-as-cards > tbody > tr[data-gt-level] > td.gt-title {
 		z-index: 2;
 		float: none;
 		margin: 0;
+	}
+	table.gt-ncards:not(.gt-as-table) > tbody > tr > td .gt-at .gt-level {
+		position: static;
 	}
 	table.gt-ncards:not(.gt-as-table) > tbody > tr[data-gt-level]::after {
 		content: "";

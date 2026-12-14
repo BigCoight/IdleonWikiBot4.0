@@ -47,8 +47,10 @@ Palette's instructions.
 from __future__ import annotations
 
 import re
+from collections.abc import Mapping
 from typing import Any
 
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.max_levels import max_level
@@ -113,7 +115,7 @@ BOG_LOG_CARDS = pending(10)
 
 #: The wiki's pictures of the imports, where the file is not `Gaming Imports
 #: <name>.png`: both listed by `list=allimages` under `Gaming_Imports_`.
-IMPORT_PICTURES = {
+IMPORT_PICTURES: dict[Json, str] = {
     "Little Sprinkler": "Gaming Imports Little Splinker.png",
     "POiNG Controller": "Gaming Imports Pong Controller.png",
 }
@@ -122,8 +124,9 @@ IMPORT_PICTURES = {
 SHOP_CURRENCY = {"acorn": " Acorns", "rat": " King Tokens"}
 
 
-def import_picture(name: str) -> str:
-    return IMPORT_PICTURES.get(name, f"Gaming Imports {name}.png")
+def import_picture(row: Mapping[str, Json]) -> str:
+    """An import's picture on the wiki, by its name."""
+    return IMPORT_PICTURES.get(row["name"], f"Gaming Imports {row['name']}.png")
 
 
 def _title(name: str) -> str:
@@ -166,7 +169,7 @@ class Gaming(Subject):
     bogLog = Table("bog_rows", key="guess", notes=False)
     # Each import: its texts, its bonus per level with a level box, its unlock
     # price and what each level costs in Bits.
-    imports = Table("import_rows", key="name", files={"picture_file": lambda row: import_picture(row["name"])})
+    imports = Table("import_rows", key="name", files={"picture_file": import_picture})
     # The Autumn Squirrel's three acorn upgrades and King Rat's three, each with
     # a level box, priced in acorns and King Tokens.
     acornShop = Table("acorn_rows", key="name")
@@ -195,7 +198,7 @@ class Gaming(Subject):
                  "style": f" background-color: rgba({one['rgb'][0]}, {one['rgb'][1]}, {one['rgb'][2]}, 0.5);",
                  "box": f"palette{one['index']}", "name": one["name"], "effect": one["effect"].replace("₣", " Bits"),
                  "curve": one["curve"], "level_up_formula": one["levelUpFormula"], "unlock": one["unlock"],
-                 "level_up": one["levelUp"], "level_up_scale": one["levelUpScale"]}
+                 "level_up": one["levelUp"], "level_up_scale": one["levelUpScale"], "note": one["note"], "caps": one["caps"], "cap_note": one["capNote"]}
                 for one in palette(self.source)]
 
     def mutation_rows(self) -> list[dict[str, Any]]:

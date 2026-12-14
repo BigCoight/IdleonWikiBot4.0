@@ -15,7 +15,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from idleonwikibot.core.extract.indexes import Reach, Shape
+from idleonwikibot.core.extract.index_expressions import Shape
+from idleonwikibot.core.extract.indexes import Reach
 from idleonwikibot.core.extract.paired import Alignment
 from idleonwikibot.core.extract.save_keys import SaveEntry
 from idleonwikibot.core.tools.saves.save_slots import (

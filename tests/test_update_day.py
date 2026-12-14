@@ -77,6 +77,8 @@ def test_a_data_page_is_compared_as_the_wiki_lays_it_out() -> None:
     # The wiki re-lays JSON out on save: the same rows, other whitespace.
     same = publish.Draft("Module:Tome/data.json", '{"a": [1, 2]}', '{\n\t"a": [\n\t\t1,\n\t\t2\n\t]\n}', json=True)
     assert publish.changed_lines(same) == []
+    whole = publish.Draft("Module:Tome/data.json", '{"a": 4.0, "b": 0.5}', '{"a": 4, "b": 0.5}', json=True)
+    assert publish.changed_lines(whole) == []
     moved = publish.Draft("Module:Tome/data.json", '{"a": [1, 3]}', '{"a": [1, 2]}', json=True)
     kinds = [kind for kind, _ in publish.changed_lines(moved)]
     assert kinds.count("-") == 1 and kinds.count("+") == 1

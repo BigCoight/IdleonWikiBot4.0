@@ -2,7 +2,7 @@
 
 A file here claims *this thing is identified as X*, and the identification needs evidence.
 
-27 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+28 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -13,6 +13,7 @@ A file here claims *this thing is identified as X*, and the identification needs
 | `bonus_terms.toml` | What a term of the game's stat formulas reads, by the key the game reads it by. | `core/bonuses/places.py`, `core/bonuses/resolve.py` | no | CHECKED BY: `StatBonusRepo` on every run: a term whose repositories the build cannot build, or that resolves to no row, is reported. |
 | `code_grants.toml` | What a handler in the game's code actually is, in words a player uses. | `repos/_core/overrides/names.py` | no | NOT CHECKABLE: the words for what a handler does are a person's; `ItemSourceRepo` reads the handlers from the build and names only those listed. |
 | `export_differences.toml` | Every way our TypeScript export differs from the 3.0 fork's, and why. | `core/tools/port/declared_differences.py` | no | NOT CHECKABLE: how this project's TypeScript export differs from the 3.0 fork's; a claim about two exports, not the game. `tests/test_export_differences.py` keeps it complete. |
+| `filler_item_names.toml` | Names the item table gives several unrelated items in place of their own: | `repos/_core/overrides/names.py` | no | CHECKED BY: tests/test_declared_subjects.py::test_a_filler_name_is_shared_by_several_items -- on the newest build each name here is the item table's name of more than one item, and each `real` id is one of them. |
 | `item_routes.toml` | What each repository's item ids mean: a source, a use, or neither. | `core/tools/labelling/save.py`, `repos/_core/overrides/names.py` | no | CHECKED BY: `tests/test_item_routes.py`: every repository that names an item carries a verdict and a reason; a repository the build adds with item ids and no verdict is reported. |
 | `kill_time.toml` | The wiki's words for the places the `kill_time` code fact reads. | `core/wiki/effect_notes.py` | no | CHECKED BY: the `kill_time` fact on every build: it refuses when `MonsterKill`, `AFKcode` or a named behaviour no longer has the clause or counter an entry names. |
 | `logic_ids.toml` | What the bare numbers in the game's formulas refer to. | `core/logic/annotate.py` | no | NOT CHECKABLE: what a bare number in a formula refers to is a person's reading of the code; the lookup reads the named table from the build. |

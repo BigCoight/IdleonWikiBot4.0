@@ -9,9 +9,10 @@ from __future__ import annotations
 
 import pytest
 
-from idleonwikibot.core.diff import reading
+from idleonwikibot.core.diff import fragment_parser, reading
 from idleonwikibot.core.diff.canonical import invented
-from idleonwikibot.core.diff.logic import TermEdit, diff_rules
+from idleonwikibot.core.diff.logic import diff_rules
+from idleonwikibot.core.diff.term_edit import TermEdit
 
 CRYSTAL_ADDED = (
     "+ (Companions(171 = Armadillo) + CardBonus(14 = + { % Crystal Mob Spawn Chance))"
@@ -111,7 +112,7 @@ def test_a_parsed_fragment_with_no_settled_shape_still_gets_no_reading() -> None
     # This one parses cleanly. There is no reading because "some arithmetic
     # happened to a bonus" is not something worth a sentence, and guessing at
     # which kind would be the invention the module refuses.
-    assert reading.parse("+ pow(CompLV2(2), 1.5)") is not None
+    assert fragment_parser.parse("+ pow(CompLV2(2), 1.5)") is not None
     assert reading.read("+ pow(CompLV2(2), 1.5)") is None
 
 
@@ -306,16 +307,16 @@ class TestAWholeBranch:
         # balance, printed in bold as a finding.
         half = 'if Spelunk("ShopUpgBonus", 51, 0) >= 1 then 1000000000000000000000 else'
         assert reading.holds_word(half)
-        assert reading.parse(half) is None
+        assert fragment_parser.parse(half) is None
         assert not TermEdit("added", after=half).isolated
 
     def test_a_keyword_is_not_a_name(self) -> None:
         # `primary` accepted any identifier-shaped token, so a bare `and` parsed
         # as a reference to something called `and`.
         for word in ("and", "return", "else"):
-            assert reading.parse(word) is None
+            assert fragment_parser.parse(word) is None
 
     def test_a_condition_may_sit_inside_its_own_brackets(self) -> None:
         # The rewriter writes `if(A == 1 and B == 2)`, and an expression parser
         # stops dead on the first `==`.
-        assert reading.parse("if(Fn(1) == 1 and t == 25) then save.A[2]") is not None
+        assert fragment_parser.parse("if(Fn(1) == 1 and t == 25) then save.A[2]") is not None

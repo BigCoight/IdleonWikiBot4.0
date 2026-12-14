@@ -6,6 +6,7 @@ from typing import Any
 
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.world_5.gaming.gaming_rules import GAMING_RULES
+from idleonwikibot.models.plumbing.server.server_documents import VARS
 from idleonwikibot.models.world_5.gaming.gaming_fertilizer.gaming_fertilizer_level import (
     GamingFertilizerLevel,
 )
@@ -13,7 +14,7 @@ from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.plumbing.server.server_var_repo import VARS, ServerVarRepo
+from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 
 COST = "FertilizerUpgCosts"
 

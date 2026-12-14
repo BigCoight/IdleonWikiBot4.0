@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from idleonwikibot.core.diff import reading
+from idleonwikibot.core.diff import fragment_parser
 from idleonwikibot.core.diff.canonical import mask
-from idleonwikibot.core.diff.reading import Node, NotAFragment
+from idleonwikibot.core.diff.fragment_nodes import Node, NotAFragment
 from idleonwikibot.core.logic.tokens import _render, _tokens
 
 
@@ -24,7 +24,7 @@ class Choice(Node):
     otherwise: Node
 
 
-class _Parser(reading._Parser):
+class _Parser(fragment_parser._Parser):
     """The fragment parser, with nested inline conditionals at the top level."""
 
     def full(self) -> Node:

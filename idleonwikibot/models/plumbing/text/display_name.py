@@ -24,6 +24,9 @@ class DecidedBy(StrEnum):
     #: A name the wiki chose, because two ids ship the same one and a wiki has
     #: one page per title.
     OVERRIDE = "override"
+    #: An item the item table names by a shared filler, named by the Spelunking
+    #: haul the game counts it from.
+    HAUL = "haul"
 
 
 class DisplayName(Model):

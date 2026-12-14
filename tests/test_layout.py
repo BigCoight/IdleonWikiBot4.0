@@ -11,7 +11,7 @@ import json
 from collections.abc import Callable
 from pathlib import Path
 
-from idleonwikibot.core.diff import reading
+from idleonwikibot.core.diff import fragment_nodes, fragment_parser, reading
 from idleonwikibot.core.diff.whole import SAME, marked
 from idleonwikibot.core.logic.layout import reads_the_game, wrap
 from idleonwikibot.core.logic.tokens import _tokens
@@ -307,7 +307,7 @@ def test_a_laid_out_rule_is_the_same_expression_the_build_wrote(newest_export: C
         if "\n" in formula:
             continue
         shown = " ".join(wrap(formula, deep=True, width=88).split())
-        before, after = reading.parse(formula), reading.parse(shown)
+        before, after = fragment_parser.parse(formula), fragment_parser.parse(shown)
         if before is None or after is None:
             continue
         compared += 1
@@ -315,25 +315,25 @@ def test_a_laid_out_rule_is_the_same_expression_the_build_wrote(newest_export: C
     assert compared > 500, "the corpus should offer hundreds of single expressions"
 
 
-def _valued(node: reading.Node) -> object:
+def _valued(node: fragment_nodes.Node) -> object:
     """One node as a tuple, with its `+` chains flattened in the order written."""
-    if isinstance(node, reading.Binary) and node.operator in ("+", "-"):
+    if isinstance(node, fragment_nodes.Binary) and node.operator in ("+", "-"):
         return ("sum", tuple(
             (sign, _valued(part)) for sign, part in reading._signed(node, "+")
         ))
-    if isinstance(node, reading.Binary):
+    if isinstance(node, fragment_nodes.Binary):
         return ("op", node.operator, _valued(node.left), _valued(node.right))
-    if isinstance(node, reading.Branch):
+    if isinstance(node, fragment_nodes.Branch):
         # The condition is text on the node, so it is compared with its
         # whitespace collapsed: an indent is not part of an expression.
         return ("branch", " ".join(node.condition.split()), _valued(node.body))
-    if isinstance(node, reading.Negated):
+    if isinstance(node, fragment_nodes.Negated):
         return ("neg", _valued(node.inner))
-    if isinstance(node, reading.Call):
+    if isinstance(node, fragment_nodes.Call):
         return ("call", node.name, tuple(_valued(one) for one in node.args))
-    if isinstance(node, reading.Reference):
+    if isinstance(node, fragment_nodes.Reference):
         return ("ref", node.name, node.args, node.subscript)
-    if isinstance(node, reading.Number | reading.Literal):
+    if isinstance(node, fragment_nodes.Number | fragment_nodes.Literal):
         return ("value", node.text)
     raise AssertionError(f"no shape for {node!r}")
 

@@ -47,6 +47,7 @@ from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
+from idleonwikibot.core.wiki.upgrade_caps import cap_fields
 from idleonwikibot.models._core.types import GameText, spaced
 from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
@@ -69,6 +70,7 @@ from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
     JellyUpgradeRepo,
 )
 from idleonwikibot.subjects._core.shared import geometric, multiplier, price
+from idleonwikibot.views.upgrade_caps import row_tops, upgrade_caps
 
 #: A max level above this is none: ``CanWeBuyUpg`` lets any level through.
 
@@ -83,6 +85,7 @@ FRAMES = pending(60)
 
 #: The cell levels drawn: each to 10, then every 5 to 50.
 CELL_LEVELS = (*range(11), *range(15, 51, 5))
+JELLY = ("JellyOperation", "UpgradeQTY")  # the branch answering an upgrade's amount
 
 
 def dollars(rules: JellyRules) -> dict[int, tuple[str, Any]]:
@@ -121,6 +124,7 @@ def upgrade_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
         for one in source.repo(JellyFeverFacts).as_list
     ]
     cells = dict(zip(rules.cultivation_upgrades, _cells_in_order(source, rules), strict=True))
+    caps = upgrade_caps(source, *JELLY, row_tops(source, *JELLY, NO_LIMIT))
     rows: list[dict[str, Any]] = []
     for row, one in enumerate(source.repo(JellyUpgradeRepo).as_list):
         position = int(one.display_order)
@@ -128,7 +132,7 @@ def upgrade_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
             continue
         fever = fevers if row == rules.fever_upgrade else None
         rows.append(_upgrade(one, row, position, rules, fills.get(row), fever, cells.get(row)))
-        rows[-1].update(_dollar(screen.get(row)))
+        rows[-1].update(_dollar(screen.get(row)), **cap_fields(caps.of(row)))
     rows.sort(key=lambda upgrade: int(upgrade["order"]))
     return rows
 
@@ -222,7 +226,7 @@ def obstruction_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
             bonus = spaced(text.replace("{", str(int(amount + 0.5))).replace("}", multiplier(1 + amount / 100)))
         rows.append(
             {
-                "number": position + 1,
+                "number": position + 1, "index": position,
                 "name": spaced(one.name),
                 "hp": whole(rules.obstruction_hp(position)),
                 "seconds": whole(rules.obstruction_time(position)),
@@ -317,7 +321,7 @@ class JellyOperator(Subject):
     obstructions = Table(
         "obstruction_table_rows",
         key="name",
-        files={"image_file": lambda row: f"JellyOp{row['number'] - 1}.png"},
+        files={"image_file": "JellyOp{index}.png"},
     )
     cells = Table("cell_table_rows", key="name", files={"image_file": "JellyUnit{index}.png"})
     # Any level, past the listed ones, from the bot's formulas, in the box over it.
@@ -346,7 +350,7 @@ class JellyOperator(Subject):
                 "researchLevel": one["researchLevel"], "firstCost": one["firstCost"],
                 "cost_formula": one["costFormula"] if most > 1 else None,
                 "growth": one["costMultiplier"] if most > 1 else None,
-                "costToMax": one["costToMax"],
+                "costToMax": one["costToMax"], "caps": one["caps"], "capNote": one["capNote"],
             })
         return out
 

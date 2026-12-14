@@ -21,10 +21,12 @@ look is ``Module:Menagerie``'s, the wiki's own since its first version.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Self
 
 from idleonwikibot.core.wiki.cost_formula import notation
-from idleonwikibot.core.wiki.curves import PerLevel, curve
+from idleonwikibot.core.wiki.curves import PerLevel, curve, power_of_ten
+from idleonwikibot.core.wiki.row import Shown
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.table import AtLevel
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import (
@@ -53,20 +55,43 @@ from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo import
 )
 
 #: Each list's pictures, by the row's place from 1.
-MISSION_PICTURE = "Menagerie Mission {number}.png"
+MISSION_PICTURE = "Menagerie Mission {slot}.png"
 UNLOCK_PICTURE = "Menagerie Unlock {number}.png"
 BOOST_PICTURE = "Menagerie Boost {number}.png"
 
 
+#: The word a mission's unit names Gaming bits by ("Gaming Bits owned").
+BITS = "Bits"
 #: What the rank box's formulas count, as a reader reads it.
 COUNTER = "Rank"
+class MissionRow(Shown[MenagerieMission]):
+    """A mission as its table draws it: its place from 1, its requirement after ``claims`` claims
+    (``base + step × claims``), and where that is counted in digits (its text's ``$``) of Gaming bits,
+    the amount itself, ``10^(base + step × claims)``, which the bits display writes."""
+
+    #: The key: the mission's place, which the subject's ``number`` gives the other tables.
+    slot: int
+    number: int
+    text: str
+    requirement: PerLevel
+    bits_requirement: PerLevel | None = None
+
+    @classmethod
+    def of(cls, one: MenagerieMission, source: Source) -> Self:
+        requirement = curve("add", per=float(one.step), base=float(one.base), counter="claim")
+        if "$" not in one.text or BITS not in one.unit.split():
+            return cls(slot=one.position + 1, number=one.position + 1, text=one.text, requirement=requirement)
+        return cls(slot=one.position + 1, number=one.position + 1, text=one.text, requirement=requirement,
+                   bits_requirement=power_of_ten(float(one.step), float(one.base), "claim"))
+
+
 class Menagerie(Subject):
     """The Luminous Menagerie's missions, unlocks, boosts and ranks. ``Module:Menagerie`` lays them out."""
 
     place = Place("Luminous Menagerie")
 
     missions = Table(
-        MenagerieMissionRepo, key="number", fields=("text", "requirement"),
+        MenagerieMissionRepo, key="slot", row=MissionRow,
         files={"picture_file": MISSION_PICTURE},
     )
     unlocks = Table(
@@ -95,16 +120,12 @@ class Menagerie(Subject):
     )
     jelly_panels = Table(
         MenagerieJellyPanelRepo, key="name", filters=("jelly",),
-        fields=("jelly", "text", "bonus", "cost_formula", "first_cost", "cost_format", "cost_after"),
+        fields=("jelly", "text", "bonus", "max_level", "cost_formula", "first_cost", "cost_format", "cost_after"),
     )
 
     def number(self, one: MenagerieMission | MenagerieUnlock | MenagerieBoost) -> int:
         """The row's place in the game's order, from 1: its slot, and its key."""
         return int(one.position) + 1
-
-    def requirement(self, one: MenagerieMission) -> PerLevel:
-        """The requirement after ``claims`` claims: ``base + step × claims``."""
-        return curve("add", per=float(one.step), base=float(one.base), counter="claim")
 
     def bonus(self, one: MenagerieJellyPanel) -> PerLevel | None:
         """A jellyfish panel's bonus a level, from where it starts: its text's ``{`` and ``}``."""

@@ -154,7 +154,9 @@ def named_formula(
     rule: GameRule, arguments: Sequence[GameValue], environment: Environment, bound: Mapping[str, float] | None = None
 ) -> str:
     """``rule`` as a calculator formula over its page inputs by name, each server value at the build's;
-    a page input ``bound`` names is its number there, and the choices it decides are taken.
+    a page input ``bound`` names is its number there, and the choices it decides are taken. A choice
+    no page input reaches (the scene, the character the page stands for) is taken as the build's
+    environment runs it.
 
     Raises:
         RuleRefused: A term neither a page input nor a server value the build recorded, a part the
@@ -163,6 +165,10 @@ def named_formula(
     held = environment.build.server
     server: dict[str, str | float] = {}
     for term in rule.reads.engine:
+        # A page input the engine holds (a draw, a screen's own list) is the page's, by its name.
+        set_by_page = any(one == term or one.startswith((f"{term}.", f"{term}[")) for one in rule.page_inputs.values())
+        if set_by_page or (not term.startswith(SERVER) and environment.profile(term)[0]):
+            continue
         value = held.get(term.removeprefix(SERVER)) if term.startswith(SERVER) else None
         if not isinstance(value, int | float):
             raise RuleRefused(f"{rule.name} reads {term}, which the build's server did not record as a number")
@@ -171,7 +177,9 @@ def named_formula(
     if unknown := sorted(set(fixed) - set(rule.page_inputs)):
         raise RuleRefused(f"{rule.name} declares no page input {', '.join(unknown)}")
     names: dict[str, str | float] = {term: fixed.get(name, name) for name, term in rule.page_inputs.items()}
-    formula = folded(level_formula(rule.expression, {**names, **server}, rule.inputs, arguments))
+    runner = EnvironmentRunner(dict(zip(rule.inputs, arguments, strict=False)), environment)
+    formula = folded(level_formula(rule.expression, {**names, **server}, rule.inputs, arguments,
+                                   decide=lambda test: bool(runner.evaluate(parsed_expression(test)[1]))))
     for start in CHECKED_INPUTS:
         page = {name: fixed.get(name, start + place) for place, name in enumerate(sorted(rule.page_inputs))}
         # A rule whose page input is the level (`L`) reads it as the level, as `atlevel` binds it.
@@ -184,7 +192,7 @@ def named_formula(
 
 def written_formula(formula: RuleFormula, source: Source, bound: Mapping[str, float] | None = None) -> str:
     """A `RuleFormula` row's rule as the calculator gadget's formula: :func:`named_formula` in the
-    build's environment, each page input by its name, those ``bound`` names at their numbers.
+    build's environment, each page input by its name, those the row or ``bound`` names at their numbers.
 
     Raises:
         FactMissing: The build lacks the fact or the branch, or the formula cannot be written or
@@ -194,6 +202,6 @@ def written_formula(formula: RuleFormula, source: Source, bound: Mapping[str, fl
     reader = source.repo(RuleReader)
     rule = needs(reader.rule(fact, formula.rule), f"the {formula.fact} {formula.rule} rule")
     try:
-        return named_formula(rule, formula.arguments, environment(reader), bound)
+        return named_formula(rule, formula.arguments, environment(reader), {**formula.bound, **(bound or {})})
     except RuleRefused as error:
         raise FactMissing(f"{formula.fact} {formula.rule}{tuple(formula.arguments)}: {error}") from error

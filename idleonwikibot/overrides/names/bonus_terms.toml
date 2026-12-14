@@ -75,6 +75,7 @@
 #
 #   [[working]]
 #   call / table / save, dispatch, key, reason   # key: the second index
+#   rule = "GamingStatType.SproutValueTOTAL"      # only where this rule reads it
 #
 # A term that is not a bonus: arithmetic (`getLOG`), the player's progress, a
 # value the formula computes for itself. Listed so the report can tell "nobody
@@ -1090,6 +1091,7 @@ dispatch = "MSA_Bonus"
 key = 1
 repository = "MsaBonusFacts"
 match = "index"
+text = "text"
 evidence = "GamingStatType(\"MSA_Bonus\", t): bonus t, gated on its superbit (bonus 0 on superbit 7)."
 
 [[source]]
@@ -1151,6 +1153,37 @@ repository = "GamingShopUpgradeRepo"
 match = "#all"
 where = "shop=logbook"
 evidence = "SproutValueNonPlantMulti reads ActorEvents_577._GenINFO[73] of PixelHelperActor[23]; that actor sets it to LogBookBitBonus of the species discovered (the sum of Gaming[11]'s letters)."
+
+[[working]]
+save = "GamingSprout"
+dispatch = "28"
+key = "2"
+rule = "GamingStatType.SproutValueNonPlantMulti"
+reason = "the shell rank: the Gaming screen adds 1 when the shells reach ShellRankREQ of the next rank; SproutValueNonPlantMulti multiplies it by ImportItemBonus 3, the source"
+
+[[working]]
+save = "Lv0"
+dispatch = "15"
+rule = "GamingStatType.SproutValueNonPlantMulti"
+reason = "the character's Gaming level (skill 15), which SproutValueNonPlantMulti multiplies by talent 177's bonus (getbonus2(1, 177), the source); a progress count"
+
+[[working]]
+save = "GamingSprout"
+dispatch = "29"
+key = "1"
+rule = "GamingStatType.SproutValueTOTAL"
+reason = "the player's toggle of the import that speeds sprouts up: the Gaming screen flips it between 0 and 1 on a click, and SproutValueTOTAL divides a sprout's Bits by 1 + 2 * it while SproutGrowthTime grows it faster"
+
+[[working]]
+save = "GamingSprout"
+rule = "GamingStatType.SproutValueTOTAL"
+reason = "the sprout's own slot, GamingSprout[t]: its type picks the Bits roll (SproutzVal) and its evolution the power of SproutzEvo; the sprout's state, not a bonus"
+
+[[working]]
+save = "PixelHelperActor"
+dispatch = "23"
+rule = "GamingStatType.SproutValueTOTAL"
+reason = "ActorEvents_577._GenINFO: its length guards the read and its slot 131 counts the achievements unlocked, the progress the Bits Per Achievement superbit (SuperBitType 1, a source) raises to 1.03 per achievement"
 
 [[source]]
 call = "FarmingStuffs"

@@ -6,9 +6,11 @@ from typing import Any
 
 from idleonwikibot.core.wiki.cost_formula import check, number
 from idleonwikibot.core.wiki.curves import PerLevel, curve, per_level
+from idleonwikibot.core.wiki.effect_notes import palette_note
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
+from idleonwikibot.core.wiki.upgrade_caps import cap_fields
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette import (
     GamingPalette,
@@ -26,6 +28,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_rule_facts
     ONLY,
     GamingPaletteRuleFacts,
 )
+from idleonwikibot.views.upgrade_caps import upgrade_caps
 
 
 def palette_text(one: GamingPalette, rule: GamingPaletteRule) -> str:
@@ -62,6 +65,8 @@ def palette(source: Source) -> list[dict[str, Any]]:
     if rule is None:
         return []
     colours = source.repo(GamingPaletteRows)
+    # A colour's bonus has more multipliers than its Black Stars, some without a top: no colour's most is known.
+    caps = upgrade_caps(source, "GamingStatType", "PaletteBonus", {})
     rows = []
     for at, one in enumerate(colours.as_list):
         place = needs(colours.part(one, GamingPalettePlaceRepo), "a place for every palette colour")
@@ -74,5 +79,7 @@ def palette(source: Source) -> list[dict[str, Any]]:
             "unlock": 1 / float(one.unlock_chance_base),
             "levelUp": 1 / float(one.level_up_base),
             "levelUpScale": max(rule.scale_least, float(one.level_up_exponent) - rule.scale_less),
+            "note": palette_note(one.read),
+            **cap_fields(caps.of(at)),
         })
     return rows

@@ -51,6 +51,7 @@ from idleonwikibot.facts.shapes.fills import Fills
 from idleonwikibot.facts.shapes.join import InBlock, InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Found, PieceRefused, Pieces, scopes_of
 from idleonwikibot.facts.shapes.run import Run
+from idleonwikibot.facts.shapes.site_rules import SiteRulesRead
 from idleonwikibot.facts.shapes.variants import Variants
 
 #: The kinds of mark: a piece's whole match, a hole, a chain, one of its
@@ -145,7 +146,7 @@ def trace(
 #: Each kind of reader, by what the trace calls it; any other reader is ``hand``.
 HOW: tuple[tuple[str, type], ...] = (
     ("pieces", Pieces), ("chain", Chain), ("fills", Fills), ("rules", RulesRead), ("collect", Collect),
-    ("branches", PerBranch), ("join", Join), ("run", Run), ("variants", Variants),
+    ("branches", PerBranch), ("join", Join), ("run", Run), ("variants", Variants), ("sites", SiteRulesRead),
 )
 
 
