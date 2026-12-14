@@ -56,11 +56,11 @@ layout.skulls = {
     columns = {
         { kind = 'number', head = 'Skull', id = 'number', field = 'number', format = '%d' },
         { kind = 'picture', head = 'colspan=2 | Monster', id = 'picture', field = 'picture_file', size = 40,
-            link = false, if_exists = true },
+            link = false },
         { kind = 'link', id = 'name', field = 'name' },
         { kind = 'amount', head = 'Deathnote Kills', id = 'kills', field = 'kills' },
-        { kind = 'amount', head = 'Crystal Skulls', id = 'skulls', field = 'crystal_skulls' },
-        { kind = 'chance', head = 'Crystal Skull Drop', id = 'chance', field = 'drop_chance' },
+        { kind = 'amount', head = 'Crystal Skulls', id = 'skulls', field = 'crystalSkulls' },
+        { kind = 'chance', head = 'Crystal Skull Drop', id = 'chance', field = 'dropChance' },
     },
 }
 
