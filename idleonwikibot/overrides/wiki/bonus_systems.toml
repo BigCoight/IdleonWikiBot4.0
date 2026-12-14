@@ -34,8 +34,10 @@
 #   formula    = "bonusFormula"          # the row's rule as a calculator formula,
 #                                        #   its curve where `curve` gives none
 #   dollar     = "dollarCurve"           # the curve `$` stands for (a fill's)
-#   reads_save = true                    # `{` is the player's own save, not a curve of the row
-#                                        #   (the card set bonuses, read through CardSetBonuses)
+#   reads_save = true                    # `{` is the player's own save, not a curve of the row,
+#                                        #   and `}` one plus it over 100
+#                                        #   (the card set bonuses, read through CardSetBonuses;
+#                                        #   a Resource Fund line, the investments bought)
 #   marks      = "markCurves"            # a curve for each mark of the text, each
 #                                        #   filled from its own (a Lamp wish's {}~)
 #   (curve, formerly)                    # the row's per-level scaling, for
@@ -56,6 +58,8 @@
 #                                        #   where it is not `{`
 #   brace      = "+"                     # what `{` reads where it is not a fill
 #   mark_where = "kind=gemstone"         # mark, brace and counter for these rows only
+#   apart_by_text = true                 # rows of one stat sharing a name are told
+#                                        #   apart by their own text, not their key
 #   strip      = "*{&"                   # marks in the text that are display marks
 #                                        #   and not fills (an achievement's reward)
 #   cut_from   = "AFK Time to next Lv"   # a phrase the screen fills from a save
@@ -840,3 +844,21 @@ case = "title"
 [[system]]
 repository = "TaskRepo"
 page = "Tasks"
+
+[[system]]
+repository = "DailyGiftSetRepo"
+page = "Daily Gifts"
+name = "Plushies"
+apart_by_text = true
+
+[[system]]
+repository = "OreMunchFoodRepo"
+page = "Ore Munch"
+curve = "bonusCurve"
+
+[[system]]
+repository = "ResourceFundBonusLineRepo"
+page = "Resource Fund"
+name = "Resource Fund {skill}"
+apart_by_text = true
+reads_save = true

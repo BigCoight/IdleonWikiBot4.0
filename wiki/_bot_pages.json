@@ -4836,6 +4836,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:DailyGifts/test2",
+  "revid": 108210,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DailyGifts/test2/data.json",
+  "revid": 108209,
+  "summary": "Sandbox data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Divinity/doc",
   "revid": 103449,
   "summary": "What this module is, and where its help is",
@@ -6066,6 +6078,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:JellyOperator/test2",
+  "revid": 108142,
+  "summary": "Sandbox copy: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:JellySlots",
   "revid": 108189,
   "summary": "Slot purchases and free slots, laid out from the bot's data",
@@ -6093,12 +6111,6 @@
   "title": "Module:JellySlots/test/data.json",
   "revid": 108128,
   "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
-  "how": "created by the bot"
- },
- {
-  "title": "Module:JellyOperator/test2",
-  "revid": 108142,
-  "summary": "Sandbox copy: card layout cost labels",
   "how": "created by the bot"
  },
  {
@@ -6330,6 +6342,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:OreMunch/test2",
+  "revid": 108213,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch/test2/data.json",
+  "revid": 108212,
+  "summary": "Sandbox data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Orion/doc",
   "revid": 103404,
   "summary": "What this module is, and where its help is",
@@ -6453,6 +6477,18 @@
   "title": "Module:Research/sandbox",
   "revid": 107968,
   "summary": "Draft for review: observation colours",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ResourceFund/test2",
+  "revid": 108216,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ResourceFund/test2/data.json",
+  "revid": 108215,
+  "summary": "Sandbox data",
   "how": "created by the bot"
  },
  {
@@ -7722,6 +7758,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Changes/Daily Gifts, Resource Fund, Ore Munch",
+  "revid": 108222,
+  "summary": "Sandbox change list",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Cooking",
   "revid": 99225,
   "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
@@ -7737,6 +7779,12 @@
   "title": "User:BigCoight/sandbox/Coral Kid",
   "revid": 108172,
   "summary": "Sandbox",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Daily Gifts",
+  "revid": 108211,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -8616,6 +8664,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Ore Munch",
+  "revid": 108214,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Pack Mule",
   "revid": 104486,
   "summary": "Review draft",
@@ -8724,6 +8778,12 @@
   "how": "named in .claude/context/state/look-mobile-css.md"
  },
  {
+  "title": "User:BigCoight/sandbox/Post Office",
+  "revid": 108218,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Quests Subpages/Blunder Hills",
   "revid": 104096,
   "summary": "Sandbox draft: Quests pages drawn from the NPC data",
@@ -8773,8 +8833,14 @@
  },
  {
   "title": "User:BigCoight/sandbox/Research",
-  "revid": 102984,
-  "summary": "Preview of Research's declared tables",
+  "revid": 108219,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Resource Fund",
+  "revid": 108217,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {

@@ -1916,3 +1916,33 @@ field = "specific.weaponPower"
 label = "Weapon Power"
 where = "specific.kind=Equip&specific.Type!=Carry Bag|Storage|Inventory|Inventory G|Error|Anvil Recipe|Talent Book|Dna Splicer|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol|Replica Nametag|Replica Trophy"
 evidence = "TotalStats: for each slot of EquipmentOrder rows 0 and 1, TotalStatsDN += ItemDefinitionsGET[EquipmentOrder[row][slot]].h['Weapon_Power'] (the stat's name is the item's field), and Weapon_Power reads TotalStatsDN. The types excluded are not worn: bags, storage, recipes, books, splicers, the obols (their own list) and the gallery replicas."
+
+# --- The 1.26 systems: Daily Gifts, the Resource Fund and Ore Munch ----------
+
+[[source]]
+call = "DailyGifts"
+dispatch = "BonusQtyTOTAL"
+key = 1
+slot = 2
+repository = "DailyGiftSetRepo"
+match = "#key"
+text = "bonus0.stat,bonus1.stat,bonus2.stat,bonus3.stat"
+evidence = "DailyGifts(\"BonusQtyTOTAL\", t, i): DailyGifts[0][4t+i] plus BonusQtyBase(t, i), set t's bonus i (GiftsSets[t][9+i])."
+
+[[source]]
+call = "OreMunch"
+dispatch = "UpgBonus"
+key = [1, 2]
+repository = "OreMunchFoodRepo"
+match = "#key"
+text = "effect"
+evidence = "OreMunch(\"UpgBonus\", t, i): CustomLists.OreMunch[t][i][3] times Research[20][5t+i], Ore Muncher t's food i."
+
+[[source]]
+call = "Stuff2"
+dispatch = "ResFund_BonTOT"
+key = [1, 2]
+repository = "ResourceFundBonusLineRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"ResFund_BonTOT\", t, i) totals ResourceFund[t][n][4] over the bought investments whose ResourceFund[t][n][3] is i: fund t's bonus line i (ResourceFundInfo[t][i])."

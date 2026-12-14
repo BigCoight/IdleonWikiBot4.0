@@ -16,6 +16,11 @@ def arcade_currencies() -> tuple[CountedCurrency, ...]:
     return tuple(override_file(ArcadeCurrenciesFile).currency)
 
 
+def arcade_currency(counter: int) -> CountedCurrency | None:
+    """``arcade_currencies.toml``'s entry for ``counter``, or None where it names none."""
+    return next((one for one in arcade_currencies() if one.counter == counter), None)
+
+
 def arcade_rotations() -> tuple[ArcadeRotation, ...]:
     """``overrides/wiki/arcade_rotations.toml``, in build order."""
     return tuple(sorted(override_file(ArcadeRotationsFile).build, key=_position))

@@ -109,7 +109,7 @@ COUNT = "]"
 #: of the row any one of which writes it.
 FILLED_BY: dict[str, tuple[str, ...]] = {
     "{": ("curve", "tiers", "brace", "fixed", "readsSave"),
-    "}": ("curve", "secondCurve", "fixed"),
+    "}": ("curve", "secondCurve", "fixed", "readsSave"),
     "$": ("dollarCurve",),
 }
 

@@ -61,6 +61,14 @@ def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
     assert [names[one] for one in ballots] == ["Bonus Ballot (Mining Efficiency)", "Bonus Ballot (8)"]
 
 
+def test_a_system_told_apart_by_text_takes_its_words_before_a_slot() -> None:
+    # Daily Gifts' set bonuses share the set's key; each slot's words are the stat it names.
+    plushies = [BonusKey("DailyGiftSetRepo", "0", slot, text)
+                for slot, text in ((0, "Mining Efficiency"), (1, "Mining EXP Gain"))]
+    names = _distinct({one: {"base": "Plushies"} for one in plushies}, {one: [] for one in plushies}, set(), set())
+    assert [names[one] for one in plushies] == ["Plushies (Mining Efficiency)", "Plushies (Mining EXP Gain)"]
+
+
 def test_a_curve_is_a_scaling_or_a_number_a_level() -> None:
     bubble = System("AlchemyBubbleRepo", "Alchemy Bubbles", curve="scaling")
     card = System("CardRepo", "Cards", curve="bonus", counter="tier")

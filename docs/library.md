@@ -103,11 +103,13 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
 - class `Picked` (`repos._core.declared`): A rule that picks one of the game's named choices, run on each row of ``over``
 - class `Tested` (`repos._core.declared`): A yes-or-no rule run on each row of ``over``, on a fresh account
+- class `Valued` (`repos._core.declared`): A rule's number on each row of ``over``, on a fresh account; with no ``over``, once
 - class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
 - class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
 - class `PickedRepo` (`repos._core.declared`): A rule's choice on each row of another repository (:class:`Picked`)
 - class `TestedRepo` (`repos._core.declared`): A yes-or-no rule's answer on each row of another repository (:class:`Tested`)
+- class `ValuedRepo` (`repos._core.declared`): A rule's number on each row of another repository, or once (:class:`Valued`)
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 
@@ -234,6 +236,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `cut` (`tests.conftest`): The build this module's values were cut from (`tests/cuts.py`): ``cut()``, or ``cut(nth)`` where the module holds several, 0 the oldest
 - `cut_build` (`tests.conftest`): The build this module's values were cut from
 - `cut_source` (`tests.conftest`): The cut build as a subject's `Source`
+- class `MakesBuild` (`tests.conftest`): ``tmp_build``'s maker: each section's rows by its name, the build they make
 - `tmp_build` (`tests.conftest`): Makes a throwaway build: ``tmp_build(Section=rows, ...)`` writes each section as JSON
 - `pytest_addoption` (`tests.conftest`)
 - `pytest_configure` (`tests.conftest`)

@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 
+#: What a rule's answer on a row holds beside it: the rule's name and the row's key.
+RULE_NAMED = ("fact", "rule", "row")
+
 
 class RulePrice(Model):
     """A row's rule, written by the formula writer as a calculator formula in the page's input.
@@ -92,3 +95,18 @@ class RuleTest(Model):
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule} on {self.row}: {'yes' if self.holds else 'no'}"
+
+
+class RuleValue(Model):
+    """A rule's number for a row, on a fresh account (`repos._core.declared.Valued`).
+
+    ``row`` is the key of the row it was run on, or the rule's name where it runs on none.
+    """
+
+    fact: str
+    rule: str
+    row: str
+    value: float
+
+    def render(self) -> str:
+        return f"{self.fact}.{self.rule} on {self.row}: {self.value:g}"

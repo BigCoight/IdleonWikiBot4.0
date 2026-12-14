@@ -31,8 +31,15 @@ from idleonwikibot.facts._core.rules import GameRule, RuleBranch, Rules
 from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import field_value
-from idleonwikibot.models._core.rule_price import RulePick, RulePrice, RuleStep, RuleTest
+from idleonwikibot.models._core.rule_price import (
+    RulePick,
+    RulePrice,
+    RuleStep,
+    RuleTest,
+    RuleValue,
+)
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KEY_PARTS
 from idleonwikibot.repos._core.overrides.saves import named_slot
 from idleonwikibot.repos._core.rule_runs import environment
 
@@ -42,8 +49,6 @@ Shown = Literal["round", "floor", "ceil"]
 #: The name the loader wires a declared repository's source under.
 OVER = "over"
 
-#: What joins the positions of a row's key (``"2:5"`` is group 2, index 5).
-KEY_PARTS = ":"
 
 
 class Rows(Protocol):
@@ -110,6 +115,30 @@ class Tested:
     rule: str
     over: type
     terms: tuple[tuple[str, str], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Valued:
+    """A rule's number on each row of ``over``, on a fresh account; with no ``over``, once.
+
+    ``terms`` binds each term the rule reads to a field of the row (``("t", "set")``), as
+    :class:`Tested` binds them.
+    """
+
+    fact: Fact[Rules]
+    rule: str
+    over: type | None = None
+    terms: tuple[tuple[str, str], ...] = ()
+
+
+def _bound(row: Model, terms: tuple[tuple[str, str], ...]) -> dict[str, GameValue] | None:
+    """Each term bound to its field of ``row``; None where any field is empty."""
+    bound: dict[str, GameValue] = {}
+    for term, name in terms:
+        value = field_value(row, name)
+        if isinstance(value, (int, float, str)):
+            bound[term] = value
+    return bound if len(bound) == len(terms) else None
 
 
 def _wire(kind: type, over: type | None) -> None:
@@ -304,12 +333,8 @@ class PickedRepo(_Declared[RulePick]):
         if rule is None:
             return
         for key, row in self.over.items():
-            bound: dict[str, GameValue] = {}
-            for term, field in declared.terms:
-                value = field_value(row, field)
-                if isinstance(value, (int, float, str)):
-                    bound[term] = value
-            if len(bound) != len(declared.terms):
+            bound = _bound(row, declared.terms)
+            if bound is None:
                 continue
             try:
                 picked = rule.pick(declared.method, bound)
@@ -335,12 +360,8 @@ class TestedRepo(_Declared[RuleTest]):
             return
         built = environment(self)
         for key, row in self.over.items():
-            bound: dict[str, GameValue] = {}
-            for term, name in declared.terms:
-                value = field_value(row, name)
-                if isinstance(value, (int, float, str)):
-                    bound[term] = value
-            if len(bound) != len(declared.terms):
+            bound = _bound(row, declared.terms)
+            if bound is None:
                 continue
             try:
                 holds = rule.holds(built, bound)
@@ -348,3 +369,30 @@ class TestedRepo(_Declared[RuleTest]):
                 self.refused(f"row {key}", error)
                 continue
             self.add(key, RuleTest(fact=declared.fact.name, rule=declared.rule, row=key, holds=holds))
+
+
+class ValuedRepo(_Declared[RuleValue]):
+    """A rule's number on each row of another repository, or once (:class:`Valued`)."""
+
+    valued: ClassVar[Valued]
+
+    def __init_subclass__(cls) -> None:
+        super().__init_subclass__()
+        _wire(cls, cls.valued.over)
+
+    def build(self) -> None:
+        declared = self.valued
+        rule = self.rule(declared.fact, declared.rule)
+        if rule is None:
+            return
+        built = environment(self)
+        none: dict[str, GameValue] = {}
+        rows = [(declared.rule, none)] if declared.over is None else [
+            (key, bound) for key, row in self.over.items() if (bound := _bound(row, declared.terms)) is not None]
+        for key, terms in rows:
+            try:
+                value = rule.number(built, terms)
+            except RuleRefused as error:
+                self.refused(f"row {key}", error)
+                continue
+            self.add(key, RuleValue(fact=declared.fact.name, rule=declared.rule, row=key, value=value))

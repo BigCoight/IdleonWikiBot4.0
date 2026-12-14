@@ -43,7 +43,7 @@ systems = ["Anvil", "Bribes", "Colosseum", "Forge", "Orion", "Stamps", "Star Sig
 [[area]]
 name = "World 2"
 title = "Yum-Yum Desert"
-systems = ["Alchemy", "Arcade", "Bonus Ballot", "Fishing", "Island Expeditions", "Killroy", "Obols", "Poppy", "Post Office", "Weekly Battles"]
+systems = ["Alchemy", "Arcade", "Bonus Ballot", "Fishing", "Island Expeditions", "Killroy", "Obols", "Poppy", "Post Office", "Resource Fund", "Weekly Battles"]
 [area.subsystems]
 "Alchemy" = ["Alchemy Bubbles", "Sigils"]
 "Killroy" = ["Skull Shop"]
@@ -87,7 +87,7 @@ systems = ["Compass", "Emperor", "Farming", "Grimoire", "Orblet Market", "Royal 
 [[area]]
 name = "World 7"
 title = "Shimmerfin Deep"
-systems = ["Big Fish", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Meritocracy", "Minehead", "Research", "Spelunking", "Sushi Station", "The Clamworks", "Zenith Market"]
+systems = ["Big Fish", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Meritocracy", "Minehead", "Ore Munch", "Research", "Spelunking", "Sushi Station", "The Clamworks", "Zenith Market"]
 [area.subsystems]
 "Coral Reef" = ["Coral Kid", "Dancing Coral"]
 "Spelunking" = ["Spelunking Lore", "Spelunking Shop", "Elixirs"]
@@ -123,7 +123,7 @@ systems = ["Events", "Event Shop"]
 
 [[area]]
 name = "Account"
-systems = ["Achievements", "Gem Shop", "Guild Bonuses", "Merit Shops", "Tasks", "Pets", "Tome", "Upgrade Vault", "Character Slots", "Friends", "Pet Mart", "Pack Mule", "Minigames", "Tournament"]
+systems = ["Achievements", "Gem Shop", "Guild Bonuses", "Merit Shops", "Tasks", "Pets", "Tome", "Upgrade Vault", "Character Slots", "Friends", "Pet Mart", "Pack Mule", "Minigames", "Tournament", "Daily Gifts"]
 
 [[area]]
 name = "General"
