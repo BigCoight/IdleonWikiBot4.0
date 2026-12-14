@@ -54,6 +54,8 @@
 #                                        #   where it is not `{`
 #   brace      = "+"                     # what `{` reads where it is not a fill
 #   mark_where = "kind=gemstone"         # mark, brace and counter for these rows only
+#   apart_by_text = true                 # rows of one stat sharing a name are told
+#                                        #   apart by their own text, not their key
 #   strip      = "*{&"                   # marks in the text that are display marks
 #                                        #   and not fills (an achievement's reward)
 #   cut_from   = "AFK Time to next Lv"   # a phrase the screen fills from a save
@@ -852,3 +854,4 @@ curve = "bonusCurve"
 repository = "ResourceFundBonusLineRepo"
 page = "Resource Fund"
 name = "Resource Fund {skill}"
+apart_by_text = true

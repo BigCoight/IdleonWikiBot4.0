@@ -15,8 +15,9 @@ from idleonwikibot.repos._core.places import place_of
 from idleonwikibot.repos._core.registry import all_repositories
 
 #: A ``[[system]]`` key another reader takes: the row's rule as a calculator formula
-#: (:func:`core.wiki.bonus_wording.formula_field`).
-READ_ELSEWHERE = frozenset({"formula"})
+#: (:func:`core.wiki.bonus_wording.formula_field`), and whether rows sharing a name are told
+#: apart by their own text (:func:`subjects._core.bonus_entries`).
+READ_ELSEWHERE = frozenset({"formula", "apart_by_text"})
 
 
 @dataclass(frozen=True, slots=True)

@@ -12,7 +12,7 @@ from idleonwikibot.core.extract.game_values import is_entry
 from idleonwikibot.core.wiki.bonus_wording import worded
 from idleonwikibot.core.wiki.curves import Figure, fitted_curve
 from idleonwikibot.core.wiki.picture_index import PictureIndex
-from idleonwikibot.core.wiki.row_names import row_name
+from idleonwikibot.core.wiki.row_names import row_name, told_apart
 from idleonwikibot.core.wiki.row_patterns import field_at as _field
 from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
@@ -243,10 +243,11 @@ def _distinct(drawn: dict[BonusKey, dict[str, Any]], feeds: dict[BonusKey, list[
         for name in chosen.values():
             counted[name] += 1
         taken = {names[one] for one in plain}
+        apart = told_apart(other)
         for bonus in other:
             name = chosen[bonus]
             if counted[name] > 1 or name in taken:
-                name = f"{name[:-1]}, {bonus.key})"
+                name = f"{name[:-1]}, {apart[bonus]})"
             names[bonus] = name
     return names
 
@@ -267,10 +268,11 @@ def _told_apart(base: str, group: list[BonusKey], feeds: dict[BonusKey, list[str
     for qualifier in chosen.values():
         counted[qualifier] += 1
     names: dict[BonusKey, str] = {}
+    apart = told_apart(group)
     for bonus in group:
         qualifier = chosen[bonus]
         if counted[qualifier] > 1:
-            qualifier = f"{qualifier}, {bonus.key}" if qualifier != bonus.key else qualifier
+            qualifier = f"{qualifier}, {apart[bonus]}" if qualifier != bonus.key else qualifier
         names[bonus] = f"{base} ({qualifier})"
     return names
 

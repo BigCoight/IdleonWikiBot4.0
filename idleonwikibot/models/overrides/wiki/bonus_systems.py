@@ -41,6 +41,7 @@ class BonusSystemsSystem(OverrideRow):
     mark: str | None = None
     mark_where: str | None = None
     fixed_raw: bool | None = None
+    apart_by_text: bool | None = None
     marks: str | None = None
     cut_from: str | None = None
     system: str | None = None

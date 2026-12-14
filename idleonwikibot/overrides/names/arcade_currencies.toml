@@ -1,6 +1,7 @@
 # CHECKED BY: `ArcadeBeyondView` on every run (each counter the `arcade_level_currencies` fact reads has an entry, and its item is in the build) and `override_claims.evidence_claims` on every update (the evidence item's field still says the quoted text).
 #
-# The Arcade Shop's currencies past its gold balls, by `OptionsListAccount` counter.
+# The Arcade Shop's currencies past its gold balls, and the arcade balls a gift box's Misc reward
+# gives, by `OptionsListAccount` counter.
 #
 # WRITTEN BY CODE: no.
 #
@@ -28,3 +29,9 @@ evidence = { item = "Quest120", field = "specific.description", text = "Cosmic B
 [[currency]]
 counter = 625
 item = "ArcBallOmega"
+
+# The arcade balls a gift box's Misc reward adds to (`daily_gift_misc_reward`): no item holds them.
+[[currency]]
+counter = 74
+name = "Arcade Ball"
+evidence = { item = "StampC4", field = "display_name", text = "Arcade Ball" }

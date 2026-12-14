@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.currency import Currency
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.account.daily_gifts.daily_gift_plushie import PlushieLevelBonus
 
@@ -54,3 +55,19 @@ class DailyGiftPlushieLevelCopies(DailyGiftPlushieLevel):
     """A plushie level with the copies it needs."""
 
     copies: float | None = None
+
+
+class DailyGiftMiscDraw(Model):
+    """What a gift box's ``Misc`` reward gives: ``first`` at ``chance``, else ``second``, each with
+    the fewest and most it gives (`daily_gift_misc_reward`)."""
+
+    chance: float
+    first: Currency
+    first_least: int
+    first_most: int
+    second: Currency
+    second_least: int
+    second_most: int
+
+    def render(self) -> str:
+        return "Misc"
