@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
 from idleonwikibot.core.bonuses.resolve import equipment_totals
 from idleonwikibot.core.extract.game_values import is_entry
-from idleonwikibot.core.wiki.bonus_wording import worded
+from idleonwikibot.core.wiki.bonus_wording import reads_save, worded
 from idleonwikibot.core.wiki.curves import Figure, fitted_curve
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.row_names import row_name
@@ -75,8 +76,13 @@ def identity(grant: StatBonusGrant) -> BonusKey:
     return BonusKey(grant.repository, grant.key, grant.slot, grant.text)
 
 
-def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dict[str, Any]], dict[BonusKey, str]]:
-    """Every bonus once, by the name it is called by, and each bonus's name."""
+def bonus_entries(
+    source: Source, stats: list[StatBonus], notes: Mapping[tuple[str, str], str] | None = None
+) -> tuple[dict[str, dict[str, Any]], dict[BonusKey, str]]:
+    """Every bonus once, by the name it is called by, and each bonus's name.
+
+    ``notes`` is the generated note of each bonus, by its repository and key, whose text and effect
+    disagree (:func:`core.wiki.effect_notes.summed_notes`); it is published as ``effectNote``."""
     systems, types = bonus_systems()
     families = {one.system: one.family for one in systems.values() if one.family}
     items = place_of(ItemRepo).area.family
@@ -176,6 +182,10 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
             entry["amount"] = amount
         if picture.file:
             entry["picture"] = picture.file
+        if reads_save(bonus.repository):
+            entry["readsSave"] = True
+        if notes and (bonus.repository, bonus.key) in notes:
+            entry["effectNote"] = notes[(bonus.repository, bonus.key)]
         vial = _vial_item(source, row, vials)
         if vial:
             entry["vial"] = vial

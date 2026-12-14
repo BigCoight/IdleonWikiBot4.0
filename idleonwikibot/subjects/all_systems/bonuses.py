@@ -27,6 +27,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.asset_files import asset_file
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.effect_notes import summed_notes
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place
@@ -39,7 +40,7 @@ from idleonwikibot.subjects.all_systems.bonus_list import listing, stat_list
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Every bonus by name, each named stat's list of them, and each view's."""
     stats = source.repo(StatBonusRepo).as_list
-    bonuses, names = bonus_entries(source, stats)
+    bonuses, names = bonus_entries(source, stats, summed_notes(stats))
     by_rule = {one.id: one.name for one in stats}
     by_id = {one.id: one for one in stats}
     lists: dict[str, dict[str, Any]] = {}
