@@ -93,6 +93,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, to its file's SHA-1
 - `render` (`core.wiki.asset_files`)
 - `asset_file` (`core.wiki.asset_files`): The wiki file holding the game's picture ``asset`` (an internal path), or None
+- `item_picture` (`core.wiki.asset_files`): The wiki file holding an item's own picture, as the game draws it (``assets/data/<internal>.png``), or None
 - `missing` (`core.wiki.asset_files`): The assets no wiki file holds yet, for an upload
 - `main` (`core.wiki.asset_files`)
 

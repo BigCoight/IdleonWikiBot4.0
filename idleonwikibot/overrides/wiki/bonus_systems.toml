@@ -122,7 +122,7 @@ CoralReefUpgradeRepo = ["Brain Coral", "Carnation Coral", "Anemone Coral", "Pill
 "Hatchet" = ["Tools", "Tools"]
 "Fishing Rod" = ["Tools", "Tools"]
 "Bug Catching Net" = ["Tools", "Tools"]
-"Trap" = ["Tools", "Tools"]
+"Trap Box Set" = ["Tools", "Tools"]
 "Worship Skull" = ["Tools", "Tools"]
 
 # How a list writes what the game leaves to a code or a picture: the target a
@@ -602,6 +602,13 @@ curve = "bonusCurve"
 repository = "MenagerieBoostRepo"
 page = "Luminous Menagerie"
 name = "Menagerie Boost {position+1}"
+curve = "perLevel"
+
+[[system]]
+repository = "MenagerieJellyPanelRepo"
+system = "Luminous Menagerie"
+page = "Luminous Menagerie"
+name = "{jelly} Jellyfish: {name}"
 curve = "perLevel"
 
 # Bonuses the game names nowhere (overrides/names/named_bonuses.toml): each

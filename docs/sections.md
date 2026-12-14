@@ -261,7 +261,7 @@ Every section of 1.26, the newest build extracted, with its raw shape, the decla
 | `TalentIconNames` | `list[text]` | `Value(Texts, "TalentIconNames")` | TalentDetailRepo, TalentLibraryVipRepo |
 | `TalentMultiDisp` | `map[text]` | `Value(TextsByKey, "TalentMultiDisp")` | -- |
 | `TalentNamesLANG` | `list[list[text]]` | `Section(TalentNamesLANGRow, "TalentNamesLANG")` | -- |
-| `TalentOrder` | `list[number]` | `Value(Figures, "TalentOrder")` | TalentBookRepo, TalentLibraryVipRepo, TalentTreeRepo |
+| `TalentOrder` | `list[number]` | `Value(Figures, "TalentOrder")` | TalentBookRepo, TalentLibraryVipRepo, TalentTreeRepo, WeeklyBossShopRepo |
 | `TalentPow10Disp` | `map[text]` | `Value(TextsByKey, "TalentPow10Disp")` | -- |
 | `TaskDescriptions` | `list[list[list[text]]]` | `GroupedSection(TaskDescriptionsRow, "TaskDescriptions")` | TaskRepo |
 | `TaskShopDesc` | `list[list[list[text]]]` | `GroupedSection(TaskShopDescRow, "TaskShopDesc")` | TaskShopUpgradeRepo, TextMarkReadoutRepo |

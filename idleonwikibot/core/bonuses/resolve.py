@@ -50,7 +50,7 @@ def _misc_text(value: Any) -> str:
 NORMALISE: dict[str, Callable[[Any], str]] = {"same": _same, "misc": _misc_text}
 
 
-def _keeps(where: str, row: Mapping[str, Any]) -> bool:
+def keeps_where(where: str, row: Mapping[str, Any]) -> bool:
     """Whether ``row`` meets every condition of ``where``: ``path=a|b``, or
     ``path!=a|b`` for all but those, conditions joined with ``&``."""
     for condition in filter(None, (one.strip() for one in where.split("&"))):
@@ -139,7 +139,7 @@ class Source:
 
     def keeps(self, row: Mapping[str, Any]) -> bool:
         """Whether ``row`` is in the table this source reads."""
-        return _keeps(self.where, row)
+        return keeps_where(self.where, row)
 
     def reads(self, term: Term, rule: str = "") -> bool:
         """Whether this source describes ``term``, read in ``rule``."""
@@ -202,11 +202,9 @@ class Source:
 
 @dataclass(frozen=True, slots=True)
 class Total:
-    """A total the game builds before a stat's rule runs, from the rows that carry
-    a field: ``TotalStats`` sums ``ItemDefinitions[item].STR`` over what the
-    character wears into ``TotalStatsDN``, and ``TotalStats.STR`` reads the sum
-    back. The rule's own code never reads an item, so no term names the rows;
-    this does, and each row carrying the field is one bonus to the stat."""
+    """A total the game builds before a stat's rule runs, from the rows that carry a field
+    (``TotalStats`` sums ``ItemDefinitions[item].STR`` worn into ``TotalStatsDN``, which
+    ``TotalStats.STR`` reads back): each row carrying the field is one bonus to the stat."""
 
     #: The rule that reads the total back (``TotalStats.STR``).
     rule: str
@@ -219,6 +217,8 @@ class Total:
     total: str = "TotalStatsDN"
     #: Which rows count, in :func:`_keeps`' grammar.
     where: str = ""
+    #: The term that multiplies this total alone, not the whole stat.
+    factor: str = ""
     evidence: str = ""
 
 
@@ -397,7 +397,7 @@ class Resolver:
         amount: a row whose field is a nonzero number and that meets ``where``."""
         found: list[tuple[str, float]] = []
         for key, row in self.repositories.get(total.repository, {}).items():
-            if not _keeps(total.where, row):
+            if not keeps_where(total.where, row):
                 continue
             amount = next((value for value, _ in field_values(row, total.field)
                            if isinstance(value, int | float) and not isinstance(value, bool)), 0)

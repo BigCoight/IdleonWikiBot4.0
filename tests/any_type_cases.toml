@@ -4222,8 +4222,8 @@
 "misc" = 88
 
 ["idleonwikibot/subjects/world_2/weekly_battles/weekly_battles.py"]
-"explicit-any" = 12
-"misc" = 88
+"explicit-any" = 11
+"misc" = 69
 
 ["idleonwikibot/subjects/world_3/atom_collider/atom_collider.py"]
 "explicit-any" = 7

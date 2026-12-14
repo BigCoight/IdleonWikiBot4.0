@@ -87,6 +87,11 @@ def asset_file(asset: str) -> str | None:
     return _files().get(asset)
 
 
+def item_picture(internal: str) -> str | None:
+    """The wiki file holding an item's own picture, as the game draws it (``assets/data/<internal>.png``), or None."""
+    return asset_file(f"assets/data/{internal}.png")
+
+
 def missing(assets: Iterable[str]) -> list[str]:
     """The assets no wiki file holds yet, for an upload."""
     return sorted({one for one in assets if one not in _files()})

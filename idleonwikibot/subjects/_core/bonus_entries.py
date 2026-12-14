@@ -8,10 +8,11 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from idleonwikibot.core.bonuses.resolve import equipment_totals
+from idleonwikibot.core.bonuses.resolve import equipment_totals, keeps_where
 from idleonwikibot.core.extract.game_values import is_entry
 from idleonwikibot.core.wiki.bonus_wording import reads_save, worded
 from idleonwikibot.core.wiki.curves import Figure, fitted_curve
+from idleonwikibot.core.wiki.factor_notes import add_factor_notes
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.row_names import row_name, told_apart
 from idleonwikibot.core.wiki.row_patterns import field_at as _field
@@ -190,6 +191,7 @@ def bonus_entries(
         if vial:
             entry["vial"] = vial
         drawn[bonus] = entry
+    add_factor_notes(stats, drawn, types, identity)
     read = {identity(grant) for stat in stats for grant in stat.grants if not (grant.into or grant.equipment)}
     names = _distinct(drawn, feeds, {one for one in feeds if one not in read}, worn)
     out = {}
@@ -217,6 +219,8 @@ def _worn_text(row: dict[str, Any]) -> str:
     field that has an amount, in the order ``bonus_terms.toml`` lists the totals."""
     said: dict[str, str] = {}
     for total in equipment_totals():
+        if not keeps_where(total.where, row):
+            continue
         found = _field(row, total.field, None)
         if isinstance(found, int | float) and not isinstance(found, bool) and found:
             said.setdefault(total.label, f"{'+' if found > 0 else ''}{found:g} {total.label}")

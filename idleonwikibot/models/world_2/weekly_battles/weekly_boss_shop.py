@@ -31,6 +31,11 @@ class WeeklyBossShop(Model):
     grants_named_item: Count = at(4)
 
     section: WeeklyShopSection = WeeklyShopSection.UI
+    #: A talent book's talent id (``TalentOrder`` at the book's slot) and the
+    #: levels the purchase rolls it at; none on a row that is not a book.
+    book_talent: int | None = None
+    book_least_level: int | None = None
+    book_most_level: int | None = None
 
     class Meta:
         width = 5

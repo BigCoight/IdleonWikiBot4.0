@@ -29,6 +29,7 @@ from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
+from idleonwikibot.views.talent_links import talent_links
 
 #: A colosseum chest, by the game's own id: the tier is a letter and the trailing
 #: digit is which colosseum drops it.
@@ -78,6 +79,7 @@ class Source:
     _quests: dict[str, tuple[str, str]] | None = None
     _card_sources: frozenset[str] | None = None
     _titles: dict[str, str] | None = None
+    _talent_links: dict[int, str] | None = None
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -225,12 +227,25 @@ class Source:
         slots = self._recipes[tab]
         return slots[position] if 0 <= position < len(slots) else UNRESOLVED
 
-    def talent_at(self, index: int) -> str:
+    def talent_at(self, index: int | None) -> str:
         """The talent a talent book grants, by the game's own talent number.
 
         Returns:
             The talent's name, or empty where no talent has that number.
         """
+        if index is None:
+            return UNRESOLVED
         talents = self.repo(TalentRepo)
         found = talents.get(str(index))
         return str(found.name) if found is not None else UNRESOLVED
+
+    def talent_link(self, index: int | None) -> str:
+        """The link to a talent's card, by its number: the page of the first tab, in the
+        game's order, that shows it (``Special Talents`` for a special tab), at its name.
+
+        Returns:
+            ``<page>#<name>``, or empty where no tab shows the talent.
+        """
+        if self._talent_links is None:
+            self._talent_links = talent_links(self.loader)
+        return self._talent_links.get(index, UNRESOLVED) if index is not None else UNRESOLVED
