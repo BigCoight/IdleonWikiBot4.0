@@ -2,7 +2,7 @@
 
 A file here claims how the wiki writes something this project already holds; only the wiki can contradict it.
 
-19 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+20 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ A file here claims how the wiki writes something this project already holds; onl
 | `arcade_rotations.toml` | The first Gold Ball Shop rotation each build's arcade bonuses show from. | `repos/world_2/arcade/arcade_overrides.py` | no | CHECKED BY: `override_claims.rotation_claims` on every update: the build was captured at or after the first rotation its entry names (the server's `ArcadeRotation`). |
 | `asset_files.toml` | Which wiki file holds each game picture, by the asset's internal path. | `core/wiki/asset_files.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `bonus_systems.toml` | How the wiki shows a bonus from each of the game's systems. | `core/wiki/bonus_wording.py`, `core/wiki/row_names.py`, `subjects/_core/bonus_systems.py`, `subjects/all_systems/bonus_list.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `card_roll_places.toml` | What the wiki calls each place the game's code rolls a card a Worship trial or a trap gives. | `views/card_rolls.py` | no | CHECKED BY: `views/card_rolls.py` on every build: a card's formula refuses unless each place it tells apart has a line here and each line's place is one the build's facts roll at. |
 | `doubled_pictures.toml` | Game pictures the wiki shows at twice their size, each a family by its asset's pattern. | `core/store/doubled.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `embargoes.toml` | Which extracted pictures the bot must not upload, and why. | `core/wiki/files.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `event_editions.toml` | Which event editions are drawn from the game, from which build, and how the wiki shows the account prizes an event minigame pays. | `core/store/event_shop.py`, `repos/events/event_shop_history_repo.py`, `repos/items/timely_source_repo.py`, `subjects/_core/boxes.py`, `subjects/_core/editions.py`, `subjects/account/pets/event_pets.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |

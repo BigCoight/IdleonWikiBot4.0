@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Self
 
 from idleonwikibot.core.wiki.calculator import CalculatorInput, CalculatorOutput
+from idleonwikibot.core.wiki.card_rolls import MULTI_WORDS
 from idleonwikibot.core.wiki.cost_formula import notation
 from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.rule_notation import rule_in_words, worded
@@ -33,7 +34,7 @@ LABELS = {
 #: The outputs a later formula reads, and the two the not-found outputs stand for.
 UNFOUND, TABLE_UNFOUND = "unfoundChance", "tableChanceUnfound"
 OUTPUT_LABELS = {
-    MULTI: "Card drop multiplier", UNFOUND: "Chance while the card is not found",
+    MULTI: MULTI_WORDS, UNFOUND: "Chance while the card is not found",
     TABLE: "Table chance, card found", TABLE_UNFOUND: "Table chance, card not found",
 }
 #: Each AFK screen's output: its id and its label, by the skill the screen times a card for.

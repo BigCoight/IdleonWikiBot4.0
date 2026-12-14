@@ -98,7 +98,8 @@ function p.render(frame)
     local rows = mw.ext.cargo.query('CardData,ItemData',
         'ItemData.Name=Name,CardData.Effect=Effect,CardData.Bonus=Bonus,' ..
         'CardData.TierRequirement=TierRequirement,' ..
-        'CardData.DropChance=DropChance,CardData.DropSource=DropSource,CardData.Category=Category',
+        'CardData.DropChance=DropChance,CardData.DropSource=DropSource,CardData.DropFormula=DropFormula,' ..
+        'CardData.Category=Category',
         {
             join = 'CardData.Item=ItemData.InternalName',
             where = table.concat(where, ' AND '),
@@ -144,7 +145,8 @@ function p.render(frame)
         -- A rate of zero is the game carrying none, and draws nothing rather
         -- than `1 in INF`. A chance from anything but the card's own monster
         -- names its source; a source that gives the card every time is 100%;
-        -- a source that states no chance is named alone.
+        -- a source that rolls the card on the player's play shows the roll in
+        -- words; a source that states no chance is named alone.
         local chance = tonumber(row.DropChance)
         if chance == 0 then chance = nil end
         local source = row.DropSource and row.DropSource ~= '' and row.DropSource or nil
@@ -153,6 +155,8 @@ function p.render(frame)
             cells.chance = '100%' .. from
         elseif chance then
             cells.chance = '{{Chancedisplay|' .. figure(chance) .. '}}' .. from
+        elseif row.DropFormula and row.DropFormula ~= '' then
+            cells.chance = row.DropFormula .. from
         else
             cells.chance = source or ''
         end

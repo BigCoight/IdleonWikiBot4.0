@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from idleonwikibot.core.wiki.card_rolls import rolls_in_words
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.source_kind import SourceKind
@@ -17,6 +18,7 @@ from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo
 from idleonwikibot.subjects._core.shared import item_field
 from idleonwikibot.subjects.items.item_source import published_name
+from idleonwikibot.views.card_rolls import card_rolls
 
 #: The place this page is filed under: ``places.toml``'s system.
 PLACE = Place("Items")
@@ -91,6 +93,7 @@ def item_extras_data(source: Source, version: str) -> DataPage:
             chance, named = _drop_source(source, item)
             row.update(item_field("dropChance", chance))
             row.update(item_field("dropSource", named))
+            row.update(item_field("dropFormula", rolls_in_words(card_rolls(source.loader, item))))
             cards.append(row)
 
         stamp = held.get("stampData")

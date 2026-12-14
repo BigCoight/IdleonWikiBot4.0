@@ -13,14 +13,12 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.facts.cards.card_drop_rules import MULTI_CALL
 from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect, Method
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.places import Place
-
-#: The card drop multiplier as the rolls read it.
-MULTI_CALL = 'ArbitraryCode("CardChanceMulti")'
 
 
 def _grouped(read: Json) -> Json:

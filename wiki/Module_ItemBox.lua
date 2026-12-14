@@ -161,6 +161,15 @@ end
 -- `Module:SetTable` draws the same sentence for a whole set.
 p.filled = filled
 
+--- A card's chance: its own monster's, else the best other source's, named; where that source
+--- rolls the card on the player's play, the roll in words; else nothing.
+local function dropChance(card)
+    local shown = not blank(card.DropChance) and ('{{Chancedisplay|' .. card.DropChance .. '}}')
+        or (not blank(card.DropFormula) and card.DropFormula) or ''
+    if shown == '' then return '' end
+    return shown .. (blank(card.DropSource) and '' or (' (' .. card.DropSource .. ')'))
+end
+
 --- The Type row: a link to the type's page where it has one, the game's own
 --- word where it does not.
 --
@@ -244,7 +253,7 @@ function p.render(frame)
     local internal = one.InternalName
     local name = one.Name or mw.title.getCurrentTitle().subpageText
     local kind = one.Type or ''
-    local card = one_row('CardData', 'Effect,Bonus,TierRequirement,Category,Ordering,DropChance,DropSource', internal)
+    local card = one_row('CardData', 'Effect,Bonus,TierRequirement,Category,Ordering,DropChance,DropSource,DropFormula', internal)
     local stamp = one_row('StampData', 'EffectText,MaterialItem,ItemId', internal)
     local toolkit = one_row('FishingToolkits',
         'Depth1,Depth2,Depth3,Depth4,FishingExp,FishingSpeed,FishingPower', internal)
@@ -287,11 +296,7 @@ function p.render(frame)
             out[#out + 1] = costs
         end
         extra = {
-            -- The card's own monster's chance; where it drops none, the best
-            -- other source's, named.
-            { 'Dropchance', blank(card.DropChance) and ''
-                or ('{{Chancedisplay|' .. card.DropChance .. '}}'
-                    .. (blank(card.DropSource) and '' or (' (' .. card.DropSource .. ')'))) },
+            { 'Dropchance', dropChance(card) },
             -- The set's picture and a link to it, as the card box it replaces
             -- drew them.
             { 'Category', blank(card.Category) and '' or
