@@ -7,7 +7,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any
 
-from idleonwikibot.core.bonuses.resolve import equipment_totals
+from idleonwikibot.core.bonuses.resolve import equipment_totals, keeps_where
 from idleonwikibot.core.extract.game_values import is_entry
 from idleonwikibot.core.wiki.bonus_wording import worded
 from idleonwikibot.core.wiki.curves import Figure, fitted_curve
@@ -207,6 +207,8 @@ def _worn_text(row: dict[str, Any]) -> str:
     field that has an amount, in the order ``bonus_terms.toml`` lists the totals."""
     said: dict[str, str] = {}
     for total in equipment_totals():
+        if not keeps_where(total.where, row):
+            continue
         found = _field(row, total.field, None)
         if isinstance(found, int | float) and not isinstance(found, bool) and found:
             said.setdefault(total.label, f"{'+' if found > 0 else ''}{found:g} {total.label}")

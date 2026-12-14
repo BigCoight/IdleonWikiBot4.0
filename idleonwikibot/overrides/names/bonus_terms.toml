@@ -1909,3 +1909,130 @@ field = "specific.weaponPower"
 label = "Weapon Power"
 where = "specific.kind=Equip&specific.Type!=Carry Bag|Storage|Inventory|Inventory G|Error|Anvil Recipe|Talent Book|Dna Splicer|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol|Replica Nametag|Replica Trophy"
 evidence = "TotalStats: for each slot of EquipmentOrder rows 0 and 1, TotalStatsDN += ItemDefinitionsGET[EquipmentOrder[row][slot]].h['Weapon_Power'] (the stat's name is the item's field), and Weapon_Power reads TotalStatsDN. The types excluded are not worn: bags, storage, recipes, books, splicers, the obols (their own list) and the gallery replicas."
+
+# --- The skill power totals ------------------------------------------------------
+#
+# A stat named `<Skill>_Power` sums the skill power of what is worn into
+# `TotalStatsDN` (armour whose name ends in the skill, and the tool in the
+# skill's slot), and the obols' totals into `TotalStatsDN2`, which the Silver
+# Jellyfish multiplier scales before it joins the stat.
+
+[[total]]
+rule = "TotalStats.Mining_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Mining Power"
+where = "specific.kind=Equip&specific.skill=Mining&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Mining_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Mining), in row 1 the tool in slot PowerSuffixes.indexOf(\"Mining\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Mining."
+
+[[total]]
+rule = "TotalStats.Mining_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Mining Power"
+total = "TotalStatsDN2"
+where = "specific.kind=Equip&specific.skill=Mining&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Mining_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Mining_Power where its name holds Mining."
+
+[[total]]
+rule = "TotalStats.Choppin_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Choppin Power"
+where = "specific.kind=Equip&specific.skill=Choppin&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Choppin_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Choppin), in row 1 the tool in slot PowerSuffixes.indexOf(\"Choppin\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Choppin."
+
+[[total]]
+rule = "TotalStats.Choppin_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Choppin Power"
+total = "TotalStatsDN2"
+where = "specific.kind=Equip&specific.skill=Choppin&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Choppin_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Choppin_Power where its name holds Choppin."
+
+[[total]]
+rule = "TotalStats.Fishing_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Fishing Power"
+where = "specific.kind=Equip&specific.skill=Fishing&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Fishing_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Fishing), in row 1 the tool in slot PowerSuffixes.indexOf(\"Fishing\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Fishing."
+
+[[total]]
+rule = "TotalStats.Fishing_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Fishing Power"
+total = "TotalStatsDN2"
+where = "specific.kind=Equip&specific.skill=Fishing&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Fishing_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Fishing_Power where its name holds Fishing."
+
+[[total]]
+rule = "TotalStats.Catching_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Catching Power"
+where = "specific.kind=Equip&specific.skill=Catching&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Catching_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Catching), in row 1 the tool in slot PowerSuffixes.indexOf(\"Catching\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Catching."
+
+[[total]]
+rule = "TotalStats.Catching_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Catching Power"
+total = "TotalStatsDN2"
+where = "specific.kind=Equip&specific.skill=Catching&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Catching_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Catching_Power where its name holds Catching."
+
+[[total]]
+rule = "TotalStats.Trapping_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Trapping Power"
+where = "specific.kind=Equip&specific.skill=Trapping&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Trapping_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Trapping), in row 1 the tool in slot PowerSuffixes.indexOf(\"Trapping\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Trapping."
+
+[[total]]
+rule = "TotalStats.Trapping_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Trapping Power"
+total = "TotalStatsDN2"
+where = "specific.kind=Equip&specific.skill=Trapping&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Trapping_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Trapping_Power where its name holds Trapping."
+
+[[total]]
+rule = "TotalStats.Worship_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Worship Power"
+where = "specific.kind=Equip&specific.skill=Worship&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Worship_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Worship), in row 1 the tool in slot PowerSuffixes.indexOf(\"Worship\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Worship."
+
+[[total]]
+rule = "TotalStats.Worship_Power"
+repository = "ItemRepo"
+field = "specific.skillPower"
+label = "Worship Power"
+total = "TotalStatsDN2"
+where = "specific.kind=Equip&specific.skill=Worship&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
+evidence = "TotalStats(\"Worship_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Worship_Power where its name holds Worship."
+
+[[source]]
+save = "Menagerie"
+dispatch = "0,9"
+repository = "MenagerieJellyPanelRepo"
+match = "#all"
+where = "jelly=Silver&position=0"
+text = "text"
+evidence = "MenagerieStuff(\"ObolMISCmulti\") is 1 + Menagerie[0][9] / 100: Menagerie[0][9] is the level of the Silver Jellyfish's first upgrade (Obol MISC), the multiplier on the obols' totals."
+
+[[source]]
+save = "Lab"
+dispatch = "14"
+key = 1
+repository = "LabJewelRepo"
+match = "#position"
+text = "effect"
+evidence = "Labb(\"Dist\") multiplies the player's base line width by 1.25 where Lab[14][5] is 1 and the player stands within 150 px of JewelDesc[5]: Lab[14][j] says whether jewel j is active (Sapphire Rhombol is jewel 5, its aura the +25% Line Width)."
