@@ -6,6 +6,7 @@ each form the game has had; the repositories on literal sections.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from typing import Protocol
 
 import pytest
@@ -25,6 +26,9 @@ from idleonwikibot.repos.world_7.jelly_operation.jelly_plot_repo import (
 )
 from idleonwikibot.repos.world_7.jelly_operation.jelly_slot_purchase_repo import (
     JellySlotPurchaseRepo,
+)
+from idleonwikibot.repos.world_7.jelly_operation.jelly_slot_source_view import (
+    JellySlotSourceView,
 )
 
 JO = "q._customBlock_JellyOperation"
@@ -172,3 +176,14 @@ def test_the_purchase_terms_follow_the_code(tmp_build: BuildVersion) -> None:
         "obstruction",
         "bundle",
     ]
+
+
+def test_every_purchase_term_is_named(newest: Callable[[], Version]) -> None:
+    version = newest()
+    terms = JellySlotPurchaseRepo.load(version).items()
+    sources = dict(JellySlotSourceView.load(version).items())
+    # Every term the code adds is joined to the row it reads, and says when it gives.
+    assert sorted(sources) == sorted(key for key, _ in terms)
+    for one in sources.values():
+        assert one.title and one.how in {"level", "levels", "removed", "bought", "owned"}
+        assert (one.picture is not None) == (one.kind == "bundle")

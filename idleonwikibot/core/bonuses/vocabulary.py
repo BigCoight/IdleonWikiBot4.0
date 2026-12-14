@@ -13,6 +13,9 @@ from __future__ import annotations
 DNSM_NAMES = frozenset({"DNSM", "DummyNumbersStatManager"})
 #: Calls a guard reads to name a place; they are not bonuses of the stat.
 GUARD_CALLS = frozenset({"Dungon"})
+#: An actor's behaviour and its fields, read through the actor that holds it:
+#: the behaviour got by its name off the actor's behaviors, cast to its type, then a field of it.
+BEHAVIOURS, GET_BEHAVIOUR, CAST = "behaviors", "getBehavior", "__cast"
 
 # JavaScript, as the parse tree names it.
 

@@ -7,6 +7,8 @@ This module lays out the tables of [[Module:JellySlots/data.json]], which Idleon
 {| class="wikitable"
 ! Table !! On a page
 |-
+| sources || <code><nowiki>{{#invoke:JellySlots|sources}}</nowiki></code>
+|-
 | free || <code><nowiki>{{#invoke:JellySlots|free}}</nowiki></code>
 |-
 | plots || <code><nowiki>{{#invoke:JellySlots|plots}}</nowiki></code>

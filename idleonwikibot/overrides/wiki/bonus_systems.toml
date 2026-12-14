@@ -125,18 +125,23 @@ CoralReefUpgradeRepo = ["Brain Coral", "Carnation Coral", "Anemone Coral", "Pill
 # overlay a vial's item is drawn in (the game draws them per vial level; a list
 # shows level 1's).
 
-# The wiki's words for a row whose screen draws none, by repository and the
-# row's `field=value` (several, comma-separated). A row given these carries `wording = "bot"`, and
-# Module:Bonuses marks them as the wiki's. `counter` names what the row's curve
-# grows with; `at` fixes the row at that count, its curve's value there (a
-# switch, on at 1). A row with the game's own words keeps them; an entry that
-# matches no row on the newest build fails tests/test_wiki_bonuses.py.
+# What a row's count is called, and the wiki's words for a row whose screen draws none, by
+# repository and the row's `field=value` (several, comma-separated). `counter` names what the
+# row's curve grows with, and names the count (`]`) in the game's own words. `text` is used only
+# where the build's code draws no words for the row: a row given it carries `wording = "bot"`,
+# and Module:Bonuses marks it as the wiki's. `at` fixes the row at that count, its curve's value there (a switch, on at
+# 1). An entry that matches no row on the newest build fails tests/test_wiki_bonuses.py.
 
 [[wording]]
 repository = "GamingShopUpgradeRepo"
 where = "shop=nugget"
 text = "x{ Bits, by the size of the biggest gold nugget found"
 counter = "nugget size"
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=mutate"
+text = "{ chance (1 is certain) for a sprout to evolve each growth cycle"
 
 [[wording]]
 repository = "GamingShopUpgradeRepo"
@@ -173,11 +178,6 @@ repository = "GamingShopUpgradeRepo"
 where = "shop=snail, index=2"
 text = "x{ Bits, by the Immortal Snail's level"
 counter = "snail level"
-
-[[wording]]
-repository = "GamingShopUpgradeRepo"
-where = "shop=mutate"
-text = "{ chance (1 is certain) for a sprout to evolve each growth cycle"
 
 [[wording]]
 repository = "MsaBonusFacts"

@@ -17,7 +17,13 @@ from dataclasses import dataclass
 from tree_sitter import Node
 
 from idleonwikibot.core.bonuses.terms import _table_field
-from idleonwikibot.core.bonuses.vocabulary import FUNCTIONS, LOOPS
+from idleonwikibot.core.bonuses.vocabulary import (
+    BEHAVIOURS,
+    CAST,
+    FUNCTIONS,
+    GET_BEHAVIOUR,
+    LOOPS,
+)
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.nodes import walk
 
@@ -26,6 +32,26 @@ def _property(node: Node, source: bytes) -> str:
     """The field a member read names (``h`` in ``x.h``); "" for anything else."""
     found = node.child_by_field_name("property") if node.type == "member_expression" else None
     return text_of(found, source) if found is not None else ""
+
+
+def callee(node: Node | None, source: bytes) -> str:
+    """The name a call calls, its last dotted part; "" for anything else."""
+    if node is None or node.type != "call_expression":
+        return ""
+    found = node.child_by_field_name("function")
+    return text_of(found, source).rsplit(".", 1)[-1] if found is not None else ""
+
+
+def behaviour_step(parent: Node, node: Node, source: bytes) -> bool:
+    """Whether ``parent`` is a step from an actor to a field of one of its behaviours, passing
+    ``node``'s value on: ``.behaviors``, ``.getBehavior(name)``, the cast ``n.__cast(behaviour, type)``
+    (its arguments, then the call), and a field read off the behaviour."""
+    if parent.type == "member_expression" and parent.child_by_field_name("object") == node:
+        return _property(parent, source) in (BEHAVIOURS, GET_BEHAVIOUR) or callee(node, source) in (GET_BEHAVIOUR, CAST)
+    if parent.type == "call_expression":
+        held = parent.child_by_field_name("function") == node and _property(node, source) == GET_BEHAVIOUR
+        return held or (parent.child_by_field_name("arguments") == node and callee(parent, source) == CAST)
+    return parent.type == "arguments" and callee(parent.parent, source) == CAST and parent.named_children[0] == node
 
 
 @dataclass(frozen=True, slots=True)

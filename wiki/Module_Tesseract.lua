@@ -52,6 +52,7 @@ layout.upgrades = {
         {
             kind = 'costs',
             head = 'Tachyon Type',
+            card = 'chips',
             id = 'tachyon',
             formula = { field = 'cost_formula' },
             max = { field = 'max_level' },
