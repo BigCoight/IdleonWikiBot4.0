@@ -79,6 +79,7 @@ layout.upgrades = {
         {
             kind = 'costs',
             head = 'First Cost',
+            card = 'chips',
             id = 'first',
             align = 'center',
             formula = { field = 'cost_formula' },
