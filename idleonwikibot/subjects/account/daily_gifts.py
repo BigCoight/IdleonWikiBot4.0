@@ -11,6 +11,8 @@ numbers the module's calendar draws each day from.
 - **Boxes** (`DailyGiftBoxQuantities`): each box type the calendar draws, with how many rewards it gives.
 - **Plushies** (`DailyGiftPlushieRepo`) and **plushie levels** (`DailyGiftPlushieLevelsCopies`): each
   plushie's set, and each level's bonus with the copies it needs.
+- **Misc** (`DailyGiftMiscRewardFacts`): what the ``Misc`` reward gives: one item at a chance, else the
+  other, each with the fewest and most it gives.
 - **Codes** (`DailyGiftCodeRepo`): every code the code screen holds, with its text.
 """
 
@@ -22,6 +24,9 @@ from idleonwikibot.repos.account.daily_gifts.daily_gift_calendar_facts import (
     DailyGiftCalendarFacts,
 )
 from idleonwikibot.repos.account.daily_gifts.daily_gift_code_repo import DailyGiftCodeRepo
+from idleonwikibot.repos.account.daily_gifts.daily_gift_misc_reward_facts import (
+    DailyGiftMiscRewardFacts,
+)
 from idleonwikibot.repos.account.daily_gifts.daily_gift_plushie_repo import (
     DailyGiftPlushieRepo,
 )
@@ -52,3 +57,4 @@ class DailyGifts(Subject):
     calendar = Values(DailyGiftCalendarFacts)
     sets_open = Values(DailyGiftSetsOpenRepo)
     top_level = Values(DailyGiftTopLevelRepo)
+    misc = Values(DailyGiftMiscRewardFacts)

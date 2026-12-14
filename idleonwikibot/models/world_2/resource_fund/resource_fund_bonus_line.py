@@ -13,6 +13,8 @@ class ResourceFundBonusLine(Model):
     fund: Count
     line: Count
     text: DisplayText
+    #: The skill the fund's lines name (`SkillNames`), where they name one.
+    skill: DisplayText | None = None
 
     def render(self) -> str:
         return f"{self.fund}:{self.line}"

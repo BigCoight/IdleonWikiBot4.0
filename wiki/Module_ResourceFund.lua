@@ -11,6 +11,9 @@
 --                                                adds to and what it adds.
 -- {{#invoke:ResourceFund|bonuses|fund=<n>}}      a fund's bonus lines, each with the most its
 --                                                investments add up to.
+-- {{#invoke:ResourceFund|skill|fund=<n>}}        the skill a fund's bonus lines name, for the article's heading.
+--
+-- Only the funds the screen opens are on the data page.
 
 local T = require('Module:GameTable')
 
@@ -18,11 +21,20 @@ local SUBJECT = 'ResourceFund'
 
 local p = T.subject(SUBJECT, {})
 
+-- The rows of `list` whose fund is `fund`.
+local function ofFund(list, fund)
+    local out = {}
+    for _, one in ipairs(list) do
+        if one.fund == fund then out[#out + 1] = one end
+    end
+    return out
+end
+
 -- The fund's investments and bonus lines, and the costs by tier.
 local function fund(frame)
     local values = T.values(SUBJECT, 'values')
-    local at = (tonumber(frame.args.fund) or 0) + 1
-    return values.investments[at] or {}, values.bonusLines[at] or {}, values.costs
+    local at = tonumber(frame.args.fund) or 0
+    return ofFund(values.investments, at), ofFund(values.bonusLines, at), values.costs
 end
 
 -- A bonus line by its place in the fund, or nil where the fund has none there.
@@ -79,6 +91,12 @@ function p.bonuses(frame)
         rows[#rows + 1] = { key = tostring(one.line), cells = { bonus = filled(one.text, most) } }
     end
     return T.draw(frame, { name = 'bonuses', columns = { { id = 'bonus', head = 'Bonus at most', role = 'long' } }, rows = rows })
+end
+
+-- The skill a fund's bonus lines name, or nothing where they name none.
+function p.skill(frame)
+    local _, lines = fund(frame)
+    return lines[1] and lines[1].skill or ''
 end
 
 return p

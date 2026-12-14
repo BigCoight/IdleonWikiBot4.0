@@ -2,7 +2,7 @@
 
 - **Foods** (`OreMunchFoods`): each Ore Muncher's foods, with the bonus a level gives, the price of
   the next level as a formula on ``L`` (before the cost reductions a player owns), the rank the bonus
-  needs and the cost type it is paid in. A food the game gives nothing yet is left out.
+  needs and the item it is paid in. A food the game gives nothing yet is left out.
 """
 
 from __future__ import annotations

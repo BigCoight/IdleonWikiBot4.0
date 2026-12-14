@@ -4,7 +4,10 @@
   takes, its cost tier, the bonus line it adds to and what it adds.
 - **Costs** (`ResourceFundCostRepo`): how many of its resource an investment of each tier takes.
 - **Bonus lines** (`ResourceFundBonusLineRepo`): each fund's bonus lines, each the total of the
-  investments bought that add to it. The game's padding lines are left out.
+  investments bought that add to it, with the skill the fund's lines name. The game's padding lines
+  are left out.
+
+Only the funds the screen opens are published (`resource_fund_tabs`).
 
 The module joins an investment to its cost by tier and to its bonus line by fund and line.
 """
@@ -28,6 +31,6 @@ class ResourceFund(Subject):
     place = Place("Resource Fund")
     table_notes = False
 
-    investments = Values(ResourceFundInvestmentRepo, group="fund")
+    investments = Values(ResourceFundInvestmentRepo)
     costs = Values(ResourceFundCostRepo, key="tier")
-    bonus_lines = Values(ResourceFundBonusLineRepo, group="fund")
+    bonus_lines = Values(ResourceFundBonusLineRepo)

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.rule_price import RulePrice
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.types import Count, DisplayText, ItemId, Numeric
 
 
 class OreMunchFood(BonusCurved):
@@ -35,9 +36,18 @@ class OreMunchFood(BonusCurved):
     level_times: ClassVar[str] = "bonus_per_level"
 
 
+class OreMunchFoodItem(Model):
+    """The item a food's levels are paid in: the screen's item name before the food's cost type, and the cost type."""
+
+    item: ItemId
+
+    def render(self) -> str:
+        return str(self.item)
+
+
 class OreMunchFoodRow(OreMunchFood):
-    """A food with its price by level, the rank its bonus needs, and the cost type it is paid in."""
+    """A food with its price by level, the rank its bonus needs, and the item it is paid in."""
 
     cost: RulePrice | None = None
     rank: float | None = None
-    cost_type: float | None = None
+    cost_item: ItemId | None = None

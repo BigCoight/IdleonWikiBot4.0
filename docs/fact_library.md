@@ -285,6 +285,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `whole` (`facts.shapes.values`): The value at ``path`` as a whole number: a number, or text the code holds one as (a piece reads ``18`` from ``"18"``), converted as ``int`` does
 - `decimal` (`facts.shapes.values`): The value at ``path`` as a float: a number, or text the code holds one as, converted as ``float`` does
 - class `Variants` (`facts.shapes.variants`): The record of the first of ``shapes`` that reads, newest first
+- class `Wholes` (`facts.shapes.whole_lists`): ``["1", "2", "3"]`` or ``[1, 2, 3]``, read as ``[1, 2, 3]``; an empty list or any other entry refuses
 - class `SaveRefused` (`facts.shapes.writer`): What a save would write is not writable: a bad name, a file in the way
 - class `Capture` (`facts.shapes.writer`): Everything a save writes from
 - `paths_for` (`facts.shapes.writer`): Where the declaration and the test go, under the checkout ``root``

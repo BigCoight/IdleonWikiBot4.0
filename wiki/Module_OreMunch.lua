@@ -8,7 +8,7 @@
 --
 -- {{#invoke:OreMunch|foods|muncher=<n>}}  an Ore Muncher's foods (the first by default): the bonus a
 --                                         level gives, the price of the next level at the level box's
---                                         level, and the rank the bonus needs.
+--                                         level and the item it is paid in, and the rank the bonus needs.
 
 local T = require('Module:GameTable')
 local PerLevel = require('Module:PerLevel')
@@ -38,6 +38,7 @@ function p.foods(frame)
                 name = T.name(food.name),
                 effect = effect(food),
                 cost = food.cost and T.formulaField({ id = 'oreMunch' .. muncher .. '_' .. food.food, formula = food.cost }) or '&mdash;',
+                item = food.costItem and T.name(food.costItem) or '&mdash;',
                 rank = T.amount(food.rank),
             },
         }
@@ -48,6 +49,7 @@ function p.foods(frame)
             { id = 'name', head = 'Food' },
             { id = 'effect', head = 'Bonus', role = 'long' },
             { id = 'cost', head = 'Next level', align = 'right' },
+            { id = 'item', head = 'Paid in' },
             { id = 'rank', head = 'Rank needed', align = 'right' },
         },
         rows = rows,

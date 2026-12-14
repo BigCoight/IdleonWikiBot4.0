@@ -11,6 +11,7 @@
 -- {{#invoke:DailyGifts|boxes}}            how many rewards each kind of box gives.
 -- {{#invoke:DailyGifts|plushies}}         every plushie, with each level's bonus and the copies it needs.
 -- {{#invoke:DailyGifts|bonuses}}          each set's four bonuses and how each is applied.
+-- {{#invoke:DailyGifts|misc}}             what the Misc reward gives: each item, its chance, the fewest and most.
 -- {{#invoke:DailyGifts|codes}}            every code the code screen holds, with its text.
 --
 -- The calendar runs the game's own day and draw on the numbers the data page
@@ -215,6 +216,34 @@ function p.bonuses(frame)
             { id = 'stat', head = 'Bonus' },
             { id = 'kind', head = 'Applied as' },
             { id = 'step', head = 'Colour step', align = 'right' },
+        },
+        rows = rows,
+    })
+end
+
+-- What the Misc reward gives: one item at its chance, else the other, each with the fewest and most it gives.
+function p.misc(frame)
+    local misc = T.values(SUBJECT, 'values').misc[1]
+    local rows = {}
+    for _, one in ipairs({ { 'first', misc.chance }, { 'second', 1 - misc.chance } }) do
+        local item = one[1]
+        rows[#rows + 1] = {
+            key = item,
+            cells = {
+                item = T.name(misc[item]),
+                chance = T.chance(one[2]),
+                least = T.amount(misc[item .. 'Least']),
+                most = T.amount(misc[item .. 'Most']),
+            },
+        }
+    end
+    return T.draw(frame, {
+        name = 'misc',
+        columns = {
+            { id = 'item', head = 'Gives' },
+            { id = 'chance', head = 'Chance', align = 'right' },
+            { id = 'least', head = 'Fewest', align = 'right' },
+            { id = 'most', head = 'Most', align = 'right' },
         },
         rows = rows,
     })

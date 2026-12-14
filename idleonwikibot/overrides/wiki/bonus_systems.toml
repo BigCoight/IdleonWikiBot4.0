@@ -851,4 +851,4 @@ curve = "bonusCurve"
 [[system]]
 repository = "ResourceFundBonusLineRepo"
 page = "Resource Fund"
-name = "Resource Fund"
+name = "Resource Fund {skill}"
