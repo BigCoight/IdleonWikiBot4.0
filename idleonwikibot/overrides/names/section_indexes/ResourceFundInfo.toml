@@ -1,0 +1,19 @@
+# What each entry of the ragged section `ResourceFundInfo` holds.
+#
+# WRITTEN BY CODE: yes. `core.tools.reports.index_atlas` writes this file, and
+# it MERGES -- every entry already here is kept exactly as written, including
+# ones the run could have named itself. Comments between entries are not: the
+# writer rebuilds the file from this header and the entries, so a note you want
+# kept goes in the header or in `note = "..."` on the entry.
+#
+# What evidence an entry needs, and what `rule`, `function` and `content` mean:
+# README.md, beside this file.
+
+
+[[entry]]
+section = "ResourceFundInfo"
+index = 5
+name = "ResourceFundCosts"
+evidence = "rule"
+first = "10"
+note = "read by resource_fund_bonus_line_repo: the screen takes ResourceFundInfo[5][row[2]] of an investment's resource"

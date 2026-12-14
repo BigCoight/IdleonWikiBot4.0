@@ -67,7 +67,10 @@ class Joined(Protocol):
 
 #: Each class's declared sections, by name, and whether each is optional.
 _DECLARED: dict[type, list[tuple[str, bool]]] = {}
-#: Each class's declared sections of rows (a `Section` or a `KeyedSection`), in the order declared.
+#: What joins a grouped row's group and position in its key (``"2:5"`` is group 2, row 5).
+KEY_PARTS = ":"
+#: Each class's declared sections of rows (a `Section`, a `KeyedSection` or a `GroupedSection`), in the
+#: order declared.
 _ROW_SECTIONS: dict[type, list[RowSection]] = {}
 
 
@@ -96,7 +99,7 @@ class _Declared[M: Model]:
     def __set_name__(self, owner: type, attribute: str) -> None:
         self.attribute = attribute
         _DECLARED.setdefault(owner, []).append((self.name, self.optional))
-        if isinstance(self, (Section, KeyedSection)):
+        if isinstance(self, (Section, KeyedSection, GroupedSection)):
             _ROW_SECTIONS.setdefault(owner, []).append(self)
 
     @property
@@ -260,6 +263,11 @@ class GroupedSection[M: Model](_Declared[M]):
             except ValueError as error:
                 version.problem(f"{where}: {error}")
         return rows
+
+    def rows_for(self, reads: Reads) -> Mapping[str, M]:
+        """Every group's rows as ``reads`` reads them, each keyed ``group:position``."""
+        return {f"{group.position}{KEY_PARTS}{index}": row
+                for group in self.__get__(reads, type(reads)) for index, row in group.rows.items()}
 
 
 class Value[M: Model](_Declared[M]):

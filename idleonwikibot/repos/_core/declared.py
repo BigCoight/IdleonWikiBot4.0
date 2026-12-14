@@ -33,6 +33,7 @@ from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.models._core.rule_price import RulePick, RulePrice, RuleStep, RuleTest
 from idleonwikibot.repos._core.base import Repository
+from idleonwikibot.repos._core.declared_sections import KEY_PARTS
 from idleonwikibot.repos._core.overrides.saves import named_slot
 from idleonwikibot.repos._core.rule_runs import environment
 
@@ -42,8 +43,6 @@ Shown = Literal["round", "floor", "ceil"]
 #: The name the loader wires a declared repository's source under.
 OVER = "over"
 
-#: What joins the positions of a row's key (``"2:5"`` is group 2, index 5).
-KEY_PARTS = ":"
 
 
 class Rows(Protocol):
