@@ -68,28 +68,28 @@ export const initCardSetRepo = () => {
             "image": "CardSet10.png"
         }),
         new CardSetBase(10, <CardSetModel>{
+            "name": "Extreme Resources",
+            "bonus": new GameText("{%_Skill_Exp_(Multi)"),
+            "scaling": 25,
+            "image": "CardSet11.png"
+        }),
+        new CardSetBase(11, <CardSetModel>{
             "name": "Dungeons",
             "bonus": new GameText("{%_more_Dungeon_Credits"),
             "scaling": 5,
             "image": "CardSet7.png"
         }),
-        new CardSetBase(11, <CardSetModel>{
+        new CardSetBase(12, <CardSetModel>{
             "name": "Bosses",
             "bonus": new GameText("{%_Dmg,_Drop,_and_EXP"),
             "scaling": 6,
             "image": "CardSet26.png"
         }),
-        new CardSetBase(12, <CardSetModel>{
+        new CardSetBase(13, <CardSetModel>{
             "name": "Event",
             "bonus": new GameText("{%_Drop_Rate"),
             "scaling": 7,
             "image": "CardSet25.png"
-        }),
-        new CardSetBase(13, <CardSetModel>{
-            "name": "Set 13",
-            "bonus": new GameText("_"),
-            "scaling": 7,
-            "image": "Blank.png"
         }),
         new CardSetBase(14, <CardSetModel>{
             "name": "Set 14",

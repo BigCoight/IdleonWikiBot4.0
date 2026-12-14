@@ -17,5 +17,7 @@ export interface ArmoryUpgradeModel {
     dollarCurve?: LevelCurveModel,
     shelf?: number,
     shelfCostType?: number,
-    shelfRequires?: number
+    shelfRequires?: number,
+    read?: boolean,
+    shopRead?: number
 }

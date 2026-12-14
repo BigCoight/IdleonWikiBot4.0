@@ -112,6 +112,104 @@ export const initDisplayNameRepo = () => {
             "displayName": "Prehistrium Ore",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:Ore1", <DisplayNameModel>{
+            "key": "item:Ore1",
+            "namespace": "item",
+            "internalName": "Ore1",
+            "displayName": "Sparkie Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore2", <DisplayNameModel>{
+            "key": "item:Ore2",
+            "namespace": "item",
+            "internalName": "Ore2",
+            "displayName": "Flintil Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore3", <DisplayNameModel>{
+            "key": "item:Ore3",
+            "namespace": "item",
+            "internalName": "Ore3",
+            "displayName": "Lunarite Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore4", <DisplayNameModel>{
+            "key": "item:Ore4",
+            "namespace": "item",
+            "internalName": "Ore4",
+            "displayName": "Celestium Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore5", <DisplayNameModel>{
+            "key": "item:Ore5",
+            "namespace": "item",
+            "internalName": "Ore5",
+            "displayName": "Faberge Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore6", <DisplayNameModel>{
+            "key": "item:Ore6",
+            "namespace": "item",
+            "internalName": "Ore6",
+            "displayName": "Vampirium Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore7", <DisplayNameModel>{
+            "key": "item:Ore7",
+            "namespace": "item",
+            "internalName": "Ore7",
+            "displayName": "Glausse Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore8", <DisplayNameModel>{
+            "key": "item:Ore8",
+            "namespace": "item",
+            "internalName": "Ore8",
+            "displayName": "Evermere Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore9", <DisplayNameModel>{
+            "key": "item:Ore9",
+            "namespace": "item",
+            "internalName": "Ore9",
+            "displayName": "Molt Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore10", <DisplayNameModel>{
+            "key": "item:Ore10",
+            "namespace": "item",
+            "internalName": "Ore10",
+            "displayName": "Bauble Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore11", <DisplayNameModel>{
+            "key": "item:Ore11",
+            "namespace": "item",
+            "internalName": "Ore11",
+            "displayName": "Gemerald Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore12", <DisplayNameModel>{
+            "key": "item:Ore12",
+            "namespace": "item",
+            "internalName": "Ore12",
+            "displayName": "Topazium Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore13", <DisplayNameModel>{
+            "key": "item:Ore13",
+            "namespace": "item",
+            "internalName": "Ore13",
+            "displayName": "Quartz Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore14", <DisplayNameModel>{
+            "key": "item:Ore14",
+            "namespace": "item",
+            "internalName": "Ore14",
+            "displayName": "Behemoure Ore",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:Motherlode", <DisplayNameModel>{
             "key": "item:Motherlode",
             "namespace": "item",
@@ -210,6 +308,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Godshard Bar",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:MarbleBar", <DisplayNameModel>{
+            "key": "item:MarbleBar",
+            "namespace": "item",
+            "internalName": "MarbleBar",
+            "displayName": "Marble Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:PrehistriumBar", <DisplayNameModel>{
             "key": "item:PrehistriumBar",
             "namespace": "item",
@@ -217,11 +322,102 @@ export const initDisplayNameRepo = () => {
             "displayName": "Prehistrium Bar",
             "decidedBy": DecidedByEnum.GAME
         }),
-        new DisplayNameBase("item:MarbleBar", <DisplayNameModel>{
-            "key": "item:MarbleBar",
+        new DisplayNameBase("item:Ore1Bar", <DisplayNameModel>{
+            "key": "item:Ore1Bar",
             "namespace": "item",
-            "internalName": "MarbleBar",
-            "displayName": "Marble Bar",
+            "internalName": "Ore1Bar",
+            "displayName": "Sparkie Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore2Bar", <DisplayNameModel>{
+            "key": "item:Ore2Bar",
+            "namespace": "item",
+            "internalName": "Ore2Bar",
+            "displayName": "Flintil Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore3Bar", <DisplayNameModel>{
+            "key": "item:Ore3Bar",
+            "namespace": "item",
+            "internalName": "Ore3Bar",
+            "displayName": "Lunarite Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore4Bar", <DisplayNameModel>{
+            "key": "item:Ore4Bar",
+            "namespace": "item",
+            "internalName": "Ore4Bar",
+            "displayName": "Celestium Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore5Bar", <DisplayNameModel>{
+            "key": "item:Ore5Bar",
+            "namespace": "item",
+            "internalName": "Ore5Bar",
+            "displayName": "Faberge Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore6Bar", <DisplayNameModel>{
+            "key": "item:Ore6Bar",
+            "namespace": "item",
+            "internalName": "Ore6Bar",
+            "displayName": "Vampirium Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore7Bar", <DisplayNameModel>{
+            "key": "item:Ore7Bar",
+            "namespace": "item",
+            "internalName": "Ore7Bar",
+            "displayName": "Glausse Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore8Bar", <DisplayNameModel>{
+            "key": "item:Ore8Bar",
+            "namespace": "item",
+            "internalName": "Ore8Bar",
+            "displayName": "Evermere Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore9Bar", <DisplayNameModel>{
+            "key": "item:Ore9Bar",
+            "namespace": "item",
+            "internalName": "Ore9Bar",
+            "displayName": "Molt Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore10Bar", <DisplayNameModel>{
+            "key": "item:Ore10Bar",
+            "namespace": "item",
+            "internalName": "Ore10Bar",
+            "displayName": "Bauble Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore11Bar", <DisplayNameModel>{
+            "key": "item:Ore11Bar",
+            "namespace": "item",
+            "internalName": "Ore11Bar",
+            "displayName": "Gemerald Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore12Bar", <DisplayNameModel>{
+            "key": "item:Ore12Bar",
+            "namespace": "item",
+            "internalName": "Ore12Bar",
+            "displayName": "Topazium Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore13Bar", <DisplayNameModel>{
+            "key": "item:Ore13Bar",
+            "namespace": "item",
+            "internalName": "Ore13Bar",
+            "displayName": "Quartz Bar",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Ore14Bar", <DisplayNameModel>{
+            "key": "item:Ore14Bar",
+            "namespace": "item",
+            "internalName": "Ore14Bar",
+            "displayName": "Behemoure Bar",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:OilBarrel1", <DisplayNameModel>{
@@ -1484,6 +1680,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Talon of the Hawk",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentPunching13", <DisplayNameModel>{
+            "key": "item:EquipmentPunching13",
+            "namespace": "item",
+            "internalName": "EquipmentPunching13",
+            "displayName": "Brimstone Bruisers",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:TestObj1", <DisplayNameModel>{
             "key": "item:TestObj1",
             "namespace": "item",
@@ -1573,6 +1776,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "EquipmentSword10",
             "displayName": "Sabertoothed Gorehacker",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:EquipmentSword11", <DisplayNameModel>{
+            "key": "item:EquipmentSword11",
+            "namespace": "item",
+            "internalName": "EquipmentSword11",
+            "displayName": "Brimstone Warraxe",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:TestObj4", <DisplayNameModel>{
@@ -1722,6 +1932,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Raptor Shardslinger",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentBows16", <DisplayNameModel>{
+            "key": "item:EquipmentBows16",
+            "namespace": "item",
+            "internalName": "EquipmentBows16",
+            "displayName": "Brimstone Launcher",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:EquipmentWands1", <DisplayNameModel>{
             "key": "item:EquipmentWands1",
             "namespace": "item",
@@ -1811,6 +2028,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "EquipmentWands14",
             "displayName": "Beastly Orblauncher",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:EquipmentWands15", <DisplayNameModel>{
+            "key": "item:EquipmentWands15",
+            "namespace": "item",
+            "internalName": "EquipmentWands15",
+            "displayName": "Brimstone Aegistaff",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:EquipmentWands4", <DisplayNameModel>{
@@ -2107,6 +2331,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Prehistoric Parka",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentShirts42", <DisplayNameModel>{
+            "key": "item:EquipmentShirts42",
+            "namespace": "item",
+            "internalName": "EquipmentShirts42",
+            "displayName": "Brimstone Armament",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:EquipmentPants1", <DisplayNameModel>{
             "key": "item:EquipmentPants1",
             "namespace": "item",
@@ -2322,6 +2553,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "EquipmentPants32",
             "displayName": "Prehistoric Pantaloons",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:EquipmentPants33", <DisplayNameModel>{
+            "key": "item:EquipmentPants33",
+            "namespace": "item",
+            "internalName": "EquipmentPants33",
+            "displayName": "Brimstone Stronguards",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:EquipmentShoes1", <DisplayNameModel>{
@@ -2609,6 +2847,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "EquipmentShoes41",
             "displayName": "Prehistoric Bracers",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:EquipmentShoes42", <DisplayNameModel>{
+            "key": "item:EquipmentShoes42",
+            "namespace": "item",
+            "internalName": "EquipmentShoes42",
+            "displayName": "Brimstone Battleboots",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:EquipmentPendant1", <DisplayNameModel>{
@@ -3407,6 +3652,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "EquipmentCape23",
             "displayName": "Lovely Balloon",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:EquipmentCape24", <DisplayNameModel>{
+            "key": "item:EquipmentCape24",
+            "namespace": "item",
+            "internalName": "EquipmentCape24",
+            "displayName": "Haven Pickaxe",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:StampA1", <DisplayNameModel>{
@@ -5681,29 +5933,29 @@ export const initDisplayNameRepo = () => {
             "key": "item:W7item0",
             "namespace": "item",
             "internalName": "W7item0",
-            "displayName": "Strung Jewels",
-            "decidedBy": DecidedByEnum.GAME
+            "displayName": "Rockenstone",
+            "decidedBy": DecidedByEnum.HAUL
         }),
         new DisplayNameBase("item:W7item1", <DisplayNameModel>{
             "key": "item:W7item1",
             "namespace": "item",
             "internalName": "W7item1",
-            "displayName": "Strung Jewels",
-            "decidedBy": DecidedByEnum.GAME
+            "displayName": "Sheetmetal",
+            "decidedBy": DecidedByEnum.HAUL
         }),
         new DisplayNameBase("item:W7item2", <DisplayNameModel>{
             "key": "item:W7item2",
             "namespace": "item",
             "internalName": "W7item2",
-            "displayName": "Strung Jewels",
-            "decidedBy": DecidedByEnum.GAME
+            "displayName": "Popcorn",
+            "decidedBy": DecidedByEnum.HAUL
         }),
         new DisplayNameBase("item:W7item3", <DisplayNameModel>{
             "key": "item:W7item3",
             "namespace": "item",
             "internalName": "W7item3",
-            "displayName": "Strung Jewels",
-            "decidedBy": DecidedByEnum.GAME
+            "displayName": "Pillario",
+            "decidedBy": DecidedByEnum.HAUL
         }),
         new DisplayNameBase("item:Ladle", <DisplayNameModel>{
             "key": "item:Ladle",
@@ -9576,6 +9828,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Prehistoric Pickaxe",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentTools17", <DisplayNameModel>{
+            "key": "item:EquipmentTools17",
+            "namespace": "item",
+            "internalName": "EquipmentTools17",
+            "displayName": "Brimstone Pickaxe",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:EquipmentTools10", <DisplayNameModel>{
             "key": "item:EquipmentTools10",
             "namespace": "item",
@@ -9695,6 +9954,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Prehistoric Choppah",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentToolsHatchet14", <DisplayNameModel>{
+            "key": "item:EquipmentToolsHatchet14",
+            "namespace": "item",
+            "internalName": "EquipmentToolsHatchet14",
+            "displayName": "Brimstone Choppah",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:FishingRod1", <DisplayNameModel>{
             "key": "item:FishingRod1",
             "namespace": "item",
@@ -9784,6 +10050,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "FishingRod13",
             "displayName": "Prehistoric Rod",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:FishingRod14", <DisplayNameModel>{
+            "key": "item:FishingRod14",
+            "namespace": "item",
+            "internalName": "FishingRod14",
+            "displayName": "Brimstone Rod",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:CatchingNet1", <DisplayNameModel>{
@@ -9877,6 +10150,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Prehistoric Netting",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:CatchingNet14", <DisplayNameModel>{
+            "key": "item:CatchingNet14",
+            "namespace": "item",
+            "internalName": "CatchingNet14",
+            "displayName": "Brimstone Netting",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:TrapBoxSet1", <DisplayNameModel>{
             "key": "item:TrapBoxSet1",
             "namespace": "item",
@@ -9952,6 +10232,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "TrapBoxSet11",
             "displayName": "Prehistoric Traps",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:TrapBoxSet12", <DisplayNameModel>{
+            "key": "item:TrapBoxSet12",
+            "namespace": "item",
+            "internalName": "TrapBoxSet12",
+            "displayName": "Brimstone Traps",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:WorshipSkull1", <DisplayNameModel>{
@@ -10036,6 +10323,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "WorshipSkull12",
             "displayName": "Prehistoric Skull",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:WorshipSkull13", <DisplayNameModel>{
+            "key": "item:WorshipSkull13",
+            "namespace": "item",
+            "internalName": "WorshipSkull13",
+            "displayName": "Brimstone Skull",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:DNAgun0", <DisplayNameModel>{
@@ -11669,6 +11963,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Anvil Tab 7",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentSmithingTabs8", <DisplayNameModel>{
+            "key": "item:EquipmentSmithingTabs8",
+            "namespace": "item",
+            "internalName": "EquipmentSmithingTabs8",
+            "displayName": "Anvil Tab 8",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:EquipmentStatues1", <DisplayNameModel>{
             "key": "item:EquipmentStatues1",
             "namespace": "item",
@@ -12157,6 +12458,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "ArcBallOmega",
             "displayName": "Omega Arcade Ball",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:Quest121", <DisplayNameModel>{
+            "key": "item:Quest121",
+            "namespace": "item",
+            "internalName": "Quest121",
+            "displayName": "Crystal Skull",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:Tach0", <DisplayNameModel>{
@@ -14427,6 +14735,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Spooky Scary Nametag",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("item:EquipmentNametag45", <DisplayNameModel>{
+            "key": "item:EquipmentNametag45",
+            "namespace": "item",
+            "internalName": "EquipmentNametag45",
+            "displayName": "Evermine Nametag",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("item:EquipmentNametagReplica0", <DisplayNameModel>{
             "key": "item:EquipmentNametagReplica0",
             "namespace": "item",
@@ -14740,6 +15055,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "EquipmentNametagReplica44",
             "displayName": "Spooky Scary Nametag",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:EquipmentNametagReplica45", <DisplayNameModel>{
+            "key": "item:EquipmentNametagReplica45",
+            "namespace": "item",
+            "internalName": "EquipmentNametagReplica45",
+            "displayName": "Evermine Nametag",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:EquipmentHats31", <DisplayNameModel>{
@@ -15251,6 +15573,13 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "EquipmentHats147",
             "displayName": "Warlock Hat",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("item:EquipmentHats152", <DisplayNameModel>{
+            "key": "item:EquipmentHats152",
+            "namespace": "item",
+            "internalName": "EquipmentHats152",
+            "displayName": "Diggy Diggy Hat",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("item:EquipmentHats136", <DisplayNameModel>{
@@ -17241,6 +17570,13 @@ export const initDisplayNameRepo = () => {
             "displayName": "Catherine",
             "decidedBy": DecidedByEnum.GAME
         }),
+        new DisplayNameBase("monster:OM1", <DisplayNameModel>{
+            "key": "monster:OM1",
+            "namespace": "monster",
+            "internalName": "OM1",
+            "displayName": "Ore Muncher",
+            "decidedBy": DecidedByEnum.GAME
+        }),
         new DisplayNameBase("monster:fm_frog", <DisplayNameModel>{
             "key": "monster:fm_frog",
             "namespace": "monster",
@@ -17428,6 +17764,104 @@ export const initDisplayNameRepo = () => {
             "namespace": "monster",
             "internalName": "Prehistrium",
             "displayName": "Prehistrium",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore1", <DisplayNameModel>{
+            "key": "monster:Ore1",
+            "namespace": "monster",
+            "internalName": "Ore1",
+            "displayName": "Sparkie",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore2", <DisplayNameModel>{
+            "key": "monster:Ore2",
+            "namespace": "monster",
+            "internalName": "Ore2",
+            "displayName": "Flintil",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore3", <DisplayNameModel>{
+            "key": "monster:Ore3",
+            "namespace": "monster",
+            "internalName": "Ore3",
+            "displayName": "Lunarite",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore4", <DisplayNameModel>{
+            "key": "monster:Ore4",
+            "namespace": "monster",
+            "internalName": "Ore4",
+            "displayName": "Celestium",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore5", <DisplayNameModel>{
+            "key": "monster:Ore5",
+            "namespace": "monster",
+            "internalName": "Ore5",
+            "displayName": "Faberge",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore6", <DisplayNameModel>{
+            "key": "monster:Ore6",
+            "namespace": "monster",
+            "internalName": "Ore6",
+            "displayName": "Vampirium",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore7", <DisplayNameModel>{
+            "key": "monster:Ore7",
+            "namespace": "monster",
+            "internalName": "Ore7",
+            "displayName": "Glausse",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore8", <DisplayNameModel>{
+            "key": "monster:Ore8",
+            "namespace": "monster",
+            "internalName": "Ore8",
+            "displayName": "Evermere",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore9", <DisplayNameModel>{
+            "key": "monster:Ore9",
+            "namespace": "monster",
+            "internalName": "Ore9",
+            "displayName": "Molt",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore10", <DisplayNameModel>{
+            "key": "monster:Ore10",
+            "namespace": "monster",
+            "internalName": "Ore10",
+            "displayName": "Bauble",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore11", <DisplayNameModel>{
+            "key": "monster:Ore11",
+            "namespace": "monster",
+            "internalName": "Ore11",
+            "displayName": "Gemerald",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore12", <DisplayNameModel>{
+            "key": "monster:Ore12",
+            "namespace": "monster",
+            "internalName": "Ore12",
+            "displayName": "Topazium",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore13", <DisplayNameModel>{
+            "key": "monster:Ore13",
+            "namespace": "monster",
+            "internalName": "Ore13",
+            "displayName": "Quartz",
+            "decidedBy": DecidedByEnum.GAME
+        }),
+        new DisplayNameBase("monster:Ore14", <DisplayNameModel>{
+            "key": "monster:Ore14",
+            "namespace": "monster",
+            "internalName": "Ore14",
+            "displayName": "Behemoure",
             "decidedBy": DecidedByEnum.GAME
         }),
         new DisplayNameBase("monster:Marble", <DisplayNameModel>{
@@ -21922,6 +22356,202 @@ export const initDisplayNameRepo = () => {
             "namespace": "item",
             "internalName": "CardsJ99",
             "displayName": "Crystal Cuttlefish Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K1", <DisplayNameModel>{
+            "key": "card:K1",
+            "namespace": "card",
+            "internalName": "K1",
+            "displayName": "Sparkie Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK1", <DisplayNameModel>{
+            "key": "item:CardsK1",
+            "namespace": "item",
+            "internalName": "CardsK1",
+            "displayName": "Sparkie Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K2", <DisplayNameModel>{
+            "key": "card:K2",
+            "namespace": "card",
+            "internalName": "K2",
+            "displayName": "Flintil Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK2", <DisplayNameModel>{
+            "key": "item:CardsK2",
+            "namespace": "item",
+            "internalName": "CardsK2",
+            "displayName": "Flintil Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K3", <DisplayNameModel>{
+            "key": "card:K3",
+            "namespace": "card",
+            "internalName": "K3",
+            "displayName": "Lunarite Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK3", <DisplayNameModel>{
+            "key": "item:CardsK3",
+            "namespace": "item",
+            "internalName": "CardsK3",
+            "displayName": "Lunarite Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K4", <DisplayNameModel>{
+            "key": "card:K4",
+            "namespace": "card",
+            "internalName": "K4",
+            "displayName": "Celestium Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK4", <DisplayNameModel>{
+            "key": "item:CardsK4",
+            "namespace": "item",
+            "internalName": "CardsK4",
+            "displayName": "Celestium Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K5", <DisplayNameModel>{
+            "key": "card:K5",
+            "namespace": "card",
+            "internalName": "K5",
+            "displayName": "Faberge Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK5", <DisplayNameModel>{
+            "key": "item:CardsK5",
+            "namespace": "item",
+            "internalName": "CardsK5",
+            "displayName": "Faberge Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K6", <DisplayNameModel>{
+            "key": "card:K6",
+            "namespace": "card",
+            "internalName": "K6",
+            "displayName": "Vampirium Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK6", <DisplayNameModel>{
+            "key": "item:CardsK6",
+            "namespace": "item",
+            "internalName": "CardsK6",
+            "displayName": "Vampirium Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K7", <DisplayNameModel>{
+            "key": "card:K7",
+            "namespace": "card",
+            "internalName": "K7",
+            "displayName": "Glausse Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK7", <DisplayNameModel>{
+            "key": "item:CardsK7",
+            "namespace": "item",
+            "internalName": "CardsK7",
+            "displayName": "Glausse Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K8", <DisplayNameModel>{
+            "key": "card:K8",
+            "namespace": "card",
+            "internalName": "K8",
+            "displayName": "Evermere Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK8", <DisplayNameModel>{
+            "key": "item:CardsK8",
+            "namespace": "item",
+            "internalName": "CardsK8",
+            "displayName": "Evermere Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K9", <DisplayNameModel>{
+            "key": "card:K9",
+            "namespace": "card",
+            "internalName": "K9",
+            "displayName": "Molt Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK9", <DisplayNameModel>{
+            "key": "item:CardsK9",
+            "namespace": "item",
+            "internalName": "CardsK9",
+            "displayName": "Molt Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K10", <DisplayNameModel>{
+            "key": "card:K10",
+            "namespace": "card",
+            "internalName": "K10",
+            "displayName": "Bauble Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK10", <DisplayNameModel>{
+            "key": "item:CardsK10",
+            "namespace": "item",
+            "internalName": "CardsK10",
+            "displayName": "Bauble Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K11", <DisplayNameModel>{
+            "key": "card:K11",
+            "namespace": "card",
+            "internalName": "K11",
+            "displayName": "Gemerald Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK11", <DisplayNameModel>{
+            "key": "item:CardsK11",
+            "namespace": "item",
+            "internalName": "CardsK11",
+            "displayName": "Gemerald Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K12", <DisplayNameModel>{
+            "key": "card:K12",
+            "namespace": "card",
+            "internalName": "K12",
+            "displayName": "Topazium Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK12", <DisplayNameModel>{
+            "key": "item:CardsK12",
+            "namespace": "item",
+            "internalName": "CardsK12",
+            "displayName": "Topazium Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K13", <DisplayNameModel>{
+            "key": "card:K13",
+            "namespace": "card",
+            "internalName": "K13",
+            "displayName": "Quartz Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK13", <DisplayNameModel>{
+            "key": "item:CardsK13",
+            "namespace": "item",
+            "internalName": "CardsK13",
+            "displayName": "Quartz Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("card:K14", <DisplayNameModel>{
+            "key": "card:K14",
+            "namespace": "card",
+            "internalName": "K14",
+            "displayName": "Behemoure Ore Card",
+            "decidedBy": DecidedByEnum.CARD
+        }),
+        new DisplayNameBase("item:CardsK14", <DisplayNameModel>{
+            "key": "item:CardsK14",
+            "namespace": "item",
+            "internalName": "CardsK14",
+            "displayName": "Behemoure Ore Card",
             "decidedBy": DecidedByEnum.CARD
         }),
         new DisplayNameBase("card:X0", <DisplayNameModel>{

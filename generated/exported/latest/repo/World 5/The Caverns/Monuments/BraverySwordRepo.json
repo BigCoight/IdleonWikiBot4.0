@@ -1,0 +1,24 @@
+{
+  "sword": {
+    "most": {
+      "fact": "bravery_sword_rules",
+      "rule": "Bravery_MaxDMG",
+      "arguments": [0, 0],
+      "bound": {}
+    },
+    "least": {
+      "fact": "bravery_sword_rules",
+      "rule": "Bravery_MinDMG",
+      "arguments": [0, 0],
+      "bound": {}
+    },
+    "study": {
+      "fact": "bravery_study",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [3, 0],
+      "input": "L"
+    },
+    "story": {"index": 24, "name": "The Story Changes Over Time...", "bonus": 1},
+    "reroll": {"index": 40, "name": "Reroll Keeper", "bonus": 10}
+  }
+}

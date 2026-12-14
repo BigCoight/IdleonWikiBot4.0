@@ -22,10 +22,10 @@ export const initMapNameRepo = () => {
             "internalName": "GrasslandsB",
             "name": new GameText("Froggy_Fields")
         }),
-        new MapNameBase("JungleZ", <MapNameModel>{
+        new MapNameBase("Miningz1", <MapNameModel>{
             "id": 3,
-            "internalName": "JungleZ",
-            "name": new GameText("JungleZ")
+            "internalName": "Miningz1",
+            "name": new GameText("Firespark_Gulch")
         }),
         new MapNameBase("PlayerSelect", <MapNameModel>{
             "id": 4,
@@ -45,7 +45,7 @@ export const initMapNameRepo = () => {
         new MapNameBase("SewerA", <MapNameModel>{
             "id": 8,
             "internalName": "SewerA",
-            "name": new GameText("Poopy_Sewers")
+            "name": new GameText("Ploppy_Sewers")
         }),
         new MapNameBase("SewerC", <MapNameModel>{
             "id": 9,
@@ -127,10 +127,10 @@ export const initMapNameRepo = () => {
             "internalName": "JungleC",
             "name": new GameText("Vegetable_Patch")
         }),
-        new MapNameBase("JungleX", <MapNameModel>{
+        new MapNameBase("Miningz2", <MapNameModel>{
             "id": 25,
-            "internalName": "JungleX",
-            "name": new GameText("JungleX")
+            "internalName": "Miningz2",
+            "name": new GameText("Astronomer_Passageway")
         }),
         new MapNameBase("ForestA", <MapNameModel>{
             "id": 26,
@@ -167,20 +167,20 @@ export const initMapNameRepo = () => {
             "internalName": "MininggF",
             "name": new GameText("Motherlode_Pit")
         }),
-        new MapNameBase("NOTHINGLOL", <MapNameModel>{
+        new MapNameBase("Miningz3", <MapNameModel>{
             "id": 33,
-            "internalName": "NOTHINGLOL",
-            "name": new GameText("How_Did_u_get_here")
+            "internalName": "Miningz3",
+            "name": new GameText("Dwarven_Upper_Village")
         }),
-        new MapNameBase("Miningg1", <MapNameModel>{
+        new MapNameBase("Miningz4", <MapNameModel>{
             "id": 34,
-            "internalName": "Miningg1",
-            "name": new GameText("Miningg1")
+            "internalName": "Miningz4",
+            "name": new GameText("Dwarven_Lower_Village")
         }),
-        new MapNameBase("Miningg2", <MapNameModel>{
+        new MapNameBase("Miningz5", <MapNameModel>{
             "id": 35,
-            "internalName": "Miningg2",
-            "name": new GameText("Miningg2")
+            "internalName": "Miningz5",
+            "name": new GameText("Crimsondrop_Cave")
         }),
         new MapNameBase("ColosseumA", <MapNameModel>{
             "id": 36,
@@ -221,6 +221,16 @@ export const initMapNameRepo = () => {
             "id": 43,
             "internalName": "GrasslandsH",
             "name": new GameText("The_Royal_Castle")
+        }),
+        new MapNameBase("Miningz6", <MapNameModel>{
+            "id": 44,
+            "internalName": "Miningz6",
+            "name": new GameText("Glistening_Gallows")
+        }),
+        new MapNameBase("Miningz7", <MapNameModel>{
+            "id": 45,
+            "internalName": "Miningz7",
+            "name": new GameText("Blunder_Mountain_Core")
         }),
         new MapNameBase("zDesertaTown", <MapNameModel>{
             "id": 50,

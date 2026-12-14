@@ -58,6 +58,10 @@ export const initCardSetBonusRepo = () => {
         new BonusMapBase(12, <BonusMapModel>{
             "id": 12,
             "bonus": new GameText("{%_Class_Exp_(Multi)")
+        }),
+        new BonusMapBase(13, <BonusMapModel>{
+            "id": 13,
+            "bonus": new GameText("{%_Skill_Exp_(Multi)")
         })    
 ]
 }

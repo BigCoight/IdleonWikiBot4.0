@@ -272,7 +272,7 @@ return save.PixelHelperActor[9].ActorEvents_498._GenINFO[54]
 ### DungShop_WepMaxLV
 
 ```python
-23
+29
 ```
 
 ### Enhance_DRcost

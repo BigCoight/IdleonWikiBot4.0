@@ -102,6 +102,7 @@ if e == 0:
             * (1 + Companions(32 = Whale))
             * (1 + 0.2 * Breeding("PetArenaCrucBonus", "0", 15 = 1.20X CLASS EXP, 0))
             * (1 + MenagerieStuff("BoostQTY", 23, 0) / 100)
+            * Stuff2("CelestialSkullBonus", 0, 0)
             * (1 + 0.4 * Companions(168 = Crystal Glunko))
             * (1 + Companions(34 = Bunny))
             * (1 + Companions(145 = Eggroll))
@@ -262,7 +263,7 @@ else:
         return 1
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `ArcaneType`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `CompLV2`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `ExpMulti`, `FarmingStuffs`, `FlurboShop`, `GamingStatType`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `MealBonus`, `MenagerieStuff`, `Minehead`, `ResearchStuff`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `SaltLick`, `Shrine`, `SkillStats`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalFoodBonuses`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `cauldronp2wbonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`  
+**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `ArcaneType`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `CompLV2`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `ExpMulti`, `FarmingStuffs`, `FlurboShop`, `GamingStatType`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `MealBonus`, `MenagerieStuff`, `Minehead`, `ResearchStuff`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `SaltLick`, `Shrine`, `SkillStats`, `Spelunk`, `StampBonus`, `Stuff2`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalFoodBonuses`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `cauldronp2wbonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`  
 **Reads:** `BundlesReceived`, `DNSM`, `Divinity`, `GetPlayersUsernames`, `Lv0`, `OptionsListAccount`, `PixelHelperActor`, `PlayerDATABASE`, `Spelunk`, `Tasks`, `UserInfo`, `WeeklyBoss`  
 
 **Follows on to:** [AllSkillxpz](SkillStats.md#allskillxpz), [CatchingEXPmulti](SkillStats.md#catchingexpmulti), [ChoppinEXPmulti](SkillStats.md#choppinexpmulti), [FishingEXPmulti](SkillStats.md#fishingexpmulti), [LUK](TotalStats.md#luk), [MiningEXPmulti](SkillStats.md#miningexpmulti), [SmithingEXPmulti](SkillStats.md#smithingexpmulti)

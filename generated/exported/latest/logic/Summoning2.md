@@ -200,6 +200,7 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 2
     * (1 + Summoning2("BonusAmountcook", 5, 99) / 100)
     * (1 + 2 * Companions(87 = Rift Spooker))
     * (1 + Holes2("Fountain_BonTOT", 2, 17) / 100)
+    * (1 + OreMunch("UpgBonus", 2, 3) / 100)
     * (
         1
         + (
@@ -210,7 +211,7 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[146] == 2
     )
 ```
 
-**Uses:** `ArcadeBonus`, `Companions`, `GamingStatType`, `Holes2`, `MenagerieStuff`, `ResearchStuff`, `SaltLick`, `Summoning2`  
+**Uses:** `ArcadeBonus`, `Companions`, `GamingStatType`, `Holes2`, `MenagerieStuff`, `OreMunch`, `ResearchStuff`, `SaltLick`, `Summoning2`  
 **Reads:** `DNSM`  
 
 ### ExpReqCook
@@ -358,6 +359,7 @@ return if t == -1 then 0 else cache.DNSM.OwlBonus[floor(t)]
 ```python
 (1 + 9 * Summoning("OwlMegafeather", 0, 0))
     * (1 + Holes2("Fountain_BonTOT", 0, 18) / 100)
+    * (1 + OreMunch("UpgBonus", 4, 2) / 100)
     * (1 + 4 * Breeding("PetArenaCrucBonus", "0", 1 = 5X ORION FEATHER GAINS, 0))
     * (1 + Summoning("VaultUpgBonus", 21, 0) / 100)
     * (1 + Summoning2("MeritocBonusz", 12, 0) / 100)
@@ -381,7 +383,7 @@ return if t == -1 then 0 else cache.DNSM.OwlBonus[floor(t)]
     )
 ```
 
-**Uses:** `Breeding`, `Holes`, `Holes2`, `Summoning`, `Summoning2`  
+**Uses:** `Breeding`, `Holes`, `Holes2`, `OreMunch`, `Summoning`, `Summoning2`  
 **Reads:** `OptionsListAccount`  
 
 ### OwlFeatherShinyGen
@@ -500,6 +502,7 @@ StampBonus_value2 = 1 + (
 ) / 100
 cache.DNSM.SumAllEss = (1 + Summoning("WinBonus", 5, 0) / 100)
     * (1 + Holes("LampBonuses", 2, 2) / 100)
+    * (1 + OreMunch("UpgBonus", 3, 3) / 100)
     * (1 + Holes("GambitBonuses", 5, 0) / 100)
     * (1 + MenagerieStuff("BoostQTY", 14, 0) / 100)
     * pow(1.4, save.GemItemsPurchased[137])
@@ -661,7 +664,7 @@ else:
     return 0
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `GamingStatType`, `Holes`, `Holes2`, `MealBonus`, `MenagerieStuff`, `Ninja`, `RiftStuff`, `Sailing`, `Spelunk`, `StampBonus`, `Summoning`  
+**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `GamingStatType`, `Holes`, `Holes2`, `MealBonus`, `MenagerieStuff`, `Ninja`, `OreMunch`, `RiftStuff`, `Sailing`, `Spelunk`, `StampBonus`, `Summoning`  
 **Reads:** `DNSM`, `GemItemsPurchased`, `Lv0`, `OptionsListAccount`  
 
 ### SummRockUnlocked

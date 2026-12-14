@@ -173,6 +173,160 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 0,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("Ore1", <ItemDetailModel>{
+            "internalName": "Ore1",
+            "displayName": new GameText("Sparkie_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore2", <ItemDetailModel>{
+            "internalName": "Ore2",
+            "displayName": new GameText("Flintil_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore3", <ItemDetailModel>{
+            "internalName": "Ore3",
+            "displayName": new GameText("Lunarite_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore4", <ItemDetailModel>{
+            "internalName": "Ore4",
+            "displayName": new GameText("Celestium_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore5", <ItemDetailModel>{
+            "internalName": "Ore5",
+            "displayName": new GameText("Faberge_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore6", <ItemDetailModel>{
+            "internalName": "Ore6",
+            "displayName": new GameText("Vampirium_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore7", <ItemDetailModel>{
+            "internalName": "Ore7",
+            "displayName": new GameText("Glausse_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore8", <ItemDetailModel>{
+            "internalName": "Ore8",
+            "displayName": new GameText("Evermere_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore9", <ItemDetailModel>{
+            "internalName": "Ore9",
+            "displayName": new GameText("Molt_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore10", <ItemDetailModel>{
+            "internalName": "Ore10",
+            "displayName": new GameText("Bauble_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore11", <ItemDetailModel>{
+            "internalName": "Ore11",
+            "displayName": new GameText("Gemerald_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore12", <ItemDetailModel>{
+            "internalName": "Ore12",
+            "displayName": new GameText("Topazium_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore13", <ItemDetailModel>{
+            "internalName": "Ore13",
+            "displayName": new GameText("Quartz_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore14", <ItemDetailModel>{
+            "internalName": "Ore14",
+            "displayName": new GameText("Behemoure_Ore"),
+            "sellPrice": 3,
+            "typeGen": TypeGenEnum.bOre,
+            "ID": 0,
+            "Type": "Ore",
+            "kind": "Consumable",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("Motherlode", <ItemDetailModel>{
             "internalName": "Motherlode",
             "displayName": new GameText("Motherlode_Ore"),
@@ -327,6 +481,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 0,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("MarbleBar", <ItemDetailModel>{
+            "internalName": "MarbleBar",
+            "displayName": new GameText("Marble_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 10,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("PrehistriumBar", <ItemDetailModel>{
             "internalName": "PrehistriumBar",
             "displayName": new GameText("Prehistrium_Bar"),
@@ -338,12 +503,155 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 0,
             "craftCategory": undefined
         }),
-        new ItemDetailBase("MarbleBar", <ItemDetailModel>{
-            "internalName": "MarbleBar",
-            "displayName": new GameText("Marble_Bar"),
+        new ItemDetailBase("Ore1Bar", <ItemDetailModel>{
+            "internalName": "Ore1Bar",
+            "displayName": new GameText("Sparkie_Bar"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.bBar,
-            "ID": 10,
+            "ID": 12,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore2Bar", <ItemDetailModel>{
+            "internalName": "Ore2Bar",
+            "displayName": new GameText("Flintil_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 13,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore3Bar", <ItemDetailModel>{
+            "internalName": "Ore3Bar",
+            "displayName": new GameText("Lunarite_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 14,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore4Bar", <ItemDetailModel>{
+            "internalName": "Ore4Bar",
+            "displayName": new GameText("Celestium_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 15,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore5Bar", <ItemDetailModel>{
+            "internalName": "Ore5Bar",
+            "displayName": new GameText("Faberge_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 16,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore6Bar", <ItemDetailModel>{
+            "internalName": "Ore6Bar",
+            "displayName": new GameText("Vampirium_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 17,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore7Bar", <ItemDetailModel>{
+            "internalName": "Ore7Bar",
+            "displayName": new GameText("Glausse_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 18,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore8Bar", <ItemDetailModel>{
+            "internalName": "Ore8Bar",
+            "displayName": new GameText("Evermere_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 19,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore9Bar", <ItemDetailModel>{
+            "internalName": "Ore9Bar",
+            "displayName": new GameText("Molt_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 20,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore10Bar", <ItemDetailModel>{
+            "internalName": "Ore10Bar",
+            "displayName": new GameText("Bauble_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 21,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore11Bar", <ItemDetailModel>{
+            "internalName": "Ore11Bar",
+            "displayName": new GameText("Gemerald_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 22,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore12Bar", <ItemDetailModel>{
+            "internalName": "Ore12Bar",
+            "displayName": new GameText("Topazium_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 23,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore13Bar", <ItemDetailModel>{
+            "internalName": "Ore13Bar",
+            "displayName": new GameText("Quartz_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 24,
+            "Type": "Bar",
+            "kind": "Item",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("Ore14Bar", <ItemDetailModel>{
+            "internalName": "Ore14Bar",
+            "displayName": new GameText("Behemoure_Bar"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.bBar,
+            "ID": 25,
             "Type": "Bar",
             "kind": "Item",
             "levelReqToCraft": 0,
@@ -2329,6 +2637,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 10,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentPunching13", <ItemDetailModel>{
+            "internalName": "EquipmentPunching13",
+            "displayName": new GameText("Brimstone|Bruisers|"),
+            "sellPrice": 7800,
+            "typeGen": TypeGenEnum.aWeapon,
+            "ID": 13,
+            "Type": "Fisticuff",
+            "kind": "Equip",
+            "levelReqToCraft": 10,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("TestObj1", <ItemDetailModel>{
             "internalName": "TestObj1",
             "displayName": new GameText("Wooden_Spear"),
@@ -2467,6 +2786,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 26000,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 16,
+            "Type": "Spear",
+            "kind": "Equip",
+            "levelReqToCraft": 50,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentSword11", <ItemDetailModel>{
+            "internalName": "EquipmentSword11",
+            "displayName": new GameText("Brimstone|Warraxe"),
+            "sellPrice": 26000,
+            "typeGen": TypeGenEnum.aWeapon,
+            "ID": 17,
             "Type": "Spear",
             "kind": "Equip",
             "levelReqToCraft": 50,
@@ -2703,6 +3033,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 22,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentBows16", <ItemDetailModel>{
+            "internalName": "EquipmentBows16",
+            "displayName": new GameText("Brimstone|Launcher"),
+            "sellPrice": 15000,
+            "typeGen": TypeGenEnum.aWeapon,
+            "ID": 15,
+            "Type": "Bow",
+            "kind": "Equip",
+            "levelReqToCraft": 22,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentWands1", <ItemDetailModel>{
             "internalName": "EquipmentWands1",
             "displayName": new GameText("Gnarled_Wand"),
@@ -2841,6 +3182,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 13,
+            "Type": "Wand",
+            "kind": "Equip",
+            "levelReqToCraft": 22,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentWands15", <ItemDetailModel>{
+            "internalName": "EquipmentWands15",
+            "displayName": new GameText("Brimstone|Aegistaff"),
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aWeapon,
+            "ID": 14,
             "Type": "Wand",
             "kind": "Equip",
             "levelReqToCraft": 22,
@@ -3308,6 +3660,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 55,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentShirts42", <ItemDetailModel>{
+            "internalName": "EquipmentShirts42",
+            "displayName": new GameText("Brimstone|Armament"),
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aShirt,
+            "ID": 3,
+            "Type": "Shirt",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentPants1", <ItemDetailModel>{
             "internalName": "EquipmentPants1",
             "displayName": new GameText("Torn_Jeans"),
@@ -3641,6 +4004,17 @@ export const initItemDetailRepo = () => {
         new ItemDetailBase("EquipmentPants32", <ItemDetailModel>{
             "internalName": "EquipmentPants32",
             "displayName": new GameText("Prehistoric|Pantaloons"),
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aPants,
+            "ID": 3,
+            "Type": "Pants",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentPants33", <ItemDetailModel>{
+            "internalName": "EquipmentPants33",
+            "displayName": new GameText("Brimstone|Stronguards"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aPants,
             "ID": 3,
@@ -4092,6 +4466,17 @@ export const initItemDetailRepo = () => {
         new ItemDetailBase("EquipmentShoes41", <ItemDetailModel>{
             "internalName": "EquipmentShoes41",
             "displayName": new GameText("Prehistoric|Bracers"),
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aShoes,
+            "ID": 3,
+            "Type": "Shoes",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentShoes42", <ItemDetailModel>{
+            "internalName": "EquipmentShoes42",
+            "displayName": new GameText("Brimstone|Battleboots"),
             "sellPrice": 200,
             "typeGen": TypeGenEnum.aShoes,
             "ID": 3,
@@ -5349,6 +5734,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aCape,
             "ID": 24,
+            "Type": "Cape",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentCape24", <ItemDetailModel>{
+            "internalName": "EquipmentCape24",
+            "displayName": new GameText("Haven_Pickaxe"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aCape,
+            "ID": 25,
             "Type": "Cape",
             "kind": "Equip",
             "levelReqToCraft": 55,
@@ -15045,6 +15441,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 55,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentTools17", <ItemDetailModel>{
+            "internalName": "EquipmentTools17",
+            "displayName": new GameText("Brimstone|Pickaxe"),
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aPick,
+            "ID": 10,
+            "Type": "Pickaxe",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentTools10", <ItemDetailModel>{
             "internalName": "EquipmentTools10",
             "displayName": new GameText("Poopy_Pickaxe"),
@@ -15232,6 +15639,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 15,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentToolsHatchet14", <ItemDetailModel>{
+            "internalName": "EquipmentToolsHatchet14",
+            "displayName": new GameText("Brimstone|Choppah"),
+            "sellPrice": 200,
+            "typeGen": TypeGenEnum.aHatchet,
+            "ID": 11,
+            "Type": "Hatchet",
+            "kind": "Equip",
+            "levelReqToCraft": 15,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("FishingRod1", <ItemDetailModel>{
             "internalName": "FishingRod1",
             "displayName": new GameText("Wood_Fishing_Rod"),
@@ -15370,6 +15788,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 10000,
             "typeGen": TypeGenEnum.aFishingRod,
             "ID": 8,
+            "Type": "Fishing Rod",
+            "kind": "Equip",
+            "levelReqToCraft": 15,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("FishingRod14", <ItemDetailModel>{
+            "internalName": "FishingRod14",
+            "displayName": new GameText("Brimstone|Rod"),
+            "sellPrice": 10000,
+            "typeGen": TypeGenEnum.aFishingRod,
+            "ID": 9,
             "Type": "Fishing Rod",
             "kind": "Equip",
             "levelReqToCraft": 15,
@@ -15518,6 +15947,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 1,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("CatchingNet14", <ItemDetailModel>{
+            "internalName": "CatchingNet14",
+            "displayName": new GameText("Brimstone|Netting"),
+            "sellPrice": 17000,
+            "typeGen": TypeGenEnum.aBugNet,
+            "ID": 9,
+            "Type": "Bug Catching Net",
+            "kind": "Equip",
+            "levelReqToCraft": 1,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("TrapBoxSet1", <ItemDetailModel>{
             "internalName": "TrapBoxSet1",
             "displayName": new GameText("Cardboard_Traps"),
@@ -15631,6 +16071,17 @@ export const initItemDetailRepo = () => {
         new ItemDetailBase("TrapBoxSet11", <ItemDetailModel>{
             "internalName": "TrapBoxSet11",
             "displayName": new GameText("Prehistoric|Traps"),
+            "sellPrice": 6,
+            "typeGen": TypeGenEnum.aTrap,
+            "ID": 7,
+            "Type": "Trap Box Set",
+            "kind": "Equip",
+            "levelReqToCraft": 1,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("TrapBoxSet12", <ItemDetailModel>{
+            "internalName": "TrapBoxSet12",
+            "displayName": new GameText("Brimstone|Traps"),
             "sellPrice": 6,
             "typeGen": TypeGenEnum.aTrap,
             "ID": 7,
@@ -15763,6 +16214,17 @@ export const initItemDetailRepo = () => {
         new ItemDetailBase("WorshipSkull12", <ItemDetailModel>{
             "internalName": "WorshipSkull12",
             "displayName": new GameText("Prehistoric|Skull"),
+            "sellPrice": 100,
+            "typeGen": TypeGenEnum.aSkull,
+            "ID": 0,
+            "Type": "Worship Skull",
+            "kind": "Equip",
+            "levelReqToCraft": 6000,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("WorshipSkull13", <ItemDetailModel>{
+            "internalName": "WorshipSkull13",
+            "displayName": new GameText("Brimstone|Skull"),
             "sellPrice": 100,
             "typeGen": TypeGenEnum.aSkull,
             "ID": 0,
@@ -18334,6 +18796,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 15,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentSmithingTabs8", <ItemDetailModel>{
+            "internalName": "EquipmentSmithingTabs8",
+            "displayName": new GameText("Anvil_Tab_8"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dQuest,
+            "ID": 7,
+            "Type": "Anvil Expansion",
+            "kind": "Quest",
+            "levelReqToCraft": 15,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentStatues1", <ItemDetailModel>{
             "internalName": "EquipmentStatues1",
             "displayName": new GameText("Power_Statue"),
@@ -19104,6 +19577,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 0,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("Quest121", <ItemDetailModel>{
+            "internalName": "Quest121",
+            "displayName": new GameText("Crystal_Skull"),
+            "sellPrice": 50,
+            "typeGen": TypeGenEnum.dQuest,
+            "ID": 0,
+            "Type": "Dungeon Evaporate",
+            "kind": "Quest",
+            "levelReqToCraft": 0,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("Tach0", <ItemDetailModel>{
             "internalName": "Tach0",
             "displayName": new GameText("Singulon"),
@@ -19725,7 +20209,7 @@ export const initItemDetailRepo = () => {
             "displayName": new GameText("Eclectic_Ordeal_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
-            "ID": 5,
+            "ID": 6,
             "Type": "Fisticuff",
             "kind": "Equip",
             "levelReqToCraft": 2,
@@ -19736,7 +20220,7 @@ export const initItemDetailRepo = () => {
             "displayName": new GameText("Eclectic_Ordeal_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
-            "ID": 5,
+            "ID": 6,
             "Type": "Fisticuff",
             "kind": "Equip",
             "levelReqToCraft": 2,
@@ -19747,7 +20231,7 @@ export const initItemDetailRepo = () => {
             "displayName": new GameText("Eclectic_Ordeal_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
-            "ID": 5,
+            "ID": 6,
             "Type": "Fisticuff",
             "kind": "Equip",
             "levelReqToCraft": 2,
@@ -19758,7 +20242,7 @@ export const initItemDetailRepo = () => {
             "displayName": new GameText("Eclectic_Ordeal_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
-            "ID": 5,
+            "ID": 6,
             "Type": "Fisticuff",
             "kind": "Equip",
             "levelReqToCraft": 2,
@@ -19769,7 +20253,7 @@ export const initItemDetailRepo = () => {
             "displayName": new GameText("Eclectic_Ordeal_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
-            "ID": 5,
+            "ID": 6,
             "Type": "Fisticuff",
             "kind": "Equip",
             "levelReqToCraft": 2,
@@ -22668,6 +23152,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 55,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentNametag45", <ItemDetailModel>{
+            "internalName": "EquipmentNametag45",
+            "displayName": new GameText("Evermine|Nametag"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 45,
+            "Type": "Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentNametagReplica0", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica0",
             "displayName": new GameText("Replica_Nametag"),
@@ -23158,6 +23653,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 44,
+            "Type": "Replica Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentNametagReplica45", <ItemDetailModel>{
+            "internalName": "EquipmentNametagReplica45",
+            "displayName": new GameText("Evermine|Nametag"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 45,
             "Type": "Replica Nametag",
             "kind": "Equip",
             "levelReqToCraft": 55,
@@ -23961,6 +24467,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 154,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats152", <ItemDetailModel>{
+            "internalName": "EquipmentHats152",
+            "displayName": new GameText("Diggy_Diggy|Hat"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 159,
             "Type": "Premium Helmet",
             "kind": "Equip",
             "levelReqToCraft": 5,
@@ -26410,6 +26927,160 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsJ99", <ItemDetailModel>{
             "internalName": "CardsJ99",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK1", <ItemDetailModel>{
+            "internalName": "CardsK1",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK2", <ItemDetailModel>{
+            "internalName": "CardsK2",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK3", <ItemDetailModel>{
+            "internalName": "CardsK3",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK4", <ItemDetailModel>{
+            "internalName": "CardsK4",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK5", <ItemDetailModel>{
+            "internalName": "CardsK5",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK6", <ItemDetailModel>{
+            "internalName": "CardsK6",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK7", <ItemDetailModel>{
+            "internalName": "CardsK7",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK8", <ItemDetailModel>{
+            "internalName": "CardsK8",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK9", <ItemDetailModel>{
+            "internalName": "CardsK9",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK10", <ItemDetailModel>{
+            "internalName": "CardsK10",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK11", <ItemDetailModel>{
+            "internalName": "CardsK11",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK12", <ItemDetailModel>{
+            "internalName": "CardsK12",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK13", <ItemDetailModel>{
+            "internalName": "CardsK13",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsK14", <ItemDetailModel>{
+            "internalName": "CardsK14",
             "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,

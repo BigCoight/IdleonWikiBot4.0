@@ -8,6 +8,7 @@ export interface TalentDetailModel {
     name: string,
     description?: GameText,
     bonus?: GameText,
+    real?: boolean,
     first?: ScalingModel,
     second?: ScalingModel,
     secondCurve?: LevelCurveModel

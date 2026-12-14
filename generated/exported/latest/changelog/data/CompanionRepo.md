@@ -1,25 +1,19 @@
 # Companion — Account/Pets
 
-1.24 → 1.25. *1 added, 1 removed.*
+1.25 → 1.26. *1 added.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-| **new** | **Catherine  (cathie)** | | |
-| | Desc | -- | {10% Cape Vine Bonus Multi |
-| | Bonus | -- | 10 |
-| | Sprite offset y | -- | -29 |
-| | Sprite offset x | -- | -6 |
+| **new** | **Ore Muncher  (OM1)** | | |
+| | Desc | -- | 2x all Ore Muncher EXP Gain |
+| | Bonus | -- | 100 |
+| | Sprite offset y | -- | -40 |
+| | Sprite offset x | -- | -25 |
 | | Recycle crystals | -- | 1 |
-| | Tournament power | -- | 180 |
-| | Upgrade cost | -- | 3800 |
-| | Tournament power plus | -- | 260 |
-| | Desc2 | -- | {20% Cape Vine Bonus Multi |
-| | Bonus2 | -- | 20 |
+| | Tournament power | -- | 210 |
+| | Upgrade cost | -- | 3900 |
+| | Tournament power plus | -- | 300 |
+| | Desc2 | -- | 3.5x all Ore Muncher EXP Gain |
+| | Bonus2 | -- | 250 |
 | | Pool | -- | 3 |
-| | *2 more, not shown* | | |
-| **gone** | **Thermister  (thermostat)** | | |
-| | Desc | Not officially in the game and may never be | -- |
-| | Bonus | 1 | -- |
-| | Recycle crystals | 1 | -- |
-| | Tournament power | 100 | -- |
 | | *2 more, not shown* | | |

@@ -1,6 +1,6 @@
 # RunCodeOfType
 
-20 rules, rewritten from the game bundle.
+23 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -9,9 +9,11 @@
 - [AllowUI](#allowui)
 - [Bravery_EnemyName](#bravery_enemyname)
 - [CanWeSpawnMobs](#canwespawnmobs)
+- [CelestSkullBon](#celestskullbon)
 - [COMP_foodCost](#comp_foodcost)
 - [COMP_foodtypeOdds](#comp_foodtypeodds)
 - [Costs2TypeAnvilPA](#costs2typeanvilpa)
+- [DamageDisplayFRFR](#damagedisplayfrfr)
 - [Event_BigPetName](#event_bigpetname)
 - [Event_BoxDrop](#event_boxdrop)
 - [Event_BoxDropNAME](#event_boxdropname)
@@ -21,6 +23,7 @@
 - [Event_NPCtype](#event_npctype)
 - [Event_SpectacularPetCost](#event_spectacularpetcost)
 - [Event_SpectacularPetType](#event_spectacularpettype)
+- [ExpMultiFRFR](#expmultifrfr)
 - [FILLER](#filler)
 - [Justice_EnemyName](#justice_enemyname)
 - [KillTempMonsters](#killtempmonsters)
@@ -92,6 +95,26 @@ if "SewerD" not in getCurrentSceneName()
 **Reads:** `CurrentMap`, `CustomLists`, `MonsterDefinitionsGET`, `NONdummies`, `PixelHelperActor`  
 
 **Engine residue:** `engine-behavior`
+
+### CelestSkullBon
+
+```python
+if save.OptionsListAccount[670] < 20
+    then StringTools.replace(
+        str(NotateNumber(Stuff2("CelestialSkullBonus", 0, 0), "MultiplierInfo")), "#", "x"
+    ) + "_Class_EXP"
+    else if save.OptionsListAccount[670] < 40
+    then StringTools.replace(str(NotateNumber(Stuff2("CelestialSkullBonus", 0, 0), "MultiplierInfo")), "#", "x")
+      + "_Class_EXP,temp" + StringTools.replace(str(NotateNumber(Stuff2("CelestialSkullBonus", 1, 0), "MultiplierInfo")), "#", "x")
+      + "_Drop_Rate"
+    else StringTools.replace(str(NotateNumber(Stuff2("CelestialSkullBonus", 0, 0), "MultiplierInfo")), "#", "x")
+      + "_Class_EXP,temp" + StringTools.replace(str(NotateNumber(Stuff2("CelestialSkullBonus", 1, 0), "MultiplierInfo")), "#", "x")
+      + "_Drop_Rate,temp" + StringTools.replace(str(NotateNumber(Stuff2("CelestialSkullBonus", 2, 0), "MultiplierInfo")), "#", "x")
+      + "_Research_EXP"
+```
+
+**Uses:** `NotateNumber`, `Stuff2`  
+**Reads:** `OptionsListAccount`  
 
 ### COMP_foodCost
 
@@ -212,6 +235,62 @@ else:
 
 **Reads:** `AnvilPAstats`  
 
+### DamageDisplayFRFR
+
+```python
+if DamageDealed("Max") < 9999999 then ceil(DamageDealed("Min"))
+  + ("~" + ceil(DamageDealed("Max"))) else if DamageDealed("Max") < 999999999 then ceil(DamageDealed("Min")
+  / 1000) / 1000 + "[~" + ceil(DamageDealed("Max")
+  / 1000) / 1000 + "[" else if DamageDealed("Max") < 99999999999 then ceil(DamageDealed("Min")
+  / 100000) / 10 + "[~" + ceil(DamageDealed("Max")
+  / 100000) / 10 + "[" else if DamageDealed("Max") < 9999999999999 then ceil(DamageDealed("Min")
+  / 1000000) + "[~" + ceil(DamageDealed("Max")
+  / 1000000) + "[" else if DamageDealed("Max") < 999999999999999 then ceil(DamageDealed("Min")
+  / 1000000000) / 1000 + "!~" + ceil(DamageDealed("Max")
+  / 1000000000) / 1000 + "!" else if DamageDealed("Max") < 100000000000000000 then ceil(DamageDealed("Min")
+  / 100000000000) / 10 + "!~" + ceil(DamageDealed("Max")
+  / 100000000000) / 10 + "!" else if DamageDealed("Max") < 10000000000000000000 then ceil(DamageDealed("Min")
+  / 1000000000000) + "!~" + ceil(DamageDealed("Max")
+  / 1000000000000) + "!" else if DamageDealed("Max") < 1000000000000000000000 then "|"
+  + ceil(DamageDealed("Min") / 1000000000000000)
+  / 1000 + "~" + ceil(DamageDealed("Max")
+  / 1000000000000000) / 1000 else if DamageDealed("Max") < 100000000000000000000000 then "|"
+  + ceil(DamageDealed("Min") / 100000000000000000)
+  / 10 + "~" + ceil(DamageDealed("Max")
+  / 100000000000000000) / 10 else if DamageDealed("Max") < 10000000000000000000000000 then "|"
+  + ceil(DamageDealed("Min") / 1000000000000000000)
+  + "~" + ceil(DamageDealed("Max")
+  / 1000000000000000000) else if DamageDealed("Max") < 1000000000000000000000000000 then "|"
+  + ceil(DamageDealed("Min") / 1000000000000000000
+  / 1000) / 1000 + "棘~" + ceil(DamageDealed("Max")
+  / 1000000000000000000 / 1000) / 1000
+  + "棘" else if DamageDealed("Max") < 10000000000000000000000000000 then "|"
+  + ceil(DamageDealed("Min") / 1000000000000000000
+  / 100000) / 10 + "棘~" + ceil(DamageDealed("Max")
+  / 1000000000000000000 / 100000)
+  / 10 + "棘" else if DamageDealed("Max") < 1000000000000000000000000000000 then "|"
+  + ceil(DamageDealed("Min") / 1000000000000000000
+  / 1000000) + "棘~" + ceil(DamageDealed("Max")
+  / 1000000000000000000 / 1000000)
+  + "棘" else if DamageDealed("Max") < 1000000000000000000000000000000000 then "|"
+  + ceil(DamageDealed("Min") / 1000000000000000000
+  / 1000000000) / 1000 + "賃~" + ceil(DamageDealed("Max")
+  / 1000000000000000000 / 1000000000)
+  / 1000 + "賃" else if DamageDealed("Max") < 10000000000000000000000000000000000 then "|"
+  + ceil(DamageDealed("Min") / 1000000000000000000
+  / 100000000000) / 10 + "賃~" + ceil(DamageDealed("Max")
+  / 1000000000000000000 / 100000000000)
+  / 10 + "賃" else "|" + ceil(DamageDealed("Min")
+  / 1000000000000000000 / 1000000000000)
+  + "賃~" + ceil(DamageDealed("Max")
+  / 1000000000000000000 / 1000000000000)
+  + "賃"
+```
+
+**Uses:** `DamageDealed`  
+
+**Follows on to:** [Max](DamageDealed.md#max), [Min](DamageDealed.md#min)
+
 ### Event_BigPetName
 
 ```python
@@ -265,6 +344,31 @@ else:
 ```python
 "173"
 ```
+
+### ExpMultiFRFR
+
+```python
+cache.DNSM.ExArbiN = ExpMulti(0)
+if cache.DNSM.ExArbiN >= 1000000000000000:
+    return floor(cache.DNSM.ExArbiN / 1000000000000) + "!["
+elif cache.DNSM.ExArbiN >= 100000000000000:
+    return floor(cache.DNSM.ExArbiN / 100000000000) / 10 + "!["
+elif cache.DNSM.ExArbiN >= 10000000000000:
+    return floor(cache.DNSM.ExArbiN / 10000000000) / 100 + "!["
+elif cache.DNSM.ExArbiN >= 1000000000:
+    return floor(cache.DNSM.ExArbiN / 1000000) + "[{"
+elif cache.DNSM.ExArbiN >= 100000000:
+    return floor(cache.DNSM.ExArbiN / 100000) / 10 + "[{"
+elif cache.DNSM.ExArbiN >= 10000000:
+    return floor(cache.DNSM.ExArbiN / 10000) / 100 + "[{"
+elif cache.DNSM.ExArbiN >= 1000:
+    return floor(cache.DNSM.ExArbiN) + "{"
+else:
+    return str(NotateNumber(cache.DNSM.ExArbiN, "MultiplierInfo"))
+```
+
+**Uses:** `ExpMulti`, `NotateNumber`  
+**Reads:** `DNSM`  
 
 ### FILLER
 

@@ -1,5 +1,15 @@
 {
   "Sprout Value": {
+    "bonusCurve": {
+      "kind": "formula",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": "(1 + 4 * L) * pow(1.065, L)"
+    },
     "name": "Sprout Value",
     "unreadColumn1": 1,
     "unreadColumn2": 1,
@@ -8,6 +18,16 @@
     "desc": "Sprouts give { when collected. This is known as their 'base value'."
   },
   "Sprout Speed": {
+    "bonusCurve": {
+      "kind": "formula",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": "5000 * (1 + 99 * 0) / ((1 + 2 * L / 100) * (1 + 0 / 100) * (1 + 0 / 100) * (1 + (0 + 0) / 100) * (1 + (3 + 0 / 100) * 0))"
+    },
     "name": "Sprout Speed",
     "unreadColumn1": 1,
     "unreadColumn2": 1,
@@ -16,6 +36,16 @@
     "desc": "Sprouts grow back every { on average. This time is also 1 growth cycle."
   },
   "Sprout Capacity": {
+    "bonusCurve": {
+      "kind": "formula",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": "jsround(min(24, 3 + L + 0))"
+    },
     "name": "Sprout Capacity",
     "unreadColumn1": 1,
     "unreadColumn2": 1,

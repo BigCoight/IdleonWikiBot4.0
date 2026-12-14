@@ -347,6 +347,7 @@ if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
     * (1 + 2 * Breeding("PetArenaCrucBonus", "0", 10 = 3X BUBBA MEAT GAINS, 0))
     * (1 + SushiStuff("RoG_BonusQTY", 39, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 58, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 4, 2) / 100)
     * (
         1
         + Bubbastuff("MegafleshOwned", 0, 0)
@@ -358,7 +359,7 @@ if t == 0 then 0 else 50 * pow(2.8 + t / 3.55, t - min(1, floor(t / 4)))
     * (1 + Holes2("Fountain_BonTOT", 2, 18) / 100)
 ```
 
-**Uses:** `Breeding`, `Bubbastuff`, `Holes2`, `JellyOperation`, `Summoning`, `SushiStuff`, `getLOG`  
+**Uses:** `Breeding`, `Bubbastuff`, `Holes2`, `JellyOperation`, `OreMunch`, `Summoning`, `SushiStuff`, `getLOG`  
 **Reads:** `OptionsListAccount`  
 
 ### MegafleshOwned

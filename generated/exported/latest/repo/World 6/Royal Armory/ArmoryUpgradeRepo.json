@@ -15,7 +15,9 @@
     "dollarCurve": null,
     "shelf": 21,
     "shelfCostType": 10,
-    "shelfRequires": 270
+    "shelfRequires": 270,
+    "read": true,
+    "shopRead": null
   },
   "Perfect Purification": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -42,7 +44,9 @@
     },
     "shelf": 63,
     "shelfCostType": 34,
-    "shelfRequires": 2250
+    "shelfRequires": 2250,
+    "read": true,
+    "shopRead": null
   },
   "Kingdom Expansion 2": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -60,7 +64,9 @@
     "dollarCurve": null,
     "shelf": 17,
     "shelfCostType": 5,
-    "shelfRequires": 170
+    "shelfRequires": 170,
+    "read": true,
+    "shopRead": null
   },
   "Kingdom Expansion 3": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -78,7 +84,9 @@
     "dollarCurve": null,
     "shelf": 36,
     "shelfCostType": 15,
-    "shelfRequires": 710
+    "shelfRequires": 710,
+    "read": true,
+    "shopRead": null
   },
   "Kingdom Expansion 4": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -96,7 +104,9 @@
     "dollarCurve": null,
     "shelf": 54,
     "shelfCostType": 26,
-    "shelfRequires": 1750
+    "shelfRequires": 1750,
+    "read": true,
+    "shopRead": null
   },
   "Kingdom Expansion 5": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -114,7 +124,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": true,
+    "shopRead": null
   },
   "Kingdom Expansion 6": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -132,7 +144,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": true,
+    "shopRead": null
   },
   "Kingdom Expansion 7": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -150,7 +164,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": true,
+    "shopRead": null
   },
   "Kingdom Expansion 8": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -168,7 +184,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": true,
+    "shopRead": null
   },
   "Blunder Outpost PTS": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -186,7 +204,9 @@
     "dollarCurve": null,
     "shelf": 4,
     "shelfCostType": 0,
-    "shelfRequires": 15
+    "shelfRequires": 15,
+    "read": false,
+    "shopRead": null
   },
   "Yumyum Outpost PTS": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -204,7 +224,9 @@
     "dollarCurve": null,
     "shelf": 23,
     "shelfCostType": 11,
-    "shelfRequires": 300
+    "shelfRequires": 300,
+    "read": false,
+    "shopRead": null
   },
   "Tundra Outpost PTS": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -222,7 +244,9 @@
     "dollarCurve": null,
     "shelf": 39,
     "shelfCostType": 20,
-    "shelfRequires": 850
+    "shelfRequires": 850,
+    "read": false,
+    "shopRead": null
   },
   "Hyperion Outpost PTS": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -240,7 +264,9 @@
     "dollarCurve": null,
     "shelf": 56,
     "shelfCostType": 30,
-    "shelfRequires": 1850
+    "shelfRequires": 1850,
+    "read": false,
+    "shopRead": null
   },
   "Plateau Outpost PTS": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -258,7 +284,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": null
   },
   "Valley Outpost PTS": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -276,7 +304,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": null
   },
   "Shimmerfin Outpost PTS": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -294,7 +324,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": null
   },
   "World 8 Outpost PTS": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -312,7 +344,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": null
   },
   "Peacetime Milita": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -330,7 +364,9 @@
     "dollarCurve": null,
     "shelf": 51,
     "shelfCostType": 24,
-    "shelfRequires": 1600
+    "shelfRequires": 1600,
+    "read": true,
+    "shopRead": null
   },
   "Global Decree - RG": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -348,7 +384,9 @@
     "dollarCurve": null,
     "shelf": 38,
     "shelfCostType": 20,
-    "shelfRequires": 800
+    "shelfRequires": 800,
+    "read": true,
+    "shopRead": null
   },
   "Wonderful Workers": {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -366,7 +404,9 @@
     "dollarCurve": {"kind": "add", "per": 10, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shelf": 15,
     "shelfCostType": 3,
-    "shelfRequires": 115
+    "shelfRequires": 115,
+    "read": true,
+    "shopRead": null
   },
   "Tremendous Traders": {
     "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -384,7 +424,9 @@
     "dollarCurve": {"kind": "add", "per": 0.2, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shelf": 12,
     "shelfCostType": 4,
-    "shelfRequires": 80
+    "shelfRequires": 80,
+    "read": true,
+    "shopRead": null
   },
   "Great Guards": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -402,7 +444,9 @@
     "dollarCurve": {"kind": "add", "per": 5, "base": 25, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shelf": 26,
     "shelfCostType": 12,
-    "shelfRequires": 380
+    "shelfRequires": 380,
+    "read": true,
+    "shopRead": null
   },
   "Super Surveyors": {
     "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -429,7 +473,9 @@
     },
     "shelf": 44,
     "shelfCostType": 22,
-    "shelfRequires": 1200
+    "shelfRequires": 1200,
+    "read": true,
+    "shopRead": null
   },
   "Mighty Militia": {
     "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -456,7 +502,9 @@
     },
     "shelf": 20,
     "shelfCostType": 5,
-    "shelfRequires": 260
+    "shelfRequires": 260,
+    "read": true,
+    "shopRead": null
   },
   "Charismatic Commanders": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -483,7 +531,9 @@
     },
     "shelf": 29,
     "shelfCostType": 13,
-    "shelfRequires": 450
+    "shelfRequires": 450,
+    "read": true,
+    "shopRead": null
   },
   "Kingsman Knights": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -510,7 +560,9 @@
     },
     "shelf": 50,
     "shelfCostType": 24,
-    "shelfRequires": 1550
+    "shelfRequires": 1550,
+    "read": true,
+    "shopRead": null
   },
   "Passionate Priests": {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -528,7 +580,9 @@
     "dollarCurve": {"kind": "add", "per": 0.1, "base": 1, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shelf": 58,
     "shelfCostType": 31,
-    "shelfRequires": 1950
+    "shelfRequires": 1950,
+    "read": true,
+    "shopRead": null
   },
   "Trader Profession": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -546,7 +600,9 @@
     "dollarCurve": null,
     "shelf": 10,
     "shelfCostType": 1,
-    "shelfRequires": 70
+    "shelfRequires": 70,
+    "read": true,
+    "shopRead": null
   },
   "Guard Profession": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -564,7 +620,9 @@
     "dollarCurve": null,
     "shelf": 25,
     "shelfCostType": 12,
-    "shelfRequires": 340
+    "shelfRequires": 340,
+    "read": true,
+    "shopRead": null
   },
   "Surveyor Profession": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -582,7 +640,9 @@
     "dollarCurve": null,
     "shelf": 42,
     "shelfCostType": 21,
-    "shelfRequires": 1000
+    "shelfRequires": 1000,
+    "read": true,
+    "shopRead": null
   },
   "Collect Resources Tool": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -600,7 +660,9 @@
     "dollarCurve": null,
     "shelf": 0,
     "shelfCostType": 0,
-    "shelfRequires": 0
+    "shelfRequires": 0,
+    "read": true,
+    "shopRead": null
   },
   "Upgrade Outposts Tool": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -618,7 +680,9 @@
     "dollarCurve": null,
     "shelf": 3,
     "shelfCostType": 0,
-    "shelfRequires": 10
+    "shelfRequires": 10,
+    "read": true,
+    "shopRead": null
   },
   "Move Units Tool": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -636,7 +700,9 @@
     "dollarCurve": null,
     "shelf": 14,
     "shelfCostType": 2,
-    "shelfRequires": 101
+    "shelfRequires": 101,
+    "read": true,
+    "shopRead": null
   },
   "Rat Breeding Protocol I": {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -654,7 +720,9 @@
     "dollarCurve": null,
     "shelf": 52,
     "shelfCostType": 25,
-    "shelfRequires": 1650
+    "shelfRequires": 1650,
+    "read": true,
+    "shopRead": null
   },
   "Rat Breeding Protocol II": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -672,7 +740,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": true,
+    "shopRead": null
   },
   "Anti-Rodent Power Move I": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -690,7 +760,9 @@
     "dollarCurve": null,
     "shelf": 9,
     "shelfCostType": 2,
-    "shelfRequires": 50
+    "shelfRequires": 50,
+    "read": true,
+    "shopRead": null
   },
   "Anti-Rodent Power Move II": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -708,7 +780,9 @@
     "dollarCurve": null,
     "shelf": 41,
     "shelfCostType": 22,
-    "shelfRequires": 950
+    "shelfRequires": 950,
+    "read": true,
+    "shopRead": null
   },
   "Parchment of Enchantment": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -726,7 +800,9 @@
     "dollarCurve": null,
     "shelf": 7,
     "shelfCostType": 2,
-    "shelfRequires": 40
+    "shelfRequires": 40,
+    "read": true,
+    "shopRead": null
   },
   "Parchment Surplus": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -744,7 +820,9 @@
     "dollarCurve": null,
     "shelf": 32,
     "shelfCostType": 14,
-    "shelfRequires": 560
+    "shelfRequires": 560,
+    "read": true,
+    "shopRead": null
   },
   "Parchment Doubleprint": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -762,7 +840,9 @@
     "dollarCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shelf": 53,
     "shelfCostType": 26,
-    "shelfRequires": 1700
+    "shelfRequires": 1700,
+    "read": true,
+    "shopRead": null
   },
   "Parchment Recycling": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -780,7 +860,9 @@
     "dollarCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "shelf": 62,
     "shelfCostType": 33,
-    "shelfRequires": 2150
+    "shelfRequires": 2150,
+    "read": true,
+    "shopRead": null
   },
   "Royal Marble": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -798,7 +880,9 @@
     "dollarCurve": null,
     "shelf": 5,
     "shelfCostType": 0,
-    "shelfRequires": 16
+    "shelfRequires": 16,
+    "read": true,
+    "shopRead": null
   },
   "Support Camps": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -816,7 +900,9 @@
     "dollarCurve": null,
     "shelf": 34,
     "shelfCostType": 14,
-    "shelfRequires": 630
+    "shelfRequires": 630,
+    "read": true,
+    "shopRead": null
   },
   "Super Support": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -834,7 +920,9 @@
     "dollarCurve": null,
     "shelf": 35,
     "shelfCostType": 15,
-    "shelfRequires": 660
+    "shelfRequires": 660,
+    "read": true,
+    "shopRead": null
   },
   "Savage Strongholds": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -852,7 +940,9 @@
     "dollarCurve": null,
     "shelf": 46,
     "shelfCostType": 22,
-    "shelfRequires": 1350
+    "shelfRequires": 1350,
+    "read": true,
+    "shopRead": null
   },
   "Royal Reverence": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -870,7 +960,9 @@
     "dollarCurve": null,
     "shelf": 67,
     "shelfCostType": 36,
-    "shelfRequires": 2600
+    "shelfRequires": 2600,
+    "read": true,
+    "shopRead": null
   },
   "Royal Talent Points I": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -888,7 +980,9 @@
     "dollarCurve": null,
     "shelf": 1,
     "shelfCostType": 0,
-    "shelfRequires": 1
+    "shelfRequires": 1,
+    "read": true,
+    "shopRead": null
   },
   "Royal Talent Points II": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -906,7 +1000,9 @@
     "dollarCurve": null,
     "shelf": 22,
     "shelfCostType": 11,
-    "shelfRequires": 280
+    "shelfRequires": 280,
+    "read": true,
+    "shopRead": null
   },
   "Royal Talent Points III": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -924,7 +1020,9 @@
     "dollarCurve": null,
     "shelf": 48,
     "shelfCostType": 23,
-    "shelfRequires": 1450
+    "shelfRequires": 1450,
+    "read": true,
+    "shopRead": null
   },
   "Royal Talent Points IV": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -942,7 +1040,9 @@
     "dollarCurve": null,
     "shelf": 61,
     "shelfCostType": 32,
-    "shelfRequires": 2100
+    "shelfRequires": 2100,
+    "read": true,
+    "shopRead": 68
   },
   "Global Decree - OL": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -960,7 +1060,9 @@
     "dollarCurve": null,
     "shelf": 30,
     "shelfCostType": 14,
-    "shelfRequires": 480
+    "shelfRequires": 480,
+    "read": true,
+    "shopRead": null
   },
   "Global Decree - PM": {
     "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -978,7 +1080,9 @@
     "dollarCurve": null,
     "shelf": 64,
     "shelfCostType": 35,
-    "shelfRequires": 2300
+    "shelfRequires": 2300,
+    "read": true,
+    "shopRead": null
   },
   "Experiential Triumph": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -996,7 +1100,9 @@
     "dollarCurve": null,
     "shelf": 40,
     "shelfCostType": 21,
-    "shelfRequires": 900
+    "shelfRequires": 900,
+    "read": true,
+    "shopRead": null
   },
   "Tip-Top 'sources": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1014,7 +1120,9 @@
     "dollarCurve": null,
     "shelf": 60,
     "shelfCostType": 33,
-    "shelfRequires": 2050
+    "shelfRequires": 2050,
+    "read": true,
+    "shopRead": null
   },
   "Guardian Loyalty": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1032,7 +1140,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": null
   },
   "Talent Reattainment": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1050,7 +1160,9 @@
     "dollarCurve": null,
     "shelf": 68,
     "shelfCostType": 37,
-    "shelfRequires": 2700
+    "shelfRequires": 2700,
+    "read": true,
+    "shopRead": null
   },
   "Super Talent Unban": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1068,7 +1180,9 @@
     "dollarCurve": null,
     "shelf": 31,
     "shelfCostType": 13,
-    "shelfRequires": 520
+    "shelfRequires": 520,
+    "read": true,
+    "shopRead": null
   },
   "Greater Education": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1086,7 +1200,9 @@
     "dollarCurve": null,
     "shelf": 19,
     "shelfCostType": 10,
-    "shelfRequires": 230
+    "shelfRequires": 230,
+    "read": true,
+    "shopRead": null
   },
   "Solo Militia Status": {
     "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1104,7 +1220,9 @@
     "dollarCurve": null,
     "shelf": 2,
     "shelfCostType": 0,
-    "shelfRequires": 4
+    "shelfRequires": 4,
+    "read": true,
+    "shopRead": null
   },
   "Orblet Pittance": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1122,7 +1240,9 @@
     "dollarCurve": null,
     "shelf": 66,
     "shelfCostType": 36,
-    "shelfRequires": 2500
+    "shelfRequires": 2500,
+    "read": false,
+    "shopRead": null
   },
   "Blunder Hills Militia": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1140,7 +1260,9 @@
     "dollarCurve": null,
     "shelf": 13,
     "shelfCostType": 2,
-    "shelfRequires": 100
+    "shelfRequires": 100,
+    "read": false,
+    "shopRead": null
   },
   "Yumyum Desert Militia": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1158,7 +1280,9 @@
     "dollarCurve": null,
     "shelf": 18,
     "shelfCostType": 10,
-    "shelfRequires": 200
+    "shelfRequires": 200,
+    "read": false,
+    "shopRead": null
   },
   "Frostbite Tundra Militia": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1176,7 +1300,9 @@
     "dollarCurve": null,
     "shelf": 37,
     "shelfCostType": 20,
-    "shelfRequires": 750
+    "shelfRequires": 750,
+    "read": false,
+    "shopRead": 68
   },
   "Hyperion Nebula Militia": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1194,7 +1320,9 @@
     "dollarCurve": null,
     "shelf": 55,
     "shelfCostType": 30,
-    "shelfRequires": 1800
+    "shelfRequires": 1800,
+    "read": false,
+    "shopRead": null
   },
   "Smouldering Plateau Militia": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1212,7 +1340,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": null
   },
   "Spirited Valley Militia": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1230,7 +1360,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": 68
   },
   "Shimmerfin Deep Militia": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1248,7 +1380,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": null
   },
   "World 8 Militia": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1266,7 +1400,9 @@
     "dollarCurve": null,
     "shelf": null,
     "shelfCostType": null,
-    "shelfRequires": null
+    "shelfRequires": null,
+    "read": false,
+    "shopRead": null
   },
   "Kingdom Sovereignty": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1284,7 +1420,9 @@
     "dollarCurve": null,
     "shelf": 27,
     "shelfCostType": 10,
-    "shelfRequires": 400
+    "shelfRequires": 400,
+    "read": true,
+    "shopRead": null
   },
   "Super Savagery": {
     "bonusCurve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1302,7 +1440,9 @@
     "dollarCurve": null,
     "shelf": 47,
     "shelfCostType": 23,
-    "shelfRequires": 1400
+    "shelfRequires": 1400,
+    "read": true,
+    "shopRead": null
   },
   "Resource Replenish": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1320,7 +1460,9 @@
     "dollarCurve": null,
     "shelf": 6,
     "shelfCostType": 1,
-    "shelfRequires": 25
+    "shelfRequires": 25,
+    "read": true,
+    "shopRead": null
   },
   "Trading Rank": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1338,7 +1480,9 @@
     "dollarCurve": null,
     "shelf": 11,
     "shelfCostType": 2,
-    "shelfRequires": 75
+    "shelfRequires": 75,
+    "read": true,
+    "shopRead": null
   },
   "Intel Rank": {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1356,7 +1500,9 @@
     "dollarCurve": null,
     "shelf": 43,
     "shelfCostType": 21,
-    "shelfRequires": 1100
+    "shelfRequires": 1100,
+    "read": true,
+    "shopRead": null
   },
   "Command Rank": {
     "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1374,7 +1520,9 @@
     "dollarCurve": null,
     "shelf": 28,
     "shelfCostType": 13,
-    "shelfRequires": 420
+    "shelfRequires": 420,
+    "read": true,
+    "shopRead": null
   },
   "Military Rank": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1392,7 +1540,9 @@
     "dollarCurve": null,
     "shelf": 49,
     "shelfCostType": 24,
-    "shelfRequires": 1500
+    "shelfRequires": 1500,
+    "read": true,
+    "shopRead": null
   },
   "Purity Rank": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1410,7 +1560,9 @@
     "dollarCurve": null,
     "shelf": 57,
     "shelfCostType": 31,
-    "shelfRequires": 1900
+    "shelfRequires": 1900,
+    "read": true,
+    "shopRead": null
   },
   "Farmer Joe": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1428,7 +1580,9 @@
     "dollarCurve": null,
     "shelf": 45,
     "shelfCostType": 22,
-    "shelfRequires": 1300
+    "shelfRequires": 1300,
+    "read": true,
+    "shopRead": null
   },
   "State-Wide Propoganda": {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1446,7 +1600,9 @@
     "dollarCurve": null,
     "shelf": 59,
     "shelfCostType": 32,
-    "shelfRequires": 2000
+    "shelfRequires": 2000,
+    "read": false,
+    "shopRead": 68
   },
   "Statue Flair": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1464,7 +1620,9 @@
     "dollarCurve": null,
     "shelf": 8,
     "shelfCostType": 1,
-    "shelfRequires": 45
+    "shelfRequires": 45,
+    "read": true,
+    "shopRead": null
   },
   "Compounding Outposting": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1482,7 +1640,9 @@
     "dollarCurve": null,
     "shelf": 16,
     "shelfCostType": 4,
-    "shelfRequires": 140
+    "shelfRequires": 140,
+    "read": true,
+    "shopRead": null
   },
   "Prismatic Guardian": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1500,7 +1660,9 @@
     "dollarCurve": null,
     "shelf": 24,
     "shelfCostType": 11,
-    "shelfRequires": 320
+    "shelfRequires": 320,
+    "read": false,
+    "shopRead": null
   },
   "Weekly Skull Stipend": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1518,7 +1680,9 @@
     "dollarCurve": null,
     "shelf": 33,
     "shelfCostType": 15,
-    "shelfRequires": 590
+    "shelfRequires": 590,
+    "read": true,
+    "shopRead": null
   },
   "Ribbonic Guardian": {
     "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -1536,6 +1700,8 @@
     "dollarCurve": null,
     "shelf": 65,
     "shelfCostType": 35,
-    "shelfRequires": 2400
+    "shelfRequires": 2400,
+    "read": true,
+    "shopRead": null
   }
 }

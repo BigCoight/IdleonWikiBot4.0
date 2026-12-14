@@ -298,6 +298,7 @@ if save.Menagerie[0][2] > 0 then 10
         * save.Menagerie[0][2] / 100
     )
     * (1 + ResearchStuff("Grid_Bonus", 165, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 3, 4) / 100)
     * (1 + Thingies("Have_ban_k", 0, 0))
     * (1 + 2 * Thingies("Have_ban_l", 0, 0))
     * (1 + 2 * Thingies("Have_ban_m", 0, 0))
@@ -321,7 +322,7 @@ if save.Menagerie[0][2] > 0 then 10
     ) else 0
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `Breeding`, `Companions`, `GamingStatType`, `MenagerieStuff`, `Ninja`, `ResearchStuff`, `RunCodeOfTypeXforThingY`, `Summoning`, `Thingies`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `Breeding`, `Companions`, `GamingStatType`, `MenagerieStuff`, `Ninja`, `OreMunch`, `ResearchStuff`, `RunCodeOfTypeXforThingY`, `Summoning`, `Thingies`  
 **Reads:** `DNSM`, `Menagerie`  
 
 ### MineheadDoublersLEFT
@@ -393,7 +394,8 @@ if t == 0
     then round(Stuff2("SumStoneBossTOT", 0, 0)) else if t == 30
     then WorkbenchStuff("OverkillQTY", 7, 0) else if t == 31
     then round(Stuff2("SigilLvTOT", 0, 0)) else if t == 32
-    then Stuff2("PrimeKillroyTOT", 0, 0) else 0
+    then Stuff2("PrimeKillroyTOT", 0, 0) else if t == 33
+    then save.OptionsListAccount[670] else 0
 ```
 
 **Uses:** `FarmingStuffs`, `Minehead`, `Stuff2`, `SushiStuff`, `Thingies`, `WorkbenchStuff`, `getLOG`, `indexOf`  

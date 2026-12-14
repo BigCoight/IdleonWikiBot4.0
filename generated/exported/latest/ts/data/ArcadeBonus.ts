@@ -1636,6 +1636,72 @@ export const initArcadeBonus = () => {
             "lvlUpText": new GameText("}x Lumi Gains"),
             "costToMax": 284977,
             "costToMaxReduced": 170991
+        }),
+        new ArcadeBonusRowBase(74, <ArcadeBonusRowModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 50,
+                "x2": 100,
+                "round": "",
+                "formula": ""
+            },
+            "effect": new GameText("}x Mining EXP Gain"),
+            "scaling": {
+                "func": "decay",
+                "x1": 50,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("}x Mining EXP"),
+            "costToMax": 284977,
+            "costToMaxReduced": 170991
+        }),
+        new ArcadeBonusRowBase(75, <ArcadeBonusRowModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 100,
+                "x2": 100,
+                "round": "",
+                "formula": ""
+            },
+            "effect": new GameText("}x Mining Efficiency"),
+            "scaling": {
+                "func": "decay",
+                "x1": 100,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("}x Mining Eff"),
+            "costToMax": 284977,
+            "costToMaxReduced": 170991
+        }),
+        new ArcadeBonusRowBase(76, <ArcadeBonusRowModel>{
+            "bonusCurve": {
+                "kind": "decay",
+                "per": 0,
+                "base": 0,
+                "every": 0,
+                "x1": 25,
+                "x2": 100,
+                "round": "",
+                "formula": ""
+            },
+            "effect": new GameText("}x Ore Muncher EXP"),
+            "scaling": {
+                "func": "decay",
+                "x1": 25,
+                "x2": 100
+            },
+            "type": new GameText("%"),
+            "lvlUpText": new GameText("}x Muncher XP"),
+            "costToMax": 284977,
+            "costToMaxReduced": 170991
         })    
 ]
 }

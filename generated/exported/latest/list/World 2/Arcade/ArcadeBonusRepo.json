@@ -1020,5 +1020,53 @@
     "scaling": {"func": "decay", "x1": 40, "x2": 100},
     "type": "%",
     "lvlUpText": "}x Lumi Gains"
+  },
+  {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "effect": "}x Mining EXP Gain",
+    "scaling": {"func": "decay", "x1": 50, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Mining EXP"
+  },
+  {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "effect": "}x Mining Efficiency",
+    "scaling": {"func": "decay", "x1": 100, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Mining Eff"
+  },
+  {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "effect": "}x Ore Muncher EXP",
+    "scaling": {"func": "decay", "x1": 25, "x2": 100},
+    "type": "%",
+    "lvlUpText": "}x Muncher XP"
   }
 ]

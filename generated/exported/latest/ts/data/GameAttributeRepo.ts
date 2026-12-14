@@ -3128,6 +3128,33 @@ export const initGameAttributeRepo = () => {
             "startingLength": 0,
             "values": [],
             "entries": []
+        }),
+        new GameAttributeBase(255, <GameAttributeModel>{
+            "key": "ResFund",
+            "kind": "list",
+            "startsNumber": undefined,
+            "startsText": "",
+            "startingLength": 0,
+            "values": [],
+            "entries": []
+        }),
+        new GameAttributeBase(256, <GameAttributeModel>{
+            "key": "DailyGiftPlush",
+            "kind": "list",
+            "startsNumber": undefined,
+            "startsText": "",
+            "startingLength": 0,
+            "values": [],
+            "entries": []
+        }),
+        new GameAttributeBase(257, <GameAttributeModel>{
+            "key": "DailyGifts",
+            "kind": "list",
+            "startsNumber": undefined,
+            "startsText": "",
+            "startingLength": 0,
+            "values": [],
+            "entries": []
         })    
 ]
 }

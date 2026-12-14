@@ -364,5 +364,12 @@
   {"map": 321, "picture": "ButtongGglow"},
   {"map": 43, "picture": "RGstat"},
   {"map": 43, "picture": "RGstatC"},
-  {"map": 324, "picture": "Jelliefish"}
+  {"map": 324, "picture": "Jelliefish"},
+  {"map": 3, "picture": "OreMunchA"},
+  {"map": 33, "picture": "OreMunchC"},
+  {"map": 25, "picture": "OreMunchB"},
+  {"map": 34, "picture": "OreMunchD"},
+  {"map": 35, "picture": "OreMunchE"},
+  {"map": 44, "picture": "OreMunchF"},
+  {"map": 45, "picture": "OreMunchG"}
 ]

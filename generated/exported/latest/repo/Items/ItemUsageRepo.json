@@ -8468,7 +8468,7 @@
   },
   "W7item0": {
     "item": "W7item0",
-    "displayName": "Strung Jewels",
+    "displayName": "Rockenstone",
     "uses": [
       {
         "kind": "Bubble",
@@ -8480,7 +8480,7 @@
   },
   "W7item1": {
     "item": "W7item1",
-    "displayName": "Strung Jewels",
+    "displayName": "Sheetmetal",
     "uses": [
       {
         "kind": "Bubble",
@@ -8492,7 +8492,7 @@
   },
   "W7item2": {
     "item": "W7item2",
-    "displayName": "Strung Jewels",
+    "displayName": "Popcorn",
     "uses": [
       {
         "kind": "Bubble",

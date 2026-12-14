@@ -11,5 +11,6 @@
   "9": {"id": 9, "bonus": "{% Crit Chance"},
   "10": {"id": 10, "bonus": "{% Fight AFK Gain Rate"},
   "11": {"id": 11, "bonus": "{% Multikill Per Tier"},
-  "12": {"id": 12, "bonus": "{% Class Exp (Multi)"}
+  "12": {"id": 12, "bonus": "{% Class Exp (Multi)"},
+  "13": {"id": 13, "bonus": "{% Skill Exp (Multi)"}
 }

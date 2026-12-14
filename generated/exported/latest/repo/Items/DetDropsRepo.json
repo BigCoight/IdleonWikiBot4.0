@@ -371,6 +371,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 0,
@@ -876,6 +988,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 0,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 0,
         "quantity": 1,
@@ -6062,6 +6286,20 @@
         "table": "",
         "rolls": null
       },
+      {"source": "Ore1", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore2", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore3", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore4", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore5", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore6", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore7", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore8", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore9", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore10", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore11", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore12", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore13", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
+      {"source": "Ore14", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
       {
         "source": "Motherlode",
         "route": "Direct",
@@ -8905,6 +9143,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 0.0001794599999999996,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 1.1963999999999975e-10,
@@ -10223,6 +10573,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 5.910000000000004e-10,
@@ -10422,6 +10884,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 0.0008865000000000006,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 0.0008865000000000006,
         "quantity": 1,
@@ -10731,6 +11305,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 2.698785000000092e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 1.7991900000000616e-11,
@@ -10922,6 +11608,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 0.005399999999999998,
+        "quantity": 5,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 0.005399999999999998,
         "quantity": 5,
@@ -11127,6 +11925,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 4.49966249999989e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 2.999774999999927e-12,
@@ -11318,6 +12228,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 3.462998962500019e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 3.462998962500019e-05,
         "quantity": 1,
@@ -12154,6 +13176,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 5.3991899999993316e-08,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 5.3991899999993316e-08,
         "quantity": 1,
@@ -14111,6 +15245,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 1.2159000000000008e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 8.106000000000006e-12,
@@ -16061,6 +17307,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 3623100,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 1.1399999999999997e-11,
@@ -16566,6 +17924,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 362450,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 1.7099999999999992e-05,
         "quantity": 362450,
@@ -17156,6 +18626,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 1.7099999999999992e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 1.7099999999999992e-05,
         "quantity": 1,
@@ -18889,6 +20471,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 6.749999999999999e-05,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 4.5e-11,
@@ -19415,6 +21109,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 5.580697499999992e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 3.720464999999995e-12,
@@ -19926,6 +21732,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 5.763644774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 5.763644774999996e-06,
         "quantity": 1,
@@ -20451,6 +22369,118 @@
         "rolls": 2
       },
       {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
+        "route": "SharedTable",
+        "chance": 5.397551774999996e-06,
+        "quantity": 1,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
         "source": "Motherlode",
         "route": "SharedTable",
         "chance": 3.5983678499999973e-12,
@@ -20962,6 +22992,118 @@
       },
       {
         "source": "Prehistrium",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore1",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore2",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore3",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore4",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore5",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore6",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore7",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore8",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore9",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore10",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore11",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore12",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore13",
+        "route": "SharedTable",
+        "chance": 8.7975e-05,
+        "quantity": 2,
+        "table": "DropTable4",
+        "rolls": 2
+      },
+      {
+        "source": "Ore14",
         "route": "SharedTable",
         "chance": 8.7975e-05,
         "quantity": 2,
@@ -38079,6 +40221,118 @@
         "rolls": null
       },
       {
+        "source": "Ore1",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore2",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore3",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore4",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore5",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore6",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore7",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore8",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore9",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore10",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore11",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore12",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore13",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "Ore14",
+        "route": "Direct",
+        "chance": 0.015,
+        "quantity": 2,
+        "table": "",
+        "rolls": null
+      },
+      {
         "source": "Motherlode",
         "route": "Direct",
         "chance": 1e-08,
@@ -49528,6 +51782,202 @@
       }
     ],
     "displayName": "Prehistrium Ore Card"
+  },
+  "CardsK1": {
+    "item": "CardsK1",
+    "sources": [
+      {
+        "source": "Ore1",
+        "route": "Direct",
+        "chance": 1e-07,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Sparkie Ore Card"
+  },
+  "CardsK2": {
+    "item": "CardsK2",
+    "sources": [
+      {
+        "source": "Ore2",
+        "route": "Direct",
+        "chance": 6e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Flintil Ore Card"
+  },
+  "CardsK3": {
+    "item": "CardsK3",
+    "sources": [
+      {
+        "source": "Ore3",
+        "route": "Direct",
+        "chance": 4e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Lunarite Ore Card"
+  },
+  "CardsK4": {
+    "item": "CardsK4",
+    "sources": [
+      {
+        "source": "Ore4",
+        "route": "Direct",
+        "chance": 2e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Celestium Ore Card"
+  },
+  "CardsK5": {
+    "item": "CardsK5",
+    "sources": [
+      {
+        "source": "Ore5",
+        "route": "Direct",
+        "chance": 1e-08,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Faberge Ore Card"
+  },
+  "CardsK6": {
+    "item": "CardsK6",
+    "sources": [
+      {
+        "source": "Ore6",
+        "route": "Direct",
+        "chance": 5e-09,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Vampirium Ore Card"
+  },
+  "CardsK7": {
+    "item": "CardsK7",
+    "sources": [
+      {
+        "source": "Ore7",
+        "route": "Direct",
+        "chance": 2e-09,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Glausse Ore Card"
+  },
+  "CardsK8": {
+    "item": "CardsK8",
+    "sources": [
+      {
+        "source": "Ore8",
+        "route": "Direct",
+        "chance": 8e-10,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Evermere Ore Card"
+  },
+  "CardsK9": {
+    "item": "CardsK9",
+    "sources": [
+      {
+        "source": "Ore9",
+        "route": "Direct",
+        "chance": 5e-10,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Molt Ore Card"
+  },
+  "CardsK10": {
+    "item": "CardsK10",
+    "sources": [
+      {
+        "source": "Ore10",
+        "route": "Direct",
+        "chance": 1e-10,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Bauble Ore Card"
+  },
+  "CardsK11": {
+    "item": "CardsK11",
+    "sources": [
+      {
+        "source": "Ore11",
+        "route": "Direct",
+        "chance": 2e-11,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Gemerald Ore Card"
+  },
+  "CardsK12": {
+    "item": "CardsK12",
+    "sources": [
+      {
+        "source": "Ore12",
+        "route": "Direct",
+        "chance": 1e-11,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Topazium Ore Card"
+  },
+  "CardsK13": {
+    "item": "CardsK13",
+    "sources": [
+      {
+        "source": "Ore13",
+        "route": "Direct",
+        "chance": 7e-12,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Quartz Ore Card"
+  },
+  "CardsK14": {
+    "item": "CardsK14",
+    "sources": [
+      {
+        "source": "Ore14",
+        "route": "Direct",
+        "chance": 3e-12,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Behemoure Ore Card"
   },
   "CardsC4": {
     "item": "CardsC4",

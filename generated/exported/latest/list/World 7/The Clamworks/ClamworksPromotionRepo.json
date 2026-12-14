@@ -1,14 +1,14 @@
 [
-  {"index": 0, "bonus": "+1 Grade for 2 Gallery Slots"},
-  {"index": 1, "bonus": "+1 Legend Talent PTS"},
-  {"index": 2, "bonus": "+10 LV/day for Kattlekruk bubbles"},
-  {"index": 3, "bonus": "+5% Meritocracy Multi bonus"},
-  {"index": 4, "bonus": "+1 Legend Talent PTS"},
-  {"index": 5, "bonus": "+20% extra Daily Coral"},
-  {"index": 6, "bonus": "+15 LV/day from Brain Coral"},
-  {"index": 7, "bonus": "+3% Gallery Bonus Multi"},
-  {"index": 8, "bonus": "+25% Lumi Gains Rate"},
-  {"index": 9, "bonus": "1.25x Research EXP gain"},
-  {"index": 10, "bonus": "10x Cooking Speed"},
-  {"index": 11, "bonus": "2x Spelunking POW"}
+  {"index": 0, "promotion": 1, "bonus": "+1 Grade for 2 Gallery Slots"},
+  {"index": 1, "promotion": 2, "bonus": "+1 Legend Talent PTS"},
+  {"index": 2, "promotion": 3, "bonus": "+10 LV/day for Kattlekruk bubbles"},
+  {"index": 3, "promotion": 4, "bonus": "+5% Meritocracy Multi bonus"},
+  {"index": 4, "promotion": 5, "bonus": "+1 Legend Talent PTS"},
+  {"index": 5, "promotion": 6, "bonus": "+20% extra Daily Coral"},
+  {"index": 6, "promotion": 7, "bonus": "+15 LV/day from Brain Coral"},
+  {"index": 7, "promotion": 8, "bonus": "+3% Gallery Bonus Multi"},
+  {"index": 8, "promotion": 9, "bonus": "+25% Lumi Gains Rate"},
+  {"index": 9, "promotion": 10, "bonus": "1.25x Research EXP gain"},
+  {"index": 10, "promotion": 11, "bonus": "10x Cooking Speed"},
+  {"index": 11, "promotion": 12, "bonus": "2x Spelunking POW"}
 ]

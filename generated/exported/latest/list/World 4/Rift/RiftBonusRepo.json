@@ -1,15 +1,16 @@
 [
   {"index": 0, "x": 336, "y": 421, "name": "Trap Box Vacuum"},
   {"index": 1, "x": 505, "y": 421, "name": "Infinite Stars"},
-  {"index": 2, "x": 314, "y": 259, "name": "Skill Mastery"},
+  {"index": 2, "x": 377, "y": 259, "name": "Skill Mastery"},
   {"index": 3, "x": 476, "y": 259, "name": "Eclipse Skulls"},
   {"index": 4, "x": 214, "y": 421, "name": "Stamp Mastery"},
-  {"index": 5, "x": 192, "y": 259, "name": "Eldritch Artifact"},
+  {"index": 5, "x": 279, "y": 259, "name": "Eldritch Artifact"},
   {"index": 6, "x": 107, "y": 421, "name": "Vial Mastery"},
-  {"index": 7, "x": 68, "y": 259, "name": "Construct Mastery"},
-  {"index": 8, "x": 5, "y": 472, "name": "Ruby Cards"},
+  {"index": 7, "x": 173, "y": 259, "name": "Construct Mastery"},
+  {"index": 8, "x": 5, "y": 452, "name": "Ruby Cards"},
   {"index": 9, "x": 122, "y": 556, "name": "Killroy Prime"},
   {"index": 10, "x": 244, "y": 564, "name": "Sneak Mastery"},
   {"index": 11, "x": 440, "y": 574, "name": "Cooking Mastery"},
-  {"index": 12, "x": 560, "y": 574, "name": "Rift Guy"}
+  {"index": 12, "x": 560, "y": 574, "name": "Celestial Skulls"},
+  {"index": 13, "x": 55, "y": 259, "name": "Rift Guy"}
 ]

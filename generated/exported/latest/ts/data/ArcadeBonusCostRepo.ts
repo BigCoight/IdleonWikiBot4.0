@@ -375,6 +375,21 @@ export const initArcadeBonusCostRepo = () => {
             "index": 73,
             "costToMax": 284977,
             "costToMaxReduced": 170991
+        }),
+        new ArcadeBonusCostBase(74, <ArcadeBonusCostModel>{
+            "index": 74,
+            "costToMax": 284977,
+            "costToMaxReduced": 170991
+        }),
+        new ArcadeBonusCostBase(75, <ArcadeBonusCostModel>{
+            "index": 75,
+            "costToMax": 284977,
+            "costToMaxReduced": 170991
+        }),
+        new ArcadeBonusCostBase(76, <ArcadeBonusCostModel>{
+            "index": 76,
+            "costToMax": 284977,
+            "costToMaxReduced": 170991
         })    
 ]
 }

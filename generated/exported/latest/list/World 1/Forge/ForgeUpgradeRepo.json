@@ -1,8 +1,38 @@
 [
-  {"index": 0, "maxLevel": 16},
-  {"index": 1, "maxLevel": 50},
-  {"index": 2, "maxLevel": 90},
-  {"index": 3, "maxLevel": 85},
-  {"index": 4, "maxLevel": 75},
-  {"index": 5, "maxLevel": 60}
+  {
+    "index": 0,
+    "maxLevel": 16,
+    "name": "NEW FORGE SLOT",
+    "description": "OPENS ANOTHER SLOT TO SMELT ORES IN"
+  },
+  {
+    "index": 1,
+    "maxLevel": 50,
+    "name": "ORE CAPACITY BOOST",
+    "description": "INCREASES MAX ORES PER SLOT BY"
+  },
+  {
+    "index": 2,
+    "maxLevel": 90,
+    "name": "FORGE SPEED",
+    "description": "ORES ARE TURNED TO BARS +5% FASTER"
+  },
+  {
+    "index": 3,
+    "maxLevel": 85,
+    "name": "FORGE EXP GAIN",
+    "description": "+1% EXP GAIN FROM ANVIL PRODUCTION"
+  },
+  {
+    "index": 4,
+    "maxLevel": 75,
+    "name": "BAR BONANZA",
+    "description": "+1% CHANCE TO MAKE AN EXTRA BAR"
+  },
+  {
+    "index": 5,
+    "maxLevel": 60,
+    "name": "PUFF PUFF GO",
+    "description": "+1% FOR A CARD DROP WHEN FORGING"
+  }
 ]

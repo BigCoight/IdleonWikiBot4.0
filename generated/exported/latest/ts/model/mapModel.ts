@@ -12,5 +12,6 @@ export interface MapModel {
     mainNpc?: string,
     afkTargetSide?: string,
     transitions?: MapTransitionModel[],
-    npcNodes?: number[]
+    npcNodes?: number[],
+    sideRooms?: GameText[]
 }

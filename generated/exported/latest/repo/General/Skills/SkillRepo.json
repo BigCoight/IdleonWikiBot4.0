@@ -9,7 +9,8 @@
       "Ore Value Per Drop:",
       "EXP Multiplier:",
       "Minigame Reward Multi:",
-      "Chance@To Mine Current@Rock:"
+      "Chance To Mine Rock:",
+      "Max Ores per Slot:"
     ]
   },
   "Smithing": {
@@ -27,7 +28,8 @@
       "Log Value Per Drop:",
       "EXP Multiplier:",
       "Minigame Reward Multi:",
-      "Chance@To Chop Current@Tree:"
+      "Chance To Chop Tree:",
+      "Max Logs per Slot:"
     ]
   },
   "Fishing": {
@@ -39,7 +41,8 @@
       "Multi-Fish Chance:",
       "Fish Value Per Drop:",
       "EXP Multiplier:",
-      "Minigame Reward Multi:"
+      "Minigame Reward Multi:",
+      "Max Fish per Slot:"
     ]
   },
   "Alchemy": {
@@ -56,7 +59,8 @@
       "Multi-Bug Chance:",
       "Bug Value Per Drop:",
       "EXP Multiplier:",
-      "Minigame Reward Multi:"
+      "Minigame Reward Multi:",
+      "Max Bugs per Slot:"
     ]
   },
   "Trapping": {

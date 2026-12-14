@@ -94,7 +94,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
       * getLOG(max(PlayerHPmax() - 250, 1))
       + cache.DNSM.AlchBubbles.bdmgSPD
       * (Log2(max(PlayerSpeedBonus() - 0.1, 0)) / 0.25)
-      + (cache.DNSM.AlchBubbles.bdmgMP * getLOG(max(PlayerMPmax() - 150, 1)) + (CardBonus(4 = +{ Base Damage) + (Labb("SigilBonus", "Blank", 4, 0) + RunCodeOfTypeXforThingY("CardLv", "fallEvent2")))))))
+      + (cache.DNSM.AlchBubbles.bdmgMP * getLOG(max(PlayerMPmax() - 150, 1)) + (CardBonus(4 = +{ Base Damage) + (Labb("SigilBonus", "Blank", 4, 0) + (RunCodeOfTypeXforThingY("CardLv", "fallEvent2") + Stuff2("ResFund_BonTOT", 4, 0))))))))
     if cache.DNSM.DamageDealtLIST[0] > 4000:
         cache.DNSM.DamageDealtLIST[0] = 4000
           + max(pow(cache.DNSM.DamageDealtLIST[0] - 4000, 0.91), 0)
@@ -187,6 +187,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
                     "Bonus_Minor",
                     save.GetPlayersUsernames.indexOf(save.UserInfo[0]), 7
                 )
+                + Stuff2("ResFund_BonTOT", 4, 1)
             ) / 100
         )
         * GoldFoodBonuses("Damage")
@@ -390,6 +391,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
         * (1 + EtcBonus("104" = % BIGGER DAMAGE) / 100)
         * (1 + Summoning("VotingBonusz", 1, 0) / 100)
         * (1 + Holes2("Fountain_BonTOT", 1, 16) / 100)
+        * max(1, CritDamage() / 5)
         * (1 + SushiStuff("RoG_BonusQTY", 49, 0) / 100)
         * (1 + 0.1 * GamingStatType("SuperBitType", 64, 0))
         * (1 + 10 * floor((96 + save.OptionsListAccount[232]) / 100) / 100)
@@ -434,7 +436,7 @@ if cache.DNSM.TotStatMAP.MaxDmg812 is not set:
 return cache.DNSM.TotStatMAP.MaxDmg812
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `Companions`, `Divinity`, `Dreamstuff`, `EtcBonus`, `FarmingStuffs`, `FoodBonuses`, `GamingStatType`, `GetBribeBonus`, `GetBuffBonuses`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `Log2`, `MainframeBonus`, `MealBonus`, `Minehead`, `Ninja`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeedBonus`, `ResearchStuff`, `ReturnClasses`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `SaltLick`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`, `push`  
+**Uses:** `AchieveStatus`, `ArbitraryCode`, `ArcadeBonus`, `AtomCollider`, `Breeding`, `Bubbastuff`, `CardBonus`, `CardSetBonuses`, `Companions`, `CritDamage`, `Divinity`, `Dreamstuff`, `EtcBonus`, `FarmingStuffs`, `FoodBonuses`, `GamingStatType`, `GetBribeBonus`, `GetBuffBonuses`, `GetSetBonus`, `GoldFoodBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `Log2`, `MainframeBonus`, `MealBonus`, `Minehead`, `Ninja`, `PlayerHPmax`, `PlayerMPmax`, `PlayerSpeedBonus`, `ResearchStuff`, `ReturnClasses`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `SaltLick`, `Shrine`, `Spelunk`, `StampBonus`, `Stuff2`, `Summoning`, `Summoning2`, `SushiStuff`, `Talent`, `TalentCalc`, `Thingies`, `TotalStats`, `Windwalker`, `WorkbenchStuff`, `chipBonuses`, `getLOG`, `getbonus2`, `indexOf`, `prayersReal`, `push`  
 **Reads:** `BundlesReceived`, `CharacterClass`, `CurrentMap`, `CustomMaps`, `DNSM`, `Divinity`, `Dream`, `DummyNumbersStatManager`, `EquipmentOrder`, `EquipmentQuantity`, `FamilyValuesMap`, `FoodSlotsOwned`, `GetPlayersUsernames`, `ItemDefinitionsGET`, `Lv0`, `Menagerie`, `OptionsListAccount`, `PixelHelperActor`, `QuestComplete`, `UserInfo`, `WeeklyBoss`  
 
 **Follows on to:** [AGI](TotalStats.md#agi), [LUK](TotalStats.md#luk), [STR](TotalStats.md#str), [TotalQuestsComplete](ArbitraryCode.md#totalquestscomplete), [WIS](TotalStats.md#wis), [Weapon_Power](TotalStats.md#weapon_power)

@@ -1077,26 +1077,101 @@ export const initSceneMonsterRepo = () => {
             "how": "scene"
         }),
         new SceneMonsterBase(214, <SceneMonsterModel>{
+            "map": 3,
+            "monster": "Ore1",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(215, <SceneMonsterModel>{
+            "map": 3,
+            "monster": "Ore2",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(216, <SceneMonsterModel>{
+            "map": 33,
+            "monster": "Ore5",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(217, <SceneMonsterModel>{
+            "map": 33,
+            "monster": "Ore6",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(218, <SceneMonsterModel>{
+            "map": 25,
+            "monster": "Ore3",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(219, <SceneMonsterModel>{
+            "map": 25,
+            "monster": "Ore4",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(220, <SceneMonsterModel>{
+            "map": 34,
+            "monster": "Ore7",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(221, <SceneMonsterModel>{
+            "map": 34,
+            "monster": "Ore8",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(222, <SceneMonsterModel>{
+            "map": 35,
+            "monster": "Ore9",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(223, <SceneMonsterModel>{
+            "map": 35,
+            "monster": "Ore10",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(224, <SceneMonsterModel>{
+            "map": 44,
+            "monster": "Ore11",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(225, <SceneMonsterModel>{
+            "map": 44,
+            "monster": "Ore12",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(226, <SceneMonsterModel>{
+            "map": 45,
+            "monster": "Ore13",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(227, <SceneMonsterModel>{
+            "map": 45,
+            "monster": "Ore14",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(228, <SceneMonsterModel>{
+            "map": 45,
+            "monster": "Ore8",
+            "how": "scene"
+        }),
+        new SceneMonsterBase(229, <SceneMonsterModel>{
             "map": 151,
             "monster": "mini4a",
             "how": "drop"
         }),
-        new SceneMonsterBase(215, <SceneMonsterModel>{
+        new SceneMonsterBase(230, <SceneMonsterModel>{
             "map": 52,
             "monster": "babaHour",
             "how": "drop"
         }),
-        new SceneMonsterBase(216, <SceneMonsterModel>{
+        new SceneMonsterBase(231, <SceneMonsterModel>{
             "map": 105,
             "monster": "mini3a",
             "how": "drop"
         }),
-        new SceneMonsterBase(217, <SceneMonsterModel>{
+        new SceneMonsterBase(232, <SceneMonsterModel>{
             "map": 216,
             "monster": "caveA",
             "how": "drop"
         }),
-        new SceneMonsterBase(218, <SceneMonsterModel>{
+        new SceneMonsterBase(233, <SceneMonsterModel>{
             "map": 16,
             "monster": "frogBIG",
             "how": "drop"

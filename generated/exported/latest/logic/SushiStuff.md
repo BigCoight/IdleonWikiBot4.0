@@ -123,6 +123,7 @@ SushiStuff("CurrencyperHR", 0, 0)
         ) / 100
     )
     * (1 + SushiStuff("KnowledgeBonusTOT", 0, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 3, 2) / 100)
     * (1 + Minehead("Button_Bonuses", 2, 0) / 100)
     * (1 + Thingies("Have_ban_j", 0, 0))
     * (1 + ResearchStuff("Grid_Bonus", 189, 0) / 100)
@@ -140,7 +141,7 @@ SushiStuff("CurrencyperHR", 0, 0)
     * (1 + 100 * save.Sailing[3][39] / 100)
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `GamingStatType`, `Minehead`, `ResearchStuff`, `Summoning`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `GamingStatType`, `Minehead`, `OreMunch`, `ResearchStuff`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `BundlesReceived`, `Sailing`  
 
 ### CurrencyperHR

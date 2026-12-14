@@ -15,7 +15,8 @@
     "page": 0,
     "row": 0,
     "column": 0,
-    "shifted": false
+    "shifted": false,
+    "read": false
   },
   "Mossy Green": {
     "bonusCurve": {
@@ -42,7 +43,8 @@
     "page": 0,
     "row": 0,
     "column": 1,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Lime Green": {
     "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -60,7 +62,8 @@
     "page": 0,
     "row": 0,
     "column": 2,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Neon Tree": {
     "bonusCurve": {
@@ -87,7 +90,8 @@
     "page": 0,
     "row": 0,
     "column": 3,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Bold Teal": {
     "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -105,7 +109,8 @@
     "page": 0,
     "row": 0,
     "column": 4,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Bright Cyan": {
     "bonusCurve": {
@@ -132,7 +137,8 @@
     "page": 0,
     "row": 0,
     "column": 5,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Sky Blue": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -150,7 +156,8 @@
     "page": 0,
     "row": 0,
     "column": 6,
-    "shifted": false
+    "shifted": false,
+    "read": false
   },
   "DJ Musto": {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -168,7 +175,8 @@
     "page": 0,
     "row": 1,
     "column": 0,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Chartreuse": {
     "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -186,7 +194,8 @@
     "page": 0,
     "row": 1,
     "column": 1,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Zesty Green": {
     "bonusCurve": {
@@ -213,7 +222,8 @@
     "page": 0,
     "row": 1,
     "column": 2,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Pair Green": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -231,7 +241,8 @@
     "page": 0,
     "row": 1,
     "column": 3,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Minty Blue": {
     "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -249,7 +260,8 @@
     "page": 0,
     "row": 1,
     "column": 4,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Babby Blue": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -267,7 +279,8 @@
     "page": 0,
     "row": 1,
     "column": 5,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Ocean Blue": {
     "bonusCurve": {
@@ -294,7 +307,8 @@
     "page": 0,
     "row": 1,
     "column": 6,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Bleu Royale": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -312,7 +326,8 @@
     "page": 0,
     "row": 1,
     "column": 7,
-    "shifted": true
+    "shifted": true,
+    "read": false
   },
   "Golden Yellow": {
     "bonusCurve": {
@@ -339,7 +354,8 @@
     "page": 0,
     "row": 2,
     "column": 0,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Lemon Yellow": {
     "bonusCurve": {
@@ -366,7 +382,8 @@
     "page": 0,
     "row": 2,
     "column": 1,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Pastel Yellow": {
     "bonusCurve": {
@@ -393,7 +410,8 @@
     "page": 0,
     "row": 2,
     "column": 2,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Offwhite": {
     "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -411,7 +429,8 @@
     "page": 0,
     "row": 2,
     "column": 3,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Light Cyan": {
     "bonusCurve": {
@@ -438,7 +457,8 @@
     "page": 0,
     "row": 2,
     "column": 4,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Periwinkle": {
     "bonusCurve": {
@@ -465,7 +485,8 @@
     "page": 0,
     "row": 2,
     "column": 5,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Lavendar": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -483,7 +504,8 @@
     "page": 0,
     "row": 2,
     "column": 6,
-    "shifted": false
+    "shifted": false,
+    "read": false
   },
   "Toasty Orange": {
     "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -501,7 +523,8 @@
     "page": 0,
     "row": 3,
     "column": 0,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Honey Yellow": {
     "bonusCurve": {
@@ -528,7 +551,8 @@
     "page": 0,
     "row": 3,
     "column": 1,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Creamy Orange": {
     "bonusCurve": {
@@ -555,7 +579,8 @@
     "page": 0,
     "row": 3,
     "column": 2,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Peachy Pink": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -573,7 +598,8 @@
     "page": 0,
     "row": 3,
     "column": 3,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Lilac Purple": {
     "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -591,7 +617,8 @@
     "page": 0,
     "row": 3,
     "column": 4,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Heather Purple": {
     "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -609,7 +636,8 @@
     "page": 0,
     "row": 3,
     "column": 5,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Violet": {
     "bonusCurve": {
@@ -636,7 +664,8 @@
     "page": 0,
     "row": 3,
     "column": 6,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Fuchsia": {
     "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -654,7 +683,8 @@
     "page": 0,
     "row": 3,
     "column": 7,
-    "shifted": true
+    "shifted": true,
+    "read": true
   },
   "Burnt Sienna": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
@@ -672,7 +702,8 @@
     "page": 0,
     "row": 4,
     "column": 0,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Red Orange": {
     "bonusCurve": {
@@ -699,7 +730,8 @@
     "page": 0,
     "row": 4,
     "column": 1,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Orange Red": {
     "bonusCurve": {
@@ -726,7 +758,8 @@
     "page": 0,
     "row": 4,
     "column": 2,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Balmy Red": {
     "bonusCurve": {
@@ -753,7 +786,8 @@
     "page": 0,
     "row": 4,
     "column": 3,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Maroon Four": {
     "bonusCurve": {
@@ -780,7 +814,8 @@
     "page": 0,
     "row": 4,
     "column": 4,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Hot Pink": {
     "bonusCurve": {
@@ -807,7 +842,8 @@
     "page": 0,
     "row": 4,
     "column": 5,
-    "shifted": false
+    "shifted": false,
+    "read": true
   },
   "Magenta": {
     "bonusCurve": {
@@ -834,6 +870,7 @@
     "page": 0,
     "row": 4,
     "column": 6,
-    "shifted": false
+    "shifted": false,
+    "read": false
   }
 }

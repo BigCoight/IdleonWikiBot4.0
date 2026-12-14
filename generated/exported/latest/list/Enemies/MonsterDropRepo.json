@@ -4058,6 +4058,132 @@
     "displayName": "Prehistrium"
   },
   {
+    "monster": "Ore1",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK1", "chance": 1e-07, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Sparkie"
+  },
+  {
+    "monster": "Ore2",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK2", "chance": 6e-08, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Flintil"
+  },
+  {
+    "monster": "Ore3",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK3", "chance": 4e-08, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Lunarite"
+  },
+  {
+    "monster": "Ore4",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK4", "chance": 2e-08, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Celestium"
+  },
+  {
+    "monster": "Ore5",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK5", "chance": 1e-08, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Faberge"
+  },
+  {
+    "monster": "Ore6",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK6", "chance": 5e-09, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Vampirium"
+  },
+  {
+    "monster": "Ore7",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK7", "chance": 2e-09, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Glausse"
+  },
+  {
+    "monster": "Ore8",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK8", "chance": 8e-10, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Evermere"
+  },
+  {
+    "monster": "Ore9",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK9", "chance": 5e-10, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Molt"
+  },
+  {
+    "monster": "Ore10",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK10", "chance": 1e-10, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Bauble"
+  },
+  {
+    "monster": "Ore11",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK11", "chance": 2e-11, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Gemerald"
+  },
+  {
+    "monster": "Ore12",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK12", "chance": 1e-11, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Topazium"
+  },
+  {
+    "monster": "Ore13",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK13", "chance": 7e-12, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Quartz"
+  },
+  {
+    "monster": "Ore14",
+    "drops": [
+      {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+      {"item": "CardsK14", "chance": 3e-12, "quantity": 1, "kind": "Card", "questLink": null},
+      {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+    ],
+    "displayName": "Behemoure"
+  },
+  {
     "monster": "Motherlode",
     "drops": [
       {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},

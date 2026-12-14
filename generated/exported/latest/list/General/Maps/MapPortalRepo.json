@@ -25,10 +25,10 @@
   },
   {
     "id": 3,
-    "portalRequirements": [150, 10],
+    "portalRequirements": [100, 10],
     "maxOnScreen": 34,
-    "worldMapLabelX": null,
-    "worldMapLabelY": null,
+    "worldMapLabelX": 381,
+    "worldMapLabelY": 244,
     "worldMapUnlockOnly": false
   },
   {
@@ -201,10 +201,10 @@
   },
   {
     "id": 25,
-    "portalRequirements": [0],
-    "maxOnScreen": 0,
-    "worldMapLabelX": null,
-    "worldMapLabelY": null,
+    "portalRequirements": [200],
+    "maxOnScreen": 19,
+    "worldMapLabelX": 354,
+    "worldMapLabelY": 258,
     "worldMapUnlockOnly": false
   },
   {
@@ -265,26 +265,26 @@
   },
   {
     "id": 33,
-    "portalRequirements": [0],
+    "portalRequirements": [350],
     "maxOnScreen": 0,
-    "worldMapLabelX": null,
-    "worldMapLabelY": null,
+    "worldMapLabelX": 342,
+    "worldMapLabelY": 278,
     "worldMapUnlockOnly": false
   },
   {
     "id": 34,
-    "portalRequirements": [0],
+    "portalRequirements": [500],
     "maxOnScreen": 0,
-    "worldMapLabelX": null,
-    "worldMapLabelY": null,
+    "worldMapLabelX": 307,
+    "worldMapLabelY": 290,
     "worldMapUnlockOnly": false
   },
   {
     "id": 35,
-    "portalRequirements": [0],
+    "portalRequirements": [750],
     "maxOnScreen": 0,
-    "worldMapLabelX": null,
-    "worldMapLabelY": null,
+    "worldMapLabelX": 305,
+    "worldMapLabelY": 254,
     "worldMapUnlockOnly": false
   },
   {
@@ -353,18 +353,18 @@
   },
   {
     "id": 44,
-    "portalRequirements": [0],
+    "portalRequirements": [1000],
     "maxOnScreen": 0,
-    "worldMapLabelX": null,
-    "worldMapLabelY": null,
+    "worldMapLabelX": 264,
+    "worldMapLabelY": 261,
     "worldMapUnlockOnly": false
   },
   {
     "id": 45,
-    "portalRequirements": [0],
+    "portalRequirements": [1500],
     "maxOnScreen": 0,
-    "worldMapLabelX": null,
-    "worldMapLabelY": null,
+    "worldMapLabelX": 225,
+    "worldMapLabelY": 279,
     "worldMapUnlockOnly": false
   },
   {

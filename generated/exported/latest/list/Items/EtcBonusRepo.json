@@ -106,5 +106,9 @@
   {"id": 105, "bonus": "% KILLS IN WORLD 7"},
   {"id": 106, "bonus": "% BONUS MC DROPS"},
   {"id": 107, "bonus": "% MARBLE DROP"},
-  {"id": 108, "bonus": "% RESEARCH EXP"}
+  {"id": 108, "bonus": "% RESEARCH EXP"},
+  {"id": 109, "bonus": "% MINING XP MULTI"},
+  {"id": 110, "bonus": "% MINING EFF MULTI"},
+  {"id": 111, "bonus": "% MINING AFK GAIN"},
+  {"id": 112, "bonus": "% EXTRA MINING EFF"}
 ]

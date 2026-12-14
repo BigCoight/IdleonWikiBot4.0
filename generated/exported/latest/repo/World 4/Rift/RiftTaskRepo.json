@@ -10,6 +10,7 @@
       23,
       31,
       60,
+      65,
       75,
       76,
       77,
@@ -53,13 +54,13 @@
     "id": 3,
     "description": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
     "requirement": 4,
-    "levels": [4, 6, 18, 27, 37, 46, 62]
+    "levels": [4, 6, 18, 27, 37, 46, 62, 67]
   },
   "4": {
     "id": 4,
     "description": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
     "requirement": 3,
-    "levels": [2, 13, 20, 33, 40]
+    "levels": [2, 13, 20, 33, 40, 66]
   },
   "5": {
     "id": 5,
@@ -71,7 +72,7 @@
     "id": 6,
     "description": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR...",
     "requirement": 180,
-    "levels": [7, 17, 28, 42]
+    "levels": [7, 17, 28, 42, 68]
   },
   "7": {
     "id": 7,
@@ -89,18 +90,7 @@
     "id": 9,
     "description": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE...",
     "requirement": 1,
-    "levels": [
-      65,
-      66,
-      67,
-      68,
-      69,
-      70,
-      71,
-      72,
-      73,
-      74
-    ]
+    "levels": [70, 71, 72, 73, 74]
   },
   "10": {
     "id": 10,
@@ -148,7 +138,7 @@
     "id": 14,
     "description": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE { SO FAR...",
     "requirement": 11,
-    "levels": [59, 63]
+    "levels": [59, 63, 69]
   },
   "15": {
     "id": 15,

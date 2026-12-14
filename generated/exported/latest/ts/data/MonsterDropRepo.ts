@@ -12311,6 +12311,384 @@ export const initMonsterDropRepo = () => {
             "displayName": "Prehistrium"
         }),
         new EnemyTableBase(263, <EnemyTableModel>{
+            "monster": "Ore1",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK1",
+                    "chance": 1e-07,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Sparkie"
+        }),
+        new EnemyTableBase(264, <EnemyTableModel>{
+            "monster": "Ore2",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK2",
+                    "chance": 6e-08,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Flintil"
+        }),
+        new EnemyTableBase(265, <EnemyTableModel>{
+            "monster": "Ore3",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK3",
+                    "chance": 4e-08,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Lunarite"
+        }),
+        new EnemyTableBase(266, <EnemyTableModel>{
+            "monster": "Ore4",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK4",
+                    "chance": 2e-08,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Celestium"
+        }),
+        new EnemyTableBase(267, <EnemyTableModel>{
+            "monster": "Ore5",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK5",
+                    "chance": 1e-08,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Faberge"
+        }),
+        new EnemyTableBase(268, <EnemyTableModel>{
+            "monster": "Ore6",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK6",
+                    "chance": 5e-09,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Vampirium"
+        }),
+        new EnemyTableBase(269, <EnemyTableModel>{
+            "monster": "Ore7",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK7",
+                    "chance": 2e-09,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Glausse"
+        }),
+        new EnemyTableBase(270, <EnemyTableModel>{
+            "monster": "Ore8",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK8",
+                    "chance": 8e-10,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Evermere"
+        }),
+        new EnemyTableBase(271, <EnemyTableModel>{
+            "monster": "Ore9",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK9",
+                    "chance": 5e-10,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Molt"
+        }),
+        new EnemyTableBase(272, <EnemyTableModel>{
+            "monster": "Ore10",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK10",
+                    "chance": 1e-10,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Bauble"
+        }),
+        new EnemyTableBase(273, <EnemyTableModel>{
+            "monster": "Ore11",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK11",
+                    "chance": 2e-11,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Gemerald"
+        }),
+        new EnemyTableBase(274, <EnemyTableModel>{
+            "monster": "Ore12",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK12",
+                    "chance": 1e-11,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Topazium"
+        }),
+        new EnemyTableBase(275, <EnemyTableModel>{
+            "monster": "Ore13",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK13",
+                    "chance": 7e-12,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Quartz"
+        }),
+        new EnemyTableBase(276, <EnemyTableModel>{
+            "monster": "Ore14",
+            "drops": [
+                {
+                    "item": "COIN",
+                    "chance": 0,
+                    "quantity": 0,
+                    "kind": DropKindEnum.Coin,
+                    "questLink": undefined
+                },
+                {
+                    "item": "CardsK14",
+                    "chance": 3e-12,
+                    "quantity": 1,
+                    "kind": DropKindEnum.Card,
+                    "questLink": undefined
+                },
+                {
+                    "item": "DropTable4",
+                    "chance": 0.015,
+                    "quantity": 2,
+                    "kind": DropKindEnum.SubTable,
+                    "questLink": undefined
+                }
+            ],
+            "displayName": "Behemoure"
+        }),
+        new EnemyTableBase(277, <EnemyTableModel>{
             "monster": "Motherlode",
             "drops": [
                 {
@@ -12337,7 +12715,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Motherlode"
         }),
-        new EnemyTableBase(264, <EnemyTableModel>{
+        new EnemyTableBase(278, <EnemyTableModel>{
             "monster": "Bug14",
             "drops": [
                 {
@@ -12364,7 +12742,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fractalfly"
         }),
-        new EnemyTableBase(265, <EnemyTableModel>{
+        new EnemyTableBase(279, <EnemyTableModel>{
             "monster": "MotherlodeTREE",
             "drops": [
                 {
@@ -12391,7 +12769,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Evertree"
         }),
-        new EnemyTableBase(266, <EnemyTableModel>{
+        new EnemyTableBase(280, <EnemyTableModel>{
             "monster": "MotherlodeFISH",
             "drops": [
                 {
@@ -12418,7 +12796,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Trench Fish"
         }),
-        new EnemyTableBase(267, <EnemyTableModel>{
+        new EnemyTableBase(281, <EnemyTableModel>{
             "monster": "OakTree",
             "drops": [
                 {
@@ -12445,7 +12823,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Oak Tree"
         }),
-        new EnemyTableBase(268, <EnemyTableModel>{
+        new EnemyTableBase(282, <EnemyTableModel>{
             "monster": "BirchTree",
             "drops": [
                 {
@@ -12472,7 +12850,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Birch Tree"
         }),
-        new EnemyTableBase(269, <EnemyTableModel>{
+        new EnemyTableBase(283, <EnemyTableModel>{
             "monster": "JungleTree",
             "drops": [
                 {
@@ -12499,7 +12877,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Jungle Tree"
         }),
-        new EnemyTableBase(270, <EnemyTableModel>{
+        new EnemyTableBase(284, <EnemyTableModel>{
             "monster": "ForestTree",
             "drops": [
                 {
@@ -12526,7 +12904,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Forest Tree"
         }),
-        new EnemyTableBase(271, <EnemyTableModel>{
+        new EnemyTableBase(285, <EnemyTableModel>{
             "monster": "StumpTree",
             "drops": [
                 {
@@ -12553,7 +12931,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Stump Tree"
         }),
-        new EnemyTableBase(272, <EnemyTableModel>{
+        new EnemyTableBase(286, <EnemyTableModel>{
             "monster": "ToiletTree",
             "drops": [
                 {
@@ -12580,7 +12958,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Toilet Tree"
         }),
-        new EnemyTableBase(273, <EnemyTableModel>{
+        new EnemyTableBase(287, <EnemyTableModel>{
             "monster": "PalmTree",
             "drops": [
                 {
@@ -12607,7 +12985,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Palm Tree"
         }),
-        new EnemyTableBase(274, <EnemyTableModel>{
+        new EnemyTableBase(288, <EnemyTableModel>{
             "monster": "SaharanFoal",
             "drops": [
                 {
@@ -12634,7 +13012,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Saharan Foal"
         }),
-        new EnemyTableBase(275, <EnemyTableModel>{
+        new EnemyTableBase(289, <EnemyTableModel>{
             "monster": "Tree7",
             "drops": [
                 {
@@ -12661,7 +13039,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Wispy Tree"
         }),
-        new EnemyTableBase(276, <EnemyTableModel>{
+        new EnemyTableBase(290, <EnemyTableModel>{
             "monster": "AlienTree",
             "drops": [
                 {
@@ -12688,7 +13066,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Alien Tree"
         }),
-        new EnemyTableBase(277, <EnemyTableModel>{
+        new EnemyTableBase(291, <EnemyTableModel>{
             "monster": "Tree8",
             "drops": [
                 {
@@ -12715,7 +13093,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Cubed Tree"
         }),
-        new EnemyTableBase(278, <EnemyTableModel>{
+        new EnemyTableBase(292, <EnemyTableModel>{
             "monster": "Tree9",
             "drops": [
                 {
@@ -12742,7 +13120,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Maple Tree"
         }),
-        new EnemyTableBase(279, <EnemyTableModel>{
+        new EnemyTableBase(293, <EnemyTableModel>{
             "monster": "Tree10",
             "drops": [
                 {
@@ -12769,7 +13147,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Dandelioli Tree"
         }),
-        new EnemyTableBase(280, <EnemyTableModel>{
+        new EnemyTableBase(294, <EnemyTableModel>{
             "monster": "Tree11",
             "drops": [
                 {
@@ -12796,7 +13174,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Equinox Willow"
         }),
-        new EnemyTableBase(281, <EnemyTableModel>{
+        new EnemyTableBase(295, <EnemyTableModel>{
             "monster": "Tree12",
             "drops": [
                 {
@@ -12823,7 +13201,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Bamboo"
         }),
-        new EnemyTableBase(282, <EnemyTableModel>{
+        new EnemyTableBase(296, <EnemyTableModel>{
             "monster": "Tree13",
             "drops": [
                 {
@@ -12850,7 +13228,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Effervescent Eucalyptus"
         }),
-        new EnemyTableBase(283, <EnemyTableModel>{
+        new EnemyTableBase(297, <EnemyTableModel>{
             "monster": "Tree14",
             "drops": [
                 {
@@ -12877,7 +13255,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Ancient Seaweed"
         }),
-        new EnemyTableBase(284, <EnemyTableModel>{
+        new EnemyTableBase(298, <EnemyTableModel>{
             "monster": "BirchTree2",
             "drops": [
                 {
@@ -12897,7 +13275,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": undefined
         }),
-        new EnemyTableBase(285, <EnemyTableModel>{
+        new EnemyTableBase(299, <EnemyTableModel>{
             "monster": "BirchTree3",
             "drops": [
                 {
@@ -12917,7 +13295,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": undefined
         }),
-        new EnemyTableBase(286, <EnemyTableModel>{
+        new EnemyTableBase(300, <EnemyTableModel>{
             "monster": "FishSmall",
             "drops": [
                 {
@@ -12937,7 +13315,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Small Fish"
         }),
-        new EnemyTableBase(287, <EnemyTableModel>{
+        new EnemyTableBase(301, <EnemyTableModel>{
             "monster": "FishMed",
             "drops": [
                 {
@@ -12957,7 +13335,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Medium Fish"
         }),
-        new EnemyTableBase(288, <EnemyTableModel>{
+        new EnemyTableBase(302, <EnemyTableModel>{
             "monster": "FishBig",
             "drops": [
                 {
@@ -12977,7 +13355,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Large Fish"
         }),
-        new EnemyTableBase(289, <EnemyTableModel>{
+        new EnemyTableBase(303, <EnemyTableModel>{
             "monster": "FishEquinox",
             "drops": [
                 {
@@ -12997,7 +13375,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Equinox Fish"
         }),
-        new EnemyTableBase(290, <EnemyTableModel>{
+        new EnemyTableBase(304, <EnemyTableModel>{
             "monster": "Fish1",
             "drops": [
                 {
@@ -13017,7 +13395,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Goldfish"
         }),
-        new EnemyTableBase(291, <EnemyTableModel>{
+        new EnemyTableBase(305, <EnemyTableModel>{
             "monster": "Fish2",
             "drops": [
                 {
@@ -13037,7 +13415,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Hermit Can"
         }),
-        new EnemyTableBase(292, <EnemyTableModel>{
+        new EnemyTableBase(306, <EnemyTableModel>{
             "monster": "Fish3",
             "drops": [
                 {
@@ -13057,7 +13435,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Jellyfish"
         }),
-        new EnemyTableBase(293, <EnemyTableModel>{
+        new EnemyTableBase(307, <EnemyTableModel>{
             "monster": "Fish4",
             "drops": [
                 {
@@ -13077,7 +13455,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Bloach"
         }),
-        new EnemyTableBase(294, <EnemyTableModel>{
+        new EnemyTableBase(308, <EnemyTableModel>{
             "monster": "Fish5",
             "drops": [
                 {
@@ -13097,7 +13475,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Skelefish"
         }),
-        new EnemyTableBase(295, <EnemyTableModel>{
+        new EnemyTableBase(309, <EnemyTableModel>{
             "monster": "Fish6",
             "drops": [
                 {
@@ -13117,7 +13495,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Shark"
         }),
-        new EnemyTableBase(296, <EnemyTableModel>{
+        new EnemyTableBase(310, <EnemyTableModel>{
             "monster": "Fish7",
             "drops": [
                 {
@@ -13137,7 +13515,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Manta Ray"
         }),
-        new EnemyTableBase(297, <EnemyTableModel>{
+        new EnemyTableBase(311, <EnemyTableModel>{
             "monster": "Fish8",
             "drops": [
                 {
@@ -13157,7 +13535,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Kraken"
         }),
-        new EnemyTableBase(298, <EnemyTableModel>{
+        new EnemyTableBase(312, <EnemyTableModel>{
             "monster": "Fish9",
             "drops": [
                 {
@@ -13177,7 +13555,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Icefish"
         }),
-        new EnemyTableBase(299, <EnemyTableModel>{
+        new EnemyTableBase(313, <EnemyTableModel>{
             "monster": "Fish10",
             "drops": [
                 {
@@ -13197,7 +13575,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Shellfish"
         }),
-        new EnemyTableBase(300, <EnemyTableModel>{
+        new EnemyTableBase(314, <EnemyTableModel>{
             "monster": "Fish11",
             "drops": [
                 {
@@ -13217,7 +13595,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Jumbo Shrimp"
         }),
-        new EnemyTableBase(301, <EnemyTableModel>{
+        new EnemyTableBase(315, <EnemyTableModel>{
             "monster": "Fish12",
             "drops": [
                 {
@@ -13237,7 +13615,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Caulifish"
         }),
-        new EnemyTableBase(302, <EnemyTableModel>{
+        new EnemyTableBase(316, <EnemyTableModel>{
             "monster": "Fish13",
             "drops": [
                 {
@@ -13257,7 +13635,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Equinox Fish"
         }),
-        new EnemyTableBase(303, <EnemyTableModel>{
+        new EnemyTableBase(317, <EnemyTableModel>{
             "monster": "Fish14",
             "drops": [
                 {
@@ -13277,7 +13655,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Trench Fish"
         }),
-        new EnemyTableBase(304, <EnemyTableModel>{
+        new EnemyTableBase(318, <EnemyTableModel>{
             "monster": "BugNest1",
             "drops": [
                 {
@@ -13297,7 +13675,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fly Nest"
         }),
-        new EnemyTableBase(305, <EnemyTableModel>{
+        new EnemyTableBase(319, <EnemyTableModel>{
             "monster": "BugNest2",
             "drops": [
                 {
@@ -13317,7 +13695,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Butterfly Bar"
         }),
-        new EnemyTableBase(306, <EnemyTableModel>{
+        new EnemyTableBase(320, <EnemyTableModel>{
             "monster": "BugNest3",
             "drops": [
                 {
@@ -13337,7 +13715,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Sentient Bowl"
         }),
-        new EnemyTableBase(307, <EnemyTableModel>{
+        new EnemyTableBase(321, <EnemyTableModel>{
             "monster": "BugNest4",
             "drops": [
                 {
@@ -13357,7 +13735,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Grocery Bag"
         }),
-        new EnemyTableBase(308, <EnemyTableModel>{
+        new EnemyTableBase(322, <EnemyTableModel>{
             "monster": "BugNest5",
             "drops": [
                 {
@@ -13377,7 +13755,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Snowden"
         }),
-        new EnemyTableBase(309, <EnemyTableModel>{
+        new EnemyTableBase(323, <EnemyTableModel>{
             "monster": "BugNest6",
             "drops": [
                 {
@@ -13397,7 +13775,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Icicle Nest"
         }),
-        new EnemyTableBase(310, <EnemyTableModel>{
+        new EnemyTableBase(324, <EnemyTableModel>{
             "monster": "BugNest7",
             "drops": [
                 {
@@ -13417,7 +13795,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Bee Hive"
         }),
-        new EnemyTableBase(311, <EnemyTableModel>{
+        new EnemyTableBase(325, <EnemyTableModel>{
             "monster": "BugNest8",
             "drops": [
                 {
@@ -13437,7 +13815,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fairy Hovel"
         }),
-        new EnemyTableBase(312, <EnemyTableModel>{
+        new EnemyTableBase(326, <EnemyTableModel>{
             "monster": "BugNest9",
             "drops": [
                 {
@@ -13457,7 +13835,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Scarab Nest"
         }),
-        new EnemyTableBase(313, <EnemyTableModel>{
+        new EnemyTableBase(327, <EnemyTableModel>{
             "monster": "BugNest10",
             "drops": [
                 {
@@ -13477,7 +13855,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Mote Hovel"
         }),
-        new EnemyTableBase(314, <EnemyTableModel>{
+        new EnemyTableBase(328, <EnemyTableModel>{
             "monster": "BugNest11",
             "drops": [
                 {
@@ -13497,7 +13875,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Equinox Nest"
         }),
-        new EnemyTableBase(315, <EnemyTableModel>{
+        new EnemyTableBase(329, <EnemyTableModel>{
             "monster": "BugNest12",
             "drops": [
                 {
@@ -13517,7 +13895,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Ladybug Nest"
         }),
-        new EnemyTableBase(316, <EnemyTableModel>{
+        new EnemyTableBase(330, <EnemyTableModel>{
             "monster": "BugNest13",
             "drops": [
                 {
@@ -13537,7 +13915,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Firefly Nest"
         }),
-        new EnemyTableBase(317, <EnemyTableModel>{
+        new EnemyTableBase(331, <EnemyTableModel>{
             "monster": "BugNest14",
             "drops": [
                 {
@@ -13557,7 +13935,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fractal Nest"
         }),
-        new EnemyTableBase(318, <EnemyTableModel>{
+        new EnemyTableBase(332, <EnemyTableModel>{
             "monster": "BugNest15",
             "drops": [
                 {
@@ -13577,7 +13955,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Litter Nest"
         }),
-        new EnemyTableBase(319, <EnemyTableModel>{
+        new EnemyTableBase(333, <EnemyTableModel>{
             "monster": "Bug1",
             "drops": [
                 {
@@ -13604,7 +13982,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Flies"
         }),
-        new EnemyTableBase(320, <EnemyTableModel>{
+        new EnemyTableBase(334, <EnemyTableModel>{
             "monster": "Bug2",
             "drops": [
                 {
@@ -13645,7 +14023,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Butterflies"
         }),
-        new EnemyTableBase(321, <EnemyTableModel>{
+        new EnemyTableBase(335, <EnemyTableModel>{
             "monster": "Bug3",
             "drops": [
                 {
@@ -13672,7 +14050,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Sentient Cereal"
         }),
-        new EnemyTableBase(322, <EnemyTableModel>{
+        new EnemyTableBase(336, <EnemyTableModel>{
             "monster": "Bug4",
             "drops": [
                 {
@@ -13699,7 +14077,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fruitflies"
         }),
-        new EnemyTableBase(323, <EnemyTableModel>{
+        new EnemyTableBase(337, <EnemyTableModel>{
             "monster": "Bug5",
             "drops": [
                 {
@@ -13726,7 +14104,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Mosquisnow"
         }),
-        new EnemyTableBase(324, <EnemyTableModel>{
+        new EnemyTableBase(338, <EnemyTableModel>{
             "monster": "Bug6",
             "drops": [
                 {
@@ -13753,7 +14131,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Flycicle"
         }),
-        new EnemyTableBase(325, <EnemyTableModel>{
+        new EnemyTableBase(339, <EnemyTableModel>{
             "monster": "Bug7",
             "drops": [
                 {
@@ -13780,7 +14158,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Bumble Bee"
         }),
-        new EnemyTableBase(326, <EnemyTableModel>{
+        new EnemyTableBase(340, <EnemyTableModel>{
             "monster": "Bug8",
             "drops": [
                 {
@@ -13807,7 +14185,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fairy"
         }),
-        new EnemyTableBase(327, <EnemyTableModel>{
+        new EnemyTableBase(341, <EnemyTableModel>{
             "monster": "Bug9",
             "drops": [
                 {
@@ -13834,7 +14212,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Scarab"
         }),
-        new EnemyTableBase(328, <EnemyTableModel>{
+        new EnemyTableBase(342, <EnemyTableModel>{
             "monster": "Bug10",
             "drops": [
                 {
@@ -13861,7 +14239,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Dust Mote"
         }),
-        new EnemyTableBase(329, <EnemyTableModel>{
+        new EnemyTableBase(343, <EnemyTableModel>{
             "monster": "Bug11",
             "drops": [
                 {
@@ -13888,7 +14266,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Dream Particulate"
         }),
-        new EnemyTableBase(330, <EnemyTableModel>{
+        new EnemyTableBase(344, <EnemyTableModel>{
             "monster": "Bug12",
             "drops": [
                 {
@@ -13915,7 +14293,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Ladybug"
         }),
-        new EnemyTableBase(331, <EnemyTableModel>{
+        new EnemyTableBase(345, <EnemyTableModel>{
             "monster": "Bug13",
             "drops": [
                 {
@@ -13942,7 +14320,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Firefly"
         }),
-        new EnemyTableBase(332, <EnemyTableModel>{
+        new EnemyTableBase(346, <EnemyTableModel>{
             "monster": "Bug15",
             "drops": [
                 {
@@ -13969,7 +14347,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Litterbug"
         }),
-        new EnemyTableBase(333, <EnemyTableModel>{
+        new EnemyTableBase(347, <EnemyTableModel>{
             "monster": "SoulCard1",
             "drops": [
                 {
@@ -14017,7 +14395,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Forest Soul"
         }),
-        new EnemyTableBase(334, <EnemyTableModel>{
+        new EnemyTableBase(348, <EnemyTableModel>{
             "monster": "SoulCard2",
             "drops": [
                 {
@@ -14065,7 +14443,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Dune Soul"
         }),
-        new EnemyTableBase(335, <EnemyTableModel>{
+        new EnemyTableBase(349, <EnemyTableModel>{
             "monster": "SoulCard3",
             "drops": [
                 {
@@ -14113,7 +14491,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Rooted Soul"
         }),
-        new EnemyTableBase(336, <EnemyTableModel>{
+        new EnemyTableBase(350, <EnemyTableModel>{
             "monster": "SoulCard4",
             "drops": [
                 {
@@ -14161,7 +14539,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Frigid Soul"
         }),
-        new EnemyTableBase(337, <EnemyTableModel>{
+        new EnemyTableBase(351, <EnemyTableModel>{
             "monster": "SoulCard5",
             "drops": [
                 {
@@ -14209,7 +14587,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Squishy Soul"
         }),
-        new EnemyTableBase(338, <EnemyTableModel>{
+        new EnemyTableBase(352, <EnemyTableModel>{
             "monster": "SoulCard6",
             "drops": [
                 {
@@ -14257,7 +14635,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Oozie Soul"
         }),
-        new EnemyTableBase(339, <EnemyTableModel>{
+        new EnemyTableBase(353, <EnemyTableModel>{
             "monster": "SoulCard7",
             "drops": [
                 {
@@ -14305,7 +14683,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Breezy Soul"
         }),
-        new EnemyTableBase(340, <EnemyTableModel>{
+        new EnemyTableBase(354, <EnemyTableModel>{
             "monster": "SoulCard8",
             "drops": [
                 {
@@ -14353,7 +14731,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Deepsea Soul"
         }),
-        new EnemyTableBase(341, <EnemyTableModel>{
+        new EnemyTableBase(355, <EnemyTableModel>{
             "monster": "CritterCard1",
             "drops": [
                 {
@@ -14380,7 +14758,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Froge"
         }),
-        new EnemyTableBase(342, <EnemyTableModel>{
+        new EnemyTableBase(356, <EnemyTableModel>{
             "monster": "CritterCard2",
             "drops": [
                 {
@@ -14407,7 +14785,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Crabbo"
         }),
-        new EnemyTableBase(343, <EnemyTableModel>{
+        new EnemyTableBase(357, <EnemyTableModel>{
             "monster": "CritterCard3",
             "drops": [
                 {
@@ -14434,7 +14812,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Scorpie"
         }),
-        new EnemyTableBase(344, <EnemyTableModel>{
+        new EnemyTableBase(358, <EnemyTableModel>{
             "monster": "CritterCard4",
             "drops": [
                 {
@@ -14461,7 +14839,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Mousey"
         }),
-        new EnemyTableBase(345, <EnemyTableModel>{
+        new EnemyTableBase(359, <EnemyTableModel>{
             "monster": "CritterCard5",
             "drops": [
                 {
@@ -14488,7 +14866,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Owlio"
         }),
-        new EnemyTableBase(346, <EnemyTableModel>{
+        new EnemyTableBase(360, <EnemyTableModel>{
             "monster": "CritterCard6",
             "drops": [
                 {
@@ -14515,7 +14893,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Pingy"
         }),
-        new EnemyTableBase(347, <EnemyTableModel>{
+        new EnemyTableBase(361, <EnemyTableModel>{
             "monster": "CritterCard7",
             "drops": [
                 {
@@ -14542,7 +14920,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Bunny"
         }),
-        new EnemyTableBase(348, <EnemyTableModel>{
+        new EnemyTableBase(362, <EnemyTableModel>{
             "monster": "CritterCard8",
             "drops": [
                 {
@@ -14569,7 +14947,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Dung Beat"
         }),
-        new EnemyTableBase(349, <EnemyTableModel>{
+        new EnemyTableBase(363, <EnemyTableModel>{
             "monster": "CritterCard9",
             "drops": [
                 {
@@ -14596,7 +14974,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Honker"
         }),
-        new EnemyTableBase(350, <EnemyTableModel>{
+        new EnemyTableBase(364, <EnemyTableModel>{
             "monster": "CritterCard10",
             "drops": [
                 {
@@ -14623,7 +15001,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Blobfish"
         }),
-        new EnemyTableBase(351, <EnemyTableModel>{
+        new EnemyTableBase(365, <EnemyTableModel>{
             "monster": "CritterCard11",
             "drops": [
                 {
@@ -14650,7 +15028,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Tuttle"
         }),
-        new EnemyTableBase(352, <EnemyTableModel>{
+        new EnemyTableBase(366, <EnemyTableModel>{
             "monster": "Spelunking0",
             "drops": [
                 {
@@ -14677,7 +15055,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fearful Tunnel"
         }),
-        new EnemyTableBase(353, <EnemyTableModel>{
+        new EnemyTableBase(367, <EnemyTableModel>{
             "monster": "Spelunking1",
             "drops": [
                 {
@@ -14704,7 +15082,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Decaying Crevasse"
         }),
-        new EnemyTableBase(354, <EnemyTableModel>{
+        new EnemyTableBase(368, <EnemyTableModel>{
             "monster": "Spelunking2",
             "drops": [
                 {
@@ -14731,7 +15109,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Buried Church"
         }),
-        new EnemyTableBase(355, <EnemyTableModel>{
+        new EnemyTableBase(369, <EnemyTableModel>{
             "monster": "Spelunking3",
             "drops": [
                 {
@@ -14758,7 +15136,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "One Way Opening"
         }),
-        new EnemyTableBase(356, <EnemyTableModel>{
+        new EnemyTableBase(370, <EnemyTableModel>{
             "monster": "Spelunking4",
             "drops": [
                 {
@@ -14785,7 +15163,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Plunder Cranny"
         }),
-        new EnemyTableBase(357, <EnemyTableModel>{
+        new EnemyTableBase(371, <EnemyTableModel>{
             "monster": "Spelunking5",
             "drops": [
                 {
@@ -14812,7 +15190,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Kelp Forest"
         }),
-        new EnemyTableBase(358, <EnemyTableModel>{
+        new EnemyTableBase(372, <EnemyTableModel>{
             "monster": "Spelunking6",
             "drops": [
                 {
@@ -14839,7 +15217,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Burned Tunnel"
         }),
-        new EnemyTableBase(359, <EnemyTableModel>{
+        new EnemyTableBase(373, <EnemyTableModel>{
             "monster": "SpelunkingCard0",
             "drops": [
                 {
@@ -14866,7 +15244,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Fearful Tunnel"
         }),
-        new EnemyTableBase(360, <EnemyTableModel>{
+        new EnemyTableBase(374, <EnemyTableModel>{
             "monster": "SpelunkingCard1",
             "drops": [
                 {
@@ -14893,7 +15271,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Decaying Crevasse"
         }),
-        new EnemyTableBase(361, <EnemyTableModel>{
+        new EnemyTableBase(375, <EnemyTableModel>{
             "monster": "SpelunkingCard2",
             "drops": [
                 {
@@ -14920,7 +15298,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Buried Church"
         }),
-        new EnemyTableBase(362, <EnemyTableModel>{
+        new EnemyTableBase(376, <EnemyTableModel>{
             "monster": "SpelunkingCard3",
             "drops": [
                 {
@@ -14947,7 +15325,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "One Way Opening"
         }),
-        new EnemyTableBase(363, <EnemyTableModel>{
+        new EnemyTableBase(377, <EnemyTableModel>{
             "monster": "SpelunkingCard4",
             "drops": [
                 {
@@ -14974,7 +15352,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Plunder Cranny"
         }),
-        new EnemyTableBase(364, <EnemyTableModel>{
+        new EnemyTableBase(378, <EnemyTableModel>{
             "monster": "SpelunkingCard5",
             "drops": [
                 {
@@ -15001,7 +15379,7 @@ export const initMonsterDropRepo = () => {
             ],
             "displayName": "Kelp Forest"
         }),
-        new EnemyTableBase(365, <EnemyTableModel>{
+        new EnemyTableBase(379, <EnemyTableModel>{
             "monster": "SpelunkingCard6",
             "drops": [
                 {

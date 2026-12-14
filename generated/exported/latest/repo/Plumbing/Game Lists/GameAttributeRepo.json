@@ -2589,5 +2589,32 @@
     "startingLength": 0,
     "values": [],
     "entries": []
+  },
+  "ResFund": {
+    "key": "ResFund",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  "DailyGiftPlush": {
+    "key": "DailyGiftPlush",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
+  },
+  "DailyGifts": {
+    "key": "DailyGifts",
+    "kind": "list",
+    "startsNumber": null,
+    "startsText": "",
+    "startingLength": 0,
+    "values": [],
+    "entries": []
   }
 }

@@ -4491,6 +4491,326 @@ export const initCardRepo = () => {
         new CardBase(224, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
+                "per": 25,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore1",
+            "id": "K1",
+            "tierRequirement": 10000,
+            "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+            "bonus": 25,
+            "displayName": "Sparkie Ore Card",
+            "category": "Extreme Resources",
+            "order": 1
+        }),
+        new CardBase(225, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 80,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore2",
+            "id": "K2",
+            "tierRequirement": 20000,
+            "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+            "bonus": 80,
+            "displayName": "Flintil Ore Card",
+            "category": "Extreme Resources",
+            "order": 2
+        }),
+        new CardBase(226, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 50,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore3",
+            "id": "K3",
+            "tierRequirement": 50000,
+            "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+            "bonus": 50,
+            "displayName": "Lunarite Ore Card",
+            "category": "Extreme Resources",
+            "order": 3
+        }),
+        new CardBase(227, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 5,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore4",
+            "id": "K4",
+            "tierRequirement": 100000,
+            "effect": new GameText("+{%_Multi_Ore_Drop_(Passive)"),
+            "bonus": 5,
+            "displayName": "Celestium Ore Card",
+            "category": "Extreme Resources",
+            "order": 4
+        }),
+        new CardBase(228, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 150,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore5",
+            "id": "K5",
+            "tierRequirement": 200000,
+            "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+            "bonus": 150,
+            "displayName": "Faberge Ore Card",
+            "category": "Extreme Resources",
+            "order": 5
+        }),
+        new CardBase(229, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 75,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore6",
+            "id": "K6",
+            "tierRequirement": 350000,
+            "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+            "bonus": 75,
+            "displayName": "Vampirium Ore Card",
+            "category": "Extreme Resources",
+            "order": 6
+        }),
+        new CardBase(230, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 100,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore7",
+            "id": "K7",
+            "tierRequirement": 500000,
+            "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+            "bonus": 100,
+            "displayName": "Glausse Ore Card",
+            "category": "Extreme Resources",
+            "order": 7
+        }),
+        new CardBase(231, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 250,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore8",
+            "id": "K8",
+            "tierRequirement": 1000000,
+            "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+            "bonus": 250,
+            "displayName": "Evermere Ore Card",
+            "category": "Extreme Resources",
+            "order": 8
+        }),
+        new CardBase(232, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 7,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore9",
+            "id": "K9",
+            "tierRequirement": 2000000,
+            "effect": new GameText("+{%_Multi_Ore_Drop_(Passive)"),
+            "bonus": 7,
+            "displayName": "Molt Ore Card",
+            "category": "Extreme Resources",
+            "order": 9
+        }),
+        new CardBase(233, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 300,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore10",
+            "id": "K10",
+            "tierRequirement": 2500000,
+            "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+            "bonus": 300,
+            "displayName": "Bauble Ore Card",
+            "category": "Extreme Resources",
+            "order": 10
+        }),
+        new CardBase(234, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 150,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore11",
+            "id": "K11",
+            "tierRequirement": 5000000,
+            "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+            "bonus": 150,
+            "displayName": "Gemerald Ore Card",
+            "category": "Extreme Resources",
+            "order": 11
+        }),
+        new CardBase(235, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 500,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore12",
+            "id": "K12",
+            "tierRequirement": 10000000,
+            "effect": new GameText("+{%_Mining_EXP_Multi_(Passive)"),
+            "bonus": 500,
+            "displayName": "Topazium Ore Card",
+            "category": "Extreme Resources",
+            "order": 12
+        }),
+        new CardBase(236, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 200,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore13",
+            "id": "K13",
+            "tierRequirement": 20000000,
+            "effect": new GameText("+{%_Mining_Effncy_Multi_(Passive)"),
+            "bonus": 200,
+            "displayName": "Quartz Ore Card",
+            "category": "Extreme Resources",
+            "order": 13
+        }),
+        new CardBase(237, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 18,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Ore14",
+            "id": "K14",
+            "tierRequirement": 35000000,
+            "effect": new GameText("+{%_Multi_Ore_Drop_(Passive)"),
+            "bonus": 18,
+            "displayName": "Behemoure Ore Card",
+            "category": "Extreme Resources",
+            "order": 14
+        }),
+        new CardBase(238, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Blank",
+            "id": "A0",
+            "tierRequirement": 10,
+            "effect": new GameText("+{%"),
+            "bonus": 3,
+            "displayName": "Green Mushroom Card",
+            "category": "Extreme Resources",
+            "order": 15
+        }),
+        new CardBase(239, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
+                "per": 3,
+                "base": 0,
+                "every": 0,
+                "x1": 0,
+                "x2": 0,
+                "round": "",
+                "formula": ""
+            },
+            "monster": "Blank",
+            "id": "A0",
+            "tierRequirement": 10,
+            "effect": new GameText("+{%"),
+            "bonus": 3,
+            "displayName": "Green Mushroom Card",
+            "category": "Extreme Resources",
+            "order": 16
+        }),
+        new CardBase(240, <CardModel>{
+            "bonusCurve": {
+                "kind": "add",
                 "per": 2,
                 "base": 0,
                 "every": 0,
@@ -4508,7 +4828,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 1
         }),
-        new CardBase(225, <CardModel>{
+        new CardBase(241, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2,
@@ -4528,7 +4848,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 2
         }),
-        new CardBase(226, <CardModel>{
+        new CardBase(242, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1.5,
@@ -4548,7 +4868,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 3
         }),
-        new CardBase(227, <CardModel>{
+        new CardBase(243, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 6,
@@ -4568,7 +4888,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 4
         }),
-        new CardBase(228, <CardModel>{
+        new CardBase(244, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2.5,
@@ -4588,7 +4908,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 5
         }),
-        new CardBase(229, <CardModel>{
+        new CardBase(245, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 20,
@@ -4608,7 +4928,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 6
         }),
-        new CardBase(230, <CardModel>{
+        new CardBase(246, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 15,
@@ -4628,7 +4948,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 7
         }),
-        new CardBase(231, <CardModel>{
+        new CardBase(247, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 4,
@@ -4648,7 +4968,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 8
         }),
-        new CardBase(232, <CardModel>{
+        new CardBase(248, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -4668,7 +4988,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 9
         }),
-        new CardBase(233, <CardModel>{
+        new CardBase(249, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 7,
@@ -4688,7 +5008,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 10
         }),
-        new CardBase(234, <CardModel>{
+        new CardBase(250, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2,
@@ -4708,7 +5028,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 11
         }),
-        new CardBase(235, <CardModel>{
+        new CardBase(251, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 8,
@@ -4728,7 +5048,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 12
         }),
-        new CardBase(236, <CardModel>{
+        new CardBase(252, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 6,
@@ -4748,7 +5068,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 13
         }),
-        new CardBase(237, <CardModel>{
+        new CardBase(253, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 10,
@@ -4768,7 +5088,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 14
         }),
-        new CardBase(238, <CardModel>{
+        new CardBase(254, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -4788,7 +5108,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 15
         }),
-        new CardBase(239, <CardModel>{
+        new CardBase(255, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -4808,7 +5128,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 16
         }),
-        new CardBase(240, <CardModel>{
+        new CardBase(256, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 4,
@@ -4828,7 +5148,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 17
         }),
-        new CardBase(241, <CardModel>{
+        new CardBase(257, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -4848,7 +5168,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 18
         }),
-        new CardBase(242, <CardModel>{
+        new CardBase(258, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -4868,7 +5188,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 19
         }),
-        new CardBase(243, <CardModel>{
+        new CardBase(259, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 8,
@@ -4888,7 +5208,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 20
         }),
-        new CardBase(244, <CardModel>{
+        new CardBase(260, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 15,
@@ -4908,7 +5228,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 21
         }),
-        new CardBase(245, <CardModel>{
+        new CardBase(261, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 8,
@@ -4928,7 +5248,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 22
         }),
-        new CardBase(246, <CardModel>{
+        new CardBase(262, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 8,
@@ -4948,7 +5268,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 23
         }),
-        new CardBase(247, <CardModel>{
+        new CardBase(263, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -4968,7 +5288,7 @@ export const initCardRepo = () => {
             "category": "Dungeons",
             "order": 24
         }),
-        new CardBase(248, <CardModel>{
+        new CardBase(264, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2,
@@ -4988,7 +5308,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 1
         }),
-        new CardBase(249, <CardModel>{
+        new CardBase(265, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 10,
@@ -5008,7 +5328,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 2
         }),
-        new CardBase(250, <CardModel>{
+        new CardBase(266, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -5028,7 +5348,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 3
         }),
-        new CardBase(251, <CardModel>{
+        new CardBase(267, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1,
@@ -5048,7 +5368,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 4
         }),
-        new CardBase(252, <CardModel>{
+        new CardBase(268, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2.5,
@@ -5068,7 +5388,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 5
         }),
-        new CardBase(253, <CardModel>{
+        new CardBase(269, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2.5,
@@ -5088,7 +5408,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 6
         }),
-        new CardBase(254, <CardModel>{
+        new CardBase(270, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5108,7 +5428,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 7
         }),
-        new CardBase(255, <CardModel>{
+        new CardBase(271, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5128,7 +5448,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 8
         }),
-        new CardBase(256, <CardModel>{
+        new CardBase(272, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 6,
@@ -5148,7 +5468,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 9
         }),
-        new CardBase(257, <CardModel>{
+        new CardBase(273, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -5168,7 +5488,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 10
         }),
-        new CardBase(258, <CardModel>{
+        new CardBase(274, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3.75,
@@ -5188,7 +5508,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 11
         }),
-        new CardBase(259, <CardModel>{
+        new CardBase(275, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 15,
@@ -5208,7 +5528,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 12
         }),
-        new CardBase(260, <CardModel>{
+        new CardBase(276, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 12,
@@ -5228,7 +5548,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 13
         }),
-        new CardBase(261, <CardModel>{
+        new CardBase(277, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 8,
@@ -5248,7 +5568,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 14
         }),
-        new CardBase(262, <CardModel>{
+        new CardBase(278, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -5268,7 +5588,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 15
         }),
-        new CardBase(263, <CardModel>{
+        new CardBase(279, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1.5,
@@ -5288,7 +5608,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 16
         }),
-        new CardBase(264, <CardModel>{
+        new CardBase(280, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 6,
@@ -5308,7 +5628,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 17
         }),
-        new CardBase(265, <CardModel>{
+        new CardBase(281, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 6,
@@ -5328,7 +5648,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 18
         }),
-        new CardBase(266, <CardModel>{
+        new CardBase(282, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 10,
@@ -5348,7 +5668,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 19
         }),
-        new CardBase(267, <CardModel>{
+        new CardBase(283, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 7,
@@ -5368,7 +5688,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 20
         }),
-        new CardBase(268, <CardModel>{
+        new CardBase(284, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1.5,
@@ -5388,7 +5708,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 21
         }),
-        new CardBase(269, <CardModel>{
+        new CardBase(285, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 6,
@@ -5408,7 +5728,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 22
         }),
-        new CardBase(270, <CardModel>{
+        new CardBase(286, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 8,
@@ -5428,7 +5748,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 23
         }),
-        new CardBase(271, <CardModel>{
+        new CardBase(287, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 18,
@@ -5448,7 +5768,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 24
         }),
-        new CardBase(272, <CardModel>{
+        new CardBase(288, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2.5,
@@ -5468,7 +5788,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 25
         }),
-        new CardBase(273, <CardModel>{
+        new CardBase(289, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 12,
@@ -5488,7 +5808,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 26
         }),
-        new CardBase(274, <CardModel>{
+        new CardBase(290, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 8,
@@ -5508,7 +5828,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 27
         }),
-        new CardBase(275, <CardModel>{
+        new CardBase(291, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 20,
@@ -5528,7 +5848,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 28
         }),
-        new CardBase(276, <CardModel>{
+        new CardBase(292, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1,
@@ -5548,7 +5868,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 29
         }),
-        new CardBase(277, <CardModel>{
+        new CardBase(293, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5568,7 +5888,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 30
         }),
-        new CardBase(278, <CardModel>{
+        new CardBase(294, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5588,7 +5908,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 31
         }),
-        new CardBase(279, <CardModel>{
+        new CardBase(295, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5608,7 +5928,7 @@ export const initCardRepo = () => {
             "category": "Bosses",
             "order": 32
         }),
-        new CardBase(280, <CardModel>{
+        new CardBase(296, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5628,7 +5948,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 1
         }),
-        new CardBase(281, <CardModel>{
+        new CardBase(297, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5648,7 +5968,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 2
         }),
-        new CardBase(282, <CardModel>{
+        new CardBase(298, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5668,7 +5988,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 3
         }),
-        new CardBase(283, <CardModel>{
+        new CardBase(299, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5688,7 +6008,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 4
         }),
-        new CardBase(284, <CardModel>{
+        new CardBase(300, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -5708,7 +6028,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 5
         }),
-        new CardBase(285, <CardModel>{
+        new CardBase(301, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 4,
@@ -5728,7 +6048,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 6
         }),
-        new CardBase(286, <CardModel>{
+        new CardBase(302, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5748,7 +6068,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 7
         }),
-        new CardBase(287, <CardModel>{
+        new CardBase(303, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5768,7 +6088,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 8
         }),
-        new CardBase(288, <CardModel>{
+        new CardBase(304, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5788,7 +6108,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 9
         }),
-        new CardBase(289, <CardModel>{
+        new CardBase(305, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1,
@@ -5808,7 +6128,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 10
         }),
-        new CardBase(290, <CardModel>{
+        new CardBase(306, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1,
@@ -5828,7 +6148,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 11
         }),
-        new CardBase(291, <CardModel>{
+        new CardBase(307, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2,
@@ -5848,7 +6168,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 12
         }),
-        new CardBase(292, <CardModel>{
+        new CardBase(308, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5868,7 +6188,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 13
         }),
-        new CardBase(293, <CardModel>{
+        new CardBase(309, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1,
@@ -5888,7 +6208,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 14
         }),
-        new CardBase(294, <CardModel>{
+        new CardBase(310, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 4,
@@ -5908,7 +6228,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 15
         }),
-        new CardBase(295, <CardModel>{
+        new CardBase(311, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -5928,7 +6248,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 16
         }),
-        new CardBase(296, <CardModel>{
+        new CardBase(312, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2,
@@ -5948,7 +6268,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 17
         }),
-        new CardBase(297, <CardModel>{
+        new CardBase(313, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2,
@@ -5968,7 +6288,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 18
         }),
-        new CardBase(298, <CardModel>{
+        new CardBase(314, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 4,
@@ -5988,7 +6308,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 19
         }),
-        new CardBase(299, <CardModel>{
+        new CardBase(315, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2,
@@ -6008,7 +6328,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 20
         }),
-        new CardBase(300, <CardModel>{
+        new CardBase(316, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 4,
@@ -6028,7 +6348,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 21
         }),
-        new CardBase(301, <CardModel>{
+        new CardBase(317, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 2,
@@ -6048,7 +6368,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 22
         }),
-        new CardBase(302, <CardModel>{
+        new CardBase(318, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -6068,7 +6388,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 23
         }),
-        new CardBase(303, <CardModel>{
+        new CardBase(319, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 4,
@@ -6088,7 +6408,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 24
         }),
-        new CardBase(304, <CardModel>{
+        new CardBase(320, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 5,
@@ -6108,7 +6428,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 25
         }),
-        new CardBase(305, <CardModel>{
+        new CardBase(321, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 1,
@@ -6128,7 +6448,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 26
         }),
-        new CardBase(306, <CardModel>{
+        new CardBase(322, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -6148,7 +6468,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 27
         }),
-        new CardBase(307, <CardModel>{
+        new CardBase(323, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -6168,7 +6488,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 28
         }),
-        new CardBase(308, <CardModel>{
+        new CardBase(324, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -6188,7 +6508,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 29
         }),
-        new CardBase(309, <CardModel>{
+        new CardBase(325, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -6208,7 +6528,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 30
         }),
-        new CardBase(310, <CardModel>{
+        new CardBase(326, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,
@@ -6228,7 +6548,7 @@ export const initCardRepo = () => {
             "category": "Event",
             "order": 31
         }),
-        new CardBase(311, <CardModel>{
+        new CardBase(327, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
                 "per": 3,

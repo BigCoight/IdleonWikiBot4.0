@@ -3342,7 +3342,7 @@
     "mapData": {
       "enemy": "poopSmall",
       "world": "Blunder Hills",
-      "map": {"id": 8, "internalName": "SewerA", "name": "Poopy Sewers"},
+      "map": {"id": 8, "internalName": "SewerA", "name": "Ploppy Sewers"},
       "portalRequirements": [20000],
       "displayName": "Poop"
     },
@@ -13473,6 +13473,36 @@
     "navigation": null,
     "boss": null
   },
+  "OM1": {
+    "internalName": "OM1",
+    "displayName": "Ore Muncher",
+    "details": {
+      "internalName": "OM1",
+      "name": "Ore Muncher",
+      "afkType": "FIGHTING",
+      "monsterFace": 23,
+      "monsterOffsetX": 38,
+      "monsterOffsetY": 47,
+      "heightOfMonster": 80,
+      "monsterMoving": 1,
+      "movingFrame": 9,
+      "deathFrame": 18,
+      "respawnTime": 40,
+      "monsterHpTotal": 14000,
+      "type": "Monster",
+      "specialType": "_",
+      "expGiven": 420,
+      "expType": 0,
+      "defence": 1,
+      "moveSpeed": 4,
+      "damages": [2, 1],
+      "bossHpBar": false
+    },
+    "drops": null,
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
   "fm_frog": {
     "internalName": "fm_frog",
     "displayName": "Abacus Frog",
@@ -13870,7 +13900,7 @@
       "expGiven": 7000000,
       "expType": 0,
       "defence": 90000,
-      "moveSpeed": 4,
+      "moveSpeed": 5,
       "damages": [80000, 1],
       "bossHpBar": false
     },
@@ -13900,7 +13930,7 @@
       "expGiven": 7000000,
       "expType": 0,
       "defence": 90000,
-      "moveSpeed": 4,
+      "moveSpeed": 5,
       "damages": [80000, 1],
       "bossHpBar": false
     },
@@ -13930,7 +13960,7 @@
       "expGiven": 7000000,
       "expType": 0,
       "defence": 90000,
-      "moveSpeed": 3,
+      "moveSpeed": 4,
       "damages": [80000, 1],
       "bossHpBar": false
     },
@@ -13960,7 +13990,7 @@
       "expGiven": 7000000,
       "expType": 0,
       "defence": 90000,
-      "moveSpeed": 3,
+      "moveSpeed": 4,
       "damages": [80000, 1],
       "bossHpBar": false
     },
@@ -14425,6 +14455,580 @@
         {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
       ],
       "displayName": "Prehistrium"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "Ore1": {
+    "internalName": "Ore1",
+    "displayName": "Sparkie",
+    "details": {
+      "internalName": "Ore1",
+      "name": "Sparkie",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 30,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 10000000,
+      "expType": 1,
+      "defence": 75000000000,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore1",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK1", "chance": 1e-07, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Sparkie"
+    },
+    "mapData": {
+      "enemy": "Ore1",
+      "world": "Blunder Hills",
+      "map": {"id": 3, "internalName": "Miningz1", "name": "Firespark Gulch"},
+      "portalRequirements": [100, 10],
+      "displayName": "Sparkie"
+    },
+    "navigation": null,
+    "boss": null
+  },
+  "Ore2": {
+    "internalName": "Ore2",
+    "displayName": "Flintil",
+    "details": {
+      "internalName": "Ore2",
+      "name": "Flintil",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 32,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 25000000,
+      "expType": 1,
+      "defence": 2000000000000,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore2",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK2", "chance": 6e-08, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Flintil"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "Ore3": {
+    "internalName": "Ore3",
+    "displayName": "Lunarite",
+    "details": {
+      "internalName": "Ore3",
+      "name": "Lunarite",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 35,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 100000000,
+      "expType": 1,
+      "defence": 600000000000000,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore3",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK3", "chance": 4e-08, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Lunarite"
+    },
+    "mapData": {
+      "enemy": "Ore3",
+      "world": "Blunder Hills",
+      "map": {"id": 25, "internalName": "Miningz2", "name": "Astronomer Passageway"},
+      "portalRequirements": [200],
+      "displayName": "Lunarite"
+    },
+    "navigation": null,
+    "boss": null
+  },
+  "Ore4": {
+    "internalName": "Ore4",
+    "displayName": "Celestium",
+    "details": {
+      "internalName": "Ore4",
+      "name": "Celestium",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 40,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 500000000,
+      "expType": 1,
+      "defence": 10000000000000000,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore4",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK4", "chance": 2e-08, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Celestium"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "Ore5": {
+    "internalName": "Ore5",
+    "displayName": "Faberge",
+    "details": {
+      "internalName": "Ore5",
+      "name": "Faberge",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 42,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 4000000000,
+      "expType": 1,
+      "defence": 3000000000000000000,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore5",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK5", "chance": 1e-08, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Faberge"
+    },
+    "mapData": {
+      "enemy": "Ore5",
+      "world": "Blunder Hills",
+      "map": {"id": 33, "internalName": "Miningz3", "name": "Dwarven Upper Village"},
+      "portalRequirements": [350],
+      "displayName": "Faberge"
+    },
+    "navigation": null,
+    "boss": null
+  },
+  "Ore6": {
+    "internalName": "Ore6",
+    "displayName": "Vampirium",
+    "details": {
+      "internalName": "Ore6",
+      "name": "Vampirium",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 46,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 30000000000,
+      "expType": 1,
+      "defence": 499999999999999991611392,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore6",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK6", "chance": 5e-09, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Vampirium"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "Ore7": {
+    "internalName": "Ore7",
+    "displayName": "Glausse",
+    "details": {
+      "internalName": "Ore7",
+      "name": "Glausse",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 50,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 250000000000,
+      "expType": 1,
+      "defence": 24999999999999997858287714304,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore7",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK7", "chance": 2e-09, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Glausse"
+    },
+    "mapData": {
+      "enemy": "Ore7",
+      "world": "Blunder Hills",
+      "map": {"id": 34, "internalName": "Miningz4", "name": "Dwarven Lower Village"},
+      "portalRequirements": [500],
+      "displayName": "Glausse"
+    },
+    "navigation": null,
+    "boss": null
+  },
+  "Ore8": {
+    "internalName": "Ore8",
+    "displayName": "Evermere",
+    "details": {
+      "internalName": "Ore8",
+      "name": "Evermere",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 54,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 1000000000000,
+      "expType": 1,
+      "defence": 74999999999999999521022025924608,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore8",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK8", "chance": 8e-10, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Evermere"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "Ore9": {
+    "internalName": "Ore9",
+    "displayName": "Molt",
+    "details": {
+      "internalName": "Ore9",
+      "name": "Molt",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 58,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 5000000000000,
+      "expType": 1,
+      "defence": 99999999999999997748809823456034029568,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore9",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK9", "chance": 5e-10, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Molt"
+    },
+    "mapData": {
+      "enemy": "Ore9",
+      "world": "Blunder Hills",
+      "map": {"id": 35, "internalName": "Miningz5", "name": "Crimsondrop Cave"},
+      "portalRequirements": [750],
+      "displayName": "Molt"
+    },
+    "navigation": null,
+    "boss": null
+  },
+  "Ore10": {
+    "internalName": "Ore10",
+    "displayName": "Bauble",
+    "details": {
+      "internalName": "Ore10",
+      "name": "Bauble",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 60,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 60000000000000,
+      "expType": 1,
+      "defence": 900000000000000000164090133493466172772843520,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore10",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK10", "chance": 1e-10, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Bauble"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "Ore11": {
+    "internalName": "Ore11",
+    "displayName": "Gemerald",
+    "details": {
+      "internalName": "Ore11",
+      "name": "Gemerald",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 64,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 500000000000000,
+      "expType": 1,
+      "defence": 2000000000000000087691686090152394709268095303680,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore11",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK11", "chance": 2e-11, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Gemerald"
+    },
+    "mapData": {
+      "enemy": "Ore11",
+      "world": "Blunder Hills",
+      "map": {"id": 44, "internalName": "Miningz6", "name": "Glistening Gallows"},
+      "portalRequirements": [1000],
+      "displayName": "Gemerald"
+    },
+    "navigation": null,
+    "boss": null
+  },
+  "Ore12": {
+    "internalName": "Ore12",
+    "displayName": "Topazium",
+    "details": {
+      "internalName": "Ore12",
+      "name": "Topazium",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 70,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 1250000000000000,
+      "expType": 1,
+      "defence": 4000000000000000313166161618384975369221441199544467456,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore12",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK12", "chance": 1e-11, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Topazium"
+    },
+    "mapData": null,
+    "navigation": null,
+    "boss": null
+  },
+  "Ore13": {
+    "internalName": "Ore13",
+    "displayName": "Quartz",
+    "details": {
+      "internalName": "Ore13",
+      "name": "Quartz",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 70,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 7500000000000000,
+      "expType": 1,
+      "defence": 5000000000000000106602095047271984361506289356339824733871669248,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore13",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK13", "chance": 7e-12, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Quartz"
+    },
+    "mapData": {
+      "enemy": "Ore13",
+      "world": "Blunder Hills",
+      "map": {"id": 45, "internalName": "Miningz7", "name": "Blunder Mountain Core"},
+      "portalRequirements": [1500],
+      "displayName": "Quartz"
+    },
+    "navigation": null,
+    "boss": null
+  },
+  "Ore14": {
+    "internalName": "Ore14",
+    "displayName": "Behemoure",
+    "details": {
+      "internalName": "Ore14",
+      "name": "Behemoure",
+      "afkType": "MINING",
+      "monsterFace": 0,
+      "monsterOffsetX": 22,
+      "monsterOffsetY": 38,
+      "heightOfMonster": 70,
+      "monsterMoving": 0,
+      "movingFrame": 0,
+      "deathFrame": 1,
+      "respawnTime": 600,
+      "monsterHpTotal": 5,
+      "type": "Ore",
+      "specialType": "_",
+      "expGiven": 50000000000000000,
+      "expType": 1,
+      "defence": 1000000000000000072531436381529235126158374409646521955518210155479040,
+      "moveSpeed": 0,
+      "damages": [0, 1],
+      "bossHpBar": false
+    },
+    "drops": {
+      "monster": "Ore14",
+      "drops": [
+        {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},
+        {"item": "CardsK14", "chance": 3e-12, "quantity": 1, "kind": "Card", "questLink": null},
+        {"item": "DropTable4", "chance": 0.015, "quantity": 2, "kind": "SubTable", "questLink": null}
+      ],
+      "displayName": "Behemoure"
     },
     "mapData": null,
     "navigation": null,

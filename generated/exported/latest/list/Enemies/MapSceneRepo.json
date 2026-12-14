@@ -34,10 +34,10 @@
   {
     "mapIndex": 3,
     "mainNpc": "",
-    "afkTargetSide": "",
+    "afkTargetSide": "Ore2",
     "transitions": [
-      {"toMap": 10, "scene": "GrasslandaTown"},
-      {"toMap": 12, "scene": "GrasslandaTown"}
+      {"toMap": 13, "scene": "MininggF"},
+      {"toMap": 14, "scene": "Miningz2"}
     ],
     "npcNodes": []
   },
@@ -255,9 +255,10 @@
   {
     "mapIndex": 25,
     "mainNpc": "Nothing",
-    "afkTargetSide": "",
+    "afkTargetSide": "Ore4",
     "transitions": [
-      {"toMap": 13, "scene": "TreeInteriorA"}
+      {"toMap": 13, "scene": "Miningz1"},
+      {"toMap": 14, "scene": "Miningz3"}
     ],
     "npcNodes": []
   },
@@ -323,34 +324,38 @@
     "mainNpc": "",
     "afkTargetSide": "",
     "transitions": [
-      {"toMap": 13, "scene": "MininggE"}
+      {"toMap": 13, "scene": "MininggE"},
+      {"toMap": 14, "scene": "Miningz1"}
     ],
     "npcNodes": []
   },
   {
     "mapIndex": 33,
     "mainNpc": "",
-    "afkTargetSide": "map33",
+    "afkTargetSide": "Ore6",
     "transitions": [
-      {"toMap": 99, "scene": "SewerC"}
+      {"toMap": 17, "scene": "Miningz2"},
+      {"toMap": 18, "scene": "Miningz4"}
     ],
     "npcNodes": []
   },
   {
     "mapIndex": 34,
     "mainNpc": "",
-    "afkTargetSide": "map34",
+    "afkTargetSide": "Ore8",
     "transitions": [
-      {"toMap": 99, "scene": "MininggB"}
+      {"toMap": 17, "scene": "Miningz3"},
+      {"toMap": 18, "scene": "Miningz5"}
     ],
     "npcNodes": []
   },
   {
     "mapIndex": 35,
     "mainNpc": "",
-    "afkTargetSide": "map35",
+    "afkTargetSide": "Ore10",
     "transitions": [
-      {"toMap": 99, "scene": "MininggD"}
+      {"toMap": 19, "scene": "Miningz4"},
+      {"toMap": 20, "scene": "Miningz6"}
     ],
     "npcNodes": []
   },
@@ -425,15 +430,21 @@
   {
     "mapIndex": 44,
     "mainNpc": "Z",
-    "afkTargetSide": "Z",
-    "transitions": [],
+    "afkTargetSide": "Ore12",
+    "transitions": [
+      {"toMap": 15, "scene": "Miningz5"},
+      {"toMap": 16, "scene": "Miningz7"}
+    ],
     "npcNodes": []
   },
   {
     "mapIndex": 45,
     "mainNpc": "Z",
-    "afkTargetSide": "Z",
-    "transitions": [],
+    "afkTargetSide": "Ore14",
+    "transitions": [
+      {"toMap": 13, "scene": "Miningz6"},
+      {"toMap": 14, "scene": "Miningz7"}
+    ],
     "npcNodes": []
   },
   {

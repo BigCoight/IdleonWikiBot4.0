@@ -203,6 +203,9 @@
   "engine-namespace",
   "index-search"
  ],
+ "DailyGifts.PlushieOwned": [
+  "uncounted-loop"
+ ],
  "DamageDealed.Max": [
   "engine-behavior",
   "index-search"
@@ -505,6 +508,9 @@
   "post-increment",
   "uncounted-loop"
  ],
+ "OreMunch.CanWeAfford": [
+  "engine-behavior"
+ ],
  "Pathfinder.Pathfinder": [
   "uncounted-loop"
  ],
@@ -665,6 +671,9 @@
  "RunCodeOfTypeXforThingY.JusticeReject": [
   "engine-behavior"
  ],
+ "RunCodeOfTypeXforThingY.OverkillStuffs": [
+  "uncounted-loop"
+ ],
  "Sailing.ArtifactBonus": [
   "uncounted-loop"
  ],
@@ -734,6 +743,9 @@
  ],
  "Stuff2.PrimeKillroyTOT": [
   "post-increment",
+  "uncounted-loop"
+ ],
+ "Stuff2.ResFund_BonTOT": [
   "uncounted-loop"
  ],
  "Summoning.EndlessModifierID": [

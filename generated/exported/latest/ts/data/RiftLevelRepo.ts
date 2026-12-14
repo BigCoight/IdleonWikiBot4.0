@@ -399,7 +399,37 @@ export const initRiftLevelRepo = () => {
         new RiftLevelBase(65, <RiftLevelModel>{
             "level": 66,
             "monster": "w6b4",
-            "health": 9883983707527874.0,
+            "health": 4.447792668387543e+19,
+            "task": "DEFEAT_500_MONSTERS_WITHIN_5_MIN._@_YOU'VE_DEFEATED_{_SO_FAR..."
+        }),
+        new RiftLevelBase(66, <RiftLevelModel>{
+            "level": 67,
+            "monster": "w6c1",
+            "health": 2.7820943140764084e+20,
+            "task": "DEFEAT_ALL_MOBS_BEFORE_THEY_RESPAWN_ON_3_CHARACTERS._YOU'VE_DONE_{_SO_FAR..."
+        }),
+        new RiftLevelBase(67, <RiftLevelModel>{
+            "level": 68,
+            "monster": "w6c2",
+            "health": 1.7401999934547936e+21,
+            "task": "DEFEAT_THE_MEGA_MONSTER,_WHO_CAN_SELF_HEAL,_ON_4_CHARS._YOU'VE_DONE_{_SO_FAR..."
+        }),
+        new RiftLevelBase(68, <RiftLevelModel>{
+            "level": 69,
+            "monster": "w6d3",
+            "health": 1.0884950959059735e+22,
+            "task": "GET_AN_ORB_SCORE_OF_180_ON_YOUR_DIVINE_KNIGHT._YOUR_BEST_IS_{_SO_FAR..."
+        }),
+        new RiftLevelBase(69, <RiftLevelModel>{
+            "level": 70,
+            "monster": "rift5",
+            "health": 6.808536824891865e+22,
+            "task": "DEFEAT_ANY_MONSTER_HERE_ON_11_CHARS._YOU'VE_DONE_{_SO_FAR..."
+        }),
+        new RiftLevelBase(70, <RiftLevelModel>{
+            "level": 71,
+            "monster": "slimeG",
+            "health": 4.258739783969862e+23,
             "task": "YOU_CANNOT_PROGRESS_FURTHER._BUT_THERE_WILL_BE_MORE..."
         })    
 ]

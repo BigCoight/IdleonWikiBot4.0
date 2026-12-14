@@ -1,0 +1,17 @@
+[
+  {
+    "talent": 505,
+    "name": "Polytheism",
+    "bonus": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 70,
+      "x2": 200,
+      "round": "",
+      "formula": ""
+    },
+    "factor": "1 + bonus / 100"
+  }
+]

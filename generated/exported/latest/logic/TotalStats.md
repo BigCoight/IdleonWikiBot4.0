@@ -260,6 +260,7 @@ if Dungon() == -1:
         * (1 + ArcaneType("ArcaneMapMulti_bon", 0, 0) / 100)
         * (1 + RoyalG("StatueBon", 1, 0) / 100)
         * (1 + MenagerieStuff("BoostQTY", 24, 0) / 100)
+        * Stuff2("CelestialSkullBonus", 1, 0)
         * (1 + CardBonus(101 = +{% Drop Rate Multi) / 100)
         * (1 + cache.DNSM.FamBonusQTYs[32] / 100)
         * (1 + 0.3 * Companions(168 = Crystal Glunko))
@@ -302,7 +303,7 @@ if save.CurrentMap == 216
 return TotStatMAP_entry
 ```
 
-**Uses:** `AchieveStatus`, `ArcadeBonus`, `ArcaneType`, `Breeding`, `CardBonus`, `CardSetBonuses`, `CompLV2`, `Companions`, `Dreamstuff`, `DungeonStat`, `Dungon`, `EtcBonus`, `FarmingStuffs`, `GetSetBonus`, `GoldFoodBonuses`, `GuildBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `MenagerieStuff`, `Minehead`, `Ninja`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Shrine`, `Spelunk`, `StampBonus`, `Summoning`, `SushiStuff`, `Talent`, `Thingies`, `TotalStats`, `WorkbenchStuff`, `chipBonuses`, `indexOf`, `prayersReal`  
+**Uses:** `AchieveStatus`, `ArcadeBonus`, `ArcaneType`, `Breeding`, `CardBonus`, `CardSetBonuses`, `CompLV2`, `Companions`, `Dreamstuff`, `DungeonStat`, `Dungon`, `EtcBonus`, `FarmingStuffs`, `GetSetBonus`, `GoldFoodBonuses`, `GuildBonuses`, `Holes`, `Holes2`, `JellyOperation`, `Labb`, `MenagerieStuff`, `Minehead`, `Ninja`, `ResearchStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Shrine`, `Spelunk`, `StampBonus`, `Stuff2`, `Summoning`, `SushiStuff`, `Talent`, `Thingies`, `TotalStats`, `WorkbenchStuff`, `chipBonuses`, `indexOf`, `prayersReal`  
 **Reads:** `BundlesReceived`, `CurrentMap`, `DNSM`, `Dream`, `GetPlayersUsernames`, `Holes`, `OptionsListAccount`, `UserInfo`  
 
 **Follows on to:** [DropRarity](DungeonStat.md#droprarity), [LUK](#luk)

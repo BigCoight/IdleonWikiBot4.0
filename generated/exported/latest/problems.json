@@ -40,6 +40,7 @@
   "AlchemyBubbleRepo: duplicate key 'Liquid Shop: TALENT POINT'; keeping the first in the keyed view, both in the ordered one"
  ],
  "AnvilRecipeRepo": [
+  "Anvil tab 7 has 48 name(s), 48 cost(s) and 24 level(s); reading the shortest",
   "AnvilRecipeRepo: duplicate key 'EquipmentRings36'; keeping the first in the keyed view, both in the ordered one",
   "AnvilRecipeRepo: duplicate key 'EquipmentPendant35'; keeping the first in the keyed view, both in the ordered one"
  ],
@@ -109,15 +110,13 @@
   "JadeEmporiumUpgrade: JadeEmporiumOrderRepo row '55' matches no JadeEmporiumUpgradeRepo row"
  ],
  "JellyUpgradeFillRepo": [
-  "JellyUpgradeFillRepo: read Spelunk[53] as a new account's value",
-  "JellyUpgradeFillRepo: read Companions(...) as a new account's value"
+  "JellyUpgradeFillRepo: read Spelunk[53] as a new account's value"
  ],
  "MapExitRepo": [
-  "Slamabam Straightaway: requirement 0 (500 kills) is on no exit's portal",
+  "Firespark Gulch: requirement 1 (10 kills) is on no exit's portal",
   "Deepwater Docks: requirement 0 (30 kills) is on no exit's portal",
-  "Sands of Time: requirement 0 (3000 kills) is on no exit's portal",
   "Djonnuttown: requirement 0 (1 kills) is on no exit's portal",
-  "Frostbite Towndra: requirement 0 (1 kills) is on no exit's portal",
+  "Frostbite Towndra: exit 3's portal 2 has no requirement listed",
   "Trappers Folley: requirement 0 (4000 kills) is on no exit's portal",
   "Crystal Basecamp: requirement 0 (120000 kills) is on no exit's portal",
   "Chizoar's Cavern: requirement 0 (1000 kills) is on no exit's portal",
@@ -137,9 +136,23 @@
  "MapRepo": [
   "MapRepo: duplicate key 'PlayerSelect'; keeping the first in the keyed view, both in the ordered one"
  ],
+ "MapStationRepo": [
+  "MapStationRepo: map 0 region 9 (_event_EventShop) opens a menu and covers no actor",
+  "MapStationRepo: map 50 region 16 (_event_WeeklyBoss) opens a menu and covers no actor",
+  "MapStationRepo: map 72 region 9 (_event_FishingTK) opens a menu and covers no actor",
+  "MapStationRepo: map 150 region 13 (_event_ChipRepository) opens a menu and covers no actor",
+  "MapStationRepo: map 216 region 2 (_event_ExitHole) opens a menu and covers no actor",
+  "MapStationRepo: map 250 region 15 (_event_Ninjacastle) opens a menu and covers no actor",
+  "MapStationRepo: map 300 region 11 (_event_Spelunking) opens a menu and covers no actor",
+  "MapStationRepo: map 306 region 2 (_event_TreeNode) opens a menu and covers no actor",
+  "MapStationRepo: map 316 region 10 (_event_Node) opens a menu and covers no actor",
+  "MapStationRepo: map 324 region 12 (_event_clicknotice2) opens a menu and covers no actor"
+ ],
+ "MenagerieMissionRepo": [
+  "Research entries (52, 53, 54, 55) hold [34, 34, 34, 33] values; only the first 33 are read"
+ ],
  "MineheadUpgradeFillRepo": [
-  "MineheadUpgradeFillRepo: read Spelunk[51] as a new account's value",
-  "MineheadUpgradeFillRepo: read Companions(...) as a new account's value"
+  "MineheadUpgradeFillRepo: read Spelunk[51] as a new account's value"
  ],
  "SpecificItemRepo": [
   "SpecificItemRepo: 5 item(s) of type 'NothingERROR' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
@@ -164,8 +177,7 @@
   "SummoningUpgradeRepo: duplicate key 'Another Slot'; keeping the first in the keyed view, both in the ordered one"
  ],
  "SushiUpgradeFillsRepo": [
-  "SushiUpgradeFillsRepo: read Spelunk[52] as a new account's value",
-  "SushiUpgradeFillsRepo: read Companions(...) as a new account's value"
+  "SushiUpgradeFillsRepo: read Spelunk[52] as a new account's value"
  ],
  "TalentRepo": [
   "Attack move 'FROM DOWNTOWN' matches no talent in TalentIconNames, so it appears only in ActiveTalentRepo"
@@ -192,5 +204,21 @@
   "readouts.toml says Spelunky[25] carries '$' 3 time(s) and it is now 5; the reading may not reach the new ones",
   "readouts.toml says Spelunky[27] carries '}' 4 time(s) and it is now 10; the reading may not reach the new ones",
   "readouts.toml says Spelunky[27] carries '$' 5 time(s) and it is now 10; the reading may not reach the new ones"
+ ],
+ "TimelySourceRepo": [
+  "timely sources: Summer Break 2021's build 0.1.22e is not in the history",
+  "timely sources: Giftmas 2021's build 0.1.40c is not in the history",
+  "timely sources: Easter 2021's build 0.1.14 is not in the history",
+  "timely sources: Easter 2022's build 0.1.55 is not in the history",
+  "timely sources: Spring Splendor 2023's build 0.1.83 is not in the history",
+  "timely sources: iOS Release 2022's build 0.1.61b is not in the history",
+  "timely sources: Summer Break 2023's build 0.1.89 is not in the history",
+  "timely sources: Falloween 2023's build 0.1.91a is not in the history",
+  "timely sources: Anniversary 2024's build 0.2.05a is not in the history",
+  "timely sources: Summer Break 2024's build 0.2.12b is not in the history",
+  "timely sources: Giftmas 2024's build 0.2.25 is not in the history",
+  "timely sources: Valenslimes Day 2025's build 0.2.30 is not in the history",
+  "timely sources: Anniversary 2025's build 0.2.34d is not in the history",
+  "timely sources: Summer Break 2025's build 0.2.40a is not in the history"
  ]
 }

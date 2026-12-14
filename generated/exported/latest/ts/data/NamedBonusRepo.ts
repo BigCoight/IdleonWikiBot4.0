@@ -28,7 +28,7 @@ export const initNamedBonusRepo = () => {
             "system": "Gem Shop",
             "page": "Gem Shop",
             "family": "Account",
-            "text": "3x Lumi/hr"
+            "text": "3x Lumi/hr, +4 Black Stars, +1 Research Grid Shape and +1 World Class Gallery Slot"
         }),
         new NamedBonusBase(3, <NamedBonusModel>{
             "key": "PinkJellyBonus",

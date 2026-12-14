@@ -18,6 +18,7 @@ export const initRiftTaskRepo = () => {
                 23,
                 31,
                 60,
+                65,
                 75,
                 76,
                 77,
@@ -77,7 +78,8 @@ export const initRiftTaskRepo = () => {
                 27,
                 37,
                 46,
-                62
+                62,
+                67
             ]
         }),
         new RiftTaskBase(4, <RiftTaskModel>{
@@ -89,7 +91,8 @@ export const initRiftTaskRepo = () => {
                 13,
                 20,
                 33,
-                40
+                40,
+                66
             ]
         }),
         new RiftTaskBase(5, <RiftTaskModel>{
@@ -106,7 +109,8 @@ export const initRiftTaskRepo = () => {
                 7,
                 17,
                 28,
-                42
+                42,
+                68
             ]
         }),
         new RiftTaskBase(7, <RiftTaskModel>{
@@ -135,11 +139,6 @@ export const initRiftTaskRepo = () => {
             "description": new GameText("YOU_CANNOT_PROGRESS_FURTHER._BUT_THERE_WILL_BE_MORE..."),
             "requirement": 1,
             "levels": [
-                65,
-                66,
-                67,
-                68,
-                69,
                 70,
                 71,
                 72,
@@ -208,7 +207,8 @@ export const initRiftTaskRepo = () => {
             "requirement": 11,
             "levels": [
                 59,
-                63
+                63,
+                69
             ]
         }),
         new RiftTaskBase(15, <RiftTaskModel>{

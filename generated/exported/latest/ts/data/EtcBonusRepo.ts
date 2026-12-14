@@ -438,6 +438,22 @@ export const initEtcBonusRepo = () => {
         new BonusMapBase(107, <BonusMapModel>{
             "id": 108,
             "bonus": new GameText("%_RESEARCH_EXP")
+        }),
+        new BonusMapBase(108, <BonusMapModel>{
+            "id": 109,
+            "bonus": new GameText("%_MINING_XP_MULTI")
+        }),
+        new BonusMapBase(109, <BonusMapModel>{
+            "id": 110,
+            "bonus": new GameText("%_MINING_EFF_MULTI")
+        }),
+        new BonusMapBase(110, <BonusMapModel>{
+            "id": 111,
+            "bonus": new GameText("%_MINING_AFK_GAIN")
+        }),
+        new BonusMapBase(111, <BonusMapModel>{
+            "id": 112,
+            "bonus": new GameText("%_EXTRA_MINING_EFF")
         })    
 ]
 }
