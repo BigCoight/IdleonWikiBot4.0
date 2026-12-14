@@ -194,3 +194,23 @@ def test_red_links_are_the_linked_files_the_wiki_lacks(export: files.ImageIndex)
         links={"Sailing": ["File:Caviar.png", "File:SailProg3.png"]},
     )
     assert files.red_file_links(wiki, ["Sailing"]) == ["SailProg3.png"]
+
+
+class TestNamesAndFormats:
+    def _candidates(self, tmp_path: Path) -> list[files.Candidate]:
+        png = tmp_path / "a.png"
+        png.write_bytes(b"\x89PNG data")
+        return [
+            files.Candidate("Evermine Nametag.png", png, "assets/data/EquipmentNametagReplica45.png"),
+            files.Candidate("Evermine Nametag.png", png, "assets/data/EquipmentNametag45.png"),
+            files.Candidate("Ore Muncher Idle.gif", png, "assets/graphics/1x/sprite-2-269.png"),
+        ]
+
+    def test_one_name_goes_to_one_asset_and_the_other_is_reported(self, tmp_path: Path) -> None:
+        planned = files.plan(_wiki(), self._candidates(tmp_path), [], set())
+        assert [one.action for one in planned[:2]] == [files.Action.TWICE, files.Action.NEW]
+        assert "EquipmentNametag45.png" in planned[0].detail
+
+    def test_a_png_is_never_sent_under_a_gif_name(self, tmp_path: Path) -> None:
+        planned = files.plan(_wiki(), self._candidates(tmp_path), [], set())
+        assert planned[2].action is files.Action.WRONG_FORMAT and "PNG" in planned[2].detail

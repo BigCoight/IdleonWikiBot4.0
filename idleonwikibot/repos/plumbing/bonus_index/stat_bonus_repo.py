@@ -341,7 +341,7 @@ class StatBonusRepo(Repository[StatBonus]):
     def _carriers(total: Total, resolver: Resolver, formulas: Formulas, rule: str) -> list[StatBonusGrant]:
         """One grant per row carrying the field the game sums into the stat's total,
         stacking as the rule reads the total."""
-        ways = field_stacking(rule_code(formulas.rules[rule]), total.total)
+        ways = field_stacking(rule_code(formulas.rules[rule]), total.into or total.total)
         stacks = _stacks(ways, rule)
         held = resolver.repositories.get(total.repository, {})
         out: list[StatBonusGrant] = []

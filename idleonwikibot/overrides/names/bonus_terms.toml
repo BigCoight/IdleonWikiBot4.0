@@ -1862,9 +1862,10 @@ evidence = "ForgeEtcDetails('BarsMade'): if (ItemDefinitionsGET[ForgeItemOrder[3
 #   field      = "specific.strength"   # the field the loop adds, as the export writes it
 #   label      = "STR"                 # the stat in the row's words
 #   where      = "specific.kind=Equip&specific.Type!=Carry Bag|Storage"
+#                                      # which rows count: `&` joins conditions
 #   total      = "TotalStatsDN2"       # the DNSM field it is kept in (TotalStatsDN if left out)
 #   factor     = "save.Menagerie[0, 9]"  # a term multiplying this total alone, not the stat
-#                                      # which rows count: `&` joins conditions
+#   into       = "TotalStatsDN"        # the total the rule adds this one into, whose stacking it takes
 #   evidence   = "..."
 #
 # `TotalStats` sums a field of each item the character wears into
@@ -2081,3 +2082,333 @@ repository = "LabJewelRepo"
 match = "#position"
 text = "effect"
 evidence = "Labb(\"Dist\") multiplies the player's base line width by 1.25 where Lab[14][5] is 1 and the player stands within 150 px of JewelDesc[5]: Lab[14][j] says whether jewel j is active (Sapphire Rhombol is jewel 5, its aura the +25% Line Width)."
+
+# --- Gallery totals: trophies, nametags, the hat rack and the cape vine -----------
+# Each is a DNSM total the gallery fills before TotalStats runs, and TotalStats adds its
+# entry for the stat into TotalStatsDN: each row carrying the field is one bonus.
+
+[[total]]
+rule = "TotalStats.STR"
+repository = "ItemRepo"
+field = "specific.strength"
+label = "STR"
+total = "GalleryTrophyBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Trophy"
+evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.AGI"
+repository = "ItemRepo"
+field = "specific.agility"
+label = "AGI"
+total = "GalleryTrophyBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Trophy"
+evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.WIS"
+repository = "ItemRepo"
+field = "specific.wisdom"
+label = "WIS"
+total = "GalleryTrophyBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Trophy"
+evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.LUK"
+repository = "ItemRepo"
+field = "specific.luck"
+label = "LUK"
+total = "GalleryTrophyBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Trophy"
+evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.Defence"
+repository = "ItemRepo"
+field = "specific.defence"
+label = "Defence"
+total = "GalleryTrophyBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Trophy"
+evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.Weapon_Power"
+repository = "ItemRepo"
+field = "specific.weaponPower"
+label = "Weapon Power"
+total = "GalleryTrophyBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Trophy"
+evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.STR"
+repository = "ItemRepo"
+field = "specific.strength"
+label = "STR"
+total = "GalleryNametagBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Nametag"
+evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.AGI"
+repository = "ItemRepo"
+field = "specific.agility"
+label = "AGI"
+total = "GalleryNametagBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Nametag"
+evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.WIS"
+repository = "ItemRepo"
+field = "specific.wisdom"
+label = "WIS"
+total = "GalleryNametagBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Nametag"
+evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.LUK"
+repository = "ItemRepo"
+field = "specific.luck"
+label = "LUK"
+total = "GalleryNametagBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Nametag"
+evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.Defence"
+repository = "ItemRepo"
+field = "specific.defence"
+label = "Defence"
+total = "GalleryNametagBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Nametag"
+evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.Weapon_Power"
+repository = "ItemRepo"
+field = "specific.weaponPower"
+label = "Weapon Power"
+total = "GalleryNametagBonTOT"
+into = "TotalStatsDN"
+where = "specific.Type=Nametag"
+evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.STR"
+repository = "HatRackHatRepo"
+field = "strength"
+label = "STR"
+total = "PremHatBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.AGI"
+repository = "HatRackHatRepo"
+field = "agility"
+label = "AGI"
+total = "PremHatBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.WIS"
+repository = "HatRackHatRepo"
+field = "wisdom"
+label = "WIS"
+total = "PremHatBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.LUK"
+repository = "HatRackHatRepo"
+field = "luck"
+label = "LUK"
+total = "PremHatBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.Defence"
+repository = "HatRackHatRepo"
+field = "defence"
+label = "Defence"
+total = "PremHatBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.Weapon_Power"
+repository = "HatRackHatRepo"
+field = "weaponPower"
+label = "Weapon Power"
+total = "PremHatBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.STR"
+repository = "CapeVineCapeRepo"
+field = "strength"
+label = "STR"
+total = "CapeVineBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.AGI"
+repository = "CapeVineCapeRepo"
+field = "agility"
+label = "AGI"
+total = "CapeVineBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.WIS"
+repository = "CapeVineCapeRepo"
+field = "wisdom"
+label = "WIS"
+total = "CapeVineBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.LUK"
+repository = "CapeVineCapeRepo"
+field = "luck"
+label = "LUK"
+total = "CapeVineBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.Defence"
+repository = "CapeVineCapeRepo"
+field = "defence"
+label = "Defence"
+total = "CapeVineBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
+
+[[total]]
+rule = "TotalStats.Weapon_Power"
+repository = "CapeVineCapeRepo"
+field = "weaponPower"
+label = "Weapon Power"
+total = "CapeVineBonTOT"
+into = "TotalStatsDN"
+evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
+
+[[working]]
+table = "CapeVineBonTOT"
+reason = "a total the cape vine fills before TotalStats runs; its rows are the cape vine [[total]] entries"
+
+[[working]]
+table = "GalleryTrophyBonTOT"
+reason = "a total the gallery fills before TotalStats runs; its rows are the trophy [[total]] entries"
+
+[[working]]
+table = "GalleryNametagBonTOT"
+reason = "a total the gallery fills before TotalStats runs; its rows are the nametag [[total]] entries"
+
+[[working]]
+table = "PremHatBonTOT"
+reason = "a total the hat rack fills before TotalStats runs; its rows are the hat rack [[total]] entries"
+
+# --- 1.26: Celestial Skulls and the working terms it added ------------------------
+
+[[source]]
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
+key = 1
+key_min = 0
+key_max = 1
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 0) is the Celestial Skulls' Class EXP bonus; named in named_bonuses.toml."
+
+[[source]]
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
+key = 1
+key_min = 1
+key_max = 2
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 1) is the Celestial Skulls' Drop Rarity bonus; named in named_bonuses.toml."
+
+[[source]]
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
+key = 1
+key_min = 2
+key_max = 3
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 2) is the Celestial Skulls' Research EXP bonus; named in named_bonuses.toml."
+
+[[source]]
+save = "OptionsListAccount"
+dispatch = "670"
+rule = "RunCodeOfTypeXforThingY.MaxOverkillTierz"
+key = 0
+key_prefix = "CelestialSkulls:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "MaxOverkillTierz is round(49 + OptionsListAccount[670]), the Celestial Skulls collected; named in named_bonuses.toml."
+
+[[working]]
+call = "Stuff2"
+dispatch = "AFK_Hardmode"
+reason = "a curve AFKgainrates applies to the Mining AFK rate on maps 3, 25, 33, 34, 35, 44 and 45 when it passes 1: 1 + (rate - 1)^0.2; arithmetic on the rate, not a bonus"
+
+[[working]]
+save = "CurrentMap"
+reason = "the map the character stands on: Mining's AFK rate, prowess, ore multiplier and speed test it for the maps a rule singles out; a place, not a bonus"
+
+[[working]]
+save = "Spelunk"
+dispatch = "49"
+rule = "GamingStatType.BlackStarsLEFT"
+reason = "the black stars placed on each of the 37 palette slots: BlackStarsLEFT is BlackStarsOwned less their sum; stars spent, not a bonus"
+
+[[working]]
+save = "Menagerie"
+dispatch = "0,10"
+rule = "MenagerieStuff.SilverJellyCosts"
+reason = "the Silver Jelly's second purchase count, which its price scales by: (25 + 10n + n^2) * 1.056^n; a cost's level, not a bonus"
+
+[[working]]
+save = "OptionsListAccount"
+dispatch = "75"
+rule = "Screen.GoldBallGain"
+reason = "the Gold Balls held, the Arcade's currency: the pachinko and the Skeleton Key add to it and Arcade upgrades spend it; a balance, not a bonus"
+
+[[working]]
+call = "EtcBonuses"
+dispatch = "111"
+rule = "AFKgainrates.Mining"
+reason = "% Mining AFK Gain (EtcBonusRepo 111): no item, card or other row carries it on this build, so the read reaches nothing yet; drop this entry when one does"
