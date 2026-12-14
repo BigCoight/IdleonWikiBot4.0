@@ -130,7 +130,7 @@ def bonus_entries(
         if picture.item and bonus not in worn:
             entry["icon"] = "item"
         text = _filled(system.text, row, 0, bonus.slot).strip() if system.text else bonus.text
-        if bonus in worn and not text:
+        if bonus in worn:  # what a worn total's row adds, whatever its system's text template
             text = _worn_text(row)
         if system.strip:
             # `&` is the game's line break; the other marks are dropped.
@@ -181,12 +181,9 @@ def bonus_entries(
         amount = _field(row, system.amount, bonus.slot) if system.amount else None
         if isinstance(amount, int | float) and not isinstance(amount, bool):
             entry["amount"] = amount
-        if picture.file:
-            entry["picture"] = picture.file
-        if reads_save(bonus.repository):
-            entry["readsSave"] = True
-        if notes and (bonus.repository, bonus.key) in notes:
-            entry["effectNote"] = notes[(bonus.repository, bonus.key)]
+        noted = notes[(bonus.repository, bonus.key)] if notes and (bonus.repository, bonus.key) in notes else ""
+        marks: dict[str, object] = {"picture": picture.file, "readsSave": reads_save(bonus.repository), "effectNote": noted}
+        entry.update({mark: one for mark, one in marks.items() if one})
         vial = _vial_item(source, row, vials)
         if vial:
             entry["vial"] = vial

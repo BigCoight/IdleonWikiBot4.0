@@ -1804,7 +1804,7 @@ factors = [
 ]
 
 ["Labb.Dist"]
-count = 8
+count = 7
 factors = [
     "Labb.Dist: save.CustomLists['ChipDesc', 6, 11]",
     "Labb.Dist: save.CustomLists['JewelDesc', 5, 0]",
@@ -1812,7 +1812,6 @@ factors = [
     "Labb.Dist: save.CustomLists['TaskShopDesc', 3, 4, 11]",
     "Labb.Dist: save.GetPlayersUsernames",
     "Labb.Dist: save.Lab",
-    "Labb.Dist: save.Lab[14, 5]",
     "Labb.Dist: save.UserInfo[0]",
 ]
 
@@ -1945,12 +1944,6 @@ factors = [
 count = 1
 factors = [
     "MenagerieStuff.NightmarinerTotLV: save.Boats",
-]
-
-["MenagerieStuff.ObolMISCmulti"]
-count = 1
-factors = [
-    "MenagerieStuff.ObolMISCmulti: save.Menagerie[0, 9]",
 ]
 
 ["MenagerieStuff.OmniJadeLeft"]
@@ -3361,12 +3354,9 @@ factors = [
 ]
 
 ["TotalStats.AGI"]
-count = 9
+count = 6
 factors = [
     "TotalStats.AGI: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.AGI: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.AGI: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.AGI: DNSM.PremHatBonTOT[·]",
     "TotalStats.AGI: StampBonusOfTypeX('PctAGI')",
     "TotalStats.AGI: save.EquipmentMap",
     "TotalStats.AGI: save.EquipmentOrder",
@@ -3375,48 +3365,36 @@ factors = [
 ]
 
 ["TotalStats.Accuracy"]
-count = 7
+count = 4
 factors = [
     "TotalStats.Accuracy: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Accuracy: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Accuracy: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Accuracy: DNSM.PremHatBonTOT[·]",
     "TotalStats.Accuracy: save.EquipmentMap",
     "TotalStats.Accuracy: save.EquipmentOrder",
     "TotalStats.Accuracy: save.PixelHelperActor[0]",
 ]
 
 ["TotalStats.Catching_Power"]
-count = 7
+count = 4
 factors = [
     "TotalStats.Catching_Power: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Catching_Power: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Catching_Power: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Catching_Power: DNSM.PremHatBonTOT[·]",
     "TotalStats.Catching_Power: save.EquipmentMap",
     "TotalStats.Catching_Power: save.EquipmentOrder",
     "TotalStats.Catching_Power: save.PixelHelperActor[0]",
 ]
 
 ["TotalStats.Choppin_Power"]
-count = 7
+count = 4
 factors = [
     "TotalStats.Choppin_Power: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Choppin_Power: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Choppin_Power: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Choppin_Power: DNSM.PremHatBonTOT[·]",
     "TotalStats.Choppin_Power: save.EquipmentMap",
     "TotalStats.Choppin_Power: save.EquipmentOrder",
     "TotalStats.Choppin_Power: save.PixelHelperActor[0]",
 ]
 
 ["TotalStats.Defence"]
-count = 9
+count = 6
 factors = [
     "TotalStats.Defence: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Defence: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Defence: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Defence: DNSM.PremHatBonTOT[·]",
     "TotalStats.Defence: save.EquipmentMap",
     "TotalStats.Defence: save.EquipmentOrder",
     "TotalStats.Defence: save.GetPlayersUsernames",
@@ -3439,36 +3417,27 @@ factors = [
 ]
 
 ["TotalStats.Dung_Power"]
-count = 7
+count = 4
 factors = [
     "TotalStats.Dung_Power: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Dung_Power: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Dung_Power: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Dung_Power: DNSM.PremHatBonTOT[·]",
     "TotalStats.Dung_Power: save.EquipmentMap",
     "TotalStats.Dung_Power: save.EquipmentOrder",
     "TotalStats.Dung_Power: save.PixelHelperActor[0]",
 ]
 
 ["TotalStats.Fishing_Power"]
-count = 7
+count = 4
 factors = [
     "TotalStats.Fishing_Power: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Fishing_Power: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Fishing_Power: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Fishing_Power: DNSM.PremHatBonTOT[·]",
     "TotalStats.Fishing_Power: save.EquipmentMap",
     "TotalStats.Fishing_Power: save.EquipmentOrder",
     "TotalStats.Fishing_Power: save.PixelHelperActor[0]",
 ]
 
 ["TotalStats.LUK"]
-count = 9
+count = 6
 factors = [
     "TotalStats.LUK: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.LUK: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.LUK: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.LUK: DNSM.PremHatBonTOT[·]",
     "TotalStats.LUK: StampBonusOfTypeX('PctLUK')",
     "TotalStats.LUK: save.EquipmentMap",
     "TotalStats.LUK: save.EquipmentOrder",
@@ -3477,24 +3446,18 @@ factors = [
 ]
 
 ["TotalStats.Mining_Power"]
-count = 7
+count = 4
 factors = [
     "TotalStats.Mining_Power: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Mining_Power: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Mining_Power: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Mining_Power: DNSM.PremHatBonTOT[·]",
     "TotalStats.Mining_Power: save.EquipmentMap",
     "TotalStats.Mining_Power: save.EquipmentOrder",
     "TotalStats.Mining_Power: save.PixelHelperActor[0]",
 ]
 
 ["TotalStats.STR"]
-count = 9
+count = 6
 factors = [
     "TotalStats.STR: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.STR: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.STR: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.STR: DNSM.PremHatBonTOT[·]",
     "TotalStats.STR: StampBonusOfTypeX('PctSTR')",
     "TotalStats.STR: save.EquipmentMap",
     "TotalStats.STR: save.EquipmentOrder",
@@ -3503,24 +3466,18 @@ factors = [
 ]
 
 ["TotalStats.Trapping_Power"]
-count = 7
+count = 4
 factors = [
     "TotalStats.Trapping_Power: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Trapping_Power: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Trapping_Power: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Trapping_Power: DNSM.PremHatBonTOT[·]",
     "TotalStats.Trapping_Power: save.EquipmentMap",
     "TotalStats.Trapping_Power: save.EquipmentOrder",
     "TotalStats.Trapping_Power: save.PixelHelperActor[0]",
 ]
 
 ["TotalStats.WIS"]
-count = 9
+count = 6
 factors = [
     "TotalStats.WIS: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.WIS: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.WIS: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.WIS: DNSM.PremHatBonTOT[·]",
     "TotalStats.WIS: StampBonusOfTypeX('PctWIS')",
     "TotalStats.WIS: save.EquipmentMap",
     "TotalStats.WIS: save.EquipmentOrder",
@@ -3529,12 +3486,9 @@ factors = [
 ]
 
 ["TotalStats.Weapon_Power"]
-count = 8
+count = 5
 factors = [
     "TotalStats.Weapon_Power: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Weapon_Power: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Weapon_Power: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Weapon_Power: DNSM.PremHatBonTOT[·]",
     "TotalStats.Weapon_Power: save.EquipmentMap",
     "TotalStats.Weapon_Power: save.EquipmentOrder",
     "TotalStats.Weapon_Power: save.PetsStored[0, 2]",
@@ -3542,12 +3496,9 @@ factors = [
 ]
 
 ["TotalStats.Worship_Power"]
-count = 7
+count = 4
 factors = [
     "TotalStats.Worship_Power: DNSM.CapeVineBonTOT[·]",
-    "TotalStats.Worship_Power: DNSM.GalleryNametagBonTOT[·]",
-    "TotalStats.Worship_Power: DNSM.GalleryTrophyBonTOT[·]",
-    "TotalStats.Worship_Power: DNSM.PremHatBonTOT[·]",
     "TotalStats.Worship_Power: save.EquipmentMap",
     "TotalStats.Worship_Power: save.EquipmentOrder",
     "TotalStats.Worship_Power: save.PixelHelperActor[0]",
