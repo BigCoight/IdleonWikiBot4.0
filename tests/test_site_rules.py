@@ -6,7 +6,8 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.facts.shapes.anchors import Anchor, Literal
+from idleonwikibot.facts.shapes.anchors import Anchor, Literal, Name
+from idleonwikibot.facts.shapes.rules import SiteRule
 from idleonwikibot.facts.shapes.site_rules import site_rules_fact
 
 #: A screen that rolls a level where it draws a reward, beside the call its anchor names.
@@ -27,3 +28,25 @@ def test_a_page_input_the_site_does_not_read_refuses() -> None:
     fact = site_rules_fact("t", SITE, "t", {"Level": {"wave": "this._G[9]"}}, place=())
     with pytest.raises(FactNotFound, match="no longer reads"):
         fact.read(parse(SOURCE).root_node, SOURCE)
+
+
+#: A rule written out again where the game uses it, its locals named apart; and a function's parameter read bare.
+TWICE = (b'var a={f:function(e){for(var l=e;;)0==l[0]&&(l[1]=5*c.asNumber(l[1]));"X_Twice";'
+         b'for(var _=e;;)0==_[0]&&(_[1]=5*c.asNumber(_[1]))},g:function(e,t){return t*x._customBlock_TotalStats("D")}};')
+
+
+def test_a_site_written_out_again_alike_is_one_rule() -> None:
+    sites: dict[str, SiteRule] = {"Raised": SiteRule(Literal("X_Twice"), "5 * $_", alike=True)}
+    fact = site_rules_fact("t", sites, "t", {"Raised": {"base": "l[1]"}}, place=())
+    assert fact.validate(fact.read(parse(TWICE).root_node, TWICE)).rules["Raised"].expression == "5*c.asNumber(l[1])"
+
+
+def test_sites_written_apart_are_refused_unless_alike() -> None:
+    with pytest.raises(FactNotFound, match="occurs 2 times"):
+        site_rules_fact("t", {"Raised": (Literal("X_Twice"), "5 * $_")}, "t", place=()).read(parse(TWICE).root_node, TWICE)
+
+
+def test_a_bare_local_may_be_a_page_input() -> None:
+    sites = {"Kill": (Name("_customBlock_TotalStats"), '$_ * TotalStats("D")')}
+    fact = site_rules_fact("t", sites, "t", {"Kill": {"chance": "t"}}, place=())
+    assert fact.validate(fact.read(parse(TWICE).root_node, TWICE)).rules["Kill"].page_inputs == {"chance": "t"}

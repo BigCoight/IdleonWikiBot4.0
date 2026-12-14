@@ -33,7 +33,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/app/publish.py": 446,
     "idleonwikibot/core/bonuses/places.py": 427,
     "idleonwikibot/core/bonuses/resolve.py": 422,
-    "idleonwikibot/core/bonuses/stacking.py": 408,
+    "idleonwikibot/core/bonuses/stacking.py": 401,
     "idleonwikibot/core/cli/sweep.py": 582,
     "idleonwikibot/core/coverage/not_yet_read.py": 522,
     "idleonwikibot/core/diff/whole.py": 452,

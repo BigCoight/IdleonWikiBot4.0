@@ -70,9 +70,10 @@ def worded(repository: str, row: Mapping[str, JsonLike], text: str, made: PerLev
     """The row's text and curve as a list draws them, and the fields the row gains.
 
     A row with no curve whose :func:`formula_field` holds its rule takes that as a ``formula``
-    curve. The text is cut at ``cut_from``'s phrases. Where it is then empty and an entry names the
-    row, it is the wiki's words and the row gains ``wording`` ``bot``; the curve counts what
-    the entry's ``counter`` names, and a switch (``at``) is ``fixed`` at its curve's value there.
+    curve. The text is cut at ``cut_from``'s phrases. Where an entry names the row, the curve
+    counts what its ``counter`` names, and the game's ``]`` (the count the screen draws) is that
+    counter, named. Where the text is then empty, it is the entry's: the wiki's words, and the
+    row gains ``wording`` ``bot``; a switch (``at``) is ``fixed`` at its curve's value there.
     """
     field = formula_field(repository)
     rule = row.get(field) if field else None
@@ -80,15 +81,23 @@ def worded(repository: str, row: Mapping[str, JsonLike], text: str, made: PerLev
         made = curve("formula", formula=folded(rule))
     if cut_from:
         text = cut(text, cut_from)
-    found = None if text else wording_for(repository, row)
+    found = wording_for(repository, row)
     if found is None:
         return text, made, {}
+    if text or not found.text:
+        if made is not None and found.counter:
+            made = _counting(made, found.counter)
+        return (text.replace(COUNT, f"({found.counter})") if found.counter else text), made, {}
     held = row.get(curve_field) if curve_field else None
     if found.at is not None and is_entry(held):
         return found.text, None, {"wording": "bot", "fixed": LevelCurve.from_entry(held).at(found.at)}
     if made is not None and found.counter:
         made = _counting(made, found.counter)
     return found.text, made, {"wording": "bot"}
+
+
+#: The game's mark for the count a screen draws in a line beside the value.
+COUNT = "]"
 
 
 #: What fills each of the game's marks in a row's text, as Module:Bonuses fills them: the fields

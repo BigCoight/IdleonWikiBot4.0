@@ -17,6 +17,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `nth` (`core.text`): ``values[index]``, or ``None`` past the end
 - `mention` (`core.text`): The first of ``texts`` that names ``name``, and how it words it: its position, and as many of its words as ``name`` has from where ``name``'s first word stands (``Jelly Operator`` in "Boosts your Jelly Operator Bloodcell gain" for ``Jelly Operation``)
 - `words` (`core.text`): ``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``, ``Research_Desk`` ``Research Desk``)
+- `continued` (`core.text`): Two lines the game splits one text over (``...`` ending the first and starting the second) as one text: a space between them where the first breaks mid-sentence, on a word that carries on, and a full stop where it ends one
 
 ## Numbers and words on a page
 

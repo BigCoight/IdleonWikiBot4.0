@@ -90,6 +90,7 @@ layout.orblets = {
         {
             kind = 'choose',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             by = { field = 'kind' },
             kinds = {
@@ -103,7 +104,7 @@ layout.orblets = {
                 glory = {
                     kind = 'number',
                     field = 'price',
-                    after = 'x {{ItemDisplay|Orblet}} each purchase',
+                    after = '&times; {{ItemDisplay|Orblet}} each purchase',
                     commas = true,
                     under = { { kind = 'plain', field = 'price_note', small = true } },
                 },

@@ -10,6 +10,7 @@ and the terms a page sets. The branches it calls are stored with every rules fac
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -30,14 +31,15 @@ if TYPE_CHECKING:
 
 def site_rules_fact(
     name: str,
-    sites: dict[str, tuple[Anchor, str]],
+    sites: Mapping[str, tuple[Anchor, str] | SiteRule],
     about: str,
     page_inputs: dict[str, dict[str, str]] | None = None,
     *,
     place: Place | tuple[Place, ...],
 ) -> Fact[Rules]:
     """A fact holding the rules written at ``sites``: per key, an anchor and the pattern of the
-    rule's site (:class:`SiteRule`). A site that matches no code, or more than one, refuses the fact.
+    rule's site, or the :class:`SiteRule` itself where it takes more. A site that matches no code,
+    or more than one, refuses the fact.
 
     Args:
         page_inputs: Per key, the terms a page sets rather than the game, by the page's name for
@@ -49,7 +51,7 @@ def site_rules_fact(
         for key, inputs in sorted((page_inputs or {}).items())
         for input_name, term in sorted(inputs.items())
     )
-    read = SiteRulesRead(tuple((key, SiteRule(anchor, wanted)) for key, (anchor, wanted) in sites.items()), declared)
+    read = SiteRulesRead(tuple((key, site if isinstance(site, SiteRule) else SiteRule(*site)) for key, site in sites.items()), declared)
     return Fact(name=name, about=about, at=WHOLE_FILE, read=read, gives=Rules, place=place)
 
 

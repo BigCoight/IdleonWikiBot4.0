@@ -35,6 +35,7 @@ layout.upgrades = {
         {
             kind = 'number',
             head = 'Max Level',
+            card = 'chips',
             id = 'max',
             field = 'max_level',
             format = '%.0f',
@@ -54,7 +55,7 @@ layout.upgrades = {
                     field = 'max_super_bit_levels',
                     format = '%.0f',
                     before = '+',
-                    ['then'] = { { kind = 'plain', field = 'max_super_bit', before = ' with the super bit ' } },
+                    ['then'] = { { kind = 'plain', field = 'max_super_bit', before = ' with the Duperbit ' } },
                 },
                 { kind = 'text', field = 'max_win_bonus', fill = { ['{'] = 'x' }, after = ' (Summoning winner bonus)' },
             },
