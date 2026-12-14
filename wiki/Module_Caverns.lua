@@ -551,6 +551,31 @@ function p.fountain(frame)
         { 'Image', 'Name', 'Currency', 'Base Cost', 'Cost Scaling', 'Bonus/Description' }, rows, 'fountain')
 end
 
+-- What marbleizing a Fountain upgrade once more costs in Marbles: a row for each cost the upgrades
+-- share, with its cost lines at the marble level typed (the data page's fountainMarble, the game's
+-- Fount_MarbleizeCost). An upgrade the game does not marbleize is left out.
+function p.fountainMarble(frame)
+    local shared, order = {}, {}
+    for _, water in ipairs(T.values('Caverns', 'values').fountainMarble) do
+        for _, one in ipairs(water) do
+            if one.canMarbleize ~= false and one.marbleCost then
+                if not shared[one.marbleCost] then
+                    shared[one.marbleCost] = {}
+                    order[#order + 1] = one.marbleCost
+                end
+                table.insert(shared[one.marbleCost], one.name)
+            end
+        end
+    end
+    local rows = {}
+    for at, formula in ipairs(order) do
+        rows[#rows + 1] = { key = at, cells = { upgrades = table.concat(shared[formula], ', '),
+            cost = T.costs({ formula = formula, lines = { { 'Next Marble', 'next' }, { 'Spent', 'spent' } }, today = '&ndash;' }) } }
+    end
+    return T.draw(frame, { name = 'fountainMarble', class = classOf(frame), caption = frame.args.caption, rows = rows,
+        columns = { { id = 'upgrades', head = 'Upgrades', role = 'long' }, { id = 'cost', head = 'Marble Cost' } } })
+end
+
 -- The Cove's upgrades on one page: page=0 Crystal, page=1 Jeweled. A level
 -- costs base^LV + LV of the upgrade's shape, five times that on every second
 -- upgrade, before the discounts a save gives.

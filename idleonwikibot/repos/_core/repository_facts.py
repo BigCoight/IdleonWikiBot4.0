@@ -79,13 +79,17 @@ class _FactReads:
         return None if found is None else found.all()
 
     def rule[R: Rules](self, fact: Fact[R], key: str) -> GameRule | None:
-        """The rule ``key`` of ``fact``, ready to run; ``None`` as :meth:`fact`.
-
-        Raises:
-            KeyError: If the fact holds no such branch.
-        """
+        """The rule ``key`` of ``fact``, ready to run; ``None`` as :meth:`fact`, and ``None`` with a
+        problem recorded where the build's record of the fact holds no such branch: a build read
+        before the fact declared it, or a branch the fact does not read."""
         found = self.fact(fact)
-        return None if found is None else found.rule(key)
+        if found is None:
+            return None
+        if key not in found.rules:
+            self.version.problem(f"{fact.name} holds no branch {key}: read the build's facts again "
+                                 f"(`extract --facts-only --only {fact.name}`), or declare the branch on the fact")
+            return None
+        return found.rule(key)
 
     def refused(self, what: str, error: Exception) -> None:
         """Report that a rule run for ``what`` (``row 6``) was refused, naming the term; a :class:`ReadsSave` is the row's own answer.

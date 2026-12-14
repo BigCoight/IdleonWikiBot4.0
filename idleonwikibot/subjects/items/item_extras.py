@@ -9,6 +9,7 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.cards.card_chance_repo import CardChanceRepo
 from idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo import (
     EquipmentSetMemberRepo,
 )
@@ -21,18 +22,21 @@ from idleonwikibot.subjects.items.item_source import published_name
 PLACE = Place("Items")
 
 
-def _drop_source(source: Source, item: str, held: dict[str, Any]) -> str:
-    """Where a card's chance comes from, where it is not the card's own monster:
-    the name that source's row carries in the item's sources list."""
-    reference, kind = held.get("dropSource") or "", held.get("dropSourceKind") or ""
-    if not reference:
-        return ""
+def _drop_source(source: Source, item: str) -> tuple[float | None, str]:
+    """A card's chance (`CardChanceRepo`) and, where it is not the card's own monster, the name that
+    source's row carries in the item's sources list."""
+    chance = source.repo(CardChanceRepo).get(item)
+    if chance is None:
+        return None, ""
+    value = None if chance.chance is None else float(chance.chance)
+    if not chance.kind:
+        return value, ""
     found = source.repo(ItemSourceRepo).get(item)
     for one in found.sources if found is not None else []:
-        if (kind == SourceKind.Dungeon.value and one.kind == SourceKind.Dungeon) or (
-                one.kind == SourceKind.Drop and one.reference == reference):
-            return published_name(source, item, one)
-    return ""
+        if one.kind.value == chance.kind and (one.kind == SourceKind.Dungeon or one.reference == chance.source):
+            return value, published_name(source, item, one)
+    return value, ""
+
 
 def item_extras_data(source: Source, version: str) -> DataPage:
     """The kind-specific blocks, which Cargo cannot hold on the item itself.
@@ -84,8 +88,9 @@ def item_extras_data(source: Source, version: str) -> DataPage:
             for field in ("monster", "tierRequirement", "effect", "bonus",
                           "category", "order"):
                 row.update(item_field(field, card.get(field)))
-            row.update(item_field("dropChance", held.get("dropChance")))
-            row.update(item_field("dropSource", _drop_source(source, item, held)))
+            chance, named = _drop_source(source, item)
+            row.update(item_field("dropChance", chance))
+            row.update(item_field("dropSource", named))
             cards.append(row)
 
         stamp = held.get("stampData")

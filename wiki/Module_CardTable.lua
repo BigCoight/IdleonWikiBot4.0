@@ -98,7 +98,7 @@ function p.render(frame)
     local rows = mw.ext.cargo.query('CardData,ItemData',
         'ItemData.Name=Name,CardData.Effect=Effect,CardData.Bonus=Bonus,' ..
         'CardData.TierRequirement=TierRequirement,' ..
-        'CardData.DropChance=DropChance,CardData.Category=Category',
+        'CardData.DropChance=DropChance,CardData.DropSource=DropSource,CardData.Category=Category',
         {
             join = 'CardData.Item=ItemData.InternalName',
             where = table.concat(where, ' AND '),
@@ -142,10 +142,20 @@ function p.render(frame)
         end
         cells.tiers = table.concat(said, '/')
         -- A rate of zero is the game carrying none, and draws nothing rather
-        -- than `1 in INF`.
+        -- than `1 in INF`. A chance from anything but the card's own monster
+        -- names its source; a source that gives the card every time is 100%;
+        -- a source that states no chance is named alone.
         local chance = tonumber(row.DropChance)
         if chance == 0 then chance = nil end
-        cells.chance = chance and ('{{Chancedisplay|' .. figure(chance) .. '}}') or ''
+        local source = row.DropSource and row.DropSource ~= '' and row.DropSource or nil
+        local from = source and (' (' .. source .. ')') or ''
+        if chance == 1 then
+            cells.chance = '100%' .. from
+        elseif chance then
+            cells.chance = '{{Chancedisplay|' .. figure(chance) .. '}}' .. from
+        else
+            cells.chance = source or ''
+        end
         -- Sorted by what the card asks for, not by the six numbers as text;
         -- and by the rate, not by the words `1 in 20`.
         drawn[#drawn + 1] = { key = name, cells = cells, placeholder = 'Tier', attrs = {

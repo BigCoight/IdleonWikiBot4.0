@@ -8,6 +8,9 @@ from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, Values
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_marble_price_repo import (
+    FountainMarbleCosts,
+)
 from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_sword_repo import (
     BraverySwordRepo,
 )
@@ -110,6 +113,7 @@ class Caverns(Subject):
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
     braverySword = Values(BraverySwordRepo, row=BraverySwordCalculator)  # noqa: N815 - the module's name for the table
     monumentChests = Values(MonumentChestRepo, row=MonumentChestCalculator)  # noqa: N815 - the module's name for the table
+    fountainMarble = Values(FountainMarbleCosts, group="group")  # noqa: N815 - the module's name for the table
 
     built_by = _payload
 
