@@ -576,6 +576,22 @@ function p.fountainMarble(frame)
         columns = { { id = 'upgrades', head = 'Upgrades', role = 'long' }, { id = 'cost', head = 'Marble Cost' } } })
 end
 
+-- The Fountain's bars an upgrade adds: what each needs to fill and fills by each second on a fresh
+-- account (the data page's fountainBars, the game's FountainBar_REQ and FountainBar_Speed), and the
+-- bonuses the bar's own branch of the speed reads. A bar no bonus raises shows a dash.
+function p.fountainBars(frame)
+    local rows = {}
+    for at, one in ipairs(T.values('Caverns', 'values').fountainBars) do
+        local raised = {}
+        for _, bonus in ipairs(one.sources or {}) do raised[#raised + 1] = bonus.name end
+        rows[#rows + 1] = { key = at, cells = { bar = one.name, needs = figure(one.needs),
+            rate = figure(one.perSecond), raised = #raised > 0 and table.concat(raised, ', ') or '&ndash;' } }
+    end
+    return T.draw(frame, { name = 'fountainBars', class = classOf(frame), caption = frame.args.caption, rows = rows,
+        columns = { { id = 'bar', head = 'Bar' }, { id = 'needs', head = 'Fills at' },
+            { id = 'rate', head = 'Fill per second' }, { id = 'raised', head = 'Raised by', role = 'long' } } })
+end
+
 -- The Cove's upgrades on one page: page=0 Crystal, page=1 Jeweled. A level
 -- costs base^LV + LV of the upgrade's shape, five times that on every second
 -- upgrade, before the discounts a save gives.
