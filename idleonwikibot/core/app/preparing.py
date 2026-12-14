@@ -38,6 +38,8 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import Any
 
+from idleonwikibot.core.extract.errors import Carried
+
 #: How long a request waits for a value already being made.
 WAIT = 0.5
 
@@ -58,7 +60,7 @@ def answering() -> Iterator[None]:
         _in_request.reset(token)
 
 
-class Preparing(Exception):
+class Preparing(Carried):
     """The value is being made; ask again shortly."""
 
     def __init__(self, what: str, elapsed: float = 0.0, expected: float = 0.0, stage: str = "") -> None:

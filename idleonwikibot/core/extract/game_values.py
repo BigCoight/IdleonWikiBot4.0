@@ -9,6 +9,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import TypeIs
 
+from idleonwikibot.core.extract.errors import Carried
+
 #: A value as JSON holds it: a number, text, a flag, nothing, or a list or map of these.
 type Json = int | float | str | bool | None | list[Json] | dict[str, Json]
 #: A value JSON can hold, read only: any sequence or mapping of these (a ``list[str]`` is one, as it is
@@ -16,7 +18,7 @@ type Json = int | float | str | bool | None | list[Json] | dict[str, Json]
 type JsonLike = int | float | str | bool | None | Sequence[JsonLike] | Mapping[str, JsonLike]
 
 
-class NotThatShape(ValueError):
+class NotThatShape(Carried, ValueError):
     """A game value is not the shape its reader reads: a section or record the game reshaped."""
 
     def __init__(self, what: str, value: Json, shape: str) -> None:
