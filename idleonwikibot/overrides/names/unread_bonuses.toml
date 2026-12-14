@@ -124,13 +124,6 @@ text = "Thanks a million for rescuing me from the Fortune Mill!"
 why = "a message the game shows in place of a bonus"
 
 [[row]]
-repository = "CompanionRepo"
-key = "r0d"
-kind = "placeholder"
-text = "The lord of amber herself is keeping her bonus a secret... for now..."
-why = "a message the game shows in place of a bonus"
-
-[[row]]
 repository = "EquinoxChallengeRepo"
 key = "16"
 kind = "unlock"

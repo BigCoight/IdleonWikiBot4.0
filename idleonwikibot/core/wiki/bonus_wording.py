@@ -65,6 +65,11 @@ def formula_field(repository: str) -> str | None:
     return next((one.formula for one in override_file(BonusSystemsFile).system if one.repository == repository), None)
 
 
+def reads_save(repository: str) -> bool:
+    """Whether the repository's bonus mark is the player's own save, not a curve of the row."""
+    return any(one.reads_save for one in override_file(BonusSystemsFile).system if one.repository == repository)
+
+
 def worded(repository: str, row: Mapping[str, JsonLike], text: str, made: PerLevel | None, curve_field: str,
            cut_from: str = "") -> tuple[str, PerLevel | None, dict[str, Json]]:
     """The row's text and curve as a list draws them, and the fields the row gains.
@@ -103,8 +108,8 @@ COUNT = "]"
 #: What fills each of the game's marks in a row's text, as Module:Bonuses fills them: the fields
 #: of the row any one of which writes it.
 FILLED_BY: dict[str, tuple[str, ...]] = {
-    "{": ("curve", "tiers", "brace", "fixed"),
-    "}": ("curve", "secondCurve", "fixed"),
+    "{": ("curve", "tiers", "brace", "fixed", "readsSave"),
+    "}": ("curve", "secondCurve", "fixed", "readsSave"),
     "$": ("dollarCurve",),
 }
 
