@@ -10,11 +10,13 @@ from typing import Any
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts._core.rules import RuleBranch
 from idleonwikibot.facts.world_5.gaming.gaming_bits_rules import GAMING_BITS_RULES
+from idleonwikibot.facts.world_5.gaming.gaming_bits_texts import GAMING_BITS_TEXTS
 from idleonwikibot.facts.world_5.gaming.gaming_shop_rules import (
     GAMING_SHOP_RULES,
     GAMING_SHOP_TEXTS,
 )
 from idleonwikibot.models._core.common.level_curve import LevelCurve, fit_level_curve
+from idleonwikibot.models.world_5.gaming.gaming_bits_texts import GamingBitsTexts
 from idleonwikibot.models.world_5.gaming.gaming_shop_upgrade import GamingShopUpgrade
 from idleonwikibot.overrides.constants import bot_parameter, pending
 from idleonwikibot.repos._core.base import Repository
@@ -123,22 +125,24 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
             self._add("rat", index, f"{named.get(RAT_IMPORT, '')} (Upgrade {index + 1})",
                       _words(texts.rat[index]) if index < len(texts.rat) else "",
                       code["RatShopBonuses"], code["RatShopCost"], {f"GamingSprout[33][{index + 1}]": "L"})
-        self._add("mutate", 0, "Mutation (Upgrade)", "", code["SproutGrowthCHANCEperMUT"],
-                  code["MutateUpgCosts"], {MUTATE_LEVEL: "L"})
-        self._add("log", 0, f"{named.get(LOG_IMPORT, "")} (Highest Round)", "", code["LogGameMulti"], "",
-                  {LOG_ROUND: "L"})
+        drawn = self.fact(GAMING_BITS_TEXTS) or GamingBitsTexts.none()
+        self._add("mutate", 0, "Mutation (Upgrade)", drawn.mutation, code["SproutGrowthCHANCEperMUT"],
+                  code["MutateUpgCosts"], {MUTATE_LEVEL: "L"}, shown=drawn.mutation_scale)
+        self._add("log", 0, f"{named.get(LOG_IMPORT, "")} (Highest Round)", drawn.log, code["LogGameMulti"],
+                  "", {LOG_ROUND: "L"})
         # The snail's numbers by its level, before Caverns upgrades and failed tries.
         for index, what in enumerate(SNAIL):
-            self._add("snail", index, f"{named.get(SNAIL_IMPORT, '')} ({what})", "", code["SnailStuff"], "",
+            self._add("snail", index, f"{named.get(SNAIL_IMPORT, '')} ({what})",
+                      drawn.snail if what == SNAIL[-1] else "", code["SnailStuff"], "",
                       {SNAIL_LEVEL: "L", SNAIL_TRIES: 0}, others=0)
         bits = self.fact(GAMING_BITS_RULES)
         if bits is not None:
-            self._bits_multipliers(bits.rules)
+            self._bits_multipliers(bits.rules, drawn)
         # A Royale plant's chance to find a crown by its evolution ``L``, before bonuses.
         self._add("crown", 0, f"{named.get(RAT_IMPORT, '')} (Crown Chance)", "", code["RatCrownOdds"], "",
                   {"t": "L"}, others=0, inputs=())
 
-    def _bits_multipliers(self, rules: Mapping[str, RuleBranch]) -> None:
+    def _bits_multipliers(self, rules: Mapping[str, RuleBranch], drawn: GamingBitsTexts) -> None:
         """The bits multipliers the game reads from a save value: a factor of the bits rule, or a branch of its own."""
         code = {key: rule.expression for key, rule in rules.items()}
         try:
@@ -147,26 +151,28 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
         except RuleRefused as error:
             self.refused(f"{GAMING_BITS_RULES.name} {BITS_RULE}", error)
             return
-        for shop, name, bonus, level in (
-            ("nugget", "Biggest Gold Nugget", nugget, slot_term(BIGGEST_NUGGET)),
-            ("palette", "Palette Screen On", palette, slot_term(PALETTE_ON)),
-            ("poing", "POiNG High Score", code["GamingPOINGmulti"], slot_term(POING_SCORE)),
-            ("crowns", "King Rat Crowns Found", code["RatBitMulti"], slot_term(CROWNS_FOUND) + COUNTED),
-            ("logbook", "Log Book Species Discovered", code["LogBookBitBonus"], INPUTS[0]),
+        for shop, name, bonus, level, text in (
+            ("nugget", "Biggest Gold Nugget", nugget, slot_term(BIGGEST_NUGGET), ""),
+            ("palette", "Palette Screen On", palette, slot_term(PALETTE_ON), ""),
+            ("poing", "POiNG High Score", code["GamingPOINGmulti"], slot_term(POING_SCORE), ""),
+            ("crowns", "King Rat Crowns Found", code["RatBitMulti"], slot_term(CROWNS_FOUND) + COUNTED, drawn.crowns),
+            ("logbook", "Log Book Species Discovered", code["LogBookBitBonus"], INPUTS[0], drawn.species),
         ):
             terms: dict[str, str | float] = {level: "L"}
-            self._add(shop, 0, name, "", bonus, "", terms, others=0, inputs=())
+            self._add(shop, 0, name, text, bonus, "", terms, others=0, inputs=())
 
     def _add(self, shop: str, index: int, name: str, text: str, bonus: str, cost: str,
              terms: Mapping[str, Any], others: float | None = None,
-             inputs: tuple[str, ...] = INPUTS) -> None:
+             inputs: tuple[str, ...] = INPUTS, shown: float = 1) -> None:
         arguments = (index, 0)[:len(inputs)]
         try:
             bonus_formula = level_formula(bonus, terms, inputs, arguments, others)
             cost_formula = level_formula(cost, terms, inputs, arguments, others) if cost else ""
             # A value no shape draws is its formula, which the calculator works.
-            curve = (_exact(fit_level_curve(lambda level: value_at(bonus_formula, level)), bonus_formula)
-                     or LevelCurve(kind="formula", formula=bonus_formula))
+            # The curve is the value as the text draws it: a screen may draw the rule's value scaled.
+            drawn = bonus_formula if shown == 1 else f"{shown} * ({bonus_formula})"
+            curve = (_exact(fit_level_curve(lambda level: value_at(drawn, level)), drawn)
+                     or LevelCurve(kind="formula", formula=drawn))
         except RuleRefused as error:
             self.refused(f"{GAMING_SHOP_RULES.name} {shop} {index}", error)
             return

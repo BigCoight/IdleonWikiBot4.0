@@ -13,6 +13,9 @@ pages named with --page) with action=parse, and reports, per card:
   untitled     a table or board drawn with no title (no caption)
   nameless     an upgrade card whose name is a picture alone, while a field
                holds the row's name (set the picture column's role = 'image')
+  unlabelled   a number card's cost or figure in a cell whose label the card
+               look hides (running text, or the head or body slot): place the
+               column in a labelled slot (card = 'chips', 'fields' or 'foot')
 
 Cards are W19's forms (Template:GameTable/styles.css): upgrade cards
 (.gt-item), number cards (rows of .gt-ncards), board cards (.gt-card) and a
@@ -33,6 +36,7 @@ import re
 from pathlib import Path
 
 from idleonwikibot.core.wiki.client import Wiki
+from idleonwikibot.overrides.constants import bot_parameter
 
 REQUIRE = re.compile(r"require\(\s*['\"]Module:GameTable['\"]\s*\)")
 QUANTITY = re.compile(
@@ -49,6 +53,16 @@ ERROR = re.compile(r'class="[^"]*(?:\berror\b|scribunto-error)')
 EMPTY = re.compile(r"<p>\s*(?:<br\s*/?>\s*)?</p>|(?:<br\s*/?>\s*){2,}")
 CHIP = re.compile(r'<span class="gt-value">(.*?)</span></span>', re.S)
 TAG = re.compile(r"<[^>]+>")
+CELL = re.compile(r'<td\b[^>]*class="([^"]*)"[^>]*>(.*?)</td>', re.S)
+# The cells whose label the card look hides (Template:GameTable/styles.css):
+# running text in a table placed by the look, the head and body in one placed
+# by slot. A labelled slot shows it, whatever the cell's role.
+HIDDEN = re.compile(r"\bgt-(?:long|slot-head|slot-body)\b")
+LABELLED = re.compile(r"\bgt-slot-(?:chips|fields|foot)\b")
+LABEL = re.compile(r'class="gt-cell-label">(.*?)</span>', re.S)
+#: The most a currency's name runs to before its cost: longer is running text.
+SHORT = bot_parameter(30, why="a bound of the bot's own check, not a value of the game")
+FIGURE = re.compile(r"^[\d.,]+(?:\s?(?:K|M|B|T|Q|QQ))?x?$")
 
 
 def text(fragment: str) -> str:
@@ -99,6 +113,27 @@ def check_card(card: str) -> list[tuple[str, str]]:
         # level box (W25's .gtc-field, an input with no text); both are values.
         if text(value) in ("", "—", "-") and "<img" not in value and "gtc-field" not in value:
             found.append(("empty", "chip without a value"))
+    return found
+
+
+def unlabelled(row: str) -> list[tuple[str, str]]:
+    """Each cost or figure in a number card's row drawn without its label."""
+    found: list[tuple[str, str]] = []
+    for one in CELL.finditer(row):
+        classes, cell = str(one.group(1)), str(one.group(2))
+        if not HIDDEN.search(classes) or LABELLED.search(classes) or "gt-cell-label" not in cell:
+            continue
+        label = LABEL.search(cell)
+        named = text(str(label.group(1))) if label is not None else ""
+        if label is None or not named:
+            continue
+        value = cell[label.end():]
+        # A cost is the cell's value when nothing longer than its currency's
+        # name stands before its calculator; running text that carries one
+        # keeps its text's look.
+        cost = value.find("gt-calc-cost")
+        if (cost >= 0 and len(text(value[:value.rfind("<", 0, cost)])) <= SHORT) or FIGURE.match(text(value)):
+            found.append(("unlabelled", named))
     return found
 
 
@@ -177,14 +212,14 @@ def run(w: Wiki, pages_asked: list[str] | None, sample: int, out: str | None) ->
             continue
         for form, card in cards(page):
             counted[form] += 1
-            for kind, detail in check_card(card):
+            for kind, detail in check_card(card) + (unlabelled(card) if form == "numbers" else []):
                 found[kind].append((title, f"{form}: {name_of(card)}", detail))
         for caption in wide_tables(page):
             found["wide"].append((title, "table", caption))
         for what in untitled(page):
             found["untitled"].append((title, "title", what))
     print("cards:", dict(counted))
-    for kind in ("quantity", "placeholder", "empty", "wide", "nameless", "untitled"):
+    for kind in ("quantity", "placeholder", "empty", "wide", "nameless", "unlabelled", "untitled"):
         hits = found.get(kind, [])
         print(f"\n{kind}: {len(hits)}")
         by_page = collections.Counter(page for page, _, _ in hits)

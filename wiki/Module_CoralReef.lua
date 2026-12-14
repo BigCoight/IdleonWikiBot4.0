@@ -191,7 +191,7 @@ function p.corals(frame)
     return T.draw(frame, { name = 'corals', notes = reader(), caption = frame.args.caption,
         columns = { { id = 'coral', head = 'Coral' }, { id = 'bonus', head = 'Bonus' },
             { id = 'max', head = 'Max Level' }, { id = 'cost', head = 'Initial cost' },
-            { id = 'growth', head = 'Cost increase multi' }, { id = 'costs', head = 'Level Cost' } },
+            { id = 'growth', head = 'Cost increase multi' }, { id = 'costs', head = 'Level Cost', card = 'chips' } },
         rows = rows })
 end
 

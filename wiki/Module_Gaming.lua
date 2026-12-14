@@ -60,6 +60,7 @@ layout.palette = {
                     before = "<br><small>",
                     after = '</small>',
                 },
+                { kind = 'plain', field = 'cap_note', before = "<br><small>''", after = "''</small>" },
                 {
                     kind = 'chance',
                     field = 'unlock',
@@ -164,6 +165,7 @@ layout.fertilizer = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             max = { field = 'max_level' },
@@ -182,6 +184,7 @@ layout.mutate = {
         {
             kind = 'costs',
             head = 'Chance To Evolve',
+            card = 'chips',
             id = 'effect',
             formula = { field = 'effect_formula' },
             lines = { { 'Each Growth Cycle', 'next' } },
@@ -192,6 +195,7 @@ layout.mutate = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             format = 'bits',
@@ -266,6 +270,7 @@ layout.imports = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             format = 'bits',
@@ -297,6 +302,7 @@ layout.acornShop = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             format = 'full',
@@ -328,6 +334,7 @@ layout.kingRat = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             format = 'full',

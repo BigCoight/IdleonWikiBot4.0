@@ -32,6 +32,7 @@ layout.purchases = {
         {
             kind = 'costs',
             head = 'Cost to Max',
+            card = 'foot',
             id = 'total',
             formula = { field = 'cost_formula' },
             max = { field = 'max_level' },

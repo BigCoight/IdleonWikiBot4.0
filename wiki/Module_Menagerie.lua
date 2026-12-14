@@ -137,6 +137,7 @@ layout.boosts = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             format = 'game',
@@ -197,6 +198,7 @@ layout.jelly_panels = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             max = { field = 'max_level' },
