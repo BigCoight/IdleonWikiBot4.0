@@ -3036,6 +3036,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Daily Gifts",
+  "revid": 108225,
+  "summary": "New article: Daily Gifts",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Event Pets Notes",
   "revid": 103955,
   "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
@@ -4836,6 +4842,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:DailyGifts",
+  "revid": 108224,
+  "summary": "New module: the Daily Gifts tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DailyGifts/data.json",
+  "revid": 108223,
+  "summary": "Game data from the game's files",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:DailyGifts/test2",
   "revid": 108210,
   "summary": "Sandbox module",
@@ -6342,6 +6360,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:OreMunch",
+  "revid": 108227,
+  "summary": "New module: the Ore Munch tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch/data.json",
+  "revid": 108226,
+  "summary": "Game data from the game's files",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:OreMunch/test2",
   "revid": 108213,
   "summary": "Sandbox module",
@@ -6477,6 +6507,18 @@
   "title": "Module:Research/sandbox",
   "revid": 107968,
   "summary": "Draft for review: observation colours",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ResourceFund",
+  "revid": 108230,
+  "summary": "New module: the Resource Fund tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ResourceFund/data.json",
+  "revid": 108229,
+  "summary": "Game data from the game's files",
   "how": "created by the bot"
  },
  {
@@ -6900,6 +6942,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Ore Munch",
+  "revid": 108228,
+  "summary": "New article: Ore Munch",
+  "how": "created by the bot"
+ },
+ {
   "title": "Pet Mart",
   "revid": 104392,
   "summary": "Create Pet Mart",
@@ -6915,6 +6963,12 @@
   "title": "Quests/Shimmerfin Deep",
   "revid": 104114,
   "summary": "Quests drawn from the NPC data, by map",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Resource Fund",
+  "revid": 108231,
+  "summary": "New article: Resource Fund",
   "how": "created by the bot"
  },
  {
