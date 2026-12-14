@@ -3096,6 +3096,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "File:Ore Muncher Idle.gif",
+  "revid": 108346,
+  "summary": "Extracted by IdleonWikiBot from Legends of Idleon 1.26",
+  "how": "created by the bot"
+ },
+ {
   "title": "Friend Bonuses",
   "revid": 103974,
   "summary": "Friend Bonuses: each bonus, its worth by account level and when it was offered, drawn from the game's data",
@@ -6900,6 +6906,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Worlds/sandbox/Notes",
+  "revid": 108340,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Worlds/sandbox/data.json",
   "revid": 107532,
   "summary": "Sandbox data for the Worlds stations draft",
@@ -8922,6 +8934,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Silver Jellyfish",
+  "revid": 108097,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Skilling Bonuses/Changes",
   "revid": 107926,
   "summary": "Sandbox draft: Skilling Bonuses/Changes",
@@ -8931,12 +8949,6 @@
   "title": "User:BigCoight/sandbox/Skilling Bonuses/Data:Skilling Bonus Notes",
   "revid": 107927,
   "summary": "Sandbox draft: Skilling Bonuses/Data:Skilling Bonus Notes",
-  "how": "created by the bot"
- },
- {
-  "title": "User:BigCoight/sandbox/Silver Jellyfish",
-  "revid": 108097,
-  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
   "how": "created by the bot"
  },
  {
@@ -9249,6 +9261,12 @@
   "title": "User:BigCoight/sandbox/ZenithMarket",
   "revid": 102986,
   "summary": "Preview of ZenithMarket's declared tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight@IdleonWikiBot4.0/sandbox/W22 Worlds Notes",
+  "revid": 108338,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
