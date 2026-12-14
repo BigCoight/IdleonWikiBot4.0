@@ -844,6 +844,7 @@ page = "Tasks"
 repository = "DailyGiftSetRepo"
 page = "Daily Gifts"
 name = "Plushies"
+apart_by_text = true
 
 [[system]]
 repository = "OreMunchFoodRepo"

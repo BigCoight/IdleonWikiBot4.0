@@ -150,7 +150,7 @@ end
 function p.boxes(frame)
     local rows = {}
     for _, one in ipairs(data().boxes) do
-        rows[#rows + 1] = { key = tostring(#rows), cells = { box = T.amount(#rows), rewards = T.amount(one.quantity) } }
+        rows[#rows + 1] = { key = tostring(#rows), cells = { box = T.amount(#rows + 1), rewards = T.amount(one.quantity) } }
     end
     return T.draw(frame, {
         name = 'boxes',

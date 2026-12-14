@@ -257,9 +257,10 @@ def _told_apart(base: str, group: list[BonusKey], feeds: dict[BonusKey, list[str
     if len(group) <= 1:
         return dict.fromkeys(group, base)
     chosen: dict[BonusKey, str] = {}
+    apart = told_apart(group)
     for bonus in group:
         if bonus.slot is not None and len({one.key for one in group}) < len(group):
-            chosen[bonus] = f"Bonus {bonus.slot + 1}"
+            chosen[bonus] = apart[bonus] if apart[bonus] != bonus.key else f"Bonus {bonus.slot + 1}"
         elif feeds[bonus]:
             chosen[bonus] = feeds[bonus][0]
         else:
@@ -268,7 +269,6 @@ def _told_apart(base: str, group: list[BonusKey], feeds: dict[BonusKey, list[str
     for qualifier in chosen.values():
         counted[qualifier] += 1
     names: dict[BonusKey, str] = {}
-    apart = told_apart(group)
     for bonus in group:
         qualifier = chosen[bonus]
         if counted[qualifier] > 1:
