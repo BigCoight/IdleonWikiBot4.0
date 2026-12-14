@@ -238,6 +238,7 @@ local function row(name, data)
             if note[column] and note[column] ~= '' then cells[column] = note[column] end
         end
     end
+    cells.note = bonus.note
     return { key = name, cells = cells }
 end
 
@@ -533,12 +534,15 @@ function p.list(frame)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
             { id = 'text', head = 'Description' } }
         if next(listStacks) or next(listVia) then columns[#columns + 1] = { id = 'stack', head = 'Stacks' } end
+        local noted = false
         for _, one in ipairs(readNotes(page, 'TableNote').notes) do
-            if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then
-                columns[#columns + 1] = { id = 'note', head = 'Notes' }
-                break
-            end
+            if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then noted = true break end
         end
+        -- A note the data carries: the game's text says more than the bonus does.
+        for _, bonus in ipairs(listed) do
+            if (data.bonuses[bonus] or {}).note then noted = true break end
+        end
+        if noted then columns[#columns + 1] = { id = 'note', head = 'Notes' } end
         if args.style == 'cards' then
             local rows = {}
             for _, one in ipairs(listed) do rows[#rows + 1] = aimedRow(one, data, aimed, aim) end

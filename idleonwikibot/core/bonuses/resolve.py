@@ -202,11 +202,9 @@ class Source:
 
 @dataclass(frozen=True, slots=True)
 class Total:
-    """A total the game builds before a stat's rule runs, from the rows that carry
-    a field: ``TotalStats`` sums ``ItemDefinitions[item].STR`` over what the
-    character wears into ``TotalStatsDN``, and ``TotalStats.STR`` reads the sum
-    back. The rule's own code never reads an item, so no term names the rows;
-    this does, and each row carrying the field is one bonus to the stat."""
+    """A total the game builds before a stat's rule runs, from the rows that carry a field
+    (``TotalStats`` sums ``ItemDefinitions[item].STR`` worn into ``TotalStatsDN``, which
+    ``TotalStats.STR`` reads back): each row carrying the field is one bonus to the stat."""
 
     #: The rule that reads the total back (``TotalStats.STR``).
     rule: str
@@ -219,6 +217,8 @@ class Total:
     total: str = "TotalStatsDN"
     #: Which rows count, in :func:`_keeps`' grammar.
     where: str = ""
+    #: The term that multiplies this total alone, not the whole stat.
+    factor: str = ""
     evidence: str = ""
 
 

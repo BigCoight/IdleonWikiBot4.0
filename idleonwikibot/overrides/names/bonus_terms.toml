@@ -1855,6 +1855,8 @@ evidence = "ForgeEtcDetails('BarsMade'): if (ItemDefinitionsGET[ForgeItemOrder[3
 #   field      = "specific.strength"   # the field the loop adds, as the export writes it
 #   label      = "STR"                 # the stat in the row's words
 #   where      = "specific.kind=Equip&specific.Type!=Carry Bag|Storage"
+#   total      = "TotalStatsDN2"       # the DNSM field it is kept in (TotalStatsDN if left out)
+#   factor     = "save.Menagerie[0, 9]"  # a term multiplying this total alone, not the stat
 #                                      # which rows count: `&` joins conditions
 #   evidence   = "..."
 #
@@ -1931,6 +1933,7 @@ repository = "ItemRepo"
 field = "specific.skillPower"
 label = "Mining Power"
 total = "TotalStatsDN2"
+factor = "save.Menagerie[0, 9]"
 where = "specific.kind=Equip&specific.skill=Mining&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
 evidence = "TotalStats(\"Mining_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Mining_Power where its name holds Mining."
 
@@ -1948,6 +1951,7 @@ repository = "ItemRepo"
 field = "specific.skillPower"
 label = "Choppin Power"
 total = "TotalStatsDN2"
+factor = "save.Menagerie[0, 9]"
 where = "specific.kind=Equip&specific.skill=Choppin&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
 evidence = "TotalStats(\"Choppin_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Choppin_Power where its name holds Choppin."
 
@@ -1965,6 +1969,7 @@ repository = "ItemRepo"
 field = "specific.skillPower"
 label = "Fishing Power"
 total = "TotalStatsDN2"
+factor = "save.Menagerie[0, 9]"
 where = "specific.kind=Equip&specific.skill=Fishing&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
 evidence = "TotalStats(\"Fishing_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Fishing_Power where its name holds Fishing."
 
@@ -1982,6 +1987,7 @@ repository = "ItemRepo"
 field = "specific.skillPower"
 label = "Catching Power"
 total = "TotalStatsDN2"
+factor = "save.Menagerie[0, 9]"
 where = "specific.kind=Equip&specific.skill=Catching&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
 evidence = "TotalStats(\"Catching_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Catching_Power where its name holds Catching."
 
@@ -1999,6 +2005,7 @@ repository = "ItemRepo"
 field = "specific.skillPower"
 label = "Trapping Power"
 total = "TotalStatsDN2"
+factor = "save.Menagerie[0, 9]"
 where = "specific.kind=Equip&specific.skill=Trapping&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
 evidence = "TotalStats(\"Trapping_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Trapping_Power where its name holds Trapping."
 
@@ -2016,6 +2023,7 @@ repository = "ItemRepo"
 field = "specific.skillPower"
 label = "Worship Power"
 total = "TotalStatsDN2"
+factor = "save.Menagerie[0, 9]"
 where = "specific.kind=Equip&specific.skill=Worship&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
 evidence = "TotalStats(\"Worship_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Worship_Power where its name holds Worship."
 

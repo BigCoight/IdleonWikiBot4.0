@@ -11,6 +11,7 @@ from idleonwikibot.core.bonuses.resolve import equipment_totals, keeps_where
 from idleonwikibot.core.extract.game_values import is_entry
 from idleonwikibot.core.wiki.bonus_wording import worded
 from idleonwikibot.core.wiki.curves import Figure, fitted_curve
+from idleonwikibot.core.wiki.factor_notes import add_factor_notes
 from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.row_names import row_name
 from idleonwikibot.core.wiki.row_patterns import field_at as _field
@@ -180,6 +181,7 @@ def bonus_entries(source: Source, stats: list[StatBonus]) -> tuple[dict[str, dic
         if vial:
             entry["vial"] = vial
         drawn[bonus] = entry
+    add_factor_notes(stats, drawn, types, identity)
     read = {identity(grant) for stat in stats for grant in stat.grants if not (grant.into or grant.equipment)}
     names = _distinct(drawn, feeds, {one for one in feeds if one not in read}, worn)
     out = {}
