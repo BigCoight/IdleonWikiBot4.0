@@ -3324,6 +3324,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Cards",
+  "revid": 108180,
+  "summary": "Card drop calculator",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cards/data.json",
+  "revid": 108179,
+  "summary": "data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Cards/test2",
   "revid": 108150,
   "summary": "Sandbox copy",
@@ -6051,6 +6063,24 @@
   "title": "Module:JellyOperator/test/data.json",
   "revid": 108126,
   "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots",
+  "revid": 108189,
+  "summary": "Slot purchases and free slots, laid out from the bot's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots/data.json",
+  "revid": 108197,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots/doc",
+  "revid": 108191,
+  "summary": "The module's tables",
   "how": "created by the bot"
  },
  {
