@@ -35,3 +35,8 @@ Every value, formula and source comes from the game. Nothing is typed.
 - Each page is sandboxed at 375 px and on desktop, with a red/green change list and the readers listed.
 - The maintainer's go, typed in this session, before each write.
 - Each box on #13 is ticked when it is live. **CHECK, DON'T RECALL.**
+
+## Part 2: corrections to W19's pages (from a wiki editor, 2026-12-14)
+
+11. **Resource Fund's entry point is wrong.** The article says the Resource Fund opens from the Post Office screen. It opens from Mr Pigibank's screen. Find the screen in the code that opens it, so the page states what the game does. Fix the Resource Fund article's text, and move the link section added to Post Office onto Mr Pigibank's page. Check the three new articles' other claims about where things open against the code.
+12. **Daily Gifts reward odds once an item is owned.** In Daily Gifts' Rewards section, describe how the odds change once the player owns the hat, the pickaxe, or 5 copies of the nametag. The `RewardOdds` rule moves an owned item's share to another slot (`DG_OddsDL`); read where each share goes. Show the odds table for each case, or a column per case, drawn from the rule run with those items owned. Don't type it.
