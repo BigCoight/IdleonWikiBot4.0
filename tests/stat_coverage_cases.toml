@@ -116,13 +116,6 @@ factors = [
     "AFKgains.MINING: save.PlayerStuff[0]",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["AFKgains.Nothing"]
-count = 1
-factors = [
-    "AFKgains.Nothing: save.OptionsListAccount[184]",
-]
-
 ["AFKgains.Paying_Respect"]
 count = 2
 factors = [
@@ -1894,13 +1887,6 @@ count = 2
 factors = [
     "PlayerSpeedBonus.PlayerSpeedBonus: FoodBonuses(·)",
     "PlayerSpeedBonus.PlayerSpeedBonus: save.OptionsListAccount[438]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["RandomEvent.BossKilledNice"]
-count = 1
-factors = [
-    "RandomEvent.BossKilledNice: save.OptionsListAccount[193]",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.

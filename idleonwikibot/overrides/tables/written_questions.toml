@@ -679,3 +679,17 @@ known = """DungeonCredit_Bonus reads (1 + (25 * FractalIslandBonus + CardBonus 6
 26 + 27)) / 100) * (1 + floor(_GenINFO[12] / 5)); DungeonCredit_Bonus2 adds floor(_GenINFO[12] / 10). Both are the
 dungeon actor's (PixelHelperActor[9], ActorEvents_498); no line of that actor's code assigns _GenINFO[109]."""
 underived = "the values are the running dungeon's state, set where the code does not name them"
+
+[[question]]
+about = "OptionsListAccount[164] (RandomEvent BottleIslandBonus)"
+ask = "What raises OptionsListAccount[164], which gives 10 more Bottle Island bottles for each one?"
+known = """RandomEvent("BottleIslandBonus") is GetBribeBonus 31 (Bottle Service) + 10 * OptionsListAccount[164] + 10 for each of
+the quests Omar_Da_Ogar1 to 6 done, + 30 with the Island Explorer Pack (bun_p). No other rule reads the slot."""
+underived = "the slot is read by the bottle count alone; the code that raises it is not one of the rules the bot reads"
+
+[[question]]
+about = "OptionsListAccount[166] (RandomEvent PtySizeLootBonus)"
+ask = "What raises OptionsListAccount[166], which adds 5% to the chance a random event boss drops its loot twice?"
+known = """RandomEvent("PtySizeLootBonus", party) is floor(100 * max(1, party)^0.177 + 5 * OptionsListAccount[166] + GetBribeBonus 39
+(Loot Table Tampering)) / 100; BossKilledNice rolls the loot a second time with that, less 1, as the chance. No other rule reads the slot."""
+underived = "the slot is read by the loot chance alone; the code that raises it is not one of the rules the bot reads"
