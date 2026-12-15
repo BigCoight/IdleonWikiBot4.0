@@ -10,11 +10,14 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot import paths
+from idleonwikibot import subjects as subjects_package
 from idleonwikibot.core.wiki.data_pages import BUILDERS, declared
 from idleonwikibot.repos._core import places
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place, PlaceError, resolve
-from idleonwikibot.repos._core.registry import all_repositories, by_name
+from idleonwikibot.repos._core.registry import all_repositories, by_name, classes_in
 from idleonwikibot.repos._core.renamed import current_key
+from idleonwikibot.repos._core.view import View
+from idleonwikibot.views.place_index import all_views
 
 
 def test_every_repository_has_a_place_the_taxonomy_lists() -> None:
@@ -95,13 +98,16 @@ def test_every_subject_declares_a_place_the_taxonomy_lists() -> None:
 READ_THROUGH_ANOTHER = {
     "Module:Stamps/data.json": "a stamp is an item: the page reads ItemRepo's stamp rows",
     "Module:PackMule/data.json": "the Pack Mule's bag is the anvil's recipes and the tasks it unlocks",
+    "Module:EventPets/data.json": "an event pet is a pet: the page reads the event shop's gambles (Events)",
 }
 
 
 @pytest.mark.parametrize("trace", _traces()[-1:], ids=lambda one: one.parent.parent.name)
 def test_a_subject_page_reads_a_repository_of_its_declared_system(trace: Path) -> None:
     read = json.loads(trace.read_text(encoding="utf-8"))
+    in_subjects = classes_in(subjects_package.__path__, f"{subjects_package.__name__}.", View)
     system_of = {one.__name__: places.place_of(one).system for one in all_repositories()}
+    system_of |= {one.__name__: one.place.system for one in [*all_views(), *in_subjects] if isinstance(one.place, Place)}
     declared_by = _declared()
     wrong = []
     for page, module in read["modules"].items():

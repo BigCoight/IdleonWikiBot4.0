@@ -87,7 +87,7 @@ def _map() -> reads_map.ReadsMap:
         framework=reads_map.framework_hash(),
         overrides=reads_map.overrides_hash(),
         modules={"Module:A/data.json": here, "Module:B/data.json": here},
-        hashes={here: reads_map.module_hash(here)},
+        hashes={here: reads_map.subject_hash(here)},
         pages={
             "Module:A/data.json": Reads({"RepoA"}, set(), {}),
             "Module:B/data.json": Reads({"RepoB"}, {"DirectSection"}, {"direct_fact": True}),
