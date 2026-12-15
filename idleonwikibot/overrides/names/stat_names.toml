@@ -293,6 +293,18 @@ rule = "ArbitraryCode.KillPerKill"
 name = "Kill Per Kill"
 
 [[stat]]
+rule = "Stuff2.ActiveKillPerKill"
+name = "Active Kill Per Kill"
+
+[[stat]]
+rule = "ActionBlock.anyBasicAttack"
+name = "Dungeon Attack Mana Regen"
+
+[[stat]]
+rule = "GenerateMonsterDrops.GenerateMonsterDrops"
+name = "Drop Table Item Chance"
+
+[[stat]]
 rule = "ArbitraryCode.CrystalSpawn"
 name = "Crystal Spawn Chance"
 

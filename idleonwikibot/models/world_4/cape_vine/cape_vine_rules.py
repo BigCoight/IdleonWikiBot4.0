@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import TitleText
 
 
 class CapeVineRules(Model):
@@ -40,8 +41,8 @@ class CapeVineRules(Model):
     auto_skipped: str
     #: The item kind the vine takes.
     kind: str
-    #: None: the vine asks no item type, only the kind.
-    item_type: None = None
+    #: The item type the vine asks; None, for it asks only the kind.
+    item_type: TitleText | None = None
     #: The craft level that marks an item the vine never takes.
     uncraftable: int
 

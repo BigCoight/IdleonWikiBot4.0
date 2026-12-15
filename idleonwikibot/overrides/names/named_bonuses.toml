@@ -161,3 +161,66 @@ page = "Gem Shop"
 family = "Account"
 text = "+30% AFK Gains and 1.5x Villager EXP"
 evidence = "AFKgainrates multiplies by 1 + 30 * min(1, BundlesReceived.bun_u) / 100, and Holes(\"VillagerExpPerHour\") by 1 + 50 * bun_u / 100; the bundle's banner (bun_u.png) names it and reads +30% AFK Gains and 1.50x Villager XP."
+
+[[bonus]]
+key = "Omar_Da_Ogar1"
+name = "Helping Omar"
+system = "Quests"
+page = "Omar Da Ogar"
+family = "World 2"
+text = "+10 Bottle Island bottles"
+evidence = "RandomEvent(\"BottleIslandBonus\") adds 10 * max(0, min(1, QuestComplete.Omar_Da_Ogar1)); the quest's name is the game's (QuestNameRepo, internal name Omar_Da_Ogar1)."
+
+[[bonus]]
+key = "Omar_Da_Ogar2"
+name = "Helping Omar Again"
+system = "Quests"
+page = "Omar Da Ogar"
+family = "World 2"
+text = "+10 Bottle Island bottles"
+evidence = "RandomEvent(\"BottleIslandBonus\") adds 10 * max(0, min(1, QuestComplete.Omar_Da_Ogar2)); the quest's name is the game's (QuestNameRepo, internal name Omar_Da_Ogar2)."
+
+[[bonus]]
+key = "Omar_Da_Ogar3"
+name = "Helping Omar A 3rd Time"
+system = "Quests"
+page = "Omar Da Ogar"
+family = "World 2"
+text = "+10 Bottle Island bottles"
+evidence = "RandomEvent(\"BottleIslandBonus\") adds 10 * max(0, min(1, QuestComplete.Omar_Da_Ogar3)); the quest's name is the game's (QuestNameRepo, internal name Omar_Da_Ogar3)."
+
+[[bonus]]
+key = "Omar_Da_Ogar4"
+name = "Helping Omar Some More"
+system = "Quests"
+page = "Omar Da Ogar"
+family = "World 2"
+text = "+10 Bottle Island bottles"
+evidence = "RandomEvent(\"BottleIslandBonus\") adds 10 * max(0, min(1, QuestComplete.Omar_Da_Ogar4)); the quest's name is the game's (QuestNameRepo, internal name Omar_Da_Ogar4)."
+
+[[bonus]]
+key = "Omar_Da_Ogar5"
+name = "Helping Omar Yet Again Deja Vu"
+system = "Quests"
+page = "Omar Da Ogar"
+family = "World 2"
+text = "+10 Bottle Island bottles"
+evidence = "RandomEvent(\"BottleIslandBonus\") adds 10 * max(0, min(1, QuestComplete.Omar_Da_Ogar5)); the quest's name is the game's (QuestNameRepo, internal name Omar_Da_Ogar5)."
+
+[[bonus]]
+key = "Omar_Da_Ogar6"
+name = "Helping Omar For the Final Time"
+system = "Quests"
+page = "Omar Da Ogar"
+family = "World 2"
+text = "+10 Bottle Island bottles"
+evidence = "RandomEvent(\"BottleIslandBonus\") adds 10 * max(0, min(1, QuestComplete.Omar_Da_Ogar6)); the quest's name is the game's (QuestNameRepo, internal name Omar_Da_Ogar6)."
+
+[[bonus]]
+key = "Have_bon_f"
+name = "Eternal Hunter Pack"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "+8 Inventory Slots and +32 Filter Slots"
+evidence = "Thingies(\"Have_bon_f\") is 1 when BundlesReceived.bon_f is 1; Thingies(\"ExtraInventory\") adds 8 times it and Thingies(\"Filterslots\") 32 times it; the bundle's banner (bon_f.png) names it and reads +8 Inventory Slots and +32 Filter Slots."

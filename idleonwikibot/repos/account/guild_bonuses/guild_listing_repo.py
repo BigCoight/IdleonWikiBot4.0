@@ -33,10 +33,8 @@ class GuildBonusListingRepo(Repository[GuildBonusListing]):
         rows = self.bonuses.as_list
         for one in rows:
             needed = rows[one.req_index] if one.req_level > 0 and one.req_index < len(rows) else None
-            scaling = one.scaling
             self.add(str(one.name), GuildBonusListing.from_record(
-                one, name=str(one.name), text=str(one.bonus), x1=scaling.x1 if scaling else None,
-                x2=scaling.x2 if scaling else None, form=scaling.func if scaling else None,
+                one, name=str(one.name), text=str(one.bonus),
                 needs=str(needed.name) if needed else None, needs_level=one.req_level,
                 required_level=one.req_level if needed else None))
 

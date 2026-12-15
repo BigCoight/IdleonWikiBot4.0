@@ -123,13 +123,6 @@ factors = [
     "AFKgains.Paying_Respect: save.PlayerStuff[0]",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["ActionBlock.anyBasicAttack"]
-count = 1
-factors = [
-    "ActionBlock.anyBasicAttack: DNSM.DungeonStats['atkManaRegen']",
-]
-
 ["AnvilProduceStats.Cap"]
 count = 1
 factors = [
@@ -1064,13 +1057,6 @@ factors = [
     "GamingStatType.SproutGrowthTime: save.OptionsListAccount[411]",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["GenerateMonsterDrops.GenerateMonsterDrops"]
-count = 1
-factors = [
-    "GenerateMonsterDrops.GenerateMonsterDrops: GetTalentNumber(1, 29)",
-]
-
 ["GetBuffBonuses.GetBuffBonuses"]
 count = 2
 factors = [
@@ -1891,15 +1877,9 @@ factors = [
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["RandomEvent.BottleIslandBonus"]
-count = 7
+count = 1
 factors = [
     "RandomEvent.BottleIslandBonus: save.OptionsListAccount[164]",
-    "RandomEvent.BottleIslandBonus: save.QuestComplete['Omar_Da_Ogar1']",
-    "RandomEvent.BottleIslandBonus: save.QuestComplete['Omar_Da_Ogar2']",
-    "RandomEvent.BottleIslandBonus: save.QuestComplete['Omar_Da_Ogar3']",
-    "RandomEvent.BottleIslandBonus: save.QuestComplete['Omar_Da_Ogar4']",
-    "RandomEvent.BottleIslandBonus: save.QuestComplete['Omar_Da_Ogar5']",
-    "RandomEvent.BottleIslandBonus: save.QuestComplete['Omar_Da_Ogar6']",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
@@ -1969,13 +1949,6 @@ count = 2
 factors = [
     "ResearchStuff.SmallCogBonusTOTAL: save.CogOrder",
     "ResearchStuff.SmallCogBonusTOTAL: save.Number2Letter",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["RiftStuff.RiftSkillETC"]
-count = 1
-factors = [
-    "RiftStuff.RiftSkillETC: RiftStuff(·, ·)",
 ]
 
 ["RoyalG.ArmoryUpgCost"]
@@ -2054,10 +2027,8 @@ factors = [
 ]
 
 ["RunCodeOfTypeXforThingY.RevProwCalc"]
-count = 4
+count = 2
 factors = [
-    "RunCodeOfTypeXforThingY.RevProwCalc: ArbitraryCode('CookingProwess')",
-    "RunCodeOfTypeXforThingY.RevProwCalc: ArbitraryCode('LaboratoryProwess')",
     "RunCodeOfTypeXforThingY.RevProwCalc: ArbitraryCode('SpelunkingProwess')",
     "RunCodeOfTypeXforThingY.RevProwCalc: save.AFKtarget",
 ]
@@ -2334,14 +2305,6 @@ factors = [
     "StampCostss.StampCostss: save.OptionsListAccount[154]",
     "StampCostss.StampCostss: save.StampLevel",
     "StampCostss.StampCostss: save.StampLevelMAX",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["Stuff2.ActiveKillPerKill"]
-count = 2
-factors = [
-    "Stuff2.ActiveKillPerKill: DNSM.AlchVials['MultiKillPlay']",
-    "Stuff2.ActiveKillPerKill: Summoning('VaultUpgBonus', 43, 0)",
 ]
 
 ["Summoning.AllMasterclassCostReduxPrefix"]
@@ -3234,31 +3197,10 @@ factors = [
     "prayersReal.prayersReal: save.PrayersUnlocked",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["skillstats2.CookingBaseLadlePerDay"]
-count = 1
-factors = [
-    "skillstats2.CookingBaseLadlePerDay: ArbitraryCode('CookingProwess')",
-]
-
 ["skillstats2.CookingEXPmulti"]
-count = 2
+count = 1
 factors = [
-    "skillstats2.CookingEXPmulti: ArbitraryCode('CookingProwess')",
     "skillstats2.CookingEXPmulti: DNSM.CalcTalentMAP[42, 9]",
-]
-
-["skillstats2.LaboratoryEXPmulti"]
-count = 1
-factors = [
-    "skillstats2.LaboratoryEXPmulti: ArbitraryCode('LaboratoryProwess')",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["skillstats2.LaboratoryEXPmulti_DispB"]
-count = 1
-factors = [
-    "skillstats2.LaboratoryEXPmulti_DispB: ArbitraryCode('LaboratoryProwess')",
 ]
 
 ["skillstats2.TrappingEfficiency"]

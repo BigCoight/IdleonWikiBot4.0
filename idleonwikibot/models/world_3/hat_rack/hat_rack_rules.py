@@ -32,4 +32,4 @@ class HatRackRules(Model):
     kind: str
     uncraftable: int
     #: None: the rack takes every hat it finds on its own.
-    auto_skipped: None = None
+    auto_skipped: str | None = None

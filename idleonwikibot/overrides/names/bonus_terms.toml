@@ -476,6 +476,14 @@ match = "#key"
 evidence = "Thingies(\"Have_ban_m\") is whether the Gem Shop bundle ban_m is owned; named in named_bonuses.toml."
 
 [[source]]
+call = "Thingies"
+dispatch = "Have_bon_f"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "Thingies(\"Have_bon_f\") is whether the Gem Shop bundle bon_f is owned; named in named_bonuses.toml."
+
+[[source]]
 save = "BundlesReceived"
 dispatch = "bun_v"
 key = 0
@@ -514,6 +522,54 @@ key = 0
 repository = "NamedBonusRepo"
 match = "#key"
 evidence = "BundlesReceived.bun_u is whether the Gem Shop bundle bun_u is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar1"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar1 is whether Omar Da Ogar's quest 1 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar2"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar2 is whether Omar Da Ogar's quest 2 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar3"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar3 is whether Omar Da Ogar's quest 3 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar4"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar4 is whether Omar Da Ogar's quest 4 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar5"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar5 is whether Omar Da Ogar's quest 5 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar6"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar6 is whether Omar Da Ogar's quest 6 is done; named in named_bonuses.toml."
 
 [[source]]
 table = "ArcMultBon"

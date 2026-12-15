@@ -67,7 +67,6 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/tools/reports/index_atlas.py": 497,
     "idleonwikibot/core/tools/reports/question_finders.py": 756,
     "idleonwikibot/core/tools/reports/question_renderers.py": 537,
-    "idleonwikibot/core/tools/reports/unnamed_columns.py": 407,
     "idleonwikibot/core/tools/saves/save_slot_report.py": 530,
     "idleonwikibot/core/tools/saves/save_slots.py": 592,
     "idleonwikibot/core/tools/saves/save_spans.py": 424,

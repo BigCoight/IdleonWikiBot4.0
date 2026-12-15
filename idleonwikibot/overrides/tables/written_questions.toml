@@ -693,3 +693,11 @@ ask = "What raises OptionsListAccount[166], which adds 5% to the chance a random
 known = """RandomEvent("PtySizeLootBonus", party) is floor(100 * max(1, party)^0.177 + 5 * OptionsListAccount[166] + GetBribeBonus 39
 (Loot Table Tampering)) / 100; BossKilledNice rolls the loot a second time with that, less 1, as the chance. No other rule reads the slot."""
 underived = "the slot is read by the loot chance alone; the code that raises it is not one of the rules the bot reads"
+
+[[question]]
+about = "FoodBonuses (_customblocks, the FoodBonuses block): keys ending Redux and CooldownBonus"
+ask = "What does FoodBonuses return for a food's Effect followed by Redux or CooldownBonus, which the forge and the away-time food code read?"
+known = """The forge's away code takes FoodBonuses(Effect + "Redux") from an item's Amount, and the away food code scales a
+food's Cooldown by FoodBonuses(Effect + "CooldownBonus"). The block's only named branch is HealthEffectBonus; the
+effects are the items' own (ItemDefinitionsGET Effect)."""
+underived = "the captured block code records the HealthEffectBonus branch alone, not what any other key returns"

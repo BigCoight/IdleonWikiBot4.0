@@ -9,23 +9,20 @@ from idleonwikibot.models.account.guild_bonuses.guild_task import GuildTask
 
 
 class GuildBonusListing(Model):
-    """One guild bonus in the game's order: its name and text, its growth (``form`` and its two coefficients, the
-    whole ``scaling`` held for its curve), highest level, the bonus it needs first by name and at what level
+    """One guild bonus in the game's order: its name and text, its growth (``scaling``; every guild bonus has one),
+    highest level, the bonus it needs first by name and at what level
     (``required_level`` only where it needs one), its GP cost and increase, and what the screen adds: its second
     line (``continued``), the number its ``}`` is taken from and the members its ``]`` starts at."""
 
     name: str
     text: str
-    x1: Numeric | None
-    x2: Numeric | None
-    form: str | None
     max_level: Count
     needs: str | None
     needs_level: Count
     gp_base_cost: Count
     gp_increase: Count
     required_level: Count | None
-    scaling: Scaling | None
+    scaling: Scaling
     continued: str | None
     inverse_of: Numeric | None
     members_from: Numeric | None

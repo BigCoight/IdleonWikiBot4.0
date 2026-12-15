@@ -31,13 +31,18 @@ from idleonwikibot.core.wiki.curves import (
 )
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import screen_text
+from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.repos.account.guild_bonuses import index as guild
 
 
 class BonusShown(d.Shown[guild.GuildBonusListing]):
-    """A bonus's fills as curves of the level (``{`` its value, ``}`` the screen's number less it, ``]`` the members
-    it allows), its text joined to the screen's second line where it cuts it, and the effect the screen shows."""
+    """A bonus's growth as the game holds it (``form`` and its two coefficients, as a bubble's are published), its
+    fills as curves of the level (``{`` its value, ``}`` the screen's number less it, ``]`` the members it allows),
+    its text joined to the screen's second line where it cuts it, and the effect the screen shows."""
 
+    x1: Numeric | None = None
+    x2: Numeric | None = None
+    form: str = ""
     curve: PerLevel | None = None
     inverse_curve: PerLevel | None = None
     members_curve: PerLevel | None = None
@@ -47,7 +52,8 @@ class BonusShown(d.Shown[guild.GuildBonusListing]):
     @classmethod
     def of(cls, one: guild.GuildBonusListing, source: Source, **given: object) -> BonusShown:
         joined = screen_text(one.text, one.continued)
-        return super().of(one, source, curve=scaling_curve(one.scaling),
+        return super().of(one, source, x1=one.scaling.x1, x2=one.scaling.x2, form=one.scaling.func,
+                          curve=scaling_curve(one.scaling),
                           inverse_curve=inverse_curve(one.scaling, one.inverse_of),
                           members_curve=members_curve(one.members_from), screen_text=joined,
                           effect_text=joined or one.text)
