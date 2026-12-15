@@ -168,3 +168,7 @@ From the review of the Arcade pilot: every Arcade file reaches zero on every lis
 - **A top-level list of rows is one library block, `d.Listed`**, its count under `_generated`: the Cargo pages (`Item`, `ItemSource`, `ItemUses`, `ItemExtras`, `Enemy`) become declared subjects with byte-identical output.
 - **A roll the game draws by a formula is read by its fact's shape**: the `item_uses` roll leaf gives a stepped amount's base, ratio, scale and power, with its check; no subject reads game code with a regex.
 - **Enemy loads to the same data** (the maintainer, 2026-11-03): its keys move later within rows (joined and `Shown` columns last) and whole floats are written as integers; the parsed page is equal, and that is accepted. The other Cargo pages stay byte-identical.
+
+## Modules out of their places at the merge (the master, 2026-12-16)
+
+- **The branch moves no module to its place before it merges.** `test_every_module_sits_in_its_place` stays red, as it is on main: the merge-ready note gives the count of moves the plan lists (266 on the branch, 78 on main). `move-places` runs on main as work of its own, once no other branch has files in flight.
