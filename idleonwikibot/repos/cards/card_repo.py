@@ -47,26 +47,43 @@ class CardRepo(Repository[Card]):
         """
         return is_placeholder(value.monster) or is_placeholder(key)
 
+    #: Each group's set name, in ``CardStuff``'s order (None for a group the names do not hold), once built.
+    group_names: list[str | None]
+
     def build(self) -> None:
-        sets = card_sets()
-        groups = self.card_groups
-        if len(groups) != len(sets):
-            self.version.problem(
-                f"CardStuff holds {len(groups)} set(s) but "
-                f"overrides/tables/item_tables.toml names {len(sets)}"
-            )
-        for held in groups:
-            group, cards = held.position, held.rows
-            # A set with no name still yields its cards -- the rows are real and
-            # the ids are unaffected. Only the label is missing, and inventing
-            # one would be worse than leaving it blank.
-            category = sets[group] if group < len(sets) else ""
+        self.group_names = self._set_names()
+        for (group, cards), category in zip(self._groups(), self.group_names, strict=True):
             for index, row in cards.items():
                 try:
                     card = Card.from_row(row.values)
                 except (ValueError, IndexError) as error:
                     self.version.problem(f"CardStuff[{group}][{index}]: {error}")
                     continue
-                card.category = category
+                if category is not None:
+                    card.category = category
                 card.order = index + 1
                 self.add(card.id, card)
+
+    def _set_names(self) -> list[str | None]:
+        """Each group's set name, in ``CardStuff``'s order, by the monster of its first card (``card_sets``).
+
+        A group whose first card the names do not hold is recorded as a problem and left unnamed: its rows are
+        real and the ids unaffected, and a name taken from its position would rename it whenever a build adds
+        or lacks a set before it.
+        """
+        sets = card_sets()
+        names: list[str | None] = []
+        for group, cards in self._groups():
+            first = next(iter(cards.values()), None)
+            monster = str(first.values[0]) if first is not None and first.values else None
+            name = sets.get(monster) if monster is not None else None
+            if name is None:
+                self.version.problem(
+                    f"CardStuff[{group}] starts with {monster!r}, which overrides/tables/item_tables.toml card_sets "
+                    f"does not name"
+                )
+            names.append(name)
+        return names
+
+    def _groups(self) -> list[tuple[int, dict[int, Texts]]]:
+        return [(held.position, held.rows) for held in self.card_groups]

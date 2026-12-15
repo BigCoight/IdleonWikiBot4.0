@@ -14,7 +14,8 @@ class ItemTablesFile(OverrideFile):
 
     skills: list[str]
     stamps: list[str]
-    card_sets: list[str]
+    #: Each card set's name by the monster of its first card, in the card album's order.
+    card_sets: dict[str, str]
     tool_skills: dict[str, str]
     pouches: dict[str, list[str]]
     obol_families: dict[str, str]

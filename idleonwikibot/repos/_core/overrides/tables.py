@@ -56,9 +56,10 @@ def world_named(name: str) -> str:
 
 
 @lru_cache(maxsize=1)
-def card_sets() -> tuple[str, ...]:
-    """The card sets, in the order ``CardStuff`` lists them; a world's set is its world's name."""
-    return tuple(world_named(name) for name in _items().card_sets)
+def card_sets() -> dict[str, str]:
+    """Each card set's name by the monster of its first card in ``CardStuff``, in the card album's order;
+    a world's set is its world's name."""
+    return {first: world_named(name) for first, name in _items().card_sets.items()}
 
 
 @lru_cache(maxsize=1)
