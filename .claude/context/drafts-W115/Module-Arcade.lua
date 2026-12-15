@@ -97,10 +97,15 @@ end
 -- The companion the game doubles every bonus for (`Companions(27)` in its ArcadeBonus code).
 local COMPANION = '[[Spirit Reindeer]]'
 
+-- The currency a level past the gold balls is bought with: a named counter or an item.
+local function currencyName(step)
+    local currency = step.currency or {}
+    return currency.name or currency.item
+end
+
 -- A level past the gold balls as a heading: the level and the currency it is bought with.
 local function stepHead(step)
-    local currency = step.currency or {}
-    local name = currency.name or currency.item
+    local name = currencyName(step)
     return ' Lv ' .. T.amount(step.level) .. (name and ('<br><small>' .. name .. '</small>') or '') .. ' '
 end
 
@@ -288,7 +293,7 @@ function p.beyond(frame)
         first = first or one.level
         rows[#rows + 1] = { key = tostring(one.level), cells = {
             level = T.amount(one.level),
-            price = T.amount(one.price) .. 'x ' .. tostring(one.currency),
+            price = T.amount(one.price) .. 'x ' .. (currencyName(one) or ''),
             bonus = T.amount(one.value / (curveAt(bonus and bonus.curve, one.level) or one.value)) .. 'x',
         } }
     end
@@ -388,8 +393,8 @@ end
 function p.costs(frame)
     local T = require('Module:GameTable')
     local groups, order = {}, {}
-    for at, one in ipairs(T.rows('Arcade', 'bonuses')) do
-        local reduced = T.values('Arcade', 'values').reducedCosts[at]
+    for _, one in ipairs(T.rows('Arcade', 'bonuses')) do
+        local reduced = one.costToMaxReduced
         local key = string.format('%d|%d', one.costToMax, reduced or 0)
         if not groups[key] then
             groups[key] = { full = one.costToMax, reduced = reduced, names = {} }
