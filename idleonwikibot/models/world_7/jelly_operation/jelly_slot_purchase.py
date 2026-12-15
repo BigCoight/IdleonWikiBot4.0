@@ -27,7 +27,6 @@ class JellySlotPurchase(Model):
 
     class Meta:
         match_on = "reference"
-        title = "kind"
         hide = ("reference",)
 
     def render(self) -> str:
