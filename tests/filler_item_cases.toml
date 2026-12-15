@@ -1,5 +1,2 @@
 # Items a subject reads by the item table's filler name, per subject, on the newest build
 # (tests/test_declared_subjects.py). Only fall.
-
-# EquipmentShirts8 and 9: the game names them "REPLACE ME" and shows no other name.
-Bonuses = 2

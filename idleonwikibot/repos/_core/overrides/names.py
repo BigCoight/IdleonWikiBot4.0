@@ -299,6 +299,13 @@ def code_grant_names() -> dict[str, CodeGrantName]:
 
 
 
+def is_filler_for(display_name: str, internal: str) -> bool:
+    """Whether ``display_name`` is a filler the item table gives ``internal`` in place of its own name
+    (:func:`filler_item_names`): a filler that does not truly name that id."""
+    real = filler_item_names().get(display_name.strip().lower())
+    return real is not None and internal not in real
+
+
 def filler_item_names() -> dict[str, frozenset[str]]:
     """Each name the item table gives several items in place of their own, lowercased, and the ids it truly names.
 

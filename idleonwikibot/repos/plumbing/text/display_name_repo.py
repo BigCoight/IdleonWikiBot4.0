@@ -13,6 +13,7 @@ from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import is_placeholder
+from idleonwikibot.repos._core.overrides.names import is_filler_for
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
@@ -227,3 +228,10 @@ class DisplayNameRepo(Repository[DisplayName]):
         """How many ids that namespace can name. For reports."""
         prefix = f"{source.value}:"
         return sum(1 for key, _ in self.items() if key.startswith(prefix))
+
+    def filler_items(self) -> frozenset[str]:
+        """Every item the game names by a shared filler (``overrides/names/filler_item_names.toml``) and not as
+        its own name: a filler is no name, so a table of items leaves these out."""
+        prefix = f"{NameSource.ITEM.value}:"
+        return frozenset(row.internal_name for key, row in self.items()
+                         if key.startswith(prefix) and is_filler_for(row.display_name, row.internal_name))

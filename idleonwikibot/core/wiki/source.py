@@ -19,7 +19,6 @@ from idleonwikibot.models.plumbing.text.display_name import DecidedBy
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
-from idleonwikibot.repos._core.overrides import filler_item_names
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
@@ -88,12 +87,8 @@ class Source:
         return title_of(self.repo(ItemTitleRepo), self.repo(DisplayNameRepo), source, internal)
 
     def filler_items(self) -> list[str]:
-        """Every item the game names by a shared filler (``overrides/names/filler_item_names.toml``)
-        and not as its own name."""
-        fillers = filler_item_names()
-        prefix = f"{NameSource.ITEM.value}:"
-        return [row.internal_name for key, row in self.repo(DisplayNameRepo).items() if key.startswith(prefix)
-                and row.internal_name not in fillers.get(row.display_name.strip().lower(), {row.internal_name})]
+        """Every item the game names by a shared filler, and not as its own name (`DisplayNameRepo.filler_items`)."""
+        return sorted(self.repo(DisplayNameRepo).filler_items())
 
     def named_by_its_haul(self, internal: str) -> bool:
         """Whether an item takes its name from the Spelunking haul it counts, not its item-table row."""
