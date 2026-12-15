@@ -1500,9 +1500,6 @@
 "reportUnknownMemberType" = 1
 "reportUnknownVariableType" = 4
 
-["idleonwikibot/models/items/keychain_item.py"]
-"reportArgumentType" = 20
-
 ["idleonwikibot/models/items/obol_item.py"]
 "reportArgumentType" = 9
 

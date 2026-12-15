@@ -13,9 +13,10 @@ from idleonwikibot.views.item_titles import dungeon_copies, typed_items
 
 
 def _item(key: str, name: str, kind: str = "Fish", category: str = "None") -> ItemDetail:
-    return ItemDetail.model_validate({"internal_name": key, "display_name": name, "type": kind,
-                                      "craft_category": category, "item_id": 0, "sell_price": 0,
-                                      "type_gen": "aWeapon", "kind": "x", "level_req_to_craft": 0})
+    row: dict[str, object] = {"internal_name": key, "display_name": name, "type": kind,
+                              "craft_category": category, "item_id": 0, "sell_price": 0,
+                              "type_gen": "aWeapon", "kind": "x", "level_req_to_craft": 0}
+    return ItemDetail.model_validate(row)
 
 
 def test_one_copy_beside_one_ordinary_item_takes_the_suffix() -> None:

@@ -39,7 +39,6 @@ class KeychainItem(StatItem):
                 there, and its ``UQ`` bonuses are kept.
         """
         stats = cls.stats(definition)
-        if not bonus:
-            return cls(**stats)
-        return cls(**{**stats, "misc_1": bonus, "misc_2": "",
-                      "second_bonus_rolled": True})
+        if bonus:
+            stats |= {"misc_1": bonus, "misc_2": "", "second_bonus_rolled": True}
+        return cls(**stats)
