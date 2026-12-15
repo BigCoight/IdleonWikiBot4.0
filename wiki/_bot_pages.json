@@ -3175,8 +3175,14 @@
  },
  {
   "title": "Module:Arcade/sandbox",
-  "revid": 106785,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 108462,
+  "summary": "Sandbox draft: Module:Arcade/sandbox",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Arcade/sandbox/data.json",
+  "revid": 108463,
+  "summary": "Sandbox draft: Module:Arcade/sandbox/data.json",
   "how": "created by the bot"
  },
  {
@@ -7311,6 +7317,18 @@
   "title": "User:BigCoight/sandbox/1.25/Module:UpgradeVault/data.json (laid out)",
   "revid": 107382,
   "summary": "Sandbox pass: 1.25 vault-notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Arcade",
+  "revid": 108464,
+  "summary": "Sandbox draft: Arcade",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Arcade/Changes",
+  "revid": 108465,
+  "summary": "Sandbox draft: Changes",
   "how": "created by the bot"
  },
  {
