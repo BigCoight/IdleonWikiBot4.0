@@ -79,3 +79,16 @@ This task also does these briefs' work; each is done when its own acceptance hol
 ## Added 2026-11-04: `event_pet_gambles` refuses 1.09 to 1.18c
 
 After the full `facts-history` run on main (the run following T2's path change), `test_a_fact_that_read_a_build_reads_every_later_one[event_pet_gambles]` fails. The `pet` piece needs `Event_SpectacularPetType` and `Event_SpectacularPetCost` together in one function, and those builds have neither, then read again from 1.19. Read what those builds hold: the spectacular pet gamble absent or written another way. Make the fact read every build from 1.00 on, or state the gap as the game's with a check. Never edit the expected list.
+
+## Added 2026-12-16: main's remaining red tests, then move-places
+
+Start only after W115b and W21 have both merged to main, and merge main into this branch first.
+- **Failing on main:**
+  - `test_tournament` (the Tournament page);
+  - `test_friend_bonuses` (its 1.22 cut lacks `_server_vars_history`, which main's 1.22 never had);
+  - `test_places` and `test_move_places` (they read main's run trace);
+  - `test_item_routes::test_no_source_is_mined_from_a_repository_that_only_mentions_an_item`;
+  - `test_item_source::TestEndToEnd::test_a_bundle_read_from_an_archive_extracts` (expects 1 extracted section, gets 5 since extraction also writes server sections).
+
+  Fix each one's cause; never edit an expected value to follow a build.
+- **move-places:** `test_every_module_sits_in_its_place` lists the modules out of place (78 on main before W115b, about 266 after). Run `move-places` once no other branch has files in flight, in one commit with nothing else. Then check that ruff, mypy and the guards pass and that the exported pages are byte-identical.
