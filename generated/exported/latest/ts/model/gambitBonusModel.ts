@@ -5,5 +5,6 @@ export interface GambitBonusModel {
     value: number,
     growsWithPoints: boolean,
     note?: string,
-    description: GameText
+    description: GameText,
+    choosable?: boolean
 }

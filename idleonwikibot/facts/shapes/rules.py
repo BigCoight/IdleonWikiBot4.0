@@ -193,19 +193,37 @@ def enclosing(site: Node, source: bytes, sequence: bool = False) -> Node:
 class SiteRule:
     """The expression around the one match of ``wanted`` in the scopes of
     ``anchor`` (:func:`enclosing`); with ``sequence``, the comma sequence the
-    match is a step of."""
+    match is a step of. With ``alike``, several matches are one rule when every
+    one is the same code but for its locals' names (the game writing a rule out
+    again where it uses it)."""
 
     anchor: Anchor
     wanted: str
     sequence: bool = False
+    alike: bool = False
 
     def read(self, root: Node, source: bytes) -> dict[str, Json]:
+        return {"inputs": [], "statements": [], "expression": text_of(self.node(root, source), source).strip()}
+
+    def node(self, root: Node, source: bytes) -> Node:
+        """The rule's expression in the tree.
+
+        Raises:
+            FactNotFound: If ``wanted`` matches no site, or more than one.
+        """
         found, _refused = candidates(pattern(self.wanted), {}, scopes_of(root, source, self.anchor), source)
         spans = sorted({(one.node.start, one.node.end) for one in found})
         sites = [node for start, end in spans if (node := root.descendant_for_byte_range(start, end)) is not None]
+        if self.alike and len({_unnamed(canonical_of(enclosing(one, source, self.sequence))) for one in sites}) == 1:
+            sites = sites[:1]
         if len(sites) != 1:
             raise FactNotFound(f"{self.wanted} occurs {len(sites)} times")
-        return {"inputs": [], "statements": [], "expression": text_of(enclosing(sites[0], source, self.sequence), source).strip()}
+        return enclosing(sites[0], source, self.sequence)
+
+
+def _unnamed(node: Canon) -> tuple[tuple[str, str], ...]:
+    """``node``'s code with every bare name blanked: two sites that differ only in their locals agree."""
+    return tuple((one.kind, "" if one.kind == "name" else one.label) for one in node.walk())
 
 
 #: ``<test> <op> <then>``: any binary expression, its two sides named.

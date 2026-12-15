@@ -12,7 +12,8 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.models._core.types import GameText
+from idleonwikibot.models._core.types import GameText, shipped
+from idleonwikibot.overrides.constants.world_5.the_caverns import GAMBIT_CHOOSABLE_MARK
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
     BolaiaStudyRepo,
@@ -245,3 +246,9 @@ def test_each_gambit_bonus_is_its_rule_at_the_pages_points(cut: Callable[..., Ve
         below, reached, far = (at(str(one["atPoints"]), 0, {"gambitPoints": points}) for points in (need - 1, need, need * 100))
         assert below == 0 and reached > 0
         assert (far > reached) if one.get("growsWithPoints") or one["value"] == 0 else (far == reached)
+
+
+def test_a_gambit_bonus_keeps_its_choosable_flag_out_of_its_words(newest: Callable[[], Version]) -> None:
+    bonuses = GambitBonusRepo.load(newest()).as_list
+    assert any(one.choosable for one in bonuses)
+    assert not any(GAMBIT_CHOOSABLE_MARK in shipped(one.description) for one in bonuses)

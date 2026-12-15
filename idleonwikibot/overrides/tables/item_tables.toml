@@ -52,7 +52,7 @@ stamps = [
   "Misc Stamp",
 ]
 
-# The thirteen card sets, in the order `CardStuff` lists them. The set is not
+# The fourteen card sets, in the order `CardStuff` lists them. The set is not
 # written on the card -- only its position in the outer array says which one it
 # belongs to. A world's set is `World N`, read as that world's name from
 # `overrides/layout/places.toml`.
@@ -67,6 +67,7 @@ card_sets = [
   "World 5",
   "World 6",
   "World 7",
+  "Extreme Resources",
   "Dungeons",
   "Bosses",
   "Event",

@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 
 import pytest
 
+from idleonwikibot.core.extract.game_values import JsonLike, is_entry
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.rule_text import level_formula
@@ -52,7 +53,9 @@ def test_upgrades_are_the_games_formulas(cut: Callable[..., Version]) -> None:
     assert rows["King Rat of Olde (Upgrade 1)"].cost_formula == "2 * (pow(1.15, L) + L)"
     assert rows["Kitsune Roxie"].cost_formula == "15 * pow(10, 14) / 4 * pow(1.4, L)"
     assert rows["Mutation (Upgrade)"].bonus_formula == "0.13 + 0.11 * L / (150 + L)"
-    assert rows["Mutation (Upgrade)"].bonus_curve is None
+    # A value no shape draws carries its formula, which the calculator works.
+    mutation = rows["Mutation (Upgrade)"].bonus_curve
+    assert mutation is not None and (mutation.kind, mutation.formula) == ("formula", "0.13 + 0.11 * L / (150 + L)")
     assert rows["Bog Log (Highest Round)"].bonus_formula == "max(1, pow(1.2, L - 1))"
 
 
@@ -67,21 +70,42 @@ def test_gaming_stats_read_their_upgrades(cut: Callable[..., Version]) -> None:
     assert "Dreadnaught Captain" in {one.name for one in stats["Minehead.Glimbo_Cost"].grants}
 
 
-def test_imports_and_shops_are_tables_of_the_gaming_page(cut: Callable[..., Version]) -> None:
+def _tables(build: Version) -> Mapping[str, JsonLike]:
+    """The Gaming page's tables, typed."""
     from idleonwikibot.core.wiki.source import Source
     from idleonwikibot.subjects.world_5.gaming.gaming import Gaming
 
-    tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
-    imports = {one["name"]: one for one in tables["imports"]["rows"]}
+    found = Gaming(Source.for_version(build), build.version).payload().get("_tables")
+    assert is_entry(found)
+    return found
+
+
+def _rows(tables: Mapping[str, JsonLike], name: str, key: str) -> dict[str, Mapping[str, JsonLike]]:
+    """One table's rows by ``key``, as text."""
+    table = tables.get(name)
+    rows = table.get("rows") if is_entry(table) else None
+    return {str(one.get(key)): one for one in rows if is_entry(one)} if isinstance(rows, list) else {}
+
+
+def _number(value: JsonLike) -> float:
+    assert isinstance(value, int | float)
+    return float(value)
+
+
+def test_imports_and_shops_are_tables_of_the_gaming_page(cut: Callable[..., Version]) -> None:
+    tables = _tables(cut())
+    imports = _rows(tables, "imports", "name")
     assert len(imports) == 9
     assert imports["Kitsune Roxie"]["cost_formula"] == "15 * pow(10, 14) / 4 * pow(1.4, L)"
     assert imports["Kitsune Roxie"]["unlock_cost"] == 15e14
     assert imports["Little Sprinkler"]["picture_file"] == "Gaming Imports Little Splinker.png"
     assert imports["POiNG Controller"].get("bonus_formula") is None
-    acorns = {one["name"]: one for one in tables["acornShop"]["rows"]}
+    acorns = _rows(tables, "acornShop", "name")
     assert acorns["Autumn Squirrel (Upgrade 2)"]["bonus"] == "+'''{(3 × level)^0.8}'''% faster"
-    assert tables["kingRat"]["constant"]["unit"] == " King Tokens"
-    multis = [one["multi"] for one in tables["bogLog"]["rows"]]
+    rat = tables.get("kingRat")
+    constant = rat.get("constant") if is_entry(rat) else None
+    assert is_entry(constant) and constant.get("unit") == " King Tokens"
+    multis = [one["multi"] for one in _rows(tables, "bogLog", "guess").values()]
     assert multis[:4] == [1, 1.2, 1.44, 1.728]
 
 
@@ -92,31 +116,26 @@ def test_a_test_of_the_level_is_written_as_the_calculators_choice() -> None:
 
 
 def test_snail_and_crowns(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.world_5.gaming.gaming import Gaming
-
-    tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
-    snails = {one["level"]: one for one in tables["snails"]["rows"]}
-    assert (snails[1]["success"], snails[1]["multi"]) == (0.9, 2)
-    assert snails[25]["success"] == 0.4
-    odds = {one["evolution"]: one["chance"] for one in tables["crownOdds"]["rows"]}
-    assert (odds[0], odds[8]) == (0.05, 1)
-    grid = {one["plant"]: one for one in tables["crownGrid"]["rows"]}
-    assert round(grid[0]["e0"], 6) == 0.0652
-    assert "34.8%" in tables["crownRules"]["rows"][1]["text"]
+    tables = _tables(cut())
+    snails = _rows(tables, "snails", "level")
+    assert (snails["1"]["success"], snails["1"]["multi"]) == (0.9, 2)
+    assert snails["25"]["success"] == 0.4
+    odds = {key: one["chance"] for key, one in _rows(tables, "crownOdds", "evolution").items()}
+    assert (odds["0"], odds["8"]) == (0.05, 1)
+    grid = _rows(tables, "crownGrid", "plant")
+    assert round(_number(grid["0"]["e0"]), 6) == 0.0652
+    assert "34.8%" in str(_rows(tables, "crownRules", "rule")["2"]["text"])
 
 
 def test_calculator_lines_read_as_the_words_do(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki import cost_formula
-    from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.world_5.gaming.gaming import Gaming
 
-    tables = Gaming(Source.for_version(build := cut()), build.version).payload()["_tables"]
-    rat = {one["number"]: one for one in tables["kingRat"]["rows"]}
-    assert cost_formula.at(rat[2]["bonus_formula"], 100) == 4 and rat[2]["bonus_unit"] == "x"
-    assert round(cost_formula.at(rat[3]["bonus_formula"], 77), 2) == 2.54
-    assert rat[1]["bonus_unit"] == "%"
-    odds = {one["stage"]: one for one in tables["crownOdds"]["rows"]}
-    assert set(odds) == set(range(1, 11))
-    estimate = cost_formula.at(odds[1]["with_formula"], 2, {"crownmulti": 100})
+    tables = _tables(cut())
+    rat = _rows(tables, "kingRat", "number")
+    assert cost_formula.at(str(rat["2"]["bonus_formula"]), 100) == 4 and rat["2"]["bonus_unit"] == "x"
+    assert round(cost_formula.at(str(rat["3"]["bonus_formula"]), 77), 2) == 2.54
+    assert rat["1"]["bonus_unit"] == "%"
+    odds = _rows(tables, "crownOdds", "stage")
+    assert set(odds) == {str(one) for one in range(1, 11)}
+    estimate = cost_formula.at(str(odds["1"]["with_formula"]), 2, {"crownmulti": 100})
     assert round(estimate, 4) == round(5 / 1.111 ** 2, 4)

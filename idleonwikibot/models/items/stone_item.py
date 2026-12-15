@@ -5,13 +5,13 @@ from __future__ import annotations
 from typing import Self
 
 from idleonwikibot.models._core.definition import ItemDefinition
-from idleonwikibot.models._core.types import despace
+from idleonwikibot.models._core.types import despace, spaced
 from idleonwikibot.models.items.base_item import BaseItem
 from idleonwikibot.models.items.desc_item import DescItem
 
-#: An upgrade stone whose internal name starts with this is for tools, where
-#: the game's "Weapon Power" effect means the tool's skill power instead.
-TOOL_STONE_PREFIX = "StoneT"
+#: An upgrade stone whose description's first sentence names this is for tools, where the game's
+#: "Weapon Power" effect means the tool's skill power instead ("Drag onto any Tool to apply").
+TOOL = "Tool"
 
 
 class StoneItem(DescItem):
@@ -25,6 +25,12 @@ class StoneItem(DescItem):
 
     #: The stone's tier, taken out of its display name.
     tier: str
+    #: What a success adds, by the stat's name in the item's map (``Weapon_Power``, ``UQ1val``).
+    effects: dict[str, float] = {}
+    #: The percent chance an application succeeds (the ``Amount`` column).
+    success: float = 0
+    #: The upgrade slots an application uses up, success or not (the ``Trigger`` column).
+    slots_used: float = 0
 
     @classmethod
     def from_definition(cls, definition: ItemDefinition) -> Self:
@@ -32,6 +38,9 @@ class StoneItem(DescItem):
             **BaseItem.from_definition(definition).model_dump(),
             description=cls.describe(definition),
             tier=cls.tier_of(definition),
+            effects=cls.effect_values(definition),
+            success=float(definition.require_consumable().amount),
+            slots_used=float(definition.require_consumable().trigger),
         )
 
     @classmethod
@@ -66,17 +75,40 @@ class StoneItem(DescItem):
                 nothing.
         """
         block = definition.require_consumable()
-        is_tool = definition.detail.internal_name.startswith(TOOL_STONE_PREFIX)
+        is_tool = TOOL in spaced(block.description.partition(".")[0]).split()
         rendered = []
-        for pair in block.effect.split("."):
+        for name, value in cls._pairs(definition):
+            readable = despace(name)
+            if readable == "Weapon Power" and is_tool:
+                readable = "Tool Skill Power"
+            rendered.append(f"+{value} {readable}")
+        return ", ".join(rendered)
+
+    @classmethod
+    def effect_values(cls, definition: ItemDefinition) -> dict[str, float]:
+        """The ``Effect`` column by stat: ``Weapon_Power,12.UQ1val,50`` is ``{"Weapon_Power": 12, "UQ1val": 50}``.
+
+        Raises:
+            ValueError: As :meth:`effects_of`.
+        """
+        return {name: float(value) for name, value in cls._pairs(definition)}
+
+    @classmethod
+    def _pairs(cls, definition: ItemDefinition) -> list[tuple[str, str]]:
+        """The ``Effect`` column's ``name,value`` pairs.
+
+        Raises:
+            ValueError: If a pair is not ``name,value``, naming the stone.
+                Unpacking blind raises on a third comma anyway and says
+                nothing.
+        """
+        pairs: list[tuple[str, str]] = []
+        for pair in definition.require_consumable().effect.split("."):
             name, separator, value = pair.partition(",")
             if not separator:
                 raise ValueError(
                     f"{definition.detail.internal_name!r} has the effect "
                     f"{pair!r}, which is not a name and a value"
                 )
-            readable = despace(name)
-            if readable == "Weapon Power" and is_tool:
-                readable = "Tool Skill Power"
-            rendered.append(f"+{value} {readable}")
-        return ", ".join(rendered)
+            pairs.append((name, value))
+        return pairs

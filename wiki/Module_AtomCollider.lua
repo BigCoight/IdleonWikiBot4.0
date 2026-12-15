@@ -41,6 +41,7 @@ layout.atoms = {
         {
             kind = 'costs',
             head = { value = 'cost_head' },
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             max = { field = 'max_level' },

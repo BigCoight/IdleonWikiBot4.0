@@ -70,6 +70,7 @@ class TaskRepo(Repository[Task]):
         if len(row) == FULL_WIDTH:
             return Task(
                 group=group,
+                position=position,
                 name=row[NAME],
                 description=row[DESCRIPTION],
                 level_text=row[LEVEL_TEXT],
@@ -93,6 +94,7 @@ class TaskRepo(Repository[Task]):
             leading = LEADING_NUMBER.match(row[POINTS_BASE])
             return Task(
                 group=group,
+                position=position,
                 name=row[NAME],
                 description=row[DESCRIPTION],
                 level_text="",

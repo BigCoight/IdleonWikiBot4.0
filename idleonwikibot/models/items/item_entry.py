@@ -9,6 +9,7 @@ from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.models._core.flat_row import filled
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.items.base_item import BaseItem
+from idleonwikibot.models.items.desc_item import DescItem
 
 #: The fields of an item's block that are not the row's own: its id and type (written apart), its name, a
 #: card's, stamp's or statue's figures (each kind's table), a key's opener, and the keychain's rolled flag.
@@ -37,3 +38,8 @@ class ItemEntry(Model):
         held = {info.alias or name: field_value(block, name) for name, info in type(block).model_fields.items()
                 if name not in HELD_ELSEWHERE}
         return {name: value for name, value in filled(held).items() if not isinstance(value, (Model, list, dict))}
+
+    @property
+    def description(self) -> str:
+        """The description a player reads; empty for a kind the game writes none for."""
+        return self.specific.description if isinstance(self.specific, DescItem) else ""

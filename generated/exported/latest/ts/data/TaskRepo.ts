@@ -26,6 +26,7 @@ export const initTaskRepo = () => {
                 50000000
             ],
             "group": 0,
+            "position": 0,
             "targets": undefined
         }),
         new TaskBase(1, <TaskModel>{
@@ -47,6 +48,7 @@ export const initTaskRepo = () => {
                 25000
             ],
             "group": 0,
+            "position": 1,
             "targets": undefined
         }),
         new TaskBase(2, <TaskModel>{
@@ -68,6 +70,7 @@ export const initTaskRepo = () => {
                 250000
             ],
             "group": 0,
+            "position": 2,
             "targets": undefined
         }),
         new TaskBase(3, <TaskModel>{
@@ -89,6 +92,7 @@ export const initTaskRepo = () => {
                 5
             ],
             "group": 0,
+            "position": 3,
             "targets": undefined
         }),
         new TaskBase(4, <TaskModel>{
@@ -110,6 +114,7 @@ export const initTaskRepo = () => {
                 110
             ],
             "group": 0,
+            "position": 4,
             "targets": undefined
         }),
         new TaskBase(5, <TaskModel>{
@@ -131,6 +136,7 @@ export const initTaskRepo = () => {
                 5000
             ],
             "group": 0,
+            "position": 5,
             "targets": undefined
         }),
         new TaskBase(6, <TaskModel>{
@@ -152,6 +158,7 @@ export const initTaskRepo = () => {
                 1
             ],
             "group": 0,
+            "position": 6,
             "targets": undefined
         }),
         new TaskBase(7, <TaskModel>{
@@ -172,6 +179,7 @@ export const initTaskRepo = () => {
                 70
             ],
             "group": 0,
+            "position": 7,
             "targets": undefined
         }),
         new TaskBase(8, <TaskModel>{
@@ -193,6 +201,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 8,
             "targets": undefined
         }),
         new TaskBase(9, <TaskModel>{
@@ -214,6 +223,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 9,
             "targets": undefined
         }),
         new TaskBase(10, <TaskModel>{
@@ -235,6 +245,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 10,
             "targets": undefined
         }),
         new TaskBase(11, <TaskModel>{
@@ -256,6 +267,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 11,
             "targets": undefined
         }),
         new TaskBase(12, <TaskModel>{
@@ -277,6 +289,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 12,
             "targets": undefined
         }),
         new TaskBase(13, <TaskModel>{
@@ -298,6 +311,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 13,
             "targets": undefined
         }),
         new TaskBase(14, <TaskModel>{
@@ -319,6 +333,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 14,
             "targets": undefined
         }),
         new TaskBase(15, <TaskModel>{
@@ -340,6 +355,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 15,
             "targets": undefined
         }),
         new TaskBase(16, <TaskModel>{
@@ -361,6 +377,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 16,
             "targets": undefined
         }),
         new TaskBase(17, <TaskModel>{
@@ -382,6 +399,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 17,
             "targets": undefined
         }),
         new TaskBase(18, <TaskModel>{
@@ -403,6 +421,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 18,
             "targets": undefined
         }),
         new TaskBase(19, <TaskModel>{
@@ -424,6 +443,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 19,
             "targets": undefined
         }),
         new TaskBase(20, <TaskModel>{
@@ -445,6 +465,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 20,
             "targets": undefined
         }),
         new TaskBase(21, <TaskModel>{
@@ -466,6 +487,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 21,
             "targets": undefined
         }),
         new TaskBase(22, <TaskModel>{
@@ -487,6 +509,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 22,
             "targets": undefined
         }),
         new TaskBase(23, <TaskModel>{
@@ -508,6 +531,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 23,
             "targets": undefined
         }),
         new TaskBase(24, <TaskModel>{
@@ -529,6 +553,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 24,
             "targets": undefined
         }),
         new TaskBase(25, <TaskModel>{
@@ -550,6 +575,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 25,
             "targets": undefined
         }),
         new TaskBase(26, <TaskModel>{
@@ -571,6 +597,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 26,
             "targets": undefined
         }),
         new TaskBase(27, <TaskModel>{
@@ -592,6 +619,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 27,
             "targets": undefined
         }),
         new TaskBase(28, <TaskModel>{
@@ -613,6 +641,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 28,
             "targets": undefined
         }),
         new TaskBase(29, <TaskModel>{
@@ -634,6 +663,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 29,
             "targets": undefined
         }),
         new TaskBase(30, <TaskModel>{
@@ -655,6 +685,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 30,
             "targets": undefined
         }),
         new TaskBase(31, <TaskModel>{
@@ -676,6 +707,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 31,
             "targets": undefined
         }),
         new TaskBase(32, <TaskModel>{
@@ -697,6 +729,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 32,
             "targets": undefined
         }),
         new TaskBase(33, <TaskModel>{
@@ -718,6 +751,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 33,
             "targets": undefined
         }),
         new TaskBase(34, <TaskModel>{
@@ -739,6 +773,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 34,
             "targets": undefined
         }),
         new TaskBase(35, <TaskModel>{
@@ -760,6 +795,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 0,
+            "position": 35,
             "targets": undefined
         }),
         new TaskBase(36, <TaskModel>{
@@ -781,6 +817,7 @@ export const initTaskRepo = () => {
                 999999
             ],
             "group": 1,
+            "position": 0,
             "targets": undefined
         }),
         new TaskBase(37, <TaskModel>{
@@ -802,6 +839,7 @@ export const initTaskRepo = () => {
                 16000
             ],
             "group": 1,
+            "position": 1,
             "targets": undefined
         }),
         new TaskBase(38, <TaskModel>{
@@ -823,6 +861,7 @@ export const initTaskRepo = () => {
                 100000
             ],
             "group": 1,
+            "position": 2,
             "targets": undefined
         }),
         new TaskBase(39, <TaskModel>{
@@ -844,6 +883,7 @@ export const initTaskRepo = () => {
                 6
             ],
             "group": 1,
+            "position": 3,
             "targets": undefined
         }),
         new TaskBase(40, <TaskModel>{
@@ -865,6 +905,7 @@ export const initTaskRepo = () => {
                 150000
             ],
             "group": 1,
+            "position": 4,
             "targets": undefined
         }),
         new TaskBase(41, <TaskModel>{
@@ -886,6 +927,7 @@ export const initTaskRepo = () => {
                 1111
             ],
             "group": 1,
+            "position": 5,
             "targets": undefined
         }),
         new TaskBase(42, <TaskModel>{
@@ -907,6 +949,7 @@ export const initTaskRepo = () => {
                 1
             ],
             "group": 1,
+            "position": 6,
             "targets": undefined
         }),
         new TaskBase(43, <TaskModel>{
@@ -928,6 +971,7 @@ export const initTaskRepo = () => {
                 70
             ],
             "group": 1,
+            "position": 7,
             "targets": undefined
         }),
         new TaskBase(44, <TaskModel>{
@@ -949,6 +993,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 8,
             "targets": undefined
         }),
         new TaskBase(45, <TaskModel>{
@@ -970,6 +1015,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 9,
             "targets": undefined
         }),
         new TaskBase(46, <TaskModel>{
@@ -991,6 +1037,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 10,
             "targets": undefined
         }),
         new TaskBase(47, <TaskModel>{
@@ -1012,6 +1059,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 11,
             "targets": undefined
         }),
         new TaskBase(48, <TaskModel>{
@@ -1033,6 +1081,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 12,
             "targets": undefined
         }),
         new TaskBase(49, <TaskModel>{
@@ -1054,6 +1103,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 13,
             "targets": undefined
         }),
         new TaskBase(50, <TaskModel>{
@@ -1075,6 +1125,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 14,
             "targets": undefined
         }),
         new TaskBase(51, <TaskModel>{
@@ -1096,6 +1147,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 15,
             "targets": undefined
         }),
         new TaskBase(52, <TaskModel>{
@@ -1117,6 +1169,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 16,
             "targets": undefined
         }),
         new TaskBase(53, <TaskModel>{
@@ -1138,6 +1191,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 17,
             "targets": undefined
         }),
         new TaskBase(54, <TaskModel>{
@@ -1159,6 +1213,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 18,
             "targets": undefined
         }),
         new TaskBase(55, <TaskModel>{
@@ -1180,6 +1235,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 19,
             "targets": undefined
         }),
         new TaskBase(56, <TaskModel>{
@@ -1201,6 +1257,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 20,
             "targets": undefined
         }),
         new TaskBase(57, <TaskModel>{
@@ -1222,6 +1279,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 21,
             "targets": undefined
         }),
         new TaskBase(58, <TaskModel>{
@@ -1243,6 +1301,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 22,
             "targets": undefined
         }),
         new TaskBase(59, <TaskModel>{
@@ -1264,6 +1323,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 23,
             "targets": undefined
         }),
         new TaskBase(60, <TaskModel>{
@@ -1285,6 +1345,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 1,
+            "position": 24,
             "targets": undefined
         }),
         new TaskBase(61, <TaskModel>{
@@ -1306,6 +1367,7 @@ export const initTaskRepo = () => {
                 2000000
             ],
             "group": 2,
+            "position": 0,
             "targets": undefined
         }),
         new TaskBase(62, <TaskModel>{
@@ -1327,6 +1389,7 @@ export const initTaskRepo = () => {
                 8000
             ],
             "group": 2,
+            "position": 1,
             "targets": undefined
         }),
         new TaskBase(63, <TaskModel>{
@@ -1348,6 +1411,7 @@ export const initTaskRepo = () => {
                 150
             ],
             "group": 2,
+            "position": 2,
             "targets": undefined
         }),
         new TaskBase(64, <TaskModel>{
@@ -1369,6 +1433,7 @@ export const initTaskRepo = () => {
                 100000000
             ],
             "group": 2,
+            "position": 3,
             "targets": undefined
         }),
         new TaskBase(65, <TaskModel>{
@@ -1390,6 +1455,7 @@ export const initTaskRepo = () => {
                 500
             ],
             "group": 2,
+            "position": 4,
             "targets": undefined
         }),
         new TaskBase(66, <TaskModel>{
@@ -1411,6 +1477,7 @@ export const initTaskRepo = () => {
                 30000
             ],
             "group": 2,
+            "position": 5,
             "targets": undefined
         }),
         new TaskBase(67, <TaskModel>{
@@ -1432,6 +1499,7 @@ export const initTaskRepo = () => {
                 4
             ],
             "group": 2,
+            "position": 6,
             "targets": undefined
         }),
         new TaskBase(68, <TaskModel>{
@@ -1453,6 +1521,7 @@ export const initTaskRepo = () => {
                 70
             ],
             "group": 2,
+            "position": 7,
             "targets": undefined
         }),
         new TaskBase(69, <TaskModel>{
@@ -1474,6 +1543,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 8,
             "targets": undefined
         }),
         new TaskBase(70, <TaskModel>{
@@ -1495,6 +1565,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 9,
             "targets": undefined
         }),
         new TaskBase(71, <TaskModel>{
@@ -1516,6 +1587,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 10,
             "targets": undefined
         }),
         new TaskBase(72, <TaskModel>{
@@ -1537,6 +1609,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 11,
             "targets": undefined
         }),
         new TaskBase(73, <TaskModel>{
@@ -1558,6 +1631,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 12,
             "targets": undefined
         }),
         new TaskBase(74, <TaskModel>{
@@ -1579,6 +1653,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 13,
             "targets": undefined
         }),
         new TaskBase(75, <TaskModel>{
@@ -1600,6 +1675,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 14,
             "targets": undefined
         }),
         new TaskBase(76, <TaskModel>{
@@ -1621,6 +1697,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 15,
             "targets": undefined
         }),
         new TaskBase(77, <TaskModel>{
@@ -1642,6 +1719,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 16,
             "targets": undefined
         }),
         new TaskBase(78, <TaskModel>{
@@ -1663,6 +1741,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 17,
             "targets": undefined
         }),
         new TaskBase(79, <TaskModel>{
@@ -1684,6 +1763,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 18,
             "targets": undefined
         }),
         new TaskBase(80, <TaskModel>{
@@ -1705,6 +1785,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 19,
             "targets": undefined
         }),
         new TaskBase(81, <TaskModel>{
@@ -1726,6 +1807,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 20,
             "targets": undefined
         }),
         new TaskBase(82, <TaskModel>{
@@ -1747,6 +1829,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 21,
             "targets": undefined
         }),
         new TaskBase(83, <TaskModel>{
@@ -1768,6 +1851,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 22,
             "targets": undefined
         }),
         new TaskBase(84, <TaskModel>{
@@ -1789,6 +1873,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 23,
             "targets": undefined
         }),
         new TaskBase(85, <TaskModel>{
@@ -1810,6 +1895,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 2,
+            "position": 24,
             "targets": undefined
         }),
         new TaskBase(86, <TaskModel>{
@@ -1831,6 +1917,7 @@ export const initTaskRepo = () => {
                 1750000000
             ],
             "group": 3,
+            "position": 0,
             "targets": undefined
         }),
         new TaskBase(87, <TaskModel>{
@@ -1852,6 +1939,7 @@ export const initTaskRepo = () => {
                 30
             ],
             "group": 3,
+            "position": 1,
             "targets": [
                 "0",
                 "2",
@@ -1885,6 +1973,7 @@ export const initTaskRepo = () => {
                 1500
             ],
             "group": 3,
+            "position": 2,
             "targets": [
                 "Pet0",
                 "Pet1",
@@ -1918,6 +2007,7 @@ export const initTaskRepo = () => {
                 300000000
             ],
             "group": 3,
+            "position": 3,
             "targets": undefined
         }),
         new TaskBase(90, <TaskModel>{
@@ -1939,6 +2029,7 @@ export const initTaskRepo = () => {
                 42
             ],
             "group": 3,
+            "position": 4,
             "targets": undefined
         }),
         new TaskBase(91, <TaskModel>{
@@ -1960,6 +2051,7 @@ export const initTaskRepo = () => {
                 70
             ],
             "group": 3,
+            "position": 5,
             "targets": undefined
         }),
         new TaskBase(92, <TaskModel>{
@@ -1981,6 +2073,7 @@ export const initTaskRepo = () => {
                 1
             ],
             "group": 3,
+            "position": 6,
             "targets": undefined
         }),
         new TaskBase(93, <TaskModel>{
@@ -2002,6 +2095,7 @@ export const initTaskRepo = () => {
                 70
             ],
             "group": 3,
+            "position": 7,
             "targets": undefined
         }),
         new TaskBase(94, <TaskModel>{
@@ -2023,6 +2117,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 3,
+            "position": 8,
             "targets": undefined
         }),
         new TaskBase(95, <TaskModel>{
@@ -2044,6 +2139,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 3,
+            "position": 9,
             "targets": undefined
         }),
         new TaskBase(96, <TaskModel>{
@@ -2065,6 +2161,7 @@ export const initTaskRepo = () => {
                 2000000000
             ],
             "group": 4,
+            "position": 0,
             "targets": undefined
         }),
         new TaskBase(97, <TaskModel>{
@@ -2086,6 +2183,7 @@ export const initTaskRepo = () => {
                 5000
             ],
             "group": 4,
+            "position": 1,
             "targets": undefined
         }),
         new TaskBase(98, <TaskModel>{
@@ -2107,6 +2205,7 @@ export const initTaskRepo = () => {
                 900
             ],
             "group": 4,
+            "position": 2,
             "targets": undefined
         }),
         new TaskBase(99, <TaskModel>{
@@ -2128,6 +2227,7 @@ export const initTaskRepo = () => {
                 200000
             ],
             "group": 4,
+            "position": 3,
             "targets": undefined
         }),
         new TaskBase(100, <TaskModel>{
@@ -2149,6 +2249,7 @@ export const initTaskRepo = () => {
                 999999
             ],
             "group": 4,
+            "position": 4,
             "targets": undefined
         }),
         new TaskBase(101, <TaskModel>{
@@ -2170,6 +2271,7 @@ export const initTaskRepo = () => {
                 1405
             ],
             "group": 4,
+            "position": 5,
             "targets": undefined
         }),
         new TaskBase(102, <TaskModel>{
@@ -2191,6 +2293,7 @@ export const initTaskRepo = () => {
                 10
             ],
             "group": 4,
+            "position": 6,
             "targets": undefined
         }),
         new TaskBase(103, <TaskModel>{
@@ -2212,6 +2315,7 @@ export const initTaskRepo = () => {
                 70
             ],
             "group": 4,
+            "position": 7,
             "targets": undefined
         }),
         new TaskBase(104, <TaskModel>{
@@ -2233,6 +2337,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 4,
+            "position": 8,
             "targets": undefined
         }),
         new TaskBase(105, <TaskModel>{
@@ -2254,6 +2359,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 4,
+            "position": 9,
             "targets": undefined
         }),
         new TaskBase(106, <TaskModel>{
@@ -2275,6 +2381,7 @@ export const initTaskRepo = () => {
                 1400
             ],
             "group": 5,
+            "position": 0,
             "targets": undefined
         }),
         new TaskBase(107, <TaskModel>{
@@ -2296,6 +2403,7 @@ export const initTaskRepo = () => {
                 250000
             ],
             "group": 5,
+            "position": 1,
             "targets": undefined
         }),
         new TaskBase(108, <TaskModel>{
@@ -2317,6 +2425,7 @@ export const initTaskRepo = () => {
                 210
             ],
             "group": 5,
+            "position": 2,
             "targets": undefined
         }),
         new TaskBase(109, <TaskModel>{
@@ -2338,6 +2447,7 @@ export const initTaskRepo = () => {
                 500
             ],
             "group": 5,
+            "position": 3,
             "targets": undefined
         }),
         new TaskBase(110, <TaskModel>{
@@ -2359,6 +2469,7 @@ export const initTaskRepo = () => {
                 125
             ],
             "group": 5,
+            "position": 4,
             "targets": undefined
         }),
         new TaskBase(111, <TaskModel>{
@@ -2380,6 +2491,7 @@ export const initTaskRepo = () => {
                 15000
             ],
             "group": 5,
+            "position": 5,
             "targets": undefined
         }),
         new TaskBase(112, <TaskModel>{
@@ -2401,6 +2513,7 @@ export const initTaskRepo = () => {
                 1
             ],
             "group": 5,
+            "position": 6,
             "targets": undefined
         }),
         new TaskBase(113, <TaskModel>{
@@ -2422,6 +2535,7 @@ export const initTaskRepo = () => {
                 70
             ],
             "group": 5,
+            "position": 7,
             "targets": undefined
         }),
         new TaskBase(114, <TaskModel>{
@@ -2443,6 +2557,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 5,
+            "position": 8,
             "targets": undefined
         }),
         new TaskBase(115, <TaskModel>{
@@ -2464,6 +2579,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 5,
+            "position": 9,
             "targets": undefined
         }),
         new TaskBase(116, <TaskModel>{
@@ -2485,6 +2601,7 @@ export const initTaskRepo = () => {
                 500000
             ],
             "group": 6,
+            "position": 0,
             "targets": undefined
         }),
         new TaskBase(117, <TaskModel>{
@@ -2506,6 +2623,7 @@ export const initTaskRepo = () => {
                 10000
             ],
             "group": 6,
+            "position": 1,
             "targets": undefined
         }),
         new TaskBase(118, <TaskModel>{
@@ -2527,6 +2645,7 @@ export const initTaskRepo = () => {
                 2000000000
             ],
             "group": 6,
+            "position": 2,
             "targets": undefined
         }),
         new TaskBase(119, <TaskModel>{
@@ -2548,6 +2667,7 @@ export const initTaskRepo = () => {
                 2500
             ],
             "group": 6,
+            "position": 3,
             "targets": undefined
         }),
         new TaskBase(120, <TaskModel>{
@@ -2569,6 +2689,7 @@ export const initTaskRepo = () => {
                 125
             ],
             "group": 6,
+            "position": 4,
             "targets": undefined
         }),
         new TaskBase(121, <TaskModel>{
@@ -2590,6 +2711,7 @@ export const initTaskRepo = () => {
                 15000
             ],
             "group": 6,
+            "position": 5,
             "targets": undefined
         }),
         new TaskBase(122, <TaskModel>{
@@ -2611,6 +2733,7 @@ export const initTaskRepo = () => {
                 1
             ],
             "group": 6,
+            "position": 6,
             "targets": undefined
         }),
         new TaskBase(123, <TaskModel>{
@@ -2632,6 +2755,7 @@ export const initTaskRepo = () => {
                 70
             ],
             "group": 6,
+            "position": 7,
             "targets": undefined
         }),
         new TaskBase(124, <TaskModel>{
@@ -2653,6 +2777,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 6,
+            "position": 8,
             "targets": undefined
         }),
         new TaskBase(125, <TaskModel>{
@@ -2674,6 +2799,7 @@ export const initTaskRepo = () => {
                 undefined
             ],
             "group": 6,
+            "position": 9,
             "targets": undefined
         })    
 ]

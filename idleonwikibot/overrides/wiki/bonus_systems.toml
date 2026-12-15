@@ -24,6 +24,8 @@
 #                                  #   the family of the place's area. "{family}" takes the row's own.
 #   pages      = ["Superbits", ...] # the names of the pages of a system the game shows over several,
 #   pages_from = "GamingSuperbitPlaceRepo"  # by the `page` the named repository holds at the row's place
+#   reads_save = true                    # `{` is the player's own save, not a curve of the row:
+#                                        #   a list asks for it rather than drawing a level box
 #
 # **A name two rows share is told apart where it is drawn** ("Bonus Ballot (Mining Efficiency)").
 # An item is listed by its title, its system and page by its item type (`[item_types]`).
@@ -67,7 +69,7 @@ overlay = "assets/data/aVialsOverlay1.png"
 "Hatchet" = { system = "Tools", page = "Tools" }
 "Fishing Rod" = { system = "Tools", page = "Tools" }
 "Bug Catching Net" = { system = "Tools", page = "Tools" }
-"Trap" = { system = "Tools", page = "Tools" }
+"Trap Box Set" = { system = "Tools", page = "Tools" }
 "Worship Skull" = { system = "Tools", page = "Tools" }
 
 [[system]]
@@ -334,6 +336,7 @@ name = "Gambit Bonus"
 repository = "CardSetBonusRepo"
 page = "Cards"
 name = "Card Set Bonus"
+reads_save = true
 
 [[system]]
 repository = "AtomColliderRepo"
@@ -559,3 +562,87 @@ name = "Tome Epilogue {}"
 repository = "CookingMasteryRepo"
 page = "Cooking"
 case = "title"
+
+[[system]]
+repository = "RiftConstructMasteryFacts"
+page = "The Rift"
+name = "Construct Mastery {}"
+
+[[system]]
+repository = "MenagerieJellyPanelRepo"
+system = "Luminous Menagerie"
+page = "Luminous Menagerie"
+name = "{}"
+
+[[system]]
+repository = "ForgeUpgradeRepo"
+page = "Forging"
+case = "title"
+
+[[system]]
+repository = "TaskRepo"
+page = "Tasks"
+
+[[system]]
+repository = "DailyGiftSetRepo"
+page = "Daily Gifts"
+name = "Plushies"
+
+[[system]]
+repository = "OreMunchFoodRepo"
+page = "Ore Munch"
+
+[[system]]
+repository = "ResourceFundBonusLineRepo"
+page = "Resource Fund"
+name = "Resource Fund {}"
+reads_save = true
+
+# places are pictured by ({n} the world's number), and the vial bottle and its
+# overlay a vial's item is drawn in (the game draws them per vial level; a list
+# shows level 1's).
+# What a row's count is called, and the wiki's words for a row whose screen draws none, by
+# repository and the row's `field=value` (several, comma-separated). `counter` names what the
+# row's curve grows with, and names the count (`]`) in the game's own words. `text` is used only
+# where the build's code draws no words for the row: a row given it carries `wording = "bot"`,
+# and Module:Bonuses marks it as the wiki's. `at` fixes the row at that count, its curve's value there (a switch, on at
+# 1). An entry that matches no row on the newest build fails tests/test_wiki_bonuses.py.
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=nugget"
+text = "x{ Bits, by the size of the biggest gold nugget found"
+counter = "nugget size"
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=palette"
+text = "x{ Bits while the Palette screen is on"
+at = 1
+
+[[wording]]
+repository = "GamingShopUpgradeRepo"
+where = "shop=poing"
+text = "x{ Bits, by the POiNG high score"
+counter = "high score"
+
+[[wording]]
+repository = "MsaBonusFacts"
+where = "index=0"
+text = "+{% Damage"
+
+[[wording]]
+repository = "MsaBonusFacts"
+where = "index=6"
+text = "+{% Farming EXP"
+
+[[wording]]
+repository = "MsaBonusFacts"
+where = "index=7"
+text = "+{% Jade Coin gain"
+
+[[wording]]
+repository = "MsaBonusFacts"
+where = "index=8"
+text = "+{% All Essence gain"
+

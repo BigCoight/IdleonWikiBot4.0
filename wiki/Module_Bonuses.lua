@@ -146,30 +146,19 @@ local function link(page, words)
     return '[[' .. page .. '|' .. words .. ']]'
 end
 
--- A vial as the game draws one: the bottle, the vial's item 22 of the bottle's
--- 120 pixels lower and centred in its round body, and the glass over both,
--- scaled to a list's 32px picture.
-local VIAL = { width = 32, height = 37, item = 22, drop = 7, inset = 3 }
-
-local function vialPicture(item)
-    local layer = '<span style="position:absolute;left:%dpx;top:%dpx">[[File:%s|%dpx|link=]]</span>'
-    return string.format('<span style="position:relative;display:inline-block;width:%dpx;height:%dpx;' ..
-        'vertical-align:middle">', VIAL.width, VIAL.height) ..
-        string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.bottle, VIAL.width) ..
-        string.format(layer, VIAL.inset, VIAL.drop, item .. '.png', VIAL.item) ..
-        string.format(layer, 0, 0, mw.loadJsonData(DATA).vial.overlay, VIAL.width) .. '</span>'
-end
-
 -- The name cell: the wiki's own picture where the system has one. An item is
 -- drawn as {{ItemDisplay}} draws it, picture and link, without its hover card:
 -- a list of a hundred items spent most of its page's time building cards.
 local function nameCell(name, bonus)
     local shown = bonus.item or name
     if bonus.icon == 'item' then return '[[File:' .. shown .. '.png|36px|link=' .. shown .. ']] [[' .. shown .. ']]' end
-    if bonus.vial then return vialPicture(bonus.vial) .. ' ' .. shown end
+    if bonus.vial then return require('Module:Vial').picture(bonus.vial) .. ' ' .. shown end
     if bonus.picture then return '[[File:' .. bonus.picture .. '|32px|link=]] ' .. shown end
     return shown
 end
+
+-- Hover text of the wiki's words.
+local WIKI_WORDING = "Wiki's words, not the game's"
 
 local function textCell(bonus)
     if not bonus.text or bonus.text == '' then return '&mdash;' end
@@ -202,6 +191,10 @@ local function textCell(bonus)
     local text = T.withoutTotals(bonus.text)
     -- `[` is a golden food's amount, which T.text does not take as a mark.
     if bonus.amount then text = text:gsub('%[', function() return T.amount(bonus.amount) end) end
+    -- The wiki's own words (`wording`).
+    if bonus.wording == 'bot' then
+        return '<abbr class="gt-help" title="' .. WIKI_WORDING .. '">' .. "''" .. T.text(text, fill) .. "''</abbr>"
+    end
     return T.text(text, fill)
 end
 
@@ -245,6 +238,7 @@ local function row(name, data)
             if note[column] and note[column] ~= '' then cells[column] = note[column] end
         end
     end
+    cells.note = bonus.note
     return { key = name, cells = cells }
 end
 
@@ -540,12 +534,15 @@ function p.list(frame)
         local columns = { { id = 'name', head = 'Name' }, { id = 'system', head = 'Category' },
             { id = 'text', head = 'Description' } }
         if next(listStacks) or next(listVia) then columns[#columns + 1] = { id = 'stack', head = 'Stacks' } end
+        local noted = false
         for _, one in ipairs(readNotes(page, 'TableNote').notes) do
-            if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then
-                columns[#columns + 1] = { id = 'note', head = 'Notes' }
-                break
-            end
+            if mw.text.trim(one.args[1] or '') == name and (one.args.note or '') ~= '' then noted = true break end
         end
+        -- A note the data carries: the game's text says more than the bonus does.
+        for _, bonus in ipairs(listed) do
+            if (data.bonuses[bonus] or {}).note then noted = true break end
+        end
+        if noted then columns[#columns + 1] = { id = 'note', head = 'Notes' } end
         if args.style == 'cards' then
             local rows = {}
             for _, one in ipairs(listed) do rows[#rows + 1] = aimedRow(one, data, aimed, aim) end

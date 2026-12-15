@@ -213,6 +213,7 @@ if JellyOperation("UpgradeQTY", 36, 0) == 1 then 1 else 0
     * (1 + ResearchStuff("Grid_Bonus", 187, 0) / 100)
     * (1 + JellyOperation("FeverBonus", 2, 0) / 100)
     * (1 + Thingies("Have_ban_j", 0, 0))
+    * (1 + OreMunch("UpgBonus", 4, 3) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 24, 0) / 100)
     * JellyOperation("DPSmulti", 23, 0)
     * (1 + JellyOperation("UpgradeQTY", 26, 0) / 100)
@@ -221,7 +222,7 @@ if JellyOperation("UpgradeQTY", 36, 0) == 1 then 1 else 0
     * (1 + AtomCollider("AtomBonuses", 15, 0) / 100)
 ```
 
-**Uses:** `ArcadeBonus`, `AtomCollider`, `JellyOperation`, `ResearchStuff`, `Summoning`, `Thingies`  
+**Uses:** `ArcadeBonus`, `AtomCollider`, `JellyOperation`, `OreMunch`, `ResearchStuff`, `Summoning`, `Thingies`  
 
 ### DailyTries
 

@@ -279,7 +279,7 @@
 
 ["subjects/world_5/gaming/palette.py"]
 "cast" = 12
-"hand code" = 25
+"hand code" = 24
 "validation" = 1
 
 ["subjects/world_5/gaming/superbits.py"]
@@ -287,8 +287,8 @@
 "hand code" = 10
 
 ["subjects/world_5/gaming/upgrades.py"]
-"hand code" = 23
-"regex" = 6
+"hand code" = 19
+"regex" = 4
 
 ["subjects/world_5/sailing/sailing.py"]
 "cast" = 6
@@ -358,9 +358,9 @@
 "string rows" = 2
 
 ["subjects/world_7/jelly_operator.py"]
-"hand code" = 130
+"hand code" = 103
 "cast" = 19
-"string rows" = 4
+"string rows" = 3
 
 ["subjects/world_7/legend_talents/legend_talents.py"]
 "cast" = 11
@@ -370,7 +370,7 @@
 
 ["subjects/world_7/luminous_menagerie/menagerie.py"]
 "cast" = 9
-"hand code" = 41
+"hand code" = 39
 "string rows" = 1
 
 ["subjects/world_7/multi_meritocracy.py"]

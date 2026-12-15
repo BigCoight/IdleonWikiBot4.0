@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from idleonwikibot.facts.cards.card_choices import CARD_CHOICES
 from idleonwikibot.facts.general.random_events.random_event_loot import RANDOM_EVENT_LOOT
 from idleonwikibot.facts.talents.away_candy_talent import AWAY_CANDY_TALENT
 from idleonwikibot.facts.world_1.dungeons.keychains.flurbo_keychains import (
@@ -189,6 +190,16 @@ class ItemSourceRoutes:
     def _worship(self, found: dict[str, list[ItemSource]]) -> None:
         if self.totems is not None:
             rewards.worship(self.totems, self._map, self._item, found)
+
+    def _card_choices(self, found: dict[str, list[ItemSource]]) -> None:
+        choices = self.fact(CARD_CHOICES)
+        if choices is None:
+            self.version.problem("card_choices was not read: the critter and soul cards are given no source")
+        elif self.critters is not None and self.totems is not None and self.cards_held is not None:
+            critters = [(str(one.internal_name), str(one.display_name)) for one in self.critters.as_list]
+            totems = [(int(one.index), str(one.map_index)) for one in self.totems.as_list]
+            held = frozenset(f"Cards{key}" for key, _card in self.cards_held.items())
+            drops.card_choices(choices, critters, totems, held, self._map, found)
 
     def _away_candy(self, found: dict[str, list[ItemSource]]) -> None:
         candy = self.fact(AWAY_CANDY_TALENT)

@@ -1,6 +1,6 @@
 # fontorealz
 
-13 rules, rewritten from the game bundle.
+14 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -8,6 +8,7 @@
 
 - [BubbaBonus](#bubbabonus)
 - [BubbaTraits](#bubbatraits)
+- [DG_BonusFonty](#dg_bonusfonty)
 - [FriendBonusLV](#friendbonuslv)
 - [JellyName](#jellyname)
 - [PetRarityFonty](#petrarityfonty)
@@ -48,6 +49,22 @@ if t >= 100
     then getFont(651) else if t >= 10
     then getFont(650)
     else getFont(95)
+```
+
+### DG_BonusFonty
+
+**Presentation:** which font a value is drawn in, by how big it is, rather than a game rule.
+
+**Inputs:** `t`
+
+```python
+if t == 0
+    then getFont(220) else if t == 1
+    then getFont(221) else if t == 2
+    then getFont(222) else if t == 3
+    then getFont(749) else if t == 4
+    then getFont(753)
+    else getFont(779)
 ```
 
 ### FriendBonusLV

@@ -1599,6 +1599,26 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
+        new ItemCodeGrantsBase("EquipmentCape24", <ItemCodeGrantsModel>{
+            "item": "EquipmentCape24",
+            "displayName": "Haven Pickaxe",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("EquipmentCape7", <ItemCodeGrantsModel>{
             "item": "EquipmentCape7",
             "displayName": "Molten Cloak",
@@ -1875,6 +1895,26 @@ export const initItemCodeGrantRepo = () => {
         new ItemCodeGrantsBase("EquipmentHats147", <ItemCodeGrantsModel>{
             "item": "EquipmentHats147",
             "displayName": "Warlock Hat",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
+        new ItemCodeGrantsBase("EquipmentHats152", <ItemCodeGrantsModel>{
+            "item": "EquipmentHats152",
+            "displayName": "Diggy Diggy Hat",
             "grants": [
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -2394,6 +2434,26 @@ export const initItemCodeGrantRepo = () => {
             "grants": [
                 {
                     "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
+        new ItemCodeGrantsBase("EquipmentNametag45", <ItemCodeGrantsModel>{
+            "item": "EquipmentNametag45",
+            "displayName": "Evermine Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
                     "call": "_customBlock_GiveItem",
                     "bundle": "",
                     "quantity": 1,
@@ -3972,6 +4032,19 @@ export const initItemCodeGrantRepo = () => {
                     "call": "_customBlock_GiveItem",
                     "bundle": "",
                     "quantity": 2,
+                    "runtime": false
+                }
+            ]
+        }),
+        new ItemCodeGrantsBase("Quest121", <ItemCodeGrantsModel>{
+            "item": "Quest121",
+            "displayName": "Crystal Skull",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+                    "call": "_customBlock_DropSomething",
+                    "bundle": "",
+                    "quantity": 1,
                     "runtime": false
                 }
             ]

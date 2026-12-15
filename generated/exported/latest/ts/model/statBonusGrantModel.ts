@@ -13,6 +13,7 @@ export interface StatBonusGrantModel {
     stacks?: string[],
     group?: string,
     divides?: boolean,
+    scale?: number,
     equipment?: string,
     into?: string,
     intoName?: string

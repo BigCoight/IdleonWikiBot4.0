@@ -56,6 +56,9 @@ from idleonwikibot.models.world_5.the_caverns.monuments.bravery_enemy import (
 from idleonwikibot.models.world_5.the_caverns.monuments.bravery_overflow_name import (
     BraveryOverflowName as BraveryOverflowName,
 )
+from idleonwikibot.models.world_5.the_caverns.monuments.bravery_sword import (
+    BraverySword as BraverySword,
+)
 from idleonwikibot.models.world_5.the_caverns.monuments.justice_case import (
     JusticeCase as JusticeCase,
 )
@@ -79,6 +82,9 @@ from idleonwikibot.models.world_5.the_caverns.monuments.made_monument import (
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.monument import (
     Monument as Monument,
+)
+from idleonwikibot.models.world_5.the_caverns.monuments.monument_chest import (
+    MonumentChest as MonumentChest,
 )
 from idleonwikibot.models.world_5.the_caverns.monuments.monument_reward import (
     MonumentReward as MonumentReward,
@@ -219,6 +225,9 @@ from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_script import (
 from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_script import (
     BraveryScriptRepo as BraveryScriptRepo,
 )
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_sword_repo import (
+    BraverySwordRepo as BraverySwordRepo,
+)
 from idleonwikibot.repos.world_5.the_caverns.monuments.justice_cases import (
     JusticeCaseRepo as JusticeCaseRepo,
 )
@@ -242,6 +251,9 @@ from idleonwikibot.repos.world_5.the_caverns.monuments.justice_rule_facts import
 )
 from idleonwikibot.repos.world_5.the_caverns.monuments.made_monument_repo import (
     MadeMonumentRepo as MadeMonumentRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_chest_repo import (
+    MonumentChestRepo as MonumentChestRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.monuments.monument_repo import (
     MonumentRepo as MonumentRepo,

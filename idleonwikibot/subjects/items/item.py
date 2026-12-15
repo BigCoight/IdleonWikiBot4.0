@@ -27,11 +27,12 @@ DRAWN = ".png"
 class ItemShown(d.Shown[items.ItemEntry]):
     """An item's type, title, query key and picture, and its second bonus as the page writes it."""
 
-    item_type: str = Field(alias="Type")
+    item_type: str = Field(default="", alias="Type")
     name: str
     name_key: str
     picture: str = ""
     misc_2: str = Field(default="", alias="misc2")
+    description: str = ""
 
     @classmethod
     def of(cls, one: items.ItemEntry, source: Source, **given: object) -> ItemShown:
@@ -40,9 +41,14 @@ class ItemShown(d.Shown[items.ItemEntry]):
         file = found.file if found is not None and found.file else ""
         alone = name != one.internal_name and source.item_name_holders(name) == 1
         second, rolled = one.specific.second_bonus()
-        return super().of(one, source, item_type=one.specific.type, name=name, name_key=name_key(name),
+        # An item named from a Spelunking haul keeps neither type nor description of the item table's filler
+        # row: they are the template's ("Sail Treasure"), not the item's.
+        hauled = source.named_by_its_haul(one.internal_name)
+        return super().of(one, source, item_type="" if hauled else one.specific.type, name=name,
+                          name_key=name_key(name),
                           picture=file if alone and file.endswith(DRAWN) and file != name + DRAWN else "",
-                          misc_2=ROLLED_MISC_2 if rolled and not second else second)
+                          misc_2=ROLLED_MISC_2 if rolled and not second else second,
+                          description="" if hauled else one.description)
 
 
 class Item(d.Subject):

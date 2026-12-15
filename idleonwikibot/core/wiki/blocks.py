@@ -29,27 +29,42 @@ from idleonwikibot.core.wiki.sampled import Sample, Sampled, Series
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_values import published_value
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.field_reads import field_value
+from idleonwikibot.models._core.field_reads import field_value, is_model
 from idleonwikibot.repos._core.base import AnyRepository, Repository
 
 #: A block's source: a repository class, or a `Sampled` range over stepped rules.
 type Rows = type[AnyRepository] | Sampled
 
 
+def holds(one: BaseModel, path: str) -> bool:
+    """Whether ``one``'s field at the dotted ``path`` holds (is truthy); a step that is not a model does not."""
+    held: object = one
+    for part in path.split("."):
+        if not is_model(held):
+            return False
+        held = field_value(held, part)
+    return bool(held)
+
+
+#: The fields a row must hold to be kept: one, or several that must all hold; each may be a dotted path
+#: into a held model (``detail.real``).
+type Where = str | tuple[str, ...]
+
+
 @overload
-def rows_from[R: Model](source: Source, rows: type[Repository[R]], where: str | None = None,
+def rows_from[R: Model](source: Source, rows: type[Repository[R]], where: Where | None = None,
                             order: str | tuple[str, ...] | None = None) -> Sequence[R]: ...
 @overload
-def rows_from(source: Source, rows: Sampled, where: str | None = None,
+def rows_from(source: Source, rows: Sampled, where: Where | None = None,
               order: str | tuple[str, ...] | None = None) -> Sequence[Sample | Series]: ...
 @overload
-def rows_from(source: Source, rows: Rows, where: str | None = None,
+def rows_from(source: Source, rows: Rows, where: Where | None = None,
               order: str | tuple[str, ...] | None = None) -> Sequence[Model]: ...
-def rows_from[R: Model](source: Source, rows: type[Repository[R]] | Rows, where: str | None = None,
+def rows_from[R: Model](source: Source, rows: type[Repository[R]] | Rows, where: Where | None = None,
                             order: str | tuple[str, ...] | None = None) -> Sequence[R] | Sequence[Model]:
     """A declared source's rows: a `Sampled`'s steps or series, else a repository's in its order, typed as
-    it holds them; only those whose field ``where`` holds, sorted by ``order`` where one is declared
-    (``"-<field>"``: largest first, rows that tie keeping their order)."""
+    it holds them; only those whose ``where`` fields all hold (a dotted path reads a held model's field),
+    sorted by ``order`` where one is declared (``"-<field>"``: largest first, rows that tie keeping their order)."""
     if isinstance(rows, Sampled):
         sampled: list[Sample] | list[Series] = rows.rows(source)
         steps: list[Sample | Series] = [*sampled]
@@ -57,9 +72,10 @@ def rows_from[R: Model](source: Source, rows: type[Repository[R]] | Rows, where:
     return _kept([one for _key, one in source.repo(rows).items()], where, order)
 
 
-def _kept[M: BaseModel](found: Sequence[M], where: str | None, order: str | tuple[str, ...] | None) -> Sequence[M]:
+def _kept[M: BaseModel](found: Sequence[M], where: Where | None, order: str | tuple[str, ...] | None) -> Sequence[M]:
     if where is not None:
-        found = [one for one in found if field_value(one, where)]
+        paths = (where,) if isinstance(where, str) else where
+        found = [one for one in found if all(holds(one, path) for path in paths)]
     if order is None:
         return found
     descending = isinstance(order, str) and order.startswith("-")
@@ -132,7 +148,7 @@ class Values[R: Model = Model]:
         key: Rows keyed by this field; ``group``: gathered in lists by this field; neither, a list.
         under: The dotted path the block sits at; the attribute's name, camel-cased, by default.
         row: A row model adding a display column (`Shown`), typed by the block's rows.
-        where: Only the rows whose field of this name holds (``made``).
+        where: Only the rows whose field of this name holds (``made``), or whose fields all hold.
         order: The field (or fields) the rows are ordered by, where it is not the source's order.
         one: The repository holds one row, published as that row's fields (the Harp's rules).
         table: The ``_tables`` entry the block is published in, where a module reads it by that name
@@ -162,7 +178,7 @@ class Values[R: Model = Model]:
     group: str | None = None
     under: str | None = None
     row: ShownOf[R] | None = None
-    where: str | None = None
+    where: Where | None = None
     order: str | tuple[str, ...] | None = None
     one: bool = False
     table: str | None = None

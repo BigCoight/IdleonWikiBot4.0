@@ -23,6 +23,7 @@ export interface TrapBoxItemModel {
     defence: number,
     misc1: string,
     misc2: string,
+    misc1Value?: number,
     upgradeSlotsLeft: number,
     skill: string,
     skillPower: number,

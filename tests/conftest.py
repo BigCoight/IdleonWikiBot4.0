@@ -14,7 +14,7 @@ import json
 import shutil
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Protocol
 
 import cuts
 import pytest
@@ -187,8 +187,14 @@ def cut_source(cut: Callable[..., Version]) -> Source:
     return Source.for_version(cut())
 
 
+class MakesBuild(Protocol):
+    """``tmp_build``'s maker: each section's rows by its name, the build they make."""
+
+    def __call__(self, **sections: object) -> Version: ...
+
+
 @pytest.fixture
-def tmp_build(tmp_path: Path) -> Callable[..., Version]:
+def tmp_build(tmp_path: Path) -> MakesBuild:
     """Makes a throwaway build: ``tmp_build(Section=rows, ...)`` writes each section as JSON."""
 
     def make(**sections: object) -> Version:

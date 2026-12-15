@@ -111,6 +111,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Parts` (`facts.shapes.gathered`): A test of parts joined by ``joined`` (``||`` or ``&&``), each read by ``pattern``'s one hole, as the list of their values in the code's order: ``"a" == x._MonsterType || "b" == x._MonsterType`` with ``$m == $_._MonsterType`` reads ``["a", "b"]``
 - class `Numbered` (`facts.shapes.gathered`): A string of ``start`` and a whole number, read whole: ``"a7"`` with ``start="a"``; with ``number``, the number alone, ``7``
 - class `Holding` (`facts.shapes.gathered`): The whole numbers from 0 below ``upto`` at which a test of one local holds, the test evaluated on its canonical tree: ``4 > d || d == 39`` reads ``[0, 1, 2, 3, 39]``
+- class `Calling` (`facts.shapes.gathered`): Code that calls a branch ``calls`` names (``(block, key)``), read as a rule as the bundle writes it (:class:`~facts.shapes.holes.Raw` with ``inputs``), with each such call by its block, key and number, and every other keyed call it makes, its number None where it passes none: ``{"inputs", "expression", "calls": [{"block", "key", "number"}], "others": [...]}``
 - class `Preceding` (`facts.shapes.grants`): The code run before this code in its own sequence or block, as one run, read by ``hole``; nothing before it reads as an empty run
 - class `Granted` (`facts.shapes.grants`): What a run of code grants, each kind present only where the run holds it: ``items`` given by ``give(item, qty, ...)`` -- each picked ``below`` the run's own draw (``below > x.draw ? give(...)``) or at a fresh draw's ``chance`` -- the account ``slots`` it sets, ``gems``, ``money``, the ``currencies`` it touches, the picture it ``placed`` last and the ``portal`` it opens last (``x._TRIGGEREDtext = "d1"``)
 - class `Last` (`facts.shapes.grants`): The last value of the list ``hole`` reads, as ``{key: value}``; None where it is empty
@@ -260,6 +261,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Pushes` (`facts.shapes.scratch`): The literals pushed to one list from this push on: the hole is the first push's value, ``first``, and the pushes to the same list that follow it (:func:`core.extract.pushed.pushes_from`)
 - `resolved` (`facts.shapes.scratch`): One match's values, each :class:`Pushed` hole read as its push (each of a list, at its own span), and its index kept where the hole names one
 - class `PushedAt` (`facts.shapes.scratch`): The slot of ``list`` the picture ``picture`` is pushed into: how many times the function holding this literal pushes onto ``list`` before it
+- `site_rules_fact` (`facts.shapes.site_rules`): A fact holding the rules written at ``sites``: per key, an anchor and the pattern of the rule's site, or the :class:`SiteRule` itself where it takes more
+- class `SiteRulesRead` (`facts.shapes.site_rules`): A site rules fact's reader: ``{"block": "", "rules": {key: rule}}``, each rule with what it reads and the page inputs declared for it
 - class `CallSites` (`facts.shapes.sites`): Every call ``receiver.name(...)`` in the bundle, in the code's order, with at least as many arguments as ``arguments`` names: each a row of its arguments read by ``holes`` (by the names ``arguments`` gives them, in order), and its receiver by ``receiver`` where one is given
 - class `Spent` (`facts.shapes.spent`): ``read``'s record, and ``spends``: for each ``key`` its ``rows`` name, the targets the counter ``_customBlock_<via>``'s branch for it adds to is spent on, in the code's order
 - class `Callers` (`facts.shapes.spent`): ``{into: [place, ...]}``: each ``<behaviour>.<method>`` or block calling ``_customBlock_<block>``, sorted; its definition is not a call
@@ -283,6 +286,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `whole` (`facts.shapes.values`): The value at ``path`` as a whole number: a number, or text the code holds one as (a piece reads ``18`` from ``"18"``), converted as ``int`` does
 - `decimal` (`facts.shapes.values`): The value at ``path`` as a float: a number, or text the code holds one as, converted as ``float`` does
 - class `Variants` (`facts.shapes.variants`): The record of the first of ``shapes`` that reads, newest first
+- class `Wholes` (`facts.shapes.whole_lists`): ``["1", "2", "3"]`` or ``[1, 2, 3]``, read as ``[1, 2, 3]``; an empty list or any other entry refuses
 - class `SaveRefused` (`facts.shapes.writer`): What a save would write is not writable: a bad name, a file in the way
 - class `Capture` (`facts.shapes.writer`): Everything a save writes from
 - `paths_for` (`facts.shapes.writer`): Where the declaration and the test go, under the checkout ``root``

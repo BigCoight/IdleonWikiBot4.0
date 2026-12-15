@@ -50,6 +50,12 @@ SITES: dict[str, tuple[Anchor, str]] = {
                          'min(0.65, (BundlesReceived.h.bun_v * 15 + Summoning("GrimoireUpgBonus", 5, 0)) / 100 + 0.1)'),
     # ...and the ranks added on top, each its own step of the loop's comma sequence.
     "RibbonRankBonus": (Literal("BonusAmountcook"), 'Companions(169) == 1 && $_'),
+    # The Gaming shovel's nuggets per dig: the nugget count by the time stored, times the percent sum
+    # of the Fractal Island, the bribe and the Arcade, and the Meritocracy vote's multiplier.
+    "NuggetRegen": (Literal("FractalIslandBonus"), 'RandomEvent("FractalIslandBonus", 4, 999)'),
+    # The Arcade's Gold Balls from one pachinko hole: the hole's balls and the Slime's, times the
+    # extra percent and the server's multiplier, added to the balls owned.
+    "GoldBallGain": (Literal("ArcGballPCT"), '$_ + Companions(7)'),
 }
 
 #: Rules whose site is one step of a comma sequence: the rule is the whole sequence.

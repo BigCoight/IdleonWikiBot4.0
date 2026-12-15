@@ -33,3 +33,11 @@ name = "Superbits unlocked, as letters"
 verdict = "proposed"
 source = "idleon-efficiency"
 evidence = "`[...(gamingData[12] as string)].forEach(char => ...)`, each letter converted to a superbit index, data/domain/world-5/gaming.tsx:257-262."
+
+[[entry]]
+container = "Gaming"
+index = 10
+name = "POiNG high score"
+verdict = "proposed"
+source = "write"
+evidence = "read by `GamingStatType.GamingPOINGmulti` as 1 + Gaming[10]^0.5 / 100, the multiplier the Bits rule reads for the POiNG Controller."

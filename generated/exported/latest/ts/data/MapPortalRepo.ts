@@ -40,12 +40,12 @@ export const initMapPortalRepo = () => {
         new MapInfoBase(3, <MapInfoModel>{
             "id": 3,
             "portalRequirements": [
-                150,
+                100,
                 10
             ],
             "maxOnScreen": 34,
-            "worldMapLabelX": undefined,
-            "worldMapLabelY": undefined,
+            "worldMapLabelX": 381,
+            "worldMapLabelY": 244,
             "worldMapUnlockOnly": false
         }),
         new MapInfoBase(4, <MapInfoModel>{
@@ -267,11 +267,11 @@ export const initMapPortalRepo = () => {
         new MapInfoBase(25, <MapInfoModel>{
             "id": 25,
             "portalRequirements": [
-                0
+                200
             ],
-            "maxOnScreen": 0,
-            "worldMapLabelX": undefined,
-            "worldMapLabelY": undefined,
+            "maxOnScreen": 19,
+            "worldMapLabelX": 354,
+            "worldMapLabelY": 258,
             "worldMapUnlockOnly": false
         }),
         new MapInfoBase(26, <MapInfoModel>{
@@ -348,31 +348,31 @@ export const initMapPortalRepo = () => {
         new MapInfoBase(33, <MapInfoModel>{
             "id": 33,
             "portalRequirements": [
-                0
+                350
             ],
             "maxOnScreen": 0,
-            "worldMapLabelX": undefined,
-            "worldMapLabelY": undefined,
+            "worldMapLabelX": 342,
+            "worldMapLabelY": 278,
             "worldMapUnlockOnly": false
         }),
         new MapInfoBase(34, <MapInfoModel>{
             "id": 34,
             "portalRequirements": [
-                0
+                500
             ],
             "maxOnScreen": 0,
-            "worldMapLabelX": undefined,
-            "worldMapLabelY": undefined,
+            "worldMapLabelX": 307,
+            "worldMapLabelY": 290,
             "worldMapUnlockOnly": false
         }),
         new MapInfoBase(35, <MapInfoModel>{
             "id": 35,
             "portalRequirements": [
-                0
+                750
             ],
             "maxOnScreen": 0,
-            "worldMapLabelX": undefined,
-            "worldMapLabelY": undefined,
+            "worldMapLabelX": 305,
+            "worldMapLabelY": 254,
             "worldMapUnlockOnly": false
         }),
         new MapInfoBase(36, <MapInfoModel>{
@@ -458,21 +458,21 @@ export const initMapPortalRepo = () => {
         new MapInfoBase(44, <MapInfoModel>{
             "id": 44,
             "portalRequirements": [
-                0
+                1000
             ],
             "maxOnScreen": 0,
-            "worldMapLabelX": undefined,
-            "worldMapLabelY": undefined,
+            "worldMapLabelX": 264,
+            "worldMapLabelY": 261,
             "worldMapUnlockOnly": false
         }),
         new MapInfoBase(45, <MapInfoModel>{
             "id": 45,
             "portalRequirements": [
-                0
+                1500
             ],
             "maxOnScreen": 0,
-            "worldMapLabelX": undefined,
-            "worldMapLabelY": undefined,
+            "worldMapLabelX": 225,
+            "worldMapLabelY": 279,
             "worldMapUnlockOnly": false
         }),
         new MapInfoBase(46, <MapInfoModel>{

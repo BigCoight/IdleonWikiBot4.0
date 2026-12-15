@@ -1,4 +1,5 @@
 import { GameText } from './gameText';
+import { LevelCurveModel } from './levelCurveModel';
 
 export interface CoralReefUpgradeModel {
     desc: GameText,
@@ -13,5 +14,6 @@ export interface CoralReefUpgradeModel {
     levelOffsetX: number,
     levelOffsetY: number,
     descriptionX: number,
-    descriptionY: number
+    descriptionY: number,
+    markCurves?: Record<string, LevelCurveModel>
 }

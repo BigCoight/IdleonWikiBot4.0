@@ -115,6 +115,42 @@
   "source": "code",
   "folder": "Account/Minigames"
  },
+ "AreaBossRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
+ "AreaCritterRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
+ "AreaEnemyRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
+ "AreaFeatureRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
+ "AreaNodeRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
+ "AreaNpcRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
+ "AreaPortalRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
+ "AreaSpawnRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
+ "AreaVendorRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
  "ArmoryFillsFacts": {
   "source": "code",
   "folder": "World 6/Royal Armory"
@@ -215,6 +251,10 @@
   "source": "code",
   "folder": "World 5/The Caverns/Monuments"
  },
+ "BraverySwordRepo": {
+  "source": "derived",
+  "folder": "World 5/The Caverns/Monuments"
+ },
  "BreedingArenaBonusRepo": {
   "source": "derived",
   "folder": "World 4/Breeding/Pet Arena"
@@ -303,12 +343,24 @@
   "source": "table",
   "folder": "World 7/The Button"
  },
+ "CapeVineCapeRepo": {
+  "source": "table",
+  "folder": "World 4/Cape Vine"
+ },
+ "CapeVineRulesFacts": {
+  "source": "code",
+  "folder": "World 4/Cape Vine"
+ },
  "CardBonusRepo": {
   "source": "table",
   "folder": "Cards"
  },
  "CardDropChanceRepo": {
   "source": "derived",
+  "folder": "Cards"
+ },
+ "CardDropRulesRepo": {
+  "source": "code",
   "folder": "Cards"
  },
  "CardPackCardRepo": {
@@ -512,7 +564,7 @@
   "folder": "World 7/Coral Reef"
  },
  "CoralReefUpgradeRepo": {
-  "source": "table",
+  "source": "derived",
   "folder": "World 7/Coral Reef"
  },
  "CoralRulesFacts": {
@@ -602,6 +654,10 @@
  "DropTableSourceRepo": {
   "source": "derived",
   "folder": "Enemies"
+ },
+ "DungeonCurrencyMultiplierRepo": {
+  "source": "code",
+  "folder": "World 1/Dungeons"
  },
  "DungeonEnemyRepo": {
   "source": "table",
@@ -709,6 +765,10 @@
  },
  "EventBoxFacts": {
   "source": "code",
+  "folder": "Events"
+ },
+ "EventBoxIdleTableRepo": {
+  "source": "derived",
   "folder": "Events"
  },
  "EventBoxTableRepo": {
@@ -920,7 +980,7 @@
   "folder": "World 5/Gaming/Gaming Superbits"
  },
  "GamingUpgradeRepo": {
-  "source": "table",
+  "source": "derived",
   "folder": "World 5/Gaming/Gaming Fertilizer"
  },
  "GemShopEvolvingBundleRepo": {
@@ -978,6 +1038,14 @@
  "HarpStringRepo": {
   "source": "table",
   "folder": "World 5/The Caverns/The Harp"
+ },
+ "HatRackHatRepo": {
+  "source": "table",
+  "folder": "World 3/Hat Rack"
+ },
+ "HatRackRulesFacts": {
+  "source": "code",
+  "folder": "World 3/Hat Rack"
  },
  "HintRepo": {
   "source": "table",
@@ -1071,11 +1139,23 @@
   "source": "code",
   "folder": "World 7/Jelly Operation"
  },
+ "JellyFreeSlotRepo": {
+  "source": "code",
+  "folder": "World 7/Jelly Operation"
+ },
  "JellyObstructionRepo": {
   "source": "table",
   "folder": "World 7/Jelly Operation"
  },
+ "JellyPlotRepo": {
+  "source": "derived",
+  "folder": "World 7/Jelly Operation"
+ },
  "JellyRulesFacts": {
+  "source": "code",
+  "folder": "World 7/Jelly Operation"
+ },
+ "JellySlotPurchaseRepo": {
   "source": "code",
   "folder": "World 7/Jelly Operation"
  },
@@ -1215,6 +1295,10 @@
   "source": "table",
   "folder": "Enemies"
  },
+ "MapStationRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
+ },
  "MarbleDropsFacts": {
   "source": "code",
   "folder": "World 6/Royal Armory"
@@ -1319,6 +1403,10 @@
   "source": "code",
   "folder": "Account/Minigames"
  },
+ "MinorLinkRepo": {
+  "source": "derived",
+  "folder": "World 5/Divinity"
+ },
  "MonsterDropRepo": {
   "source": "derived",
   "folder": "Enemies"
@@ -1330,6 +1418,10 @@
  "MonsterRepo": {
   "source": "table",
   "folder": "Enemies"
+ },
+ "MonumentChestRepo": {
+  "source": "derived",
+  "folder": "World 5/The Caverns/Monuments"
  },
  "MonumentRepo": {
   "source": "derived",
@@ -1352,8 +1444,12 @@
   "folder": "World 5/The Caverns/Monuments"
  },
  "MsaBonusFacts": {
-  "source": "code",
+  "source": "derived",
   "folder": "World 5/Gaming"
+ },
+ "NamedAreaRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
  },
  "NamedBonusRepo": {
   "source": "hand",
@@ -1398,6 +1494,10 @@
  "ObolStackRepo": {
   "source": "derived",
   "folder": "World 2/Obols"
+ },
+ "ObservationColourRepo": {
+  "source": "code",
+  "folder": "World 7/Research"
  },
  "OccurrenceRepo": {
   "source": "table",
@@ -1451,13 +1551,25 @@
   "source": "code",
   "folder": "Account/Pack Mule"
  },
+ "PaletteEffectRepo": {
+  "source": "derived",
+  "folder": "World 5/Gaming/Gaming Palette"
+ },
  "PenPalsBonusRepo": {
   "source": "derived",
   "folder": "World 3/Pen Pals"
  },
+ "PetMartGemHistoryRepo": {
+  "source": "derived",
+  "folder": "Plumbing/Server"
+ },
  "PetMartRulesRecordFacts": {
   "source": "code",
   "folder": "Account/Pet Mart"
+ },
+ "PolytheismRepo": {
+  "source": "derived",
+  "folder": "World 5/Divinity"
  },
  "PoppyBonusRepo": {
   "source": "derived",
@@ -1466,6 +1578,10 @@
  "PoppyUpgradeRepo": {
   "source": "table",
   "folder": "World 2/Poppy"
+ },
+ "PortalAnimationRepo": {
+  "source": "derived",
+  "folder": "General/Maps"
  },
  "PostOfficeBox": {
   "source": "derived",
@@ -1580,7 +1696,7 @@
   "folder": "World 4/Rift"
  },
  "RiftSkillMasteryFacts": {
-  "source": "code",
+  "source": "derived",
   "folder": "World 4/Rift/Skill Mastery"
  },
  "RiftTaskRepo": {
@@ -1843,6 +1959,22 @@
   "source": "table",
   "folder": "World 6/Summoning"
  },
+ "SuperTalent": {
+  "source": "derived",
+  "folder": "Talents"
+ },
+ "SuperTalentBanRepo": {
+  "source": "derived",
+  "folder": "Talents"
+ },
+ "SuperTalentLockRepo": {
+  "source": "derived",
+  "folder": "Talents"
+ },
+ "SuperTalentUnlockRepo": {
+  "source": "derived",
+  "folder": "Talents"
+ },
  "Sushi": {
   "source": "derived",
   "folder": "World 7/Sushi Station"
@@ -1907,6 +2039,10 @@
   "source": "derived",
   "folder": "Talents"
  },
+ "TalentTabRepo": {
+  "source": "derived",
+  "folder": "Talents"
+ },
  "TalentTotalBonusFacts": {
   "source": "code",
   "folder": "Talents"
@@ -1929,6 +2065,10 @@
  },
  "TempestDropsFacts": {
   "source": "code",
+  "folder": "Enemies"
+ },
+ "TempestGearRepo": {
+  "source": "derived",
   "folder": "Enemies"
  },
  "TesseractRulesRepo": {
@@ -2026,6 +2166,10 @@
  "TrappingTrapBoxRepo": {
   "source": "table",
   "folder": "World 3/Trapping"
+ },
+ "UpgradeCapsFacts": {
+  "source": "code",
+  "folder": "Plumbing/Rules"
  },
  "VaultMostFacts": {
   "source": "code",

@@ -20,6 +20,9 @@ from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette_rule impo
 from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette_tip import (
     GamingPaletteTip as GamingPaletteTip,
 )
+from idleonwikibot.models.world_5.gaming.gaming_palette.palette_effect import (
+    PaletteEffect as PaletteEffect,
+)
 from idleonwikibot.models.world_5.gaming.gaming_place import GamingPlace as GamingPlace
 from idleonwikibot.models.world_5.gaming.gaming_seashell_rank import (
     GamingSeashellRank as GamingSeashellRank,
@@ -63,6 +66,9 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_rule_facts
 )
 from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_tip_repo import (
     GamingPaletteTipRepo as GamingPaletteTipRepo,
+)
+from idleonwikibot.repos.world_5.gaming.gaming_palette.palette_effect_repo import (
+    PaletteEffectRepo as PaletteEffectRepo,
 )
 from idleonwikibot.repos.world_5.gaming.gaming_seashell_rank_facts import (
     GamingSeashellRankFacts as GamingSeashellRankFacts,

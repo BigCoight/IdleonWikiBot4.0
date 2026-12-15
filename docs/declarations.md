@@ -73,7 +73,7 @@ The entries ``entries`` reads of ``fact``'s record (a map of ``E`` by key, a rew
 A rule a repository runs, on each row of ``over`` or once with ``arguments``, its page input as ``mode`` says.
 
 - **Reads**: A rules fact's rule, and the repository whose rows it runs on (``over``) with the fields ``args`` and ``field`` name.
-- **Gives**: Per ``mode``: a formula (``RulePrice``), a value per row (``RuleTested``), a total per row (``RuleTotal``), a row per tested level (``RuleTested``) or a step per sampled level (``RuleStep``).
+- **Gives**: Per ``mode``: a formula (``RulePrice``), a value per row (``RuleTested``), a total per row (``RuleTotal``), a row per tested level (``RuleTested``), a step per sampled level (``RuleStep``), a yes or no per row (``RuleTest``) or a number per row (``RuleValue``).
 - **Use when**: A row's cost, value or table is a rule the game runs; the page shows its formula, a value or a table.
 - **Not when**: The rule answers several inputs of a row at once (`Answered`), or the game holds the value in data (`Section`).
 - **Example**: ``Join(Rule(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",), mode=Mode.PRICED), into="cost")``; ``declared = Rule(CAVERN_RULES, "HoundNextOpalScoreReq", shown="round", mode=Mode.STEPPED)``.
@@ -83,7 +83,7 @@ A rule a repository runs, on each row of ``over`` or once with ``arguments``, it
 What a rule's page input does: the one value of a run not read from the game.
 
 - **Reads**: Nothing: it is named on a `Rule`.
-- **Gives**: ``PRICED`` the rule's formula, the input left open; ``AT`` its value at the row's ``field``; ``SUMMED`` its values summed from 0 up to the row's ``field``; ``TESTED`` its value at each input its code tests equal to; ``STEPPED`` its value with a save slot (``field``, by save name) at each step a page samples (`Sampled`).
+- **Gives**: ``PRICED`` the rule's formula, the input left open; ``AT`` its value at the row's ``field``; ``SUMMED`` its values summed from 0 up to the row's ``field``; ``TESTED`` its value at each input its code tests equal to; ``STEPPED`` its value with a save slot (``field``, by save name) at each step a page samples (`Sampled`); ``HOLDS`` whether it answers yes on each row, ``VALUED`` its number on each row (or once with no ``over``), both on a fresh account with ``terms`` bound to the row's fields.
 - **Use when**: Declaring a `Rule`: the mode is the one part that differs between a cost formula, a value at a level, a cost to max, the game's tested levels and a table over levels.
 - **Not when**: The rule answers several inputs of a row at once (`Answered`).
 - **Example**: ``Rule(ARCADE_COST, "ArcadeCost", over=ArcadeShopBonusRepo, args=("index",), mode=Mode.SUMMED, field="max_level")``.

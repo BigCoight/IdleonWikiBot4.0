@@ -10,12 +10,10 @@
   no price. ``curve`` is what the text's ``{`` stands for (and ``}``, one plus
   it in hundredths); ``dollarCurve`` what ``$`` stands for where the screen
   fills it from the upgrade's own level (`JellyUpgradeFillRepo`), and
-  ``dollarReadsSave`` where it reads the operation's state. An upgrade with 2
-  to ``TIERED_MOST`` levels carries
-  ``levels``: each level's marks filled, its price and the sum to it.
+  ``dollarReadsSave`` where it reads the operation's state.
 - **Fevers** (`JellyFeverFacts`): the Feverizer's level *L* lets the player pick
-  among the first *L*; each level of its table names the fever it adds. A
-  ``{`` in a fever's effect is one the screen fills with nothing.
+  among the first *L*; its row carries ``fevers``, each level with the fever it
+  adds. A ``{`` in a fever's effect is one the screen fills with nothing.
 - **Obstructions** (`JellyObstructionRepo`, `JellyRulesFacts`): in the fight
   order (obstruction ``number`` is drawn as ``JellyOp<number - 1>``), with HP, the seconds an operation lasts, the seconds between kills
   once Critical Condition starts, and the bonus text filled as the bonus
@@ -27,15 +25,12 @@
 - **Cell levels** (`JellyRulesFacts`): the EXP to leave each level and the EXP
   from level 0, at LV 0 to 10 and every 5 to 50.
 
-Every table is declared. The levels of each upgrade with a few are one table
-per upgrade, each under its heading; ``upgrade=`` (``only=`` before) names
-which. A level's Effect column shows only where the level changes the text,
-its Fever column only for the Feverizer.
+Every table is declared.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Mapping
 from fractions import Fraction
 from typing import Any
 
@@ -50,13 +45,14 @@ from idleonwikibot.core.wiki.numbers import figure, multiplier, price
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.subject_values import value_name
-from idleonwikibot.models._core.types import GameText, spaced, whole_or_float
+from idleonwikibot.core.wiki.upgrade_caps import cap_fields
+from idleonwikibot.models._core.types import GameText, spaced
 from idleonwikibot.models.world_7.jelly_operation.jelly_rules import JellyRules
 from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
     JellyUpgradeFill,
 )
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
-from idleonwikibot.overrides.constants import bot_parameter, pending
+from idleonwikibot.overrides.constants import pending
 from idleonwikibot.overrides.constants.world_7.jelly_operation import NO_LIMIT
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.jelly_operation.jelly_cell_repo import JellyCellRepo
@@ -71,11 +67,9 @@ from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_fill_repo import 
 from idleonwikibot.repos.world_7.jelly_operation.jelly_upgrade_repo import (
     JellyUpgradeRepo,
 )
+from idleonwikibot.views.upgrade_caps import row_tops, upgrade_caps
 
 #: A max level above this is none: ``CanWeBuyUpg`` lets any level through.
-
-#: The most levels an upgrade may have and still carry a table of each level.
-TIERED_MOST = bot_parameter(25, why="the most levels an upgrade may have and still get a table of every level")
 
 #: The bonus text the game writes for an obstruction that gives nothing.
 NO_BONUS = "Nothing_yet..."
@@ -85,52 +79,26 @@ FRAMES = pending(60)
 
 #: The cell levels drawn: each to 10, then every 5 to 50.
 CELL_LEVELS = (*range(11), *range(15, 51, 5))
-
-
-def dollars(rules: JellyRules) -> dict[int, tuple[str, Callable[[float], str]]]:
-    """The upgrades whose ``$`` the screen fills from their own level, for the levels table.
-
-    Each is the ``JellyUPG`` row and a function of the upgrade's total bonus
-    giving the fill at one level, as the screen formats it: Viral Injection's
-    cap on Virus cells, Cell Mutilation's damage per cell level, Stronkroid's
-    Steroid speed and Lower Cholesterol's discount. The first of each pair is
-    no longer published: the notation is ``dollarCurve``, from
-    `JellyUpgradeFillRepo`, which runs the screen's own expressions.
-    """
-    return {
-        rules.viruses_upgrade: (
-            f"{figure(rules.viruses_base)} + {{per}}",
-            lambda total: figure(rules.viruses_base + total),
-        ),
-        rules.level_damage_upgrade: ("1 + {per}", lambda total: figure(1 + total)),
-        rules.steroid_upgrade: (
-            f"({figure(1 + rules.steroid_base / 100)} + {{per100}})",
-            lambda total: multiplier(1 + (rules.steroid_base + total) / 100),
-        ),
-        rules.discount_upgrade: (
-            "100 × (1 − 1 / (1 + {per100}))",
-            lambda total: figure(round(10000 * (1 - 1 / (1 + total / 100))) / 100),
-        ),
-    }
+JELLY = ("JellyOperation", "UpgradeQTY")  # the branch answering an upgrade's amount
 
 
 def upgrade_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
     """Every upgrade, in the buying order."""
-    fills = dollars(rules)
     screen = {int(one.row): one for one in source.repo(JellyUpgradeFillRepo).as_list}
     fevers = [
         {"name": spaced(one.name), "effect": [spaced(line).replace("{", "") for line in one.effect]}
         for one in source.repo(JellyFeverFacts).as_list
     ]
     cells = dict(zip(rules.cultivation_upgrades, _cells_in_order(source, rules), strict=True))
+    caps = upgrade_caps(source, *JELLY, row_tops(source, *JELLY, NO_LIMIT))
     rows: list[dict[str, Any]] = []
     for row, one in enumerate(source.repo(JellyUpgradeRepo).as_list):
         position = int(one.display_order)
         if position < 0:
             continue
         fever = fevers if row == rules.fever_upgrade else None
-        rows.append(_upgrade(one, row, position, rules, fills.get(row), fever, cells.get(row)))
-        rows[-1].update(_dollar(screen.get(row)))
+        rows.append(_upgrade(one, row, position, rules, fever, cells.get(row)))
+        rows[-1].update(_dollar(screen.get(row)), **cap_fields(caps.of(row)))
     rows.sort(key=lambda upgrade: int(upgrade["order"]))
     return rows
 
@@ -154,7 +122,6 @@ def _upgrade(
     row: int,
     position: int,
     rules: JellyRules,
-    fill: tuple[str, Any] | None,
     fevers: list[dict[str, Any]] | None,
     cell: str | None,
 ) -> dict[str, Any]:
@@ -184,21 +151,8 @@ def _upgrade(
     }
     if cell:
         upgrade["cell"] = cell
-    if 1 < most <= TIERED_MOST:
-        levels = []
-        paid = Fraction(0)
-        for level in range(1, most + 1):
-            cost = rules.price(position, base, growth, level - 1)
-            paid += cost
-            bonus = per * level
-            marks = {"{": figure(bonus), "}": multiplier(1 + bonus / 100)}
-            if fill is not None:
-                marks["$"] = fill[1](bonus)
-            entry: dict[str, Any] = {"level": level, "marks": marks, "cost": price(cost), "costTotal": price(paid)}
-            if fevers is not None and level <= len(fevers):
-                entry["fever"] = fevers[level - 1]
-            levels.append(entry)
-        upgrade["levels"] = levels
+    if fevers is not None:
+        upgrade["fevers"] = [{"level": level, **fever} for level, fever in enumerate(fevers[:most], start=1)]
     return upgrade
 
 
@@ -224,7 +178,7 @@ def obstruction_rows(source: Source, rules: JellyRules) -> list[dict[str, Any]]:
             bonus = spaced(text.replace("{", str(int(amount + 0.5))).replace("}", multiplier(1 + amount / 100)))
         rows.append(
             {
-                "number": position + 1,
+                "number": position + 1, "index": position,
                 "name": spaced(one.name),
                 "hp": whole(rules.obstruction_hp(position)),
                 "seconds": whole(rules.obstruction_time(position)),
@@ -297,15 +251,6 @@ def _effect(upgrade: dict[str, Any]) -> str:
     return "@".join(lines)
 
 
-def _level_effect(upgrade: dict[str, Any], marks: dict[str, str]) -> str | None:
-    """The lines of the upgrade's text a level changes: those holding a mark the
-    level fills, without the running totals; none where no line does."""
-    kept = [line for line in upgrade["text"].split("@")
-            if not line.strip().lower().startswith(("total bonus", "cost resets in"))
-            and ("{" in line or "}" in line or ("$" in marks and "$" in line))]
-    return "@".join(kept) if kept else None
-
-
 class JellyOperator(Subject):
     """The Jelly Operator's upgrades and their levels, obstructions, cells and cell levels."""
 
@@ -314,12 +259,10 @@ class JellyOperator(Subject):
     # Every upgrade in the buying order. Typed a level, its costs from the bot's
     # formula, before discounts; one capped at 0 cannot be bought.
     upgrades = Table("upgrade_table_rows", key="name", files={"image_file": "JellyUpg{row}.png"})
-    # A table of each level for the upgrades with a few, each under a heading.
-    tiers = Table("tier_rows", key="key", filters=("upgrade",))
     obstructions = Table[Mapping[str, Json]](
         "obstruction_table_rows",
         key="name",
-        files={"image_file": lambda row: f"JellyOp{whole_or_float(row['number']) - 1}.png"},
+        files={"image_file": "JellyOp{index}.png"},
     )
     cells = Table("cell_table_rows", key="name", files={"image_file": "JellyUnit{index}.png"})
     # Any level, past the listed ones, from the bot's formulas, in the box over it.
@@ -327,10 +270,6 @@ class JellyOperator(Subject):
 
     def _rules(self) -> JellyRules | None:
         return self.source.repo(JellyRulesFacts).row()
-
-    def call_for(self, function: str, args: str, page: str | None = None) -> tuple[str, str]:
-        """``only=`` (the upgrades whose levels to draw) is ``upgrade=``."""
-        return function, args.replace("only=", "upgrade=")
 
     def upgrade_table_rows(self) -> list[dict[str, Any]]:
         rules = self._rules()
@@ -348,26 +287,11 @@ class JellyOperator(Subject):
                 "researchLevel": one["researchLevel"], "firstCost": one["firstCost"],
                 "cost_formula": one["costFormula"] if most > 1 else None,
                 "growth": one["costMultiplier"] if most > 1 else None,
-                "costToMax": one["costToMax"],
+                "costToMax": one["costToMax"], "caps": one["caps"], "capNote": one["capNote"],
             })
-        return out
-
-    def tier_rows(self) -> list[dict[str, Any]]:
-        rules = self._rules()
-        if rules is None:
-            return []
-        out = []
-        for one in upgrade_rows(self.source, rules):
-            for level in one.get("levels", []):
-                marks, fever = level["marks"], level.get("fever")
-                out.append({
-                    "key": f"{one['name']} {level['level']}", "upgrade": one["name"], "level": level["level"],
-                    "level_text": _level_effect(one, marks),
-                    "bonus": marks["{"], "times": marks["}"], "dollar": marks.get("$"),
-                    "fever_name": fever["name"] if fever else None,
-                    "fever_effect": " ".join(fever["effect"]) if fever else None,
-                    "cost": level["cost"], "costTotal": level["costTotal"],
-                })
+            if "fevers" in one:
+                out[-1]["fevers"] = [{"level": fever["level"], "name": fever["name"], "effect": " ".join(fever["effect"])}
+                                     for fever in one["fevers"]]
         return out
 
     def obstruction_table_rows(self) -> list[dict[str, Any]]:

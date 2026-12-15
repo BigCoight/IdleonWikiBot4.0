@@ -13,12 +13,13 @@ A source read by one of the game's owned-or-not calls (``OWNED``: an Event
 Shop item, a super bit, an Emporium upgrade, a Menagerie unlock, a lore
 chapter, an Equinox cloud) counts 1 when owned, so it adds its multiplier. A Gambit bonus adds
 its row's value, and has no top where the value grows with the Gambit points. Any other source the
-flow draws with no amount has no known top.
+flow draws with no amount has no known top. An upgrade a doubler multiplies (an Organic Label's
+Exotic Market upgrade, :func:`views.upgrade_caps.doubling`) reaches its most doubled, and
+names its doubler (``doubledBy``).
 """
 
 from __future__ import annotations
 
-import re
 from collections.abc import Mapping
 from typing import Any, NamedTuple, Protocol, TypedDict, runtime_checkable
 
@@ -45,6 +46,7 @@ from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts i
 )
 from idleonwikibot.subjects._core.bonus_shown import FeedShown
 from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
+from idleonwikibot.views.upgrade_caps import TERM, doubled_most, doubling
 
 #: The fields a row holds its most levels in, as the export writes them.
 MOST_FIELDS = ("maxLevel", "max_level", "bonus.most", "most")
@@ -62,9 +64,6 @@ UNNAMED = {
     ("MenagerieStuff", "UnlockOwned"): ("Luminous Menagerie", "Luminous Menagerie", "Unlock"),
     ("Spelunk", "DoWeHaveLoreN1"): ("Spelunking", "Spelunking", "Lore Chapter"),
 }
-
-#: ``Block('key', number, ...)``: a grant's term.
-TERM = re.compile(r"^(\w+)\('([^']*)', (\d+)")
 
 
 def _field(row: dict[str, Any], path: str) -> Any:
@@ -159,6 +158,10 @@ def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[
             unread.append(f"{block}('{bonus}', {number})")
             continue
         drawn = _drawn(source, found_entry, _get(one, "times") or 1, (block, bonus) in OWNED)
+        doubled = doubling(source, block, bonus)
+        if doubled is not None:
+            # An upgrade a doubler multiplies reaches the most only with it.
+            drawn["doubledBy"], drawn["most"] = doubled.name, doubled_most(drawn["most"], doubled)
         cap = _get(one, "cap")
         if cap is not None:
             drawn["cap"] = cap
@@ -220,8 +223,8 @@ class CountedLevel(TypedDict):
 
 class Counted(NamedTuple):
     """A source of a max level a subject counts itself: what it adds each time, the most times
-    (None: no top), and what a time is: empty for its own level, ``whole`` for the amount once
-    more (an artifact's tiers), or the word for it (``purchase``)."""
+    (None: no top), and what a time is: empty for its own level, or the word for it
+    (``purchase``, an artifact's ``tier``)."""
 
     each: float
     times: int | None
@@ -251,7 +254,7 @@ def counted_level(named: Mapping[str, Mapping[str, object]], base: float, counte
         top = None if one.times is None else one.each * one.times
         if one.times is None:
             row["perLevel"] = one.each
-        elif one.times == 1 or one.by == "whole":
+        elif one.times == 1:
             row["fixed"] = top
         else:
             row |= {"perLevel": one.each, "mostLevels": one.times}

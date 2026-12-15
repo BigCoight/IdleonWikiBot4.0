@@ -22,9 +22,11 @@ export interface ObolItemModel {
     defence: number,
     misc1: string,
     misc2: string,
+    misc1Value?: number,
     upgradeSlotsLeft: number,
     family: string,
     rarity: string,
     skill: string,
-    skillPower: number
+    skillPower: number,
+    bonusNames?: string[]
 }

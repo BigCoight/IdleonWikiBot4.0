@@ -8,13 +8,20 @@ from dataclasses import dataclass, field
 from functools import cache
 from typing import TYPE_CHECKING
 
-from idleonwikibot.core.diff import reading
-from idleonwikibot.core.diff.reading import Binary, Call, Negated, Node, Number, Reference
+from idleonwikibot.core.diff import fragment_nodes
+from idleonwikibot.core.diff.fragment_nodes import (
+    Binary,
+    Call,
+    Negated,
+    Node,
+    Number,
+    Reference,
+)
 from idleonwikibot.core.logic.tokens import _render, _tokens
 from idleonwikibot.repos._core.overrides import load
 
 if TYPE_CHECKING:
-    from idleonwikibot.core.diff.logic import TermEdit
+    from idleonwikibot.core.diff.term_edit import TermEdit
 from idleonwikibot.core.diff.structure.parse import (
     Case,
     Choice,
@@ -94,7 +101,7 @@ def _factors(node: Node, op: str = "*", spine: bool = True) -> list[tuple[str, N
 
 def _sided(kind: str, text: str, told: str) -> TermEdit:
     """An edit whose fragment sits on the side its kind says: removed before, added after."""
-    from idleonwikibot.core.diff.logic import TermEdit
+    from idleonwikibot.core.diff.term_edit import TermEdit
 
     if kind == "removed":
         return TermEdit(kind, before=text, told=told)
@@ -108,7 +115,7 @@ def _wrapper(outer: Node, inner: Node) -> tuple[str, Node] | None:
     a cap of 15. None where `outer` is no such wrapper, or where `inner` is the
     same kind of call (a `floor` that became a `ceil` is a retune, not a wrap).
     """
-    if not isinstance(outer, Call) or outer.name not in reading.ARITHMETIC:
+    if not isinstance(outer, Call) or outer.name not in fragment_nodes.ARITHMETIC:
         return None
     if isinstance(inner, Call) and (
         inner.name == outer.name
@@ -146,7 +153,7 @@ def _keeps_sign(call: str, at: int) -> bool:
 
 
 def _calls(node: Node) -> frozenset[str]:
-    return frozenset(one.describe() for one in reading.references(node))
+    return frozenset(one.describe() for one in fragment_nodes.references(node))
 
 
 def _key(node: Node) -> str:
@@ -156,22 +163,22 @@ def _key(node: Node) -> str:
 def _text(node: Node) -> str:
     if isinstance(node, Choice):
         return f"if {node.condition} then {_text(node.then)} else {_text(node.otherwise)}"
-    if isinstance(node, Binary) and node.operator not in reading.PRECEDENCE:
+    if isinstance(node, Binary) and node.operator not in fragment_nodes.PRECEDENCE:
         return f"{_text(node.left)} {node.operator} {_text(node.right)}"
     if isinstance(node, Call):
         return f"{node.name}({', '.join(_text(arg) for arg in node.args)})"
     if isinstance(node, Binary):
-        rank = reading.PRECEDENCE[node.operator]
+        rank = fragment_nodes.PRECEDENCE[node.operator]
         return f"{_ranked(node.left, rank)} {node.operator} {_ranked(node.right, rank + 1)}"
     if isinstance(node, Negated):
         return "-" + _ranked(node.inner, 3)
-    return reading.render(node)
+    return fragment_nodes.render(node)
 
 
 def _ranked(node: Node, rank: int) -> str:
     text = _text(node)
     if isinstance(node, Choice) or (
-        isinstance(node, Binary) and reading.PRECEDENCE.get(node.operator, 0) < rank
+        isinstance(node, Binary) and fragment_nodes.PRECEDENCE.get(node.operator, 0) < rank
     ):
         return f"({text})"
     return text
@@ -219,7 +226,7 @@ def _is_switch(rule: str) -> bool:
 
 def _stated(node: Node, factor: float | None) -> str:
     """The game's own text for the term, and whether the code matches it."""
-    for one in reading.references(node):
+    for one in fragment_nodes.references(node):
         resolved = one.annotation
         if resolved is None:
             continue

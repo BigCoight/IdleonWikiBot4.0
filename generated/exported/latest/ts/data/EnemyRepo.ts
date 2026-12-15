@@ -5596,7 +5596,7 @@ export const initEnemyRepo = () => {
                 "map": {
                     "id": 8,
                     "internalName": "SewerA",
-                    "name": new GameText("Poopy_Sewers")
+                    "name": new GameText("Ploppy_Sewers")
                 },
                 "portalRequirements": [
                     20000
@@ -22620,6 +22620,39 @@ export const initEnemyRepo = () => {
             "boss": undefined
         }),
         new EnemyBase(265, <EnemyModel>{
+            "internalName": "OM1",
+            "displayName": "Ore Muncher",
+            "details": {
+                "internalName": "OM1",
+                "name": new GameText("Ore_Muncher"),
+                "afkType": "FIGHTING",
+                "monsterFace": 23,
+                "monsterOffsetX": 38,
+                "monsterOffsetY": 47,
+                "heightOfMonster": 80,
+                "monsterMoving": 1,
+                "movingFrame": 9,
+                "deathFrame": 18,
+                "respawnTime": 40,
+                "monsterHpTotal": 14000,
+                "type": "Monster",
+                "specialType": "_",
+                "expGiven": 420,
+                "expType": 0,
+                "defence": 1,
+                "moveSpeed": 4,
+                "damages": [
+                    2,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": undefined,
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(266, <EnemyModel>{
             "internalName": "fm_frog",
             "displayName": "Abacus Frog",
             "details": {
@@ -22652,7 +22685,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(266, <EnemyModel>{
+        new EnemyBase(267, <EnemyModel>{
             "internalName": "fm_goose",
             "displayName": "Bin Goosey",
             "details": {
@@ -22685,7 +22718,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(267, <EnemyModel>{
+        new EnemyBase(268, <EnemyModel>{
             "internalName": "fm_rat",
             "displayName": "Verminous",
             "details": {
@@ -22752,7 +22785,7 @@ export const initEnemyRepo = () => {
             },
             "boss": undefined
         }),
-        new EnemyBase(268, <EnemyModel>{
+        new EnemyBase(269, <EnemyModel>{
             "internalName": "T1a",
             "displayName": "Bronze Champion Ram",
             "details": {
@@ -22785,7 +22818,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(269, <EnemyModel>{
+        new EnemyBase(270, <EnemyModel>{
             "internalName": "T1b",
             "displayName": "Silver Champion Ram",
             "details": {
@@ -22818,7 +22851,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(270, <EnemyModel>{
+        new EnemyBase(271, <EnemyModel>{
             "internalName": "T1c",
             "displayName": "Gold Champion Ram",
             "details": {
@@ -22851,7 +22884,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(271, <EnemyModel>{
+        new EnemyBase(272, <EnemyModel>{
             "internalName": "T2a",
             "displayName": "Bronze Champion Troll",
             "details": {
@@ -22884,7 +22917,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(272, <EnemyModel>{
+        new EnemyBase(273, <EnemyModel>{
             "internalName": "T2b",
             "displayName": "Silver Champion Troll",
             "details": {
@@ -22917,7 +22950,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(273, <EnemyModel>{
+        new EnemyBase(274, <EnemyModel>{
             "internalName": "T2c",
             "displayName": "Gold Champion Troll",
             "details": {
@@ -22950,7 +22983,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(274, <EnemyModel>{
+        new EnemyBase(275, <EnemyModel>{
             "internalName": "T3a",
             "displayName": "Bronze Champion Earl",
             "details": {
@@ -22983,7 +23016,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(275, <EnemyModel>{
+        new EnemyBase(276, <EnemyModel>{
             "internalName": "T3b",
             "displayName": "Silver Champion Earl",
             "details": {
@@ -23016,7 +23049,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(276, <EnemyModel>{
+        new EnemyBase(277, <EnemyModel>{
             "internalName": "T3c",
             "displayName": "Gold Champion Earl",
             "details": {
@@ -23049,7 +23082,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(277, <EnemyModel>{
+        new EnemyBase(278, <EnemyModel>{
             "internalName": "r0a",
             "displayName": "Magician Grub",
             "details": {
@@ -23070,7 +23103,7 @@ export const initEnemyRepo = () => {
                 "expGiven": 7000000,
                 "expType": 0,
                 "defence": 90000,
-                "moveSpeed": 4,
+                "moveSpeed": 5,
                 "damages": [
                     80000,
                     1
@@ -23082,7 +23115,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(278, <EnemyModel>{
+        new EnemyBase(279, <EnemyModel>{
             "internalName": "r0b",
             "displayName": "Armadillo",
             "details": {
@@ -23103,7 +23136,7 @@ export const initEnemyRepo = () => {
                 "expGiven": 7000000,
                 "expType": 0,
                 "defence": 90000,
-                "moveSpeed": 4,
+                "moveSpeed": 5,
                 "damages": [
                     80000,
                     1
@@ -23115,7 +23148,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(279, <EnemyModel>{
+        new EnemyBase(280, <EnemyModel>{
             "internalName": "r0c",
             "displayName": "Imperial Ogre",
             "details": {
@@ -23136,7 +23169,7 @@ export const initEnemyRepo = () => {
                 "expGiven": 7000000,
                 "expType": 0,
                 "defence": 90000,
-                "moveSpeed": 3,
+                "moveSpeed": 4,
                 "damages": [
                     80000,
                     1
@@ -23148,7 +23181,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(280, <EnemyModel>{
+        new EnemyBase(281, <EnemyModel>{
             "internalName": "r0d",
             "displayName": "Pipsqueak",
             "details": {
@@ -23169,7 +23202,7 @@ export const initEnemyRepo = () => {
                 "expGiven": 7000000,
                 "expType": 0,
                 "defence": 90000,
-                "moveSpeed": 3,
+                "moveSpeed": 4,
                 "damages": [
                     80000,
                     1
@@ -23181,7 +23214,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(281, <EnemyModel>{
+        new EnemyBase(282, <EnemyModel>{
             "internalName": "Copper",
             "displayName": "Copper",
             "details": {
@@ -23252,7 +23285,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(282, <EnemyModel>{
+        new EnemyBase(283, <EnemyModel>{
             "internalName": "Iron",
             "displayName": "Iron",
             "details": {
@@ -23324,7 +23357,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(283, <EnemyModel>{
+        new EnemyBase(284, <EnemyModel>{
             "internalName": "Gold",
             "displayName": "Gold",
             "details": {
@@ -23390,7 +23423,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(284, <EnemyModel>{
+        new EnemyBase(285, <EnemyModel>{
             "internalName": "Plat",
             "displayName": "Plat",
             "details": {
@@ -23461,7 +23494,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(285, <EnemyModel>{
+        new EnemyBase(286, <EnemyModel>{
             "internalName": "Dementia",
             "displayName": "Dementia",
             "details": {
@@ -23520,7 +23553,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(286, <EnemyModel>{
+        new EnemyBase(287, <EnemyModel>{
             "internalName": "Void",
             "displayName": "Void",
             "details": {
@@ -23592,7 +23625,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(287, <EnemyModel>{
+        new EnemyBase(288, <EnemyModel>{
             "internalName": "Lustre",
             "displayName": "Lustre",
             "details": {
@@ -23651,7 +23684,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(288, <EnemyModel>{
+        new EnemyBase(289, <EnemyModel>{
             "internalName": "Starfire",
             "displayName": "Starfire",
             "details": {
@@ -23722,7 +23755,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(289, <EnemyModel>{
+        new EnemyBase(290, <EnemyModel>{
             "internalName": "Dreadlo",
             "displayName": "Dreadlo",
             "details": {
@@ -23781,7 +23814,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(290, <EnemyModel>{
+        new EnemyBase(291, <EnemyModel>{
             "internalName": "Godshard",
             "displayName": "Godshard",
             "details": {
@@ -23852,7 +23885,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(291, <EnemyModel>{
+        new EnemyBase(292, <EnemyModel>{
             "internalName": "Prehistrium",
             "displayName": "Prehistrium",
             "details": {
@@ -23911,7 +23944,918 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(292, <EnemyModel>{
+        new EnemyBase(293, <EnemyModel>{
+            "internalName": "Ore1",
+            "displayName": "Sparkie",
+            "details": {
+                "internalName": "Ore1",
+                "name": new GameText("Sparkie"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 30,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 10000000,
+                "expType": 1,
+                "defence": 75000000000,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore1",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK1",
+                        "chance": 1e-07,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Sparkie"
+            },
+            "mapData": {
+                "enemy": "Ore1",
+                "world": "Blunder Hills",
+                "map": {
+                    "id": 3,
+                    "internalName": "Miningz1",
+                    "name": new GameText("Firespark_Gulch")
+                },
+                "portalRequirements": [
+                    100,
+                    10
+                ],
+                "displayName": "Sparkie"
+            },
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(294, <EnemyModel>{
+            "internalName": "Ore2",
+            "displayName": "Flintil",
+            "details": {
+                "internalName": "Ore2",
+                "name": new GameText("Flintil"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 32,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 25000000,
+                "expType": 1,
+                "defence": 2000000000000,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore2",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK2",
+                        "chance": 6e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Flintil"
+            },
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(295, <EnemyModel>{
+            "internalName": "Ore3",
+            "displayName": "Lunarite",
+            "details": {
+                "internalName": "Ore3",
+                "name": new GameText("Lunarite"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 35,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 100000000,
+                "expType": 1,
+                "defence": 600000000000000,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore3",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK3",
+                        "chance": 4e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Lunarite"
+            },
+            "mapData": {
+                "enemy": "Ore3",
+                "world": "Blunder Hills",
+                "map": {
+                    "id": 25,
+                    "internalName": "Miningz2",
+                    "name": new GameText("Astronomer_Passageway")
+                },
+                "portalRequirements": [
+                    200
+                ],
+                "displayName": "Lunarite"
+            },
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(296, <EnemyModel>{
+            "internalName": "Ore4",
+            "displayName": "Celestium",
+            "details": {
+                "internalName": "Ore4",
+                "name": new GameText("Celestium"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 40,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 500000000,
+                "expType": 1,
+                "defence": 10000000000000000,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore4",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK4",
+                        "chance": 2e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Celestium"
+            },
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(297, <EnemyModel>{
+            "internalName": "Ore5",
+            "displayName": "Faberge",
+            "details": {
+                "internalName": "Ore5",
+                "name": new GameText("Faberge"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 42,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 4000000000,
+                "expType": 1,
+                "defence": 3000000000000000000,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore5",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK5",
+                        "chance": 1e-08,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Faberge"
+            },
+            "mapData": {
+                "enemy": "Ore5",
+                "world": "Blunder Hills",
+                "map": {
+                    "id": 33,
+                    "internalName": "Miningz3",
+                    "name": new GameText("Dwarven_Upper_Village")
+                },
+                "portalRequirements": [
+                    350
+                ],
+                "displayName": "Faberge"
+            },
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(298, <EnemyModel>{
+            "internalName": "Ore6",
+            "displayName": "Vampirium",
+            "details": {
+                "internalName": "Ore6",
+                "name": new GameText("Vampirium"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 46,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 30000000000,
+                "expType": 1,
+                "defence": 499999999999999991611392,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore6",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK6",
+                        "chance": 5e-09,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Vampirium"
+            },
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(299, <EnemyModel>{
+            "internalName": "Ore7",
+            "displayName": "Glausse",
+            "details": {
+                "internalName": "Ore7",
+                "name": new GameText("Glausse"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 50,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 250000000000,
+                "expType": 1,
+                "defence": 24999999999999997858287714304,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore7",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK7",
+                        "chance": 2e-09,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Glausse"
+            },
+            "mapData": {
+                "enemy": "Ore7",
+                "world": "Blunder Hills",
+                "map": {
+                    "id": 34,
+                    "internalName": "Miningz4",
+                    "name": new GameText("Dwarven_Lower_Village")
+                },
+                "portalRequirements": [
+                    500
+                ],
+                "displayName": "Glausse"
+            },
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(300, <EnemyModel>{
+            "internalName": "Ore8",
+            "displayName": "Evermere",
+            "details": {
+                "internalName": "Ore8",
+                "name": new GameText("Evermere"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 54,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 1000000000000,
+                "expType": 1,
+                "defence": 74999999999999999521022025924608,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore8",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK8",
+                        "chance": 8e-10,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Evermere"
+            },
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(301, <EnemyModel>{
+            "internalName": "Ore9",
+            "displayName": "Molt",
+            "details": {
+                "internalName": "Ore9",
+                "name": new GameText("Molt"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 58,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 5000000000000,
+                "expType": 1,
+                "defence": 99999999999999997748809823456034029568,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore9",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK9",
+                        "chance": 5e-10,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Molt"
+            },
+            "mapData": {
+                "enemy": "Ore9",
+                "world": "Blunder Hills",
+                "map": {
+                    "id": 35,
+                    "internalName": "Miningz5",
+                    "name": new GameText("Crimsondrop_Cave")
+                },
+                "portalRequirements": [
+                    750
+                ],
+                "displayName": "Molt"
+            },
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(302, <EnemyModel>{
+            "internalName": "Ore10",
+            "displayName": "Bauble",
+            "details": {
+                "internalName": "Ore10",
+                "name": new GameText("Bauble"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 60,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 60000000000000,
+                "expType": 1,
+                "defence": 900000000000000000164090133493466172772843520,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore10",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK10",
+                        "chance": 1e-10,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Bauble"
+            },
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(303, <EnemyModel>{
+            "internalName": "Ore11",
+            "displayName": "Gemerald",
+            "details": {
+                "internalName": "Ore11",
+                "name": new GameText("Gemerald"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 64,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 500000000000000,
+                "expType": 1,
+                "defence": 2000000000000000087691686090152394709268095303680,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore11",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK11",
+                        "chance": 2e-11,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Gemerald"
+            },
+            "mapData": {
+                "enemy": "Ore11",
+                "world": "Blunder Hills",
+                "map": {
+                    "id": 44,
+                    "internalName": "Miningz6",
+                    "name": new GameText("Glistening_Gallows")
+                },
+                "portalRequirements": [
+                    1000
+                ],
+                "displayName": "Gemerald"
+            },
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(304, <EnemyModel>{
+            "internalName": "Ore12",
+            "displayName": "Topazium",
+            "details": {
+                "internalName": "Ore12",
+                "name": new GameText("Topazium"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 70,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 1250000000000000,
+                "expType": 1,
+                "defence": 4000000000000000313166161618384975369221441199544467456,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore12",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK12",
+                        "chance": 1e-11,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Topazium"
+            },
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(305, <EnemyModel>{
+            "internalName": "Ore13",
+            "displayName": "Quartz",
+            "details": {
+                "internalName": "Ore13",
+                "name": new GameText("Quartz"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 70,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 7500000000000000,
+                "expType": 1,
+                "defence": 5000000000000000106602095047271984361506289356339824733871669248,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore13",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK13",
+                        "chance": 7e-12,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Quartz"
+            },
+            "mapData": {
+                "enemy": "Ore13",
+                "world": "Blunder Hills",
+                "map": {
+                    "id": 45,
+                    "internalName": "Miningz7",
+                    "name": new GameText("Blunder_Mountain_Core")
+                },
+                "portalRequirements": [
+                    1500
+                ],
+                "displayName": "Quartz"
+            },
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(306, <EnemyModel>{
+            "internalName": "Ore14",
+            "displayName": "Behemoure",
+            "details": {
+                "internalName": "Ore14",
+                "name": new GameText("Behemoure"),
+                "afkType": "MINING",
+                "monsterFace": 0,
+                "monsterOffsetX": 22,
+                "monsterOffsetY": 38,
+                "heightOfMonster": 70,
+                "monsterMoving": 0,
+                "movingFrame": 0,
+                "deathFrame": 1,
+                "respawnTime": 600,
+                "monsterHpTotal": 5,
+                "type": "Ore",
+                "specialType": "_",
+                "expGiven": 50000000000000000,
+                "expType": 1,
+                "defence": 1000000000000000072531436381529235126158374409646521955518210155479040,
+                "moveSpeed": 0,
+                "damages": [
+                    0,
+                    1
+                ],
+                "bossHpBar": false
+            },
+            "drops": {
+                "monster": "Ore14",
+                "drops": [
+                    {
+                        "item": "COIN",
+                        "chance": 0,
+                        "quantity": 0,
+                        "kind": DropKindEnum.Coin,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "CardsK14",
+                        "chance": 3e-12,
+                        "quantity": 1,
+                        "kind": DropKindEnum.Card,
+                        "questLink": undefined
+                    },
+                    {
+                        "item": "DropTable4",
+                        "chance": 0.015,
+                        "quantity": 2,
+                        "kind": DropKindEnum.SubTable,
+                        "questLink": undefined
+                    }
+                ],
+                "displayName": "Behemoure"
+            },
+            "mapData": undefined,
+            "navigation": undefined,
+            "boss": undefined
+        }),
+        new EnemyBase(307, <EnemyModel>{
             "internalName": "Marble",
             "displayName": "Marble",
             "details": {
@@ -23970,7 +24914,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(293, <EnemyModel>{
+        new EnemyBase(308, <EnemyModel>{
             "internalName": "Motherlode",
             "displayName": "Motherlode",
             "details": {
@@ -24029,7 +24973,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(294, <EnemyModel>{
+        new EnemyBase(309, <EnemyModel>{
             "internalName": "OakTree",
             "displayName": "Oak Tree",
             "details": {
@@ -24088,7 +25032,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(295, <EnemyModel>{
+        new EnemyBase(310, <EnemyModel>{
             "internalName": "BirchTree",
             "displayName": "Birch Tree",
             "details": {
@@ -24147,7 +25091,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(296, <EnemyModel>{
+        new EnemyBase(311, <EnemyModel>{
             "internalName": "JungleTree",
             "displayName": "Jungle Tree",
             "details": {
@@ -24206,7 +25150,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(297, <EnemyModel>{
+        new EnemyBase(312, <EnemyModel>{
             "internalName": "ForestTree",
             "displayName": "Forest Tree",
             "details": {
@@ -24265,7 +25209,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(298, <EnemyModel>{
+        new EnemyBase(313, <EnemyModel>{
             "internalName": "PalmTree",
             "displayName": "Palm Tree",
             "details": {
@@ -24324,7 +25268,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(299, <EnemyModel>{
+        new EnemyBase(314, <EnemyModel>{
             "internalName": "ToiletTree",
             "displayName": "Toilet Tree",
             "details": {
@@ -24383,7 +25327,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(300, <EnemyModel>{
+        new EnemyBase(315, <EnemyModel>{
             "internalName": "StumpTree",
             "displayName": "Stump Tree",
             "details": {
@@ -24442,7 +25386,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(301, <EnemyModel>{
+        new EnemyBase(316, <EnemyModel>{
             "internalName": "SaharanFoal",
             "displayName": "Saharan Foal",
             "details": {
@@ -24501,7 +25445,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(302, <EnemyModel>{
+        new EnemyBase(317, <EnemyModel>{
             "internalName": "Tree7",
             "displayName": "Wispy Tree",
             "details": {
@@ -24560,7 +25504,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(303, <EnemyModel>{
+        new EnemyBase(318, <EnemyModel>{
             "internalName": "AlienTree",
             "displayName": "Alien Tree",
             "details": {
@@ -24619,7 +25563,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(304, <EnemyModel>{
+        new EnemyBase(319, <EnemyModel>{
             "internalName": "Tree8",
             "displayName": "Cubed Tree",
             "details": {
@@ -24678,7 +25622,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(305, <EnemyModel>{
+        new EnemyBase(320, <EnemyModel>{
             "internalName": "Tree9",
             "displayName": "Maple Tree",
             "details": {
@@ -24737,7 +25681,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(306, <EnemyModel>{
+        new EnemyBase(321, <EnemyModel>{
             "internalName": "Tree10",
             "displayName": "Dandelioli Tree",
             "details": {
@@ -24796,7 +25740,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(307, <EnemyModel>{
+        new EnemyBase(322, <EnemyModel>{
             "internalName": "Tree11",
             "displayName": "Equinox Willow",
             "details": {
@@ -24855,7 +25799,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(308, <EnemyModel>{
+        new EnemyBase(323, <EnemyModel>{
             "internalName": "Tree12",
             "displayName": "Bamboo",
             "details": {
@@ -24914,7 +25858,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(309, <EnemyModel>{
+        new EnemyBase(324, <EnemyModel>{
             "internalName": "Tree13",
             "displayName": "Effervescent Eucalyptus",
             "details": {
@@ -24973,7 +25917,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(310, <EnemyModel>{
+        new EnemyBase(325, <EnemyModel>{
             "internalName": "Tree14",
             "displayName": "Ancient Seaweed",
             "details": {
@@ -25032,7 +25976,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(311, <EnemyModel>{
+        new EnemyBase(326, <EnemyModel>{
             "internalName": "MotherlodeTREE",
             "displayName": "Evertree",
             "details": {
@@ -25091,7 +26035,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(312, <EnemyModel>{
+        new EnemyBase(327, <EnemyModel>{
             "internalName": "FishSmall",
             "displayName": "Small Fish",
             "details": {
@@ -25155,7 +26099,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(313, <EnemyModel>{
+        new EnemyBase(328, <EnemyModel>{
             "internalName": "FishMed",
             "displayName": "Medium Fish",
             "details": {
@@ -25219,7 +26163,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(314, <EnemyModel>{
+        new EnemyBase(329, <EnemyModel>{
             "internalName": "FishBig",
             "displayName": "Large Fish",
             "details": {
@@ -25271,7 +26215,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(315, <EnemyModel>{
+        new EnemyBase(330, <EnemyModel>{
             "internalName": "FishEquinox",
             "displayName": "Equinox Fish",
             "details": {
@@ -25323,7 +26267,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(316, <EnemyModel>{
+        new EnemyBase(331, <EnemyModel>{
             "internalName": "MotherlodeFISH",
             "displayName": "Trench Fish",
             "details": {
@@ -25382,7 +26326,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(317, <EnemyModel>{
+        new EnemyBase(332, <EnemyModel>{
             "internalName": "Fish1",
             "displayName": "Goldfish",
             "details": {
@@ -25434,7 +26378,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(318, <EnemyModel>{
+        new EnemyBase(333, <EnemyModel>{
             "internalName": "Fish2",
             "displayName": "Hermit Can",
             "details": {
@@ -25486,7 +26430,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(319, <EnemyModel>{
+        new EnemyBase(334, <EnemyModel>{
             "internalName": "Fish3",
             "displayName": "Jellyfish",
             "details": {
@@ -25538,7 +26482,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(320, <EnemyModel>{
+        new EnemyBase(335, <EnemyModel>{
             "internalName": "Fish4",
             "displayName": "Bloach",
             "details": {
@@ -25590,7 +26534,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(321, <EnemyModel>{
+        new EnemyBase(336, <EnemyModel>{
             "internalName": "Fish5",
             "displayName": "Skelefish",
             "details": {
@@ -25642,7 +26586,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(322, <EnemyModel>{
+        new EnemyBase(337, <EnemyModel>{
             "internalName": "Fish6",
             "displayName": "Shark",
             "details": {
@@ -25694,7 +26638,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(323, <EnemyModel>{
+        new EnemyBase(338, <EnemyModel>{
             "internalName": "Fish7",
             "displayName": "Manta Ray",
             "details": {
@@ -25746,7 +26690,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(324, <EnemyModel>{
+        new EnemyBase(339, <EnemyModel>{
             "internalName": "Fish8",
             "displayName": "Kraken",
             "details": {
@@ -25798,7 +26742,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(325, <EnemyModel>{
+        new EnemyBase(340, <EnemyModel>{
             "internalName": "Fish9",
             "displayName": "Icefish",
             "details": {
@@ -25850,7 +26794,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(326, <EnemyModel>{
+        new EnemyBase(341, <EnemyModel>{
             "internalName": "Fish10",
             "displayName": "Shellfish",
             "details": {
@@ -25902,7 +26846,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(327, <EnemyModel>{
+        new EnemyBase(342, <EnemyModel>{
             "internalName": "Fish11",
             "displayName": "Jumbo Shrimp",
             "details": {
@@ -25954,7 +26898,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(328, <EnemyModel>{
+        new EnemyBase(343, <EnemyModel>{
             "internalName": "Fish12",
             "displayName": "Caulifish",
             "details": {
@@ -26006,7 +26950,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(329, <EnemyModel>{
+        new EnemyBase(344, <EnemyModel>{
             "internalName": "Fish13",
             "displayName": "Equinox Fish",
             "details": {
@@ -26058,7 +27002,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(330, <EnemyModel>{
+        new EnemyBase(345, <EnemyModel>{
             "internalName": "Fish14",
             "displayName": "Trench Fish",
             "details": {
@@ -26110,7 +27054,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(331, <EnemyModel>{
+        new EnemyBase(346, <EnemyModel>{
             "internalName": "BugNest1",
             "displayName": "Fly Nest",
             "details": {
@@ -26162,7 +27106,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(332, <EnemyModel>{
+        new EnemyBase(347, <EnemyModel>{
             "internalName": "BugNest2",
             "displayName": "Butterfly Bar",
             "details": {
@@ -26214,7 +27158,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(333, <EnemyModel>{
+        new EnemyBase(348, <EnemyModel>{
             "internalName": "BugNest3",
             "displayName": "Sentient Bowl",
             "details": {
@@ -26266,7 +27210,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(334, <EnemyModel>{
+        new EnemyBase(349, <EnemyModel>{
             "internalName": "BugNest4",
             "displayName": "Grocery Bag",
             "details": {
@@ -26318,7 +27262,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(335, <EnemyModel>{
+        new EnemyBase(350, <EnemyModel>{
             "internalName": "BugNest5",
             "displayName": "Snowden",
             "details": {
@@ -26370,7 +27314,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(336, <EnemyModel>{
+        new EnemyBase(351, <EnemyModel>{
             "internalName": "BugNest6",
             "displayName": "Icicle Nest",
             "details": {
@@ -26422,7 +27366,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(337, <EnemyModel>{
+        new EnemyBase(352, <EnemyModel>{
             "internalName": "BugNest7",
             "displayName": "Bee Hive",
             "details": {
@@ -26474,7 +27418,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(338, <EnemyModel>{
+        new EnemyBase(353, <EnemyModel>{
             "internalName": "BugNest8",
             "displayName": "Fairy Hovel",
             "details": {
@@ -26526,7 +27470,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(339, <EnemyModel>{
+        new EnemyBase(354, <EnemyModel>{
             "internalName": "BugNest9",
             "displayName": "Scarab Nest",
             "details": {
@@ -26578,7 +27522,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(340, <EnemyModel>{
+        new EnemyBase(355, <EnemyModel>{
             "internalName": "BugNest10",
             "displayName": "Mote Hovel",
             "details": {
@@ -26630,7 +27574,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(341, <EnemyModel>{
+        new EnemyBase(356, <EnemyModel>{
             "internalName": "BugNest11",
             "displayName": "Equinox Nest",
             "details": {
@@ -26682,7 +27626,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(342, <EnemyModel>{
+        new EnemyBase(357, <EnemyModel>{
             "internalName": "BugNest12",
             "displayName": "Ladybug Nest",
             "details": {
@@ -26734,7 +27678,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(343, <EnemyModel>{
+        new EnemyBase(358, <EnemyModel>{
             "internalName": "BugNest13",
             "displayName": "Firefly Nest",
             "details": {
@@ -26786,7 +27730,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(344, <EnemyModel>{
+        new EnemyBase(359, <EnemyModel>{
             "internalName": "BugNest14",
             "displayName": "Fractal Nest",
             "details": {
@@ -26838,7 +27782,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(345, <EnemyModel>{
+        new EnemyBase(360, <EnemyModel>{
             "internalName": "BugNest15",
             "displayName": "Litter Nest",
             "details": {
@@ -26890,7 +27834,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(346, <EnemyModel>{
+        new EnemyBase(361, <EnemyModel>{
             "internalName": "Bug1",
             "displayName": "Flies",
             "details": {
@@ -26949,7 +27893,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(347, <EnemyModel>{
+        new EnemyBase(362, <EnemyModel>{
             "internalName": "Bug2",
             "displayName": "Butterflies",
             "details": {
@@ -27034,7 +27978,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(348, <EnemyModel>{
+        new EnemyBase(363, <EnemyModel>{
             "internalName": "Bug3",
             "displayName": "Sentient Cereal",
             "details": {
@@ -27093,7 +28037,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(349, <EnemyModel>{
+        new EnemyBase(364, <EnemyModel>{
             "internalName": "Bug4",
             "displayName": "Fruitflies",
             "details": {
@@ -27152,7 +28096,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(350, <EnemyModel>{
+        new EnemyBase(365, <EnemyModel>{
             "internalName": "Bug5",
             "displayName": "Mosquisnow",
             "details": {
@@ -27211,7 +28155,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(351, <EnemyModel>{
+        new EnemyBase(366, <EnemyModel>{
             "internalName": "Bug6",
             "displayName": "Flycicle",
             "details": {
@@ -27270,7 +28214,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(352, <EnemyModel>{
+        new EnemyBase(367, <EnemyModel>{
             "internalName": "Bug7",
             "displayName": "Bumble Bee",
             "details": {
@@ -27329,7 +28273,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(353, <EnemyModel>{
+        new EnemyBase(368, <EnemyModel>{
             "internalName": "Bug8",
             "displayName": "Fairy",
             "details": {
@@ -27388,7 +28332,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(354, <EnemyModel>{
+        new EnemyBase(369, <EnemyModel>{
             "internalName": "Bug9",
             "displayName": "Scarab",
             "details": {
@@ -27447,7 +28391,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(355, <EnemyModel>{
+        new EnemyBase(370, <EnemyModel>{
             "internalName": "Bug10",
             "displayName": "Dust Mote",
             "details": {
@@ -27506,7 +28450,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(356, <EnemyModel>{
+        new EnemyBase(371, <EnemyModel>{
             "internalName": "Bug11",
             "displayName": "Dream Particulate",
             "details": {
@@ -27565,7 +28509,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(357, <EnemyModel>{
+        new EnemyBase(372, <EnemyModel>{
             "internalName": "Bug12",
             "displayName": "Ladybug",
             "details": {
@@ -27624,7 +28568,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(358, <EnemyModel>{
+        new EnemyBase(373, <EnemyModel>{
             "internalName": "Bug13",
             "displayName": "Firefly",
             "details": {
@@ -27683,7 +28627,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(359, <EnemyModel>{
+        new EnemyBase(374, <EnemyModel>{
             "internalName": "Bug15",
             "displayName": "Litterbug",
             "details": {
@@ -27742,7 +28686,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(360, <EnemyModel>{
+        new EnemyBase(375, <EnemyModel>{
             "internalName": "Bug14",
             "displayName": "Fractalfly",
             "details": {
@@ -27801,7 +28745,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(361, <EnemyModel>{
+        new EnemyBase(376, <EnemyModel>{
             "internalName": "BossPart",
             "displayName": "Error",
             "details": {
@@ -27846,7 +28790,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(362, <EnemyModel>{
+        new EnemyBase(377, <EnemyModel>{
             "internalName": "EfauntArm",
             "displayName": "Error",
             "details": {
@@ -27898,7 +28842,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(363, <EnemyModel>{
+        new EnemyBase(378, <EnemyModel>{
             "internalName": "Spelunking0",
             "displayName": "Fearful Tunnel",
             "details": {
@@ -27957,7 +28901,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(364, <EnemyModel>{
+        new EnemyBase(379, <EnemyModel>{
             "internalName": "Spelunking1",
             "displayName": "Decaying Crevasse",
             "details": {
@@ -28016,7 +28960,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(365, <EnemyModel>{
+        new EnemyBase(380, <EnemyModel>{
             "internalName": "Spelunking2",
             "displayName": "Buried Church",
             "details": {
@@ -28075,7 +29019,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(366, <EnemyModel>{
+        new EnemyBase(381, <EnemyModel>{
             "internalName": "Spelunking3",
             "displayName": "One Way Opening",
             "details": {
@@ -28134,7 +29078,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(367, <EnemyModel>{
+        new EnemyBase(382, <EnemyModel>{
             "internalName": "Spelunking4",
             "displayName": "Plunder Cranny",
             "details": {
@@ -28193,7 +29137,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(368, <EnemyModel>{
+        new EnemyBase(383, <EnemyModel>{
             "internalName": "Spelunking5",
             "displayName": "Kelp Forest",
             "details": {
@@ -28252,7 +29196,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(369, <EnemyModel>{
+        new EnemyBase(384, <EnemyModel>{
             "internalName": "Spelunking6",
             "displayName": "Burned Tunnel",
             "details": {
@@ -28311,7 +29255,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(370, <EnemyModel>{
+        new EnemyBase(385, <EnemyModel>{
             "internalName": "SpelunkingCard0",
             "displayName": "Fearful Tunnel",
             "details": {
@@ -28370,7 +29314,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(371, <EnemyModel>{
+        new EnemyBase(386, <EnemyModel>{
             "internalName": "SpelunkingCard1",
             "displayName": "Decaying Crevasse",
             "details": {
@@ -28429,7 +29373,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(372, <EnemyModel>{
+        new EnemyBase(387, <EnemyModel>{
             "internalName": "SpelunkingCard2",
             "displayName": "Buried Church",
             "details": {
@@ -28488,7 +29432,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(373, <EnemyModel>{
+        new EnemyBase(388, <EnemyModel>{
             "internalName": "SpelunkingCard3",
             "displayName": "One Way Opening",
             "details": {
@@ -28547,7 +29491,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(374, <EnemyModel>{
+        new EnemyBase(389, <EnemyModel>{
             "internalName": "SpelunkingCard4",
             "displayName": "Plunder Cranny",
             "details": {
@@ -28606,7 +29550,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(375, <EnemyModel>{
+        new EnemyBase(390, <EnemyModel>{
             "internalName": "SpelunkingCard5",
             "displayName": "Kelp Forest",
             "details": {
@@ -28665,7 +29609,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(376, <EnemyModel>{
+        new EnemyBase(391, <EnemyModel>{
             "internalName": "SpelunkingCard6",
             "displayName": "Burned Tunnel",
             "details": {
@@ -28724,7 +29668,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(377, <EnemyModel>{
+        new EnemyBase(392, <EnemyModel>{
             "internalName": "ChestA1",
             "displayName": "Bronze Chest(W1)",
             "details": {
@@ -28825,7 +29769,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(378, <EnemyModel>{
+        new EnemyBase(393, <EnemyModel>{
             "internalName": "ChestB1",
             "displayName": "Silver Chest(W1)",
             "details": {
@@ -28947,7 +29891,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(379, <EnemyModel>{
+        new EnemyBase(394, <EnemyModel>{
             "internalName": "ChestC1",
             "displayName": "Golden Chest(W1)",
             "details": {
@@ -29062,7 +30006,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(380, <EnemyModel>{
+        new EnemyBase(395, <EnemyModel>{
             "internalName": "ChestD1",
             "displayName": "Legendary Chest",
             "details": {
@@ -29107,7 +30051,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(381, <EnemyModel>{
+        new EnemyBase(396, <EnemyModel>{
             "internalName": "ChestA2",
             "displayName": "Bronze Chest(W2)",
             "details": {
@@ -29222,7 +30166,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(382, <EnemyModel>{
+        new EnemyBase(397, <EnemyModel>{
             "internalName": "ChestB2",
             "displayName": "Silver Chest(W2)",
             "details": {
@@ -29351,7 +30295,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(383, <EnemyModel>{
+        new EnemyBase(398, <EnemyModel>{
             "internalName": "ChestC2",
             "displayName": "Golden Chest(W2)",
             "details": {
@@ -29459,7 +30403,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(384, <EnemyModel>{
+        new EnemyBase(399, <EnemyModel>{
             "internalName": "ChestD2",
             "displayName": "Legendary Chest",
             "details": {
@@ -29504,7 +30448,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(385, <EnemyModel>{
+        new EnemyBase(400, <EnemyModel>{
             "internalName": "ChestA3",
             "displayName": "Bronze Chest(W3)",
             "details": {
@@ -29619,7 +30563,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(386, <EnemyModel>{
+        new EnemyBase(401, <EnemyModel>{
             "internalName": "ChestB3",
             "displayName": "Silver Chest(W3)",
             "details": {
@@ -29741,7 +30685,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(387, <EnemyModel>{
+        new EnemyBase(402, <EnemyModel>{
             "internalName": "ChestC3",
             "displayName": "Golden Chest(W3)",
             "details": {
@@ -29849,7 +30793,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(388, <EnemyModel>{
+        new EnemyBase(403, <EnemyModel>{
             "internalName": "ChestD3",
             "displayName": "Legendary Chest",
             "details": {
@@ -29894,7 +30838,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(389, <EnemyModel>{
+        new EnemyBase(404, <EnemyModel>{
             "internalName": "ChestA4",
             "displayName": "Bronze Chest(W4)",
             "details": {
@@ -30002,7 +30946,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(390, <EnemyModel>{
+        new EnemyBase(405, <EnemyModel>{
             "internalName": "ChestB4",
             "displayName": "Silver Chest(W4)",
             "details": {
@@ -30117,7 +31061,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(391, <EnemyModel>{
+        new EnemyBase(406, <EnemyModel>{
             "internalName": "ChestC4",
             "displayName": "Golden Chest(W4)",
             "details": {
@@ -30211,7 +31155,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(392, <EnemyModel>{
+        new EnemyBase(407, <EnemyModel>{
             "internalName": "ChestD4",
             "displayName": "Legendary Chest",
             "details": {
@@ -30256,7 +31200,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(393, <EnemyModel>{
+        new EnemyBase(408, <EnemyModel>{
             "internalName": "ChestA5",
             "displayName": "Bronze Chest(W5)",
             "details": {
@@ -30357,7 +31301,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(394, <EnemyModel>{
+        new EnemyBase(409, <EnemyModel>{
             "internalName": "ChestB5",
             "displayName": "Silver Chest(W5)",
             "details": {
@@ -30465,7 +31409,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(395, <EnemyModel>{
+        new EnemyBase(410, <EnemyModel>{
             "internalName": "ChestC5",
             "displayName": "Golden Chest(W5)",
             "details": {
@@ -30566,7 +31510,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(396, <EnemyModel>{
+        new EnemyBase(411, <EnemyModel>{
             "internalName": "ChestD5",
             "displayName": "Legendary Chest",
             "details": {
@@ -30611,7 +31555,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(397, <EnemyModel>{
+        new EnemyBase(412, <EnemyModel>{
             "internalName": "ChestA6",
             "displayName": "Bronze Chest(W6)",
             "details": {
@@ -30719,7 +31663,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(398, <EnemyModel>{
+        new EnemyBase(413, <EnemyModel>{
             "internalName": "ChestB6",
             "displayName": "Silver Chest(W6)",
             "details": {
@@ -30820,7 +31764,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(399, <EnemyModel>{
+        new EnemyBase(414, <EnemyModel>{
             "internalName": "ChestC6",
             "displayName": "Golden Chest(W6)",
             "details": {
@@ -30921,7 +31865,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(400, <EnemyModel>{
+        new EnemyBase(415, <EnemyModel>{
             "internalName": "ChestD6",
             "displayName": "Legendary Chest",
             "details": {
@@ -30966,7 +31910,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(401, <EnemyModel>{
+        new EnemyBase(416, <EnemyModel>{
             "internalName": "ChestA7",
             "displayName": "Bronze Chest(W7)",
             "details": {
@@ -30999,7 +31943,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(402, <EnemyModel>{
+        new EnemyBase(417, <EnemyModel>{
             "internalName": "ChestB7",
             "displayName": "Silver Chest(W7)",
             "details": {
@@ -31032,7 +31976,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(403, <EnemyModel>{
+        new EnemyBase(418, <EnemyModel>{
             "internalName": "ChestC7",
             "displayName": "Golden Chest(W7)",
             "details": {
@@ -31065,7 +32009,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(404, <EnemyModel>{
+        new EnemyBase(419, <EnemyModel>{
             "internalName": "ChestD7",
             "displayName": "Legendary Chest",
             "details": {
@@ -31098,7 +32042,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(405, <EnemyModel>{
+        new EnemyBase(420, <EnemyModel>{
             "internalName": "ChestA8",
             "displayName": "Bronze Chest(W8)",
             "details": {
@@ -31131,7 +32075,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(406, <EnemyModel>{
+        new EnemyBase(421, <EnemyModel>{
             "internalName": "ChestB8",
             "displayName": "Silver Chest(W8)",
             "details": {
@@ -31164,7 +32108,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(407, <EnemyModel>{
+        new EnemyBase(422, <EnemyModel>{
             "internalName": "ChestC8",
             "displayName": "Golden Chest(W8)",
             "details": {
@@ -31197,7 +32141,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(408, <EnemyModel>{
+        new EnemyBase(423, <EnemyModel>{
             "internalName": "ChestD8",
             "displayName": "Legendary Chest",
             "details": {
@@ -31230,7 +32174,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(409, <EnemyModel>{
+        new EnemyBase(424, <EnemyModel>{
             "internalName": "mushPtutorial",
             "displayName": "Error",
             "details": {
@@ -31275,7 +32219,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(410, <EnemyModel>{
+        new EnemyBase(425, <EnemyModel>{
             "internalName": "demonPtutorial",
             "displayName": "Error",
             "details": {
@@ -31320,7 +32264,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(411, <EnemyModel>{
+        new EnemyBase(426, <EnemyModel>{
             "internalName": "AlienTreetutorial",
             "displayName": "Error",
             "details": {
@@ -31365,7 +32309,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(412, <EnemyModel>{
+        new EnemyBase(427, <EnemyModel>{
             "internalName": "Starlight",
             "displayName": "Error",
             "details": {
@@ -31410,7 +32354,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(413, <EnemyModel>{
+        new EnemyBase(428, <EnemyModel>{
             "internalName": "behemoth",
             "displayName": "Error",
             "details": {
@@ -31455,7 +32399,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(414, <EnemyModel>{
+        new EnemyBase(429, <EnemyModel>{
             "internalName": "Nothing",
             "displayName": undefined,
             "details": {
@@ -31488,7 +32432,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(415, <EnemyModel>{
+        new EnemyBase(430, <EnemyModel>{
             "internalName": "Bravery_Monument",
             "displayName": "Bravery",
             "details": {
@@ -31521,7 +32465,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(416, <EnemyModel>{
+        new EnemyBase(431, <EnemyModel>{
             "internalName": "Justice_Monument",
             "displayName": "Justice",
             "details": {
@@ -31554,7 +32498,7 @@ export const initEnemyRepo = () => {
             "navigation": undefined,
             "boss": undefined
         }),
-        new EnemyBase(417, <EnemyModel>{
+        new EnemyBase(432, <EnemyModel>{
             "internalName": "Wisdom_Monument",
             "displayName": "Wisdom",
             "details": {

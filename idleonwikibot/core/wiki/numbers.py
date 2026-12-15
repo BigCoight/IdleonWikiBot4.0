@@ -358,3 +358,13 @@ def chance_text(value: float | None) -> str:
     else:
         text = ("0." + "0" * (-exponent - 1) + lead + rest).rstrip("0")
     return "{{Chancedisplay|" + text + "}}"
+
+
+def colour_code(red: int, green: int, blue: int) -> str:
+    """A colour as the page writes one: ``#959494`` for 149, 148, 148."""
+    return "#" + "".join(format(one, "02x") for one in (red, green, blue))
+
+
+def and_beyond(value: object, beyond: bool) -> str:
+    """A number (:func:`figure`), written ``26+`` where what it holds holds past it too."""
+    return figure(value) + ("+" if beyond else "")

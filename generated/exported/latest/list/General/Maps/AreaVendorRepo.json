@@ -1,0 +1,110 @@
+[
+  {
+    "map": 0,
+    "area": "Blunder Hills",
+    "world": "Blunder Hills",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  {
+    "map": 27,
+    "area": "Encroaching Forest Villas",
+    "world": "Blunder Hills",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  {
+    "map": 50,
+    "area": "YumYum Grotto",
+    "world": "Yum-Yum Desert",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  {
+    "map": 55,
+    "area": "Faraway Piers",
+    "world": "Yum-Yum Desert",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  {
+    "map": 100,
+    "area": "Frostbite Towndra",
+    "world": "Frostbite Tundra",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  {
+    "map": 150,
+    "area": "Outer World Town",
+    "world": "Hyperion Nebula",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  {
+    "map": 200,
+    "area": "Magma Rivertown",
+    "world": "Smolderin' Plateau",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  {
+    "map": 250,
+    "area": "Spirit Village",
+    "world": "Spirited Valley",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  },
+  {
+    "map": 300,
+    "area": "Shimmerfin Grove",
+    "world": "Shimmerfin Deep",
+    "kind": "vendor",
+    "name": "",
+    "id": "",
+    "skill": "",
+    "drop": null,
+    "exit": null,
+    "sideRoom": false
+  }
+]

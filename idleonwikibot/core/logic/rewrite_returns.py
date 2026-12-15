@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from tree_sitter import Node
 
-from idleonwikibot.core.logic.blocks import _assignment
+from idleonwikibot.core.logic.blocks import split_assignment
 from idleonwikibot.core.logic.rewrite_base import _indent, _unwrap
 from idleonwikibot.core.logic.rewrite_effects import Effects
 
@@ -163,5 +163,5 @@ def _writes_nothing(rendered: str) -> bool:
     and the prefix lifted out of `return (a, b, c)` -- and two spellings of "is
     this a no-op" is one more than the number that can be right.
     """
-    assignment = _assignment(rendered)
+    assignment = split_assignment(rendered)
     return assignment is not None and assignment[0] == assignment[1]

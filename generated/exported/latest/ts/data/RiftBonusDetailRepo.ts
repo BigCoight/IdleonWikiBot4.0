@@ -80,8 +80,14 @@ export const initRiftBonusDetailRepo = () => {
         }),
         new RiftBonusDetailBase(12, <RiftBonusDetailModel>{
             "index": 12,
-            "name": "Rift Guy",
+            "name": "Celestial Skulls",
             "opensAt": 66,
+            "description": undefined
+        }),
+        new RiftBonusDetailBase(13, <RiftBonusDetailModel>{
+            "index": 13,
+            "name": "Rift Guy",
+            "opensAt": 71,
             "description": "Hey,_it's_me,_the_Rift_Guy._I_know_I_know,_I'm_kind_of_a_big_deal..._anyway,_so_like,_there_isn't_anything_else_to_unlock_in_the_Rift_at_the_moment._But_it_won't_be_this_way_forever,_so_don't_forget_about_me._Not_like_you_would,_I_mean_who_could_forget_this_handsome_face."
         })    
 ]

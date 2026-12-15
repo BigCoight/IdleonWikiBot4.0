@@ -21,7 +21,9 @@ export const initSummoningStoneRepo = () => {
             ],
             "boss": 106,
             "bossDamage": 2000,
-            "bossHp": 250000
+            "bossHp": 250000,
+            "essenceFont": 628,
+            "essenceGlyph": "!"
         }),
         new SummoningStoneBase(1, <SummoningStoneModel>{
             "stone": 1,
@@ -44,7 +46,9 @@ export const initSummoningStoneRepo = () => {
             ],
             "boss": 107,
             "bossDamage": 5000,
-            "bossHp": 1000000
+            "bossHp": 1000000,
+            "essenceFont": 628,
+            "essenceGlyph": "@"
         }),
         new SummoningStoneBase(2, <SummoningStoneModel>{
             "stone": 2,
@@ -63,7 +67,9 @@ export const initSummoningStoneRepo = () => {
             ],
             "boss": 108,
             "bossDamage": 1000000,
-            "bossHp": 150000000
+            "bossHp": 150000000,
+            "essenceFont": 628,
+            "essenceGlyph": "#"
         }),
         new SummoningStoneBase(3, <SummoningStoneModel>{
             "stone": 3,
@@ -85,7 +91,9 @@ export const initSummoningStoneRepo = () => {
             ],
             "boss": 109,
             "bossDamage": 75000,
-            "bossHp": 10000000
+            "bossHp": 10000000,
+            "essenceFont": 628,
+            "essenceGlyph": "$"
         }),
         new SummoningStoneBase(4, <SummoningStoneModel>{
             "stone": 4,
@@ -106,7 +114,9 @@ export const initSummoningStoneRepo = () => {
             ],
             "boss": 110,
             "bossDamage": 20000,
-            "bossHp": 4000000
+            "bossHp": 4000000,
+            "essenceFont": 628,
+            "essenceGlyph": "&"
         }),
         new SummoningStoneBase(5, <SummoningStoneModel>{
             "stone": 5,
@@ -127,7 +137,9 @@ export const initSummoningStoneRepo = () => {
             ],
             "boss": 111,
             "bossDamage": 300000,
-            "bossHp": 40000000
+            "bossHp": 40000000,
+            "essenceFont": 628,
+            "essenceGlyph": ")"
         }),
         new SummoningStoneBase(6, <SummoningStoneModel>{
             "stone": 6,
@@ -149,7 +161,9 @@ export const initSummoningStoneRepo = () => {
             ],
             "boss": 112,
             "bossDamage": 5000000,
-            "bossHp": 500000000
+            "bossHp": 500000000,
+            "essenceFont": 628,
+            "essenceGlyph": "{"
         }),
         new SummoningStoneBase(7, <SummoningStoneModel>{
             "stone": 7,
@@ -173,14 +187,18 @@ export const initSummoningStoneRepo = () => {
             ],
             "boss": 113,
             "bossDamage": 100000000,
-            "bossHp": 2000000000
+            "bossHp": 2000000000,
+            "essenceFont": 628,
+            "essenceGlyph": "构"
         }),
         new SummoningStoneBase(8, <SummoningStoneModel>{
             "stone": 8,
             "opponents": [],
             "boss": 114,
             "bossDamage": 100000000,
-            "bossHp": 12000000000
+            "bossHp": 12000000000,
+            "essenceFont": 628,
+            "essenceGlyph": undefined
         })    
 ]
 }

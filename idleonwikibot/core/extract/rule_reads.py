@@ -275,6 +275,7 @@ def _identifier(node: Node, params: tuple[str, ...], own: set[str], reads: Reads
         reads.arguments.add(name)
     elif name not in own and name not in LANGUAGE:
         reads.unknown.add(name)
+        reads.terms.add(name)
 
 
 @dataclass(frozen=True, slots=True)

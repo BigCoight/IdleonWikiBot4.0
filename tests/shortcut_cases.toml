@@ -399,7 +399,7 @@
 
 ["subjects"."subjects/world_5/gaming/gaming.py"]
 "formula" = 25
-"lambda" = 2
+"lambda" = 1
 "lookup" = 25
 "method" = 23
 "pending" = 1
@@ -416,9 +416,8 @@
 "method" = 2
 
 ["subjects"."subjects/world_5/gaming/upgrades.py"]
-"formula" = 7
-"lambda" = 1
-"method" = 4
+"formula" = 5
+"method" = 3
 "rounding" = 1
 
 ["subjects"."subjects/world_5/sailing/sailing.py"]
@@ -531,12 +530,12 @@
 "method" = 2
 
 ["subjects"."subjects/world_7/jelly_operator.py"]
-"formula" = 7
-"lambda" = 7
-"lookup" = 21
-"method" = 21
+"formula" = 3
+"lambda" = 2
+"lookup" = 17
+"method" = 17
 "pending" = 1
-"rounding" = 20
+"rounding" = 16
 "untyped read" = 4
 
 ["subjects"."subjects/world_7/legend_talents/legend_talents.py"]
@@ -551,7 +550,7 @@
 ["subjects"."subjects/world_7/luminous_menagerie/menagerie.py"]
 "formula" = 2
 "lookup" = 8
-"method" = 9
+"method" = 8
 "rounding" = 6
 
 ["subjects"."subjects/world_7/multi_meritocracy.py"]
@@ -1354,7 +1353,7 @@
 "unit scaling" = 1
 
 ["hand rebuilds"."subjects/world_7/jelly_operator.py"]
-"unit scaling" = 7
+"unit scaling" = 2
 
 ["hand rebuilds"."subjects/world_7/research.py"]
 "unit scaling" = 1

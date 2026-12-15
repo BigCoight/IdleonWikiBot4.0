@@ -7,7 +7,7 @@ from typing import Any, Protocol, Self, runtime_checkable
 from idleonwikibot.models._core.bag_type import BagType
 from idleonwikibot.models._core.class_type import ClassType
 from idleonwikibot.models._core.definition import ItemDefinition
-from idleonwikibot.models._core.types import Count
+from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.items.base_item import BaseItem
 from idleonwikibot.models.items.worn_stat import WornStat
 
@@ -44,6 +44,8 @@ class StatItem(BaseItem):
     #: The two free-text bonus slots, rendered. Empty where the item has none.
     misc_1: str
     misc_2: str
+    #: The first slot's number (``UQ1val``), which a drop's roll and an upgrade stone's misc bonus add to.
+    misc_1_value: Numeric = 0
 
     upgrade_slots_left: Count
 
@@ -88,6 +90,7 @@ class StatItem(BaseItem):
             "luck": equip.luck,
             "defence": equip.defence,
             "misc_1": equip.misc_1,
+            "misc_1_value": equip.uq1_value,
             "misc_2": equip.misc_2,
             "upgrade_slots_left": equip.upgrade_slots_left,
         }

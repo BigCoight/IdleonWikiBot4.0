@@ -27,7 +27,10 @@ from idleonwikibot.core.bonuses.text_effect import (
     armory_reads,
     judgements,
 )
+from idleonwikibot.core.wiki.cost_formula import at
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.row import Shown
+from idleonwikibot.core.wiki.rule_pricing import CHECKED_INPUTS
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models._core.last_only import LastOnlyStats
@@ -36,6 +39,7 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.plumbing.bonus_index.mismatch_row import MismatchRow
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
 from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.views.plumbing.bonus_index.bonus_notes import LastOnly
 
 
 def mismatch_note(found: Mismatch | MismatchRow) -> str:
@@ -81,6 +85,9 @@ def _others(names: tuple[str, ...]) -> str:
     """The bonuses a row is summed with: those named, then a count of the rest."""
     named = [one for one in names if one]
     rest = len(names) - len(named)
+    if len(named) > 2:  # a note names two; the rest are counted
+        rest += len(named) - 2
+        named = named[:2]
     if rest:
         named.append(f"{rest} other bonus{'es' if rest > 1 else ''}")
     return listed(named)
@@ -169,6 +176,22 @@ def vault_note(found: Sequence[MismatchRow]) -> str | None:
     return " ".join(mismatch_note(one) for one in found) or None
 
 
+def summed_note(found: Mismatch | None) -> str | None:
+    """A listed bonus's note where its text shows its own multiplier and the code adds it to one percentage
+    sum (`BonusNote.summed`); None where it has none."""
+    return mismatch_note(found) if found is not None else None
+
+
+def total_note(multiplies: str | None, last_only: LastOnly | None) -> str | None:
+    """A listed bonus's note on the worn total it is summed into (`BonusNote`): that the game counts only
+    the last row of a total it sets anew, else what the factor read through it multiplies alone; None where
+    neither holds."""
+    if last_only is not None:
+        return (f"The game's code counts only the last one deposited: it sets {listed(spaced(one) for one in last_only.stats)} "
+                f"to the {last_only.starts_from}'s total plus that one's own, rather than adding them up.")
+    return f"Multiplies only what {multiplies} add to a stat, not the whole stat." if multiplies else None
+
+
 def armory_notes(upgrades: Sequence[object]) -> list[str | None]:
     """Each Armory upgrade's generated note, in the table's order, where the code reads it only through another list
     (:func:`core.bonuses.text_effect.armory_reads`); None on a build without the reads, or where a
@@ -180,3 +203,21 @@ def armory_notes(upgrades: Sequence[object]) -> list[str | None]:
         if not any(one.covers(found) for one in agreed):
             notes[int(found.key)] = mismatch_note(found)
     return notes
+
+
+def shown_more_note(shown: str, applied: str, inputs: Sequence[str]) -> str | None:
+    """The note where a screen's figure (``shown``) is the factor the code applies (``applied``) plus
+    one constant, both formulas over the page's ``inputs``; None where they agree or differ otherwise."""
+    gaps = {at(shown, 0, {name: start + place for place, name in enumerate(inputs)})
+            - at(applied, 0, {name: start + place for place, name in enumerate(inputs)}) for start in CHECKED_INPUTS}
+    if len(gaps) != 1 or (gap := gaps.pop()) == 0:
+        return None
+    return f"The game's screen shows {figure(gap)} more than the factor its code applies, which is the one used."
+
+
+def palette_note(read: bool | None) -> str | None:
+    """A palette colour's generated note where no read of the code names it; None where one does, or
+    the build has no record of the reads (``read`` None)."""
+    if read is False:
+        return mismatch_note(Mismatch(kind=UNREAD, repository="GamingPalette", key="", name="", text="", stats=()))
+    return None

@@ -1,0 +1,55 @@
+# CHECKED BY: `core.wiki.upgrade_caps.cap_lines` on every build: an upgrade named here refuses its page unless each capped place the build reads its amount in has exactly one entry, by its cap, and each entry a place.
+#
+# What each capped place an upgrade's amount is read in does, in the wiki's words.
+# The game reads some upgrades' amounts in several places, each capped on its own
+# (`views/upgrade_cap_parts.py`); the code names none of them. A table writes one
+# line per place: these words, the place's per-level formula and where it stops.
+# `cap` is the cap as the code writes it (a chance as a share: .06 is 6%);
+# `percent` writes the place's value as a percentage.
+#
+# WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
+
+[[part]]
+upgrade = "Bettah Numbahs"
+cap = 12
+words = "Starting tile number"
+
+[[part]]
+upgrade = "Bettah Numbahs"
+cap = 0.06
+words = "Chance for a tile number to go up"
+percent = true
+
+[[part]]
+upgrade = "Bettah Numbahs"
+cap = 0.5
+words = "More chance for a tile number to go up"
+percent = true
+
+[[part]]
+upgrade = "Moar Moar Multi's"
+cap = 3
+words = "Starting Multiplier Tile tier"
+
+[[part]]
+upgrade = "Moar Moar Multi's"
+cap = 0.07
+words = "Chance for a Multiplier Tile to go up a tier"
+percent = true
+
+[[part]]
+upgrade = "Always Adding"
+cap = 3
+words = "Starting Additive Tile tier"
+
+[[part]]
+upgrade = "Always Adding"
+cap = 0.06
+words = "Chance for an Additive Tile to go up a tier"
+percent = true
+
+[[part]]
+upgrade = "Crown Craze"
+cap = 0.1
+words = "Chance of a Blue Crown background"
+percent = true

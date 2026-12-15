@@ -1,591 +1,24 @@
 {
  "_generated": {
-  "from": "1.25"
+  "from": "1.26"
  },
  "builds": [
   {
-   "build": "EA 2021-04-08",
-   "old": "EA 2021-04-02",
-   "tables": 16,
-   "new": 28,
-   "changed": 443,
-   "removed": 0,
-   "date": "2021-04-08"
-  },
-  {
-   "build": "EA 2021-05-31",
-   "old": "EA 2021-04-08",
-   "tables": 35,
-   "new": 523,
-   "changed": 586,
-   "removed": 9,
-   "date": "2021-05-30"
-  },
-  {
-   "build": "EA 2021-05-31a",
-   "old": "EA 2021-05-31",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
-   "removed": 0,
-   "date": "2021-05-30"
-  },
-  {
-   "build": "EA 2021-06-01",
-   "old": "EA 2021-05-31a",
-   "tables": 16,
-   "new": 35,
-   "changed": 276,
-   "removed": 1,
-   "date": "2021-06-01"
-  },
-  {
-   "build": "EA 2021-06-10",
-   "old": "EA 2021-06-01",
-   "tables": 19,
-   "new": 57,
-   "changed": 326,
-   "removed": 0,
-   "date": "2021-06-09"
-  },
-  {
-   "build": "EA 2021-06-10a",
-   "old": "EA 2021-06-10",
-   "tables": 2,
-   "new": 1,
-   "changed": 152,
-   "removed": 1,
-   "date": "2021-06-10"
-  },
-  {
-   "build": "EA 2021-06-27",
-   "old": "EA 2021-06-10a",
-   "tables": 18,
-   "new": 216,
-   "changed": 166,
-   "removed": 226,
-   "date": "2021-06-27"
-  },
-  {
-   "build": "EA 2021-07-01",
-   "old": "EA 2021-06-27",
-   "tables": 5,
-   "new": 7,
-   "changed": 20,
-   "removed": 0,
-   "date": "2021-07-01"
-  },
-  {
-   "build": "EA 2021-07-05",
-   "old": "EA 2021-07-01",
-   "tables": 14,
-   "new": 2,
-   "changed": 62,
-   "removed": 1,
-   "date": "2021-07-04"
-  },
-  {
-   "build": "EA 2021-07-11",
-   "old": "EA 2021-07-05",
-   "tables": 15,
-   "new": 8,
-   "changed": 119,
-   "removed": 2,
-   "date": "2021-07-10"
-  },
-  {
-   "build": "EA 2021-07-18",
-   "old": "EA 2021-07-11",
-   "tables": 11,
-   "new": 9,
-   "changed": 9,
-   "removed": 1,
-   "date": "2021-07-18"
-  },
-  {
-   "build": "EA 2021-07-31",
-   "old": "EA 2021-07-18",
-   "tables": 8,
-   "new": 13,
-   "changed": 44,
-   "removed": 1,
-   "date": "2021-07-31"
-  },
-  {
-   "build": "EA 2021-08-07",
-   "old": "EA 2021-07-31",
-   "tables": 5,
-   "new": 0,
-   "changed": 12,
-   "removed": 0,
-   "date": "2021-08-07"
-  },
-  {
-   "build": "EA 2021-10-14",
-   "old": "EA 2021-08-07",
-   "tables": 37,
-   "new": 918,
-   "changed": 178,
-   "removed": 5,
-   "date": "2021-10-13"
-  },
-  {
-   "build": "EA 2021-10-17",
-   "old": "EA 2021-10-14",
-   "tables": 5,
-   "new": 1,
-   "changed": 6,
-   "removed": 0,
-   "date": "2021-10-16"
-  },
-  {
-   "build": "EA 2021-10-21",
-   "old": "EA 2021-10-17",
-   "tables": 3,
-   "new": 0,
-   "changed": 117,
-   "removed": 0,
-   "date": "2021-10-20"
-  },
-  {
-   "build": "EA 2021-11-01",
-   "old": "EA 2021-10-21",
-   "tables": 2,
-   "new": 6,
-   "changed": 1,
-   "removed": 0,
-   "date": "2021-11-01"
-  },
-  {
-   "build": "EA 2021-11-01a",
-   "old": "EA 2021-11-01",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
-   "removed": 0,
-   "date": "2021-11-01"
-  },
-  {
-   "build": "EA 2021-11-29",
-   "old": "EA 2021-11-01a",
-   "tables": 23,
-   "new": 162,
-   "changed": 179,
-   "removed": 134,
-   "date": "2021-11-28"
-  },
-  {
-   "build": "EA 2021-12-12",
-   "old": "EA 2021-11-29",
-   "tables": 7,
-   "new": 7,
-   "changed": 24,
-   "removed": 44,
-   "date": "2021-12-12"
-  },
-  {
-   "build": "EA 2021-12-31",
-   "old": "EA 2021-12-12",
-   "tables": 5,
-   "new": 13,
-   "changed": 1,
-   "removed": 0,
-   "date": "2021-12-30"
-  },
-  {
-   "build": "EA 2022-03-13",
-   "old": "EA 2021-12-31",
-   "tables": 39,
-   "new": 692,
-   "changed": 209,
-   "removed": 9,
-   "date": "2022-03-13"
-  },
-  {
-   "build": "EA 2022-03-14",
-   "old": "EA 2022-03-13",
-   "tables": 2,
-   "new": 0,
-   "changed": 2,
-   "removed": 0,
-   "date": "2022-03-14"
-  },
-  {
-   "build": "EA 2022-03-14a",
-   "old": "EA 2022-03-14",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
-   "removed": 0,
-   "date": "2022-03-14"
-  },
-  {
-   "build": "EA 2022-03-17",
-   "old": "EA 2022-03-14a",
-   "tables": 3,
-   "new": 0,
-   "changed": 16,
-   "removed": 0,
-   "date": "2022-03-17"
-  },
-  {
-   "build": "EA 2022-03-21",
-   "old": "EA 2022-03-17",
-   "tables": 10,
-   "new": 6,
-   "changed": 29,
-   "removed": 0,
-   "date": "2022-03-20"
-  },
-  {
-   "build": "EA 2022-03-22",
-   "old": "EA 2022-03-21",
-   "tables": 2,
-   "new": 0,
-   "changed": 2,
-   "removed": 0,
-   "date": "2022-03-21"
-  },
-  {
-   "build": "EA 2022-03-30",
-   "old": "EA 2022-03-22",
-   "tables": 12,
-   "new": 25,
-   "changed": 314,
-   "removed": 0,
-   "date": "2022-03-30"
-  },
-  {
-   "build": "EA 2022-04-06",
-   "old": "EA 2022-03-30",
-   "tables": 7,
-   "new": 9,
-   "changed": 78,
-   "removed": 0,
-   "date": "2022-04-05"
-  },
-  {
-   "build": "EA 2022-04-06a",
-   "old": "EA 2022-04-06",
-   "tables": 2,
-   "new": 0,
-   "changed": 5,
-   "removed": 0,
-   "date": "2022-04-06"
-  },
-  {
-   "build": "EA 2022-04-13",
-   "old": "EA 2022-04-06a",
-   "tables": 7,
-   "new": 2,
-   "changed": 7,
-   "removed": 0,
-   "date": "2022-04-12"
-  },
-  {
-   "build": "EA 2022-04-13a",
-   "old": "EA 2022-04-13",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
-   "removed": 0,
-   "date": "2022-04-12"
-  },
-  {
-   "build": "EA 2022-04-21",
-   "old": "EA 2022-04-13a",
-   "tables": 10,
-   "new": 52,
-   "changed": 51,
-   "removed": 3,
-   "date": "2022-04-20"
-  },
-  {
-   "build": "EA 2022-05-07",
-   "old": "EA 2022-04-21",
-   "tables": 13,
-   "new": 9,
-   "changed": 306,
-   "removed": 0,
-   "date": "2022-05-07"
-  },
-  {
-   "build": "EA 2022-05-22",
-   "old": "EA1.561a",
-   "tables": 6,
-   "new": 100,
-   "changed": 37,
-   "removed": 45,
-   "date": "2022-05-22"
-  },
-  {
-   "build": "EA 2022-05-23",
-   "old": "EA 2022-05-22",
-   "tables": 1,
-   "new": 0,
-   "changed": 1,
-   "removed": 0,
-   "date": "2022-05-23"
-  },
-  {
-   "build": "EA 2022-07-04",
-   "old": "EA1.57",
-   "tables": 15,
-   "new": 62,
-   "changed": 258,
-   "removed": 0,
-   "date": "2022-07-04"
-  },
-  {
-   "build": "EA 2022-07-12",
-   "old": "EA 2022-07-04",
-   "tables": 14,
-   "new": 20,
-   "changed": 43,
-   "removed": 1,
-   "date": "2022-07-11"
-  },
-  {
-   "build": "EA 2022-08-12",
-   "old": "EA 2022-07-12",
-   "tables": 5,
-   "new": 11,
-   "changed": 5,
-   "removed": 0,
-   "date": "2022-08-12"
-  },
-  {
-   "build": "EA 2022-09-15",
-   "old": "EA 2022-08-12",
-   "tables": 6,
-   "new": 19,
-   "changed": 8,
-   "removed": 0,
-   "date": "2022-09-15"
-  },
-  {
-   "build": "EA 2022-09-21",
-   "old": "EA 2022-09-15",
-   "tables": 1,
-   "new": 0,
-   "changed": 4,
-   "removed": 0,
-   "date": "2022-09-21"
-  },
-  {
-   "build": "EA 2022-12-19",
-   "old": "EA 2022-09-21",
-   "tables": 40,
-   "new": 373,
-   "changed": 198,
-   "removed": 7,
-   "date": "2022-12-19"
-  },
-  {
-   "build": "EA 2022-12-21",
-   "old": "EA 2022-12-19",
-   "tables": 9,
-   "new": 0,
-   "changed": 26,
-   "removed": 0,
-   "date": "2022-12-20"
-  },
-  {
-   "build": "EA 2022-12-21a",
-   "old": "EA 2022-12-21",
-   "tables": 1,
-   "new": 0,
-   "changed": 4,
-   "removed": 0,
-   "date": "2022-12-21"
-  },
-  {
-   "build": "EA 2022-12-26",
-   "old": "EA 2022-12-21a",
-   "tables": 13,
-   "new": 0,
-   "changed": 34,
-   "removed": 0,
-   "date": "2022-12-26"
-  },
-  {
-   "build": "EA 2022-12-27",
-   "old": "EA 2022-12-26",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
-   "removed": 0,
-   "date": "2022-12-27"
-  },
-  {
-   "build": "EA 2023-01-10",
-   "old": "EA 2022-12-27",
-   "tables": 11,
-   "new": 17,
-   "changed": 69,
-   "removed": 0,
-   "date": "2023-01-10"
-  },
-  {
-   "build": "EA 2023-01-19",
-   "old": "EA 2023-01-10",
-   "tables": 6,
-   "new": 13,
-   "changed": 44,
-   "removed": 0,
-   "date": "2023-01-19"
-  },
-  {
-   "build": "EA 2023-01-30",
-   "old": "EA 2023-01-19",
-   "tables": 8,
-   "new": 31,
-   "changed": 46,
-   "removed": 3,
-   "date": "2023-01-30"
-  },
-  {
-   "build": "EA 2023-02-11",
-   "old": "EA 2023-01-30",
-   "tables": 17,
-   "new": 400,
-   "changed": 64,
-   "removed": 49,
-   "date": "2023-02-10"
-  },
-  {
-   "build": "EA 2023-02-11a",
-   "old": "EA 2023-02-11",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
-   "removed": 0,
-   "date": "2023-02-11"
-  },
-  {
-   "build": "EA 2023-02-14",
-   "old": "EA 2023-02-11a",
-   "tables": 6,
-   "new": 8,
-   "changed": 9,
-   "removed": 0,
-   "date": "2023-02-14"
-  },
-  {
-   "build": "EA 2023-02-23",
-   "old": "EA 2023-02-14",
-   "tables": 10,
-   "new": 8,
-   "changed": 21,
-   "removed": 1,
-   "date": "2023-02-23"
-  },
-  {
-   "build": "EA 2023-02-25",
-   "old": "EA 2023-02-23",
-   "tables": 1,
-   "new": 1,
-   "changed": 2,
-   "removed": 0,
-   "date": "2023-02-24"
-  },
-  {
-   "build": "EA 2023-03-03",
-   "old": "EA 2023-02-25",
-   "tables": 9,
-   "new": 6,
-   "changed": 35,
-   "removed": 6,
-   "date": "2023-03-03"
-  },
-  {
-   "build": "EA 2023-03-24",
-   "old": "EA 2023-03-03",
-   "tables": 9,
-   "new": 1,
-   "changed": 53,
-   "removed": 0,
-   "date": "2023-03-24"
-  },
-  {
-   "build": "EA 2023-03-25",
-   "old": "EA 2023-03-24",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
-   "removed": 0,
-   "date": "2023-03-25"
-  },
-  {
-   "build": "EA 2023-03-26",
-   "old": "EA 2023-03-25",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
-   "removed": 0,
-   "date": "2023-03-25"
-  },
-  {
-   "build": "EA 2023-03-27",
-   "old": "EA 2023-03-26",
-   "tables": 1,
-   "new": 0,
-   "changed": 1,
-   "removed": 0,
-   "date": "2023-03-27"
-  },
-  {
-   "build": "EA 2023-04-01",
-   "old": "EA 2023-03-27",
-   "tables": 10,
-   "new": 135,
-   "changed": 12,
-   "removed": 1,
-   "date": "2023-03-31"
-  },
-  {
-   "build": "EA 2023-04-01a",
-   "old": "EA 2023-04-01",
-   "tables": 2,
-   "new": 7,
-   "changed": 3,
-   "removed": 0,
-   "date": "2023-04-01"
-  },
-  {
-   "build": "EA 2023-04-19",
-   "old": "EA 2023-04-01a",
-   "tables": 14,
-   "new": 109,
-   "changed": 93,
-   "removed": 0,
-   "date": "2023-04-19"
-  },
-  {
-   "build": "EA 2023-04-20",
-   "old": "EA 2023-04-19",
-   "tables": 2,
-   "new": 0,
-   "changed": 6,
-   "removed": 0,
-   "date": "2023-04-19"
-  },
-  {
    "build": "1.00",
-   "old": "EA2.41",
-   "tables": 80,
-   "new": 1125,
-   "changed": 561,
-   "removed": 13,
+   "old": "0.2.41",
+   "tables": 82,
+   "new": 1287,
+   "changed": 469,
+   "removed": 69,
    "date": "2025-11-06"
   },
   {
    "build": "1.00a",
    "old": "1.00",
    "tables": 1,
-   "new": 0,
-   "changed": 1,
-   "removed": 0,
+   "new": 1,
+   "changed": 0,
+   "removed": 1,
    "date": "2025-11-06"
   },
   {
@@ -618,27 +51,27 @@
   {
    "build": "1.00e",
    "old": "1.00d",
-   "tables": 12,
-   "new": 20,
-   "changed": 40,
+   "tables": 13,
+   "new": 21,
+   "changed": 41,
    "removed": 2,
    "date": "2025-11-09"
   },
   {
    "build": "1.00f",
    "old": "1.00e",
-   "tables": 1,
+   "tables": 2,
    "new": 0,
-   "changed": 1,
+   "changed": 2,
    "removed": 0,
    "date": "2025-11-09"
   },
   {
    "build": "1.01",
    "old": "1.00f",
-   "tables": 14,
-   "new": 35,
-   "changed": 37,
+   "tables": 15,
+   "new": 37,
+   "changed": 38,
    "removed": 4,
    "date": "2025-11-15"
   },
@@ -654,19 +87,19 @@
   {
    "build": "1.02",
    "old": "1.01a",
-   "tables": 10,
-   "new": 59,
-   "changed": 14,
-   "removed": 0,
+   "tables": 11,
+   "new": 67,
+   "changed": 8,
+   "removed": 8,
    "date": "2025-11-23"
   },
   {
    "build": "1.03",
    "old": "1.02",
    "tables": 8,
-   "new": 5,
-   "changed": 47,
-   "removed": 4,
+   "new": 21,
+   "changed": 67,
+   "removed": 20,
    "date": "2025-11-29"
   },
   {
@@ -699,9 +132,9 @@
   {
    "build": "1.04",
    "old": "1.03c",
-   "tables": 11,
-   "new": 26,
-   "changed": 36,
+   "tables": 15,
+   "new": 89,
+   "changed": 40,
    "removed": 7,
    "date": "2025-12-08"
   },
@@ -717,17 +150,17 @@
   {
    "build": "1.04b",
    "old": "1.04a",
-   "tables": 3,
-   "new": 1,
-   "changed": 3,
+   "tables": 5,
+   "new": 2,
+   "changed": 6,
    "removed": 0,
    "date": "2025-12-23"
   },
   {
    "build": "1.04c",
    "old": "1.04b",
-   "tables": 1,
-   "new": 1,
+   "tables": 2,
+   "new": 2,
    "changed": 0,
    "removed": 0,
    "date": "2025-12-25"
@@ -735,28 +168,28 @@
   {
    "build": "1.05",
    "old": "1.04c",
-   "tables": 78,
-   "new": 966,
-   "changed": 293,
-   "removed": 19,
+   "tables": 81,
+   "new": 1114,
+   "changed": 254,
+   "removed": 27,
    "date": "2026-02-20"
   },
   {
    "build": "1.05a",
    "old": "1.05",
-   "tables": 1,
+   "tables": 2,
    "new": 0,
-   "changed": 1,
+   "changed": 3,
    "removed": 0,
    "date": "2026-02-22"
   },
   {
    "build": "1.06",
    "old": "1.05a",
-   "tables": 13,
-   "new": 25,
-   "changed": 25,
-   "removed": 12,
+   "tables": 15,
+   "new": 40,
+   "changed": 21,
+   "removed": 20,
    "date": "2026-02-26"
   },
   {
@@ -771,28 +204,28 @@
   {
    "build": "1.07",
    "old": "1.06a",
-   "tables": 22,
-   "new": 6,
-   "changed": 105,
+   "tables": 23,
+   "new": 7,
+   "changed": 109,
    "removed": 1,
    "date": "2026-03-06"
   },
   {
    "build": "1.08",
    "old": "1.07",
-   "tables": 8,
-   "new": 16,
-   "changed": 32,
+   "tables": 9,
+   "new": 17,
+   "changed": 62,
    "removed": 1,
    "date": "2026-03-13"
   },
   {
    "build": "1.09",
    "old": "1.08",
-   "tables": 13,
-   "new": 195,
-   "changed": 28,
-   "removed": 6,
+   "tables": 16,
+   "new": 56,
+   "changed": 45,
+   "removed": 14,
    "date": "2026-03-17"
   },
   {
@@ -800,25 +233,25 @@
    "old": "1.09",
    "tables": 4,
    "new": 0,
-   "changed": 10,
+   "changed": 11,
    "removed": 3,
    "date": "2026-03-18"
   },
   {
    "build": "1.10",
    "old": "1.09a",
-   "tables": 19,
-   "new": 116,
-   "changed": 44,
-   "removed": 5,
+   "tables": 20,
+   "new": 122,
+   "changed": 57,
+   "removed": 11,
    "date": "2026-03-29"
   },
   {
    "build": "1.11",
    "old": "1.10",
-   "tables": 11,
+   "tables": 12,
    "new": 462,
-   "changed": 17,
+   "changed": 21,
    "removed": 1,
    "date": "2026-04-05"
   },
@@ -834,9 +267,9 @@
   {
    "build": "1.12",
    "old": "1.11a",
-   "tables": 12,
+   "tables": 13,
    "new": 76,
-   "changed": 22,
+   "changed": 37,
    "removed": 1,
    "date": "2026-04-10"
   },
@@ -852,19 +285,19 @@
   {
    "build": "1.13",
    "old": "1.12a",
-   "tables": 12,
-   "new": 25,
-   "changed": 34,
+   "tables": 14,
+   "new": 37,
+   "changed": 41,
    "removed": 0,
    "date": "2026-04-17"
   },
   {
    "build": "1.14",
    "old": "1.13",
-   "tables": 13,
-   "new": 61,
+   "tables": 15,
+   "new": 68,
    "changed": 15,
-   "removed": 0,
+   "removed": 6,
    "date": "2026-04-24"
   },
   {
@@ -897,9 +330,9 @@
   {
    "build": "1.17",
    "old": "1.16",
-   "tables": 14,
+   "tables": 15,
    "new": 90,
-   "changed": 47,
+   "changed": 52,
    "removed": 11,
    "date": "2026-06-06"
   },
@@ -924,10 +357,10 @@
   {
    "build": "1.18",
    "old": "1.17b",
-   "tables": 11,
-   "new": 55,
-   "changed": 15,
-   "removed": 0,
+   "tables": 15,
+   "new": 159,
+   "changed": 11,
+   "removed": 7,
    "date": "2026-06-15"
   },
   {
@@ -960,10 +393,10 @@
   {
    "build": "1.19",
    "old": "1.18c",
-   "tables": 11,
-   "new": 11,
-   "changed": 51,
-   "removed": 0,
+   "tables": 14,
+   "new": 24,
+   "changed": 56,
+   "removed": 8,
    "date": "2026-06-21"
   },
   {
@@ -987,10 +420,10 @@
   {
    "build": "1.20",
    "old": "1.19b",
-   "tables": 32,
-   "new": 373,
-   "changed": 143,
-   "removed": 2,
+   "tables": 34,
+   "new": 395,
+   "changed": 227,
+   "removed": 9,
    "date": "2026-08-25"
   },
   {
@@ -1014,9 +447,9 @@
   {
    "build": "1.20c",
    "old": "1.20b",
-   "tables": 11,
-   "new": 7,
-   "changed": 74,
+   "tables": 14,
+   "new": 10,
+   "changed": 86,
    "removed": 0
   },
   {
@@ -1030,9 +463,9 @@
   {
    "build": "1.21",
    "old": "1.20d",
-   "tables": 14,
+   "tables": 15,
    "new": 26,
-   "changed": 7,
+   "changed": 15,
    "removed": 2,
    "date": "2026-09-05"
   },
@@ -1040,18 +473,18 @@
    "build": "1.22",
    "old": "1.21",
    "tables": 21,
-   "new": 612,
-   "changed": 50,
-   "removed": 0,
+   "new": 219,
+   "changed": 79,
+   "removed": 7,
    "date": "2026-09-18"
   },
   {
    "build": "1.23",
    "old": "1.22",
-   "tables": 46,
-   "new": 223,
-   "changed": 244,
-   "removed": 4,
+   "tables": 47,
+   "new": 235,
+   "changed": 241,
+   "removed": 12,
    "date": "2026-10-16"
   },
   {
@@ -1066,28 +499,36 @@
   {
    "build": "1.23b",
    "old": "1.23a",
-   "tables": 0,
-   "new": 0,
-   "changed": 0,
+   "tables": 2,
+   "new": 51,
+   "changed": 32,
    "removed": 0,
    "date": "2026-10-16"
   },
   {
    "build": "1.24",
    "old": "1.23b",
-   "tables": 15,
-   "new": 18,
+   "tables": 18,
+   "new": 89,
    "changed": 39,
-   "removed": 0,
+   "removed": 8,
    "date": "2026-10-21"
   },
   {
    "build": "1.25",
    "old": "1.24",
-   "tables": 6,
-   "new": 3,
-   "changed": 3,
+   "tables": 9,
+   "new": 27,
+   "changed": 36,
    "removed": 1
+  },
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": 20,
+   "new": 162,
+   "changed": 179,
+   "removed": 2
   }
  ]
 }

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.core.diff.changelog.common import PAGE_LIMIT
 from idleonwikibot.core.diff.changelog.pages import EditLine, Page, RuleLine
-from idleonwikibot.core.diff.logic import NOT_ISOLATED, LogicDiff, RuleChange
+from idleonwikibot.core.diff.logic import LogicDiff, RuleChange
+from idleonwikibot.core.diff.term_runs import NOT_ISOLATED
 from idleonwikibot.core.diff.whole import flatten
 
 # ----------------------------------------------------------------------

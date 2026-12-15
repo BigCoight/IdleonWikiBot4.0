@@ -71,6 +71,8 @@ class Action(StrEnum):
     EMBARGOED = "skip: embargoed"
     UNMATCHED = "skip: no single asset"
     NOT_SENT = "skip: not sent"
+    TWICE = "skip: another asset takes the name"
+    WRONG_FORMAT = "skip: the file is not what its name says"
 
 
 class EmbargoUnaccounted(Exception):
@@ -260,12 +262,20 @@ def plan(
             Any other existing file is left alone.
     """
     judged: list[FilePlan] = []
+    owners = _name_owners(candidates)
     for candidate in candidates:
         if candidate.held:
             judged.append(FilePlan(candidate, Action.NOT_SENT, candidate.held))
             continue
         if candidate.path is None:
             judged.append(FilePlan(candidate, Action.UNMATCHED, candidate.problem))
+            continue
+        owner = owners.get(candidate.name)
+        if owner is not None and owner is not candidate:
+            judged.append(FilePlan(candidate, Action.TWICE, f"File:{candidate.name} is sent from {owner.source}"))
+            continue
+        if (told := _format_mismatch(candidate)):
+            judged.append(FilePlan(candidate, Action.WRONG_FORMAT, told))
             continue
         embargo = next((one for one in known if one.covers(candidate.names)), None)
         if embargo is not None:
@@ -283,6 +293,30 @@ def plan(
         action = Action.NEW_VERSION if candidate.name in new_versions else Action.EXISTS
         judged.append(FilePlan(candidate, action, there))
     return judged
+
+
+_SIGNATURES = {b"\x89PNG": "png", b"GIF8": "gif", b"\xff\xd8": "jpg"}
+
+
+def _name_owners(candidates: list[Candidate]) -> dict[str, Candidate]:
+    """The one candidate each wiki name goes to where several share it: the asset with the
+    shortest path, the item's own picture before a variant (``...Replica...``) of it."""
+    owners: dict[str, Candidate] = {}
+    for one in candidates:
+        if one.held or one.path is None:
+            continue
+        held = owners.get(one.name)
+        if held is None or (len(one.source), one.source) < (len(held.source), held.source):
+            owners[one.name] = one
+    return owners
+
+
+def _format_mismatch(candidate: Candidate) -> str:
+    """Why a file's bytes are another picture format than its name's extension says, or ``""``."""
+    extension = {"jpeg": "jpg"}.get(ext := candidate.name.rsplit(".", 1)[-1].lower(), ext)
+    data = candidate.data
+    real = next((kind for sign, kind in _SIGNATURES.items() if data.startswith(sign)), extension)
+    return "" if real == extension else f"the name says .{extension}, the bytes are a {real.upper()}"
 
 
 def render(judged: list[FilePlan]) -> str:

@@ -1,0 +1,15 @@
+This module lays out the tables of [[Module:JellySlots/data.json]], which IdleonWikiBot writes from the game's files. The module is the wiki's: edit it to change how a table looks.
+
+* How to change a table, with worked examples: [[Help:Bot Data/Modules]]
+* Every option and helper: [[Module:GameTable/doc]]
+* Notes on single rows: [[Data:Jelly Slots Notes]]
+
+{| class="wikitable"
+! Table !! On a page
+|-
+| sources || <code><nowiki>{{#invoke:JellySlots|sources}}</nowiki></code>
+|-
+| free || <code><nowiki>{{#invoke:JellySlots|free}}</nowiki></code>
+|-
+| plots || <code><nowiki>{{#invoke:JellySlots|plots}}</nowiki></code>
+|}

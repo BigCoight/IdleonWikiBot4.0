@@ -54,3 +54,20 @@ def mention(texts: Sequence[str], name: str) -> tuple[int, str] | None:
 def words(name: str) -> str:
     """``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``, ``Research_Desk`` ``Research Desk``)."""
     return " ".join(re.split(r"_+|\s+|(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", name)).strip()
+
+
+#: The mark the game ends a line with where the next line carries the text on, and starts that
+#: line with.
+ELLIPSIS = "..."
+#: Words a line ends on only mid-sentence: the next line carries the sentence on.
+CARRIES_ON = frozenset({"a", "an", "the", "your", "to", "of", "for", "and", "or", "with", "in", "on", "at",
+                        "by", "from"})
+
+
+def continued(first: str, second: str) -> str:
+    """Two lines the game splits one text over (``...`` ending the first and starting the second)
+    as one text: a space between them where the first breaks mid-sentence, on a word that carries
+    on, and a full stop where it ends one."""
+    head, tail = first.removesuffix(ELLIPSIS).rstrip(), second.removeprefix(ELLIPSIS).lstrip()
+    last = head.rsplit(" ", 1)[-1].lower()
+    return f"{head} {tail}" if last in CARRIES_ON or head.endswith((".", "!", "?")) else f"{head}. {tail}"

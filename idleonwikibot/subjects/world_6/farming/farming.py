@@ -44,6 +44,7 @@ from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.rule_formula import CostRead
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.upgrade_caps import cap_fields
 from idleonwikibot.facts.world_6.farming.farming_market.market_cost_rule import (
     MARKET_COST as MARKET_COST_RULE,
 )
@@ -76,6 +77,7 @@ from idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo import (
 from idleonwikibot.repos.world_7.spelunking.spelunking_tunnel_repo import (
     SpelunkingTunnelRepo,
 )
+from idleonwikibot.views.upgrade_caps import row_tops, upgrade_caps
 
 #: The name the game gives its unfilled Exotic Market rows.
 EXOTIC_PLACEHOLDER = "NAME_MAGNI"
@@ -137,6 +139,9 @@ def _levelled(picker: MedalSeeds | None, seed: int) -> bool:
     return picker is None or picker.levelled is None or seed < picker.levelled
 
 
+#: The branch answering an Exotic Market upgrade's amount.
+EXOTIC = ("FarmingStuffs", "ExoticBonusQTY")
+
 #: The rules that raise the market upgrades' and the fifth land rank column's max level.
 MARKET_MAX, COLUMN_MAX = "FarmingStuffs.MarketMaxLV", "FarmingStuffs.LandRank5thColumnMaxLV"
 #: The Exotic Market's weekly purchases, as the bonus flow names the rule.
@@ -152,8 +157,8 @@ def _exempt(rule: dict[str, Any], at: int) -> bool:
 def _payload(source: Source, version: str) -> dict[str, Any]:
     """Farming's seeds, crops, land ranks, stickers and markets."""
     crops = source.repo(FarmingCropRepo).as_list
+    caps = upgrade_caps(source, *EXOTIC, row_tops(source, *EXOTIC, 0))
     first = {one.seed: one.evolve_chance for one in crops if one.place == 0}
-    medal = _medal_lore(source)
     picker = source.repo(MedalSeedsFacts).row()
     return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
@@ -166,7 +171,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 # Medal seed it opens on a Spelunking lore boss alone (MEDAL_SEEDS).
                 "level": one.level_req if _levelled(picker, one.seed_id) else None,
                 "evolve": first.get(str(one.name), one.next_crop_chance),
-                "lore": medal if picker is not None and one.seed_id == picker.medal else None,
+                "lore": _medal_lore(source) if picker is not None and one.seed_id == picker.medal else None,
             }
             for _key, one in source.repo(FarmingSeedRepo).items()
         ],
@@ -223,7 +228,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
         ],
         "exotic": [
             {"index": index, "name": spaced(one.name), "text": spaced(one.bonus), "cropId": one.cost_type,
-             "curve": exotic_curve(one.bonus_value, one.diminishing == 1)}
+             "curve": exotic_curve(one.bonus_value, one.diminishing == 1), **cap_fields(caps.of(index))}
             for index, one in enumerate(source.repo(ExoticMarketUpgradeRepo).as_list)
             if spaced(one.name) != spaced(EXOTIC_PLACEHOLDER)
         ],

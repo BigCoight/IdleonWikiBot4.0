@@ -290,6 +290,90 @@ export const initDropTableSourceRepo = () => {
                     "through": "DropTable4"
                 },
                 {
+                    "name": "Ore1",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore2",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore3",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore4",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore5",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore6",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore7",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore8",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore9",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore10",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore11",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore12",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore13",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore14",
+                    "chance": 0.015,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
                     "name": "Motherlode",
                     "chance": 1e-08,
                     "rolls": 2,
@@ -2189,6 +2273,90 @@ export const initDropTableSourceRepo = () => {
                 },
                 {
                     "name": "Prehistrium",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore1",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore2",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore3",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore4",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore5",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore6",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore7",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore8",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore9",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore10",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore11",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore12",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore13",
+                    "chance": 8.999999999999999e-05,
+                    "rolls": 2,
+                    "through": "DropTable4"
+                },
+                {
+                    "name": "Ore14",
                     "chance": 8.999999999999999e-05,
                     "rolls": 2,
                     "through": "DropTable4"

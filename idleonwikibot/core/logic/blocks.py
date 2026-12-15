@@ -112,7 +112,7 @@ def _render(statements: list[Statement], level: int = 0) -> list[str]:
 # -- token helpers over this project's own output -----------------------------
 
 
-def _uses(text: str, name: str) -> int:
+def uses(text: str, name: str) -> int:
     """How many times ``name`` appears as a standalone identifier in ``text``.
 
     Not preceded by a word character or a dot, so the ``s`` in ``save`` and the
@@ -121,12 +121,12 @@ def _uses(text: str, name: str) -> int:
     return len(re.findall(rf"(?<![\w.]){re.escape(name)}(?![\w])", text))
 
 
-def _substitute(text: str, name: str, replacement: str) -> str:
+def substitute(text: str, name: str, replacement: str) -> str:
     """Replace every standalone ``name`` with ``replacement``, spacing untouched."""
     return re.sub(rf"(?<![\w.]){re.escape(name)}(?![\w])", lambda _m: replacement, text)
 
 
-def _split_top(text: str, separator: str) -> list[str]:
+def split_top(text: str, separator: str) -> list[str]:
     """Split on ``separator`` only where it sits outside every bracket."""
     if separator not in text:
         return [text]
@@ -162,7 +162,7 @@ def _split_top(text: str, separator: str) -> list[str]:
     return parts
 
 
-def _assignment(text: str) -> tuple[str, str] | None:
+def split_assignment(text: str) -> tuple[str, str] | None:
     """``(target, value)`` for a simple ``target = value``, else None.
 
     Splits on a top-level ``" = "``; the rewriter renders comparisons as ``==``,
@@ -170,17 +170,17 @@ def _assignment(text: str) -> tuple[str, str] | None:
     ``=`` is only ever an assignment. A chained ``a = b = c`` yields three parts
     and is not simple.
     """
-    parts = _split_top(text, " = ")
+    parts = split_top(text, " = ")
     if len(parts) != 2:
         return None
     return parts[0].strip(), parts[1].strip()
 
 
-def _is_temp(name: str) -> bool:
+def is_temp(name: str) -> bool:
     return bool(_TEMP.fullmatch(name))
 
 
-def _has_top_operator(text: str) -> bool:
+def has_top_operator(text: str) -> bool:
     depth = 0
     for token in _TOKEN.findall(text):
         if token in "([":
@@ -192,7 +192,7 @@ def _has_top_operator(text: str) -> bool:
     return False
 
 
-def _is_container_path(text: str) -> bool:
+def is_container_path(text: str) -> bool:
     """Whether ``text`` is a bare read of a shipped, save or cache container.
 
     ``cache.DNSM`` and ``save.AnvilPA[floor(save.AnvilPAselect[s])]`` qualify;
@@ -202,7 +202,7 @@ def _is_container_path(text: str) -> bool:
     inside brackets and is invariant across the alias's life, so recomputing it at
     each use gives the same answer the compiler cached.
     """
-    return bool(_CONTAINER.match(text)) and not _has_top_operator(text)
+    return bool(_CONTAINER.match(text)) and not has_top_operator(text)
 
 
 #: A bare name being written: the name, then a spaced ``=`` that is not part of
@@ -212,7 +212,7 @@ def _is_container_path(text: str) -> bool:
 _WRITTEN = " = "
 
 
-def _apply_aliases(text: str, aliases: dict[str, str]) -> str:
+def apply_aliases(text: str, aliases: dict[str, str]) -> str:
     """Substitute every recorded alias into one line of text.
 
     **A value goes where a value is wanted, and never into an assignment's
@@ -234,7 +234,7 @@ def _apply_aliases(text: str, aliases: dict[str, str]) -> str:
 
 
 def _substitute_reads(text: str, name: str, replacement: str) -> str:
-    """``_substitute``, but leaving alone a bare ``name`` that is being written."""
+    """``substitute``, but leaving alone a bare ``name`` that is being written."""
     pattern = rf"(?<![\w.]){re.escape(name)}(?![\w])(?!{re.escape(_WRITTEN)}(?!=))"
     return re.sub(pattern, lambda _m: replacement, text)
 
@@ -287,19 +287,33 @@ def _flipped(condition: str) -> str | None:
     operators at the top level, and no `and` or `or` above it. `a < 1 and b`
     negated by flipping the `<` would claim something the game never says.
     """
-    if any(len(_split_top(condition, word)) > 1 for word in (" and ", " or ")):
+    if any(len(split_top(condition, word)) > 1 for word in (" and ", " or ")):
         return None
     # Longest first, so `<=` is not read as `<`.
     for operator in sorted(_OPPOSITE, key=len, reverse=True):
-        parts = _split_top(condition, operator)
+        parts = split_top(condition, operator)
         if len(parts) != 2 or not all(part.strip() for part in parts):
             continue
         # A second comparison at the top level means this is not one question.
         if any(
-            len(_split_top(condition, other)) > 1
+            len(split_top(condition, other)) > 1
             for other in _OPPOSITE
             if other != operator and other.strip() not in operator
         ):
             return None
         return f"{parts[0].strip()}{_OPPOSITE[operator]}{parts[1].strip()}"
     return None
+
+
+#: A bare identifier, for finding where a short name is read.
+NAMES = re.compile(r"(?<![\w.])([A-Za-z_]\w*)")
+
+
+def group_of(found: re.Match[str], group: int | str) -> str:
+    """One captured group of a match that has matched, by number or by name."""
+    return found.group(group)
+
+
+def names_in(text: str) -> list[str]:
+    """Every identifier-shaped name in `text`, in the order written."""
+    return [group_of(one, 1) for one in NAMES.finditer(text)]

@@ -42,6 +42,19 @@ class BonusSystem(OverrideRow):
     family: str = ""
     pages: list[str] = []
     pages_from: str = ""
+    #: Whether the row's ``{`` is the player's own save, not a curve of the row.
+    reads_save: bool = False
+
+
+class BonusSystemsWording(OverrideRow):
+    """A row of ``[[wording]]``: what a row's count is called, and the page's words for rows
+    whose screen draws none."""
+
+    repository: str
+    where: str
+    text: str = ""
+    counter: str = ""
+    at: float | None = None
 
 
 class BonusSystemsFile(OverrideFile):
@@ -55,6 +68,8 @@ class BonusSystemsFile(OverrideFile):
     system: list[BonusSystem] = []
     #: Names for a repository's rows where the game names none, by place (`[names]`).
     names: dict[str, list[str]] = {}
+    #: The page's words for rows whose screen draws none, and what a row's count is called (`[[wording]]`).
+    wording: list[BonusSystemsWording] = []
 
     def entry_for(self, repository: str) -> BonusSystem:
         """``repository``'s entry; one with every default where the file has none."""

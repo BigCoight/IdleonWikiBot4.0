@@ -195,19 +195,14 @@ def test_upgrades(page: dict[str, Any]) -> None:
     assert viral["dollarCurve"].published() == {"kind": "add", "per": 1, "base": 1}
     slots = next(one for one in upgrades if one["name"] == "Slot Unlocking")
     assert slots["dollarReadsSave"] is True
-    assert [level["marks"]["$"] for level in viral["levels"]] == ["2", "3", "4", "5"]
 
 
-def test_feverizer_tiers(page: dict[str, Any]) -> None:
+def test_feverizer_names_a_fever_per_level(page: dict[str, Any]) -> None:
     fever = next(one for one in page["upgrades"] if one["name"] == "Feverizer")
-    assert [level["fever"]["name"] for level in fever["levels"]] == [
-        "COLD", "RASH", "SEPSIS", "NAUSEA", "RABIES", "PLAGUE"]
-    assert fever["levels"][0]["fever"]["effect"] == ["1.01x DMG", "every second"]
-    # Position 18, base .04 over the 0.1 floor, growth 250.
-    assert float(fever["levels"][0]["cost"]) == pytest.approx(1.199e6, rel=1e-3)
-    assert float(fever["levels"][1]["cost"]) == pytest.approx(2.996e8, rel=1e-3)
-    tiered = [one["name"] for one in page["upgrades"] if "levels" in one]
-    assert len(tiered) == 9
+    assert [(one["level"], one["name"]) for one in fever["fevers"]] == [
+        (1, "COLD"), (2, "RASH"), (3, "SEPSIS"), (4, "NAUSEA"), (5, "RABIES"), (6, "PLAGUE")]
+    assert fever["fevers"][0]["effect"] == ["1.01x DMG", "every second"]
+    assert [one["name"] for one in page["upgrades"] if "fevers" in one] == ["Feverizer"]
 
 
 def test_obstructions(page: dict[str, Any]) -> None:
@@ -236,13 +231,13 @@ def test_cells_and_levels(page: dict[str, Any]) -> None:
     assert levels[10]["damageBonus"] == 10
 
 
-def test_declares_each_upgrade_s_levels_under_its_heading(cut: Callable[..., Version]) -> None:
+def test_the_feverizer_row_carries_its_fevers(cut: Callable[..., Version]) -> None:
     built = json.loads(jelly_operator.JellyOperator(Source.for_version(build := cut()), build.version).page().text)
     if not built["_tables"]["upgrades"]["rows"]:
         pytest.skip("1.22's sections were extracted before the Jelly facts existed")
-    # Each level names its upgrade, which Module:JellyOperator heads each section with.
-    tiers = built["_tables"]["tiers"]
-    cold = next(one for one in expanded(tiers) if one["key"] == "Feverizer 1")
-    assert (cold["upgrade"], cold["fever_name"], cold["fever_effect"]) == ("Feverizer", "COLD", "1.01x DMG every second")
+    # The chart's Feverizer row folds a table of the fever each level unlocks; no table repeats the chart.
+    assert "tiers" not in built["_tables"]
+    feverizer = next(one for one in expanded(built["_tables"]["upgrades"]) if one["name"] == "Feverizer")
+    assert feverizer["fevers"][0] == {"level": 1, "name": "COLD", "effect": "1.01x DMG every second"}
     # The cell levels' box: the build's own formulas, published as the table's values.
     assert set(built["_tables"]["cellLevels"]["values"]) == {"exp_to_next_lv", "exp_from_lv_0", "damage_bonus"}

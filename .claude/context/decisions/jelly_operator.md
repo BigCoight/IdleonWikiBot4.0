@@ -96,3 +96,29 @@ assets under the game's asset names, the wiki's convention for research
 minigame pictures (`SushiUpg41.png`): `JellyUpg<row>.png` for the 40 upgrades,
 `JellyUnit<cell>.png` for the 8 cells, `JellyOp<n>.png` for the 72
 obstructions -- the names the screen itself draws them by.
+
+---
+
+**807. Slot purchases: one table of what lets the player buy a plot.** (Measured on build 1.26.)
+- `SlotPurchasesLeft` adds six terms: Slot Unlocking and Another Unlock (Jelly
+  upgrades, their level times their bonus), Loveloon (obstruction 45, its bonus
+  once removed), the gem-shop bundle `ban_j` (1 once owned), Two Time Jelly
+  Operation (legend talent, its level over 2 rounded up, at most 3) and Ivory
+  Locket (Event Shop, 3).
+- The names are joined in a View (`JellySlotSourceView`) over the upgrade,
+  obstruction, legend talent and Event Shop repositories; the subject declares
+  data-only tables and `Module:JellySlots` words each row from its `how`.
+- The bundle has no name in the game: it is drawn as "Gem Shop bundle" with its
+  banner (`File:Ban j.png`, the asset `ban_j`), never with a typed name.
+- Free slots: "At the start", then "Obstruction N removed". The 40 plots stay in
+  the data, off the page. The table sits in a `=== Slots ===` section after
+  Cell Levels, with one sentence of the article's own.
+
+**808. The upgrade chart replaces the per-upgrade tier tables.**
+- The nine Upgrade Tiers tables repeated the chart's level box and are gone with
+  the `tiers` data table (430's sub-tables are withdrawn). Their readers were the
+  Jelly article, `Module:JellyOperator`, its doc and the notes page's column list;
+  `Module:GameTable/titles.json` keeps a stale title, harmless and left alone.
+- The Feverizer's row carries `fevers`, and `Module:JellyOperator` folds a LV /
+  Fever Unlocked table under its effect, drawn by a cell `draw` through `T.draw`;
+  GameTable is unchanged.

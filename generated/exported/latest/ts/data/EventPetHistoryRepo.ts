@@ -11,7 +11,7 @@ export const initEventPetHistoryRepo = () => {
         new EventPetEraBase(0, <EventPetEraModel>{
             "kind": "wish",
             "first": "1.04",
-            "last": "1.25",
+            "last": "1.26",
             "published": "2025-12-08",
             "event": "SummerSummer",
             "wish": {
@@ -98,7 +98,7 @@ export const initEventPetHistoryRepo = () => {
         new EventPetEraBase(5, <EventPetEraModel>{
             "kind": "pet",
             "first": "1.24",
-            "last": "1.25",
+            "last": "1.26",
             "published": "2026-10-21",
             "event": "SpoopyYes",
             "wish": undefined,

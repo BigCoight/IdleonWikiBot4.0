@@ -37,7 +37,7 @@ from __future__ import annotations
 
 import re
 
-from idleonwikibot.core.logic.blocks import _TOKEN, Block, Leaf, Statement, _split_top
+from idleonwikibot.core.logic.blocks import _TOKEN, Block, Leaf, Statement, split_top
 
 #: Operators an augmented assignment can be written with, grouped by precedence.
 #: The lowest-precedence group that appears at the top level is the one that
@@ -115,7 +115,7 @@ def _augmentable(target: str, value: str) -> tuple[str, str] | None:
 
 def _shorten(text: str) -> str:
     """One statement line, with its brackets and its augmentation settled."""
-    parts = _split_top(text, " = ")
+    parts = split_top(text, " = ")
     if len(parts) != 2:
         return text
     target, value = parts[0].strip(), parts[1].strip()

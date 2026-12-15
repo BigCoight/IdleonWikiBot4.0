@@ -1,14 +1,21 @@
 # Stuff2
 
-19 rules, rewritten from the game bundle.
+28 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
 ## Contents
 
 - [ActiveKillPerKill](#activekillperkill)
+- [AFK_Hardmode](#afk_hardmode)
+- [AFK_Hardmode_Reversal](#afk_hardmode_reversal)
 - [AllDepthTOT](#alldepthtot)
 - [CardsCollected](#cardscollected)
+- [Celestial_KillsREQ](#celestial_killsreq)
+- [Celestial_SkullDR](#celestial_skulldr)
+- [Celestial_SkullsReq](#celestial_skullsreq)
+- [Celestial_TargetName](#celestial_targetname)
+- [CelestialSkullBonus](#celestialskullbonus)
 - [CoinDropMulti](#coindropmulti)
 - [GemRewardfromPetMart](#gemrewardfrompetmart)
 - [GoldCapeVinesOwned](#goldcapevinesowned)
@@ -18,6 +25,8 @@
 - [PetTournyPOW](#pettournypow)
 - [PrimeKillroyTOT](#primekillroytot)
 - [PurpleChestSlugsOwned](#purplechestslugsowned)
+- [ResFund_BonTOT](#resfund_bontot)
+- [ResFund_Bonuses](#resfund_bonuses)
 - [SigilLvTOT](#sigillvtot)
 - [SumStoneBossTOT](#sumstonebosstot)
 - [SupernovaStocked](#supernovastocked)
@@ -43,14 +52,30 @@
 
 **Follows on to:** [KillPerKill](ArbitraryCode.md#killperkill)
 
+### AFK_Hardmode
+
+**Inputs:** `t`
+
+```python
+if t > 1 then 1 + pow(t - 1, 0.2) else 1
+```
+
+### AFK_Hardmode_Reversal
+
+**Inputs:** `t`
+
+```python
+1 + pow(t - 1, 5)
+```
+
 ### AllDepthTOT
 
 ```python
 cache.DNSM.Stf2_DN = 0
-for n in range(len(save.Spelunk[47])):
-    cache.DNSM.Stf2_DN += save.Spelunk[47][n]
-for n in range(len(save.Spelunk[1])):
-    cache.DNSM.Stf2_DN += save.Spelunk[1][n]
+for r in range(len(save.Spelunk[47])):
+    cache.DNSM.Stf2_DN += save.Spelunk[47][r]
+for r in range(len(save.Spelunk[1])):
+    cache.DNSM.Stf2_DN += save.Spelunk[1][r]
 return round(cache.DNSM.Stf2_DN)
 ```
 
@@ -78,6 +103,72 @@ return cache.DNSM.UnqCardzCol
 ```
 
 **Reads:** `Cards`, `CustomLists`, `DNSM`  
+
+### Celestial_KillsREQ
+
+```python
+1000000000000 * pow(1.2, save.OptionsListAccount[670])
+```
+
+**Reads:** `OptionsListAccount`  
+
+### Celestial_SkullDR
+
+```python
+(10000 + min(30000, 5000 * save.OptionsListAccount[670]))
+    * pow(1.15, save.OptionsListAccount[670])
+```
+
+**Reads:** `OptionsListAccount`  
+
+### Celestial_SkullsReq
+
+```python
+round(
+    1
+    + save.OptionsListAccount[670]
+    + 2 * floor(save.OptionsListAccount[670] / 10)
+)
+```
+
+**Reads:** `OptionsListAccount`  
+
+### Celestial_TargetName
+
+**Inputs:** `t` (read, then reused as a counter)
+
+```python
+if cache.DNSM.CelSkl_T is not set or t == 1:
+    cache.DNSM.Stf2_DN = 0
+    cache.DNSM.Stf2_DN2 = 0
+    cache.DNSM.CelSkl_T = "Nah"
+    for index in range(len(CustomLists.DeathNoteMobs)):
+        cache.DNSM.Stf2_DN2 = index
+        for index2 in range(len(CustomLists.DeathNoteMobs[floor(cache.DNSM.Stf2_DN2)])):
+            if save.OptionsListAccount[670] == round(cache.DNSM.Stf2_DN):
+                cache.DNSM.CelSkl_T = CustomLists.DeathNoteMobs[floor(cache.DNSM.Stf2_DN2)][index2]
+            cache.DNSM.Stf2_DN = round(cache.DNSM.Stf2_DN + 1)
+return 1
+```
+
+**Reads:** `CustomLists`, `DNSM`, `OptionsListAccount`  
+
+### CelestialSkullBonus
+
+**Inputs:** `t`
+
+```python
+if t == 0:
+    return max(1, 1 + 5 * save.OptionsListAccount[670] / 100)
+elif t == 1:
+    return max(1, 1 + (save.OptionsListAccount[670] - 19) / 100)
+elif t == 2:
+    return max(1, 1 + 3 * (save.OptionsListAccount[670] - 39) / 100)
+else:
+    return 1
+```
+
+**Reads:** `OptionsListAccount`  
 
 ### CoinDropMulti
 
@@ -176,12 +267,12 @@ if i == 1
 
 ```python
 cache.DNSM.Stf2_DN = 0
-t = keys(save.KRbest)
-i = len(t)
-n = 0
-while n < i:
-    if "SummzTrz" not in str((s = t[n++])):
-        cache.DNSM.Stf2_DN += save.KRbest[str(s)]
+n = keys(save.KRbest)
+s = len(n)
+r = 0
+while r < s:
+    if "SummzTrz" not in str((t = n[r++])):
+        cache.DNSM.Stf2_DN += save.KRbest[str(t)]
 return round(cache.DNSM.Stf2_DN)
 ```
 
@@ -196,6 +287,52 @@ round(Summoning("EventShopOwned", 48, 0))
 ```
 
 **Uses:** `Summoning`  
+
+### ResFund_BonTOT
+
+**Inputs:** `t`, `i`
+
+```python
+if cache.DNSM.ResFund_TOT is not set or t == -1:
+    cache.DNSM.ResFund_TOT = []
+    temp = []
+    cache.DNSM.ResFund_TOTcomp = temp
+    cache.DNSM.ResFund_TOTcomp.push(0)
+    cache.DNSM.ResFund_TOTcomp.push(0)
+    cache.DNSM.ResFund_TOTcomp.push(0)
+    cache.DNSM.ResFund_TOTcomp.push(0)
+    cache.DNSM.ResFund_TOTcomp.push(0)
+    for r in range(5):
+        cache.DNSM.ResFund_TOT.push([])
+        cache.DNSM.ResFnd_DN = r
+        s = 0
+        while s < len(CustomLists.ResourceFundInfo[floor(cache.DNSM.ResFnd_DN)]):
+            s += 1
+            cache.DNSM.ResFund_TOT[floor(cache.DNSM.ResFnd_DN)].push(0)
+    for r in range(5):
+        cache.DNSM.ResFnd_DN = r
+        for index in range(len(save.ResFund[floor(cache.DNSM.ResFnd_DN)])):
+            if save.ResFund[floor(cache.DNSM.ResFnd_DN)][index] == 1:
+                cache.DNSM.ResFund_TOT[floor(cache.DNSM.ResFnd_DN)][floor(CustomLists.ResourceFund[floor(cache.DNSM.ResFnd_DN)][index][3])] += Stuff2("ResFund_Bonuses", cache.DNSM.ResFnd_DN, index)
+                cache.DNSM.ResFund_TOTcomp[floor(cache.DNSM.ResFnd_DN)] = round(cache.DNSM.ResFund_TOTcomp[floor(cache.DNSM.ResFnd_DN)]
+                  + 1)
+return if t == -1 then 0 else cache.DNSM.ResFund_TOT[floor(t)][floor(i)]
+```
+
+**Uses:** `Stuff2`, `push`  
+**Reads:** `CustomLists`, `DNSM`, `ResFund`  
+
+**Engine residue:** `uncounted-loop`
+
+### ResFund_Bonuses
+
+**Inputs:** `t`, `i`
+
+```python
+CustomLists.ResourceFund[floor(t)][floor(i)][4]
+```
+
+**Reads:** `CustomLists`  
 
 ### SigilLvTOT
 

@@ -19675,6 +19675,22 @@
         "order": 36,
         "enabled": true,
         "repeats": true
+      },
+      {
+        "id": 37,
+        "name": "event-custom-block-global",
+        "displayName": "DailyGifts",
+        "order": 37,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 38,
+        "name": "event-custom-block-global",
+        "displayName": "Ore Muncher",
+        "order": 38,
+        "enabled": true,
+        "repeats": true
       }
     ],
     "blocks": [
@@ -19716,7 +19732,9 @@
       {"id": 36, "blockId": 570, "type": "receiver"},
       {"id": 37, "blockId": 785, "type": "receiver"},
       {"id": 38, "blockId": 788, "type": "receiver"},
-      {"id": 39, "blockId": 791, "type": "receiver"}
+      {"id": 39, "blockId": 791, "type": "receiver"},
+      {"id": 40, "blockId": 794, "type": "receiver"},
+      {"id": 41, "blockId": 795, "type": "receiver"}
     ]
   },
   "SceneEvents_30": {
@@ -38109,6 +38127,14 @@
         "id": 26,
         "name": "event-custom",
         "displayName": "Rift",
+        "order": 27,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 27,
+        "name": "draw",
+        "displayName": "Drawing",
         "order": 26,
         "enabled": true,
         "repeats": true
@@ -63008,7 +63034,7 @@
         "name": "event-mouse-enter-exit-region",
         "displayName": "Portal 0",
         "order": 20,
-        "enabled": false,
+        "enabled": true,
         "repeats": true
       },
       {
@@ -76397,6 +76423,26 @@
         "hidden": false,
         "description": "",
         "dropdown": ""
+      },
+      "DN4": {
+        "id": 17,
+        "fullName": "DN4",
+        "name": "_DN4",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DT4": {
+        "id": 18,
+        "fullName": "DT4",
+        "name": "_DT4",
+        "type": "text",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
       }
     },
     "events": [
@@ -76456,6 +76502,2236 @@
         "order": 4,
         "enabled": false,
         "repeats": false
+      },
+      {
+        "id": 9,
+        "name": "step",
+        "displayName": "DailyGifts",
+        "order": 9,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 10,
+        "name": "event-custom",
+        "displayName": "-",
+        "order": 10,
+        "enabled": true,
+        "repeats": true
+      },
+      {"id": 11, "name": "draw", "displayName": "-", "order": 11, "enabled": true, "repeats": true},
+      {
+        "id": 12,
+        "name": "event-mouse-press-release",
+        "displayName": "-",
+        "order": 12,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 13,
+        "name": "step",
+        "displayName": "OreMuncher",
+        "order": 13,
+        "enabled": true,
+        "repeats": true
+      },
+      {"id": 14, "name": "draw", "displayName": "-", "order": 14, "enabled": true, "repeats": true},
+      {
+        "id": 15,
+        "name": "event-custom",
+        "displayName": "-",
+        "order": 15,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 16,
+        "name": "event-mouse-press-release",
+        "displayName": "-",
+        "order": 16,
+        "enabled": true,
+        "repeats": true
+      }
+    ],
+    "blocks": []
+  },
+  "SceneEvents_163": {
+    "id": 253,
+    "name": "SceneEvents_163",
+    "classname": "SceneEvents_163",
+    "package": "scripts",
+    "type": "scene",
+    "actorId": 0,
+    "sceneId": 163,
+    "description": "Scene Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "MonsterAlive": {
+        "id": 1,
+        "fullName": "MonsterAlive",
+        "name": "_MonsterAlive",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "HeightofMonster": {
+        "id": 2,
+        "fullName": "HeightofMonster",
+        "name": "_HeightofMonster",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistance": {
+        "id": 3,
+        "fullName": "DummyDistance",
+        "name": "_DummyDistance",
+        "type": "number",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistanceBEST": {
+        "id": 4,
+        "fullName": "DummyDistanceBEST",
+        "name": "_DummyDistanceBEST",
+        "type": "number",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "dummyList": {
+        "id": 5,
+        "fullName": "dummyList",
+        "name": "_dummyList",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MonsterHPtotal": {
+        "id": 6,
+        "fullName": "MonsterHPtotal",
+        "name": "_MonsterHPtotal",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalsXY": {
+        "id": 7,
+        "fullName": "PortalsXY",
+        "name": "_PortalsXY",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "ImgInstList": {
+        "id": 8,
+        "fullName": "ImgInstList",
+        "name": "_ImgInstList",
+        "type": "list",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyRepeatIndex": {
+        "id": 9,
+        "fullName": "DummyRepeatIndex",
+        "name": "_DummyRepeatIndex",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "LastMap": {
+        "id": 10,
+        "fullName": "LastMap",
+        "name": "_LastMap",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "SceneEvents_n": {
+        "id": 11,
+        "fullName": "SceneEvents_n",
+        "name": "_SceneEventsn",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MouseClickX": {
+        "id": 12,
+        "fullName": "MouseClickX",
+        "name": "_MouseClickX",
+        "type": "number",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemies": {
+        "id": 13,
+        "fullName": "NumberOfEnemies",
+        "name": "_NumberOfEnemies",
+        "type": "number",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DefaultExpType": {
+        "id": 14,
+        "fullName": "DefaultExpType",
+        "name": "_DefaultExpType",
+        "type": "number",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall": {
+        "id": 15,
+        "fullName": "FadeRockWall",
+        "name": "_FadeRockWall",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PlayerNodeTemp": {
+        "id": 16,
+        "fullName": "PlayerNodeTemp",
+        "name": "_PlayerNodeTemp",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Ycamera": {
+        "id": 17,
+        "fullName": "Ycamera",
+        "name": "_Ycamera",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "OffscreenPortals": {
+        "id": 18,
+        "fullName": "OffscreenPortals",
+        "name": "_OffscreenPortals",
+        "type": "list",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenShown": {
+        "id": 19,
+        "fullName": "PortalOffscreenShown",
+        "name": "_PortalOffscreenShown",
+        "type": "list",
+        "order": 18,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "IdlePlatforms": {
+        "id": 20,
+        "fullName": "IdlePlatforms",
+        "name": "_IdlePlatforms",
+        "type": "list",
+        "order": 19,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemiesTEMP": {
+        "id": 21,
+        "fullName": "NumberOfEnemiesTEMP",
+        "name": "_NumberOfEnemiesTEMP",
+        "type": "number",
+        "order": 20,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Xcamera": {
+        "id": 22,
+        "fullName": "Xcamera",
+        "name": "_Xcamera",
+        "type": "number",
+        "order": 21,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenCoordinates": {
+        "id": 23,
+        "fullName": "PortalOffscreenCoordinates",
+        "name": "_PortalOffscreenCoordinates",
+        "type": "list",
+        "order": 22,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfNodes": {
+        "id": 24,
+        "fullName": "NumberOfNodes",
+        "name": "_NumberOfNodes",
+        "type": "number",
+        "order": 23,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 4,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal -1",
+        "order": 17,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 22,
+        "name": "step",
+        "displayName": "Offscreen Portals",
+        "order": 10,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 8,
+        "name": "init",
+        "displayName": "Created",
+        "order": 6,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 24,
+        "name": "draw",
+        "displayName": "TEST",
+        "order": 15,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 26,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 1",
+        "order": 21,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 12,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 0",
+        "order": 18,
+        "enabled": true,
+        "repeats": true
+      }
+    ],
+    "blocks": []
+  },
+  "SceneEvents_164": {
+    "id": 254,
+    "name": "SceneEvents_164",
+    "classname": "SceneEvents_164",
+    "package": "scripts",
+    "type": "scene",
+    "actorId": 0,
+    "sceneId": 164,
+    "description": "Scene Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "MonsterAlive": {
+        "id": 1,
+        "fullName": "MonsterAlive",
+        "name": "_MonsterAlive",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "HeightofMonster": {
+        "id": 2,
+        "fullName": "HeightofMonster",
+        "name": "_HeightofMonster",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistance": {
+        "id": 3,
+        "fullName": "DummyDistance",
+        "name": "_DummyDistance",
+        "type": "number",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistanceBEST": {
+        "id": 4,
+        "fullName": "DummyDistanceBEST",
+        "name": "_DummyDistanceBEST",
+        "type": "number",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "dummyList": {
+        "id": 5,
+        "fullName": "dummyList",
+        "name": "_dummyList",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MonsterHPtotal": {
+        "id": 6,
+        "fullName": "MonsterHPtotal",
+        "name": "_MonsterHPtotal",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalsXY": {
+        "id": 7,
+        "fullName": "PortalsXY",
+        "name": "_PortalsXY",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "ImgInstList": {
+        "id": 8,
+        "fullName": "ImgInstList",
+        "name": "_ImgInstList",
+        "type": "list",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyRepeatIndex": {
+        "id": 9,
+        "fullName": "DummyRepeatIndex",
+        "name": "_DummyRepeatIndex",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "LastMap": {
+        "id": 10,
+        "fullName": "LastMap",
+        "name": "_LastMap",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "SceneEvents_n": {
+        "id": 11,
+        "fullName": "SceneEvents_n",
+        "name": "_SceneEventsn",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MouseClickX": {
+        "id": 12,
+        "fullName": "MouseClickX",
+        "name": "_MouseClickX",
+        "type": "number",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemies": {
+        "id": 13,
+        "fullName": "NumberOfEnemies",
+        "name": "_NumberOfEnemies",
+        "type": "number",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DefaultExpType": {
+        "id": 14,
+        "fullName": "DefaultExpType",
+        "name": "_DefaultExpType",
+        "type": "number",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall": {
+        "id": 15,
+        "fullName": "FadeRockWall",
+        "name": "_FadeRockWall",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PlayerNodeTemp": {
+        "id": 16,
+        "fullName": "PlayerNodeTemp",
+        "name": "_PlayerNodeTemp",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Ycamera": {
+        "id": 17,
+        "fullName": "Ycamera",
+        "name": "_Ycamera",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "OffscreenPortals": {
+        "id": 18,
+        "fullName": "OffscreenPortals",
+        "name": "_OffscreenPortals",
+        "type": "list",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenShown": {
+        "id": 19,
+        "fullName": "PortalOffscreenShown",
+        "name": "_PortalOffscreenShown",
+        "type": "list",
+        "order": 18,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "IdlePlatforms": {
+        "id": 20,
+        "fullName": "IdlePlatforms",
+        "name": "_IdlePlatforms",
+        "type": "list",
+        "order": 19,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemiesTEMP": {
+        "id": 21,
+        "fullName": "NumberOfEnemiesTEMP",
+        "name": "_NumberOfEnemiesTEMP",
+        "type": "number",
+        "order": 20,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Xcamera": {
+        "id": 22,
+        "fullName": "Xcamera",
+        "name": "_Xcamera",
+        "type": "number",
+        "order": 21,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenCoordinates": {
+        "id": 23,
+        "fullName": "PortalOffscreenCoordinates",
+        "name": "_PortalOffscreenCoordinates",
+        "type": "list",
+        "order": 22,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfNodes": {
+        "id": 24,
+        "fullName": "NumberOfNodes",
+        "name": "_NumberOfNodes",
+        "type": "number",
+        "order": 23,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 4,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal -1",
+        "order": 17,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 22,
+        "name": "step",
+        "displayName": "Offscreen Portals",
+        "order": 10,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 8,
+        "name": "init",
+        "displayName": "Created",
+        "order": 6,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 24,
+        "name": "draw",
+        "displayName": "TEST",
+        "order": 15,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 26,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 1",
+        "order": 21,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 12,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 0",
+        "order": 18,
+        "enabled": true,
+        "repeats": true
+      }
+    ],
+    "blocks": []
+  },
+  "SceneEvents_165": {
+    "id": 255,
+    "name": "SceneEvents_165",
+    "classname": "SceneEvents_165",
+    "package": "scripts",
+    "type": "scene",
+    "actorId": 0,
+    "sceneId": 165,
+    "description": "Scene Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "MonsterAlive": {
+        "id": 1,
+        "fullName": "MonsterAlive",
+        "name": "_MonsterAlive",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "HeightofMonster": {
+        "id": 2,
+        "fullName": "HeightofMonster",
+        "name": "_HeightofMonster",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistance": {
+        "id": 3,
+        "fullName": "DummyDistance",
+        "name": "_DummyDistance",
+        "type": "number",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistanceBEST": {
+        "id": 4,
+        "fullName": "DummyDistanceBEST",
+        "name": "_DummyDistanceBEST",
+        "type": "number",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "dummyList": {
+        "id": 5,
+        "fullName": "dummyList",
+        "name": "_dummyList",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MonsterHPtotal": {
+        "id": 6,
+        "fullName": "MonsterHPtotal",
+        "name": "_MonsterHPtotal",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalsXY": {
+        "id": 7,
+        "fullName": "PortalsXY",
+        "name": "_PortalsXY",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "ImgInstList": {
+        "id": 8,
+        "fullName": "ImgInstList",
+        "name": "_ImgInstList",
+        "type": "list",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyRepeatIndex": {
+        "id": 9,
+        "fullName": "DummyRepeatIndex",
+        "name": "_DummyRepeatIndex",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "LastMap": {
+        "id": 10,
+        "fullName": "LastMap",
+        "name": "_LastMap",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "SceneEvents_n": {
+        "id": 11,
+        "fullName": "SceneEvents_n",
+        "name": "_SceneEventsn",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MouseClickX": {
+        "id": 12,
+        "fullName": "MouseClickX",
+        "name": "_MouseClickX",
+        "type": "number",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemies": {
+        "id": 13,
+        "fullName": "NumberOfEnemies",
+        "name": "_NumberOfEnemies",
+        "type": "number",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DefaultExpType": {
+        "id": 14,
+        "fullName": "DefaultExpType",
+        "name": "_DefaultExpType",
+        "type": "number",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall": {
+        "id": 15,
+        "fullName": "FadeRockWall",
+        "name": "_FadeRockWall",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PlayerNodeTemp": {
+        "id": 16,
+        "fullName": "PlayerNodeTemp",
+        "name": "_PlayerNodeTemp",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Ycamera": {
+        "id": 17,
+        "fullName": "Ycamera",
+        "name": "_Ycamera",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "OffscreenPortals": {
+        "id": 18,
+        "fullName": "OffscreenPortals",
+        "name": "_OffscreenPortals",
+        "type": "list",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenShown": {
+        "id": 19,
+        "fullName": "PortalOffscreenShown",
+        "name": "_PortalOffscreenShown",
+        "type": "list",
+        "order": 18,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "IdlePlatforms": {
+        "id": 20,
+        "fullName": "IdlePlatforms",
+        "name": "_IdlePlatforms",
+        "type": "list",
+        "order": 19,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemiesTEMP": {
+        "id": 21,
+        "fullName": "NumberOfEnemiesTEMP",
+        "name": "_NumberOfEnemiesTEMP",
+        "type": "number",
+        "order": 20,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfNodes": {
+        "id": 22,
+        "fullName": "NumberOfNodes",
+        "name": "_NumberOfNodes",
+        "type": "number",
+        "order": 21,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 4,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal -1",
+        "order": 18,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 22,
+        "name": "step",
+        "displayName": "Offscreen Portals",
+        "order": 11,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 8,
+        "name": "init",
+        "displayName": "Created",
+        "order": 6,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 12,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 0",
+        "order": 19,
+        "enabled": true,
+        "repeats": true
+      }
+    ],
+    "blocks": []
+  },
+  "SceneEvents_166": {
+    "id": 256,
+    "name": "SceneEvents_166",
+    "classname": "SceneEvents_166",
+    "package": "scripts",
+    "type": "scene",
+    "actorId": 0,
+    "sceneId": 166,
+    "description": "Scene Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "MonsterAlive": {
+        "id": 1,
+        "fullName": "MonsterAlive",
+        "name": "_MonsterAlive",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "HeightofMonster": {
+        "id": 2,
+        "fullName": "HeightofMonster",
+        "name": "_HeightofMonster",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistance": {
+        "id": 3,
+        "fullName": "DummyDistance",
+        "name": "_DummyDistance",
+        "type": "number",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistanceBEST": {
+        "id": 4,
+        "fullName": "DummyDistanceBEST",
+        "name": "_DummyDistanceBEST",
+        "type": "number",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "dummyList": {
+        "id": 5,
+        "fullName": "dummyList",
+        "name": "_dummyList",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MonsterHPtotal": {
+        "id": 6,
+        "fullName": "MonsterHPtotal",
+        "name": "_MonsterHPtotal",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalsXY": {
+        "id": 7,
+        "fullName": "PortalsXY",
+        "name": "_PortalsXY",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "ImgInstList": {
+        "id": 8,
+        "fullName": "ImgInstList",
+        "name": "_ImgInstList",
+        "type": "list",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyRepeatIndex": {
+        "id": 9,
+        "fullName": "DummyRepeatIndex",
+        "name": "_DummyRepeatIndex",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "LastMap": {
+        "id": 10,
+        "fullName": "LastMap",
+        "name": "_LastMap",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "SceneEvents_n": {
+        "id": 11,
+        "fullName": "SceneEvents_n",
+        "name": "_SceneEventsn",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MouseClickX": {
+        "id": 12,
+        "fullName": "MouseClickX",
+        "name": "_MouseClickX",
+        "type": "number",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemies": {
+        "id": 13,
+        "fullName": "NumberOfEnemies",
+        "name": "_NumberOfEnemies",
+        "type": "number",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DefaultExpType": {
+        "id": 14,
+        "fullName": "DefaultExpType",
+        "name": "_DefaultExpType",
+        "type": "number",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall": {
+        "id": 15,
+        "fullName": "FadeRockWall",
+        "name": "_FadeRockWall",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PlayerNodeTemp": {
+        "id": 16,
+        "fullName": "PlayerNodeTemp",
+        "name": "_PlayerNodeTemp",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Ycamera": {
+        "id": 17,
+        "fullName": "Ycamera",
+        "name": "_Ycamera",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "OffscreenPortals": {
+        "id": 18,
+        "fullName": "OffscreenPortals",
+        "name": "_OffscreenPortals",
+        "type": "list",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenShown": {
+        "id": 19,
+        "fullName": "PortalOffscreenShown",
+        "name": "_PortalOffscreenShown",
+        "type": "list",
+        "order": 18,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "IdlePlatforms": {
+        "id": 20,
+        "fullName": "IdlePlatforms",
+        "name": "_IdlePlatforms",
+        "type": "list",
+        "order": 19,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemiesTEMP": {
+        "id": 21,
+        "fullName": "NumberOfEnemiesTEMP",
+        "name": "_NumberOfEnemiesTEMP",
+        "type": "number",
+        "order": 20,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfNodes": {
+        "id": 22,
+        "fullName": "NumberOfNodes",
+        "name": "_NumberOfNodes",
+        "type": "number",
+        "order": 21,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 4,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 18,
+        "name": "step",
+        "displayName": "CAMERA - Flexible",
+        "order": 3,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal -1",
+        "order": 17,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 22,
+        "name": "step",
+        "displayName": "Offscreen Portals",
+        "order": 10,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 8,
+        "name": "init",
+        "displayName": "Created",
+        "order": 6,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 26,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Forge",
+        "order": 20,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 12,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 0",
+        "order": 19,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 15,
+        "name": "step",
+        "displayName": "CAMERA - Rigid",
+        "order": 2,
+        "enabled": false,
+        "repeats": true
+      }
+    ],
+    "blocks": []
+  },
+  "SceneEvents_167": {
+    "id": 257,
+    "name": "SceneEvents_167",
+    "classname": "SceneEvents_167",
+    "package": "scripts",
+    "type": "scene",
+    "actorId": 0,
+    "sceneId": 167,
+    "description": "Scene Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "MonsterAlive": {
+        "id": 1,
+        "fullName": "MonsterAlive",
+        "name": "_MonsterAlive",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "HeightofMonster": {
+        "id": 2,
+        "fullName": "HeightofMonster",
+        "name": "_HeightofMonster",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistance": {
+        "id": 3,
+        "fullName": "DummyDistance",
+        "name": "_DummyDistance",
+        "type": "number",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistanceBEST": {
+        "id": 4,
+        "fullName": "DummyDistanceBEST",
+        "name": "_DummyDistanceBEST",
+        "type": "number",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "dummyList": {
+        "id": 5,
+        "fullName": "dummyList",
+        "name": "_dummyList",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MonsterHPtotal": {
+        "id": 6,
+        "fullName": "MonsterHPtotal",
+        "name": "_MonsterHPtotal",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalsXY": {
+        "id": 7,
+        "fullName": "PortalsXY",
+        "name": "_PortalsXY",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "ImgInstList": {
+        "id": 8,
+        "fullName": "ImgInstList",
+        "name": "_ImgInstList",
+        "type": "list",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyRepeatIndex": {
+        "id": 9,
+        "fullName": "DummyRepeatIndex",
+        "name": "_DummyRepeatIndex",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "LastMap": {
+        "id": 10,
+        "fullName": "LastMap",
+        "name": "_LastMap",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "SceneEvents_n": {
+        "id": 11,
+        "fullName": "SceneEvents_n",
+        "name": "_SceneEventsn",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MouseClickX": {
+        "id": 12,
+        "fullName": "MouseClickX",
+        "name": "_MouseClickX",
+        "type": "number",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemies": {
+        "id": 13,
+        "fullName": "NumberOfEnemies",
+        "name": "_NumberOfEnemies",
+        "type": "number",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DefaultExpType": {
+        "id": 14,
+        "fullName": "DefaultExpType",
+        "name": "_DefaultExpType",
+        "type": "number",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall": {
+        "id": 15,
+        "fullName": "FadeRockWall",
+        "name": "_FadeRockWall",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PlayerNodeTemp": {
+        "id": 16,
+        "fullName": "PlayerNodeTemp",
+        "name": "_PlayerNodeTemp",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Ycamera": {
+        "id": 17,
+        "fullName": "Ycamera",
+        "name": "_Ycamera",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "OffscreenPortals": {
+        "id": 18,
+        "fullName": "OffscreenPortals",
+        "name": "_OffscreenPortals",
+        "type": "list",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenShown": {
+        "id": 19,
+        "fullName": "PortalOffscreenShown",
+        "name": "_PortalOffscreenShown",
+        "type": "list",
+        "order": 18,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "IdlePlatforms": {
+        "id": 20,
+        "fullName": "IdlePlatforms",
+        "name": "_IdlePlatforms",
+        "type": "list",
+        "order": 19,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemiesTEMP": {
+        "id": 21,
+        "fullName": "NumberOfEnemiesTEMP",
+        "name": "_NumberOfEnemiesTEMP",
+        "type": "number",
+        "order": 20,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Xcamera": {
+        "id": 22,
+        "fullName": "Xcamera",
+        "name": "_Xcamera",
+        "type": "number",
+        "order": 21,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenCoordinates": {
+        "id": 23,
+        "fullName": "PortalOffscreenCoordinates",
+        "name": "_PortalOffscreenCoordinates",
+        "type": "list",
+        "order": 22,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfNodes": {
+        "id": 24,
+        "fullName": "NumberOfNodes",
+        "name": "_NumberOfNodes",
+        "type": "number",
+        "order": 23,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 4,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal -1",
+        "order": 17,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 22,
+        "name": "step",
+        "displayName": "Offscreen Portals",
+        "order": 10,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 8,
+        "name": "init",
+        "displayName": "Created",
+        "order": 6,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 24,
+        "name": "draw",
+        "displayName": "TEST",
+        "order": 15,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 26,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 1",
+        "order": 21,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 12,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 0",
+        "order": 18,
+        "enabled": true,
+        "repeats": true
+      }
+    ],
+    "blocks": []
+  },
+  "SceneEvents_168": {
+    "id": 258,
+    "name": "SceneEvents_168",
+    "classname": "SceneEvents_168",
+    "package": "scripts",
+    "type": "scene",
+    "actorId": 0,
+    "sceneId": 168,
+    "description": "Scene Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "MonsterAlive": {
+        "id": 1,
+        "fullName": "MonsterAlive",
+        "name": "_MonsterAlive",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "HeightofMonster": {
+        "id": 2,
+        "fullName": "HeightofMonster",
+        "name": "_HeightofMonster",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistance": {
+        "id": 3,
+        "fullName": "DummyDistance",
+        "name": "_DummyDistance",
+        "type": "number",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistanceBEST": {
+        "id": 4,
+        "fullName": "DummyDistanceBEST",
+        "name": "_DummyDistanceBEST",
+        "type": "number",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "dummyList": {
+        "id": 5,
+        "fullName": "dummyList",
+        "name": "_dummyList",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MonsterHPtotal": {
+        "id": 6,
+        "fullName": "MonsterHPtotal",
+        "name": "_MonsterHPtotal",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalsXY": {
+        "id": 7,
+        "fullName": "PortalsXY",
+        "name": "_PortalsXY",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "ImgInstList": {
+        "id": 8,
+        "fullName": "ImgInstList",
+        "name": "_ImgInstList",
+        "type": "list",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyRepeatIndex": {
+        "id": 9,
+        "fullName": "DummyRepeatIndex",
+        "name": "_DummyRepeatIndex",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "LastMap": {
+        "id": 10,
+        "fullName": "LastMap",
+        "name": "_LastMap",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "SceneEvents_n": {
+        "id": 11,
+        "fullName": "SceneEvents_n",
+        "name": "_SceneEventsn",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MouseClickX": {
+        "id": 12,
+        "fullName": "MouseClickX",
+        "name": "_MouseClickX",
+        "type": "number",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemies": {
+        "id": 13,
+        "fullName": "NumberOfEnemies",
+        "name": "_NumberOfEnemies",
+        "type": "number",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DefaultExpType": {
+        "id": 14,
+        "fullName": "DefaultExpType",
+        "name": "_DefaultExpType",
+        "type": "number",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall": {
+        "id": 15,
+        "fullName": "FadeRockWall",
+        "name": "_FadeRockWall",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PlayerNodeTemp": {
+        "id": 16,
+        "fullName": "PlayerNodeTemp",
+        "name": "_PlayerNodeTemp",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Ycamera": {
+        "id": 17,
+        "fullName": "Ycamera",
+        "name": "_Ycamera",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "OffscreenPortals": {
+        "id": 18,
+        "fullName": "OffscreenPortals",
+        "name": "_OffscreenPortals",
+        "type": "list",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenShown": {
+        "id": 19,
+        "fullName": "PortalOffscreenShown",
+        "name": "_PortalOffscreenShown",
+        "type": "list",
+        "order": 18,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "IdlePlatforms": {
+        "id": 20,
+        "fullName": "IdlePlatforms",
+        "name": "_IdlePlatforms",
+        "type": "list",
+        "order": 19,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemiesTEMP": {
+        "id": 21,
+        "fullName": "NumberOfEnemiesTEMP",
+        "name": "_NumberOfEnemiesTEMP",
+        "type": "number",
+        "order": 20,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Xcamera": {
+        "id": 22,
+        "fullName": "Xcamera",
+        "name": "_Xcamera",
+        "type": "number",
+        "order": 21,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenCoordinates": {
+        "id": 23,
+        "fullName": "PortalOffscreenCoordinates",
+        "name": "_PortalOffscreenCoordinates",
+        "type": "list",
+        "order": 22,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfNodes": {
+        "id": 24,
+        "fullName": "NumberOfNodes",
+        "name": "_NumberOfNodes",
+        "type": "number",
+        "order": 23,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 4,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal -1",
+        "order": 17,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 22,
+        "name": "step",
+        "displayName": "Offscreen Portals",
+        "order": 10,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 8,
+        "name": "init",
+        "displayName": "Created",
+        "order": 6,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 24,
+        "name": "draw",
+        "displayName": "TEST",
+        "order": 15,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 26,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 1",
+        "order": 21,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 12,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 0",
+        "order": 18,
+        "enabled": true,
+        "repeats": true
+      }
+    ],
+    "blocks": []
+  },
+  "SceneEvents_169": {
+    "id": 259,
+    "name": "SceneEvents_169",
+    "classname": "SceneEvents_169",
+    "package": "scripts",
+    "type": "scene",
+    "actorId": 0,
+    "sceneId": 169,
+    "description": "Scene Specific Events",
+    "drawOrder": 0,
+    "settings": {
+      "MonsterAlive": {
+        "id": 1,
+        "fullName": "MonsterAlive",
+        "name": "_MonsterAlive",
+        "type": "list",
+        "order": 0,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "HeightofMonster": {
+        "id": 2,
+        "fullName": "HeightofMonster",
+        "name": "_HeightofMonster",
+        "type": "list",
+        "order": 1,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistance": {
+        "id": 3,
+        "fullName": "DummyDistance",
+        "name": "_DummyDistance",
+        "type": "number",
+        "order": 2,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyDistanceBEST": {
+        "id": 4,
+        "fullName": "DummyDistanceBEST",
+        "name": "_DummyDistanceBEST",
+        "type": "number",
+        "order": 3,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "dummyList": {
+        "id": 5,
+        "fullName": "dummyList",
+        "name": "_dummyList",
+        "type": "list",
+        "order": 4,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MonsterHPtotal": {
+        "id": 6,
+        "fullName": "MonsterHPtotal",
+        "name": "_MonsterHPtotal",
+        "type": "list",
+        "order": 5,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalsXY": {
+        "id": 7,
+        "fullName": "PortalsXY",
+        "name": "_PortalsXY",
+        "type": "list",
+        "order": 6,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "ImgInstList": {
+        "id": 8,
+        "fullName": "ImgInstList",
+        "name": "_ImgInstList",
+        "type": "list",
+        "order": 7,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DummyRepeatIndex": {
+        "id": 9,
+        "fullName": "DummyRepeatIndex",
+        "name": "_DummyRepeatIndex",
+        "type": "number",
+        "order": 8,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "LastMap": {
+        "id": 10,
+        "fullName": "LastMap",
+        "name": "_LastMap",
+        "type": "number",
+        "order": 9,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "SceneEvents_n": {
+        "id": 11,
+        "fullName": "SceneEvents_n",
+        "name": "_SceneEventsn",
+        "type": "text",
+        "order": 10,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "MouseClickX": {
+        "id": 12,
+        "fullName": "MouseClickX",
+        "name": "_MouseClickX",
+        "type": "number",
+        "order": 11,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemies": {
+        "id": 13,
+        "fullName": "NumberOfEnemies",
+        "name": "_NumberOfEnemies",
+        "type": "number",
+        "order": 12,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "DefaultExpType": {
+        "id": 14,
+        "fullName": "DefaultExpType",
+        "name": "_DefaultExpType",
+        "type": "number",
+        "order": 13,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "FadeRockWall": {
+        "id": 15,
+        "fullName": "FadeRockWall",
+        "name": "_FadeRockWall",
+        "type": "number",
+        "order": 14,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PlayerNodeTemp": {
+        "id": 16,
+        "fullName": "PlayerNodeTemp",
+        "name": "_PlayerNodeTemp",
+        "type": "number",
+        "order": 15,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "Ycamera": {
+        "id": 17,
+        "fullName": "Ycamera",
+        "name": "_Ycamera",
+        "type": "number",
+        "order": 16,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "OffscreenPortals": {
+        "id": 18,
+        "fullName": "OffscreenPortals",
+        "name": "_OffscreenPortals",
+        "type": "list",
+        "order": 17,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "PortalOffscreenShown": {
+        "id": 19,
+        "fullName": "PortalOffscreenShown",
+        "name": "_PortalOffscreenShown",
+        "type": "list",
+        "order": 18,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "IdlePlatforms": {
+        "id": 20,
+        "fullName": "IdlePlatforms",
+        "name": "_IdlePlatforms",
+        "type": "list",
+        "order": 19,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfEnemiesTEMP": {
+        "id": 21,
+        "fullName": "NumberOfEnemiesTEMP",
+        "name": "_NumberOfEnemiesTEMP",
+        "type": "number",
+        "order": 20,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      },
+      "NumberOfNodes": {
+        "id": 22,
+        "fullName": "NumberOfNodes",
+        "name": "_NumberOfNodes",
+        "type": "number",
+        "order": 21,
+        "hidden": false,
+        "description": "",
+        "dropdown": ""
+      }
+    },
+    "events": [
+      {
+        "id": 1,
+        "name": "init",
+        "displayName": "Created",
+        "order": 4,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 18,
+        "name": "step",
+        "displayName": "CAMERA - Flexible",
+        "order": 3,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 3,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal -1",
+        "order": 17,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 4,
+        "name": "init",
+        "displayName": "Created",
+        "order": 1,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 22,
+        "name": "step",
+        "displayName": "Offscreen Portals",
+        "order": 10,
+        "enabled": true,
+        "repeats": false
+      },
+      {
+        "id": 8,
+        "name": "init",
+        "displayName": "Created",
+        "order": 6,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 26,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Forge",
+        "order": 20,
+        "enabled": false,
+        "repeats": true
+      },
+      {
+        "id": 12,
+        "name": "event-mouse-enter-exit-region",
+        "displayName": "Portal 0",
+        "order": 19,
+        "enabled": true,
+        "repeats": true
+      },
+      {
+        "id": 15,
+        "name": "step",
+        "displayName": "CAMERA - Rigid",
+        "order": 2,
+        "enabled": false,
+        "repeats": true
       }
     ],
     "blocks": []

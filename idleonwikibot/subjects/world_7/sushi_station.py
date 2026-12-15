@@ -13,6 +13,7 @@ from idleonwikibot.core.wiki.numbers import price
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.upgrade_caps import cap_fields
 from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.facts.world_7.sushi_station.sushi_cost_rule import SUSHI_COST
 from idleonwikibot.models.world_7.sushi_station.sushi_upgrade_fills import (
@@ -30,9 +31,13 @@ from idleonwikibot.repos.world_7.sushi_station.sushi_station_upgrade_repo import
 from idleonwikibot.repos.world_7.sushi_station.sushi_upgrade_fills_repo import (
     SushiUpgradeFillsRepo,
 )
+from idleonwikibot.views.upgrade_caps import row_tops, upgrade_caps
 
 #: What the sushi station's upgrade table writes as a max level to mean none:
 #: `CanWeBuyUpg` lets any level through where the max is above this.
+
+#: The branch answering a station upgrade's amount.
+SUSHI = ("SushiStuff", "UpgradeQTY")
 
 
 def _multiplier(value: float) -> str:
@@ -161,6 +166,7 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
     fill has none of the three.
     """
     dollars = {int(one.row): one for one in source.repo(SushiUpgradeFillsRepo).as_list}
+    caps = upgrade_caps(source, *SUSHI, row_tops(source, *SUSHI, SUSHI_NO_LIMIT))
     rows: list[dict[str, Any]] = []
     for at, one in enumerate(source.repo(SushiStationUpgradeRepo).as_list):
         name = str(one.name)
@@ -186,9 +192,10 @@ def sushi_upgrade_rows(source: Source) -> list[dict[str, Any]]:
                 "costToMax": total,
                 "costFormula": cost.formula if cost is not None else None,
                 "curve": curve("add", per=float(one.bonus_per_level)),
+                **cap_fields(caps.of(at)),
+                **_dollar(dollars.get(at)),
             }
         )
-        rows[-1].update(_dollar(dollars.get(at)))
     rows.sort(key=lambda row: (row["order"] is None, row["order"] or 0, row["row"]))
     return rows
 

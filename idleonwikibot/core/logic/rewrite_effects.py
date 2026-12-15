@@ -19,7 +19,7 @@ from collections.abc import Callable
 from tree_sitter import Node
 
 from idleonwikibot.core.extract.nodes import every_node
-from idleonwikibot.core.logic.blocks import _split_top
+from idleonwikibot.core.logic.blocks import split_top
 from idleonwikibot.core.logic.rewrite_base import NodeRenderer, _indent, _span, _unwrap
 
 
@@ -321,9 +321,9 @@ def _and_operands(node: Node) -> list[Node]:
 def _and_operand(rendered: str) -> str:
     """One operand of an `and`, bracketed where it binds looser than `and`."""
     looser = (
-        len(_split_top(rendered, " or ")) > 1
+        len(split_top(rendered, " or ")) > 1
         or rendered.startswith("if ")
-        or len(_split_top(rendered, ", ")) > 1
+        or len(split_top(rendered, ", ")) > 1
     )
     return f"({rendered})" if looser else rendered
 

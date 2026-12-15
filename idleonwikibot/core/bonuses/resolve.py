@@ -31,6 +31,7 @@ from typing import Any
 from idleonwikibot.core.bonuses.row_reads import (
     NORMALISE,
     Rows,
+    dispatches,
     keeps,
     same_key,
     values_at,
@@ -47,13 +48,11 @@ from idleonwikibot.repos._core.overrides import load
 class Source:
     """One kind of term, and the rows its key reads."""
 
-    #: The block the term calls, the ``DNSM`` field it reads, or the save list
-    #: it indexes: ``Gaming[2]`` is the level of Gaming's second fertilizer
-    #: upgrade, a bonus the stat reads straight from the save.
+    #: The block called, the ``DNSM`` field read, or the save list indexed (``Gaming[2]``, a fertilizer's level).
     call: str = ""
     table: str = ""
     save: str = ""
-    #: A dispatch key the call's first argument must equal; for a save read, its first index.
+    #: The leading arguments (a save read's indexes) the term must carry: :func:`working.dispatches`.
     dispatch: str = ""
     #: A dispatch key the first argument starts with, the rest of it being the
     #: row's key: ``ArbitraryCode("StatueBonusGiven2")`` reads statue 2.
@@ -75,8 +74,7 @@ class Source:
     #: ``LampBonuses(t, i)`` is wish ``4 + 2t`` (``key_times`` 2, ``key_offset`` -4).
     key_times: int = 1
     #: Whether the stat also reads the terms of the function this source names:
-    #: ``NinjaBonus`` is the charms of a kind, and inside it the gemstone and
-    #: talent that multiply gold charms.
+    #: ``NinjaBonus`` is a kind's charms, and inside it what multiplies gold charms.
     descends: bool = False
     #: Where the game packs a row and its slot into one number: the row is the
     #: key divided by this, the slot the remainder. ``DNSM.FamBonusQTYs[42]``
@@ -87,10 +85,13 @@ class Source:
     key_prefix: str = ""
     #: The argument holding which of the row's effects is read, if any.
     slot: int | None = None
-    #: What the game numbers its first effect: 1 for a talent
-    #: (``GetTalentNumber(1, 85)`` is talent 85's first bonus). Slots are
-    #: counted from 0 everywhere else, so this is taken off.
+    #: What the game numbers its first effect, taken off: 1 for a talent
+    #: (``GetTalentNumber(1, 85)`` is talent 85's first bonus); 0 elsewhere.
     slot_from: int = 0
+    #: Values the slot's argument counts per effect: ``TalentDescriptions[t][1][0..2]`` is bonus 1, 3..5 bonus 2.
+    slot_per: int = 1
+    #: The effect read where the call names none: ``TalentCalc(t)`` is talent t's first bonus (0).
+    effect: int | None = None
     repository: str = ""
     #: The field the key is compared with: a path (``bonuses[].bonusKey``),
     #: ``#position`` for the row's place, ``#key`` for the repository's key, or
@@ -113,10 +114,8 @@ class Source:
     #: tables, and a key is only ever read in its own. Values joined with ``|``
     #: are each compared (``skill!=0|2|18``).
     where: str = ""
-    #: Only terms read in this rule (``ForgeSpeeed.ForgeSpeeed``), where the
-    #: same call means different things in different rules. ``FoodBonuses(·)``
-    #: with a computed argument is the effect of whichever item sits in a forge
-    #: slot, and each forge stat asks for its own effect.
+    #: Only terms read in this rule (``ForgeSpeeed.ForgeSpeeed``), where one call means different things
+    #: in different rules: ``FoodBonuses(·)`` is whichever item sits in a forge slot, each stat its own effect.
     rule: str = ""
     #: The field holding the game's words for this effect, as the export
     #: writes it. ``a,b`` picks by the slot (a prayer's ``bonus,curse``); a
@@ -141,7 +140,7 @@ class Source:
         elif term.kind != "call" or term.name != self.call:
             return False
         # Compared as text: a save read's first index is a number (``Tasks[2]`` is dispatch "2").
-        if self.dispatch and not (term.args and same_key(term.args[0]) == same_key(self.dispatch)):
+        if self.dispatch and not dispatches(self.dispatch, term.args):
             return False
         if self.prefix:
             first = term.args[0] if term.args else None
@@ -183,9 +182,9 @@ class Source:
 
     def slot_of(self, term: Term) -> Argument:
         if self.slot is None or self.slot >= len(term.args):
-            return None
+            return self.effect
         found = term.args[self.slot]
-        return found - self.slot_from if isinstance(found, int | float) else found
+        return (int(found) - self.slot_from) // self.slot_per if isinstance(found, int | float) else found
 
 
 _SOURCE_FIELDS = frozenset(Source.__dataclass_fields__)
@@ -277,8 +276,8 @@ class Resolver:
         repositories, each for its own keys."""
         return [one for one in self.sources if one.reads(term, rule)]
 
-    def is_working(self, term: Term) -> bool:
-        return any(one.reads(term) for one in self.working)
+    def is_working(self, term: Term, rule: str = "") -> bool:
+        return any(one.reads(term, rule) for one in self.working)
 
     def _index(
         self, repository: str, match: str, normalise: str, where: Source | None = None

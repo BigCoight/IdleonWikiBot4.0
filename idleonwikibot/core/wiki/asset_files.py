@@ -65,6 +65,9 @@ def _quoted(text: str) -> str:
 
 def render(version: str, held: dict[str, str]) -> str:
     lines = [
+        "# NOT CHECKABLE: how the wiki writes or pictures something this project holds;"
+        " a claim about the wiki, not the game.",
+        "#",
         "# Which wiki file holds each game picture, by the asset's internal path.",
         "#",
         "# WRITTEN BY CODE: `python -m idleonwikibot.core.wiki.asset_files`, which",
@@ -86,6 +89,11 @@ def _files() -> dict[str, str]:
 def asset_file(asset: str) -> str | None:
     """The wiki file holding the game's picture ``asset`` (an internal path), or None."""
     return _files().get(asset)
+
+
+def item_picture(internal: str) -> str | None:
+    """The wiki file holding an item's own picture, as the game draws it (``assets/data/<internal>.png``), or None."""
+    return asset_file(f"assets/data/{internal}.png")
 
 
 def missing(assets: Iterable[str]) -> list[str]:

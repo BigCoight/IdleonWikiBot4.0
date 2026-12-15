@@ -1,0 +1,116 @@
+# Bonus rows a list draws without text or with a mark nothing fills, per system and kind,
+# on the newest build (tests/test_bonus_wording.py). Only fall.
+
+["Alchemy Bubbles"]
+"unfilled" = 8
+
+["Atom Collider"]
+"no text" = 3
+
+["Bolaia Studies"]
+"unfilled" = 16
+
+["Bubba"]
+"unfilled" = 23
+
+["Captains"]
+"unfilled" = 4
+
+["Compass"]
+"unfilled" = 8
+
+["Cooking Mastery"]
+"unfilled" = 6
+
+["Coral Kid"]
+"unfilled" = 5
+
+["Cosmo Upgrades"]
+"unfilled" = 1
+
+["Crop Scientist"]
+"unfilled" = 10
+
+["Elixirs"]
+"unfilled" = 4
+
+["Emperor"]
+"unfilled" = 1
+
+["Exotic Market"]
+"unfilled" = 1
+
+["Fountain"]
+"unfilled" = 18
+
+["Gambit"]
+"unfilled" = 10
+
+["Grimoire"]
+"unfilled" = 3
+
+["Jar Collectibles"]
+"unfilled" = 1
+
+["Jelly Operation"]
+"unfilled" = 10
+
+["Laboratory"]
+"unfilled" = 3
+
+["Legend Talents"]
+"unfilled" = 3
+
+["Merit Shops"]
+"unfilled" = 27
+
+["Minehead"]
+"unfilled" = 5
+
+["Ore Munch"]
+"unfilled" = 2
+
+["Research"]
+"unfilled" = 5
+
+["Royal Armory"]
+"unfilled" = 12
+
+["Sneaking"]
+"unfilled" = 1
+
+["Spelunking Shop"]
+"unfilled" = 24
+
+["Summoning"]
+"unfilled" = 11
+
+["Sushi Station"]
+"unfilled" = 4
+
+["Tasks"]
+"unfilled" = 3
+
+["Tesseract"]
+"unfilled" = 5
+
+["The Bell"]
+"unfilled" = 3
+
+["The Caverns"]
+"unfilled" = 24
+
+["The Harp"]
+"unfilled" = 2
+
+["The Lamp"]
+"unfilled" = 1
+
+["Tome"]
+"unfilled" = 3
+
+["Tome Epilogue"]
+"unfilled" = 9
+
+["Upgrade Vault"]
+"unfilled" = 1

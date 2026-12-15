@@ -88,7 +88,11 @@ layout.missions = {
             field = 'text',
             fill = {
                 ['{'] = { kind = 'perLevel', field = 'requirement' },
-                ['$'] = { kind = 'perLevel', field = 'requirement', before = '10<sup>', after = '</sup>' },
+                ['$'] = {
+                    kind = 'perLevel', field = 'requirement', before = '10<sup>', after = '</sup>',
+                    -- A requirement in Gaming bits: the same amount as the game writes bits.
+                    ['then'] = { { kind = 'perLevel', field = 'bitsRequirement', format = 'bits', before = ' (', after = ')' } },
+                },
             },
         },
     },
@@ -133,6 +137,7 @@ layout.boosts = {
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             format = 'game',
@@ -189,11 +194,14 @@ layout.jelly_panels = {
                 ['}'] = { kind = 'perLevel', field = 'bonus', form = 'multi' },
             },
         },
+        { kind = 'amount', head = 'Max Level', id = 'max_level', field = 'max_level' },
         {
             kind = 'costs',
             head = 'Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
+            max = { field = 'max_level' },
             format = { field = 'cost_format' },
             unit = { field = 'cost_after' },
             today = { kind = 'choose', by = { field = 'cost_format' }, kinds = {

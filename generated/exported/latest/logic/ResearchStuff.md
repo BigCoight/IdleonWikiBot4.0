@@ -601,6 +601,7 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
         + 35 * Breeding("PetArenaCrucBonus", "0", 8 = 1.50X TOTAL SPELUNKING POW, 0)
         + 10 * RiftStuff("RiftSkillBonus,19", 0)
         + 15 * RiftStuff("RiftSkillBonus,19", 3)
+        + OreMunch("UpgBonus", 1, 3)
     ) / 100
 )
     * (1 + ResearchStuff("Grid_Bonus", 70, 0) / 100)
@@ -611,6 +612,7 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
     * (1 + 3 * save.Dream[14] / 100)
     * (1 + Minehead("Button_Bonuses", 0, 0) / 100)
     * (1 + ArcadeBonus(63 = }x Research XP) / 100)
+    * Stuff2("CelestialSkullBonus", 2, 0)
     * max(1, RandomEvent("KillroyBonuses", 5, 0))
     * max(
         1,
@@ -633,7 +635,7 @@ round(2 + ResearchStuff("RefineryTab3Unlocked", 0, 0))
     * max(1, RoyalG("OutpostROGbon", 1, 0))
 ```
 
-**Uses:** `ArcadeBonus`, `Breeding`, `CompLV2`, `Companions`, `EtcBonus`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `Holes2`, `JellyOperation`, `MenagerieStuff`, `Minehead`, `RandomEvent`, `ResearchStuff`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `Breeding`, `CompLV2`, `Companions`, `EtcBonus`, `FarmingStuffs`, `GamingStatType`, `GetSetBonus`, `Holes2`, `JellyOperation`, `MenagerieStuff`, `Minehead`, `OreMunch`, `RandomEvent`, `ResearchStuff`, `RiftStuff`, `RoyalG`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Stuff2`, `SushiStuff`, `Thingies`  
 **Reads:** `DNSM`, `Dream`  
 
 ### ResearchEXPrateObj

@@ -25,7 +25,10 @@ class GamingShopUpgrade(BonusCurved, Model):
     ``shop`` is ``import`` (the nine imports, by their place), ``acorn`` (the
     Autumn Squirrel's three upgrades), ``rat`` (King Rat of Olde's three),
     ``mutate`` (the Mutation screen's one upgrade) or ``log`` (the Bog Log's
-    multiplier, whose level is the highest round reached). The formulas are
+    multiplier, whose level is the highest round reached), ``snail`` and ``crown`` (their numbers),
+    or one of the bits multipliers the game reads from a save value: ``nugget`` (the biggest gold
+    nugget), ``palette`` (whether the Palette screen is on), ``poing`` (the high score), ``crowns``
+    (the crowns found) and ``logbook`` (the sprout species discovered). The formulas are
     plain arithmetic of ``L`` (``pow``, ``max``, ``floor``, ``jsround``), run
     from the game's own branch of ``GamingStatType``.
 

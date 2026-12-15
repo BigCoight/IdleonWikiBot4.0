@@ -64,5 +64,16 @@ class TinyCogRoll(Model):
                 chances[min(cap, start + k)] += start_chance * climb_chance
         return chances
 
+    def unlock_changes(self, bonus: float = 0) -> bool:
+        """Whether owning the Menagerie unlock changes any tier's chance at this start ``bonus``.
+
+        A cap one tier higher changes nothing where no climb from the start reaches it.
+        """
+        if self.unlock is None:
+            return False
+        owned, without = self.tier_chances(bonus, unlocked=True), self.tier_chances(bonus)
+        without += [0.0] * (len(owned) - len(without))
+        return any(not math.isclose(a, b) for a, b in zip(owned, without, strict=True))
+
     def render(self) -> str:
         return ", ".join(f"T{tier + 1} {chance:.4g}" for tier, chance in enumerate(self.tier_chances()))

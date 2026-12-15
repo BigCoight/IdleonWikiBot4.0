@@ -10,6 +10,30 @@ from idleonwikibot.models._core.types import spaced
 WORN_TOTAL = "TotalStatsDN"
 
 
+class WornTotal(StrEnum):
+    """A ``DNSM`` total a worn stat's rule adds up, by the game's name for it.
+
+    `WORN_TOTAL` sums the items worn in the summed slots; ``TotalStatsDN2`` the obols, which the rule
+    scales on its own before adding them to `WORN_TOTAL`; the others are filled before ``TotalStats``
+    runs and added into `WORN_TOTAL` once their system is on: the gallery's trophies and nametags (the
+    items of the trophy and nametag slots, so no rows of their own), the Hat Rack's hats and the Cape
+    Vine's capes. The stat index checks against each build that every worn stat's rule reads each.
+    """
+
+    WORN = WORN_TOTAL
+    OBOLS = "TotalStatsDN2"
+    TROPHIES = "GalleryTrophyBonTOT"
+    NAMETAGS = "GalleryNametagBonTOT"
+    HAT_RACK = "PremHatBonTOT"
+    CAPE_VINE = "CapeVineBonTOT"
+
+    @property
+    def read_as(self) -> str:
+        """The field the rule reads the total back through, whose stacking its rows take: the obols' own,
+        every other's `WORN_TOTAL`."""
+        return self.value if self is WornTotal.OBOLS else WORN_TOTAL
+
+
 class WornStat(StrEnum):
     """A stat ``TotalStats(stat)`` totals over the worn items, by the game's name for it.
 

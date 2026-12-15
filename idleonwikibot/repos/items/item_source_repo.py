@@ -228,6 +228,7 @@ class ItemSourceRepo(ItemSourceCodeRoutes, ItemSourceRoutes, DropTableReads, Rep
         self._harvests(found)
         self._trapping(found)
         self._worship(found)
+        self._card_choices(found)
         self._dungeon_kills(found)
         self._parchments(found)
         self._forge(found)

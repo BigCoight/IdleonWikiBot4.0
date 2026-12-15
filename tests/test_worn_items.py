@@ -5,7 +5,7 @@ from collections.abc import Callable
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.items.worn_slots import WORN_SLOTS
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
-from idleonwikibot.models.items.worn_stat import WornStat
+from idleonwikibot.models.items.worn_stat import WornStat, WornTotal
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.items.worn_item_repo import WornItemRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import worn_mismatch
@@ -28,3 +28,5 @@ def test_each_worn_item_counts_once_for_a_power_and_each_switch_has_words(newest
     assert {one.switch for one in worn.gated} <= set(GATE_WORDS)
     assert not any(WornStat.WEAPON_POWER in one.amounts for one in rows.as_list if one.in_dungeon)
     assert not any("Replica" in key for key, _ in rows.items())
+    assert all(key == one.row for key, one in rows.items())
+    assert {WornTotal.WORN, WornTotal.OBOLS} <= {one.total for one in rows.as_list}

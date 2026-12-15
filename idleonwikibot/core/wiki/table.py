@@ -203,7 +203,8 @@ class Table[R: PageRow = Mapping[str, Json]]:
             publishes.
         names, hidden, written: For a data-only table: a row field's key on the page where it is not the
             repository's (``{"rocks_to_clear": "rocks"}``); fields left out; fields written at their default too.
-        where, order: Only the rows whose field of that name holds; the field (or fields) they are ordered by.
+        where, order: Only the rows whose field holds (several: all; a dotted path into a held model,
+            ``detail.real``); the field (or fields) they are ordered by.
         computed: For a data-only table: fields worked out from the row, each
             by a function of the row.
         records: For a data-only table: a list field whose entries are the
@@ -288,7 +289,7 @@ class Table[R: PageRow = Mapping[str, Json]]:
     names: Mapping[str, str] = dataclasses.field(default_factory=dict)
     hidden: Sequence[str] = ()
     written: Sequence[str] = ()
-    where: str | None = None
+    where: str | tuple[str, ...] | None = None
     order: str | tuple[str, ...] | None = None
     records: Mapping[str, Sequence[str]] = dataclasses.field(default_factory=dict)
     pictures: Sequence[str] = ()
@@ -348,9 +349,8 @@ class Table[R: PageRow = Mapping[str, Json]]:
         yield from self.columns
 
     def declared_rows(self) -> bool:
-        """Whether its rows are a declared source's, published as they stand: a `Sampled`, ``where``,
-        ``order`` or ``names``, or a repository with no row model (a `Shown` row adds display columns to it),
-        columns or fields of the table's own."""
+        """Whether its rows are a declared source's, published as they stand: a `Sampled`, ``where``, ``order`` or
+        ``names``, or a repository with no row model (a `Shown` row adds columns to it), columns or fields of its own."""
         own_row = self.row is not None and not self.row.shown
         plain = not isinstance(self.rows, Sampled) and not (own_row or self.columns or self.fields or self.computed
                                                             or (self.files and self.row is None))

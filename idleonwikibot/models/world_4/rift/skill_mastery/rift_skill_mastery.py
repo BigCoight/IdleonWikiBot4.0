@@ -20,8 +20,10 @@ class RiftSkillMastery(Model, WordsInBonus):
     #: The skill's position on the Rift's grid, from 0.
     skill: Count
     #: The word the game writes for the skill, or `None` where its list has
-    #: only its padding (the Spelunking skill, whose lines are its own).
+    #: only its padding (its newest skills, whose lines are their own).
     skill_word: DisplayText | None
+    #: The skill's name in the game's skill list (``SkillNames``), by its number.
+    skill_name: DisplayText
     #: The line, from 0.
     line: Count
     #: The skill's total level at which the line is granted.

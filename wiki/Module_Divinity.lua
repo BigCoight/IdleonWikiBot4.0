@@ -69,6 +69,7 @@ layout.blessings = {
         {
             kind = 'costs',
             head = 'Blessing Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             max = { field = 'blessing_max_level' },
@@ -111,6 +112,7 @@ layout.divines = {
         {
             kind = 'costs',
             head = 'Blessing Cost',
+            card = 'chips',
             id = 'cost',
             formula = { field = 'cost_formula' },
             max = { field = 'blessing_max_level' },
@@ -165,6 +167,25 @@ function p.godRanks(frame)
         out[#out + 1] = '* ' .. from .. ' &ndash; ' .. says ..
             (one.note and ('<br><small>' .. one.note .. '</small>') or '')
     end
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The minor link bonus's rule in words, then a calculator of the multiplier the Coral Kid upgrade's
+-- screen shows and the factor the code applies, by Divinity level and the upgrade's level (the data
+-- page's minorLink), as a table with each formula in words, and the generated note where the two differ.
+function p.minorLink(frame)
+    local one = T.values('Divinity', 'values').minorLink[1]
+    local out = { "Minor link bonus = " .. one.rule,
+        T.calculator({ name = 'minorLink', inputs = one.inputs, outputs = one.outputs, frame = frame }) }
+    if one.note then out[#out + 1] = "<small>" .. one.note .. "</small>" end
+    return frame:preprocess(table.concat(out, '\n'))
+end
+
+-- The Polytheism talent's bonus by its level and the multiplier it gives Divinity points, from a box
+-- for the talent's level (the data page's polytheism), as a table with each formula in words.
+function p.polytheism(frame)
+    local one = T.values('Divinity', 'values').polytheism[1]
+    local out = { T.calculator({ name = 'polytheism', inputs = one.inputs, outputs = one.outputs, frame = frame }) }
     return frame:preprocess(table.concat(out, '\n'))
 end
 

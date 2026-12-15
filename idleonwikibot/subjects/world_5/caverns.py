@@ -10,6 +10,14 @@ from idleonwikibot.models.world_5.the_caverns.monuments.made_monument import (
     MonumentRewardLine,
 )
 from idleonwikibot.repos.world_5.the_caverns import index as the_caverns
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_sword_repo import (
+    BraverySwordRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.monuments.monument_chest_repo import (
+    MonumentChestRepo,
+)
+from idleonwikibot.subjects.world_5.bravery_sword import BraverySwordCalculator
+from idleonwikibot.subjects.world_5.monument_chest import MonumentChestCalculator
 from idleonwikibot.views.plumbing.bonus_index.bonus_display import stacking_words
 
 #: How far each sampled table runs, as the article numbers its rows, where the game sets no end.
@@ -89,3 +97,5 @@ class Caverns(d.Subject):
     bravery_lines = d.Values(the_caverns.BraveryScriptRepo, one=True)
     justice_endings = d.Values(the_caverns.JusticeEndingFacts, key="kind")
     majiks = d.Values(the_caverns.Majik, group="group")
+    braverySword = d.Values(BraverySwordRepo, row=BraverySwordCalculator)  # noqa: N815 - the module's name for the table
+    monumentChests = d.Values(MonumentChestRepo, row=MonumentChestCalculator)  # noqa: N815 - the module's name for the table

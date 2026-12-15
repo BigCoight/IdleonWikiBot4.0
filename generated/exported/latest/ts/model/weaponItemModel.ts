@@ -22,6 +22,7 @@ export interface WeaponItemModel {
     defence: number,
     misc1: string,
     misc2: string,
+    misc1Value?: number,
     upgradeSlotsLeft: number,
     speed: number,
     reach: number

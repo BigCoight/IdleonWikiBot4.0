@@ -14,6 +14,7 @@
     "name": "Health Booster",
     "description": "Increases Max HP by {",
     "bonus": "+{ HP",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0.15},
     "second": null,
     "secondCurve": null
@@ -33,6 +34,7 @@
     "name": "Mana Booster",
     "description": "Increases Max MP by {, which is used to cast Class Attacks",
     "bonus": "+{ MP",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0.1},
     "second": null,
     "secondCurve": null
@@ -43,6 +45,7 @@
     "name": "Experience Booster",
     "description": "Boosts EXP gain by {% (Only affects exp gained from defeating monsters)",
     "bonus": "+{% Exp",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": {"func": "_", "x1": null, "x2": null},
     "secondCurve": null
@@ -62,6 +65,7 @@
     "name": "Spare Change",
     "description": "All Regular Monsters drop {% more money",
     "bonus": "+{% Money",
+    "real": true,
     "first": {"func": "add", "x1": 1.8, "x2": 0.2},
     "second": {"func": "_", "x1": null, "x2": null},
     "secondCurve": null
@@ -72,6 +76,7 @@
     "name": "Beginners Luck",
     "description": "Boosts Rare Drop Chance by {%",
     "bonus": "+{% Rare Drop Chance",
+    "real": true,
     "first": {"func": "add", "x1": 2, "x2": 0},
     "second": {"func": "_", "x1": 0, "x2": 0},
     "secondCurve": null
@@ -82,6 +87,7 @@
     "name": "Sharpened Axe",
     "description": "Increases Base Weapon Power by {. This increases damage!!",
     "bonus": "+{ Base Weapon Power",
+    "real": true,
     "first": {"func": "add", "x1": 0.4, "x2": 0},
     "second": {"func": "_", "x1": null, "x2": null},
     "secondCurve": null
@@ -92,6 +98,7 @@
     "name": "Gilded Sword",
     "description": "Boosts Damage dealt to all monsters by {%",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "add", "x1": 1.5, "x2": 0},
     "second": {"func": "_", "x1": null, "x2": null},
     "secondCurve": null
@@ -102,6 +109,7 @@
     "name": "Kapow!",
     "description": "Increases Crit Damage by {%",
     "bonus": "+{% Crit Dmg",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": {"func": "_", "x1": null, "x2": null},
     "secondCurve": null
@@ -112,6 +120,7 @@
     "name": "Star Player",
     "description": "Gives { Star Talent Points. Star Talents are found later in the game",
     "bonus": "+1 Star Talent Point",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -131,6 +140,7 @@
     "name": "Bucklered Up",
     "description": "Increases Total Defense by +{%",
     "bonus": "+{% Total DEF",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 60},
     "second": {"func": "_", "x1": null, "x2": null},
     "secondCurve": null
@@ -141,6 +151,7 @@
     "name": "Fist of Rage",
     "description": "Increases your Base STR by {",
     "bonus": "+{ STR",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -151,6 +162,7 @@
     "name": "Quickness Boots",
     "description": "Increases your Base AGI by {",
     "bonus": "+{ AGI",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -161,6 +173,7 @@
     "name": "Book of the Wise",
     "description": "Increases your Base WIS by {",
     "bonus": "+{ WIS",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -171,6 +184,7 @@
     "name": "Lucky Clover",
     "description": "Increases your Base LUK by {",
     "bonus": "+{ LUK",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -181,6 +195,7 @@
     "name": "Blah",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -191,6 +206,7 @@
     "name": "Indiana Attack",
     "description": "Whip forward, dealing {% dmg and pulling in up to } monsters.",
     "bonus": "+{% Dmg & +} Mobs",
+    "real": true,
     "first": {"func": "bigBase", "x1": 50, "x2": 1},
     "second": {"func": "intervalAdd", "x1": 3, "x2": 30},
     "secondCurve": {
@@ -219,6 +235,7 @@
     "name": "Breakin' The Bank",
     "description": "Multiplies value of all coins on ground by {x.",
     "bonus": "+{x Multi",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 0.6, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -229,6 +246,7 @@
     "name": "Supernova Player",
     "description": "Gives { Star Talent Points.",
     "bonus": "+1 Star Talent Point",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -239,6 +257,7 @@
     "name": "Two Punch Man",
     "description": "Regular punches do +{% more damage and also hit a 2nd time for }% damage",
     "bonus": "+{% Dmg & +}% 2nd Dmg",
+    "real": true,
     "first": {"func": "add", "x1": 0.6, "x2": 0},
     "second": {"func": "intervalAdd", "x1": 25, "x2": 3},
     "secondCurve": {
@@ -267,6 +286,7 @@
     "name": "Gimme Gimme",
     "description": "Monsters have a {% chance to drop 2x loot for } Minutes",
     "bonus": "+{% Chance & +} Minutes",
+    "real": true,
     "first": {"func": "decay", "x1": 80, "x2": 60},
     "second": {"func": "intervalAdd", "x1": 3, "x2": 20},
     "secondCurve": {
@@ -286,6 +306,7 @@
     "name": "Lucky Hit",
     "description": "LUK's effect on Damage is increased by {%",
     "bonus": "+{% Effect",
+    "real": true,
     "first": {"func": "add", "x1": 0.4, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -305,6 +326,7 @@
     "name": "F'luk'ey Fabrics",
     "description": "All Equipment gives {% more LUK than what's listed",
     "bonus": "+{% more LUK from equips",
+    "real": true,
     "first": {"func": "decay", "x1": 220, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -324,6 +346,7 @@
     "name": "Chaching!",
     "description": "Straight up cash, yo. +{% more to be exact.",
     "bonus": "+{% Mo Money",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -334,6 +357,7 @@
     "name": "Lucky Horseshoe",
     "description": "+{ base LUK",
     "bonus": "+{ LUK",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -353,6 +377,7 @@
     "name": "Curse Of Mr Looty Booty",
     "description": "+{% Drop rate, and -}% Total Damage. Cmon, do it! Or are u too scared?",
     "bonus": "+{% Drop & -}% Dmg",
+    "real": true,
     "first": {"func": "decay", "x1": 70, "x2": 100},
     "second": {"func": "decay", "x1": 120, "x2": 100},
     "secondCurve": {
@@ -381,6 +406,7 @@
     "name": "Its Your Birthday!",
     "description": "Drops some random reward. Has a {% chance to have no cooldown!",
     "bonus": "+{% chance",
+    "real": true,
     "first": {"func": "decay", "x1": 35, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -400,6 +426,7 @@
     "name": "Cmon Out Crystals",
     "description": "+{% Crystal Mob spawn chance",
     "bonus": "+{% Spawn Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 300, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -419,6 +446,7 @@
     "name": "Reroll Pls",
     "description": "{% Chance to get a reroll on AFK rewards. Can trigger multiple times!",
     "bonus": "+{% Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 36, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -438,6 +466,7 @@
     "name": "Cards Galore",
     "description": "+{% Card Drop Chance. As with all card drop bonuses, this affects AFK too.",
     "bonus": "+{% Card Drop Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -457,6 +486,7 @@
     "name": "Rares Everywhere!",
     "description": "Items in all Rare Drop Tables are {% more likely to drop!",
     "bonus": "+{% Rare Drop Table Items",
+    "real": true,
     "first": {"func": "decay", "x1": 30, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -467,6 +497,7 @@
     "name": "Coin Toss",
     "description": "Throws a coin which deals {% Dmg. Damage also increases the more money you have",
     "bonus": "+{% Dmg",
+    "real": true,
     "first": {"func": "bigBase", "x1": 100, "x2": 1},
     "second": null,
     "secondCurve": null
@@ -486,6 +517,7 @@
     "name": "Skillage Damage",
     "description": "+{% DMG for every 5 levels of your lowest LV Skill",
     "bonus": "+{% DMG",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -505,6 +537,7 @@
     "name": "Printer Go Brrr",
     "description": "Print { Hours of printer samples instantly. }% chance to have no cooldown!",
     "bonus": "{ Hours & +}% No CD chance",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 1, "x2": 40},
     "second": {"func": "decay", "x1": 95, "x2": 60},
     "secondCurve": {
@@ -533,6 +566,7 @@
     "name": "Triple Jab",
     "description": "Punches now hit a 3rd time for {% dmg. The other hits do +}% more Dmg",
     "bonus": "+{% 3rd Dmg & +} other Dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 20, "x2": 4},
     "second": {"func": "add", "x1": 0.5, "x2": 0},
     "secondCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -543,6 +577,7 @@
     "name": "One Step Ahead",
     "description": "Check-Mate! +{ Points for the Vee Man!",
     "bonus": "Pawn to B{",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -553,6 +588,7 @@
     "name": "Lucky Charms",
     "description": "LUK's effect on Class EXP Gain is increased by {%",
     "bonus": "+{% Effect",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -572,6 +608,7 @@
     "name": "Clever Clover Obols",
     "description": "Obols give +{% more LUK than what's listed",
     "bonus": "+{% more LUK from Obols",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -591,6 +628,7 @@
     "name": "Skilliest Statue",
     "description": "'EhExPee', 'Kachow', and 'Feasty' statues give {% higher bonuses",
     "bonus": "+{% higher bonuses",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -601,6 +639,7 @@
     "name": "Bliss N Chips",
     "description": "+{ Max LV to 'Happy Dude', and +} Max LV to Lucky Horseshoe",
     "bonus": "+{ Max LV & +} Max LV",
+    "real": true,
     "first": {"func": "add", "x1": 2, "x2": 0},
     "second": {"func": "add", "x1": 1, "x2": 0},
     "secondCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -611,6 +650,7 @@
     "name": "Colloquial Containers",
     "description": "Each Lv of 'Lotto Skills' Bubble raises max Lv of 'Sleepin On The Job' Talent, up to +{",
     "bonus": "+{ Max LV for Sleep On Job",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -621,6 +661,7 @@
     "name": "Maestro Transfusion",
     "description": "+{% Skill EXP Gain, and -}% Skill Efficiency. Affects all Skills.",
     "bonus": "+{% EXP gain & -}% Efficiency",
+    "real": true,
     "first": {"func": "add", "x1": 2.5, "x2": 0},
     "second": {"func": "decay", "x1": 120, "x2": 100},
     "secondCurve": {
@@ -649,6 +690,7 @@
     "name": "Crystal Countdown",
     "description": "Killing a Crystal or Giant lowers REQ Exp of a random skill by 2%. Stacks up to {%.",
     "bonus": "+{% max exp reduction",
+    "real": true,
     "first": {"func": "decay", "x1": 99, "x2": 72},
     "second": {"func": "add", "x1": 10, "x2": 1},
     "secondCurve": {
@@ -677,6 +719,7 @@
     "name": "Left Hand of Learning",
     "description": "+{% Skill EXP Gain for your other characters, if their Skill LV is lower than Maestro's.",
     "bonus": "+{% Skill EXP to family",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -696,6 +739,7 @@
     "name": "Right Hand of Action",
     "description": "+{% Skill Efficiency for your other characters, if their Skill LV is lower than Maestro's.",
     "bonus": "+{% Skill Eff to family",
+    "real": true,
     "first": {"func": "decay", "x1": 150, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -706,6 +750,7 @@
     "name": "Jman Was Better",
     "description": "+{ Talent Points for the 'Journeyman' tab. Maestro not worth the wait, eh?",
     "bonus": "+1 Journeyman Point",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -725,6 +770,7 @@
     "name": "Void Trial Rerun",
     "description": "Begin a Speedrun, lasts for {s. Gives } Void Talent Pts per portal unlocked from kills.",
     "bonus": "+{s Speedrun Total Time",
+    "real": true,
     "first": {"func": "bigBase", "x1": 150, "x2": 1.5},
     "second": {"func": "bigBase", "x1": 30, "x2": 0},
     "secondCurve": {"kind": "add", "per": 0, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -735,6 +781,7 @@
     "name": "Void Radius",
     "description": "Hits every mob within {px. Also gives +}% Multikill Per Tier for 20 sec if speedrunning.",
     "bonus": "+{px hit range",
+    "real": true,
     "first": {"func": "bigBase", "x1": 250, "x2": 2},
     "second": {"func": "bigBase", "x1": 400, "x2": 5},
     "secondCurve": {"kind": "add", "per": 5, "base": 400, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -745,6 +792,7 @@
     "name": "Bossing Vain",
     "description": "Boss kills count as portals. Also, each unique boss kill during the speedrun makes mobs respawn +}% faster",
     "bonus": "+}% Bonus per Boss Kill",
+    "real": true,
     "first": {"func": "add", "x1": 100, "x2": 0},
     "second": {"func": "decay", "x1": 80, "x2": 200},
     "secondCurve": {
@@ -773,6 +821,7 @@
     "name": "Quad Jab",
     "description": "Punches now hit a 4th time for {% dmg. The other hits do +}% more Dmg",
     "bonus": "+{% 4th Dmg & +} other Dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 15, "x2": 3},
     "second": {"func": "add", "x1": 0.5, "x2": 0},
     "secondCurve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -783,6 +832,7 @@
     "name": "Enhancement Eclipse",
     "description": "Enhances a new Talent for another class every 25 points invested, up to 250.",
     "bonus": "New Enhancement every 25 Pts",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -802,6 +852,7 @@
     "name": "Power Orb",
     "description": "+{% DMG for all characters, for every 50 Class LV they are over 200.",
     "bonus": "+{% DMG per 50 Class LV",
+    "real": true,
     "first": {"func": "decay", "x1": 25, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -812,6 +863,7 @@
     "name": "Eternal Str",
     "description": "+{ base STR for all characters. Also +} max LV to 'Fist of Rage'",
     "bonus": "+{ base STR and Max LV",
+    "real": true,
     "first": {"func": "add", "x1": 2, "x2": 0},
     "second": {"func": "add", "x1": 2, "x2": 0},
     "secondCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -822,6 +874,7 @@
     "name": "Eternal Agi",
     "description": "+{ base AGI for all characters. Also +} max LV to 'Quickness Boots'",
     "bonus": "+{ base AGI and Max LV",
+    "real": true,
     "first": {"func": "add", "x1": 2, "x2": 0},
     "second": {"func": "add", "x1": 2, "x2": 0},
     "secondCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -832,6 +885,7 @@
     "name": "Eternal Wis",
     "description": "+{ base WIS for all characters. Also +} max LV to 'Book of the Wise'",
     "bonus": "+{ base WIS and Max LV",
+    "real": true,
     "first": {"func": "add", "x1": 2, "x2": 0},
     "second": {"func": "add", "x1": 2, "x2": 0},
     "secondCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -842,6 +896,7 @@
     "name": "Eternal Luk",
     "description": "+{ base LUK for all characters. Also +} max LV to 'Lucky Horseshoe'",
     "bonus": "+{ base LUK and Max LV",
+    "real": true,
     "first": {"func": "add", "x1": 2, "x2": 0},
     "second": {"func": "add", "x1": 2, "x2": 0},
     "secondCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -861,6 +916,7 @@
     "name": "Exp Cultivation",
     "description": "+{% Class EXP for all characters.",
     "bonus": "+{% Class EXP",
+    "real": true,
     "first": {"func": "decay", "x1": 400, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -880,6 +936,7 @@
     "name": "Voodoo Statufication",
     "description": "All statues give {% higher Bonuses to all characters",
     "bonus": "+{% higher bonuses",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -899,6 +956,7 @@
     "name": "Species Epoch",
     "description": "+{% Critters and Souls per combined Trapping and Worship LV above 100",
     "bonus": "+{% Critters and Souls",
+    "real": true,
     "first": {"func": "decay", "x1": 10, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -918,6 +976,7 @@
     "name": "Master Of The System",
     "description": "+{% Multikill per tier per 5 maps of Speedrun highscore. Applies to all characters.",
     "bonus": "+{% Multikill per Tier",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -937,6 +996,7 @@
     "name": "Blood Marrow",
     "description": "+{% Multiplicative Meal Cooking Spd per total LV of all Meals upgraded on the Dinner Table Menu",
     "bonus": "+{% Meal Spd per Upg LV",
+    "real": true,
     "first": {"func": "decay", "x1": 2.1, "x2": 220},
     "second": null,
     "secondCurve": null
@@ -947,6 +1007,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -957,6 +1018,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -967,6 +1029,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -977,6 +1040,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -987,6 +1051,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -997,6 +1062,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1007,6 +1073,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1017,6 +1084,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1027,6 +1095,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1037,6 +1106,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1047,6 +1117,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1057,6 +1128,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1067,6 +1139,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1077,6 +1150,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1087,6 +1161,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1097,6 +1172,7 @@
     "name": "Happy Dude",
     "description": "Increases Exp Gain for all Skills by {%",
     "bonus": "+{% Exp Gain",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1116,6 +1192,7 @@
     "name": "Knucklebuster",
     "description": "Increases Critical Hit Damage by {%",
     "bonus": "+{% Critical Damage",
+    "real": true,
     "first": {"func": "decay", "x1": 30, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1135,6 +1212,7 @@
     "name": "Feather Flight",
     "description": "Increases Movement Speed by {%",
     "bonus": "+{% Move Speed",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1154,6 +1232,7 @@
     "name": "Extra Bags",
     "description": "Carry Capacity for materials is increased by {%",
     "bonus": "+{% Mat Carry Cap",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -1173,6 +1252,7 @@
     "name": "Sleepin' On The Job",
     "description": "AFK Gains Rate for Fighting is increased by {%",
     "bonus": "+{% AFK Gains Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 21, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1183,6 +1263,7 @@
     "name": "Bullseye",
     "description": "Increases base Accuracy when attacking all monsters by {",
     "bonus": "+{ Accuracy",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": {"func": "_", "x1": null, "x2": null},
     "secondCurve": null
@@ -1193,6 +1274,7 @@
     "name": "STR Summore",
     "description": "+{ Max Talent Level for 'Fist of Rage'",
     "bonus": "+{ Max Lv",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1203,6 +1285,7 @@
     "name": "Kapow!",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1213,6 +1296,7 @@
     "name": "Bullseye",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1223,6 +1307,7 @@
     "name": "Filler",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -1242,6 +1327,7 @@
     "name": "Brute Efficiency",
     "description": "Increases the total efficiency of all specialized skills by {%",
     "bonus": "+{% Efficiency",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0.02},
     "second": null,
     "secondCurve": null
@@ -1261,6 +1347,7 @@
     "name": "Meat Shank",
     "description": "Damage dealt is increased by {% for every power of 10 Max HP you have",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -1280,6 +1367,7 @@
     "name": "Critikill",
     "description": "Increases Critical Hit Damage by {%",
     "bonus": "+{% Critical Damage",
+    "real": true,
     "first": {"func": "decay", "x1": 52, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1299,6 +1387,7 @@
     "name": "Idle Brawling",
     "description": "AFK Gains Rate for Fighting is increased by {%",
     "bonus": "+{% AFK Gains Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1318,6 +1407,7 @@
     "name": "Idle Skilling",
     "description": "AFK Gains Rate for all Specialized Skills is increased by {%",
     "bonus": "+{% AFK Gains Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -1328,6 +1418,7 @@
     "name": "Power Strike",
     "description": "Slash forward dealing {% damage to up to 2 monsters",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "bigBase", "x1": 130, "x2": 3},
     "second": null,
     "secondCurve": null
@@ -1347,6 +1438,7 @@
     "name": "Whirl",
     "description": "Swing your weapon around you dealing {% damage to up to } monsters",
     "bonus": "+{% Damage & +} Mobs Hit",
+    "real": true,
     "first": {"func": "bigBase", "x1": 60, "x2": 1.5},
     "second": {"func": "intervalAdd", "x1": 5, "x2": 40},
     "secondCurve": {
@@ -1375,6 +1467,7 @@
     "name": "Health Overdrive",
     "description": "Increase max HP by {%",
     "bonus": "+{% HP",
+    "real": true,
     "first": {"func": "add", "x1": 0.5, "x2": 0.02},
     "second": null,
     "secondCurve": null
@@ -1394,6 +1487,7 @@
     "name": "Double Strike",
     "description": "Basic Attacks with Warrior Weapons have a {% chance to hit twice",
     "bonus": "{% Double Hit Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 110, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1404,6 +1498,7 @@
     "name": "Firmly Grasp It",
     "description": "Temporarily boosts base STR by { for } minutes",
     "bonus": "+{ STR & +} Mins",
+    "real": true,
     "first": {"func": "bigBase", "x1": 15, "x2": 1},
     "second": {"func": "intervalAdd", "x1": 2, "x2": 4},
     "secondCurve": {
@@ -1432,6 +1527,7 @@
     "name": "Strength In Numbers",
     "description": "STR's effect on both Damage and HP is increased by {%",
     "bonus": "+{% Effect",
+    "real": true,
     "first": {"func": "add", "x1": 0.75, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1442,6 +1538,7 @@
     "name": "'str'ess Tested Garb",
     "description": "All Equipment gives {% more STR than what's listed",
     "bonus": "+{% more STR from equips",
+    "real": true,
     "first": {"func": "add", "x1": 1.5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1452,6 +1549,7 @@
     "name": "Carry A Big Stick",
     "description": "The effect Weapon Power has on Damage Dealt is increased by {%",
     "bonus": "+{% Weapon Power Effect",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1462,6 +1560,7 @@
     "name": "Absolute Unit",
     "description": "+{ base STR",
     "bonus": "+{ STR",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1481,6 +1580,7 @@
     "name": "Haungry For Gold",
     "description": "Golden Food bonuses are increased by {%",
     "bonus": "+{% Bonus",
+    "real": true,
     "first": {"func": "decay", "x1": 55, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -1500,6 +1600,7 @@
     "name": "Big Pick",
     "description": "Swings forward and mines the rock with +{% bonus Mining Efficiency",
     "bonus": "+{% Efficiency",
+    "real": true,
     "first": {"func": "bigBase", "x1": 150, "x2": 15},
     "second": null,
     "secondCurve": null
@@ -1519,6 +1620,7 @@
     "name": "Copper Collector",
     "description": "Mining Efficiency is increased by +{% for every power of 10 Copper Ore in Storage Chest.",
     "bonus": "+{% efficiency",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 70},
     "second": null,
     "secondCurve": null
@@ -1538,6 +1640,7 @@
     "name": "Motherlode Miner",
     "description": "+{% base multi-ore drop chance. This can trigger up to 4 times in a row per swing.",
     "bonus": "+{% Multi-Ore Base Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1557,6 +1660,7 @@
     "name": "Tool Proficiency",
     "description": "Pickaxes give +{% more Mining Power than whats listed for every 10 Mining Lv you have",
     "bonus": "+{% POW per 10 Mining Lv",
+    "real": true,
     "first": {"func": "decay", "x1": 16, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -1567,6 +1671,7 @@
     "name": "Tempestuous Emotions",
     "description": "Increases Exp Gain for all Specialized Skills by {%",
     "bonus": "+{% Exp Gain",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1586,6 +1691,7 @@
     "name": "Bear Swipe",
     "description": "A big ol' bear claw swipes up to 5 monsters in front of you, dealing }% damage",
     "bonus": "+}% dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 3, "x2": 30},
     "second": {"func": "bigBase", "x1": 160, "x2": 1},
     "secondCurve": {"kind": "add", "per": 1, "base": 160, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -1596,6 +1702,7 @@
     "name": "Axe Hurl",
     "description": "Throws axe in a downward arc, which deals {% dmg to up to } monsters.",
     "bonus": "+{% dmg & +} mobs",
+    "real": true,
     "first": {"func": "bigBase", "x1": 150, "x2": 1},
     "second": {"func": "intervalAdd", "x1": 2, "x2": 50},
     "secondCurve": {
@@ -1615,6 +1722,7 @@
     "name": "Mocking Shout",
     "description": "Every 0.5 sec, monsters move toward you and heal for {% HP. Lasts for } seconds",
     "bonus": "+1% heal, +} sec",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": {"func": "bigBase", "x1": 20, "x2": 0.2},
     "secondCurve": {
@@ -1643,6 +1751,7 @@
     "name": "No Pain No Gain",
     "description": "Reduces max HP by {%, increases damage by }%. Also, you take double damage.",
     "bonus": "-{% HP & +}% damage",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 30},
     "second": {"func": "decay", "x1": 100, "x2": 50},
     "secondCurve": {
@@ -1671,6 +1780,7 @@
     "name": "Monster Decimator",
     "description": "There is a {% chance for a monster kill to be counted as double for opening portals and killcount.",
     "bonus": "+{% double count chance",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1690,6 +1800,7 @@
     "name": "Apocalypse Zow",
     "description": "+{% Dmg for every monster you kill over 100,000 times. Counts } monster types",
     "bonus": "+{% Dmg & +1 mob type",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 2, "x2": 33},
     "second": {"func": "add", "x1": 1, "x2": 0},
     "secondCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -1709,6 +1820,7 @@
     "name": "Fistful Of Obol",
     "description": "Obols give +{% more STR than what's listed",
     "bonus": "+{% more STR from Obols",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1728,6 +1840,7 @@
     "name": "Strongest Statues",
     "description": "'Power', 'Mining', and 'Oceanman' statues give {% higher bonuses",
     "bonus": "+{% higher bonuses",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1747,6 +1860,7 @@
     "name": "Blind Adrenaline",
     "description": "+}% Damage. -}% Mastery. Mastery is how big your min damage is compared to max.",
     "bonus": "+{% Dmg & -}% Mastery",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 50},
     "second": {"func": "decay", "x1": 20, "x2": 50},
     "secondCurve": {
@@ -1766,6 +1880,7 @@
     "name": "Beefy Bottles",
     "description": "Each Lv of 'Warriors Rule' Bubble raises max Lv of 'CritiKill' Talent, up to +{",
     "bonus": "+{ Max LV for Critikill Talent",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1785,6 +1900,7 @@
     "name": "Worming Undercover",
     "description": "{% chance to wake the sleeper agent worm within the fish, letting you instantly catch",
     "bonus": "+1% Chance",
+    "real": true,
     "first": {"func": "bigBase", "x1": 9.3, "x2": 0.7},
     "second": null,
     "secondCurve": null
@@ -1795,6 +1911,7 @@
     "name": "Bobbin' Bobbers",
     "description": "+{% Minigame reward, and +1 Fishing Power per pt of your Highscore, up to +}",
     "bonus": "+{% reward & +} Cap",
+    "real": true,
     "first": {"func": "bigBase", "x1": 12, "x2": 3},
     "second": {"func": "intervalAdd", "x1": 5, "x2": 3},
     "secondCurve": {
@@ -1814,6 +1931,7 @@
     "name": "All Fish Diet",
     "description": "+{% Fishing EXP, since like, fish is brain food and so it makes sense that... eh forget it.",
     "bonus": "+1.5% Fishing EXP",
+    "real": true,
     "first": {"func": "add", "x1": 1.5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1833,6 +1951,7 @@
     "name": "Catching Some Zzz's",
     "description": "+{% Away Gains for Fishing only. Just fishing. It totally doesn't boost anything else!",
     "bonus": "+{% Fishing Away Gains",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -1843,6 +1962,7 @@
     "name": "Back To Basics",
     "description": "+{ Talent Points for the 'Warrior' talent tab, and +10 dmg to these Talents' feelings!",
     "bonus": "+1 Talent Pt",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -1853,6 +1973,7 @@
     "name": "Shockwave Slash",
     "description": "Slash forward, causing a shockwave which deals {% dmg to up to } enemies",
     "bonus": "+{% DMG & +} Mobs hit",
+    "real": true,
     "first": {"func": "bigBase", "x1": 175, "x2": 2},
     "second": {"func": "intervalAdd", "x1": 3, "x2": 30},
     "secondCurve": {
@@ -1881,6 +2002,7 @@
     "name": "Daggerang",
     "description": "Throw a dagger which comes right back to you, dealing {% Dmg to up to } mobs",
     "bonus": "+{% DMG & +} Mobs hit",
+    "real": true,
     "first": {"func": "bigBase", "x1": 200, "x2": 1.5},
     "second": {"func": "intervalAdd", "x1": 4, "x2": 30},
     "secondCurve": {
@@ -1909,6 +2031,7 @@
     "name": "Bricky Skin",
     "description": "Block {% of all damage. Also, passively gives +} base DEF at all times, even when not in use!",
     "bonus": "+{% Block, +} Base DEF",
+    "real": true,
     "first": {"func": "bigBase", "x1": 20, "x2": 0.4},
     "second": {"func": "intervalAdd", "x1": 1, "x2": 3},
     "secondCurve": {
@@ -1937,6 +2060,7 @@
     "name": "Mastery Up",
     "description": "+{% Mastery. This affects how big your minimum damage is compared to max damage!",
     "bonus": "+{% Mastery",
+    "real": true,
     "first": {"func": "decay", "x1": 18, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -1956,6 +2080,7 @@
     "name": "Balanced Spirit",
     "description": "Boosts Accuracy and DEF by +{%, but lowers damage by -}%",
     "bonus": "+{% Acc/DEF, -}% Dmg",
+    "real": true,
     "first": {"func": "decay", "x1": 25, "x2": 50},
     "second": {"func": "decay", "x1": 39, "x2": 40},
     "secondCurve": {
@@ -1984,6 +2109,7 @@
     "name": "Precision Power",
     "description": "+{% Dmg per Refinery Rank if accuracy is 1.5x higher than needed for 100% hit chance",
     "bonus": "+{% Dmg if ACC big",
+    "real": true,
     "first": {"func": "decay", "x1": 11, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -1994,6 +2120,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2013,6 +2140,7 @@
     "name": "Shieldiest Statues",
     "description": "'Power', 'Mining', and 'Defence' statues give {% higher bonuses",
     "bonus": "+{% higher bonuses",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -2023,6 +2151,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2033,6 +2162,7 @@
     "name": "Blocky Bottles",
     "description": "Each Lv of 'Warriors Rule' Bubble raises max Lv of 'Meat Shank' Talent, up to +{",
     "bonus": "+{ Max LV for Meat Shank",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -2052,6 +2182,7 @@
     "name": "Refinery Throttle",
     "description": "Automatically trigger { Refinery Cycles. Still costs materials, though.",
     "bonus": "+1 Cycle Every 8 Lvs",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 3, "x2": 8},
     "second": null,
     "secondCurve": null
@@ -2071,6 +2202,7 @@
     "name": "Redox Rates",
     "description": "+{% Build Speed per power of 10 Redox Salts in your Storage Chest",
     "bonus": "+{% Build Spd",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 70},
     "second": null,
     "secondCurve": null
@@ -2081,6 +2213,7 @@
     "name": "Sharper Saws",
     "description": "+{% Construction EXP gain. More like Cogstruction am I right fellas?",
     "bonus": "+{% Construction EXP",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -2100,6 +2233,7 @@
     "name": "Super Samples",
     "description": "+{% Sample Size when taking Samples for the 3d printer.",
     "bonus": "+{% Sample Size",
+    "real": true,
     "first": {"func": "decay", "x1": 9, "x2": 75},
     "second": null,
     "secondCurve": null
@@ -2110,6 +2244,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2129,6 +2264,7 @@
     "name": "Fired Up",
     "description": "Inflame yourself for {s, boosting attack spd. Basic attacks refresh time you are inflamed.",
     "bonus": "+{s Inflame Timer",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 7, "x2": 15},
     "second": null,
     "secondCurve": null
@@ -2148,6 +2284,7 @@
     "name": "Combustion",
     "description": "If inflamed, set off a combustion explosion which deals {% dmg to up to } mobs near you",
     "bonus": "+{% DMG & +} Mobs hit",
+    "real": true,
     "first": {"func": "bigBase", "x1": 300, "x2": 1.5},
     "second": {"func": "intervalAdd", "x1": 13, "x2": 20},
     "secondCurve": {
@@ -2176,6 +2313,7 @@
     "name": "Serrated Swipe",
     "description": "Slashes repeatedly if you're inflamed, dealing {% dmg to a max of } mobs",
     "bonus": "+{% dmg & +} Mob",
+    "real": true,
     "first": {"func": "bigBase", "x1": 40, "x2": 0.4},
     "second": {"func": "intervalAdd", "x1": 2, "x2": 50},
     "secondCurve": {
@@ -2204,6 +2342,7 @@
     "name": "Ember Bear",
     "description": "Ignites the bear claw, boosting max mobs hit to 12 and multihit by {%",
     "bonus": "+{% Claw Multihit chance",
+    "real": true,
     "first": {"func": "decay", "x1": 250, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2223,6 +2362,7 @@
     "name": "Ferocity Strike",
     "description": "Basic Attacks with Warrior Weapons have a {% chance to hit again",
     "bonus": "{% Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -2242,6 +2382,7 @@
     "name": "Tough Steaks",
     "description": "+{ Weapon Power for every 10 Cooking Lvs of this character.",
     "bonus": "+{ Wep Power per 10 Lv",
+    "real": true,
     "first": {"func": "decay", "x1": 10, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2261,6 +2402,7 @@
     "name": "Charred Skulls",
     "description": "+{% Kill per Kill per 1000 STR. Each kill is worth more for opening portals and Deathnote!",
     "bonus": "+{% Kill Per Kill Per 1000",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2280,6 +2422,7 @@
     "name": "Skill Strengthen",
     "description": "STR has a {% larger impact on Skill Efficiency. Also, +} STR.",
     "bonus": "+{% impact & } STR",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 80},
     "second": {"func": "intervalAdd", "x1": 1, "x2": 2},
     "secondCurve": {
@@ -2308,6 +2451,7 @@
     "name": "Overblown Testosterone",
     "description": "+{% STR, and +} Max Talent Lv for 'Fist of Rage'",
     "bonus": "+{% STR & +} Max LV",
+    "real": true,
     "first": {"func": "decay", "x1": 15, "x2": 100},
     "second": {"func": "add", "x1": 1, "x2": 0},
     "secondCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -2327,6 +2471,7 @@
     "name": "The Family Guy",
     "description": "+{% larger Family Bonuses than what is displayed from bonuses given by this player",
     "bonus": "+{% Bonus",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2346,6 +2491,7 @@
     "name": "Taste Test",
     "description": "Finishes all recipes, but the kitchens keep {% of the fire.",
     "bonus": "+{% of the Fire Kept",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2365,6 +2511,7 @@
     "name": "Apocalypse Chow",
     "description": "+{% Cooking EXP and Eff for every mob you kill over 1m times up to } mobs",
     "bonus": "+{% Bonus & +} Mob",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 100},
     "second": {"func": "add", "x1": 1, "x2": 0},
     "secondCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -2384,6 +2531,7 @@
     "name": "Waiting To Cool",
     "description": "+{% Cooking AFK Gains rate. Gotta wait for things to cool by the window sill!",
     "bonus": "+{% AFK Gains rate",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -2403,6 +2551,7 @@
     "name": "Overflowing Ladle",
     "description": "Ladles used on this character give +{% more AFK time than normal",
     "bonus": "+{% Better Ladles",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -2422,6 +2571,7 @@
     "name": "Symbols Of Beyond ~r",
     "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
     "bonus": "+1 all LVs every 20 LVs",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 1, "x2": 20},
     "second": null,
     "secondCurve": null
@@ -2432,6 +2582,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2442,6 +2593,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2452,6 +2604,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2462,6 +2615,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2472,6 +2626,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2482,6 +2637,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2492,6 +2648,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2502,6 +2659,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2512,6 +2670,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2522,6 +2681,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2532,6 +2692,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2542,6 +2703,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2552,6 +2714,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2562,6 +2725,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2572,6 +2736,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2591,6 +2756,7 @@
     "name": "Knightly Disciple",
     "description": "Spawn a knight disciple who generates shockwaves for { sec.",
     "bonus": "+0.15 sec duration",
+    "real": true,
     "first": {"func": "bigBase", "x1": 10, "x2": 0.15},
     "second": null,
     "secondCurve": null
@@ -2601,6 +2767,7 @@
     "name": "Mega Mongorang",
     "description": "Your daggerang is now +{% larger in size, and hits up to } more mobs.",
     "bonus": "+{% Size & +} Mobs",
+    "real": true,
     "first": {"func": "bigBase", "x1": 100, "x2": 2},
     "second": {"func": "intervalAdd", "x1": 2, "x2": 25},
     "secondCurve": {
@@ -2629,6 +2796,7 @@
     "name": "Divine Intervention",
     "description": "While active if all mobs on screen are dead, instantly revive all. Also +{% crit dmg",
     "bonus": "+{% crit dmg",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -2648,6 +2816,7 @@
     "name": "Orb Of Remembrance",
     "description": "+1% active EXP and Drop Rate per mob kill shown above Orb. Orb lasts for { sec",
     "bonus": "+0.4 sec Duration",
+    "real": true,
     "first": {"func": "bigBase", "x1": 30, "x2": 0.4},
     "second": null,
     "secondCurve": null
@@ -2667,6 +2836,7 @@
     "name": "Imbued Shockwaves",
     "description": "Every basic attack with a spear has a {% chance of sending out a shockwave.",
     "bonus": "+{% shockwave chance",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2686,6 +2856,7 @@
     "name": "Gamer Strength",
     "description": "+{ Weapon Power for every 10 Gaming Lvs of this character.",
     "bonus": "+{ Wep Power per 10 Lv",
+    "real": true,
     "first": {"func": "decay", "x1": 7, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2696,6 +2867,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2706,6 +2878,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2716,6 +2889,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2726,6 +2900,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2745,6 +2920,7 @@
     "name": "Undying Passion",
     "description": "+{% Chance to get Gaming AFK progress when claiming AFK gains, but not from candy.",
     "bonus": "+{% chance",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2764,6 +2940,7 @@
     "name": "1000 Hours Played",
     "description": "+{% Gaming EXP gain for all characters!",
     "bonus": "+{% Gaming EXP",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2783,6 +2960,7 @@
     "name": "Bitty Litty",
     "description": "+{% Bits gained per Gaming LV, no matter which character you're on!",
     "bonus": "+{% bits per gaming lv",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -2802,6 +2980,7 @@
     "name": "King Of The Remembered",
     "description": "+{% printer output for every POW 10 kills ever done with the rememberance orb.",
     "bonus": "+{% printer output",
+    "real": true,
     "first": {"func": "decay", "x1": 5, "x2": 150},
     "second": null,
     "secondCurve": null
@@ -2812,6 +2991,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2822,6 +3002,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2832,6 +3013,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2842,6 +3024,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2852,6 +3035,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2862,6 +3046,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2872,6 +3057,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2882,6 +3068,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2892,6 +3079,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2902,6 +3090,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2912,6 +3101,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2922,6 +3112,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2932,6 +3123,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2942,6 +3134,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2952,6 +3145,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2962,6 +3156,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -2981,6 +3176,7 @@
     "name": "Wraith Form",
     "description": "Enter/Exit Wraith Form to collect Bones from mobs, while coping with new combat stats. Also gives +{% Wraith DMG",
     "bonus": "+{% Wraith Form DMG",
+    "real": true,
     "first": {"func": "decay", "x1": 250, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -3000,6 +3196,7 @@
     "name": "Grimoire",
     "description": "Opens the Grimoire, which upgrades Wraith Form and much more. Also gives a passive +{% boost to Bones found.",
     "bonus": "+{% Bones Found",
+    "real": true,
     "first": {"func": "decay", "x1": 150, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -3019,6 +3216,7 @@
     "name": "Sentinel Axes",
     "description": "All axes are now +{% bigger and hits } more mobs. You also throw axes every basic attack.",
     "bonus": "+{% Size & +} Mobs",
+    "real": true,
     "first": {"func": "bigBase", "x1": 30, "x2": 0.4},
     "second": {"func": "intervalAdd", "x1": 1, "x2": 50},
     "secondCurve": {
@@ -3047,6 +3245,7 @@
     "name": "Graveyard Shift",
     "description": "Spawns a Horde. When killed, respawns and boosts Bones found by +{%. Also normal mobs respawn +}% faster.",
     "bonus": "+{% Bones +}% Respawn",
+    "real": true,
     "first": {"func": "decay", "x1": 3, "x2": 200},
     "second": {"func": "decay", "x1": 600, "x2": 120},
     "secondCurve": {
@@ -3075,6 +3274,7 @@
     "name": "Detonation",
     "description": "{% chance to trigger a combustion explosion when defeating a horde. Also, +}% larger combustion range",
     "bonus": "+{% chance & +}% range",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 300},
     "second": {"func": "decay", "x1": 200, "x2": 200},
     "secondCurve": {
@@ -3103,6 +3303,7 @@
     "name": "Marauder Style",
     "description": "+{% Wraith DMG and Accuracy per 100 Grimoire Upgrades total",
     "bonus": "+{% DMG & Acc",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -3122,6 +3323,7 @@
     "name": "Bulwark Style",
     "description": "+{% Wraith Defence and HP per 100 Grimoire Upgrades total",
     "bonus": "+{% Defence and HP",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -3141,6 +3343,7 @@
     "name": "Famine O' Fish",
     "description": "+{% Wraith Crit Chance, and +}% Wraith Crit DMG, per POW 10 Fishing Efficiency",
     "bonus": "+{% crit, +}% dmg",
+    "real": true,
     "first": {"func": "decay", "x1": 4, "x2": 200},
     "second": {"func": "decay", "x1": 14, "x2": 170},
     "secondCurve": {
@@ -3160,6 +3363,7 @@
     "name": "Built Different",
     "description": "+{ base STR",
     "bonus": "+{ STR",
+    "real": true,
     "first": {"func": "add", "x1": 5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -3179,6 +3383,7 @@
     "name": "Ribbon Winning",
     "description": "There's a {% chance to get an extra ribbon every day! Works for all players of course.",
     "bonus": "+{% Xtra Ribbon Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 300, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -3198,6 +3403,7 @@
     "name": "Mass Irrigation",
     "description": "{x Crop Evo chance. Also, instagrows give 2x more growth for selected crop, and also grow all crops above and below!",
     "bonus": "+{x Crop Evo Chance",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 50, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -3208,6 +3414,7 @@
     "name": "Agricultural 'preciation",
     "description": "+{% Farming EXP and +{% Land Rank EXP gain. Works on all characters!",
     "bonus": "+{% Farming & Rank EXP",
+    "real": true,
     "first": {"func": "add", "x1": 2, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -3227,6 +3434,7 @@
     "name": "Dank Ranks",
     "description": "All bonuses in Land Rank Database gives a {x higher bonus!",
     "bonus": "+{x bonus",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 2, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -3246,6 +3454,7 @@
     "name": "Wraith Overlord",
     "description": "+{% DMG MULTI for all characters per POW 10 wraith bones ever collected.",
     "bonus": "+{% DMG per POW 10",
+    "real": true,
     "first": {"func": "decay", "x1": 2, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -3265,6 +3474,7 @@
     "name": "Apocalypse Wow",
     "description": "+{% Gold Food Effect for every monster you kill 1 billion times on this class. Bonus works for all players!",
     "bonus": "+{% Gold Food effect",
+    "real": true,
     "first": {"func": "decay", "x1": 2, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -3275,6 +3485,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3285,6 +3496,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3295,6 +3507,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3305,6 +3518,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3315,6 +3529,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3325,6 +3540,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3335,6 +3551,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3345,6 +3562,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3355,6 +3573,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3365,6 +3584,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3375,6 +3595,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3385,6 +3606,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3395,6 +3617,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3405,6 +3628,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3415,6 +3639,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3434,6 +3659,7 @@
     "name": "Castle Convene",
     "description": "Teleports you to the Royal Castle. Also, +{% Resource Collection Rate for all outposts!",
     "bonus": "+{% Resource Collection",
+    "real": true,
     "first": {"func": "decay", "x1": 120, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -3453,6 +3679,7 @@
     "name": "Royal Armory",
     "description": "Opens the Royal Armory, letting you spend Royal Resources to expand your Kingdom. Also, +{% Resource Collection!",
     "bonus": "+{% Resource Collection",
+    "real": true,
     "first": {"func": "decay", "x1": 150, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -3472,6 +3699,7 @@
     "name": "Guardian Disciple",
     "description": "Spawn a Guardian Disciple for { sec, who throw daggerangs and make mobs who respawn nearby Regal Mobs.",
     "bonus": "+0.1 sec duration",
+    "real": true,
     "first": {"func": "bigBase", "x1": 15, "x2": 0.1},
     "second": null,
     "secondCurve": null
@@ -3491,6 +3719,7 @@
     "name": "Orb Of Verisimilitude",
     "description": "The Orb lasts +{ seconds longer, and now gets +2 kills from Regal Mobs.",
     "bonus": "+{s Orb Duration",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -3510,6 +3739,7 @@
     "name": "Regal Intervention",
     "description": "When D.I. respawns all monsters, there's a {% chance that } Regal mobs are spawned too!",
     "bonus": "+{% chance & +} mobs",
+    "real": true,
     "first": {"func": "decay", "x1": 5, "x2": 150},
     "second": {"func": "intervalAdd", "x1": 5, "x2": 20},
     "secondCurve": {
@@ -3538,6 +3768,7 @@
     "name": "Industrial Politics",
     "description": "All outposts get a {x boost to their Resource Collection Rate",
     "bonus": "+{x Resource Collection",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 6, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -3557,6 +3788,7 @@
     "name": "Warbound Politics",
     "description": "All forms of clearing mobs to build outposts, via Militia or Yourself, is {x more effective",
     "bonus": "+{x Mob Clearing",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 5, "x2": 400},
     "second": null,
     "secondCurve": null
@@ -3576,6 +3808,7 @@
     "name": "Aesthetic Politics",
     "description": "Monsters in outposts drop Marble {x more often",
     "bonus": "+{x Marble Drop Rate",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 1.6, "x2": 400},
     "second": null,
     "secondCurve": null
@@ -3586,6 +3819,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3605,6 +3839,7 @@
     "name": "Lil' Orblets",
     "description": "The Orb drops 1 orblet every 1000 kills, with a {% chance to drop two. Use this talent to open the Orblet shop!",
     "bonus": "+{% chance for 2x Orblets",
+    "real": true,
     "first": {"func": "decay", "x1": 110, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -3624,6 +3859,7 @@
     "name": "Amber Hoard",
     "description": "All Spelunking Shop upgrades are {% cheaper for every total Royal Statue LV you have.",
     "bonus": "{% Cheaper Upg",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -3643,6 +3879,7 @@
     "name": "Spelunking Specialty",
     "description": "+{% Max Stamina and }x Spelunking EXP gain. This works on all characters!",
     "bonus": "+{% Max & }x EXP",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 250},
     "second": {"func": "decayMulti", "x1": 15, "x2": 250},
     "secondCurve": {
@@ -3671,6 +3908,7 @@
     "name": "Pit O' Pages",
     "description": "{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars.",
     "bonus": "{x Eff & }% Speed",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 5, "x2": 300},
     "second": {"func": "bigBase", "x1": 30, "x2": 2},
     "secondCurve": {"kind": "add", "per": 2, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -3690,6 +3928,7 @@
     "name": "Grand Vein",
     "description": "{x higher Grand Discovery Chance in Spelunking. Works on all characters!",
     "bonus": "{x G.D. chance",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 20, "x2": 400},
     "second": null,
     "secondCurve": null
@@ -3709,6 +3948,7 @@
     "name": "Graded Rate",
     "description": "+{% Drop Rate per Resource Grade across all worlds.",
     "bonus": "+{% DR per Grade",
+    "real": true,
     "first": {"func": "decay", "x1": 3, "x2": 500},
     "second": null,
     "secondCurve": null
@@ -3719,6 +3959,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3729,6 +3970,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3739,6 +3981,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3749,6 +3992,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3759,6 +4003,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3769,6 +4014,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3779,6 +4025,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3789,6 +4036,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3799,6 +4047,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3809,6 +4058,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3819,6 +4069,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3829,6 +4080,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3839,6 +4091,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3849,6 +4102,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3859,6 +4113,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3869,6 +4124,7 @@
     "name": "Health Booster",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3879,6 +4135,7 @@
     "name": "Mana Booster",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3889,6 +4146,7 @@
     "name": "Knowledge Booster",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3899,6 +4157,7 @@
     "name": "Spare Change",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3909,6 +4168,7 @@
     "name": "Beginners Luck",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3919,6 +4179,7 @@
     "name": "Sharpened Axe",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3929,6 +4190,7 @@
     "name": "Gilded Sword",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3939,6 +4201,7 @@
     "name": "Kapow!",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3958,6 +4221,7 @@
     "name": "Elusive Efficiency",
     "description": "Increases the total efficiency of all specialized skills by {%",
     "bonus": "+{% Efficiency",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0.02},
     "second": null,
     "secondCurve": null
@@ -3968,6 +4232,7 @@
     "name": "Bucklered Up",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -3978,6 +4243,7 @@
     "name": "Focused Soul",
     "description": "EXP Gain for all Specialized Skills is increased by {%",
     "bonus": "+{% EXP gain in Spec Skills",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -3997,6 +4263,7 @@
     "name": "Featherweight",
     "description": "Increases Movement Speed by {% so you can outrun those slowpoke Warriors and Mages",
     "bonus": "+{% Move Speed",
+    "real": true,
     "first": {"func": "decay", "x1": 25, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -4016,6 +4283,7 @@
     "name": "I See You",
     "description": "Increases Critical Hit Chance by {%",
     "bonus": "+{% Crit Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 27, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -4035,6 +4303,7 @@
     "name": "Idle Shooting",
     "description": "AFK Gains Rate for Fighting is increased by {%",
     "bonus": "+{% AFK Gains Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -4054,6 +4323,7 @@
     "name": "Broken Time",
     "description": "Production Speed in all Town Skills is increased by {%",
     "bonus": "+{% Production Speed",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 75},
     "second": null,
     "secondCurve": null
@@ -4064,6 +4334,7 @@
     "name": "Piercing Arrow",
     "description": "Shoots an arrow that deals {% damage to up to } monsters",
     "bonus": "+{% Damage & +} Mobs Hit",
+    "real": true,
     "first": {"func": "bigBase", "x1": 125, "x2": 2},
     "second": {"func": "intervalAdd", "x1": 5, "x2": 50},
     "secondCurve": {
@@ -4083,6 +4354,7 @@
     "name": "Kung Fu Kick",
     "description": "Pushes back nearby monsters by { pixels while dealing }% damage",
     "bonus": "+{ pixels & +}% DMG",
+    "real": true,
     "first": {"func": "bigBase", "x1": 25, "x2": 1},
     "second": {"func": "bigBase", "x1": 60, "x2": 2},
     "secondCurve": {"kind": "add", "per": 2, "base": 60, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -4102,6 +4374,7 @@
     "name": "Hema Overdrive",
     "description": "Increase max HP and max MP by {%",
     "bonus": "+{% HP and MP",
+    "real": true,
     "first": {"func": "add", "x1": 0.4, "x2": 0.01},
     "second": null,
     "secondCurve": null
@@ -4112,6 +4385,7 @@
     "name": "Strafe",
     "description": "Temporarily boosts Movement Speed by {% for } minutes",
     "bonus": "+{% Speed & +} Mins",
+    "real": true,
     "first": {"func": "bigBase", "x1": 5, "x2": 0.3},
     "second": {"func": "intervalAdd", "x1": 2, "x2": 15},
     "secondCurve": {
@@ -4140,6 +4414,7 @@
     "name": "Have Another!",
     "description": "Basic Attacks have a {% chance to fire 1 additional arrow",
     "bonus": "+{% Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 120, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -4150,6 +4425,7 @@
     "name": "Talented Reinvestor",
     "description": "Gives { extra Talent Point in the 'Calm Basics' Talent Tab",
     "bonus": "+{ more Pts per } AGI",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4160,6 +4436,7 @@
     "name": "Garb Of Un'agi'ng Quality",
     "description": "All Equipment gives {% more AGI than what's listed",
     "bonus": "+{% more AGI from equips",
+    "real": true,
     "first": {"func": "add", "x1": 1.5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4170,6 +4447,7 @@
     "name": "High Polymer Limbs",
     "description": "The effect Weapon Power has on Damage Dealt is increased by {%",
     "bonus": "+{% Weapon Power Effect",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4180,6 +4458,7 @@
     "name": "Sanic Speed",
     "description": "+{ base AGI",
     "bonus": "+{ AGI",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4199,6 +4478,7 @@
     "name": "Robbinghood",
     "description": "Monster drop rate increased by {%",
     "bonus": "+{% rarity",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 65},
     "second": null,
     "secondCurve": null
@@ -4218,6 +4498,7 @@
     "name": "Smeltin' Erryday",
     "description": "Every kill has a {% chance to give } seconds of instant forge progress",
     "bonus": "+{% for } forge secs",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 80},
     "second": {"func": "intervalAdd", "x1": 1, "x2": 60},
     "secondCurve": {
@@ -4246,6 +4527,7 @@
     "name": "Acme Anvil",
     "description": "Get 1 Anvil Production Point, and also gain +{ extra pts every 10 Smithing Lvs",
     "bonus": "+{ extra pts",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 1, "x2": 15},
     "second": null,
     "secondCurve": null
@@ -4265,6 +4547,7 @@
     "name": "Yea I Already Know",
     "description": "Start with {% exp per 250 AGI when you lv up any Specialized Skill. Caps at }%.",
     "bonus": "+{% Exp, and +}% Cap",
+    "real": true,
     "first": {"func": "decay", "x1": 5, "x2": 90},
     "second": {"func": "intervalAdd", "x1": 5, "x2": 10},
     "secondCurve": {
@@ -4293,6 +4576,7 @@
     "name": "Godly Creation",
     "description": "{% chance to apply a special bonus to any equip crafted at the anvil.",
     "bonus": "+{% Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 75},
     "second": null,
     "secondCurve": null
@@ -4312,6 +4596,7 @@
     "name": "Veins Of The Infernal",
     "description": "Increases Damage Dealt by {% every 10 Smithing Levels (Capped at Smithing Lv 100)",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "decay", "x1": 35, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -4331,6 +4616,7 @@
     "name": "Homing Arrows",
     "description": "Fires { arrows into the air, which seek out nearby monsters and deal }% damage",
     "bonus": "+{ arrow & +}% damage",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 2, "x2": 15},
     "second": {"func": "bigBase", "x1": 27, "x2": 3},
     "secondCurve": {"kind": "add", "per": 3, "base": 27, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -4350,6 +4636,7 @@
     "name": "Magic Shortbow",
     "description": "Magic shortbows fire at your target, and up to { nearby monsters, for }% damage",
     "bonus": "+{ monsters & +}% dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 2, "x2": 20},
     "second": {"func": "bigBase", "x1": 47, "x2": 3},
     "secondCurve": {"kind": "add", "per": 3, "base": 47, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -4369,6 +4656,7 @@
     "name": "Flax Instastring",
     "description": "Basic attacks have a {% chance to spawn a Magic Shortbow.",
     "bonus": "+{% trigger chance",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -4388,6 +4676,7 @@
     "name": "Extendo Rangeo",
     "description": "Attack range is increased by +{ Pixels, and +}% accuracy, for a few minutes",
     "bonus": "+{px Range & +} mins",
+    "real": true,
     "first": {"func": "bigBase", "x1": 19.5, "x2": 0.5},
     "second": {"func": "decay", "x1": 40, "x2": 60},
     "secondCurve": {
@@ -4416,6 +4705,7 @@
     "name": "Woah, That Was Fast!",
     "description": "All attack talent cooldowns are {% lower. No, not regular attacks lol",
     "bonus": "+{% lower cooldowns",
+    "real": true,
     "first": {"func": "decay", "x1": 30, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -4435,6 +4725,7 @@
     "name": "Speedna",
     "description": "+{% Damage for every 15% movement spd you have above 100% (Capped at 1000% Spd)",
     "bonus": "+{% damage",
+    "real": true,
     "first": {"func": "decay", "x1": 45, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -4454,6 +4745,7 @@
     "name": "Shoeful Of Obol",
     "description": "Obols give +{% more AGI than what is listed",
     "bonus": "+{% more AGI",
+    "real": true,
     "first": {"func": "decay", "x1": 135, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -4473,6 +4765,7 @@
     "name": "Shwifty Statues",
     "description": "'Speed', 'Anvil', and 'Ol Reliable' statues give +{% more bonus",
     "bonus": "+{% higher bonuses",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -4483,6 +4776,7 @@
     "name": "Agi Again",
     "description": "+{ Max Talent Level for 'Quickness Boots'",
     "bonus": "+{ Max Lv",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4493,6 +4787,7 @@
     "name": "Velocity Vessels",
     "description": "Each Lv of 'Archer or Bust' Bubble raises max Lv of 'Featherweight', up to +{",
     "bonus": "+{ Max LV cap",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4512,6 +4807,7 @@
     "name": "Teleki'net'ic Logs",
     "description": "+{% Catching Efficiency for every power of 10 Oak Logs in the storage chest",
     "bonus": "+{% Efficiency",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 70},
     "second": null,
     "secondCurve": null
@@ -4522,6 +4818,7 @@
     "name": "Briar Patch Runner",
     "description": "AGI has a +{% larger effect on Catching Efficiency than normal",
     "bonus": "+{% effect",
+    "real": true,
     "first": {"func": "add", "x1": 0.5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4532,6 +4829,7 @@
     "name": "Bug Enthusiast",
     "description": "+{% Catching EXP. You're one step closer to figuring out how butter can fly!",
     "bonus": "+{% Catching EXP",
+    "real": true,
     "first": {"func": "add", "x1": 1.5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4551,6 +4849,7 @@
     "name": "Sunset On The Hives",
     "description": "+{% Away Gain for Catching Hint:Useful for when you idle on catching!",
     "bonus": "+{% Away Gains",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -4561,6 +4860,7 @@
     "name": "Previous Points",
     "description": "+{ Talent Points for the 'Archer' talent tab. But,what's wrong with these talents?",
     "bonus": "+1 Talent Pt",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4571,6 +4871,7 @@
     "name": "360 Noscope",
     "description": "Deal {% DMG split between all hit monsters. The more mobs hit, the less dmg done",
     "bonus": "+{% damage",
+    "real": true,
     "first": {"func": "bigBase", "x1": 225, "x2": 3},
     "second": null,
     "secondCurve": null
@@ -4590,6 +4891,7 @@
     "name": "Bear Trap",
     "description": "Lay down { bear traps that deal }% dmg when a monster triggers it",
     "bonus": "+{ Traps & +}% Dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 2, "x2": 30},
     "second": {"func": "bigBase", "x1": 150, "x2": 2},
     "secondCurve": {"kind": "add", "per": 2, "base": 150, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -4609,6 +4911,7 @@
     "name": "Uwu Rawrrr",
     "description": "When mobs die, their respawn time is { seconds faster!",
     "bonus": "+{ seconds faster",
+    "real": true,
     "first": {"func": "decay", "x1": 55, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -4628,6 +4931,7 @@
     "name": "Stop Right There",
     "description": "Immobilizes monsters within a { pixel radius of you for } seconds.",
     "bonus": "+{ pixels & +} sec",
+    "real": true,
     "first": {"func": "bigBase", "x1": 150, "x2": 1.5},
     "second": {"func": "intervalAdd", "x1": 4, "x2": 20},
     "secondCurve": {
@@ -4656,6 +4960,7 @@
     "name": "Have Another... Again!",
     "description": "Basic Attacks have a {% chance to fire 1 more arrow. Stacks with 'Have Another!'",
     "bonus": "+{% Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 120, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -4675,6 +4980,7 @@
     "name": "Looty Mc Shooty",
     "description": "+{% Damage for every 50 items you've ever found on any of your players.",
     "bonus": "+{% damage",
+    "real": true,
     "first": {"func": "decay", "x1": 36, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -4685,6 +4991,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -4704,6 +5011,7 @@
     "name": "Straightshot Statues",
     "description": "'Speed', 'Anvil', and 'Bullseye' statues give +{% more bonus",
     "bonus": "+{% higher bonuses",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -4714,6 +5022,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -4724,6 +5033,7 @@
     "name": "Visibility Vessels",
     "description": "Each Lv of 'Archer or Bust' Bubble raises max Lv of 'I See You', up to +{",
     "bonus": "+{ Max LV for ICU",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4743,6 +5053,7 @@
     "name": "Eagle Eye",
     "description": "Collect & set all traps, but only get {% critters. }% Exp is given to each player.",
     "bonus": "+{% Critters & +}% XP",
+    "real": true,
     "first": {"func": "bigBase", "x1": 50, "x2": 0.25},
     "second": {"func": "bigBase", "x1": 40, "x2": 0.2},
     "secondCurve": {
@@ -4771,6 +5082,7 @@
     "name": "Invasive Species",
     "description": "+{% Trapping Efficiency per power of 10 Froge Critters in Storage",
     "bonus": "+{% Trap Efficiency",
+    "real": true,
     "first": {"func": "decay", "x1": 30, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -4781,6 +5093,7 @@
     "name": "Shroom Bait",
     "description": "+{% Trapping Exp Gain. Doesn't affect EXP given to other players when in Eagle Eye.",
     "bonus": "+{% Trapping EXP",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -4800,6 +5113,7 @@
     "name": "Reflective Eyesight",
     "description": "{x Shiny Critter chance. Triggers again every 10 Trapping LVs",
     "bonus": "+{x Shiny Chance",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 2, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -4810,6 +5124,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -4829,6 +5144,7 @@
     "name": "Ballista",
     "description": "Summons a giant ballista, which fires arrows dealing {% dmg to up to } mobs",
     "bonus": "+{% Dmg & +} Mobs",
+    "real": true,
     "first": {"func": "bigBase", "x1": 75, "x2": 1.25},
     "second": {"func": "intervalAdd", "x1": 4, "x2": 30},
     "secondCurve": {
@@ -4848,6 +5164,7 @@
     "name": "Suppressing Fire",
     "description": "Fire off a spread of } mini cannonballs that deal {% Damage each.",
     "bonus": "+{% dmg & +} balls fired",
+    "real": true,
     "first": {"func": "bigBase", "x1": 20, "x2": 1},
     "second": {"func": "intervalAdd", "x1": 4, "x2": 33},
     "secondCurve": {
@@ -4867,6 +5184,7 @@
     "name": "Firebomb",
     "description": "Recklessly throw bombs around you, which explode and hit up to } mobs for {% dmg",
     "bonus": "+{% dmg & +} mobs hit",
+    "real": true,
     "first": {"func": "bigBase", "x1": 200, "x2": 2},
     "second": {"func": "intervalAdd", "x1": 5, "x2": 50},
     "secondCurve": {
@@ -4895,6 +5213,7 @@
     "name": "Pirate Flag",
     "description": "Kills can spawn Plunderous mobs, with x{ HP and +}% EXP and Drop reward",
     "bonus": "+{% active EXP and Drop Rate",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 10, "x2": 5},
     "second": {"func": "bigBase", "x1": 800, "x2": 20},
     "secondCurve": {
@@ -4923,6 +5242,7 @@
     "name": "Plunder Ye Deceased",
     "description": "Kill Plunderous mob to enable Coin drops for { sec, which respawn mobs and auto loot",
     "bonus": "+1 sec every 8 lvs",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 20, "x2": 7},
     "second": null,
     "secondCurve": null
@@ -4942,6 +5262,7 @@
     "name": "Crew Rowing Strength",
     "description": "+{ Weapon Power for every 10 Sailing Lvs of this character.",
     "bonus": "+{ Wep Power per 10 Lv",
+    "real": true,
     "first": {"func": "decay", "x1": 7, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -4952,6 +5273,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -4962,6 +5284,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -4972,6 +5295,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -4982,6 +5306,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5001,6 +5326,7 @@
     "name": "Unending Loot Search",
     "description": "When Loot Pile is almost full, ships can upgrade previous chests instead of filling Pile.",
     "bonus": "+{% chest loot (passive)",
+    "real": true,
     "first": {"func": "decay", "x1": 85, "x2": 150},
     "second": null,
     "secondCurve": null
@@ -5020,6 +5346,7 @@
     "name": "Expertly Sailed",
     "description": "+{% Sailing EXP gain for all characters!",
     "bonus": "+{% Sailing EXP",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -5039,6 +5366,7 @@
     "name": "Captain Peptalk",
     "description": "All captains gain +{% more exp from their awesome sailing adventures!",
     "bonus": "+{% Captain EXP",
+    "real": true,
     "first": {"func": "decay", "x1": 80, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -5058,6 +5386,7 @@
     "name": "Archlord Of The Pirates",
     "description": "+{% EXP and Drop Rate per POW 10 kills of Plunderous Mobs. Applies to all characters!",
     "bonus": "+{% EXP and Drop Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 6, "x2": 150},
     "second": null,
     "secondCurve": null
@@ -5068,6 +5397,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5078,6 +5408,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5088,6 +5419,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5098,6 +5430,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5108,6 +5441,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5118,6 +5452,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5128,6 +5463,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5138,6 +5474,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5148,6 +5485,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5158,6 +5496,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5168,6 +5507,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5178,6 +5518,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5188,6 +5529,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5198,6 +5540,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5208,6 +5551,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5218,6 +5562,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5228,6 +5573,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5238,6 +5584,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5248,6 +5595,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5258,6 +5606,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5268,6 +5617,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5278,6 +5628,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5288,6 +5639,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5298,6 +5650,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5308,6 +5661,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5318,6 +5672,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5328,6 +5683,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5338,6 +5694,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5348,6 +5705,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5358,6 +5716,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5368,6 +5727,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5378,6 +5738,7 @@
     "name": "Cannonball",
     "description": "Fire a large cannonball forward, dealing {% damage. It also explodes for 100% dmg",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "bigBase", "x1": 600, "x2": 6},
     "second": null,
     "secondCurve": null
@@ -5397,6 +5758,7 @@
     "name": "Boar Rush",
     "description": "Summons a boar to run wildly on your platform. Has { HP and deals }% DMG",
     "bonus": "+{ HP & +}% DMG",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 6, "x2": 20},
     "second": {"func": "bigBase", "x1": 75, "x2": 1.5},
     "secondCurve": {
@@ -5425,6 +5787,7 @@
     "name": "Whale Wallop",
     "description": "Summon up to { whales on nearby monsters, who mega splash for }% Dmg",
     "bonus": "+{ Mobs & +}% DMG",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 7, "x2": 17},
     "second": {"func": "bigBase", "x1": 30, "x2": 1},
     "secondCurve": {"kind": "add", "per": 1, "base": 30, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -5444,6 +5807,7 @@
     "name": "Nacho Party",
     "description": "Summon a nacho box, who launches { cheesy chips per minute, dealing }% Dmg",
     "bonus": "+{ CPM & +}% Dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 15, "x2": 13},
     "second": {"func": "bigBase", "x1": 50, "x2": 1},
     "secondCurve": {"kind": "add", "per": 1, "base": 50, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -5463,6 +5827,7 @@
     "name": "Have Yet Anotha One",
     "description": "Basic Attacks have a {% chance to fire 1 more arrow. Stacks with others.",
     "bonus": "+{% Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 120, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -5482,6 +5847,7 @@
     "name": "Animalistic Ferocity",
     "description": "+{ Weapon Power per power of 10 Mob Power of mob in 1st slot of Stored Mobs.",
     "bonus": "+{ Wep Pow Based on Mob Pow",
+    "real": true,
     "first": {"func": "decay", "x1": 8, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -5501,6 +5867,7 @@
     "name": "Stacked Skulls",
     "description": "+{% Kill per Kill per 1000 AGI. Each kill is worth more for opening portals and Deathnote!",
     "bonus": "+{% Kill Per Kill Per 1000",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -5520,6 +5887,7 @@
     "name": "Skill Ambidexterity",
     "description": "AGI has a {% larger impact on Skill Efficiency. Also, +} AGI.",
     "bonus": "+{% impact & } AGI",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 80},
     "second": {"func": "intervalAdd", "x1": 1, "x2": 2},
     "secondCurve": {
@@ -5548,6 +5916,7 @@
     "name": "Adaptation Revelation",
     "description": "+{% AGI, and +} Max Talent Lv for 'Quickness Boots'",
     "bonus": "+{% AGI & +} Max LV",
+    "real": true,
     "first": {"func": "decay", "x1": 15, "x2": 100},
     "second": {"func": "add", "x1": 1, "x2": 0},
     "secondCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -5558,6 +5927,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5577,6 +5947,7 @@
     "name": "Arena Spirit",
     "description": "Get unlimited entries to the Mob Arena for { mins. PASSIVE: +}% Mob DMG",
     "bonus": "+{ Min & +}% Dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 5, "x2": 17},
     "second": {"func": "decay", "x1": 30, "x2": 100},
     "secondCurve": {
@@ -5605,6 +5976,7 @@
     "name": "I Dream Of Peace And Egg",
     "description": "{% Chance to get 3 eggs per 10 hrs of AFK claims, up to 100 hrs. Candy wont work here.",
     "bonus": "+{% Chance for Egg",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -5624,6 +5996,7 @@
     "name": "Shining Beacon Of Egg",
     "description": "+{% Breeding EXP gain, no matter which player you hatch eggs on!",
     "bonus": "+{% Breeding EXP",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -5643,6 +6016,7 @@
     "name": "Curviture Of The Paw",
     "description": "{x Higher Mob Power, no matter which player you hatch eggs on!",
     "bonus": "+{x Mob Power when hatched",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 1.2, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -5662,6 +6036,7 @@
     "name": "Symbols Of Beyond ~g",
     "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
     "bonus": "+1 all LVs every 20 LVs",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 1, "x2": 20},
     "second": null,
     "secondCurve": null
@@ -5672,6 +6047,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5682,6 +6058,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5692,6 +6069,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5702,6 +6080,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5712,6 +6091,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5722,6 +6102,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5732,6 +6113,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5742,6 +6124,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5752,6 +6135,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5762,6 +6146,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5772,6 +6157,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5782,6 +6168,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5792,6 +6179,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5802,6 +6190,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5812,6 +6201,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5822,6 +6212,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5832,6 +6223,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5842,6 +6234,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5852,6 +6245,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5862,6 +6256,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5872,6 +6267,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5882,6 +6278,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5892,6 +6289,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5902,6 +6300,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5912,6 +6311,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5922,6 +6322,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5932,6 +6333,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5942,6 +6344,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5952,6 +6355,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5962,6 +6366,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5972,6 +6377,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5982,6 +6388,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -5992,6 +6399,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6002,6 +6410,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6012,6 +6421,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6022,6 +6432,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6032,6 +6443,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6042,6 +6454,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6052,6 +6465,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6062,6 +6476,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6072,6 +6487,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6082,6 +6498,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6092,6 +6509,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6102,6 +6520,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6112,6 +6531,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6131,6 +6551,7 @@
     "name": "Tempest Form",
     "description": "Enter/Exit Tempest Form to defeat abominations, while coping with new combat stats. Also gives +{% Tempest DMG",
     "bonus": "+{% Tempest Form DMG",
+    "real": true,
     "first": {"func": "decay", "x1": 250, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -6150,6 +6571,7 @@
     "name": "Compass",
     "description": "Opens the Compass, which upgrades Tempest Form and much more. Also gives a passive +{% boost to Dust found.",
     "bonus": "+{% Dust Found",
+    "real": true,
     "first": {"func": "decay", "x1": 150, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -6169,6 +6591,7 @@
     "name": "Spirit Ballista",
     "description": "Ballista now shoots 3 arrows, and has a {% faster cooldown. You also shoot a ballista arrow every basic attack!",
     "bonus": "+{% Faster CD",
+    "real": true,
     "first": {"func": "decay", "x1": 175, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -6188,6 +6611,7 @@
     "name": "Eternal Hunt",
     "description": "Spawns a Spirit Reindeer, whose death brings life and temporarily boosts dust found by +{% per reindeer kill",
     "bonus": "+{% Dust",
+    "real": true,
     "first": {"func": "decay", "x1": 3, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -6207,6 +6631,7 @@
     "name": "Some Commandments",
     "description": "Uwu Rawrrr lasts {% longer, }% chance to double summon boars & nachos, and }% faster Whale cooldown",
     "bonus": "+{% UWU, +}% double",
+    "real": true,
     "first": {"func": "decay", "x1": 600, "x2": 200},
     "second": {"func": "decay", "x1": 250, "x2": 500},
     "secondCurve": {
@@ -6235,6 +6660,7 @@
     "name": "Windborne",
     "description": "+{% Tempest Defence and Accuracy per 100 Compass Upgrades total",
     "bonus": "+{% DEF & Acc",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -6254,6 +6680,7 @@
     "name": "Elemental Mayhem",
     "description": "+{% Tempest Elemental Damage & +}% MultiShoot Chance per 100 Compass Upgrades total",
     "bonus": "+{% Dmg & +}% MS",
+    "real": true,
     "first": {"func": "decay", "x1": 10, "x2": 250},
     "second": {"func": "decay", "x1": 10, "x2": 250},
     "secondCurve": {
@@ -6282,6 +6709,7 @@
     "name": "Pumpin' Power",
     "description": "+{% Tempest Critical Hit chance per 25 Breedability LVs across all Breeding Mobs",
     "bonus": "+{% Crit chance",
+    "real": true,
     "first": {"func": "decay", "x1": 2, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -6292,6 +6720,7 @@
     "name": "Unreal Agility",
     "description": "+{ base AGI",
     "bonus": "+{ AGI",
+    "real": true,
     "first": {"func": "add", "x1": 5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -6311,6 +6740,7 @@
     "name": "Shiny Medallions",
     "description": "Mobs now give {x Class EXP for ALL characters if you own their medallion! Use this talent to view collection!",
     "bonus": "+{x EXP",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 2.5, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -6321,6 +6751,7 @@
     "name": "Price Recession",
     "description": "All Ninja Knowledge Upgrades are {% cheaper per 10 total upgrades you have!",
     "bonus": "+{% cheapness",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -6340,6 +6771,7 @@
     "name": "Sneaky Skilling",
     "description": "For all ninjas, +{% Sneaking EXP! Oh, additive not good enough? Fine, also }x Sneaking EXP!",
     "bonus": "+{% and }x EXP",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0.1},
     "second": {"func": "decayMulti", "x1": 10, "x2": 400},
     "secondCurve": {
@@ -6368,6 +6800,7 @@
     "name": "Generational Gemstones",
     "description": "Adds 2 new Sneaking gemstones to find, and boosts all gemstone bonuses by {x",
     "bonus": "+{x bonuses",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 3, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -6387,6 +6820,7 @@
     "name": "Dustwalker",
     "description": "+{% Coins dropped by mobs for every POW 10 dust ever collected, for all characters!",
     "bonus": "+{% Coins",
+    "real": true,
     "first": {"func": "decay", "x1": 30, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -6406,6 +6840,7 @@
     "name": "Slayer Abominator",
     "description": "For every abomination you kill, all characters get a {x Class EXP bonus... this will get MASSIVE...",
     "bonus": "+{x EXP",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 0.05, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -6416,6 +6851,7 @@
     "name": "Health Booster",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6426,6 +6862,7 @@
     "name": "Mana Booster",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6436,6 +6873,7 @@
     "name": "Knowledge Booster",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6446,6 +6884,7 @@
     "name": "Spare Change",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6456,6 +6895,7 @@
     "name": "Beginners Luck",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6466,6 +6906,7 @@
     "name": "Sharpened Axe",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6476,6 +6917,7 @@
     "name": "Gilded Sword",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6486,6 +6928,7 @@
     "name": "Kapow!",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6496,6 +6939,7 @@
     "name": "Bullseye",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6506,6 +6950,7 @@
     "name": "Bucklered Up",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -6525,6 +6970,7 @@
     "name": "Smart Efficiency",
     "description": "Increases the total efficiency of all specialized skills by {%",
     "bonus": "+{% Efficiency",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0.02},
     "second": null,
     "secondCurve": null
@@ -6544,6 +6990,7 @@
     "name": "Overclocked Energy",
     "description": "Damage dealt is increased by {% for every power of 10 Max MP you have",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "decay", "x1": 150, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -6563,6 +7010,7 @@
     "name": "Farsight",
     "description": "Increases Crit Chance by {% and Crit Dmg by }%",
     "bonus": "+{% Chance, +}% DMG",
+    "real": true,
     "first": {"func": "decay", "x1": 17, "x2": 45},
     "second": {"func": "decay", "x1": 33, "x2": 45},
     "secondCurve": {
@@ -6591,6 +7039,7 @@
     "name": "Idle Casting",
     "description": "AFK Gains Rate for Fighting is increased by {%",
     "bonus": "+{% AFK Gains Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -6610,6 +7059,7 @@
     "name": "Active Afk'Er",
     "description": "AFK Gains Rate for all Specialized Skills is increased by {%",
     "bonus": "+{% AFK Gains Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -6629,6 +7079,7 @@
     "name": "Energy Bolt",
     "description": "Your next basic attack strikes the Targeted Enemy for {% Damage. You MUST have a wand equipped to cast.",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "bigBase", "x1": 200, "x2": 3.5},
     "second": null,
     "secondCurve": null
@@ -6648,6 +7099,7 @@
     "name": "Mini Fireball",
     "description": "Shoots a fireball that explodes on impact, dealing {% damage",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "bigBase", "x1": 130, "x2": 1.5},
     "second": null,
     "secondCurve": null
@@ -6667,6 +7119,7 @@
     "name": "Mana Overdrive",
     "description": "Increase max MP by {%",
     "bonus": "+{% MP",
+    "real": true,
     "first": {"func": "add", "x1": 0.5, "x2": 0.02},
     "second": null,
     "secondCurve": null
@@ -6677,6 +7130,7 @@
     "name": "Teleport",
     "description": "Move forward instantly by a distance of { Pixels",
     "bonus": "+1 Pixel Moved",
+    "real": true,
     "first": {"func": "bigBase", "x1": 25, "x2": 1},
     "second": null,
     "secondCurve": null
@@ -6696,6 +7150,7 @@
     "name": "You're Next",
     "description": "Basic attacks have a {% chance to Mark enemies, who then take }% more damage",
     "bonus": "+{% chance & +}% dmg",
+    "real": true,
     "first": {"func": "decay", "x1": 110, "x2": 25},
     "second": {"func": "bigBase", "x1": 35, "x2": 1},
     "secondCurve": {"kind": "add", "per": 1, "base": 35, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -6706,6 +7161,7 @@
     "name": "Knowledge Is Power",
     "description": "The effect your WIS stat has on Damage is increased by {%",
     "bonus": "+{% Effect",
+    "real": true,
     "first": {"func": "add", "x1": 1.5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -6716,6 +7172,7 @@
     "name": "Unt'wis'ted Robes",
     "description": "All Equipment gives {% more WIS than what's listed",
     "bonus": "+{% more WIS from equips",
+    "real": true,
     "first": {"func": "add", "x1": 1.5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -6726,6 +7183,7 @@
     "name": "Power Overwhelming",
     "description": "The effect Weapon Power has on Damage Dealt is increased by {%",
     "bonus": "+{% Weapon Power Effect",
+    "real": true,
     "first": {"func": "add", "x1": 1.2, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -6745,6 +7203,7 @@
     "name": "Free Meal",
     "description": "{% Chance for food to not be consumed when it otherwise would be",
     "bonus": "+{% Non-Consume Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 53, "x2": 40},
     "second": null,
     "secondCurve": null
@@ -6755,6 +7214,7 @@
     "name": "Individual Insight",
     "description": "+{ base WIS",
     "bonus": "+{ WIS",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -6774,6 +7234,7 @@
     "name": "Log On Logs",
     "description": "For { Minutes, trees drop }% more Logs than normal",
     "bonus": "+{ Mins & +}% more Logs",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 2, "x2": 10},
     "second": {"func": "bigBase", "x1": 14, "x2": 1.86},
     "secondCurve": {
@@ -6802,6 +7263,7 @@
     "name": "Leaf Thief",
     "description": "{% Choppin Efficiency per power of 10 Grass Leaves in your Storage Chest.",
     "bonus": "+{% efficiency",
+    "real": true,
     "first": {"func": "decay", "x1": 25, "x2": 70},
     "second": null,
     "secondCurve": null
@@ -6821,6 +7283,7 @@
     "name": "Deforesting All Doubt",
     "description": "The effect your WIS stat has on Choppin Efficiency is increased by {%",
     "bonus": "+{% Effect",
+    "real": true,
     "first": {"func": "add", "x1": 0.75, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -6831,6 +7294,7 @@
     "name": "Choppin It Up Ez",
     "description": "+{% Minigame Rewards, and +}% Dmg per 25 Pts of your Minigame Highscore",
     "bonus": "+{% Rewards & +}% Dmg",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": {"func": "decay", "x1": 5.7, "x2": 50},
     "secondCurve": {
@@ -6850,6 +7314,7 @@
     "name": "Inner Peace",
     "description": "Increases Exp Gain for all Specialized Skills by {%",
     "bonus": "+{% Exp Gain",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -6860,6 +7325,7 @@
     "name": "Ice Shards",
     "description": "Your next basic attack deals {% dmg 3 times, and freezes all nearby mobs",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "bigBase", "x1": 70, "x2": 1},
     "second": null,
     "secondCurve": null
@@ -6879,6 +7345,7 @@
     "name": "Floor Is Lava",
     "description": "Summon {x2 volcanos which erupt around you, dealing }% dmg",
     "bonus": "+{ Volcano & +}% Dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 1, "x2": 40},
     "second": {"func": "bigBase", "x1": 120, "x2": 1},
     "secondCurve": {"kind": "add", "per": 1, "base": 120, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -6898,6 +7365,7 @@
     "name": "Tornado",
     "description": "Summon a tornado, which deals {% dmg and disappears after } seconds",
     "bonus": "+{% Dmg & +} sec",
+    "real": true,
     "first": {"func": "bigBase", "x1": 20, "x2": 0.3},
     "second": {"func": "intervalAdd", "x1": 4, "x2": 20},
     "secondCurve": {
@@ -6926,6 +7394,7 @@
     "name": "Speedy Book",
     "description": "Getting 4@kills in 4@sec activates 'Speedy Book' boosting attack rate by {% for } sec",
     "bonus": "+{% rate & } sec",
+    "real": true,
     "first": {"func": "bigBase", "x1": 10, "x2": 0.2},
     "second": {"func": "intervalAdd", "x1": 3, "x2": 15},
     "secondCurve": {
@@ -6954,6 +7423,7 @@
     "name": "Mana Is Life",
     "description": "{% dmg taken is dealt to MP. Also, +}% Multikill per Damage Tier (World 3 feature)",
     "bonus": "+{% dmg & }% MK per Tier",
+    "real": true,
     "first": {"func": "bigBase", "x1": 25, "x2": 0.35},
     "second": {"func": "decay", "x1": 40, "x2": 100},
     "secondCurve": {
@@ -6982,6 +7452,7 @@
     "name": "Paperwork, Great...",
     "description": "+{% Damage for every 10 Stamps in your collection. Oink Oink!",
     "bonus": "+{% damage",
+    "real": true,
     "first": {"func": "decay", "x1": 70, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -6992,6 +7463,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7011,6 +7483,7 @@
     "name": "Staring Statues",
     "description": "'Exp', 'Lumberbob', and 'Beholder' statues give +{% more bonus",
     "bonus": "+{% higher bonuses",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -7021,6 +7494,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7031,6 +7505,7 @@
     "name": "Fuscia Flasks",
     "description": "Each Lv of 'Mage is Best' Bubble raises max Lv of 'Overclocked Energy', up to +{",
     "bonus": "+{ Max LV cap",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -7050,6 +7525,7 @@
     "name": "Charge Syphon",
     "description": "Steal charge from all your players, giving you {% of it. +}% Max Charge for 1 Min",
     "bonus": "+{% Steal, +}% Temp Max",
+    "real": true,
     "first": {"func": "bigBase", "x1": 35, "x2": 0.3},
     "second": {"func": "bigBase", "x1": 4000, "x2": 1000},
     "secondCurve": {
@@ -7078,6 +7554,7 @@
     "name": "Sooouls",
     "description": "+{% Worship Efficiency per power of 10 Forest Souls in your Storage Chest",
     "bonus": "+{% Worship Eff.",
+    "real": true,
     "first": {"func": "decay", "x1": 25, "x2": 70},
     "second": null,
     "secondCurve": null
@@ -7088,6 +7565,7 @@
     "name": "Bless Up",
     "description": "+{% Worship EXP gain. Access the other totems faster!",
     "bonus": "+{% Worship EXP",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -7107,6 +7585,7 @@
     "name": "Nearby Outlet",
     "description": "{x Charge rate. You know, for Worship... No, not for your phone.",
     "bonus": "+{x Charge Rate",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 1, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -7117,6 +7596,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7127,6 +7607,7 @@
     "name": "Crazy Concoctions",
     "description": "Throws 1 of 4 potions, with a potency of {%",
     "bonus": "+{% Potency",
+    "real": true,
     "first": {"func": "bigBase", "x1": 17, "x2": 3},
     "second": null,
     "secondCurve": null
@@ -7146,6 +7627,7 @@
     "name": "Auspicious Aura",
     "description": "Casts } aura which heals you and damages monsters. The aura deals {% DMG",
     "bonus": "+{% Strength & +} Auras",
+    "real": true,
     "first": {"func": "bigBase", "x1": 10, "x2": 0.6},
     "second": {"func": "intervalAdd", "x1": 1, "x2": 35},
     "secondCurve": {
@@ -7165,6 +7647,7 @@
     "name": "Sizzling Skull",
     "description": "Fire a skull which bounces around dealing {% dmg to up to } monsters",
     "bonus": "+{% dmg & +} more mobs",
+    "real": true,
     "first": {"func": "bigBase", "x1": 125, "x2": 1},
     "second": {"func": "intervalAdd", "x1": 3, "x2": 20},
     "secondCurve": {
@@ -7193,6 +7676,7 @@
     "name": "Tenteyecle",
     "description": "Killing a monster has a {% chance to reduce attack cooldowns by } seconds",
     "bonus": "+{% chance",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 100},
     "second": {"func": "intervalAdd", "x1": 2, "x2": 200},
     "secondCurve": {
@@ -7221,6 +7705,7 @@
     "name": "Instant Invincibility",
     "description": "When damaged, you will stay invincible for an additional +{ more seconds",
     "bonus": "+{ More Seconds",
+    "real": true,
     "first": {"func": "decay", "x1": 5, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -7240,6 +7725,7 @@
     "name": "Virile Vials",
     "description": "+{% damage dealt for every alchemy vial upgraded to at least Green LV",
     "bonus": "+{% Damage",
+    "real": true,
     "first": {"func": "decay", "x1": 12, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -7259,6 +7745,7 @@
     "name": "Occult Obols",
     "description": "Obols give +{% more WIS than what is listed",
     "bonus": "+{% more WIS",
+    "real": true,
     "first": {"func": "decay", "x1": 135, "x2": 80},
     "second": null,
     "secondCurve": null
@@ -7278,6 +7765,7 @@
     "name": "Stupendous Statues",
     "description": "'Exp', 'Lumberbob', and 'Cauldron' statues give +{% more bonus",
     "bonus": "+{% higher bonuses",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -7288,6 +7776,7 @@
     "name": "Wis Wumbo",
     "description": "+{ Max Talent Level for 'Book of the Wise'",
     "bonus": "+{ Max Lv",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -7298,6 +7787,7 @@
     "name": "Fantasia Flasks",
     "description": "Each Lv of 'Mage is Best' Bubble raises max Lv of 'Farsight', up to +{",
     "bonus": "+{ Max LV cap",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -7317,6 +7807,7 @@
     "name": "Cranium Cooking",
     "description": "Killing a monster gives { seconds of instant alchemy progress. Lasts for } seconds",
     "bonus": "+{ progress & +} time",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 100},
     "second": {"func": "intervalAdd", "x1": 10, "x2": 2},
     "secondCurve": {
@@ -7336,6 +7827,7 @@
     "name": "Busy Brewin'",
     "description": "Boosts brew speed by +{% for this character.",
     "bonus": "+{% brew effect",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -7346,6 +7838,7 @@
     "name": "Bubble Breakthrough",
     "description": "+{% Alchemy EXP. Also, +}% odds of New Bubble when brewing on this player",
     "bonus": "+{% EXP & +}% chance",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": {"func": "add", "x1": 1, "x2": 0.02},
     "secondCurve": {
@@ -7365,6 +7858,7 @@
     "name": "Sharing Some Smarts",
     "description": "All characters in the same cauldron as this one gain +{% more Alch EXP.",
     "bonus": "+{% Alch Exp",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -7375,6 +7869,7 @@
     "name": "Earlier Education",
     "description": "+{ Talent Points for the 'Mage' talent tab. What, these talent's aint good 'nuff for ya?",
     "bonus": "+1 Talent Pt",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -7394,6 +7889,7 @@
     "name": "Meteor Shower",
     "description": "Rains down } meteors onto nearby platforms, which deal {% damage",
     "bonus": "+{% dmg & +} meteors",
+    "real": true,
     "first": {"func": "bigBase", "x1": 200, "x2": 2.5},
     "second": {"func": "intervalAdd", "x1": 10, "x2": 7},
     "secondCurve": {
@@ -7413,6 +7909,7 @@
     "name": "Lightning Barrage",
     "description": "Your next attack casts a lightning strike, dealing {% dmg to up to } mobs. You MUST have a wand equipped to cast.",
     "bonus": "+{% dmg & +} mobs",
+    "real": true,
     "first": {"func": "bigBase", "x1": 700, "x2": 8},
     "second": {"func": "intervalAdd", "x1": 2, "x2": 20},
     "secondCurve": {
@@ -7432,6 +7929,7 @@
     "name": "Radiant Chainbolt",
     "description": "Cast a bolt with {% dmg and bounces up to } times, losing dmg each time",
     "bonus": "+{% dmg",
+    "real": true,
     "first": {"func": "bigBase", "x1": 50, "x2": 4},
     "second": {"func": "intervalAdd", "x1": 3, "x2": 10},
     "secondCurve": {
@@ -7460,6 +7958,7 @@
     "name": "Dimensional Wormhole",
     "description": "Spawns Wormhole Mobs which give +{% XP & Drop per Wormhole kill. Also makes normal mobs respawn faster.",
     "bonus": "+{% Reward & +} sec",
+    "real": true,
     "first": {"func": "decay", "x1": 17, "x2": 70},
     "second": {"func": "bigBase", "x1": 43, "x2": 0.2},
     "secondCurve": {
@@ -7488,6 +7987,7 @@
     "name": "Chaotic Force",
     "description": "Basic attacks have a {% chance to create either a Fireball, Tornado, or Volcano.",
     "bonus": "+{% Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 75, "x2": 110},
     "second": null,
     "secondCurve": null
@@ -7507,6 +8007,7 @@
     "name": "Believer Strength",
     "description": "+{ Weapon Power for every 10 Divinity Lvs of this character.",
     "bonus": "+{ Wep Power per 10 Lv",
+    "real": true,
     "first": {"func": "decay", "x1": 7, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -7517,6 +8018,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7527,6 +8029,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7537,6 +8040,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7547,6 +8051,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7566,6 +8071,7 @@
     "name": "Polytheism",
     "description": "Get power of a 2nd God! It's based on Talent LV. Stand under Omniphau God to De-Level.",
     "bonus": "+{% Div Pts Passive Bonus",
+    "real": true,
     "first": {"func": "decay", "x1": 70, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -7585,6 +8091,7 @@
     "name": "Shared Beliefs",
     "description": "+{% Divinity EXP Gain for all characters. Multiplicative too, divinilicious!",
     "bonus": "+{% Exp Gain for all",
+    "real": true,
     "first": {"func": "decay", "x1": 100, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -7604,6 +8111,7 @@
     "name": "Gods Chosen Children",
     "description": "+{% DMG for all chars per GOD Rank. Reach all 10 Gods first...",
     "bonus": "+{% DMG per GOD Rank",
+    "real": true,
     "first": {"func": "decay", "x1": 10, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -7623,6 +8131,7 @@
     "name": "Wormhole Emperor",
     "description": "+{% DMG per POW 10 kills of Wormhole Mobs. Applies to all characters!",
     "bonus": "+{% DMG per Power of 10 Kills",
+    "real": true,
     "first": {"func": "decay", "x1": 1.5, "x2": 150},
     "second": null,
     "secondCurve": null
@@ -7633,6 +8142,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7643,6 +8153,7 @@
     "name": "C",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7653,6 +8164,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7663,6 +8175,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7673,6 +8186,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7683,6 +8197,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7693,6 +8208,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7703,6 +8219,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7713,6 +8230,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7723,6 +8241,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7733,6 +8252,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7743,6 +8263,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7753,6 +8274,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7763,6 +8285,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7773,6 +8296,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7783,6 +8307,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -7802,6 +8327,7 @@
     "name": "Chemical Warfare",
     "description": "Drop poison canisters around you for { sec. Poison does }% Dmg.",
     "bonus": "+{ cans & +}% DMG",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 8, "x2": 17},
     "second": {"func": "bigBase", "x1": 5, "x2": 0.05},
     "secondCurve": {
@@ -7830,6 +8356,7 @@
     "name": "Flatulent Spirit",
     "description": "Summons a fart cloud for { sec, who farts and does }% dmg to poisoned mobs",
     "bonus": "+{ sec & +}% dmg",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 8, "x2": 5},
     "second": {"func": "decay", "x1": 200, "x2": 1},
     "secondCurve": {
@@ -7858,6 +8385,7 @@
     "name": "Tampered Injection",
     "description": "Deals {% Dmg several times, the number of times increasing from poisoning monsters.",
     "bonus": "+{% Dmg per Line",
+    "real": true,
     "first": {"func": "bigBase", "x1": 120, "x2": 1.8},
     "second": null,
     "secondCurve": null
@@ -7877,6 +8405,7 @@
     "name": "Plague Stricken",
     "description": "Basic attacks have a {% chance to hit multiple times",
     "bonus": "+{% chance",
+    "real": true,
     "first": {"func": "decay", "x1": 280, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -7887,6 +8416,7 @@
     "name": "Raise Dead",
     "description": "Respawns all dead 'real' monsters within a {px radius of you",
     "bonus": "+{px radius",
+    "real": true,
     "first": {"func": "bigBase", "x1": 150, "x2": 3},
     "second": null,
     "secondCurve": null
@@ -7906,6 +8436,7 @@
     "name": "Wired In Power",
     "description": "+{ Weapon Power for every 10 Lab Lvs of this character",
     "bonus": "+{ Wep Power per 10 Lv",
+    "real": true,
     "first": {"func": "decay", "x1": 7, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -7925,6 +8456,7 @@
     "name": "Memorial Skulls",
     "description": "+{% Kill per Kill per 1000 WIS. Each kill is worth more for opening portals and Deathnote!",
     "bonus": "+{% Kill Per Kill Per 1000",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -7944,6 +8476,7 @@
     "name": "Skill Wiz",
     "description": "WIS has a {% larger impact on Skill Efficiency. Also, +} WIS.",
     "bonus": "+{% impact & +} WIS",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 80},
     "second": {"func": "intervalAdd", "x1": 1, "x2": 2},
     "secondCurve": {
@@ -7972,6 +8505,7 @@
     "name": "Utmost Intellect",
     "description": "+{% WIS, and +} Max Talent Lv for 'Book of the Wise'",
     "bonus": "+{% WIS & +} Max LV",
+    "real": true,
     "first": {"func": "decay", "x1": 15, "x2": 100},
     "second": {"func": "add", "x1": 1, "x2": 0},
     "secondCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -7982,6 +8516,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8001,6 +8536,7 @@
     "name": "Purple Tube",
     "description": "Players to the right of you in Lab get +{% Line Width, including you.",
     "bonus": "+{% Width for Righties",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -8020,6 +8556,7 @@
     "name": "Green Tube",
     "description": "Players to the left of you in Lab get +{% Lab EXP, including you.",
     "bonus": "+{% EXP for Lefties",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -8039,6 +8576,7 @@
     "name": "Essence Transferral",
     "description": "{% of Lab EXP earned by this character is also given to your lowest Lab Lv player",
     "bonus": "+{% more exp funneled",
+    "real": true,
     "first": {"func": "decay", "x1": 70, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -8058,6 +8596,7 @@
     "name": "Upload Squared",
     "description": "+{% Lab EXP and Efficiency for this character only",
     "bonus": "+{% XP and Eff",
+    "real": true,
     "first": {"func": "decay", "x1": 80, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -8077,6 +8616,7 @@
     "name": "Symbols Of Beyond ~p",
     "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
     "bonus": "+1 all LVs every 20 LVs",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 1, "x2": 20},
     "second": null,
     "secondCurve": null
@@ -8087,6 +8627,7 @@
     "name": "A",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8097,6 +8638,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8107,6 +8649,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8117,6 +8660,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8127,6 +8671,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8137,6 +8682,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8147,6 +8693,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8157,6 +8704,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8167,6 +8715,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8177,6 +8726,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8187,6 +8737,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8197,6 +8748,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8207,6 +8759,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8217,6 +8770,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8227,6 +8781,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8237,6 +8792,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8247,6 +8803,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8257,6 +8814,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8267,6 +8825,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8277,6 +8836,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8287,6 +8847,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8297,6 +8858,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8307,6 +8869,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8317,6 +8880,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8327,6 +8891,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8337,6 +8902,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8347,6 +8913,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8357,6 +8924,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8367,6 +8935,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8377,6 +8946,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8387,6 +8957,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8397,6 +8968,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8407,6 +8979,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8417,6 +8990,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8427,6 +9001,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8437,6 +9012,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8447,6 +9023,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8457,6 +9034,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8467,6 +9045,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8477,6 +9056,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8487,6 +9067,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8497,6 +9078,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8507,6 +9089,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8517,6 +9100,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8527,6 +9111,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8546,6 +9131,7 @@
     "name": "Arcanist Form",
     "description": "Enter/Exit Arcanist Form to collect Tachyons, while coping with new combat stats. Also gives +{% Arcanist DMG",
     "bonus": "+{% Arcanist Form DMG",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -8565,6 +9151,7 @@
     "name": "Tesseract",
     "description": "Opens the Tesseract, which upgrades Arcanist Form and more. Also gives a +{% boost to Tachyons found.",
     "bonus": "+{% Tachyons Found",
+    "real": true,
     "first": {"func": "decay", "x1": 150, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -8584,6 +9171,7 @@
     "name": "Arcane Skulls",
     "description": "Sizzling skulls are now Arcane, can hit Arcane mobs, and last {% longer. You also cast skulls every basic attack.",
     "bonus": "+{% Skull duration",
+    "real": true,
     "first": {"func": "decay", "x1": 300, "x2": 300},
     "second": null,
     "secondCurve": null
@@ -8603,6 +9191,7 @@
     "name": "Arcane Crystals",
     "description": "When fully charged by normal kills, spawns { Arcane mobs immune to non-arcane dmg. Use again to change colour!",
     "bonus": "+{ arcane mobs spawned",
+    "real": true,
     "first": {"func": "intervalAdd", "x1": 3, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -8622,6 +9211,7 @@
     "name": "Overwhelming Energy",
     "description": "During Arcanist Form, defeating arcane mobs perma-buffs DR, XP, or AFK for the current map up to {x, shown in AFK Info",
     "bonus": "+{x max bonus",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 1, "x2": 500},
     "second": null,
     "secondCurve": null
@@ -8641,6 +9231,7 @@
     "name": "Ghastly Power",
     "description": "+{% Arcanist DMG and +}% Attack Speed per 100 Tesseract Upgrades total",
     "bonus": "+{% DMG & +}% Aspd",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 250},
     "second": {"func": "decay", "x1": 3, "x2": 300},
     "secondCurve": {
@@ -8669,6 +9260,7 @@
     "name": "Ghoulish Power",
     "description": "+{% Arcanist Accuracy and Defence per 100 Tesseract Upgrades total",
     "bonus": "+{% ACC and DEF",
+    "real": true,
     "first": {"func": "decay", "x1": 10, "x2": 250},
     "second": {"func": "decay", "x1": 10, "x2": 250},
     "secondCurve": {
@@ -8697,6 +9289,7 @@
     "name": "Labotomizer",
     "description": "+{% Arcanist Critical Hit chance per 10 Laboratory LV",
     "bonus": "+{% Crit chance",
+    "real": true,
     "first": {"func": "decay", "x1": 1.5, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -8707,6 +9300,7 @@
     "name": "Individuality",
     "description": "+{ base WIS",
     "bonus": "+{ WIS",
+    "real": true,
     "first": {"func": "add", "x1": 5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -8726,6 +9320,7 @@
     "name": "Primo Prisma",
     "description": "Arcane mobs have a {x higher chance of dropping Prisma bubbles.",
     "bonus": "+{x higher chance",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 6, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -8745,6 +9340,7 @@
     "name": "Essential Essence",
     "description": "All Summoning Upgrades are {% cheaper per 100 total upgrades you have!",
     "bonus": "+{% cheapness",
+    "real": true,
     "first": {"func": "decay", "x1": 500, "x2": 220},
     "second": null,
     "secondCurve": null
@@ -8764,6 +9360,7 @@
     "name": "Passion Of The Summon",
     "description": "{x Summoning EXP gain, and }% chance to get a DOUBLE Summoning Familiar! Works on all players.",
     "bonus": "{x EXP, +}% 2x odds",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 6, "x2": 300},
     "second": {"func": "decay", "x1": 100, "x2": 150},
     "secondCurve": {
@@ -8792,6 +9389,7 @@
     "name": "Absolute Stardom",
     "description": "Summoning Doublers from Gambit Cavern give the upgrade +{% multi, instead of just +100% multi.",
     "bonus": "+{% better Doublers",
+    "real": true,
     "first": {"func": "bigBase", "x1": 100, "x2": 0.15},
     "second": null,
     "secondCurve": null
@@ -8811,6 +9409,7 @@
     "name": "Tachyon Truth",
     "description": "No Bubble Left Behind has a +{% chance to give +3 LV per POW 10 Tachyons collected",
     "bonus": "+{% chance",
+    "real": true,
     "first": {"func": "decay", "x1": 12, "x2": 250},
     "second": null,
     "secondCurve": null
@@ -8830,6 +9429,7 @@
     "name": "Backup Energy",
     "description": "Backup needed? How about {x Tachyon Gain and } less kills needed to charge Arcane Crystals",
     "bonus": "{x Tachyon & -} charge",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 0.5, "x2": 250},
     "second": {"func": "intervalAdd", "x1": 0, "x2": 50},
     "secondCurve": {
@@ -8849,6 +9449,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8859,6 +9460,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8869,6 +9471,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8879,6 +9482,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8889,6 +9493,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8899,6 +9504,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8909,6 +9515,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8919,6 +9526,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8929,6 +9537,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8939,6 +9548,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8949,6 +9559,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8959,6 +9570,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8969,6 +9581,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8979,6 +9592,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -8989,6 +9603,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9008,6 +9623,7 @@
     "name": "Bored To Death",
     "description": "Reduces the Respawn Timer to { sec. This will boost AFK Survival Percent!",
     "bonus": "{ sec Respawn",
+    "real": true,
     "first": {"func": "reduce", "x1": 600, "x2": 2},
     "second": null,
     "secondCurve": null
@@ -9018,6 +9634,7 @@
     "name": "Beginner Best Class",
     "description": "+1 Base Weapon Power every 10 Lvs of your best Beginner. Caps at +{.",
     "bonus": "+{ Weapon Pow Cap",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -9028,6 +9645,7 @@
     "name": "Studious Quester",
     "description": "Each Completed Quest on any character gives +0.10% All Skill efficiency. Total bonus caps at +{%",
     "bonus": "+{% Skill Eff",
+    "real": true,
     "first": {"func": "add", "x1": 0.4, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -9038,6 +9656,7 @@
     "name": "Quest Chungus",
     "description": "Each Completed Quest on any character gives +1 LUK. Total bonus caps at +{ LUK",
     "bonus": "+{ LUK Cap",
+    "real": true,
     "first": {"func": "add", "x1": 4, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -9057,6 +9676,7 @@
     "name": "Crystals 4 Dayys",
     "description": "Crystal Monsters have a +{% chance to spawn",
     "bonus": "+{% Spawn Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 174, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -9067,6 +9687,7 @@
     "name": "Will Of The Eldest",
     "description": "+1 All Stats for every 10 Levels of your highest leveled character. Caps at +{.",
     "bonus": "+{ All Stat Cap",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -9086,6 +9707,7 @@
     "name": "Tick Tock",
     "description": "+{% AFK Gains Rate for both Fighting and Skills",
     "bonus": "+{% Away Gain Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 8, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -9105,6 +9727,7 @@
     "name": "Stonks!",
     "description": "Gives { Special Talent Points.",
     "bonus": "Even Stonkier!",
+    "real": true,
     "first": {"func": "decay", "x1": 130, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -9124,6 +9747,7 @@
     "name": "Roll Da Dice",
     "description": "Rolls a { sided dice. If it lands on a 1, you win a special Trophy!",
     "bonus": "Dice only has { sides",
+    "real": true,
     "first": {"func": "reduce", "x1": 10000, "x2": 25},
     "second": null,
     "secondCurve": null
@@ -9143,6 +9767,7 @@
     "name": "Attacks On Simmer",
     "description": "Attack moves boost your AFK gains +{% more than they normally do",
     "bonus": "+{% attack AFK effect",
+    "real": true,
     "first": {"func": "decay", "x1": 40, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9162,6 +9787,7 @@
     "name": "Toilet Paper Postage",
     "description": "Stamps giving Skill Efficiency will give {x higher bonuses.",
     "bonus": "+{x higher bonus",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 0.7, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9181,6 +9807,7 @@
     "name": "Exp Converter",
     "description": "{% of EXP earned in chosen Skill is turned to Class EXP. Assign to Attack to choose.",
     "bonus": "+{% Exp Converted",
+    "real": true,
     "first": {"func": "decay", "x1": 150, "x2": 200},
     "second": null,
     "secondCurve": null
@@ -9200,6 +9827,7 @@
     "name": "Goblet Of Hemoglobin",
     "description": "Killing a monster heals you by {%. This also counts for AFK, helping Survivability!",
     "bonus": "+{% HP regen per kill",
+    "real": true,
     "first": {"func": "decay", "x1": 6, "x2": 66},
     "second": null,
     "secondCurve": null
@@ -9219,6 +9847,7 @@
     "name": "Cardiovascular!",
     "description": "+{% additional card drop chance. It's multiplicative, so it always helps!",
     "bonus": "+{% card drop chance",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -9238,6 +9867,7 @@
     "name": "Pulsation",
     "description": "The rate at which you gain mana used to cast Attacks is boosted by +{%",
     "bonus": "+{% Mana Regen rate",
+    "real": true,
     "first": {"func": "decay", "x1": 75, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -9257,6 +9887,7 @@
     "name": "Convert Better, Darnit!",
     "description": "EXP Converter Talent gives {x more Class EXP every 5 LV of chosen skill",
     "bonus": "+{x more Class Exp",
+    "real": true,
     "first": {"func": "decayMulti", "x1": 1.7, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9276,6 +9907,7 @@
     "name": "Frothy Malk",
     "description": "Boost foods, like potions, give +{% higher bonuses than normal.",
     "bonus": "+{% Boost Food Effect",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -9295,6 +9927,7 @@
     "name": "Just Exp",
     "description": "+{% Class EXP",
     "bonus": "+{% Class Exp",
+    "real": true,
     "first": {"func": "decay", "x1": 30, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -9314,6 +9947,7 @@
     "name": "Milkyway Candies",
     "description": "{% chance to get a Time Candy if AFK 30+ hrs. Longer AFK boosts candy quality",
     "bonus": "+{% Candy drop",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9333,6 +9967,7 @@
     "name": "Telekinetic Storage",
     "description": "Deposits your items to storage, and destroys items on ground. PASSIVE: +{% Carry Cap",
     "bonus": "+{% Carry Cap",
+    "real": true,
     "first": {"func": "decay", "x1": 30, "x2": 60},
     "second": null,
     "secondCurve": null
@@ -9352,6 +9987,7 @@
     "name": "Printer Sampling",
     "description": "Use from the Attack Bar to sample {% of the resource you're AFKing, produced at the 3d Printer!",
     "bonus": "+{% AFK gains sampled",
+    "real": true,
     "first": {"func": "bigBase", "x1": 10, "x2": 0.075},
     "second": null,
     "secondCurve": null
@@ -9371,6 +10007,7 @@
     "name": "Supersource",
     "description": "+{ Base Efficiency for Mining, Choppin, Fishing, and Catching!",
     "bonus": "+{ Base Efficiency",
+    "real": true,
     "first": {"func": "decay", "x1": 250, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9390,6 +10027,7 @@
     "name": "Action Frenzy",
     "description": "+{% Speed for all Skills. Zoom zoom! Isn't that what you zoomers are all about?",
     "bonus": "+{% Skilling Speed",
+    "real": true,
     "first": {"func": "decay", "x1": 60, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9409,6 +10047,7 @@
     "name": "Dungeonic Damage",
     "description": "+{% damage for every power of 10 Dungeon Credits you've earned",
     "bonus": "+{% dmg per POW 10 Creds",
+    "real": true,
     "first": {"func": "decay", "x1": 15, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9428,6 +10067,7 @@
     "name": "Shrine Architect",
     "description": "Cast this talent to place shrines. You also charge them +{% faster",
     "bonus": "+{% Charge Rate",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -9447,6 +10087,7 @@
     "name": "Mega Crit",
     "description": "+{% Crit chance. If over 100% crit chance, can Mega Crit for +}% more dmg.",
     "bonus": "+{% chance &+}% Dmg",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 100},
     "second": {"func": "bigBase", "x1": 200, "x2": 2},
     "secondCurve": {"kind": "add", "per": 2, "base": 200, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""}
@@ -9466,6 +10107,7 @@
     "name": "Tiptoe Quickness",
     "description": "+{% Movement Speed, if you're under 200% Speed. Otherwise, +}% Accuracy.",
     "bonus": "+{% Spd or +}% Acc",
+    "real": true,
     "first": {"func": "decay", "x1": 25, "x2": 100},
     "second": {"func": "decay", "x1": 30, "x2": 100},
     "secondCurve": {
@@ -9494,6 +10136,7 @@
     "name": "Ubercharged Health",
     "description": "Increases base HP by +{. Cardiovascularly impressive!",
     "bonus": "+{ Base HP",
+    "real": true,
     "first": {"func": "add", "x1": 2, "x2": 0.2},
     "second": null,
     "secondCurve": null
@@ -9513,6 +10156,7 @@
     "name": "Coins For Charon",
     "description": "+{% cash per Multikill Damage Tier, as shown by the purple multiplier in AFK Info",
     "bonus": "+{% Cash per tier",
+    "real": true,
     "first": {"func": "decay", "x1": 25, "x2": 75},
     "second": null,
     "secondCurve": null
@@ -9532,6 +10176,7 @@
     "name": "American Tipper",
     "description": "+{% Cash per 10 Levels of your Cooking Skill.",
     "bonus": "+{% Cash",
+    "real": true,
     "first": {"func": "decay", "x1": 80, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9551,6 +10196,7 @@
     "name": "Overaccurate Crit",
     "description": "+{% Crit Chance for every Power of 10 accuracy above 100% Hit Chance.",
     "bonus": "+{% Crit Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 8, "x2": 70},
     "second": null,
     "secondCurve": null
@@ -9570,6 +10216,7 @@
     "name": "Ancient Multitool",
     "description": "+{% Efficiency for all Skills",
     "bonus": "+{% Efficiency",
+    "real": true,
     "first": {"func": "decay", "x1": 50, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9589,6 +10236,7 @@
     "name": "Statue Metallurgy",
     "description": "Monsters have a +{% chance of dropping twice as many Statues as normal",
     "bonus": "+{% 2x Statue chance",
+    "real": true,
     "first": {"func": "decay", "x1": 15, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9599,6 +10247,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9618,6 +10267,7 @@
     "name": "Filthy Damage",
     "description": "+{% damage for every power of 10 Garbage you have",
     "bonus": "+{% dmg per POW 10 Garbo",
+    "real": true,
     "first": {"func": "decay", "x1": 20, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9637,6 +10287,7 @@
     "name": "Rando Event Looty",
     "description": "+{% AFK Gains Rate per Random Event Rare Item found",
     "bonus": "+{% AFK per rare",
+    "real": true,
     "first": {"func": "decay", "x1": 0.75, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9656,6 +10307,7 @@
     "name": "Spice Spillage",
     "description": "+{% chance to claim all Mob spices when claiming 1hr+ AFK gains.",
     "bonus": "+{% Chance",
+    "real": true,
     "first": {"func": "decay", "x1": 200, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9666,6 +10318,7 @@
     "name": "Stat Overload",
     "description": "+{ total STR, AGI, WIS, and LUK. Total means this bonus is not affected by +% ALL STAT.",
     "bonus": "+{ All Stat",
+    "real": true,
     "first": {"func": "add", "x1": 1, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -9685,6 +10338,7 @@
     "name": "Dummy Thicc Stats",
     "description": "+{% All Stat per POW 10 best DPS ever on the Target Dummy",
     "bonus": "+{% All Stat",
+    "real": true,
     "first": {"func": "decay", "x1": 0.35, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -9704,6 +10358,7 @@
     "name": "Monolithialism",
     "description": "+{% MultiKill per unique Onyx Statue you have",
     "bonus": "+{% Multikill per Onyx",
+    "real": true,
     "first": {"func": "decay", "x1": 30, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9723,6 +10378,7 @@
     "name": "Boss Battle Spillover",
     "description": "+{% Drop Rate for each difficulty of weekly boss battle defeated this week.",
     "bonus": "+{% Drop Rate per diff",
+    "real": true,
     "first": {"func": "decay", "x1": 25, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9742,6 +10398,7 @@
     "name": "Dreamer Damage",
     "description": "+{% Damage per Equinox Dream cloud completed",
     "bonus": "+{% DMG per dream complete",
+    "real": true,
     "first": {"func": "decay", "x1": 5, "x2": 100},
     "second": null,
     "secondCurve": null
@@ -9761,6 +10418,7 @@
     "name": "Cash Money",
     "description": "All monsters drop +{% more coins. Use these coins to buy all sorts of things!",
     "bonus": "+{% Coins",
+    "real": true,
     "first": {"func": "decay", "x1": 70, "x2": 50},
     "second": null,
     "secondCurve": null
@@ -9771,6 +10429,7 @@
     "name": "Quest KAPOW!",
     "description": "Each Completed Quest on any character gives +1% Damage, up to a total of +{% Damage",
     "bonus": "+{% Damage cap",
+    "real": true,
     "first": {"func": "add", "x1": 5, "x2": 0},
     "second": null,
     "secondCurve": null
@@ -9781,6 +10440,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9791,6 +10451,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9801,6 +10462,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9811,6 +10473,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9821,6 +10484,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9831,6 +10495,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9841,6 +10506,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9851,6 +10517,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9861,6 +10528,7 @@
     "name": "Special53",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9871,6 +10539,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9881,6 +10550,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9891,6 +10561,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9901,6 +10572,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9911,6 +10583,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9921,6 +10594,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9931,6 +10605,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9941,6 +10616,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9951,6 +10627,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9961,6 +10638,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9971,6 +10649,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null
@@ -9981,6 +10660,7 @@
     "name": "",
     "description": "",
     "bonus": "",
+    "real": false,
     "first": null,
     "second": null,
     "secondCurve": null

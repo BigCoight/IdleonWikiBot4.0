@@ -25,6 +25,15 @@ from idleonwikibot.views.plumbing.bonus_index.bonus_names import (
 from idleonwikibot.views.plumbing.bonus_index.bonus_names import (
     VialPicturesRow as VialPicturesRow,
 )
+from idleonwikibot.views.plumbing.bonus_index.bonus_notes import BonusNote as BonusNote
+from idleonwikibot.views.plumbing.bonus_index.bonus_notes import BonusNotes as BonusNotes
+from idleonwikibot.views.plumbing.bonus_index.bonus_notes import LastOnly as LastOnly
+from idleonwikibot.views.plumbing.bonus_index.bonus_wordings import (
+    BonusWording as BonusWording,
+)
+from idleonwikibot.views.plumbing.bonus_index.bonus_wordings import (
+    BonusWordings as BonusWordings,
+)
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFed as StatFed
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFeed as StatFeed
 from idleonwikibot.views.plumbing.bonus_index.stat_feeds import StatFeeds as StatFeeds

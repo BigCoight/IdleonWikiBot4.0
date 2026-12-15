@@ -9,6 +9,8 @@ from idleonwikibot.models.world_5.divinity.divinity_offering_cost import (
 from idleonwikibot.models.world_5.divinity.divinity_style import (
     DivinityStyle as DivinityStyle,
 )
+from idleonwikibot.models.world_5.divinity.minor_link import MinorLink as MinorLink
+from idleonwikibot.models.world_5.divinity.polytheism import Polytheism as Polytheism
 from idleonwikibot.repos.world_5.divinity.divinity_god_repo import (
     DivinityGodRepo as DivinityGodRepo,
 )
@@ -20,4 +22,10 @@ from idleonwikibot.repos.world_5.divinity.divinity_style_repo import (
 )
 from idleonwikibot.repos.world_5.divinity.god_rank_term_repo import (
     GodRankTermRepo as GodRankTermRepo,
+)
+from idleonwikibot.repos.world_5.divinity.minor_link_repo import (
+    MinorLinkRepo as MinorLinkRepo,
+)
+from idleonwikibot.repos.world_5.divinity.polytheism_repo import (
+    PolytheismRepo as PolytheismRepo,
 )

@@ -13,3 +13,9 @@ class GambitBonusRepo(Repository[GambitBonus]):
 
     bonuses = Split(GambitBonus, "HolesInfo", "GambitBonuses", mark="|", position="index")
     place = Place("The Caverns", "Gambit")
+
+    def build(self) -> None:
+        """The bonuses; a build where no bonus carries the choosable flag is reported."""
+        super().build()
+        if not any(one.choosable for one in self.as_list):
+            self.version.problem("HolesInfo GambitBonuses: no Gambit bonus carries the choosable flag")

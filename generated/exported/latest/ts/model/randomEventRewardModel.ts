@@ -2,5 +2,9 @@ export interface RandomEventRewardModel {
     item: string,
     oneIn: number,
     event: number,
-    boss: string
+    boss: string,
+    creditChance?: number,
+    creditQuantity?: number,
+    flurboChance?: number,
+    flurboQuantity?: number
 }

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models.world_7.research.observation_colour import (
+    ObservationColour as ObservationColour,
+)
 from idleonwikibot.models.world_7.research.research_grid_bonus import (
     ResearchGridBonus as ResearchGridBonus,
 )
@@ -19,6 +22,9 @@ from idleonwikibot.models.world_7.research.research_posty_note import (
 )
 from idleonwikibot.models.world_7.research.research_shape import (
     ResearchShape as ResearchShape,
+)
+from idleonwikibot.repos.world_7.research.observation_colour_repo import (
+    ObservationColourRepo as ObservationColourRepo,
 )
 from idleonwikibot.repos.world_7.research.research_grid_bonus_repo import (
     ResearchGridBonusRepo as ResearchGridBonusRepo,

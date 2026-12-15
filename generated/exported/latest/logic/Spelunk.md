@@ -836,6 +836,7 @@ return if save.OptionsListAccount[478] < 8 then 2
         + 50 * Breeding("PetArenaCrucBonus", "0", 8 = 1.50X TOTAL SPELUNKING POW, 0) + 1
     )
     * (1 + MenagerieStuff("BoostQTY", 22, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 1, 2) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 38, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 21, 0) / 100)
     * (1 + Minehead("Button_Bonuses", 6, 0) / 100)
@@ -886,7 +887,7 @@ return if save.OptionsListAccount[478] < 8 then 2
     )
 ```
 
-**Uses:** `Breeding`, `Companions`, `FarmingStuffs`, `GamingStatType`, `JellyOperation`, `MenagerieStuff`, `Minehead`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`  
+**Uses:** `Breeding`, `Companions`, `FarmingStuffs`, `GamingStatType`, `JellyOperation`, `MenagerieStuff`, `Minehead`, `OreMunch`, `RunCodeOfTypeXforThingY`, `Sailing`, `Spelunk`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `DNSM`, `GemItemsPurchased`, `OptionsListAccount`, `PixelHelperActor`, `Tasks`  
 
 **Engine residue:** `engine-behavior`

@@ -6,7 +6,7 @@
   ``curve`` is its ``{`` as a curve of the level; where the guild screen
   (`GuildBonusScreenRepo`) writes more, ``inverseCurve`` is its ``}`` (a number
   less the value), ``membersCurve`` its ``]`` (the level plus a number), and
-  ``screenText`` the text with the screen's second line joined to it.
+  ``screenText`` the text with the screen's second line joined to it, as one text.
 - **Tasks** (`GuildTaskListingRepo`): each task's name, objective and the guild points
   it pays, in the game's order. **A weekly task pays 30 GP, a daily one 10**:
   that is how the game's list tells them apart, and ``kind`` says which. The

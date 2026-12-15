@@ -36,7 +36,7 @@ from typing import Literal
 
 from tree_sitter import Node
 
-from idleonwikibot.core.logic.blocks import _has_top_operator
+from idleonwikibot.core.logic.blocks import has_top_operator
 from idleonwikibot.core.logic.rewrite_base import (
     MAX_INLINED,
     MAX_READS,
@@ -179,7 +179,7 @@ class Rewriter(Expressions, Statements):
                 # own collapse brackets what it folds in for the same reason,
                 # and `shorten` takes back the brackets that prove unnecessary.
                 out[variable] = (
-                    f"({rendered})" if _has_top_operator(rendered) else rendered
+                    f"({rendered})" if has_top_operator(rendered) else rendered
                 )
         return out
 

@@ -14182,7 +14182,7 @@ export const initItemUsageRepo = () => {
         }),
         new ItemUsesBase(597, <ItemUsesModel>{
             "item": "W7item0",
-            "displayName": "Strung Jewels",
+            "displayName": "Rockenstone",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -14194,7 +14194,7 @@ export const initItemUsageRepo = () => {
         }),
         new ItemUsesBase(598, <ItemUsesModel>{
             "item": "W7item1",
-            "displayName": "Strung Jewels",
+            "displayName": "Sheetmetal",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,
@@ -14206,7 +14206,7 @@ export const initItemUsageRepo = () => {
         }),
         new ItemUsesBase(599, <ItemUsesModel>{
             "item": "W7item2",
-            "displayName": "Strung Jewels",
+            "displayName": "Popcorn",
             "uses": [
                 {
                     "kind": UseKindEnum.Bubble,

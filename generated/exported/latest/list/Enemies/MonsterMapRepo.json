@@ -21,11 +21,11 @@
     "displayName": "Frog"
   },
   {
-    "enemy": "JungleZ",
+    "enemy": "Ore1",
     "world": "Blunder Hills",
-    "map": {"id": 3, "internalName": "JungleZ", "name": "JungleZ"},
-    "portalRequirements": [150, 10],
-    "displayName": null
+    "map": {"id": 3, "internalName": "Miningz1", "name": "Firespark Gulch"},
+    "portalRequirements": [100, 10],
+    "displayName": "Sparkie"
   },
   {
     "enemy": "Nothing",
@@ -58,7 +58,7 @@
   {
     "enemy": "poopSmall",
     "world": "Blunder Hills",
-    "map": {"id": 8, "internalName": "SewerA", "name": "Poopy Sewers"},
+    "map": {"id": 8, "internalName": "SewerA", "name": "Ploppy Sewers"},
     "portalRequirements": [20000],
     "displayName": "Poop"
   },
@@ -175,11 +175,11 @@
     "displayName": "Carrotman"
   },
   {
-    "enemy": "Nothing",
+    "enemy": "Ore3",
     "world": "Blunder Hills",
-    "map": {"id": 25, "internalName": "JungleX", "name": "JungleX"},
-    "portalRequirements": [0],
-    "displayName": null
+    "map": {"id": 25, "internalName": "Miningz2", "name": "Astronomer Passageway"},
+    "portalRequirements": [200],
+    "displayName": "Lunarite"
   },
   {
     "enemy": "goblinG",
@@ -231,25 +231,25 @@
     "displayName": "Godshard"
   },
   {
-    "enemy": "Z",
+    "enemy": "Ore5",
     "world": "Blunder Hills",
-    "map": {"id": 33, "internalName": "NOTHINGLOL", "name": "How Did u get here"},
-    "portalRequirements": [0],
-    "displayName": null
+    "map": {"id": 33, "internalName": "Miningz3", "name": "Dwarven Upper Village"},
+    "portalRequirements": [350],
+    "displayName": "Faberge"
   },
   {
-    "enemy": "Z",
+    "enemy": "Ore7",
     "world": "Blunder Hills",
-    "map": {"id": 34, "internalName": "Miningg1", "name": "Miningg1"},
-    "portalRequirements": [0],
-    "displayName": null
+    "map": {"id": 34, "internalName": "Miningz4", "name": "Dwarven Lower Village"},
+    "portalRequirements": [500],
+    "displayName": "Glausse"
   },
   {
-    "enemy": "Z",
+    "enemy": "Ore9",
     "world": "Blunder Hills",
-    "map": {"id": 35, "internalName": "Miningg2", "name": "Miningg2"},
-    "portalRequirements": [0],
-    "displayName": null
+    "map": {"id": 35, "internalName": "Miningz5", "name": "Crimsondrop Cave"},
+    "portalRequirements": [750],
+    "displayName": "Molt"
   },
   {
     "enemy": "frogG",
@@ -308,18 +308,18 @@
     "displayName": null
   },
   {
-    "enemy": "Z",
+    "enemy": "Ore11",
     "world": "Blunder Hills",
-    "map": {"id": 44, "internalName": "Z", "name": "Z"},
-    "portalRequirements": [0],
-    "displayName": null
+    "map": {"id": 44, "internalName": "Miningz6", "name": "Glistening Gallows"},
+    "portalRequirements": [1000],
+    "displayName": "Gemerald"
   },
   {
-    "enemy": "Z",
+    "enemy": "Ore13",
     "world": "Blunder Hills",
-    "map": {"id": 45, "internalName": "Z", "name": "Z"},
-    "portalRequirements": [0],
-    "displayName": null
+    "map": {"id": 45, "internalName": "Miningz7", "name": "Blunder Mountain Core"},
+    "portalRequirements": [1500],
+    "displayName": "Quartz"
   },
   {
     "enemy": "Z",

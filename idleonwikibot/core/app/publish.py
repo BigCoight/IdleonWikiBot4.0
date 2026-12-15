@@ -52,6 +52,7 @@ from idleonwikibot.core.wiki.data_page import JSON_MODEL
 from idleonwikibot.core.wiki.read_client import BATCH
 from idleonwikibot.core.wiki.trees import Tree, folder_of, root_of
 from idleonwikibot.core.wiki.update_plan import SENDS, Entry, State
+from idleonwikibot.models._core.types import whole_or_float
 
 #: The batches, in the order a chain runs them.
 BATCHES = ("changelog", "subjects", "images")
@@ -211,14 +212,14 @@ def _laid_out(text: str | None, as_json: bool) -> list[str]:
         return []
     if as_json:
         try:
-            return json.dumps(json.loads(text), indent=1, ensure_ascii=False).splitlines()
+            return json.dumps(json.loads(text, parse_float=whole_or_float), indent=1, ensure_ascii=False).splitlines()
         except json.JSONDecodeError:
             pass
     return text.splitlines()
 
 
 def changed_lines(draft: Draft) -> list[tuple[str, str]]:
-    """The draft's difference as ``(kind, line)``: ``-``, ``+``, `` `` context, ``@`` a gap."""
+    """The draft's difference as ``(kind, line)`` (``-``, ``+``, `` `` context, ``@`` a gap); data 4.0 is 4, as stored."""
     old, new = _laid_out(draft.old, draft.json), _laid_out(draft.new, draft.json)
     found: list[tuple[str, str]] = []
     for line in unified_diff(old, new, n=CONTEXT, lineterm=""):

@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:WindWalker|<table>}}. The tables: abominations, compass.
+-- An article draws a table with {{#invoke:WindWalker|<table>}}. The tables: abominations, compass, tempestGear.
 
 local T = require('Module:GameTable')
 
@@ -107,7 +107,59 @@ layout.compass = {
     },
 }
 
+layout.tempestGear = {
+    caption = 'Tempest Weapons and Rings',
+    collapsible = true,
+    columns = {
+        { kind = 'item', head = 'Item', id = 'name', field = 'name' },
+        { kind = 'plain', head = 'Misc Bonus', id = 'misc', field = 'misc' },
+        { kind = 'text', head = 'Maps', id = 'maps', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'mapLeast' }, ['$'] = { kind = 'amount', field = 'mapMost' } } },
+        { kind = 'text', head = 'Weapon Power', id = 'power', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'powerLeast' }, ['$'] = { kind = 'amount', field = 'powerMost' } } },
+        { kind = 'text', head = 'Misc', id = 'miscRange', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'miscLeast' }, ['$'] = { kind = 'amount', field = 'miscMost' } } },
+        { kind = 'plain', head = 'Stone', id = 'stone', field = 'stone' },
+        { kind = 'text', head = 'Weapon Power, all slots', id = 'stonedPower', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'stonedPowerLeast' }, ['$'] = { kind = 'amount', field = 'stonedPowerMost' } } },
+        { kind = 'text', head = 'Misc, all slots', id = 'stonedMisc', field = 'span', fill = { ['#'] = { kind = 'amount', field = 'stonedMiscLeast' }, ['$'] = { kind = 'amount', field = 'stonedMiscMost' } } },
+        { kind = 'text', head = 'Weapon Power on the map', id = 'powerAt', field = 'atSpan', fill = { ['#'] = { kind = 'calc', id = 'powerAtLeast', field = 'powerAtLeast' }, ['$'] = { kind = 'calc', id = 'powerAtMost', field = 'powerAtMost' } } },
+        { kind = 'text', head = 'On the map, all slots', id = 'stonedAt', field = 'atSpan', fill = { ['#'] = { kind = 'calc', id = 'stonedAtLeast', field = 'stonedAtLeast' }, ['$'] = { kind = 'calc', id = 'stonedAtMost', field = 'stonedAtMost' } } },
+        { kind = 'list', head = 'Formula', id = 'formulas', field = 'formulas', each = { kind = 'plain' } },
+    },
+}
+
 local p = T.subject('WindWalker', layout)
+
+-- The maps the Tempest gear drops on, as the gadget's select mapping: each world, in map order, its
+-- maps by name, each worth its map number.
+local function tempestMaps()
+    local worlds, order, seen = {}, {}, {}
+    for _, row in ipairs(T.rows('WindWalker', 'tempestGear')) do
+        for _, map in ipairs(row.onMaps or {}) do
+            if not seen[map.number] then
+                seen[map.number] = true
+                if not worlds[map.world] then worlds[map.world] = {}; order[#order + 1] = map.world end
+                table.insert(worlds[map.world], map)
+            end
+        end
+    end
+    for _, world in ipairs(order) do
+        table.sort(worlds[world], function(a, b) return a.number < b.number end)
+    end
+    table.sort(order, function(a, b) return worlds[a][1].number < worlds[b][1].number end)
+    local groups = {}
+    for _, world in ipairs(order) do
+        local maps = {}
+        for _, map in ipairs(worlds[world]) do
+            maps[#maps + 1] = mw.text.jsonEncode(map.name) .. ':' .. string.format('%d', map.number)
+        end
+        groups[#groups + 1] = mw.text.jsonEncode(world) .. ':{' .. table.concat(maps, ',') .. '}'
+    end
+    return '{' .. table.concat(groups, ',') .. '}'
+end
+
+-- The Tempest table under one Map pick: every row's weapon power on the picked map.
+local drawTempest = p.tempestGear
+function p.tempestGear(frame)
+    return T.pageInput({ name = 'tempestMap', label = 'Map', mapping = tempestMaps() }) .. drawTempest(frame)
+end
 
 -- The module's own functions, drawing no table of the data page.
 -- A world's name compared without case, spaces or hyphens (Yum-Yum Desert).

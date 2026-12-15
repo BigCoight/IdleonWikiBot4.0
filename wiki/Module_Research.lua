@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:Research|<table>}}. The tables: observations, postyNotes, shapes, grid, lenses.
+-- An article draws a table with {{#invoke:Research|<table>}}. The tables: observations, observationColours, postyNotes, shapes, grid, lenses.
 
 local T = require('Module:GameTable')
 
@@ -20,6 +20,18 @@ layout.observations = {
         { kind = 'amount', head = 'Roll required', id = 'roll', field = 'roll_requirement' },
         { kind = 'text', head = 'Location Hint', id = 'hint', field = 'description' },
         { kind = 'area', head = 'Location Found', id = 'found', field = 'found_on' },
+    },
+}
+
+layout.observationColours = {
+    caption = 'Observation Colours',
+    view = 'cards only',
+    across = 6,
+    title = 'level',
+    columns = {
+        { kind = 'plain', head = 'Level', id = 'level', field = 'shownLevel' },
+        { kind = 'swatch', head = 'Colour', id = 'colour', field = 'hex', card = 'fields',
+            ['then'] = { { kind = 'plain', field = 'hex', before = ' ' } } },
     },
 }
 

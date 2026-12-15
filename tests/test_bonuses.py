@@ -594,6 +594,7 @@ def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(cut: Callable[.
 
 
 def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(cut: Callable[..., Version]) -> None:
+    from idleonwikibot.models.items.worn_stat import WornTotal
     from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     repo = StatBonusRepo.load(cut())
@@ -601,9 +602,8 @@ def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(cut: Callabl
     names = {one.name for one in strength}
     assert {"Farmer Brim", "Demon Horns"} <= names
     assert all(one.equipment == "STR" and one.stacks for one in strength)
-    # Bags and obols are not worn in the rows the loop sums; the obols have a
-    # list of their own.
+    # Bags and obols are not worn in the rows the loop sums; the obols have a list of their own.
     assert not {one.key for one in strength} & {"InvBag1", "ObolBronzeEXP"}
-    # Weapon Power reads only the worn total: no dungeon item (Dung Power's) and no cosmetic replica.
-    power = [one for one in repo.require("TotalStats.Weapon_Power").grants if one.equipment]
+    # Weapon Power's worn total holds no dungeon item (Dung Power's) and no cosmetic replica.
+    power = [one for one in repo.require("TotalStats.Weapon_Power").grants if one.term.startswith(f"{WornTotal.WORN}[")]
     assert power and all(one.stacks == ["multiplier"] and "Dung" not in one.key and "Replica" not in one.key for one in power)

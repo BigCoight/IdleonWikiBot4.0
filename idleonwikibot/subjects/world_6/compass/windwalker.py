@@ -46,6 +46,7 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
 from idleonwikibot.repos.enemies.enemy_rules import EnemyRules
 from idleonwikibot.repos.enemies.tempest_drops_facts import TempestDropsFacts
+from idleonwikibot.repos.enemies.tempest_gear_repo import TempestGearRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
@@ -59,6 +60,7 @@ from idleonwikibot.repos.world_6.compass.compass_upgrade_repo import GROUPS
 from idleonwikibot.repos.world_6.compass.windwalker_rules_facts import (
     WindwalkerRulesFacts,
 )
+from idleonwikibot.subjects.world_6.compass.tempest_gear import TempestGearRow
 
 #: The group of the Abomination Slayer upgrades: its nth is abomination n's.
 SLAYERS = "Abomination"
@@ -170,6 +172,9 @@ class WindWalker(Subject):
         optional_pictures=("shared_picture_file",),
     )
     drops = Table("_no_rows", key="key", notes=False, values="drop_values")
+    # Each Tempest weapon and ring: its stats' least and most as it drops over the maps its monsters
+    # stand on, and with every upgrade slot filled with the stone that adds most.
+    tempestGear = Table(TempestGearRepo, key="name", row=TempestGearRow, notes=False)  # noqa: N815 - the module's name for the table
 
     def abomination_rows(self) -> list[dict[str, Any]]:
         return [one | {"value": one["value"] or 0} for one in _lists(self.source)["abominations"]]

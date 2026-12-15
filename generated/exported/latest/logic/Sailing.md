@@ -330,6 +330,7 @@ max(
     * max(1, Companions(56 = Magni Pufferfin) / 5)
     * (1 + Holes("MonumentROGbonuses", 1, 2) / 100)
     * (1 + FarmingStuffs("ExoticBonusQTY", 45, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 0, 2) / 100)
     * (1 + GamingStatType("PaletteBonus", 5, 0) / 100)
     * max(
         1,
@@ -339,7 +340,7 @@ max(
 )
 ```
 
-**Uses:** `ArcadeBonus`, `Breeding`, `CaptBonusCalc`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetBribeBonus`, `Holes`, `JellyOperation`, `MainframeBonus`, `MenagerieStuff`, `Minehead`, `Ninja`, `RandomEvent`, `ResearchStuff`, `Sailing`, `Stuff2`, `Summoning`, `SushiStuff`, `Thingies`  
+**Uses:** `ArcadeBonus`, `Breeding`, `CaptBonusCalc`, `CompLV2`, `Companions`, `FarmingStuffs`, `GamingStatType`, `GetBribeBonus`, `Holes`, `JellyOperation`, `MainframeBonus`, `MenagerieStuff`, `Minehead`, `Ninja`, `OreMunch`, `RandomEvent`, `ResearchStuff`, `Sailing`, `Stuff2`, `Summoning`, `SushiStuff`, `Thingies`  
 **Reads:** `Boats`, `DNSM`, `NONdummies`, `Spelunk`  
 
 ### BoatFrame

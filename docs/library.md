@@ -23,6 +23,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `distinct` (`core.text`): ``values`` without repeats, each where it first comes
 - `mention` (`core.text`): The first of ``texts`` that names ``name``, and how it words it: its position, and as many of its words as ``name`` has from where ``name``'s first word stands (``Jelly Operator`` in "Boosts your Jelly Operator Bloodcell gain" for ``Jelly Operation``)
 - `words` (`core.text`): ``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``, ``Research_Desk`` ``Research Desk``)
+- `continued` (`core.text`): Two lines the game splits one text over (``...`` ending the first and starting the second) as one text: a space between them where the first breaks mid-sentence, on a word that carries on, and a full stop where it ends one
 
 ## Numbers and words on a page
 
@@ -47,9 +48,11 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `price` (`core.wiki.numbers`): A price as a string a page formats exactly
 - `multiplier` (`core.wiki.numbers`): A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it
 - `chance_text` (`core.wiki.numbers`): A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none
+- `colour_code` (`core.wiki.numbers`): A colour as the page writes one: ``#959494`` for 149, 148, 148
+- `and_beyond` (`core.wiki.numbers`): A number (:func:`figure`), written ``26+`` where what it holds holds past it too
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
 - `name_key` (`core.wiki.words`): A name in a form a Cargo query can carry: its apostrophes removed, not escaped
-- `screen_text` (`core.wiki.words`): A text the screen cuts, joined to its second line with one ``...`` as the screen shows them in turn; None where it shows the text whole
+- `screen_text` (`core.wiki.words`): A text the screen cuts over two lines, as one text (:func:`core.text.continued`); None where it shows the text whole
 - class `Scored` (`core.wiki.words`): A player's place: their name and score
 - `with_score` (`core.wiki.words`): ``Bo (1,234)``: a player and their score, whole and with commas; blank where nobody held the place
 - `with_commas` (`core.wiki.words`): ``5, 6, 7``: each value written out, between commas; None for none
@@ -84,6 +87,9 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `scaling_curve` (`core.wiki.curves`): A game scaling as a curve of the level (:func:`fitted_curve`); None for none or a constant
 - `inverse_curve` (`core.wiki.curves`): A screen's ``}`` over a decaying scaling: ``of`` less the bonus, by level; None where it writes none
 - `members_curve` (`core.wiki.curves`): A screen's ``]``: the level plus ``start``; None where it writes none
+- `readable` (`core.wiki.curves`): A formula in the gadget's language as a reader follows it: ``pow(a, b)`` of two plain terms is ``a^b`` (each in brackets where it is a sum), ``*``, ``/`` and ``-`` are ``×``, ``÷`` and ``−``, ``jsround`` is ``round`` and ``L`` the counter
+- `curve_formula` (`core.wiki.curves`): A curve as a calculator formula of the level ``L``: ``70 * L / (200 + L)`` for ``decay`` 70, 200
+- `power_of_ten` (`core.wiki.curves`): ``10^(base + per × count)`` as a fill: an amount the game counts in digits, as the amount
 - class `ReadingSchedule` (`core.wiki.schedule`): What a page says about its readings (``Module:Update Schedule``'s values)
 - class `UnreadSchedule` (`core.wiki.schedule`): The workflow's cron is not one this reader understands
 - `cron` (`core.wiki.schedule`): The workflow's one ``schedule`` cron line
@@ -157,6 +163,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``), to its file's SHA-1
 - `render` (`core.wiki.asset_files`)
 - `asset_file` (`core.wiki.asset_files`): The wiki file holding the game's picture ``asset`` (an internal path), or None
+- `item_picture` (`core.wiki.asset_files`): The wiki file holding an item's own picture, as the game draws it (``assets/data/<internal>.png``), or None
 - `missing` (`core.wiki.asset_files`): The assets no wiki file holds yet, for an upload
 - `main` (`core.wiki.asset_files`)
 
@@ -303,6 +310,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `cut` (`tests.conftest`): The build this module's values were cut from (`tests/cuts.py`): ``cut()``, or ``cut(nth)`` where the module holds several, 0 the oldest
 - `cut_build` (`tests.conftest`): The build this module's values were cut from
 - `cut_source` (`tests.conftest`): The cut build as a subject's `Source`
+- class `MakesBuild` (`tests.conftest`): ``tmp_build``'s maker: each section's rows by its name, the build they make
 - `tmp_build` (`tests.conftest`): Makes a throwaway build: ``tmp_build(Section=rows, ...)`` writes each section as JSON
 - `pytest_addoption` (`tests.conftest`)
 - `pytest_configure` (`tests.conftest`)

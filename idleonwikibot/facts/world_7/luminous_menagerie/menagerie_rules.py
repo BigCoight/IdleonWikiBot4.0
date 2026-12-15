@@ -53,9 +53,10 @@ MENAGERIE_RULES = rules_fact(
 
 #: The Menagerie's upgrade doublers, by the game's key: how many a player owns
 #: (``<Feature>DoublersOwned``, a boost's quantity) and how many are left
-#: (``<Feature>DoublersLEFT``, the owned less the save list of doubled upgrades).
+#: (``<Feature>DoublersLEFT``, the owned less the save list of doubled upgrades); and the
+#: Organic Labels and Black Stars owned, whose counts left are other blocks' branches.
 DOUBLER_KEYS = ("MineheadDoublersOwned", "MineheadDoublersLEFT", "SushiDoublersOwned", "SushiDoublersLEFT",
-                "JellyOpDoublersOwned", "JellyOpDoublersLEFT")
+                "JellyOpDoublersOwned", "JellyOpDoublersLEFT", "OrganicLabelOwned", "BlackStarsOwned")
 
 MENAGERIE_DOUBLER_RULES = rules_fact(
     "menagerie_doubler_rules", "MenagerieStuff", DOUBLER_KEYS,

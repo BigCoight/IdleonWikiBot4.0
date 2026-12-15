@@ -160,6 +160,8 @@ class MenagerieJellyPanel(Model):
     cost_formula: str | None = None
     first_cost: Numeric | None = None
     cost_unit: str | None = None
+    #: The most levels the screen sells, where it caps them.
+    max_level: Count | None = None
 
     class Meta:
         match_on = "name"
@@ -168,3 +170,8 @@ class MenagerieJellyPanel(Model):
 
     def render(self) -> str:
         return f"{self.jelly}: {self.name}"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A purchase by its jellyfish and name, its bonus a level where it has one."""
+        curve = counted(LevelCurve.per_level(self.per_level)) if self.per_level is not None else None
+        return BonusFace(name=f"{self.jelly} Jellyfish: {self.name}", text=text, curve=curve)

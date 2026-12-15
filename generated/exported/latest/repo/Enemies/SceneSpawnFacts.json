@@ -527,6 +527,96 @@
     "world": "Shimmerfin Deep",
     "map": {"id": 324, "internalName": "uAquaB10", "name": "Molten Edge"}
   },
+  "Ore1:163": {
+    "enemy": "Ore1",
+    "scene": 163,
+    "world": "Blunder Hills",
+    "map": {"id": 3, "internalName": "Miningz1", "name": "Firespark Gulch"}
+  },
+  "Ore2:163": {
+    "enemy": "Ore2",
+    "scene": 163,
+    "world": "Blunder Hills",
+    "map": {"id": 3, "internalName": "Miningz1", "name": "Firespark Gulch"}
+  },
+  "Ore5:164": {
+    "enemy": "Ore5",
+    "scene": 164,
+    "world": "Blunder Hills",
+    "map": {"id": 33, "internalName": "Miningz3", "name": "Dwarven Upper Village"}
+  },
+  "Ore6:164": {
+    "enemy": "Ore6",
+    "scene": 164,
+    "world": "Blunder Hills",
+    "map": {"id": 33, "internalName": "Miningz3", "name": "Dwarven Upper Village"}
+  },
+  "Ore3:165": {
+    "enemy": "Ore3",
+    "scene": 165,
+    "world": "Blunder Hills",
+    "map": {"id": 25, "internalName": "Miningz2", "name": "Astronomer Passageway"}
+  },
+  "Ore4:165": {
+    "enemy": "Ore4",
+    "scene": 165,
+    "world": "Blunder Hills",
+    "map": {"id": 25, "internalName": "Miningz2", "name": "Astronomer Passageway"}
+  },
+  "Ore7:166": {
+    "enemy": "Ore7",
+    "scene": 166,
+    "world": "Blunder Hills",
+    "map": {"id": 34, "internalName": "Miningz4", "name": "Dwarven Lower Village"}
+  },
+  "Ore8:166": {
+    "enemy": "Ore8",
+    "scene": 166,
+    "world": "Blunder Hills",
+    "map": {"id": 34, "internalName": "Miningz4", "name": "Dwarven Lower Village"}
+  },
+  "Ore9:167": {
+    "enemy": "Ore9",
+    "scene": 167,
+    "world": "Blunder Hills",
+    "map": {"id": 35, "internalName": "Miningz5", "name": "Crimsondrop Cave"}
+  },
+  "Ore10:167": {
+    "enemy": "Ore10",
+    "scene": 167,
+    "world": "Blunder Hills",
+    "map": {"id": 35, "internalName": "Miningz5", "name": "Crimsondrop Cave"}
+  },
+  "Ore11:168": {
+    "enemy": "Ore11",
+    "scene": 168,
+    "world": "Blunder Hills",
+    "map": {"id": 44, "internalName": "Miningz6", "name": "Glistening Gallows"}
+  },
+  "Ore12:168": {
+    "enemy": "Ore12",
+    "scene": 168,
+    "world": "Blunder Hills",
+    "map": {"id": 44, "internalName": "Miningz6", "name": "Glistening Gallows"}
+  },
+  "Ore13:169": {
+    "enemy": "Ore13",
+    "scene": 169,
+    "world": "Blunder Hills",
+    "map": {"id": 45, "internalName": "Miningz7", "name": "Blunder Mountain Core"}
+  },
+  "Ore14:169": {
+    "enemy": "Ore14",
+    "scene": 169,
+    "world": "Blunder Hills",
+    "map": {"id": 45, "internalName": "Miningz7", "name": "Blunder Mountain Core"}
+  },
+  "Ore8:169": {
+    "enemy": "Ore8",
+    "scene": 169,
+    "world": "Blunder Hills",
+    "map": {"id": 45, "internalName": "Miningz7", "name": "Blunder Mountain Core"}
+  },
   "babayaga:17": {
     "enemy": "babayaga",
     "scene": 17,
@@ -843,13 +933,13 @@
     "enemy": "poopSmall",
     "scene": 6,
     "world": "Blunder Hills",
-    "map": {"id": 8, "internalName": "SewerA", "name": "Poopy Sewers"}
+    "map": {"id": 8, "internalName": "SewerA", "name": "Ploppy Sewers"}
   },
   "ToiletTree:6": {
     "enemy": "ToiletTree",
     "scene": 6,
     "world": "Blunder Hills",
-    "map": {"id": 8, "internalName": "SewerA", "name": "Poopy Sewers"}
+    "map": {"id": 8, "internalName": "SewerA", "name": "Ploppy Sewers"}
   },
   "penguin:60": {
     "enemy": "penguin",

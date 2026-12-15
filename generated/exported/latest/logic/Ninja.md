@@ -930,13 +930,14 @@ return (
         * cache.DNSM.NjaDN3 / 100
     )
     * (1 + Thingies("EmperorBon", 0, 0) / 100)
+    * (1 + OreMunch("UpgBonus", 2, 2) / 100)
     * (1 + SushiStuff("RoG_BonusQTY", 32, 0) / 100)
     * (1 + JellyOperation("RoG_BonusQTY", 16, 0) / 100)
     * (1 + Ninja("NLbonuses", 23, 0) / 100)
     * (1 + 39 * Companions(163 = Smoke Devil))
 ```
 
-**Uses:** `AchieveStatus`, `ArbitraryCode`, `Companions`, `FarmingStuffs`, `Holes`, `JellyOperation`, `Ninja`, `RandomEvent`, `RunCodeOfTypeXforThingY`, `Summoning`, `SushiStuff`, `Thingies`, `Windwalker`, `indexOf`  
+**Uses:** `AchieveStatus`, `ArbitraryCode`, `Companions`, `FarmingStuffs`, `Holes`, `JellyOperation`, `Ninja`, `OreMunch`, `RandomEvent`, `RunCodeOfTypeXforThingY`, `Summoning`, `SushiStuff`, `Thingies`, `Windwalker`, `indexOf`  
 **Reads:** `DNSM`, `GetPlayersUsernames`, `Lv0`, `Ninja`, `PlayerDATABASE`, `UserInfo`  
 
 **Engine residue:** `index-search`

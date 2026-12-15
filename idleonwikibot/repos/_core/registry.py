@@ -31,7 +31,7 @@ REPOSITORY: type[AnyRepository] = Repository
 
 #: The modules of ``repos/`` that hold the machinery, no repository.
 SKIPPED = (".base", ".combined", ".registry", ".version", ".overrides", ".published", ".view", ".declared", ".levelled",
-           ".grouped", ".override_joins", ".index", ".field_history", ".rule_joins", ".across", ".combined_captures", ".picked", ".stacked")
+           ".grouped", ".override_joins", ".index", ".field_history", ".rule_joins", ".across", ".combined_captures", ".picked", ".stacked", ".bound_rules")
 
 
 def classes_in[C](paths: Iterable[str], prefix: str, base: type[C], skipped: tuple[str, ...] = ()) -> list[type[C]]:

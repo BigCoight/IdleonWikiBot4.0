@@ -39,9 +39,15 @@ def number_at(row: Json, path: str) -> float | None:
     value = field_at(row, path)
     return value if isinstance(value, int | float) and not isinstance(value, bool) else None
 
-def cased(text: str) -> str:
-    """The game's capitals and underscores as the wiki writes a name."""
-    return " ".join(word.capitalize() if word.isupper() and len(word) > 1 else word
+
+#: The game's abbreviations, which a name keeps in capitals: ``VALUE_GMO`` is "Value GMO".
+ABBREVIATIONS = frozenset({"AFK", "DNA", "EXP", "GMO", "HP", "MP", "OG", "XP"})
+
+
+def cased(text: str, keep: frozenset[str] = frozenset()) -> str:
+    """The game's capitals and underscores as the wiki writes a name; the words in ``keep``
+    stay in capitals (a bonus's name keeps :data:`ABBREVIATIONS`, a file name none)."""
+    return " ".join(word.capitalize() if word.isupper() and len(word) > 1 and word not in keep else word
                     for word in spaced(text).split())
 
 

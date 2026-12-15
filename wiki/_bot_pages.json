@@ -3036,6 +3036,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Daily Gifts",
+  "revid": 108225,
+  "summary": "New article: Daily Gifts",
+  "how": "created by the bot"
+ },
+ {
   "title": "Data:Event Pets Notes",
   "revid": 103955,
   "summary": "Notes for the Event Pets tables: the pet the Giftmas 2025 wish gives",
@@ -3087,6 +3093,12 @@
   "title": "File:Halloween Pumpkin (Premium Helmet).png",
   "revid": 106913,
   "summary": "The Halloween Pumpkin hat's picture under its page's name",
+  "how": "created by the bot"
+ },
+ {
+  "title": "File:Ore Muncher Idle.gif",
+  "revid": 108346,
+  "summary": "Extracted by IdleonWikiBot from Legends of Idleon 1.26",
   "how": "created by the bot"
  },
  {
@@ -3180,6 +3192,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:AtomCollider/test2",
+  "revid": 108136,
+  "summary": "Sandbox copy: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Beanstalk/doc",
   "revid": 103452,
   "summary": "What this module is, and where its help is",
@@ -3219,6 +3237,18 @@
   "title": "Module:Bonuses/sandbox",
   "revid": 107001,
   "summary": "Draft of Module:Bonuses: stat lists on the stat's page, one list alone with only=, chip classes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bonuses/test2",
+  "revid": 108152,
+  "summary": "Sandbox copy",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bonuses/test2/data.json",
+  "revid": 108153,
+  "summary": "Sandbox data",
   "how": "created by the bot"
  },
  {
@@ -3306,6 +3336,30 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Cards",
+  "revid": 108180,
+  "summary": "Card drop calculator",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cards/data.json",
+  "revid": 108179,
+  "summary": "data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cards/test2",
+  "revid": 108150,
+  "summary": "Sandbox copy",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Cards/test2/data.json",
+  "revid": 108151,
+  "summary": "Sandbox data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Caverns/doc",
   "revid": 103681,
   "summary": "What this module is, and where its help is",
@@ -3321,6 +3375,36 @@
   "title": "Module:Caverns/sandbox/data.json",
   "revid": 104297,
   "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/sandbox2",
+  "revid": 107965,
+  "summary": "Draft for review: Monument of Bravery sword damage calculator",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/sandbox2/data.json",
+  "revid": 107964,
+  "summary": "Draft data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/test",
+  "revid": 108102,
+  "summary": "Test module: the monument chest calculators",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/test/data.json",
+  "revid": 108101,
+  "summary": "Test data for the monument chest calculators",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/test2",
+  "revid": 108147,
+  "summary": "Sandbox copy: card layout cost labels",
   "how": "created by the bot"
  },
  {
@@ -4758,9 +4842,51 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:CoralReef/test2",
+  "revid": 108137,
+  "summary": "Sandbox copy: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DailyGifts",
+  "revid": 108224,
+  "summary": "New module: the Daily Gifts tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DailyGifts/data.json",
+  "revid": 108223,
+  "summary": "Game data from the game's files",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DailyGifts/test2",
+  "revid": 108210,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DailyGifts/test2/data.json",
+  "revid": 108209,
+  "summary": "Sandbox data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Divinity/doc",
   "revid": 103449,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Divinity/sandbox",
+  "revid": 107966,
+  "summary": "Draft for review: minor link and Polytheism calculators",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Divinity/test2",
+  "revid": 108139,
+  "summary": "Sandbox copy: card layout cost labels",
   "how": "created by the bot"
  },
  {
@@ -4806,6 +4932,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Equinox/test2",
+  "revid": 108140,
+  "summary": "Sandbox copy: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:EventPets",
   "revid": 103950,
   "summary": "Event pet gambles by event, drawn from the game's data",
@@ -4843,8 +4975,14 @@
  },
  {
   "title": "Module:Farming/sandbox",
-  "revid": 105890,
-  "summary": "Sandbox copy: what an Organic Label does, from the game",
+  "revid": 107971,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Farming/sandbox/data.json",
+  "revid": 107972,
+  "summary": "Sandbox draft: upgrade caps and their notes",
   "how": "created by the bot"
  },
  {
@@ -4896,9 +5034,51 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:GameTable/sandbox2",
+  "revid": 107963,
+  "summary": "Draft for review: new table kinds and calculator options",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Gaming/doc",
   "revid": 103501,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox",
+  "revid": 107970,
+  "summary": "Draft for review: palette notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox/data.json",
+  "revid": 107974,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/sandbox2",
+  "revid": 108004,
+  "summary": "Draft for review: calculators as tables, colour cards",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/test",
+  "revid": 108036,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/test/data.json",
+  "revid": 108035,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Gaming/test2",
+  "revid": 108141,
+  "summary": "Sandbox copy: card layout cost labels",
   "how": "created by the bot"
  },
  {
@@ -4914,6 +5094,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Grimoire/test2",
+  "revid": 108138,
+  "summary": "Sandbox copy: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Guilds/doc",
   "revid": 103476,
   "summary": "What this module is, and where its help is",
@@ -4923,6 +5109,18 @@
   "title": "Module:Guilds/sandbox",
   "revid": 106802,
   "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Guilds/test2",
+  "revid": 108148,
+  "summary": "Sandbox copy",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Guilds/test2/data.json",
+  "revid": 108149,
+  "summary": "Sandbox data",
   "how": "created by the bot"
  },
  {
@@ -5880,6 +6078,66 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:JellyOperator/sandbox",
+  "revid": 107979,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellyOperator/sandbox/data.json",
+  "revid": 107980,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellyOperator/test",
+  "revid": 108125,
+  "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellyOperator/test/data.json",
+  "revid": 108126,
+  "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellyOperator/test2",
+  "revid": 108142,
+  "summary": "Sandbox copy: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots",
+  "revid": 108189,
+  "summary": "Slot purchases and free slots, laid out from the bot's data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots/data.json",
+  "revid": 108197,
+  "summary": "Generated from 1.26",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots/doc",
+  "revid": 108191,
+  "summary": "The module's tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots/test",
+  "revid": 108127,
+  "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:JellySlots/test/data.json",
+  "revid": 108128,
+  "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Killroy/doc",
   "revid": 103333,
   "summary": "What this module is, and where its help is",
@@ -5976,6 +6234,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Max Level/sandbox",
+  "revid": 107981,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Mechanics/doc",
   "revid": 103428,
   "summary": "What this module is, and where its help is",
@@ -6001,14 +6265,32 @@
  },
  {
   "title": "Module:Menagerie/sandbox",
-  "revid": 105403,
-  "summary": "Menagerie draft: the rank box from GameTable",
+  "revid": 107969,
+  "summary": "Draft for review: mission bits display",
   "how": "created by the bot"
  },
  {
   "title": "Module:Menagerie/sandbox/data.json",
   "revid": 105402,
   "summary": "Menagerie data draft: the rank table's box",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/test",
+  "revid": 108095,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/test/data.json",
+  "revid": 108094,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Menagerie/test2",
+  "revid": 108143,
+  "summary": "Sandbox copy: card layout cost labels",
   "how": "created by the bot"
  },
  {
@@ -6019,8 +6301,26 @@
  },
  {
   "title": "Module:Minehead/sandbox",
-  "revid": 106813,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107977,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minehead/sandbox/data.json",
+  "revid": 107978,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minehead/test",
+  "revid": 108093,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Minehead/test/data.json",
+  "revid": 108092,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
   "how": "created by the bot"
  },
  {
@@ -6063,6 +6363,30 @@
   "title": "Module:Obols/doc",
   "revid": 103431,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch",
+  "revid": 108227,
+  "summary": "New module: the Ore Munch tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch/data.json",
+  "revid": 108226,
+  "summary": "Game data from the game's files",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch/test2",
+  "revid": 108213,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch/test2/data.json",
+  "revid": 108212,
+  "summary": "Sandbox data",
   "how": "created by the bot"
  },
  {
@@ -6187,8 +6511,32 @@
  },
  {
   "title": "Module:Research/sandbox",
-  "revid": 106818,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107968,
+  "summary": "Draft for review: observation colours",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ResourceFund",
+  "revid": 108230,
+  "summary": "New module: the Resource Fund tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ResourceFund/data.json",
+  "revid": 108229,
+  "summary": "Game data from the game's files",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ResourceFund/test2",
+  "revid": 108216,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:ResourceFund/test2/data.json",
+  "revid": 108215,
+  "summary": "Sandbox data",
   "how": "created by the bot"
  },
  {
@@ -6210,6 +6558,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:RoyalGuardian/test2",
+  "revid": 108144,
+  "summary": "Sandbox copy: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SailingShips/doc",
   "revid": 103443,
   "summary": "What this module is, and where its help is",
@@ -6225,6 +6579,12 @@
   "title": "Module:SaltLick/sandbox",
   "revid": 106820,
   "summary": "Draft for comparison (sandbox)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SaltLick/test2",
+  "revid": 108145,
+  "summary": "Sandbox copy: card layout cost labels",
   "how": "created by the bot"
  },
  {
@@ -6324,6 +6684,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:SuperTalents",
+  "revid": 107916,
+  "summary": "Module for the Super Talents data page",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SuperTalents/data.json",
+  "revid": 107893,
+  "summary": "Generated from 1.25",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:SushiStation/doc",
   "revid": 103663,
   "summary": "What this module is, and where its help is",
@@ -6331,8 +6703,14 @@
  },
  {
   "title": "Module:SushiStation/sandbox",
-  "revid": 106825,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107975,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:SushiStation/sandbox/data.json",
+  "revid": 107976,
+  "summary": "Sandbox draft: upgrade caps and their notes",
   "how": "created by the bot"
  },
  {
@@ -6381,6 +6759,12 @@
   "title": "Module:Tesseract/doc",
   "revid": 103416,
   "summary": "What this module is, and where its help is",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tesseract/test2",
+  "revid": 108135,
+  "summary": "Sandbox copy: card layout cost labels",
   "how": "created by the bot"
  },
  {
@@ -6499,8 +6883,8 @@
  },
  {
   "title": "Module:WindWalker/sandbox",
-  "revid": 106831,
-  "summary": "Draft for comparison (sandbox)",
+  "revid": 107967,
+  "summary": "Draft for review: Tempest weapons and rings table",
   "how": "created by the bot"
  },
  {
@@ -6519,6 +6903,12 @@
   "title": "Module:Worlds/sandbox",
   "revid": 107514,
   "summary": "Sandbox: Module:Worlds drawing every station from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Worlds/sandbox/Notes",
+  "revid": 108340,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -6558,6 +6948,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ZenithMarket/test2",
+  "revid": 108146,
+  "summary": "Sandbox copy: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Ore Munch",
+  "revid": 108228,
+  "summary": "New article: Ore Munch",
+  "how": "created by the bot"
+ },
+ {
   "title": "Pet Mart",
   "revid": 104392,
   "summary": "Create Pet Mart",
@@ -6573,6 +6975,18 @@
   "title": "Quests/Shimmerfin Deep",
   "revid": 104114,
   "summary": "Quests drawn from the NPC data, by map",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Resource Fund",
+  "revid": 108231,
+  "summary": "New article: Resource Fund",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Super Talents",
+  "revid": 107952,
+  "summary": "New page: how super talents work, with the generated tables",
   "how": "created by the bot"
  },
  {
@@ -6639,6 +7053,12 @@
   "title": "Template:GameTable/sandbox/styles.css",
   "revid": 103913,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:GameTable/sandbox2/styles.css",
+  "revid": 107994,
+  "summary": "Draft for review: an at-level box in a card's cell stays in its cell",
   "how": "created by the bot"
  },
  {
@@ -7098,6 +7518,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/BonusModifiers",
+  "revid": 108154,
+  "summary": "Sandbox template",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Breeding",
   "revid": 99226,
   "summary": "W13 sandbox: Breeding's mobs and upgrades beside their drafts",
@@ -7119,6 +7545,60 @@
   "title": "User:BigCoight/sandbox/Calculators",
   "revid": 103264,
   "summary": "Sandbox: how the calculators and per-level values work, with examples",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Caverns",
+  "revid": 107987,
+  "summary": "Sandbox draft: Calculators and tables/Caverns",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Changes",
+  "revid": 107993,
+  "summary": "Sandbox draft: Calculators and tables/Changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Divinity",
+  "revid": 107988,
+  "summary": "Sandbox draft: Calculators and tables/Divinity",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Divinity Gain",
+  "revid": 108033,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Gaming",
+  "revid": 107992,
+  "summary": "Sandbox draft: Calculators and tables/Gaming",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Menagerie",
+  "revid": 107991,
+  "summary": "Sandbox draft: Calculators and tables/Menagerie",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Research",
+  "revid": 107990,
+  "summary": "Sandbox draft: Calculators and tables/Research",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/Skilling Bonus Notes",
+  "revid": 108032,
+  "summary": "Draft for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Calculators and tables/WindWalker",
+  "revid": 107989,
+  "summary": "Sandbox draft: Calculators and tables/WindWalker",
   "how": "created by the bot"
  },
  {
@@ -7149,6 +7629,84 @@
   "title": "User:BigCoight/sandbox/Card Chances",
   "revid": 104194,
   "summary": "Card drop chances and source rows, before and after",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/AtomCollider",
+  "revid": 108156,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/Caverns",
+  "revid": 108166,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/CoralReef",
+  "revid": 108157,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/Divinity",
+  "revid": 108159,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/Equinox",
+  "revid": 108160,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/Gaming",
+  "revid": 108161,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/Grimoire",
+  "revid": 108158,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/JellyOperator",
+  "revid": 108162,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/Menagerie",
+  "revid": 108163,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/RoyalGuardian",
+  "revid": 108164,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/SaltLick",
+  "revid": 108165,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/Tesseract",
+  "revid": 108155,
+  "summary": "Sandbox: card layout cost labels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Card Labels/ZenithMarket",
+  "revid": 108167,
+  "summary": "Sandbox: card layout cost labels",
   "how": "created by the bot"
  },
  {
@@ -7206,6 +7764,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Cards",
+  "revid": 108170,
+  "summary": "Sandbox",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Caverns Monument Rewards",
   "revid": 103339,
   "summary": "Review page: monument reward cards, live and draft",
@@ -7248,6 +7812,24 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Changes - bonus lists, cards, chests",
+  "revid": 108100,
+  "summary": "Sandbox draft: Changes - bonus lists, cards, chests",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Changes/Card drop, Guilds, card labels",
+  "revid": 108174,
+  "summary": "Change list",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Changes/Daily Gifts, Resource Fund, Ore Munch",
+  "revid": 108222,
+  "summary": "Sandbox change list",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Cooking",
   "revid": 99225,
   "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
@@ -7257,6 +7839,18 @@
   "title": "User:BigCoight/sandbox/Cooking Mastery",
   "revid": 104192,
   "summary": "Cooking Mastery table drafts",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Coral Kid",
+  "revid": 108172,
+  "summary": "Sandbox",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Daily Gifts",
+  "revid": 108211,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -7318,6 +7912,12 @@
   "revid": 99126,
   "summary": "W13 sandbox: Farming's crops and stickers beside their drafts",
   "how": "named in .claude/archive/finished-tasks.md"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Fishing Minigame",
+  "revid": 108173,
+  "summary": "Sandbox",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Friend Bonuses",
@@ -7554,6 +8154,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Gaming Bonuses",
+  "revid": 108169,
+  "summary": "Sandbox",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Guild Bonuses",
+  "revid": 108168,
+  "summary": "Sandbox",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Hat Rack",
   "revid": 107510,
   "summary": "Sandbox draft: Hat Rack",
@@ -7563,6 +8175,18 @@
   "title": "User:BigCoight/sandbox/Help Game Tables",
   "revid": 103262,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps",
+  "revid": 107982,
+  "summary": "Sandbox draft: upgrade caps and their notes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Hidden Caps Changes",
+  "revid": 107983,
+  "summary": "Sandbox draft: upgrade caps and their notes",
   "how": "created by the bot"
  },
  {
@@ -7860,6 +8484,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Jelly",
+  "revid": 108129,
+  "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Jelly Changes",
+  "revid": 108134,
+  "summary": "Sandbox draft: Jelly slot purchases and the Feverizer's fevers",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Justice Cases",
   "revid": 103607,
   "summary": "Draft: Monument Of Justice tab",
@@ -7920,6 +8556,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Minehead Upgrades",
+  "revid": 108096,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Module:CapeVine",
   "revid": 107615,
   "summary": "Sandbox draft: Module:CapeVine",
@@ -7953,6 +8595,12 @@
   "title": "User:BigCoight/sandbox/Module:Worlds/sandbox",
   "revid": 107512,
   "summary": "Sandbox draft: Module:Worlds/sandbox",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Monument Chests",
+  "revid": 108099,
+  "summary": "Sandbox draft: Monument Chests",
   "how": "created by the bot"
  },
  {
@@ -8082,6 +8730,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Ore Munch",
+  "revid": 108214,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Pack Mule",
   "revid": 104486,
   "summary": "Review draft",
@@ -8190,6 +8844,12 @@
   "how": "named in .claude/context/state/look-mobile-css.md"
  },
  {
+  "title": "User:BigCoight/sandbox/Post Office",
+  "revid": 108218,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Quests Subpages/Blunder Hills",
   "revid": 104096,
   "summary": "Sandbox draft: Quests pages drawn from the NPC data",
@@ -8239,8 +8899,14 @@
  },
  {
   "title": "User:BigCoight/sandbox/Research",
-  "revid": 102984,
-  "summary": "Preview of Research's declared tables",
+  "revid": 108219,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Resource Fund",
+  "revid": 108217,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -8265,6 +8931,24 @@
   "title": "User:BigCoight/sandbox/Sections",
   "revid": 103919,
   "summary": "Sandbox: sections with a picker, drawn by GameTable (draft)",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Silver Jellyfish",
+  "revid": 108097,
+  "summary": "Sandbox draft: first-level costs and Silver Jellyfish max levels",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Skilling Bonuses/Changes",
+  "revid": 107926,
+  "summary": "Sandbox draft: Skilling Bonuses/Changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Skilling Bonuses/Data:Skilling Bonus Notes",
+  "revid": 107927,
+  "summary": "Sandbox draft: Skilling Bonuses/Data:Skilling Bonus Notes",
   "how": "created by the bot"
  },
  {
@@ -8295,6 +8979,12 @@
   "title": "User:BigCoight/sandbox/Subject Modules/Changes",
   "revid": 103261,
   "summary": "Sandbox draft: subject modules laying out their own tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Super Talents",
+  "revid": 107917,
+  "summary": "Sandbox draft: Super Talents",
   "how": "created by the bot"
  },
  {
@@ -8422,6 +9112,12 @@
   "revid": 102939,
   "summary": "Trap Data drawn from the trap box tiers (sandbox)",
   "how": "edit summaries"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Trapping",
+  "revid": 108171,
+  "summary": "Sandbox",
+  "how": "created by the bot"
  },
  {
   "title": "User:BigCoight/sandbox/Update Schedule",
@@ -8565,6 +9261,12 @@
   "title": "User:BigCoight/sandbox/ZenithMarket",
   "revid": 102986,
   "summary": "Preview of ZenithMarket's declared tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight@IdleonWikiBot4.0/sandbox/W22 Worlds Notes",
+  "revid": 108338,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {

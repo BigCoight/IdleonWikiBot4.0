@@ -15,6 +15,9 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_place_repo
 from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_repo import (
     GamingPaletteRepo,
 )
+from idleonwikibot.repos.world_5.gaming.gaming_palette.palette_effect_repo import (
+    PaletteEffectRepo,
+)
 
 
 class GamingPaletteRow(GamingPaletteModel, WordsInBonus):
@@ -24,6 +27,7 @@ class GamingPaletteRow(GamingPaletteModel, WordsInBonus):
     row: Count | None = None
     column: Count | None = None
     shifted: bool | None = None
+    read: bool | None = None
 
     class Meta(GamingPaletteModel.Meta):
         hide = ("row",)
@@ -33,4 +37,4 @@ class GamingPalette(Combined[GamingPaletteRow]):
     """Each palette colour with its place on the board."""
 
     primary = GamingPaletteRepo
-    joins = (Join(GamingPalettePlaceRepo, to="position", drop=("index",)),)
+    joins = (Join(GamingPalettePlaceRepo, to="position", drop=("index",)), Join(PaletteEffectRepo))

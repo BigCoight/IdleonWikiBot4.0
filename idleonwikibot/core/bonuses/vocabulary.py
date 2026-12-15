@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from idleonwikibot.core.bonuses.row_reads import dispatches, same_key
 from idleonwikibot.core.extract.rule_reads import LISTS
 
 if TYPE_CHECKING:
@@ -21,6 +22,9 @@ if TYPE_CHECKING:
 DNSM_NAMES = frozenset({"DNSM", "DummyNumbersStatManager"})
 #: Calls a guard reads to name a place; they are not bonuses of the stat.
 GUARD_CALLS = frozenset({"Dungon"})
+#: An actor's behaviour and its fields, read through the actor that holds it:
+#: the behaviour got by its name off the actor's behaviors, cast to its type, then a field of it.
+BEHAVIOURS, GET_BEHAVIOUR, CAST = "behaviors", "getBehavior", "__cast"
 
 
 @dataclass(frozen=True, slots=True)
@@ -32,12 +36,21 @@ class Working:
     save: str = ""
     dispatch: str = ""
     reason: str = ""
+    #: The second index, where only one slot of the list is the state (``Menagerie[0][2]``).
+    key: str = ""
+    #: The one rule whose reads this describes (``<block>.<branch>``); "" in every rule.
+    rule: str = ""
 
-    def reads(self, term: Term) -> bool:
+    def reads(self, term: Term, rule: str = "") -> bool:
+        """Whether ``term``, read in ``rule``, is this kind of term."""
+        if self.rule and self.rule != rule:
+            return False
         name = {"call": self.call, "table": self.table, "save": self.save}[term.kind]
         if not name or term.name != name:
             return False
-        return not self.dispatch or (bool(term.args) and term.args[0] == self.dispatch)
+        if self.dispatch and not dispatches(self.dispatch, term.args):
+            return False
+        return not self.key or (len(term.args) > 1 and same_key(term.args[1]) == same_key(self.key))
 
 
 #: The terms of the stat formulas that are no bonus, each with what it is: told apart from a
@@ -131,6 +144,36 @@ WORKING: tuple[Working, ...] = (
             reason="the gods' minor-bonus kinds, a lookup list"),
     Working(table="blokcritretDUNG",
             reason="a dungeon combat roll"),
+    Working(save="GamingSprout", dispatch="28", key="2", rule="GamingStatType.SproutValueNonPlantMulti",
+            reason="the shell rank: the Gaming screen adds 1 when the shells reach ShellRankREQ of the next rank; SproutValueNonPlantMulti multiplies it by ImportItemBonus 3, the source"),
+    Working(save="Lv0", dispatch="15", rule="GamingStatType.SproutValueNonPlantMulti",
+            reason="the character's Gaming level (skill 15), which SproutValueNonPlantMulti multiplies by talent 177's bonus (getbonus2(1, 177), the source); a progress count"),
+    Working(save="GamingSprout", dispatch="29", key="1", rule="GamingStatType.SproutValueTOTAL",
+            reason="the player's toggle of the import that speeds sprouts up: the Gaming screen flips it between 0 and 1 on a click, and SproutValueTOTAL divides a sprout's Bits by 1 + 2 * it while SproutGrowthTime grows it faster"),
+    Working(save="GamingSprout", rule="GamingStatType.SproutValueTOTAL",
+            reason="the sprout's own slot, GamingSprout[t]: its type picks the Bits roll (SproutzVal) and its evolution the power of SproutzEvo; the sprout's state, not a bonus"),
+    Working(save="PixelHelperActor", dispatch="23", rule="GamingStatType.SproutValueTOTAL",
+            reason="ActorEvents_577._GenINFO: its length guards the read and its slot 131 counts the achievements unlocked, the progress the Bits Per Achievement superbit (SuperBitType 1, a source) raises to 1.03 per achievement"),
+    Working(save="Menagerie", dispatch="0", key="2",
+            reason="the Lumi Rank: LumiGainRate is 0 below rank 1, ShellEXPreq and the Menagerie unlocks count it (the Tiny Cog unlock reads Lumi Rank 37)"),
+    Working(table="CapeVineBonTOT",
+            reason="a total the cape vine fills before TotalStats runs; its rows are worn sources (WornItemRepo)"),
+    Working(table="GalleryTrophyBonTOT",
+            reason="a total the gallery fills before TotalStats runs; its rows are worn sources (WornItemRepo)"),
+    Working(table="GalleryNametagBonTOT",
+            reason="a total the gallery fills before TotalStats runs; its rows are worn sources (WornItemRepo)"),
+    Working(table="PremHatBonTOT",
+            reason="a total the hat rack fills before TotalStats runs; its rows are worn sources (WornItemRepo)"),
+    Working(call="Stuff2", dispatch="AFK_Hardmode",
+            reason="a curve AFKgainrates applies to the Mining AFK rate on maps 3, 25, 33, 34, 35, 44 and 45 when it passes 1: 1 + (rate - 1)^0.2; arithmetic on the rate, not a bonus"),
+    Working(save="Spelunk", dispatch="49", rule="GamingStatType.BlackStarsLEFT",
+            reason="the black stars placed on each of the 37 palette slots: BlackStarsLEFT is BlackStarsOwned less their sum; stars spent, not a bonus"),
+    Working(save="Menagerie", dispatch="0,10", rule="MenagerieStuff.SilverJellyCosts",
+            reason="the Silver Jelly's second purchase count, which its price scales by: (25 + 10n + n^2) * 1.056^n; a cost's level, not a bonus"),
+    Working(save="OptionsListAccount", dispatch="75", rule="Screen.GoldBallGain",
+            reason="the Gold Balls held, the Arcade's currency: the pachinko and the Skeleton Key add to it and Arcade upgrades spend it; a balance, not a bonus"),
+    Working(call="EtcBonuses", dispatch="111", rule="AFKgainrates.Mining",
+            reason="% Mining AFK Gain (EtcBonusRepo 111): no item, card or other row carries it on this build, so the read reaches nothing yet; drop this entry when one does"),
 )
 
 # JavaScript, as the parse tree names it.

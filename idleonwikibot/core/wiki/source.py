@@ -15,9 +15,11 @@ from __future__ import annotations
 from collections import Counter
 from dataclasses import dataclass, field
 
+from idleonwikibot.models.plumbing.text.display_name import DecidedBy
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
+from idleonwikibot.repos._core.overrides import filler_item_names
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
@@ -27,6 +29,7 @@ from idleonwikibot.repos.talents.talent_repo import TalentRepo
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
 from idleonwikibot.views.enemies.enemy_articles import chest_name as chest_name
 from idleonwikibot.views.item_titles import ItemTitleRepo, title_of
+from idleonwikibot.views.talent_links import talent_links
 
 #: What a name resolves to when nothing holds it. The internal name, which is at
 #: least a real thing that can be looked up, rather than a plausible-looking
@@ -45,6 +48,7 @@ class Source:
     _card_sources: frozenset[str] | None = None
     _titles: dict[str, str] | None = None
     _item_names: Counter[str] | None = None
+    _talent_links: dict[int, str] | None = None
 
     @classmethod
     def for_version(cls, version: Version) -> Source:
@@ -82,6 +86,19 @@ class Source:
             invented name would not be.
         """
         return title_of(self.repo(ItemTitleRepo), self.repo(DisplayNameRepo), source, internal)
+
+    def filler_items(self) -> list[str]:
+        """Every item the game names by a shared filler (``overrides/names/filler_item_names.toml``)
+        and not as its own name."""
+        fillers = filler_item_names()
+        prefix = f"{NameSource.ITEM.value}:"
+        return [row.internal_name for key, row in self.repo(DisplayNameRepo).items() if key.startswith(prefix)
+                and row.internal_name not in fillers.get(row.display_name.strip().lower(), {row.internal_name})]
+
+    def named_by_its_haul(self, internal: str) -> bool:
+        """Whether an item takes its name from the Spelunking haul it counts, not its item-table row."""
+        row = self.repo(DisplayNameRepo).get(f"{NameSource.ITEM.value}:{internal}")
+        return row is not None and row.decided_by == DecidedBy.HAUL
 
     def npc_name(self, name: str) -> str:
         """What the wiki calls an NPC, from the spaced name `NpcRepo` keys it by.
@@ -184,12 +201,14 @@ class Source:
         slots = self._recipes[tab]
         return slots[position] if 0 <= position < len(slots) else UNRESOLVED
 
-    def talent_at(self, index: int) -> str:
+    def talent_at(self, index: int | None) -> str:
         """The talent a talent book grants, by the game's own talent number.
 
         Returns:
             The talent's name, or empty where no talent has that number.
         """
+        if index is None:
+            return UNRESOLVED
         talents = self.repo(TalentRepo)
         found = talents.get(str(index))
         return str(found.name) if found is not None else UNRESOLVED
@@ -198,3 +217,14 @@ class Source:
         """A quest's key, ``<NPC>: <quest>``, with the NPC named by the title of its page."""
         npc, _, quest = key.partition(": ")
         return f"{self.npc_name(npc)}: {quest}"
+
+    def talent_link(self, index: int | None) -> str:
+        """The link to a talent's card, by its number: the page of the first tab, in the
+        game's order, that shows it (``Special Talents`` for a special tab), at its name.
+
+        Returns:
+            ``<page>#<name>``, or empty where no tab shows the talent.
+        """
+        if self._talent_links is None:
+            self._talent_links = talent_links(self.loader)
+        return self._talent_links.get(index, UNRESOLVED) if index is not None else UNRESOLVED

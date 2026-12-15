@@ -7,7 +7,8 @@ from pydantic import Field
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.definition import NO_BONUS, EquipBlock, bonus_words
-from idleonwikibot.models._core.types import ItemId, Numeric
+from idleonwikibot.models._core.types import Count, ItemId, Numeric
+from idleonwikibot.models.items.worn_stat import WornStat
 
 
 class StandBonus(Model):
@@ -36,6 +37,13 @@ class StandItem(Model):
     #: Whether the stand takes it on its own once found; otherwise it is deposited from the inventory.
     auto_deposit: bool
 
+    def amounts(self) -> dict[WornStat, Count]:
+        """What it adds on its stand to each worn stat, nonzero only, in `WornStat`'s order."""
+        equip = self.equip
+        columns = {WornStat.WEAPON_POWER: equip.weapon_power, WornStat.STR: equip.strength, WornStat.AGI: equip.agility,
+                   WornStat.WIS: equip.wisdom, WornStat.LUK: equip.luck, WornStat.DEFENCE: equip.defence}
+        return {stat: columns[stat] for stat in WornStat if columns.get(stat)}
+
     def derived(self) -> dict[str, object]:
         """The stats the stand reads of the item, then each bonus slot's value and words (``% All Afk Gain``),
         None for an empty slot."""
@@ -49,6 +57,9 @@ class StandItem(Model):
         return stats
 
     def bonus_face(self, slot: int | None, text: str) -> BonusFace:
-        """The used bonus slot ``slot`` reads: its value, fixed, before its words."""
-        one = self.bonuses[slot or 0]
+        """The used bonus slot ``slot`` reads: its value, fixed, before its words; the item's name alone where
+        no slot is read (what it adds to the worn stats, which a page writes from the amounts)."""
+        if slot is None:
+            return BonusFace(name=self.display_name)
+        one = self.bonuses[slot]
         return BonusFace(name=self.display_name, text=f"+{{{one.words}", fixed=one.value)

@@ -17,7 +17,13 @@ from dataclasses import dataclass
 from tree_sitter import Node
 
 from idleonwikibot.core.bonuses.terms import _table_field
-from idleonwikibot.core.bonuses.vocabulary import FUNCTIONS, LOOPS
+from idleonwikibot.core.bonuses.vocabulary import (
+    BEHAVIOURS,
+    CAST,
+    FUNCTIONS,
+    GET_BEHAVIOUR,
+    LOOPS,
+)
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.nodes import walk
 
@@ -26,6 +32,26 @@ def _property(node: Node, source: bytes) -> str:
     """The field a member read names (``h`` in ``x.h``); "" for anything else."""
     found = node.child_by_field_name("property") if node.type == "member_expression" else None
     return text_of(found, source) if found is not None else ""
+
+
+def callee(node: Node | None, source: bytes) -> str:
+    """The name a call calls, its last dotted part; "" for anything else."""
+    if node is None or node.type != "call_expression":
+        return ""
+    found = node.child_by_field_name("function")
+    return text_of(found, source).rsplit(".", 1)[-1] if found is not None else ""
+
+
+def behaviour_step(parent: Node, node: Node, source: bytes) -> bool:
+    """Whether ``parent`` is a step from an actor to a field of one of its behaviours, passing
+    ``node``'s value on: ``.behaviors``, ``.getBehavior(name)``, the cast ``n.__cast(behaviour, type)``
+    (its arguments, then the call), and a field read off the behaviour."""
+    if parent.type == "member_expression" and parent.child_by_field_name("object") == node:
+        return _property(parent, source) in (BEHAVIOURS, GET_BEHAVIOUR) or callee(node, source) in (GET_BEHAVIOUR, CAST)
+    if parent.type == "call_expression":
+        held = parent.child_by_field_name("function") == node and _property(node, source) == GET_BEHAVIOUR
+        return held or (parent.child_by_field_name("arguments") == node and callee(parent, source) == CAST)
+    return parent.type == "arguments" and callee(parent.parent, source) == CAST and parent.named_children[0] == node
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,9 +93,14 @@ def _held(writes: list[tuple[int, tuple[int, int] | None, str]], at: Node) -> st
     """The ``DNSM`` field a local holds where ``at`` reads it: the field its last
     assignment before ``at`` on ``at``'s path gave it, or, where no assignment
     always runs before it (one per branch of a test), the field every earlier
-    assignment gives; None where that is not one field."""
+    assignment gives; None where that is not one field. Assignments on two or
+    more branches after the last one on the path, all of one field, replace it:
+    a local bound to the table, then to one field on each arm of a later test."""
     before = [one for one in writes if one[0] <= at.start_byte]
     on_path = [one for one in before if one[1] is None or one[1][0] <= at.start_byte < one[1][1]]
+    since = before[before.index(on_path[-1]) + 1:] if on_path else before
+    if len({one[1] for one in since}) > 1 and len({one[2] for one in since}) == 1 and since[0][2]:
+        return since[0][2]
     if on_path:
         return on_path[-1][2] or None
     fields = {one[2] for one in before}
@@ -156,7 +187,7 @@ def _name(node: Node, source: bytes, names: _Names) -> str:
     if entry is not None:
         return entry
     field = _table_field(node, source, names.tables)
-    return f"DNSM.{field[0]}" if field is not None else text_of(node, source)
+    return field_name(field[0]) if field is not None else text_of(node, source)
 
 
 def _local(node: Node, source: bytes, names: _Names) -> str | None:
@@ -193,7 +224,7 @@ def _read_index(root: Node, source: bytes, names: _Names) -> dict[str, list[Node
             if not written:
                 name = _name(node, source, names)
                 found.setdefault(name, []).append(node)
-                if name.startswith("DNSM.") and "[" in name:
+                if is_field(name) and "[" in name:
                     # An entry read is also a read of its whole field, and one
                     # by a computed key may read any entry.
                     field, key = name[:-1].split("[", 1)
@@ -219,11 +250,21 @@ def _literal_key(key: str) -> bool:
     return key.isdigit() or (len(key) > 1 and key[0] == key[-1] and key[0] in "\"'")
 
 
+def field_name(field: str) -> str:
+    """The name this module gives the stat-manager field ``field``."""
+    return f"DNSM.{field}"
+
+
+def is_field(name: str) -> bool:
+    """Whether a name this module gives is a ``DNSM`` field or one of its entries."""
+    return name.startswith("DNSM.")
+
+
 def _reads_of(reads: Mapping[str, list[Node]], local: str) -> list[Node]:
     """Every read of ``local``; for an entry, the reads of its field by a
     computed key too."""
     found = list(reads.get(local, []))
-    if local.startswith("DNSM.") and local.endswith("]"):
+    if is_field(local) and local.endswith("]"):
         field, key = local[:-1].split("[", 1)
         found += reads.get(field + "[*]", [])
         if not _literal_key(key):
@@ -258,3 +299,21 @@ def _replaced(writes: list[tuple[int, tuple[int, int] | None]], after: int, read
     return any(after < end <= read.start_byte
                and (span is None or span[0] <= read.start_byte < span[1])
                for end, span in writes)
+
+
+def rescaled_field(product: Node, source: bytes, names: _Names,
+                   reads: Mapping[str, list[Node]], field: str) -> bool:
+    """Whether the value of ``product`` -- a product or a sum -- is written back
+    into the stat-manager field ``field``, directly or through the local it is
+    assigned to: the total accumulating or scaling itself, where the rows the
+    total sums are placed. A read of the total there is looked through to where
+    the total is read next."""
+    target = _local(product, source, names)
+    if target is not None and not is_field(target):
+        later = [read for read in _reads_of(reads, target) if read.start_byte > product.end_byte]
+        target = _local(min(later, key=_start), source, names) if later else None
+    return target == field_name(field)
+
+
+def _start(node: Node) -> int:
+    return node.start_byte

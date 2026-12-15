@@ -1592,6 +1592,26 @@
     ]
   },
   {
+    "item": "EquipmentCape24",
+    "displayName": "Haven Pickaxe",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
     "item": "EquipmentCape7",
     "displayName": "Molten Cloak",
     "grants": [
@@ -1867,6 +1887,26 @@
   {
     "item": "EquipmentHats147",
     "displayName": "Warlock Hat",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHats152",
+    "displayName": "Diggy Diggy Hat",
     "grants": [
       {
         "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
@@ -2386,6 +2426,26 @@
     "grants": [
       {
         "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag45",
+    "displayName": "Evermine Nametag",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
         "call": "_customBlock_GiveItem",
         "bundle": "",
         "quantity": 1,
@@ -3964,6 +4024,19 @@
         "call": "_customBlock_GiveItem",
         "bundle": "",
         "quantity": 2,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "Quest121",
+    "displayName": "Crystal Skull",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_124._customBlock_MonsterKill",
+        "call": "_customBlock_DropSomething",
+        "bundle": "",
+        "quantity": 1,
         "runtime": false
       }
     ]

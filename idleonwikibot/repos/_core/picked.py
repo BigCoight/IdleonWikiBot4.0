@@ -6,11 +6,10 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 from idleonwikibot.core.extract.facts import Fact
-from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.facts._core.rules import Rules
-from idleonwikibot.models._core.field_reads import field_value
 from idleonwikibot.models._core.rule_price import RulePick
+from idleonwikibot.repos._core.bound_rules import bound
 from idleonwikibot.repos._core.declared import Declared
 
 
@@ -45,15 +44,11 @@ class PickedRepo(Declared[RulePick]):
         if rule is None:
             return
         for key, row in self.over.items():
-            bound: dict[str, GameValue] = {}
-            for term, field in declared.terms:
-                value = field_value(row, field)
-                if isinstance(value, (int, float, str)):
-                    bound[term] = value
-            if len(bound) != len(declared.terms):
+            terms = bound(row, declared.terms)
+            if terms is None:
                 continue
             try:
-                picked = rule.pick(declared.method, bound)
+                picked = rule.pick(declared.method, terms)
             except RuleRefused as error:
                 self.refused(f"row {key}", error)
                 continue

@@ -212,3 +212,25 @@ class RulesRead:
             FactNotFound: If a key has no branch.
         """
         return [find_branch(body, source, key, self.block) for key in self.keys]
+
+
+def checked_inputs(
+    key: str, declared: tuple[tuple[str, str, str], ...], found: rule_reads.Reads, rule: dict[str, Json]
+) -> None:
+    """Store in ``rule`` the page inputs ``declared`` for ``key``, refusing one the rule does not read.
+
+    Raises:
+        FactNotFound: If a declared term is not one the rule reads.
+    """
+    inputs = {name: term for at, name, term in declared if at == key}
+    unread = sorted(term for term in inputs.values() if term not in found.terms)
+    if unread:
+        raise FactNotFound(f"rule {key!r} no longer reads its page input {', '.join(unread)}")
+    if inputs:
+        stored: dict[str, Json] = {**inputs}
+        rule["page_inputs"] = stored
+
+
+def set_by_page(declared: tuple[tuple[str, str, str], ...], key: str) -> set[str]:
+    """The terms a page sets for the rule ``key``, of the ``(key, page input, term)`` ``declared``."""
+    return {term for at, _name, term in declared if at == key}

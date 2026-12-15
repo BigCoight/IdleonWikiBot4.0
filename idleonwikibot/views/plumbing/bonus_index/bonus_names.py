@@ -44,6 +44,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_place_r
 )
 from idleonwikibot.views.item_titles import ItemTitleRepo, title_of
 from idleonwikibot.views.picture_index import AssetFiles
+from idleonwikibot.views.plumbing.bonus_index.bonus_wordings import BonusWordings
 
 
 class BonusName(Model):
@@ -54,6 +55,8 @@ class BonusName(Model):
     system: str
     family: str
     page: str
+    #: Whether its system's ``{`` is the player's own save, not a curve of the row (``[[system]] reads_save``).
+    reads_save: bool | None = None
 
 
 class BonusRows(View[BonusName]):
@@ -72,6 +75,7 @@ class BonusRows(View[BonusName]):
     worn_rows: WornItemRepo
     named_bonuses: NamedBonusRepo
     superbit_places: GamingSuperbitPlaceRepo
+    wordings: BonusWordings
 
     def build(self) -> None:
         wiki = override_file(BonusSystemsFile)
@@ -105,10 +109,13 @@ class BonusRows(View[BonusName]):
     def _words(self, entry: BonusEntry) -> tuple[object, ...]:
         """What a bonus says, at its slot: its text, and what a worn item adds and when. A slot is a bonus of
         its own, its curve the slot's, though its row's text is shared."""
-        worn = self.worn_rows.get(entry.key) if entry.repository == ItemRepo.__name__ else None
+        row = f"{entry.repository}|{entry.key}"
+        worded = self.wordings.get(row)
+        text = worded.words(entry.text) if worded is not None else entry.text
+        worn = self.worn_rows.get(row)
         if worn is None:
-            return (entry.slot, entry.text)
-        return (entry.slot, entry.text, *worn.amounts.items(), worn.gate, worn.in_dungeon)
+            return (entry.slot, text)
+        return (entry.slot, text, *worn.amounts.items(), worn.gate, worn.in_dungeon)
 
     def _apart(self, wiki: BonusSystemsFile, loader: Loader, entry: BonusEntry) -> tuple[str, str, str]:
         """What tells a bonus from another of its name, in turn: an item's type (``Ring``), its system's words,
@@ -143,7 +150,8 @@ class BonusRows(View[BonusName]):
             item = self.item_rows.get(entry.key)
             kind = drawn.wiki.item_types.get(str(item.specific.type)) if item is not None and item.specific else None
             words, page = (kind.system or label, kind.page) if kind else (label, page)
-        return BonusName(name=name, base=base, system=words, family=drawn.families.get(words, family), page=page)
+        return BonusName(name=name, base=base, system=words, family=drawn.families.get(words, family), page=page,
+                         reads_save=system.reads_save or None)
 
     def _paged(self, system: BonusSystem, loader: Loader, entry: BonusEntry, label: str) -> str:
         """The system's words with the page the row sits on, where the game shows the system over several.
@@ -191,8 +199,9 @@ def _own(value: str, held: str) -> str:
 
 
 def listed_name(system: BonusSystem, entry: BonusEntry) -> str:
-    """The name a row is listed by: the file's pattern over the row's own name, in the file's case."""
-    own = entry.name or entry.key
+    """The name a row is listed by: the file's pattern over the row's own name (its key where it gives
+    none, nothing where it gives ""), in the file's case."""
+    own = entry.key if entry.name is None else entry.name
     name = (system.name.replace("{}", own) if "{}" in system.name else system.name).strip() or entry.key
     return cased(name) if system.case == "title" else name
 

@@ -17,5 +17,6 @@ export interface GamingPaletteRowModel {
     page?: number,
     row?: number,
     column?: number,
-    shifted?: boolean
+    shifted?: boolean,
+    read?: boolean
 }

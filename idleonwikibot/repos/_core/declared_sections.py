@@ -67,7 +67,10 @@ class Joined(Protocol):
 
 #: Each class's declared sections, by name, and whether each is optional.
 _DECLARED: dict[type, list[tuple[str, bool]]] = {}
-#: Each class's declared sections of rows (a `Section` or a `KeyedSection`), in the order declared.
+#: What joins a grouped row's group and position in its key (``"2:5"`` is group 2, row 5).
+KEY_PARTS = ":"
+#: Each class's declared sections of rows (a `Section`, a `KeyedSection` or a `GroupedSection`), in the
+#: order declared.
 _ROW_SECTIONS: dict[type, list[RowSection]] = {}
 
 

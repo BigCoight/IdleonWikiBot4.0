@@ -97,8 +97,9 @@ function p.bonuses(frame)
     for _, one in ipairs(T.rows('Guilds', 'bonuses')) do
         local values = {
             -- The box fills { with its calculated value; the game writes some of
-            -- these values as }, which the box would show as it stands.
-            name = one.name, bonus = (one.text:gsub('}', '{')), X1 = figure(one.x1), X2 = figure(one.x2), form = one.form or '',
+            -- these values as }, which the box would show as it stands. The text
+            -- is the screen's whole text where the game splits it in two.
+            name = one.name, bonus = ((one.screenText or one.text):gsub('}', '{')), X1 = figure(one.x1), X2 = figure(one.x2), form = one.form or '',
             mlvl = figure(one.maxLevel), gbR = one.needs, gbRLvl = one.needs and figure(one.needsLevel) or nil,
             baseC = figure(one.baseCost), incC = figure(one.costIncrease),
         }

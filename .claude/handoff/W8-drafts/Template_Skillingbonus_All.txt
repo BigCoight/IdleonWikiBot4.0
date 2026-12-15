@@ -1,0 +1,3 @@
+{{BonusModifiers|title=General All Stat|stat=All Stats|bonuses=All Rounder (Bonus 1), Stat Graph Stamp, Stat Wallstreet Stamp, Sandy Pot|notes=Data:Skilling Bonus Notes}}
+
+{{BonusModifiers|title=% All Stats|stat=Percentage All Stats|bonuses=All Rounderi (Bonus 1), The Emperor's Opal, Cascading Scaled Cape of Krieg, Giant Violet, Equinox Ring, Ele Sorcerer Pointed Hat, Jagged Obol of Massive Trolling, Thin Veil of The Troll, Trollish Garb, Twisted Scales, Soles of the Troll, Magma Core Headdress, Magma Core Battleskirt (Damage), Hyper Obol of Stragiwisluk, Hyper Obol of All Statisticals|notes=Data:Skilling Bonus Notes}}

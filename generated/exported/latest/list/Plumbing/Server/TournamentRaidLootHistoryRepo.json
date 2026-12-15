@@ -916,5 +916,2381 @@
     "raidDay": 132,
     "shopDay": 255,
     "taken": "2026-10-30T22:20:14Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 133,
+    "shopDay": 256,
+    "taken": "2026-10-31T21:34:25Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 133,
+    "shopDay": 256,
+    "taken": "2026-10-31T21:34:25Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 133,
+    "shopDay": 256,
+    "taken": "2026-10-31T21:34:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 133,
+    "shopDay": 256,
+    "taken": "2026-10-31T21:34:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 133,
+    "shopDay": 256,
+    "taken": "2026-10-31T21:34:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 133,
+    "shopDay": 256,
+    "taken": "2026-10-31T21:34:25Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 134,
+    "shopDay": 257,
+    "taken": "2026-11-01T22:01:30Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 134,
+    "shopDay": 257,
+    "taken": "2026-11-01T22:01:30Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 134,
+    "shopDay": 257,
+    "taken": "2026-11-01T22:01:30Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 134,
+    "shopDay": 257,
+    "taken": "2026-11-01T22:01:30Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 134,
+    "shopDay": 257,
+    "taken": "2026-11-01T22:01:30Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 134,
+    "shopDay": 257,
+    "taken": "2026-11-01T22:01:30Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 135,
+    "shopDay": 258,
+    "taken": "2026-11-03T00:58:11Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 135,
+    "shopDay": 258,
+    "taken": "2026-11-03T00:58:11Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 135,
+    "shopDay": 258,
+    "taken": "2026-11-03T00:58:11Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 135,
+    "shopDay": 258,
+    "taken": "2026-11-03T00:58:11Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 135,
+    "shopDay": 258,
+    "taken": "2026-11-03T00:58:11Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 135,
+    "shopDay": 258,
+    "taken": "2026-11-03T00:58:11Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 136,
+    "shopDay": 259,
+    "taken": "2026-11-03T23:24:04Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 136,
+    "shopDay": 259,
+    "taken": "2026-11-03T23:24:04Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 136,
+    "shopDay": 259,
+    "taken": "2026-11-03T23:24:04Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 136,
+    "shopDay": 259,
+    "taken": "2026-11-03T23:24:04Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 136,
+    "shopDay": 259,
+    "taken": "2026-11-03T23:24:04Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 136,
+    "shopDay": 259,
+    "taken": "2026-11-03T23:24:04Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 137,
+    "shopDay": 260,
+    "taken": "2026-11-05T06:46:38Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 137,
+    "shopDay": 260,
+    "taken": "2026-11-05T06:46:38Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 137,
+    "shopDay": 260,
+    "taken": "2026-11-05T06:46:38Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 137,
+    "shopDay": 260,
+    "taken": "2026-11-05T06:46:38Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 137,
+    "shopDay": 260,
+    "taken": "2026-11-05T06:46:38Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 137,
+    "shopDay": 260,
+    "taken": "2026-11-05T06:46:38Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 138,
+    "shopDay": 261,
+    "taken": "2026-11-06T06:45:10Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 138,
+    "shopDay": 261,
+    "taken": "2026-11-06T06:45:10Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 138,
+    "shopDay": 261,
+    "taken": "2026-11-06T06:45:10Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 138,
+    "shopDay": 261,
+    "taken": "2026-11-06T06:45:10Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 138,
+    "shopDay": 261,
+    "taken": "2026-11-06T06:45:10Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 138,
+    "shopDay": 261,
+    "taken": "2026-11-06T06:45:10Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 139,
+    "shopDay": 262,
+    "taken": "2026-11-07T05:58:06Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 139,
+    "shopDay": 262,
+    "taken": "2026-11-07T05:58:06Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 139,
+    "shopDay": 262,
+    "taken": "2026-11-07T05:58:06Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 139,
+    "shopDay": 262,
+    "taken": "2026-11-07T05:58:06Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 139,
+    "shopDay": 262,
+    "taken": "2026-11-07T05:58:06Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 139,
+    "shopDay": 262,
+    "taken": "2026-11-07T05:58:06Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 140,
+    "shopDay": 263,
+    "taken": "2026-11-07T21:50:52Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 140,
+    "shopDay": 263,
+    "taken": "2026-11-07T21:50:52Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 140,
+    "shopDay": 263,
+    "taken": "2026-11-07T21:50:52Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 140,
+    "shopDay": 263,
+    "taken": "2026-11-07T21:50:52Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 140,
+    "shopDay": 263,
+    "taken": "2026-11-07T21:50:52Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 140,
+    "shopDay": 263,
+    "taken": "2026-11-07T21:50:52Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 141,
+    "shopDay": 264,
+    "taken": "2026-11-08T22:05:05Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 141,
+    "shopDay": 264,
+    "taken": "2026-11-08T22:05:05Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 141,
+    "shopDay": 264,
+    "taken": "2026-11-08T22:05:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 141,
+    "shopDay": 264,
+    "taken": "2026-11-08T22:05:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 141,
+    "shopDay": 264,
+    "taken": "2026-11-08T22:05:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 141,
+    "shopDay": 264,
+    "taken": "2026-11-08T22:05:05Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 141,
+    "shopDay": 265,
+    "taken": "2026-11-09T22:22:23Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 141,
+    "shopDay": 265,
+    "taken": "2026-11-09T22:22:23Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 141,
+    "shopDay": 265,
+    "taken": "2026-11-09T22:22:23Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 141,
+    "shopDay": 265,
+    "taken": "2026-11-09T22:22:23Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 141,
+    "shopDay": 265,
+    "taken": "2026-11-09T22:22:23Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 141,
+    "shopDay": 265,
+    "taken": "2026-11-09T22:22:23Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 142,
+    "shopDay": 266,
+    "taken": "2026-11-11T06:19:24Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 142,
+    "shopDay": 266,
+    "taken": "2026-11-11T06:19:24Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 142,
+    "shopDay": 266,
+    "taken": "2026-11-11T06:19:24Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 142,
+    "shopDay": 266,
+    "taken": "2026-11-11T06:19:24Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 142,
+    "shopDay": 266,
+    "taken": "2026-11-11T06:19:24Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 142,
+    "shopDay": 266,
+    "taken": "2026-11-11T06:19:24Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 143,
+    "shopDay": 267,
+    "taken": "2026-11-12T07:10:23Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 143,
+    "shopDay": 267,
+    "taken": "2026-11-12T07:10:23Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 143,
+    "shopDay": 267,
+    "taken": "2026-11-12T07:10:23Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 143,
+    "shopDay": 267,
+    "taken": "2026-11-12T07:10:23Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 143,
+    "shopDay": 267,
+    "taken": "2026-11-12T07:10:23Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 143,
+    "shopDay": 267,
+    "taken": "2026-11-12T07:10:23Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 144,
+    "shopDay": 268,
+    "taken": "2026-11-13T06:45:07Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 144,
+    "shopDay": 268,
+    "taken": "2026-11-13T06:45:07Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 144,
+    "shopDay": 268,
+    "taken": "2026-11-13T06:45:07Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 144,
+    "shopDay": 268,
+    "taken": "2026-11-13T06:45:07Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 144,
+    "shopDay": 268,
+    "taken": "2026-11-13T06:45:07Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 144,
+    "shopDay": 268,
+    "taken": "2026-11-13T06:45:07Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 145,
+    "shopDay": 269,
+    "taken": "2026-11-14T06:22:27Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 145,
+    "shopDay": 269,
+    "taken": "2026-11-14T06:22:27Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 145,
+    "shopDay": 269,
+    "taken": "2026-11-14T06:22:27Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 145,
+    "shopDay": 269,
+    "taken": "2026-11-14T06:22:27Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 145,
+    "shopDay": 269,
+    "taken": "2026-11-14T06:22:27Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 145,
+    "shopDay": 269,
+    "taken": "2026-11-14T06:22:27Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 146,
+    "shopDay": 270,
+    "taken": "2026-11-14T22:24:25Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 146,
+    "shopDay": 270,
+    "taken": "2026-11-14T22:24:25Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 146,
+    "shopDay": 270,
+    "taken": "2026-11-14T22:24:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 146,
+    "shopDay": 270,
+    "taken": "2026-11-14T22:24:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 146,
+    "shopDay": 270,
+    "taken": "2026-11-14T22:24:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 146,
+    "shopDay": 270,
+    "taken": "2026-11-14T22:24:25Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 147,
+    "shopDay": 271,
+    "taken": "2026-11-16T06:29:25Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 147,
+    "shopDay": 271,
+    "taken": "2026-11-16T06:29:25Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 147,
+    "shopDay": 271,
+    "taken": "2026-11-16T06:29:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 147,
+    "shopDay": 271,
+    "taken": "2026-11-16T06:29:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 147,
+    "shopDay": 271,
+    "taken": "2026-11-16T06:29:25Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 147,
+    "shopDay": 271,
+    "taken": "2026-11-16T06:29:25Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 148,
+    "shopDay": 272,
+    "taken": "2026-11-16T22:02:05Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 148,
+    "shopDay": 272,
+    "taken": "2026-11-16T22:02:05Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 148,
+    "shopDay": 272,
+    "taken": "2026-11-16T22:02:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 148,
+    "shopDay": 272,
+    "taken": "2026-11-16T22:02:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 148,
+    "shopDay": 272,
+    "taken": "2026-11-16T22:02:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 148,
+    "shopDay": 272,
+    "taken": "2026-11-16T22:02:05Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 149,
+    "shopDay": 273,
+    "taken": "2026-11-17T20:55:21Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 149,
+    "shopDay": 273,
+    "taken": "2026-11-17T20:55:21Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 149,
+    "shopDay": 273,
+    "taken": "2026-11-17T20:55:21Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 149,
+    "shopDay": 273,
+    "taken": "2026-11-17T20:55:21Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 149,
+    "shopDay": 273,
+    "taken": "2026-11-17T20:55:21Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 149,
+    "shopDay": 273,
+    "taken": "2026-11-17T20:55:21Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 150,
+    "shopDay": 274,
+    "taken": "2026-11-18T20:30:56Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 150,
+    "shopDay": 274,
+    "taken": "2026-11-18T20:30:56Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 150,
+    "shopDay": 274,
+    "taken": "2026-11-18T20:30:56Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 150,
+    "shopDay": 274,
+    "taken": "2026-11-18T20:30:56Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 150,
+    "shopDay": 274,
+    "taken": "2026-11-18T20:30:56Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 150,
+    "shopDay": 274,
+    "taken": "2026-11-18T20:30:56Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 151,
+    "shopDay": 275,
+    "taken": "2026-11-19T20:37:08Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 151,
+    "shopDay": 275,
+    "taken": "2026-11-19T20:37:08Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 151,
+    "shopDay": 275,
+    "taken": "2026-11-19T20:37:08Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 151,
+    "shopDay": 275,
+    "taken": "2026-11-19T20:37:08Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 151,
+    "shopDay": 275,
+    "taken": "2026-11-19T20:37:08Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 151,
+    "shopDay": 275,
+    "taken": "2026-11-19T20:37:08Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 152,
+    "shopDay": 276,
+    "taken": "2026-11-20T20:19:14Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 152,
+    "shopDay": 276,
+    "taken": "2026-11-20T20:19:14Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 152,
+    "shopDay": 276,
+    "taken": "2026-11-20T20:19:14Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 152,
+    "shopDay": 276,
+    "taken": "2026-11-20T20:19:14Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 152,
+    "shopDay": 276,
+    "taken": "2026-11-20T20:19:14Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 152,
+    "shopDay": 276,
+    "taken": "2026-11-20T20:19:14Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 153,
+    "shopDay": 277,
+    "taken": "2026-11-22T06:47:15Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 153,
+    "shopDay": 277,
+    "taken": "2026-11-22T06:47:15Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 153,
+    "shopDay": 277,
+    "taken": "2026-11-22T06:47:15Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 153,
+    "shopDay": 277,
+    "taken": "2026-11-22T06:47:15Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 153,
+    "shopDay": 277,
+    "taken": "2026-11-22T06:47:15Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 153,
+    "shopDay": 277,
+    "taken": "2026-11-22T06:47:15Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 154,
+    "shopDay": 278,
+    "taken": "2026-11-23T07:38:05Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 154,
+    "shopDay": 278,
+    "taken": "2026-11-23T07:38:05Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 154,
+    "shopDay": 278,
+    "taken": "2026-11-23T07:38:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 154,
+    "shopDay": 278,
+    "taken": "2026-11-23T07:38:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 154,
+    "shopDay": 278,
+    "taken": "2026-11-23T07:38:05Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 154,
+    "shopDay": 278,
+    "taken": "2026-11-23T07:38:05Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 155,
+    "shopDay": 279,
+    "taken": "2026-11-23T23:53:16Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 155,
+    "shopDay": 279,
+    "taken": "2026-11-23T23:53:16Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 155,
+    "shopDay": 279,
+    "taken": "2026-11-23T23:53:16Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 155,
+    "shopDay": 279,
+    "taken": "2026-11-23T23:53:16Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 155,
+    "shopDay": 279,
+    "taken": "2026-11-23T23:53:16Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 155,
+    "shopDay": 279,
+    "taken": "2026-11-23T23:53:16Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 156,
+    "shopDay": 280,
+    "taken": "2026-11-24T22:26:31Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 156,
+    "shopDay": 280,
+    "taken": "2026-11-24T22:26:31Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 156,
+    "shopDay": 280,
+    "taken": "2026-11-24T22:26:31Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 156,
+    "shopDay": 280,
+    "taken": "2026-11-24T22:26:31Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 156,
+    "shopDay": 280,
+    "taken": "2026-11-24T22:26:31Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 156,
+    "shopDay": 280,
+    "taken": "2026-11-24T22:26:31Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 157,
+    "shopDay": 281,
+    "taken": "2026-11-25T21:42:21Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 157,
+    "shopDay": 281,
+    "taken": "2026-11-25T21:42:21Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 157,
+    "shopDay": 281,
+    "taken": "2026-11-25T21:42:21Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 157,
+    "shopDay": 281,
+    "taken": "2026-11-25T21:42:21Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 157,
+    "shopDay": 281,
+    "taken": "2026-11-25T21:42:21Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 157,
+    "shopDay": 281,
+    "taken": "2026-11-25T21:42:21Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 158,
+    "shopDay": 282,
+    "taken": "2026-11-26T21:31:17Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 158,
+    "shopDay": 282,
+    "taken": "2026-11-26T21:31:17Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 158,
+    "shopDay": 282,
+    "taken": "2026-11-26T21:31:17Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 158,
+    "shopDay": 282,
+    "taken": "2026-11-26T21:31:17Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 158,
+    "shopDay": 282,
+    "taken": "2026-11-26T21:31:17Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 158,
+    "shopDay": 282,
+    "taken": "2026-11-26T21:31:17Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 159,
+    "shopDay": 283,
+    "taken": "2026-11-27T21:16:45Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 159,
+    "shopDay": 283,
+    "taken": "2026-11-27T21:16:45Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 159,
+    "shopDay": 283,
+    "taken": "2026-11-27T21:16:45Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 159,
+    "shopDay": 283,
+    "taken": "2026-11-27T21:16:45Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 159,
+    "shopDay": 283,
+    "taken": "2026-11-27T21:16:45Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 159,
+    "shopDay": 283,
+    "taken": "2026-11-27T21:16:45Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 160,
+    "shopDay": 284,
+    "taken": "2026-11-28T20:01:52Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 160,
+    "shopDay": 284,
+    "taken": "2026-11-28T20:01:52Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 160,
+    "shopDay": 284,
+    "taken": "2026-11-28T20:01:52Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 160,
+    "shopDay": 284,
+    "taken": "2026-11-28T20:01:52Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 160,
+    "shopDay": 284,
+    "taken": "2026-11-28T20:01:52Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 160,
+    "shopDay": 284,
+    "taken": "2026-11-28T20:01:52Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 161,
+    "shopDay": 285,
+    "taken": "2026-11-29T20:30:50Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 161,
+    "shopDay": 285,
+    "taken": "2026-11-29T20:30:50Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 161,
+    "shopDay": 285,
+    "taken": "2026-11-29T20:30:50Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 161,
+    "shopDay": 285,
+    "taken": "2026-11-29T20:30:50Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 161,
+    "shopDay": 285,
+    "taken": "2026-11-29T20:30:50Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 161,
+    "shopDay": 285,
+    "taken": "2026-11-29T20:30:50Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 162,
+    "shopDay": 286,
+    "taken": "2026-12-01T02:02:38Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 162,
+    "shopDay": 286,
+    "taken": "2026-12-01T02:02:38Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 162,
+    "shopDay": 286,
+    "taken": "2026-12-01T02:02:38Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 162,
+    "shopDay": 286,
+    "taken": "2026-12-01T02:02:38Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 162,
+    "shopDay": 286,
+    "taken": "2026-12-01T02:02:38Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 162,
+    "shopDay": 286,
+    "taken": "2026-12-01T02:02:38Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 163,
+    "shopDay": 287,
+    "taken": "2026-12-02T02:28:01Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 163,
+    "shopDay": 287,
+    "taken": "2026-12-02T02:28:01Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 163,
+    "shopDay": 287,
+    "taken": "2026-12-02T02:28:01Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 163,
+    "shopDay": 287,
+    "taken": "2026-12-02T02:28:01Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 163,
+    "shopDay": 287,
+    "taken": "2026-12-02T02:28:01Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 163,
+    "shopDay": 287,
+    "taken": "2026-12-02T02:28:01Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 164,
+    "shopDay": 288,
+    "taken": "2026-12-03T07:19:19Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 164,
+    "shopDay": 288,
+    "taken": "2026-12-03T07:19:19Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 164,
+    "shopDay": 288,
+    "taken": "2026-12-03T07:19:19Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 164,
+    "shopDay": 288,
+    "taken": "2026-12-03T07:19:19Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 164,
+    "shopDay": 288,
+    "taken": "2026-12-03T07:19:19Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 164,
+    "shopDay": 288,
+    "taken": "2026-12-03T07:19:19Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 165,
+    "shopDay": 289,
+    "taken": "2026-12-04T07:56:18Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 165,
+    "shopDay": 289,
+    "taken": "2026-12-04T07:56:18Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 165,
+    "shopDay": 289,
+    "taken": "2026-12-04T07:56:18Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 165,
+    "shopDay": 289,
+    "taken": "2026-12-04T07:56:18Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 165,
+    "shopDay": 289,
+    "taken": "2026-12-04T07:56:18Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 165,
+    "shopDay": 289,
+    "taken": "2026-12-04T07:56:18Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 166,
+    "shopDay": 290,
+    "taken": "2026-12-04T20:50:28Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 166,
+    "shopDay": 290,
+    "taken": "2026-12-04T20:50:28Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 166,
+    "shopDay": 290,
+    "taken": "2026-12-04T20:50:28Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 166,
+    "shopDay": 290,
+    "taken": "2026-12-04T20:50:28Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 166,
+    "shopDay": 290,
+    "taken": "2026-12-04T20:50:28Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 166,
+    "shopDay": 290,
+    "taken": "2026-12-04T20:50:28Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 167,
+    "shopDay": 291,
+    "taken": "2026-12-05T20:29:36Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 167,
+    "shopDay": 291,
+    "taken": "2026-12-05T20:29:36Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 167,
+    "shopDay": 291,
+    "taken": "2026-12-05T20:29:36Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 167,
+    "shopDay": 291,
+    "taken": "2026-12-05T20:29:36Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 167,
+    "shopDay": 291,
+    "taken": "2026-12-05T20:29:36Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 167,
+    "shopDay": 291,
+    "taken": "2026-12-05T20:29:36Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 168,
+    "shopDay": 292,
+    "taken": "2026-12-06T20:30:39Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 168,
+    "shopDay": 292,
+    "taken": "2026-12-06T20:30:39Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 168,
+    "shopDay": 292,
+    "taken": "2026-12-06T20:30:39Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 168,
+    "shopDay": 292,
+    "taken": "2026-12-06T20:30:39Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 168,
+    "shopDay": 292,
+    "taken": "2026-12-06T20:30:39Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 168,
+    "shopDay": 292,
+    "taken": "2026-12-06T20:30:39Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 169,
+    "shopDay": 293,
+    "taken": "2026-12-08T01:59:46Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 169,
+    "shopDay": 293,
+    "taken": "2026-12-08T01:59:46Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 169,
+    "shopDay": 293,
+    "taken": "2026-12-08T01:59:46Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 169,
+    "shopDay": 293,
+    "taken": "2026-12-08T01:59:46Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 169,
+    "shopDay": 293,
+    "taken": "2026-12-08T01:59:46Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 169,
+    "shopDay": 293,
+    "taken": "2026-12-08T01:59:46Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 170,
+    "shopDay": 294,
+    "taken": "2026-12-09T11:20:49Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 170,
+    "shopDay": 294,
+    "taken": "2026-12-09T11:20:49Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 170,
+    "shopDay": 294,
+    "taken": "2026-12-09T11:20:49Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 170,
+    "shopDay": 294,
+    "taken": "2026-12-09T11:20:49Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 170,
+    "shopDay": 294,
+    "taken": "2026-12-09T11:20:49Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 170,
+    "shopDay": 294,
+    "taken": "2026-12-09T11:20:49Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 171,
+    "shopDay": 295,
+    "taken": "2026-12-10T03:00:22Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 171,
+    "shopDay": 295,
+    "taken": "2026-12-10T03:00:22Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 171,
+    "shopDay": 295,
+    "taken": "2026-12-10T03:00:22Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 171,
+    "shopDay": 295,
+    "taken": "2026-12-10T03:00:22Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 171,
+    "shopDay": 295,
+    "taken": "2026-12-10T03:00:22Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 171,
+    "shopDay": 295,
+    "taken": "2026-12-10T03:00:22Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 172,
+    "shopDay": 296,
+    "taken": "2026-12-10T22:42:11Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 172,
+    "shopDay": 296,
+    "taken": "2026-12-10T22:42:11Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 172,
+    "shopDay": 296,
+    "taken": "2026-12-10T22:42:11Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 172,
+    "shopDay": 296,
+    "taken": "2026-12-10T22:42:11Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 172,
+    "shopDay": 296,
+    "taken": "2026-12-10T22:42:11Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 172,
+    "shopDay": 296,
+    "taken": "2026-12-10T22:42:11Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 173,
+    "shopDay": 297,
+    "taken": "2026-12-12T09:34:12Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 173,
+    "shopDay": 297,
+    "taken": "2026-12-12T09:34:12Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 173,
+    "shopDay": 297,
+    "taken": "2026-12-12T09:34:12Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 173,
+    "shopDay": 297,
+    "taken": "2026-12-12T09:34:12Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 173,
+    "shopDay": 297,
+    "taken": "2026-12-12T09:34:12Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 173,
+    "shopDay": 297,
+    "taken": "2026-12-12T09:34:12Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 174,
+    "shopDay": 298,
+    "taken": "2026-12-13T04:25:47Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 174,
+    "shopDay": 298,
+    "taken": "2026-12-13T04:25:47Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 174,
+    "shopDay": 298,
+    "taken": "2026-12-13T04:25:47Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 174,
+    "shopDay": 298,
+    "taken": "2026-12-13T04:25:47Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 174,
+    "shopDay": 298,
+    "taken": "2026-12-13T04:25:47Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 174,
+    "shopDay": 298,
+    "taken": "2026-12-13T04:25:47Z"
+  },
+  {
+    "difficulty": 0,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 10,
+    "raidDay": 175,
+    "shopDay": 299,
+    "taken": "2026-12-13T21:35:17Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 8,
+    "raidDay": 175,
+    "shopDay": 299,
+    "taken": "2026-12-13T21:35:17Z"
+  },
+  {
+    "difficulty": 1,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 20,
+    "raidDay": 175,
+    "shopDay": 299,
+    "taken": "2026-12-13T21:35:17Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 45,
+    "companionId": "w7a1",
+    "oneIn": 4,
+    "raidDay": 175,
+    "shopDay": 299,
+    "taken": "2026-12-13T21:35:17Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 37,
+    "companionId": "w7e1",
+    "oneIn": 10,
+    "raidDay": 175,
+    "shopDay": 299,
+    "taken": "2026-12-13T21:35:17Z"
+  },
+  {
+    "difficulty": 2,
+    "companion": 178,
+    "companionId": "w7c3",
+    "oneIn": 80,
+    "raidDay": 175,
+    "shopDay": 299,
+    "taken": "2026-12-13T21:35:17Z"
   }
 ]

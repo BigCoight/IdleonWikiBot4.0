@@ -1,0 +1,24 @@
+# CHECKED BY: tests/test_declared_subjects.py::test_a_filler_name_is_shared_by_several_items -- on the newest build each name here is the item table's name of more than one item, and each `real` id is one of them.
+#
+# Names the item table gives several unrelated items in place of their own:
+# words left in rows not yet written. A page that prints one
+# for an item tells the reader nothing about it, so a subject that reads an
+# item named here is listed by `tests/test_declared_subjects.py` until a
+# repository names it from where the game shows it (`DisplayNameRepo`).
+#
+#   name   the item table's string, matched case-insensitively.
+#   real   the ids whose own name it is; empty where none.
+#
+# WRITTEN BY CODE: no.
+
+[[filler]]
+name = "Strung Jewels"
+real = ["Quest66"]
+
+[[filler]]
+name = "Filler"
+real = []
+
+[[filler]]
+name = "REPLACE ME"
+real = []

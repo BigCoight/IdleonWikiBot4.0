@@ -10,6 +10,7 @@ import string
 from collections.abc import Iterable
 from typing import Protocol
 
+from idleonwikibot.core.text import continued
 from idleonwikibot.overrides.constants import bot_parameter
 
 
@@ -35,12 +36,10 @@ def name_key(name: str) -> str:
 CUT = "..."
 
 
-def screen_text(text: str, continued: str | None) -> str | None:
-    """A text the screen cuts, joined to its second line with one ``...`` as the screen shows them in turn; None
-    where it shows the text whole."""
-    if not continued:
-        return None
-    return f"{text.removesuffix(CUT).rstrip()}{CUT} {continued.removeprefix(CUT).lstrip()}"
+def screen_text(text: str, second: str | None) -> str | None:
+    """A text the screen cuts over two lines, as one text (:func:`core.text.continued`); None where it shows
+    the text whole."""
+    return continued(text, second) if second else None
 
 
 class Scored(Protocol):

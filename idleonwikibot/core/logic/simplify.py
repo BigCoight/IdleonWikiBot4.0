@@ -43,29 +43,30 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.core.logic.blocks import (
+    NAMES,
     Block,
     Leaf,
     Statement,
     _parse,
     _render,
-    _split_top,
+    split_top,
 )
 from idleonwikibot.core.logic.guards import property_guards
 from idleonwikibot.core.logic.shorthand import shorten
+from idleonwikibot.core.logic.simplify_collapse import (
+    collapse,
+    drop_repeats,
+    drop_self_assign,
+)
 from idleonwikibot.core.logic.simplify_hoists import (
     _name_repeats,
     _named_by,
 )
+from idleonwikibot.core.logic.simplify_loops import loop_idiom, named_counters
 from idleonwikibot.core.logic.simplify_scaffolding import (
-    _NAMES,
-    _collapse,
-    _dealias,
-    _drop_dead_stores,
-    _drop_repeats,
-    _drop_self_assign,
-    _loop_idiom,
-    _named_counters,
-    _split_chains,
+    dealias,
+    drop_dead_stores,
+    split_chains,
 )
 from idleonwikibot.core.logic.spans import Spans, resolve_spans
 from idleonwikibot.core.logic.values import name_repeated_values
@@ -153,7 +154,7 @@ def _named_scratch(statements: list[Statement]) -> list[Statement]:
     taken = {
         name
         for line in _render(statements)
-        for name in _NAMES.findall(line)
+        for name in NAMES.findall(line)
     }
     name, suffix = SCRATCH, 2
     while name in taken:
@@ -211,7 +212,7 @@ def _while_header(header: str) -> str:
     rather than reworded into a claim about a loop this cannot make.
     """
     found = _UNCOUNTED_LOOP.fullmatch(header)
-    if found is None or len(_split_top(found.group(1), ";")) != 1:
+    if found is None or len(split_top(found.group(1), ";")) != 1:
         return header
     return f"while {found.group(1)}:"
 
@@ -224,18 +225,18 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     """
     lines = text.split("\n")
     statements, _ = _parse(lines, 0, 0)
-    statements = _drop_dead_stores(statements)
-    statements = _dealias(statements)
+    statements = drop_dead_stores(statements)
+    statements = dealias(statements)
     statements = property_guards(statements)
     # Again, because the guard pass resolves a temporary into the container
     # it holds and the binding above it is then read by nothing. The first
     # sweep could not know that: it ran while the guard still named `e`.
-    statements = _drop_dead_stores(statements)
-    statements = _loop_idiom(statements)
-    statements = _split_chains(statements)
-    statements = _collapse(statements)
-    statements = _drop_self_assign(statements)
-    statements = _drop_repeats(statements)
+    statements = drop_dead_stores(statements)
+    statements = loop_idiom(statements)
+    statements = split_chains(statements)
+    statements = collapse(statements)
+    statements = drop_self_assign(statements)
+    statements = drop_repeats(statements)
     # After every pass that moves a statement, for the same reason the spans
     # below are. Renaming earlier changed what the collapse was willing to fold:
     # in `Breeding.ShinyBonusS` the inner loop's bound `o = len(...)` no longer
@@ -243,7 +244,7 @@ def simplify_counted(text: str) -> tuple[str, Spans]:
     # `index`, so the fold was refused and the rule came out with two different
     # values under one name. The shape is settled first; the naming is the last
     # thing that happens to it.
-    statements = _named_counters(statements)
+    statements = named_counters(statements)
     statements = _named_scratch(statements)
     # After the counters, so a hoisted read cannot be given a name the
     # counter pass is about to hand to a loop.

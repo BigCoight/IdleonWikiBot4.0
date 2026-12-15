@@ -1069,6 +1069,7 @@ elif e == 421:
     save.MenuType2 = 76
 elif e == 423:
     if "SewerD" not in getCurrentSceneName()
+        and "GrasslandsH" not in getCurrentSceneName()
         and "uAquaA6" not in getCurrentSceneName()
         and "Rift" not in getCurrentSceneName()
         and "wLavaAhole" not in getCurrentSceneName()

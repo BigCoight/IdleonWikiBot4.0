@@ -26,6 +26,8 @@ class BonusTermsSource(OverrideRow):
     key_prefix: str = ""
     slot: int | None = None
     slot_from: int = 0
+    slot_per: int = 1
+    effect: int | None = None
     repository: str = ""
     match: str = ""
     reading: str = ""

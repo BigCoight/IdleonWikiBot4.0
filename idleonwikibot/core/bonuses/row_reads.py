@@ -21,6 +21,15 @@ def same_key(value: object) -> str:
     return str(int(float(text))) if NUMBER.match(text) else text
 
 
+def dispatches(dispatch: str, args: Sequence[object]) -> bool:
+    """Whether a term's leading arguments are ``dispatch``: one value per argument, joined with ``,``, each a
+    choice joined with ``|``, compared as keys. ``"BasketUpgQTY,1|99"`` is ``FarmingStuffs("BasketUpgQTY", 99, i)``,
+    the market's second page."""
+    wanted = dispatch.split(",")
+    return len(args) >= len(wanted) and all(
+        same_key(arg) in {same_key(one) for one in choice.split("|")} for arg, choice in zip(args, wanted, strict=False))
+
+
 def misc_text(value: object) -> str:
     """An item's misc stat as the game keys it: the text without its number.
 
@@ -52,7 +61,11 @@ Rows = Mapping[str, Mapping[str, JsonLike]]
 
 
 def values_at(row: JsonLike, path: str) -> list[tuple[JsonLike, int | None]]:
-    """The values at ``path`` in a row, each with its list index if it is in one."""
+    """The values at ``path`` in a row, each with its list index if it is in one. Paths joined with ``:`` are one
+    value, theirs joined (``group:position`` is ``"2:5"``)."""
+    if ":" in path:
+        parts = [values_at(row, one) for one in path.split(":")]
+        return [(":".join(same_key(found[0][0]) for found in parts), None)] if all(parts) else []
     if path == "":
         return [(row, None)]
     head, _, rest = path.partition(".")

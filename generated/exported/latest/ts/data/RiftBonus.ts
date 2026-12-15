@@ -25,7 +25,7 @@ export const initRiftBonus = () => {
         }),
         new RiftBonusRowBase(2, <RiftBonusRowModel>{
             "index": 2,
-            "x": 314,
+            "x": 377,
             "y": 259,
             "name": new GameText("Skill Mastery"),
             "opensAt": 16,
@@ -49,7 +49,7 @@ export const initRiftBonus = () => {
         }),
         new RiftBonusRowBase(5, <RiftBonusRowModel>{
             "index": 5,
-            "x": 192,
+            "x": 279,
             "y": 259,
             "name": new GameText("Eldritch Artifact"),
             "opensAt": 31,
@@ -65,7 +65,7 @@ export const initRiftBonus = () => {
         }),
         new RiftBonusRowBase(7, <RiftBonusRowModel>{
             "index": 7,
-            "x": 68,
+            "x": 173,
             "y": 259,
             "name": new GameText("Construct Mastery"),
             "opensAt": 41,
@@ -74,7 +74,7 @@ export const initRiftBonus = () => {
         new RiftBonusRowBase(8, <RiftBonusRowModel>{
             "index": 8,
             "x": 5,
-            "y": 472,
+            "y": 452,
             "name": new GameText("Ruby Cards"),
             "opensAt": 46,
             "description": "You_can_now_level_up_your_cards_to_Lv_6._Yea,_you'd_think_it_would_be_Lv_5_but_remember,_0_stars_is_actually_Lv_1._So_yea,_Ruby_Cards_are_5_star_cards,_which_means_they_are_technically_lv_6!"
@@ -107,8 +107,16 @@ export const initRiftBonus = () => {
             "index": 12,
             "x": 560,
             "y": 574,
-            "name": new GameText("Rift Guy"),
+            "name": new GameText("Celestial Skulls"),
             "opensAt": 66,
+            "description": undefined
+        }),
+        new RiftBonusRowBase(13, <RiftBonusRowModel>{
+            "index": 13,
+            "x": 55,
+            "y": 259,
+            "name": new GameText("Rift Guy"),
+            "opensAt": 71,
             "description": "Hey,_it's_me,_the_Rift_Guy._I_know_I_know,_I'm_kind_of_a_big_deal..._anyway,_so_like,_there_isn't_anything_else_to_unlock_in_the_Rift_at_the_moment._But_it_won't_be_this_way_forever,_so_don't_forget_about_me._Not_like_you_would,_I_mean_who_could_forget_this_handsome_face."
         })    
 ]

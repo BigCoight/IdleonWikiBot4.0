@@ -49,8 +49,9 @@ from idleonwikibot.repos._core.places import Place
 #: The ``_customBlock_`` functions that compute stats, by their name without the
 #: prefix. Measured on 1.22 as the blocks holding a rule with two or more terms
 #: that index game rows, plus ``GoldFoodBonuses``, whose loop multiplies every
-#: golden food, and ``DamageMultipliers``, whose ``Boss`` branch the damage
-#: code multiplies a hit on a boss by.
+#: golden food, ``DamageMultipliers``, whose ``Boss`` branch the damage
+#: code multiplies a hit on a boss by, and ``TowerStats``, whose ``damage``
+#: branch is every worship tower's hit.
 STAT_BLOCKS: tuple[str, ...] = (
     "AFKgainrates", "AFKgains", "ActionWaitTime", "AnvilProduceStats",
     "ArbitraryCode", "ArcaneType", "AtomCollider", "AutoRespawnTime", "Breeding",
@@ -64,7 +65,7 @@ STAT_BLOCKS: tuple[str, ...] = (
     "PlayerMPmax", "PlayerSpeedBonus", "Refinery", "ResearchStuff", "RoyalG",
     "RunCodeOfTypeXforThingY", "Sailing", "Shrine", "SkillStats", "Spelunk",
     "StampBonusOfTypeX", "StampCostss", "Summoning", "Summoning2", "SushiStuff",
-    "TalentCalc", "TalentEnh", "Thingies", "TotalStats", "TotalTalentPoints",
+    "TalentCalc", "TalentEnh", "Thingies", "TotalStats", "TotalTalentPoints", "TowerStats",
     "TrappingStuffs", "Windwalker", "WorkbenchStuff", "WorshipStuff",
     "afkAttackBonses", "performETCaction", "prayersReal", "skillstats2",
 )

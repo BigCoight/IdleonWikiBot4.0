@@ -36,7 +36,9 @@ class Mode(Enum):
     Gives:
         ``PRICED`` the rule's formula, the input left open; ``AT`` its value at the row's ``field``; ``SUMMED`` its
         values summed from 0 up to the row's ``field``; ``TESTED`` its value at each input its code tests equal to;
-        ``STEPPED`` its value with a save slot (``field``, by save name) at each step a page samples (`Sampled`).
+        ``STEPPED`` its value with a save slot (``field``, by save name) at each step a page samples (`Sampled`);
+        ``HOLDS`` whether it answers yes on each row, ``VALUED`` its number on each row (or once with no ``over``),
+        both on a fresh account with ``terms`` bound to the row's fields.
     Use when:
         Declaring a `Rule`: the mode is the one part that differs between a cost formula, a value at a level, a cost
         to max, the game's tested levels and a table over levels.
@@ -52,11 +54,15 @@ class Mode(Enum):
     SUMMED = "summed"
     TESTED = "tested"
     STEPPED = "stepped"
+    HOLDS = "holds"
+    VALUED = "valued"
 
 
 #: The modes that run on the rows of ``over``, and the ones that need ``field``.
-_OVER = frozenset({Mode.PRICED, Mode.AT, Mode.SUMMED})
+_OVER = frozenset({Mode.PRICED, Mode.AT, Mode.SUMMED, Mode.HOLDS})
 _FIELD = frozenset({Mode.SUMMED})
+#: The modes that bind the terms a rule reads to a row's fields, run on a fresh account.
+_BOUND = frozenset({Mode.HOLDS, Mode.VALUED})
 
 
 @dataclass(frozen=True, slots=True)
@@ -70,13 +76,16 @@ class Rule:
     ``page`` sets the rule's other page inputs (a stamp past its floor); ``page_from`` sets one from each row's own
     field, by input (``{"accountLevel": "unlock_level"}``: a Tome line priced at the level it unlocks at). ``offset`` moves a ``TESTED`` row's key;
     ``slot_by`` is the row field that picks a ``STEPPED`` row's own slot under one read at a worked-out index.
+    ``terms`` binds each game term a ``HOLDS`` or ``VALUED`` rule reads to a row field (``("t", "id")``); a row with
+    any of them empty has no answer and no row.
 
     Reads:
         A rules fact's rule, and the repository whose rows it runs on (``over``) with the fields ``args`` and
         ``field`` name.
     Gives:
         Per ``mode``: a formula (``RulePrice``), a value per row (``RuleTested``), a total per row (``RuleTotal``),
-        a row per tested level (``RuleTested``) or a step per sampled level (``RuleStep``).
+        a row per tested level (``RuleTested``), a step per sampled level (``RuleStep``), a yes or no per row
+        (``RuleTest``) or a number per row (``RuleValue``).
     Use when:
         A row's cost, value or table is a rule the game runs; the page shows its formula, a value or a table.
     Not when:
@@ -100,6 +109,7 @@ class Rule:
     page_from: Mapping[str, str] = dataclasses.field(default_factory=dict[str, str])
     offset: int = 0
     slot_by: str | None = None
+    terms: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
         if self.mode in _OVER and self.over is None:
@@ -108,6 +118,8 @@ class Rule:
             raise TypeError(f"{self.rule}: a tested rule runs once, on no rows")
         if self.page_from and self.mode is not Mode.PRICED:
             raise TypeError(f"{self.rule}: only a priced rule sets a page input from its row (page_from=)")
+        if self.terms and self.mode not in _BOUND:
+            raise TypeError(f"{self.rule}: only a holds or valued rule binds terms to its row (terms=)")
         if self.mode in _FIELD and self.field is None:
             raise TypeError(f"{self.rule}: a {self.mode.name.lower()} rule names the row field it reads (field=)")
 

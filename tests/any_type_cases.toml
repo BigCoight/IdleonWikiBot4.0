@@ -652,9 +652,6 @@
 ["idleonwikibot/core/logic/simplify_hoists.py"]
 "misc" = 9
 
-["idleonwikibot/core/logic/simplify_scaffolding.py"]
-"misc" = 15
-
 ["idleonwikibot/core/logic/spans.py"]
 "misc" = 2
 
@@ -3824,8 +3821,8 @@
 "misc" = 88
 
 ["idleonwikibot/subjects/world_2/weekly_battles/weekly_battles.py"]
-"explicit-any" = 12
-"misc" = 88
+"explicit-any" = 11
+"misc" = 69
 
 ["idleonwikibot/subjects/world_3/atom_collider/atom_collider.py"]
 "explicit-any" = 7
@@ -4264,7 +4261,7 @@
 "misc" = 3
 
 ["tests/test_diffs.py"]
-"misc" = 20
+"misc" = 8
 
 ["tests/test_display_names.py"]
 "explicit-any" = 1

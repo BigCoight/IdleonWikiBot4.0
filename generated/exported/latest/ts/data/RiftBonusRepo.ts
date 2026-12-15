@@ -21,7 +21,7 @@ export const initRiftBonusRepo = () => {
         }),
         new RiftBonusBase(2, <RiftBonusModel>{
             "index": 2,
-            "x": 314,
+            "x": 377,
             "y": 259,
             "name": new GameText("Skill_Mastery")
         }),
@@ -39,7 +39,7 @@ export const initRiftBonusRepo = () => {
         }),
         new RiftBonusBase(5, <RiftBonusModel>{
             "index": 5,
-            "x": 192,
+            "x": 279,
             "y": 259,
             "name": new GameText("Eldritch_Artifact")
         }),
@@ -51,14 +51,14 @@ export const initRiftBonusRepo = () => {
         }),
         new RiftBonusBase(7, <RiftBonusModel>{
             "index": 7,
-            "x": 68,
+            "x": 173,
             "y": 259,
             "name": new GameText("Construct_Mastery")
         }),
         new RiftBonusBase(8, <RiftBonusModel>{
             "index": 8,
             "x": 5,
-            "y": 472,
+            "y": 452,
             "name": new GameText("Ruby_Cards")
         }),
         new RiftBonusBase(9, <RiftBonusModel>{
@@ -83,6 +83,12 @@ export const initRiftBonusRepo = () => {
             "index": 12,
             "x": 560,
             "y": 574,
+            "name": new GameText("Celestial_Skulls")
+        }),
+        new RiftBonusBase(13, <RiftBonusModel>{
+            "index": 13,
+            "x": 55,
+            "y": 259,
             "name": new GameText("Rift_Guy")
         })    
 ]

@@ -36,6 +36,7 @@ from idleonwikibot.core.logic import new_account, page_inputs
 from idleonwikibot.core.logic.run_rule import (
     ATTRIBUTE_CALLS,
     BLOCK,
+    CONTAINS,
     MODULE_ALIAS,
     PlayerState,
     RuleRefused,
@@ -47,6 +48,8 @@ from idleonwikibot.core.logic.run_rule import (
 from idleonwikibot.core.logic.seeded_random import RandConstants, SeededRandom
 from idleonwikibot.overrides.constants import bot_parameter
 
+#: The engine's helpers run on their arguments (`Lambda.has`, `StringTools.replace`), not read as its state.
+RUN_ON_ARGUMENTS = frozenset({CONTAINS, "replace"})
 #: The game attribute whose ``h`` map holds the build's sections.
 LISTS = "CustomLists"
 
@@ -329,7 +332,7 @@ class EnvironmentRunner(RuleRunner):
             if name.removeprefix(SERVER) not in held:
                 raise RuleRefused(f"`{name}` is a server variable the build's server pass did not record")
             return _held(held[name.removeprefix(SERVER)])
-        if name is None or not name.startswith("engine."):
+        if name is None or not name.startswith("engine.") or name[len("engine."):].split("(")[0] in RUN_ON_ARGUMENTS:
             return None
         found, value = self.environment.profile(name)
         if not found:

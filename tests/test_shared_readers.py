@@ -10,7 +10,7 @@ from tree_sitter import Node
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.code_reads import raises, text_or_blank
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.text import distinct, mention
+from idleonwikibot.core.text import continued, distinct, mention
 from idleonwikibot.core.tools.checks import output_compare, review_measure
 from idleonwikibot.models._core.types import GameText, spaced, spaced_words
 
@@ -97,3 +97,10 @@ def test_mention_reads_a_name_as_the_text_words_it() -> None:
 
 def test_distinct_keeps_each_value_where_it_first_comes() -> None:
     assert distinct(["b", "a", "b", "c", "a"]) == ["b", "a", "c"]
+
+
+def test_continued_joins_two_screen_lines_as_one_text() -> None:
+    # A line broken on a word that carries on takes a space; one that ends a sentence a stop.
+    assert continued("added to your...", "...Storage Chest.") == "added to your Storage Chest."
+    assert continued("members or less...", "...Upgrading this") == "members or less. Upgrading this"
+    assert continued("Done!...", "...Next") == "Done! Next"

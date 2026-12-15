@@ -33,7 +33,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 0,
             "column": 0,
-            "shifted": false
+            "shifted": false,
+            "read": false
         }),
         new GamingPaletteRowBase(1, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -60,7 +61,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 0,
             "column": 1,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(2, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -87,7 +89,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 0,
             "column": 2,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(3, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -114,7 +117,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 0,
             "column": 3,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(4, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -141,7 +145,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 0,
             "column": 4,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(5, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -168,7 +173,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 0,
             "column": 5,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(6, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -195,7 +201,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 0,
             "column": 6,
-            "shifted": false
+            "shifted": false,
+            "read": false
         }),
         new GamingPaletteRowBase(7, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -222,7 +229,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 1,
             "column": 0,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(8, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -249,7 +257,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 1,
             "column": 1,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(9, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -276,7 +285,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 1,
             "column": 2,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(10, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -303,7 +313,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 1,
             "column": 3,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(11, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -330,7 +341,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 1,
             "column": 4,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(12, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -357,7 +369,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 1,
             "column": 5,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(13, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -384,7 +397,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 1,
             "column": 6,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(14, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -411,7 +425,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 1,
             "column": 7,
-            "shifted": true
+            "shifted": true,
+            "read": false
         }),
         new GamingPaletteRowBase(15, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -438,7 +453,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 2,
             "column": 0,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(16, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -465,7 +481,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 2,
             "column": 1,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(17, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -492,7 +509,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 2,
             "column": 2,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(18, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -519,7 +537,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 2,
             "column": 3,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(19, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -546,7 +565,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 2,
             "column": 4,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(20, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -573,7 +593,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 2,
             "column": 5,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(21, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -600,7 +621,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 2,
             "column": 6,
-            "shifted": false
+            "shifted": false,
+            "read": false
         }),
         new GamingPaletteRowBase(22, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -627,7 +649,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 3,
             "column": 0,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(23, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -654,7 +677,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 3,
             "column": 1,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(24, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -681,7 +705,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 3,
             "column": 2,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(25, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -708,7 +733,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 3,
             "column": 3,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(26, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -735,7 +761,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 3,
             "column": 4,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(27, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -762,7 +789,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 3,
             "column": 5,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(28, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -789,7 +817,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 3,
             "column": 6,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(29, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -816,7 +845,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 3,
             "column": 7,
-            "shifted": true
+            "shifted": true,
+            "read": true
         }),
         new GamingPaletteRowBase(30, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -843,7 +873,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 4,
             "column": 0,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(31, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -870,7 +901,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 4,
             "column": 1,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(32, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -897,7 +929,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 4,
             "column": 2,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(33, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -924,7 +957,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 4,
             "column": 3,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(34, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -951,7 +985,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 4,
             "column": 4,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(35, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -978,7 +1013,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 4,
             "column": 5,
-            "shifted": false
+            "shifted": false,
+            "read": true
         }),
         new GamingPaletteRowBase(36, <GamingPaletteRowModel>{
             "bonusCurve": {
@@ -1005,7 +1041,8 @@ export const initGamingPalette = () => {
             "page": 0,
             "row": 4,
             "column": 6,
-            "shifted": false
+            "shifted": false,
+            "read": false
         })    
 ]
 }

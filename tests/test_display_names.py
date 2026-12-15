@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+from idleonwikibot.models.plumbing.text.display_name import DecidedBy
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
@@ -26,6 +27,7 @@ from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 from idleonwikibot.repos.npcs.npc_repo import NpcRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
+from idleonwikibot.repos.world_7.spelunking.spelunking_haul_repo import SpelunkingHaulRepo
 
 
 def monster(name: str) -> dict[str, object]:
@@ -264,3 +266,11 @@ class TestTheResolverIsNotCircular:
         )
         for member in NameSource:
             assert f"NameSource.{member.name}" in source, member.name
+
+
+def test_an_item_counted_from_a_spelunking_haul_takes_the_hauls_name(newest: Callable[[], Version]) -> None:
+    version = newest()
+    hauls = {str(haul.name) for _, haul in Loader.for_version(version).get(SpelunkingHaulRepo).items()}
+    hauled = [row for _, row in resolver(version).items() if row.decided_by == DecidedBy.HAUL]
+    assert hauled
+    assert {row.display_name for row in hauled} <= hauls

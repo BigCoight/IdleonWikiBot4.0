@@ -54,6 +54,15 @@ def test_the_unlock_adds_a_climb_and_every_chance_sums_to_one() -> None:
     assert sum(without) == pytest.approx(1) and sum(owned) == pytest.approx(1)
 
 
+def test_a_higher_cap_no_climb_reaches_changes_no_chance_until_a_start_bonus() -> None:
+    climb = TinyCogRoll(
+        start_cap=2, grid_bonus=69, jelly_bonus=29, climbs=9, climb_unlock=21, climb_chance=0.5, kinds=3, tier_cap=10
+    )
+    cap = TinyCogRoll(start_cap=2, grid_bonus=69, jelly_bonus=29, climbs=9, climb_chance=0.5, kinds=3, tier_cap=9, cap_unlock=21)
+    assert climb.unlock_changes()
+    assert not cap.unlock_changes() and cap.unlock_changes(bonus=100)
+
+
 def test_a_start_bonus_reaches_t11_without_the_unlock_and_at_the_cap_the_unlock_changes_nothing(cut_source: Source) -> None:
     roll = cut_source.repo(TinyCogRollFacts).row()
     assert roll is not None

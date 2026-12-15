@@ -8,7 +8,8 @@
   the tasks it requires, by their place in ``tasks`` (from 0).
 - **Shop** (`WeeklyBossShopRepo`): each purchase's section (UI or items), name,
   Trophy cost and the game's text; an item purchase names the item it hands
-  out where it hands out one.
+  out where it hands out one; a talent book row names its talent, linked to the
+  talent's card on its first tab's page, with the book's picture.
 - **Picks** (`WeeklyShopPickFacts`): for a purchase the week picks (Gold Food,
   Statues), each progress level: the map whose portal reaches it, and every
   item it can be with its chance.
@@ -22,13 +23,14 @@ reads ``bosses`` and ``shop``, published beside the declared tables.
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, TypedDict
 
+from idleonwikibot.core.wiki.asset_files import item_picture
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.table_heads import numbered_heads
-from idleonwikibot.models._core.types import spaced
+from idleonwikibot.models._core.types import Numeric, spaced
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.world_2.weekly_battles.weekly_battle_rules import (
@@ -57,7 +59,6 @@ from idleonwikibot.repos.world_3.equinox.equinox_clouds.equinox_challenge_repo i
 
 #: The text the game gives a shop entry it has none for.
 FILLER = "filler"
-
 
 def _picks(source: Source) -> dict[str, list[dict[str, Any]]]:
     maps = source.repo(MapNameRepo).as_list
@@ -95,13 +96,30 @@ def _tasks(source: Source) -> list[dict[str, Any]]:
     ]
 
 
-def _shop(source: Source) -> list[dict[str, Any]]:
+class _ShopRow(TypedDict):
+    """One purchase as the shop and the item rows publish it."""
+
+    section: str
+    name: str
+    cost: Numeric
+    internal: str
+    text: str | None
+    item: str | None
+    talent: str | None
+    talent_link: str | None
+    book_file: str | None
+
+
+def _shop(source: Source) -> list[_ShopRow]:
     return [
         {"section": one.section.value, "name": spaced(one.name), "cost": one.cost,
          "internal": str(one.internal_name),
          # A skin's text is the game's ``filler``: no text.
          "text": None if spaced(one.description).lower() == FILLER else spaced(one.description),
-         "item": source.item_name(str(one.internal_name)) if one.grants_named_item else None}
+         "item": source.item_name(str(one.internal_name)) if one.grants_named_item else None,
+         # A talent book's talent and its card; none on another row.
+         "talent": source.talent_at(one.book_talent) or None, "talent_link": source.talent_link(one.book_talent) or None,
+         "book_file": source.talent_at(one.book_talent) and item_picture(one.internal_name) or None}
         for one in source.repo(WeeklyBossShopRepo).as_list
     ]
 
@@ -177,7 +195,9 @@ class WeeklyBattles(Subject):
             levels = picks.get(one["internal"], [])
             first = levels[1]["map"] if len(levels) > 1 else None
             out.append({
-                "name": one["name"], "item_kind": "item" if one["item"] else "name", "item": one["item"],
+                "name": one["name"], "item_kind": "talent" if one["talent"] else "item" if one["item"] else "name",
+                "item": one["item"], "talent": one["talent"], "talent_link": one["talent_link"],
+                "book_file": one["book_file"],
                 "cost": one["cost"], "text": one["text"],
                 "picks": [
                     {"when": "From " if level["map"] else ("Before " if first else "At first"),
@@ -196,4 +216,4 @@ class WeeklyBattles(Subject):
 
     def shop_list(self) -> list[dict[str, Any]]:
         """The shop rows `Module:WeeklyBattles`'s UI rows read."""
-        return _shop(self.source)
+        return [dict(one) for one in _shop(self.source)]

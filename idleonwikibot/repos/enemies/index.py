@@ -22,6 +22,7 @@ from idleonwikibot.models.enemies.map_scene import MapScene as MapScene
 from idleonwikibot.models.enemies.monster import Monster as Monster
 from idleonwikibot.models.enemies.scene_spawn import SceneSpawn as SceneSpawn
 from idleonwikibot.models.enemies.tempest_drops import TempestDrops as TempestDrops
+from idleonwikibot.models.enemies.tempest_gear import TempestGear as TempestGear
 from idleonwikibot.repos.enemies.class_drop_repo import ClassDropRepo as ClassDropRepo
 from idleonwikibot.repos.enemies.class_drop_repo import (
     ClassRollDropsRepo as ClassRollDropsRepo,
@@ -55,4 +56,7 @@ from idleonwikibot.repos.enemies.scene_spawn_facts import (
 )
 from idleonwikibot.repos.enemies.tempest_drops_facts import (
     TempestDropsFacts as TempestDropsFacts,
+)
+from idleonwikibot.repos.enemies.tempest_gear_repo import (
+    TempestGearRepo as TempestGearRepo,
 )

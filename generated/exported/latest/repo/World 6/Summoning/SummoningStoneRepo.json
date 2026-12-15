@@ -14,7 +14,9 @@
     ],
     "boss": 106,
     "bossDamage": 2000,
-    "bossHp": 250000
+    "bossHp": 250000,
+    "essenceFont": 628,
+    "essenceGlyph": "!"
   },
   "1": {
     "stone": 1,
@@ -37,7 +39,9 @@
     ],
     "boss": 107,
     "bossDamage": 5000,
-    "bossHp": 1000000
+    "bossHp": 1000000,
+    "essenceFont": 628,
+    "essenceGlyph": "@"
   },
   "2": {
     "stone": 2,
@@ -56,7 +60,9 @@
     ],
     "boss": 108,
     "bossDamage": 1000000,
-    "bossHp": 150000000
+    "bossHp": 150000000,
+    "essenceFont": 628,
+    "essenceGlyph": "#"
   },
   "3": {
     "stone": 3,
@@ -78,7 +84,9 @@
     ],
     "boss": 109,
     "bossDamage": 75000,
-    "bossHp": 10000000
+    "bossHp": 10000000,
+    "essenceFont": 628,
+    "essenceGlyph": "$"
   },
   "4": {
     "stone": 4,
@@ -99,7 +107,9 @@
     ],
     "boss": 110,
     "bossDamage": 20000,
-    "bossHp": 4000000
+    "bossHp": 4000000,
+    "essenceFont": 628,
+    "essenceGlyph": "&"
   },
   "5": {
     "stone": 5,
@@ -120,7 +130,9 @@
     ],
     "boss": 111,
     "bossDamage": 300000,
-    "bossHp": 40000000
+    "bossHp": 40000000,
+    "essenceFont": 628,
+    "essenceGlyph": ")"
   },
   "6": {
     "stone": 6,
@@ -142,7 +154,9 @@
     ],
     "boss": 112,
     "bossDamage": 5000000,
-    "bossHp": 500000000
+    "bossHp": 500000000,
+    "essenceFont": 628,
+    "essenceGlyph": "{"
   },
   "7": {
     "stone": 7,
@@ -166,13 +180,17 @@
     ],
     "boss": 113,
     "bossDamage": 100000000,
-    "bossHp": 2000000000
+    "bossHp": 2000000000,
+    "essenceFont": 628,
+    "essenceGlyph": "构"
   },
   "8": {
     "stone": 8,
     "opponents": [],
     "boss": 114,
     "bossDamage": 100000000,
-    "bossHp": 12000000000
+    "bossHp": 12000000000,
+    "essenceFont": 628,
+    "essenceGlyph": null
   }
 }

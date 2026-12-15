@@ -28,6 +28,7 @@ layout.upgrades = {
         {
             kind = 'costs',
             head = 'Total Cost',
+            card = 'foot',
             id = 'cost',
             formula = { field = 'cost_formula' },
             max = { field = 'max_level' },

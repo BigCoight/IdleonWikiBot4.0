@@ -1,0 +1,70 @@
+{
+ "event": "SpoopyYes",
+ "name": "The_Wheel",
+ "epochs": [
+  1794211200000,
+  1794211200000
+ ],
+ "lineup": [
+  {
+   "index": 56,
+   "name": "Big_Clot",
+   "price": 30
+  },
+  {
+   "index": 59,
+   "name": "Smol_Pouch",
+   "price": 25
+  },
+  {
+   "index": 62,
+   "name": "Extra_Lumi",
+   "price": 50
+  },
+  {
+   "index": 64,
+   "name": "Graduate_Thesis",
+   "price": 15
+  },
+  {
+   "index": 57,
+   "name": "Ivory_Locket",
+   "price": 100
+  },
+  {
+   "index": 60,
+   "name": "A_North_Star",
+   "price": 60
+  },
+  {
+   "index": 61,
+   "name": "Organic_Label",
+   "price": 90
+  },
+  {
+   "index": 65,
+   "name": "Gilded_Awnings",
+   "price": 120
+  },
+  {
+   "index": 40,
+   "name": "Glimbo_VIP_Pass",
+   "price": 210
+  },
+  {
+   "index": 63,
+   "name": "Menagerie_Shell",
+   "price": 250
+  },
+  {
+   "index": 66,
+   "name": "Full_Kitchen_Simmer",
+   "price": 190
+  },
+  {
+   "index": 67,
+   "name": "Slot_of_Friendship",
+   "price": 200
+  }
+ ]
+}

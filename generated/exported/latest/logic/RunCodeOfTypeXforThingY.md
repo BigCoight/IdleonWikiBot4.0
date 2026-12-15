@@ -1,6 +1,6 @@
 # RunCodeOfTypeXforThingY
 
-18 rules, rewritten from the game bundle.
+19 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -15,6 +15,7 @@
 - [JusticeAccept](#justiceaccept)
 - [JusticeReject](#justicereject)
 - [KillroyRoom](#killroyroom)
+- [MaxOverkillTierz](#maxoverkilltierz)
 - [ObolRerollCostFrag](#obolrerollcostfrag)
 - [ObolRerollCostMoney](#obolrerollcostmoney)
 - [OverkillStuffs](#overkillstuffs)
@@ -105,54 +106,54 @@ return if cache.DNSM.cardLvCalco2 < 1000000
 r = save.OtherPlayers
 if null != r[str(save.UserInfo[0])].ActorEvents_20._TargetEnemy:
     r = cache.DNSM
-    temp = save.OtherPlayers
-    s = temp[str(save.UserInfo[0])].ActorEvents_20._TargetEnemy.ActorEvents_1._MonsterType
+    s = save.OtherPlayers
+    temp = s[str(save.UserInfo[0])].ActorEvents_20._TargetEnemy.ActorEvents_1._MonsterType
 else:
     r = cache.DNSM
-    s = save.AFKtarget
-r.Chnc2HarvTxt = s
+    temp = save.AFKtarget
+r.Chnc2HarvTxt = temp
 if "Mining" == t:
     r = cache.DNSM
-    s = SkillStats("MiningEfficiency")
-    temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
-    r.Chnc2HarvDN = s
+    temp = SkillStats("MiningEfficiency")
+    s = save.MonsterDefinitionsGET
+    temp /= s[str(cache.DNSM.Chnc2HarvTxt)].Defence
+    r.Chnc2HarvDN = temp
 elif "Choppin" == t:
     r = cache.DNSM
-    s = SkillStats("ChoppinEfficiency")
-    temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
-    r.Chnc2HarvDN = s
+    temp = SkillStats("ChoppinEfficiency")
+    s = save.MonsterDefinitionsGET
+    temp /= s[str(cache.DNSM.Chnc2HarvTxt)].Defence
+    r.Chnc2HarvDN = temp
 elif "Catching" == t:
     r = cache.DNSM
-    s = SkillStats("CatchingEfficiency")
-    temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
-    r.Chnc2HarvDN = s
+    temp = SkillStats("CatchingEfficiency")
+    s = save.MonsterDefinitionsGET
+    temp /= s[str(cache.DNSM.Chnc2HarvTxt)].Defence
+    r.Chnc2HarvDN = temp
 elif "Fishing" == t:
     r = cache.DNSM
-    s = SkillStats("FishingEfficiency")
-    temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
-    r.Chnc2HarvDN = s
+    temp = SkillStats("FishingEfficiency")
+    s = save.MonsterDefinitionsGET
+    temp /= s[str(cache.DNSM.Chnc2HarvTxt)].Defence
+    r.Chnc2HarvDN = temp
 elif "Cooking" == t:
     r = cache.DNSM
-    s = SkillStats("CookingEfficiency")
-    temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
-    r.Chnc2HarvDN = s
+    temp = SkillStats("CookingEfficiency")
+    s = save.MonsterDefinitionsGET
+    temp /= s[str(cache.DNSM.Chnc2HarvTxt)].Defence
+    r.Chnc2HarvDN = temp
 elif "Laboratory" == t:
     r = cache.DNSM
-    s = SkillStats("LaboratoryEfficiency")
-    temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
-    r.Chnc2HarvDN = s
+    temp = SkillStats("LaboratoryEfficiency")
+    s = save.MonsterDefinitionsGET
+    temp /= s[str(cache.DNSM.Chnc2HarvTxt)].Defence
+    r.Chnc2HarvDN = temp
 elif "Spelunking" == t:
     r = cache.DNSM
-    s = Spelunk("SpelunkingEfficiency", 0, 0)
-    temp = save.MonsterDefinitionsGET
-    s /= temp[str(cache.DNSM.Chnc2HarvTxt)].Defence
-    r.Chnc2HarvDN = s
+    temp = Spelunk("SpelunkingEfficiency", 0, 0)
+    s = save.MonsterDefinitionsGET
+    temp /= s[str(cache.DNSM.Chnc2HarvTxt)].Defence
+    r.Chnc2HarvDN = temp
 else:
     cache.DNSM.Chnc2HarvDN = 0
 return if cache.DNSM.Chnc2HarvDN >= 0.25
@@ -184,11 +185,12 @@ if RoyalG("ArmoryUpgBonus", 56, 0) >= 1 then 1 else 0
 JusticeCases_entry = str(CustomLists.HolesInfo[62 = JusticeCases][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])])
 if t in str(JusticeCases_entry.split("|")[2]):
     cache.DNSM.JusticeAcceptzDN = 0
-    for index in range(len(str(JusticeCases_entry.split("|")[2]).split("."))):
-        if t in str(str(JusticeCases_entry.split("|")[2]).split(".")[index]):
-            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(JusticeCases_entry.split("|")[2]).split(".")[index]), t, "")
+    for s in range(len(str(JusticeCases_entry.split("|")[2]).split("."))):
+        if t in str(str(JusticeCases_entry.split("|")[2]).split(".")[s]):
+            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(JusticeCases_entry.split("|")[2]).split(".")[s]), t, "")
             if t in str(JusticeCases_entry.split("|")[4]):
-                cache.DNSM.JusticeAcceptzDN = round(
+                s = cache.DNSM
+                s.JusticeAcceptzDN = round(
                     cache.DNSM.JusticeAcceptzDN
                     * ceil((save.PixelHelperActor[25].ActorEvents_670._GenINFO[131] + 1)
                       / 5)
@@ -218,11 +220,12 @@ return 0
 JusticeCases_entry = str(CustomLists.HolesInfo[62 = JusticeCases][floor(save.PixelHelperActor[25].ActorEvents_670._GenINFO[141])])
 if t in str(JusticeCases_entry.split("|")[3]):
     cache.DNSM.JusticeAcceptzDN = 0
-    for index in range(len(str(JusticeCases_entry.split("|")[3]).split("."))):
-        if t in str(str(JusticeCases_entry.split("|")[3]).split(".")[index]):
-            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(JusticeCases_entry.split("|")[3]).split(".")[index]), t, "")
+    for s in range(len(str(JusticeCases_entry.split("|")[3]).split("."))):
+        if t in str(str(JusticeCases_entry.split("|")[3]).split(".")[s]):
+            cache.DNSM.JusticeAcceptzDN = StringTools.replace(str(str(JusticeCases_entry.split("|")[3]).split(".")[s]), t, "")
             if t in str(JusticeCases_entry.split("|")[4]):
-                cache.DNSM.JusticeAcceptzDN = round(
+                s = cache.DNSM
+                s.JusticeAcceptzDN = round(
                     cache.DNSM.JusticeAcceptzDN
                     * ceil((save.PixelHelperActor[25].ActorEvents_670._GenINFO[131] + 1)
                       / 5)
@@ -243,6 +246,14 @@ if save.NONdummies[46] > 0 then 1 else 0
 ```
 
 **Reads:** `NONdummies`  
+
+### MaxOverkillTierz
+
+```python
+round(49 + save.OptionsListAccount[670])
+```
+
+**Reads:** `OptionsListAccount`  
 
 ### ObolRerollCostFrag
 
@@ -292,13 +303,19 @@ if t == 1:
         )
 if t == 2:
     cache.DNSM.S2Nz4 = 1
-    for index in range(50):
+    while if cache.DNSM.S2Nz4 < round(RunCodeOfTypeXforThingY("MaxOverkillTierz", "0")) then (t = DamageDealed("Max"), r = save.MonsterDefinitionsGET, e = save.AFKtarget, t = t >= r[e].MonsterHPTotal * cache.DNSM.OverkillEXPONENT * pow(cache.DNSM.OverkillEXPONENT, cache.DNSM.S2Nz4)) else (t = false), t:
         t = DamageDealed("Max")
-        r = save.MonsterDefinitionsGET
-        if t < r[save.AFKtarget].MonsterHPTotal * cache.DNSM.OverkillEXPONENT * pow(cache.DNSM.OverkillEXPONENT, index + 1):
-            break
-        cache.DNSM.S2Nz4 = index + 2
-    return cache.DNSM.S2Nz4
+        r = save.AFKtarget
+        if t >= save.MonsterDefinitionsGET[r].MonsterHPTotal * cache.DNSM.OverkillEXPONENT * pow(cache.DNSM.OverkillEXPONENT, cache.DNSM.S2Nz4 + 9):
+            r = cache.DNSM
+            r.S2Nz4 = round(cache.DNSM.S2Nz4 + 10)
+        else:
+            t = cache.DNSM
+            t.S2Nz4 = round(cache.DNSM.S2Nz4 + 1)
+    return min(
+        RunCodeOfTypeXforThingY("MaxOverkillTierz", "0"),
+        cache.DNSM.S2Nz4
+    )
 if t == 3:
     t = DamageDealed("Max")
     if t >= save.MonsterDefinitionsGET[save.AFKtarget].MonsterHPTotal * cache.DNSM.OverkillEXPONENT
@@ -317,6 +334,8 @@ else:
 **Reads:** `AFKtarget`, `CurrentMap`, `DNSM`, `MonsterDefinitionsGET`, `TowerInfo`  
 
 **Follows on to:** [Max](DamageDealed.md#max)
+
+**Engine residue:** `uncounted-loop`
 
 ### RevProwCalc
 
@@ -419,14 +438,14 @@ else:
 **Inputs:** `t`
 
 ```python
-s = t
-cache.DNSM.S2Nz3 = s
+temp = t
+cache.DNSM.S2Nz3 = temp
 if cache.DNSM.S2Nz3 < 1000:
-    s = (pow(cache.DNSM.S2Nz3 + 1, 0.37) - 1) / 40
+    temp = (pow(cache.DNSM.S2Nz3 + 1, 0.37) - 1) / 40
 else:
-    s = (cache.DNSM.S2Nz3 - 1000)
+    temp = (cache.DNSM.S2Nz3 - 1000)
         / (cache.DNSM.S2Nz3 + 2500) * 0.5 + 0.297
-cache.DNSM.S2Nz3 = s
+cache.DNSM.S2Nz3 = temp
 return cache.DNSM.S2Nz3
 ```
 
@@ -447,7 +466,7 @@ if t >= 49 and t <= 59 or t == 149 or t == 374 or t == 539 or t == 505 or t > 61
 ```python
 if t == 0
     then (
-        r = cache.DNSM, s = randomFloat(), r.PetViz29 = s,
+        r = cache.DNSM, temp = randomFloat(), r.PetViz29 = temp,
         if cache.DNSM.PetViz29 < 0.002
         then randomInt(
             floor(PetSetInfo(999, 0)),
@@ -474,7 +493,7 @@ if t == 0
         )
     ) else if t == 1
     then (
-        r = cache.DNSM, s = randomFloat(), r.PetViz29 = s,
+        r = cache.DNSM, temp = randomFloat(), r.PetViz29 = temp,
         if cache.DNSM.PetViz29 < 0.006
         then randomInt(
             floor(PetSetInfo(999, 0)),
@@ -501,7 +520,7 @@ if t == 0
         )
     ) else if t == 2
     then (
-        r = cache.DNSM, s = randomFloat(), r.PetViz29 = s,
+        r = cache.DNSM, temp = randomFloat(), r.PetViz29 = temp,
         if cache.DNSM.PetViz29 < 0.014
         then randomInt(
             floor(PetSetInfo(999, 0)),
@@ -528,7 +547,7 @@ if t == 0
         )
     )
     else (
-        r = cache.DNSM, s = randomFloat(), r.PetViz29 = s,
+        r = cache.DNSM, temp = randomFloat(), r.PetViz29 = temp,
         if cache.DNSM.PetViz29 < 0.03
         then randomInt(
             floor(PetSetInfo(999, 0)),

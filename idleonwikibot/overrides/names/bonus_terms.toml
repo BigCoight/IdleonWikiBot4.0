@@ -28,6 +28,8 @@
 #   slot       = 2                   # the argument saying which of the row's
 #                                    #   effects is read, where it has several
 #   slot_from  = 1                   # what the game numbers the first effect
+#   slot_per   = 3                   # values the slot's argument counts per effect
+#   effect     = 0                   # the effect read where the call names none
 #   repository = "CompassUpgradeRepo"
 #   match      = "#position"         # the row's place (the game's row number);
 #                                    #   "#key" the repository's key; or a field
@@ -96,8 +98,9 @@ evidence = "GetTalentNumber(1, 142): the second argument indexes TalentIconNames
 [[source]]
 call = "TalentCalc"
 key = 0
+effect = 0
 repository = "TalentRepo"
-evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids)."
+evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids); TalentCalc(t) computes TalentDescriptions[t][1][0..2] at the talent's level, its first bonus."
 
 [[source]]
 call = "getbonus2"
@@ -298,8 +301,9 @@ evidence = "DNSM.MealBonusesS[\"ResearchXP\"] holds MealBonus(key)'s totals by t
 
 [[source]]
 table = "CalcTalentMAP"
+effect = 0
 repository = "TalentRepo"
-evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds each talent's computed value by its number."
+evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds TalentCalc(t), talent t's first bonus, by its number; a second index ([42][0]) picks a skill, not a bonus."
 
 [[source]]
 table = "StarSigns"
@@ -914,7 +918,7 @@ evidence = "FarmingStuffs(\"LankRankUpgBonus\", t): CustomLists.NinjaInfo[36][t]
 
 [[source]]
 call = "FarmingStuffs"
-dispatch = "BasketUpgQTY"
+dispatch = "BasketUpgQTY,0"
 repository = "FarmingMarketUpgradeRepo"
 match = "#position"
 evidence = "FarmingStuffs(\"BasketUpgQTY\", 0, i): FarmUpg[2+i]*CustomLists.MarketInfo[i][8], the market upgrade i."
@@ -1132,6 +1136,234 @@ repository = "BreedingPetRepo"
 evidence = "Breeding(\"ShinyBonusS\", \"Nah\", n): DNSM.ShinyBonusS[n], the total over every pet whose PetStats shiny bonus is type n."
 
 # --- Working terms --------------------------------------------------------------
+
+
+[[source]]
+save = "CustomLists"
+dispatch = "TalentDescriptions"
+key = 1
+slot = 3
+slot_per = 3
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "WorkbenchStuff(\"PlayerBuildSpd\") multiplies by 1 + ArbitraryCode5Inputs(TalentDescriptions[131][1][2], [131][1][0], [131][1][1], SkillLevels[131]) * (AtomBonuses(1) + getLOG(Refinery1)) / 100: TalentDescriptions[n][1] is talent n's scaling, read at the player's level of it (131 is Redox Rates): entries 0 to 2 are its first bonus (as GetTalentNumber(1, n) reads them), 3 to 5 its second."
+
+
+[[source]]
+call = "GamingStatType"
+dispatch = "LogGameMulti"
+repository = "GamingShopUpgradeRepo"
+match = "#all"
+where = "shop=log"
+text = "text"
+evidence = "GamingStatType(\"LogGameMulti\") is max(1, 1.2^(OptionsListAccount[497] - 1)), the Bog Log's multiplier by its highest round."
+
+
+[[source]]
+call = "GamingStatType"
+dispatch = "SnailStuff"
+key = 1
+repository = "GamingShopUpgradeRepo"
+match = "index"
+where = "shop=snail"
+text = "text"
+evidence = "GamingStatType(\"SnailStuff\", t) is the snail's success chance (0), reset chance (1) and bits multiplier (2) by its level GamingSprout[32][1]."
+
+
+[[source]]
+call = "GamingStatType"
+dispatch = "RatBitMulti"
+repository = "GamingShopUpgradeRepo"
+match = "#all"
+where = "shop=crowns"
+text = "text"
+evidence = "GamingStatType(\"RatBitMulti\") reads the length of Research[11], the crowns King Rat of Olde has been given."
+
+
+[[source]]
+call = "GamingStatType"
+dispatch = "GamingPOINGmulti"
+repository = "GamingShopUpgradeRepo"
+match = "#all"
+where = "shop=poing"
+text = "text"
+evidence = "GamingStatType(\"GamingPOINGmulti\") is 1 + Gaming[10]^0.5 / 100, Gaming[10] being the POiNG high score."
+
+
+[[source]]
+save = "Gaming"
+dispatch = "8"
+rule = "GamingStatType.SproutValueNonPlantMulti"
+repository = "GamingShopUpgradeRepo"
+match = "#all"
+where = "shop=nugget"
+text = "text"
+evidence = "SproutValueNonPlantMulti multiplies by max(1, Gaming[8]); Gaming[8] is the biggest gold nugget (save_indexes/Gaming.toml)."
+
+
+[[source]]
+save = "OptionsListAccount"
+dispatch = "411"
+rule = "GamingStatType.SproutValueNonPlantMulti"
+repository = "GamingShopUpgradeRepo"
+match = "#all"
+where = "shop=palette"
+text = "text"
+evidence = "SproutValueNonPlantMulti multiplies by 1 + 99 * OptionsListAccount[411]; the Gaming screen's palette toggle writes 1 or 0 to it."
+
+
+[[source]]
+save = "PixelHelperActor"
+dispatch = "23"
+rule = "GamingStatType.SproutValueNonPlantMulti"
+repository = "GamingShopUpgradeRepo"
+match = "#all"
+where = "shop=logbook"
+text = "text"
+evidence = "SproutValueNonPlantMulti reads ActorEvents_577._GenINFO[73] of PixelHelperActor[23]; that actor sets it to LogBookBitBonus of the species discovered (the sum of Gaming[11]'s letters)."
+
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "BasketUpgQTY,1|99"
+key = 2
+key_offset = -8
+repository = "FarmingMarketUpgradeRepo"
+match = "#position"
+text = "bonus"
+evidence = "FarmingStuffs(\"BasketUpgQTY\", t, i) for t 1 or 99: FarmUpg[2+i+8]*CustomLists.MarketInfo[i+8][8], the market's second page (the GMOs; 99 times the crops counted), upgrade i+8."
+
+
+[[source]]
+call = "WorkbenchStuff"
+dispatch = "ConstMasteryBonus"
+key = 1
+key_max = 3
+key_times = 2
+repository = "RiftConstructMasteryFacts"
+match = "#position"
+text = "bonus"
+evidence = "WorkbenchStuff(\"ConstMasteryBonus\", t) is 0 below Rift[0] 40; t 0 gives floor(GenINFO[111] / 10) against line 0's level, t 1 and 2 count over GenINFO[112][2] and [112][4], lines 2 and 4 of RiftConstructMasteryFacts (+1% Refinery Spd, +2% Dmg, +5% Build Spd per 10 total levels). t 3 to 6 read lines 1, 3, 5 and 6 out of order and are left out."
+
+
+[[source]]
+save = "Tasks"
+dispatch = "1"
+key = [1, 2]
+repository = "TaskRepo"
+match = "group:position"
+text = "description"
+evidence = "TrappingStuffs(\"TotalRareChance\") multiplies by 1 + (StampBonusOfTypeX(\"ShinyChance\") + 2 * Tasks[1][2][5]) / 100; Tasks[1][group][position] is the level of TaskDescriptions[group][position] (2:5 is Come 'ere Critters!, +2% shiny chance each time)."
+
+
+[[source]]
+save = "FurnaceLevels"
+key = 0
+repository = "ForgeUpgradeRepo"
+match = "index"
+text = "name"
+evidence = "ForgeStats(1) is 20 + ArbitraryCode5Inputs(\"add\", 10, 10, FurnaceLevels[1]) times its multipliers; FurnaceLevels[n] is forge upgrade n's level, clamped to RANDOlist[42][n] (1 is ORE_CAPACITY_BOOST)."
+
+
+[[source]]
+call = "DailyGifts"
+dispatch = "BonusQtyTOTAL"
+key = 1
+slot = 2
+repository = "DailyGiftSetRepo"
+match = "#key"
+text = "bonus0.stat,bonus1.stat,bonus2.stat,bonus3.stat"
+evidence = "DailyGifts(\"BonusQtyTOTAL\", t, i): DailyGifts[0][4t+i] plus BonusQtyBase(t, i), set t's bonus i (GiftsSets[t][9+i])."
+
+
+[[source]]
+call = "OreMunch"
+dispatch = "UpgBonus"
+key = [1, 2]
+repository = "OreMunchFoodRepo"
+match = "#key"
+text = "effect"
+evidence = "OreMunch(\"UpgBonus\", t, i): CustomLists.OreMunch[t][i][3] times Research[20][5t+i], Ore Muncher t's food i."
+
+
+[[source]]
+call = "Stuff2"
+dispatch = "ResFund_BonTOT"
+key = [1, 2]
+repository = "ResourceFundBonusLineRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"ResFund_BonTOT\", t, i) totals ResourceFund[t][n][4] over the bought investments whose ResourceFund[t][n][3] is i: fund t's bonus line i (ResourceFundInfo[t][i])."
+
+[[source]]
+save = "Menagerie"
+dispatch = "0,9"
+repository = "MenagerieJellyPanelRepo"
+match = "#all"
+where = "jelly=Silver&position=0"
+text = "text"
+evidence = "MenagerieStuff(\"ObolMISCmulti\") is 1 + Menagerie[0][9] / 100: Menagerie[0][9] is the level of the Silver Jellyfish's first upgrade (Obol MISC), the multiplier on the obols' totals."
+
+
+[[source]]
+save = "Lab"
+dispatch = "14"
+key = 1
+repository = "LabJewelRepo"
+match = "#position"
+text = "effect"
+evidence = "Labb(\"Dist\") multiplies the player's base line width by 1.25 where Lab[14][5] is 1 and the player stands within 150 px of JewelDesc[5]: Lab[14][j] says whether jewel j is active (Sapphire Rhombol is jewel 5, its aura the +25% Line Width)."
+
+[[source]]
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
+key = 1
+key_min = 0
+key_max = 1
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 0) is the Celestial Skulls' Class EXP bonus; named in named_bonuses.toml."
+
+
+[[source]]
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
+key = 1
+key_min = 1
+key_max = 2
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 1) is the Celestial Skulls' Drop Rarity bonus; named in named_bonuses.toml."
+
+
+[[source]]
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
+key = 1
+key_min = 2
+key_max = 3
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 2) is the Celestial Skulls' Research EXP bonus; named in named_bonuses.toml."
+
+
+[[source]]
+save = "OptionsListAccount"
+dispatch = "670"
+rule = "RunCodeOfTypeXforThingY.MaxOverkillTierz"
+key = 0
+key_prefix = "CelestialSkulls:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "MaxOverkillTierz is round(49 + OptionsListAccount[670]), the Celestial Skulls collected; named in named_bonuses.toml."
 
 [[cavern]]
 index = 17

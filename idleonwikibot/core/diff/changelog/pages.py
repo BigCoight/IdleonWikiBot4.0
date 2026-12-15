@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from idleonwikibot.core.diff.changelog.common import PATH
-from idleonwikibot.core.diff.logic import said
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
+from idleonwikibot.core.diff.term_edit import said
 from idleonwikibot.core.diff.whole import MarkedRow
 
 

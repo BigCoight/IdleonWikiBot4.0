@@ -15,6 +15,9 @@
 --   { kind = 'intervalAdd', x1 = 1, x2 = 10 }        {1 + 1 per 10 levels}
 --   { kind = 'add', per = -2, base = 600 }           {600 − 2 per level}
 --   { kind = 'addRising', x1 = 1, x2 = 0.02 }        {1 × level + 0.02 × level × (level + 1) ÷ 2}
+-- A curve of kind `formula` is a value no shape here draws (a square root, a capped power):
+-- its notation is its formula as a reader follows it, {1 + level^0.5 ÷ 100}, and as a
+-- multiplier {1 + (…) ÷ 100}.
 -- Any curve may carry `formula`: the value as a calculator formula over `L` and the page's
 -- fields, for a value that depends on more than the level. The notation is the curve's own,
 -- the value with every field at its least; the gadget computes from the formula.
@@ -95,10 +98,23 @@ end
 -- The curve's value as an expression, its coefficients times `scale`; `lead`
 -- is added to a constant part where the curve has one (a multiplier's 1
 -- folded into intervalAdd's x1).
+-- A formula in the gadget's language as a reader follows it: pow(a, b) of two plain terms
+-- is a^b (each in brackets where it is a sum), *, / and - are ×, ÷ and −, jsround is round and L the counter (curves.readable).
+local function readable(formula, counter)
+    local function term(one) return one:find(' ') and ('(' .. one .. ')') or one end
+    local text = formula:gsub('pow%(([^(),]+), ([^(),]+)%)', function(base, power)
+        return term(base) .. '^' .. term(power)
+    end)
+    text = text:gsub(' %* ', ' × '):gsub(' / ', ' ÷ '):gsub(' %- ', ' − '):gsub('jsround%(', 'round(')
+    return (text:gsub('%f[%w_]L%f[^%w_]', counter))
+end
+
 local function expression(curve, scale, lead)
     local kind = curve.kind
     local counter, term = counters(curve)
-    if kind == 'intervalAdd' then
+    if kind == 'formula' then
+        return readable(curve.formula, counter)
+    elseif kind == 'intervalAdd' then
         local start = (lead or 0) + curve.x1 * scale
         local head = start ~= 0 and (figure(start) .. ' + ') or ''
         if (curve.offset or 0) ~= 0 then
@@ -153,7 +169,9 @@ end
 
 function p.plain(curve, form)
     form = form or 'value'
-    if curve.kind == 'intervalAdd' and form == 'multi' then
+    if curve.kind == 'formula' and form == 'multi' then
+        return '{1 + (' .. expression(curve, 1) .. ') ÷ 100}'
+    elseif curve.kind == 'intervalAdd' and form == 'multi' then
         return '{' .. expression(curve, 0.01, 1) .. '}'
     elseif curve.kind == 'decayMulti' or form == 'multi' then
         return '{1 + ' .. expression(curve, curve.kind == 'decayMulti' and 1 or 0.01) .. '}'
@@ -178,6 +196,10 @@ function p.text(curve, form)
     local attrs = {}
     for _, key in ipairs(FIELDS) do
         local value = curve[key]
+        -- A formula curve's multiplier computes as one: the gadget works `formula` as it is.
+        if key == 'formula' and value ~= nil and curve.kind == 'formula' and form == 'multi' then
+            value = '1 + (' .. value .. ') / 100'
+        end
         if value ~= nil then
             if type(value) == 'number' then value = string.format('%.15g', value) end
             attrs[#attrs + 1] = 'data-' .. key .. '="' .. mw.text.encode(tostring(value)) .. '"'

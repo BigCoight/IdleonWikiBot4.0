@@ -76,7 +76,7 @@
 ["game code in a string"]
 "core/app/captured.py" = 1
 "core/app/views/changelog.py" = 2
-"core/bonuses/flow.py" = 7
+"core/bonuses/flow.py" = 6
 "core/bonuses/places.py" = 3
 "core/bonuses/stacking.py" = 3
 "core/bonuses/terms.py" = 2
@@ -219,7 +219,6 @@
 ["rule fed by hand"]
 "core/app/preparing.py" = 1
 "core/app/server.py" = 2
-"core/extract/indexes.py" = 1
 "core/harness/bridge.py" = 1
 "core/logic/guards.py" = 1
 "core/store/archived_version.py" = 1
@@ -414,10 +413,9 @@
 "subjects/world_4/cooking/cooking.py" = 1
 "subjects/world_4/rift/skill_mastery/skill_mastery.py" = 1
 "subjects/world_5/divinity/divinity.py" = 2
-"subjects/world_5/gaming/upgrades.py" = 1
 "subjects/world_5/sailing/sailing.py" = 1
 "subjects/world_7/coral_reef/coral_reef.py" = 1
-"subjects/world_7/jelly_operator.py" = 6
+"subjects/world_7/jelly_operator.py" = 5
 "subjects/world_7/minehead/minehead.py" = 1
 "subjects/world_7/spelunking/auto.py" = 2
 "subjects/world_7/sushi_station.py" = 3
@@ -706,7 +704,6 @@
 "repos/npcs/npc_head_repo.py" = 2
 "repos/plumbing/assets/asset_naming.py" = 2
 "repos/plumbing/rules/cost_rule_repo.py" = 2
-"repos/plumbing/text/display_name_repo.py" = 2
 "repos/plumbing/text/text_mark_readout_repo.py" = 6
 "repos/talents/talent_book_library/talent_book_code.py" = 4
 "repos/talents/talent_book_library/talent_book_levels.py" = 2
@@ -741,7 +738,6 @@
 "repos/world_7/jelly_operation/jelly_upgrade_fill_repo.py" = 4
 "repos/world_7/luminous_menagerie/menagerie_jelly_repo.py" = 4
 "repos/world_7/luminous_menagerie/menagerie_rules.py" = 2
-"repos/world_7/menagerie_doublers.py" = 2
 "repos/world_7/minehead/minehead_opponent_fight_repo.py" = 2
 "repos/world_7/minehead/minehead_upgrade_fill_repo.py" = 5
 "repos/world_7/research/research_lens_fill_repo.py" = 2
@@ -784,7 +780,7 @@
 "subjects/world_2/obols/obols.py" = 15
 "subjects/world_2/poppy/poppy.py" = 5
 "subjects/world_2/post_office/post_office.py" = 12
-"subjects/world_2/weekly_battles/weekly_battles.py" = 13
+"subjects/world_2/weekly_battles/weekly_battles.py" = 12
 "subjects/world_3/atom_collider/atom_collider.py" = 6
 "subjects/world_3/bubba/bubba.py" = 8
 "subjects/world_3/construction/construction.py" = 32
@@ -817,7 +813,7 @@
 "subjects/world_7/big_fish/big_fish.py" = 3
 "subjects/world_7/coral_reef/coral_reef.py" = 21
 "subjects/world_7/gallery/gallery.py" = 3
-"subjects/world_7/jelly_operator.py" = 19
+"subjects/world_7/jelly_operator.py" = 15
 "subjects/world_7/legend_talents/legend_talents.py" = 6
 "subjects/world_7/luminous_menagerie/menagerie.py" = 3
 "subjects/world_7/multi_meritocracy.py" = 2

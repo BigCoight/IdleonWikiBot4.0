@@ -1,0 +1,16 @@
+[
+  {
+    "fact": "dungeon_credit_rules",
+    "rule": "DungeonCredit_Bonus",
+    "arguments": [1],
+    "bound": {},
+    "item": "DungCredits1"
+  },
+  {
+    "fact": "dungeon_credit_rules",
+    "rule": "DungeonCredit_Bonus2",
+    "arguments": [1],
+    "bound": {},
+    "item": "DungCredits2"
+  }
+]

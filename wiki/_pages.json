@@ -620,6 +620,10 @@
   "title": "Module:JellyOperator"
  },
  {
+  "file": "Module_JellySlots.lua",
+  "title": "Module:JellySlots"
+ },
+ {
   "file": "Module_Killroy.lua",
   "title": "Module:Killroy"
  },
@@ -1516,6 +1520,10 @@
   "title": "Module:JellyOperator/doc"
  },
  {
+  "file": "Module_JellySlots_doc.wiki",
+  "title": "Module:JellySlots/doc"
+ },
+ {
   "file": "Module_Laboratory_doc.wiki",
   "title": "Module:Laboratory/doc"
  },
@@ -1870,5 +1878,25 @@
  {
   "file": "Module_HatRack.lua",
   "title": "Module:HatRack"
+ },
+ {
+  "file": "Module_SuperTalents.lua",
+  "title": "Module:SuperTalents"
+ },
+ {
+  "file": "Module_Cards.lua",
+  "title": "Module:Cards"
+ },
+ {
+  "file": "Module_DailyGifts.lua",
+  "title": "Module:DailyGifts"
+ },
+ {
+  "file": "Module_OreMunch.lua",
+  "title": "Module:OreMunch"
+ },
+ {
+  "file": "Module_ResourceFund.lua",
+  "title": "Module:ResourceFund"
  }
 ]

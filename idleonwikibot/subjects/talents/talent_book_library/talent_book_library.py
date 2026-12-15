@@ -70,7 +70,7 @@ DRAWN_BY = {
         "atom": "AtomColliderRepo", "artifact": "SailingArtifactRepo", "winner": "SummoningWinBonusRepo"}),
 }
 #: What a time is for the sources not counted by their own level: the gem purchases, the artifact's tiers.
-COUNTED_BY = defaultdict(str, {"gem": "purchase", "artifact": "whole"})
+COUNTED_BY = defaultdict(str, {"gem": "purchase", "artifact": "tier"})
 
 
 class Figure(TypedDict):
