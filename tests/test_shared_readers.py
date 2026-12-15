@@ -12,7 +12,14 @@ from idleonwikibot.core.extract.code_reads import raises, text_or_blank
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.text import continued, distinct, mention
 from idleonwikibot.core.tools.checks import output_compare, review_measure
-from idleonwikibot.models._core.types import GameText, spaced, spaced_words
+from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.types import (
+    DisplayText,
+    GameText,
+    shipped,
+    spaced,
+    spaced_words,
+)
 
 
 def _expression(code: str) -> tuple[Node, bytes]:
@@ -104,3 +111,15 @@ def test_continued_joins_two_screen_lines_as_one_text() -> None:
     assert continued("added to your...", "...Storage Chest.") == "added to your Storage Chest."
     assert continued("members or less...", "...Upgrading this") == "members or less. Upgrading this"
     assert continued("Done!...", "...Next") == "Done! Next"
+
+
+class _Line(Model):
+    text: DisplayText
+
+
+def test_game_text_handed_to_another_field_keeps_its_shipped_form() -> None:
+    # A row built from another row's fields reads its text again: the edge space a column
+    # continues into the next with is the game's, and is kept.
+    again = _Line(text=GameText("used_to_")).text
+    assert shipped(again) == "used_to_"
+    assert str(again) == "used to"

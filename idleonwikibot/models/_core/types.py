@@ -269,7 +269,12 @@ class TwoForms:
 #: Annotated as ``str`` and validated into a :class:`GameText`, so a caller
 #: assigns and compares it as the string it is while the raw form stays
 #: reachable to whatever needs it.
-DisplayText = Annotated[str, AfterValidator(GameText), TwoForms()]
+def _as_shipped(value: object) -> object:
+    """A :class:`GameText` as the text it shipped as, so a field it is handed again keeps its raw form."""
+    return value.raw if isinstance(value, GameText) else value
+
+
+DisplayText = Annotated[str, BeforeValidator(_as_shipped), AfterValidator(GameText), TwoForms()]
 
 #: A short category label, title-cased. For labels, never for prose.
 TitleText = Annotated[str, BeforeValidator(_titlecase)]
