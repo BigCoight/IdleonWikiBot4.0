@@ -42,22 +42,7 @@ class DailyGiftPlushieLevel(Model):
         return f"plushie {self.plushie} level {self.level}"
 
 
-class DailyGiftRewardChance(DailyGiftReward):
-    """A set's reward with its chance in a gift box, on a fresh account."""
 
-    chance: float | None = None
-
-
-class DailyGiftBoxQuantity(DailyGiftBox):
-    """A box type with how many rewards it gives."""
-
-    quantity: float | None = None
-
-
-class DailyGiftPlushieLevelCopies(DailyGiftPlushieLevel):
-    """A plushie level with the copies it needs."""
-
-    copies: float | None = None
 
 
 class DailyGiftMiscDraw(Model):

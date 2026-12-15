@@ -23,22 +23,19 @@ from idleonwikibot.core.wiki.calculator import (
     RuleOutput,
     one_in_at,
 )
-from idleonwikibot.core.wiki.fact_missing import needs
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, Values
 from idleonwikibot.facts.world_4.rift.celestial_skull_rules import CLAIMED
 from idleonwikibot.models._core.types import spaced
-from idleonwikibot.models.world_4.rift.celestial_skull import (
-    CelestialSkullFormulas,
-    CelestialSkullTasks,
-)
+from idleonwikibot.models.world_4.rift.celestial_skull import CelestialSkullFormulas
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.world_4.rift.celestial_skull_repos import (
     CelestialSkullCalculatorRepo,
     CelestialSkullTaskRepo,
+    CelestialSkullTaskRepoRow,
 )
 from idleonwikibot.repos.world_4.rift.rift_bonus import RiftBonus
 from idleonwikibot.repos.world_4.rift.rift_level_repo import (
@@ -79,15 +76,14 @@ def task(text: str) -> str:
     return shown_name(re.sub(r"\d{5,}", lambda found: f"{int(found.group()):,}", said))
 
 
-class SkullRow(Shown[CelestialSkullTasks]):
+class SkullRow(Shown[CelestialSkullTaskRepoRow]):
     """A skull with its Crystal Skull's drop chance: the game draws it as one in ``drop_odds``."""
 
-    drop_chance: float
+    drop_chance: float | None = None
 
     @classmethod
-    def of(cls, one: CelestialSkullTasks, source: Source, **given: object) -> Self:
-        return super().of(one, source, drop_chance=1 / needs(one.drop_odds, "a Celestial Skull's Crystal Skull odds"),
-                          **given)
+    def of(cls, one: CelestialSkullTaskRepoRow, source: Source, **given: object) -> Self:
+        return super().of(one, source, drop_chance=one.drop_chance, **given)
 
 
 class SkullCalculator(Shown[CelestialSkullFormulas]):

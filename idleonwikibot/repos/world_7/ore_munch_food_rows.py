@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world_7.ore_munch.ore_munch_cost_item import ORE_MUNCH_COST_ITEM
 from idleonwikibot.facts.world_7.ore_munch.ore_munch_rules import ORE_MUNCH_RULES
-from idleonwikibot.models._core.rule_price import RULE_NAMED
+from idleonwikibot.models._core.rule_price import RULE_NAMED, RulePrice
 from idleonwikibot.models._core.types import ItemId
-from idleonwikibot.models.world_7.ore_munch_food import OreMunchFoodItem, OreMunchFoodRow
+from idleonwikibot.models.world_7.ore_munch_food import OreMunchFood, OreMunchFoodItem
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.bound_rules import ValuedRepo
 from idleonwikibot.repos._core.combined import Combined
@@ -48,7 +48,15 @@ class OreMunchCostItemRepo(Repository[OreMunchFoodItem]):
             self.add(key, OreMunchFoodItem(item=ItemId(f"{named.prefix}{int(one.value)}")))
 
 
-class OreMunchFoods(Combined[OreMunchFoodRow]):
+class OreMunchFoodsRow(OreMunchFood):
+    """A food with its price by level, the rank its bonus needs, and the item it is paid in."""
+
+    cost: RulePrice | None = None
+    rank: float | None = None
+    cost_item: ItemId | None = None
+
+
+class OreMunchFoods(Combined[OreMunchFoodsRow]):
     """Each food with its price, the rank its bonus needs and the item it is paid in."""
 
     primary = OreMunchFoodRepo

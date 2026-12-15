@@ -9,9 +9,6 @@ from idleonwikibot.models.world_4.rift.celestial_skull import (
 from idleonwikibot.models.world_4.rift.celestial_skull import (
     CelestialSkullFormulas as CelestialSkullFormulas,
 )
-from idleonwikibot.models.world_4.rift.celestial_skull import (
-    CelestialSkullTasks as CelestialSkullTasks,
-)
 from idleonwikibot.models.world_4.rift.rift_construct_mastery import (
     RiftConstructMastery as RiftConstructMastery,
 )

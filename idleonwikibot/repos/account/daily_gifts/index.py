@@ -16,22 +16,13 @@ from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
     DailyGiftBox as DailyGiftBox,
 )
 from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
-    DailyGiftBoxQuantity as DailyGiftBoxQuantity,
-)
-from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
     DailyGiftMiscDraw as DailyGiftMiscDraw,
 )
 from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
     DailyGiftPlushieLevel as DailyGiftPlushieLevel,
 )
 from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
-    DailyGiftPlushieLevelCopies as DailyGiftPlushieLevelCopies,
-)
-from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
     DailyGiftReward as DailyGiftReward,
-)
-from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
-    DailyGiftRewardChance as DailyGiftRewardChance,
 )
 from idleonwikibot.models.account.daily_gifts.daily_gift_set import (
     DailyGiftSet as DailyGiftSet,

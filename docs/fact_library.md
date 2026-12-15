@@ -263,6 +263,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `PushedAt` (`facts.shapes.scratch`): The slot of ``list`` the picture ``picture`` is pushed into: how many times the function holding this literal pushes onto ``list`` before it
 - `site_rules_fact` (`facts.shapes.site_rules`): A fact holding the rules written at ``sites``: per key, an anchor and the pattern of the rule's site, or the :class:`SiteRule` itself where it takes more
 - class `SiteRulesRead` (`facts.shapes.site_rules`): A site rules fact's reader: ``{"block": "", "rules": {key: rule}}``, each rule with what it reads and the page inputs declared for it
+- `as_written` (`facts.shapes.site_rules`): ``declared`` with each term on a local of the site's scope written as this build writes it
 - class `CallSites` (`facts.shapes.sites`): Every call ``receiver.name(...)`` in the bundle, in the code's order, with at least as many arguments as ``arguments`` names: each a row of its arguments read by ``holes`` (by the names ``arguments`` gives them, in order), and its receiver by ``receiver`` where one is given
 - class `Spent` (`facts.shapes.spent`): ``read``'s record, and ``spends``: for each ``key`` its ``rows`` name, the targets the counter ``_customBlock_<via>``'s branch for it adds to is spent on, in the code's order
 - class `Callers` (`facts.shapes.spent`): ``{into: [place, ...]}``: each ``<behaviour>.<method>`` or block calling ``_customBlock_<block>``, sorted; its definition is not a call

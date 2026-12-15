@@ -89,14 +89,14 @@ class ArcadeShopStepLevelRepo(Repository[ArcadeShopStep]):
                 self.add(f"{one.index}:{step.level}", ArcadeShopStep(index=one.index, level=step.level))
 
 
-class ArcadeShopStepRow(ArcadeShopStep):
+class ArcadeShopStepRepoRow(ArcadeShopStep):
     """A bonus at a level past its gold balls: ``ArcadeBonus`` there, without and with the companion owned."""
 
     value: Numeric | None = None
     with_companion: Numeric | None = None
 
 
-class ArcadeShopStepRepo(Combined[ArcadeShopStepRow]):
+class ArcadeShopStepRepo(Combined[ArcadeShopStepRepoRow]):
     """`ArcadeShopStepLevelRepo`'s rows with ``ArcadeBonus`` at the row's level, without and with the companion."""
 
     primary = ArcadeShopStepLevelRepo
@@ -112,7 +112,7 @@ class ArcadeShopSteps(Model):
     """A bonus's values at each level past its gold balls."""
 
     index: int
-    steps: list[ArcadeShopStepRow]
+    steps: list[ArcadeShopStepRepoRow]
 
     class Meta:
         hide = ("index",)
@@ -136,7 +136,7 @@ class ArcadeShopRow(ArcadeShopBonus):
     max_bonus: Numeric | None = None
     max_bonus_owned: Numeric | None = None
     top_bonus: Numeric | None = None
-    steps: list[ArcadeShopStepRow] | None = None
+    steps: list[ArcadeShopStepRepoRow] | None = None
 
 
 class ArcadeShop(Combined[ArcadeShopRow]):

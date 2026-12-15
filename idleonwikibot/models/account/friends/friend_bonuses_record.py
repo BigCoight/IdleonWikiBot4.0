@@ -33,6 +33,9 @@ class FriendCurve(Model):
     level_cap: float = Field(alias="level_cap")
     half: float
 
+    class Meta:
+        whole = True
+
     def worth(self, base: float, level: float) -> float:
         """A bonus of ``base`` sent at ``level``, before the companions' shares."""
         held = min(self.level_cap, max(0.0, level))

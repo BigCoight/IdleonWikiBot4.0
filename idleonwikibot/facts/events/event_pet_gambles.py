@@ -19,15 +19,14 @@ from __future__ import annotations
 
 import math
 
-from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
+from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal, Name
 from idleonwikibot.facts.shapes.collect import Collect
 from idleonwikibot.facts.shapes.holes import Int, Number, Text
 from idleonwikibot.facts.shapes.join import Either, Join, Present
-from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
-from idleonwikibot.facts.shapes.scratch import Pushes
-from idleonwikibot.facts.shapes.values import dug, entries, number, table, whole
+from idleonwikibot.facts.shapes.pieces import Pieces, Same
+from idleonwikibot.facts.shapes.values import dug, number, table
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.places import Place
 
@@ -74,30 +73,14 @@ NAMED = Pieces(
     anchor=(Literal("Event_SpectacularPetType"), Literal("Event_SpectacularPetCost")),
 )
 
-#: Before, the screen pushes them: ``push(null), push(0), push(<pet>), push(<cost>)``.
+#: Before, the screen's set-up pushes them after a ``null`` and a ``0``, beside the lists of the
+#: screen's pictures (``_UIinventory15On``).
 PUSHED = Pieces(
-    (Each("this._GenINFO.push(null), this._GenINFO.push($run)"),),
-    holes={"run": Pushes(0)},
-    anchor=SCREENS,
-    record=lambda values: _pushed(values["run"]),
+    (Same("this._GenINFO.push(null), this._GenINFO.push(0), this._GenINFO.push($pet), this._GenINFO.push($cost)"),),
+    holes={"pet": COUNT, "cost": COUNT},
+    anchor=(Name("_UIinventory15On"),),
+    record=lambda values: {"pet": str(values["pet"]), "cost": str(values["cost"])},
 )
-
-
-def _pushed(pushed: Json) -> Record:
-    """The pet and its cost: the two numbers pushed after a ``null`` and a ``0``.
-
-    Raises:
-        FactNotFound: If not one run is of that shape.
-    """
-    runs = [entries(run) for run in entries(pushed)]
-    found = {
-        (whole(run, 1), whole(run, 2)) for run in runs
-        if len(run) >= 3 and all(isinstance(one, int | float) for one in run[1:3])  # noqa: PLR2004 -- 0, pet, cost
-    }
-    if len(found) != 1:
-        raise FactNotFound(f"the event pet and its cost: {found}")
-    pet, cost = found.pop()
-    return {"pet": str(pet), "cost": str(cost)}
 
 
 def _pet(parts: dict[str, Json]) -> Record:

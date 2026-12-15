@@ -17,7 +17,6 @@ from idleonwikibot.models._core.rule_price import RULE_NAMED, RuleFormula
 from idleonwikibot.models.world_4.rift.celestial_skull import (
     CelestialSkull,
     CelestialSkullFormulas,
-    CelestialSkullTasks,
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.bound_rules import ValuedRepo
@@ -71,7 +70,22 @@ class CelestialSkullOddsRepo(ValuedRepo):
     declared = Rule(CELESTIAL_SKULL_RULES, "Celestial_SkullDR", over=CelestialSkullRepo, terms=BY_ROW, mode=Mode.VALUED)
 
 
-class CelestialSkullTaskRepo(Combined[CelestialSkullTasks]):
+class CelestialSkullTaskRepoRow(CelestialSkull):
+    """A skull with its tasks' numbers: the Deathnote kills, the Crystal Skulls to find, and one
+    in how many a Crystal Skull drops at no Drop Rarity bonus."""
+
+    kills: float | None = None
+    crystal_skulls: float | None = None
+    drop_odds: float | None = None
+
+    @property
+    def drop_chance(self) -> float | None:
+        """The chance a kill drops a Crystal Skull at no Drop Rarity bonus: the game draws it as one in
+        ``drop_odds``; None where the rule was refused (the repository records why)."""
+        return 1 / self.drop_odds if self.drop_odds else None
+
+
+class CelestialSkullTaskRepo(Combined[CelestialSkullTaskRepoRow]):
     """Each skull with what its tasks ask."""
 
     primary = CelestialSkullRepo

@@ -175,8 +175,12 @@ def gather() -> list[NamedColumn]:
             for field, column in model.columns.items():
                 add(section, model, field, column)
     for model in PACKED:
+        # Only the fields the model declares: one it inherits (`BonusCurved.bonus_curve`) is built from the
+        # packed values, not packed among them.
+        inherited = {field for base in model.__bases__ if issubclass(base, Model) for field in base.model_fields}
         for field in model.model_fields:
-            add(f"packed into `{model.__name__}`", model, field, None)
+            if field not in inherited:
+                add(f"packed into `{model.__name__}`", model, field, None)
     return sorted(found, key=lambda one: (one.section, one.model, one.column or -1))
 
 

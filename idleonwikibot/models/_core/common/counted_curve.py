@@ -23,6 +23,9 @@ class CountedCurve(Model):
     counter: str = "level"
     offset: int = 0
 
+    class Meta:
+        whole = True
+
     @property
     def growth(self) -> str:
         """How the bonus grows (:data:`GROWTH`); "" for a kind with none."""

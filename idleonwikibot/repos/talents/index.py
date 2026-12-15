@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.rule_price import RuleTest as RuleTest
 from idleonwikibot.models.talents.active_talent import ActiveTalent as ActiveTalent
-from idleonwikibot.models.talents.super_talent import SuperTalentRow as SuperTalentRow
 from idleonwikibot.models.talents.super_talent_unlock import (
     SuperTalentUnlock as SuperTalentUnlock,
 )

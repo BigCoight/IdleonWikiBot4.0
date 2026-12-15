@@ -8,7 +8,6 @@ from idleonwikibot.models.world_7.ore_munch_food import OreMunchFood as OreMunch
 from idleonwikibot.models.world_7.ore_munch_food import (
     OreMunchFoodItem as OreMunchFoodItem,
 )
-from idleonwikibot.models.world_7.ore_munch_food import OreMunchFoodRow as OreMunchFoodRow
 from idleonwikibot.repos.world_7.ore_munch_food_repo import (
     OreMunchFoodRepo as OreMunchFoodRepo,
 )

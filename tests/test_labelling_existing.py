@@ -21,13 +21,14 @@ from idleonwikibot.core.tools.labelling.existing import (
 )
 from idleonwikibot.core.tools.labelling.labels import NeverShownLabel
 from idleonwikibot.repos.world_5.divinity.divinity_style_repo import DivinityStyleRepo
+from idleonwikibot.repos.world_5.gaming.gaming_box_repo import GamingBoxRepo
 from idleonwikibot.repos.world_5.gaming.gaming_fertilizer.gaming_upgrade_repo import (
     GamingUpgradeRepo,
 )
 
 
 def test_a_generated_build_offers_its_key_and_a_hand_written_one_does_not() -> None:
-    generated = open_repository(GamingUpgradeRepo)
+    generated = open_repository(GamingBoxRepo)
     assert (generated.generated_build, generated.labels.key) == (True, "name")
     hand = open_repository(DivinityStyleRepo)
     assert (hand.generated_build, hand.labels.key) == (False, "")

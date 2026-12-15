@@ -13,14 +13,14 @@ from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import DisplayText
-from idleonwikibot.models.talents.super_talent import SuperTalentRow
+from idleonwikibot.models.talents.super_talent import SuperTalentAnswers
 from idleonwikibot.views.picture_index import RowPictures
 
 #: The article holding the special tabs' talents.
 SPECIAL_TALENTS = "Special Talents"
 
 
-class TalentCard(Shown[SuperTalentRow]):
+class TalentCard(Shown[SuperTalentAnswers]):
     """A talent's wiki picture (the picture index's ``TalentRepo`` rule), its card on the page
     explaining it (empty for a talent no tab lays out), and its description: ``{`` is ``curve`` at
     each level, ``}`` is ``second_curve``."""
@@ -32,7 +32,7 @@ class TalentCard(Shown[SuperTalentRow]):
     second_curve: LevelCurve | None = None
 
     @classmethod
-    def of(cls, one: SuperTalentRow, source: Source, **given: object) -> Self:
+    def of(cls, one: SuperTalentAnswers, source: Source, **given: object) -> Self:
         page = SPECIAL_TALENTS if one.special else one.tab
         return super().of(
             one, source,
@@ -44,7 +44,7 @@ class TalentCard(Shown[SuperTalentRow]):
         )
 
 
-def _picture(source: Source, one: SuperTalentRow) -> str:
+def _picture(source: Source, one: SuperTalentAnswers) -> str:
     """The wiki file of a talent's picture (`RowPictures`), or "" where the index has none."""
     found = source.repo(RowPictures).get(f"TalentRepo|{one.id}")
     return found.file if found is not None and found.file else ""

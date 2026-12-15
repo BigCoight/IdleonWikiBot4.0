@@ -5,9 +5,9 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.rule_price import RULE_NAMED
 from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
-    DailyGiftBoxQuantity,
-    DailyGiftPlushieLevelCopies,
-    DailyGiftRewardChance,
+    DailyGiftBox,
+    DailyGiftPlushieLevel,
+    DailyGiftReward,
 )
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
@@ -23,21 +23,39 @@ from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
 )
 
 
-class DailyGiftRewardChances(Combined[DailyGiftRewardChance]):
+class DailyGiftRewardChancesRow(DailyGiftReward):
+    """A set's reward with its chance in a gift box, on a fresh account."""
+
+    chance: float | None = None
+
+
+class DailyGiftRewardChances(Combined[DailyGiftRewardChancesRow]):
     """Each set's rewards with their chances."""
 
     primary = DailyGiftRewardRepo
     joins = (Join(DailyGiftOddsRepo, drop=RULE_NAMED, rename={"value": "chance"}),)
 
 
-class DailyGiftBoxQuantities(Combined[DailyGiftBoxQuantity]):
+class DailyGiftBoxQuantitiesRow(DailyGiftBox):
+    """A box type with how many rewards it gives."""
+
+    quantity: float | None = None
+
+
+class DailyGiftBoxQuantities(Combined[DailyGiftBoxQuantitiesRow]):
     """Each box type with how many rewards it gives."""
 
     primary = DailyGiftBoxRepo
     joins = (Join(DailyGiftQuantityRepo, drop=RULE_NAMED, rename={"value": "quantity"}),)
 
 
-class DailyGiftPlushieLevelsCopies(Combined[DailyGiftPlushieLevelCopies]):
+class DailyGiftPlushieLevelsCopiesRow(DailyGiftPlushieLevel):
+    """A plushie level with the copies it needs."""
+
+    copies: float | None = None
+
+
+class DailyGiftPlushieLevelsCopies(Combined[DailyGiftPlushieLevelsCopiesRow]):
     """Each plushie level with the copies it needs."""
 
     primary = DailyGiftPlushieLevelRepo

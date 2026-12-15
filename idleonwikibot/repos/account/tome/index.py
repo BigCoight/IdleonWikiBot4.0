@@ -12,7 +12,6 @@ from idleonwikibot.models.account.tome.tome_rules import (
 )
 from idleonwikibot.models.account.tome.tome_rules import TomeRules as TomeRules
 from idleonwikibot.models.account.tome.tome_tier import TomeTier as TomeTier
-from idleonwikibot.models.account.tome.tome_tier import TomeTierWish as TomeTierWish
 from idleonwikibot.repos.account.tome.tome_bonus_listing_repo import (
     TomeBonusListingRepo as TomeBonusListingRepo,
 )

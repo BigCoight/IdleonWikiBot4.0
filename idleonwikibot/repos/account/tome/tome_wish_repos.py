@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts.account.tome.tome_wish import TIER, TOME_TIERS, TOME_WISH_RULES
 from idleonwikibot.models._core.rule_price import RULE_NAMED
-from idleonwikibot.models.account.tome.tome_tier import TomeTier, TomeTierWish
+from idleonwikibot.models.account.tome.tome_tier import TomeTier
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.bound_rules import ValuedRepo
@@ -42,7 +42,13 @@ class TomeWishChanceRepo(ValuedRepo):
     declared = Rule(TOME_WISH_RULES, "TomeWish_chance", over=TomeTierRepo, terms=((TIER, "tier"),), mode=Mode.VALUED)
 
 
-class TomeTierWishes(Combined[TomeTierWish]):
+class TomeTierWishesRow(TomeTier):
+    """A tier with the Glimmerwick Candle's chance to come true there."""
+
+    chance: float | None = None
+
+
+class TomeTierWishes(Combined[TomeTierWishesRow]):
     """Each tier with the candle's chance there."""
 
     primary = TomeTierRepo
