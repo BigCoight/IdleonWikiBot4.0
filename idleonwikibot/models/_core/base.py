@@ -47,6 +47,7 @@ from typing import ClassVar, Literal, Self
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.extract.game_values import Json, JsonLike
 from idleonwikibot.models._core.columns import (
     COLUMN_KEY,
@@ -88,7 +89,7 @@ from idleonwikibot.models._core.model_options import Options, options_of
 META_KEYS = OPTION_KEYS
 
 
-class RowWidthError(ValueError):
+class RowWidthError(Carried, ValueError):
     """A game row was not the width its model expects.
 
     Raised in both strict and lenient mode: a changed row width means the game's

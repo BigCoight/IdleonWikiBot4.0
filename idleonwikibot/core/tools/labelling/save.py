@@ -22,6 +22,7 @@ from typing import Any
 
 from pydantic.alias_generators import to_camel
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.tools.labelling import existing, render, side_lists
 from idleonwikibot.core.tools.labelling.evidence import ColumnEvidence
 from idleonwikibot.core.tools.labelling.existing import Opened
@@ -42,7 +43,7 @@ ITEM_ROUTES = NAMES / "item_routes.toml"
 CHANGES = REPO_ROOT / ".claude" / "changes"
 
 
-class Refused(ValueError):
+class Refused(Carried, ValueError):
     """The labels cannot be saved; :attr:`reasons` says every reason."""
 
     def __init__(self, reasons: list[str]) -> None:

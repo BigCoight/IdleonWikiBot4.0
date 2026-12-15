@@ -1,0 +1,90 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "advice": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Advice on Life and Death",
+     "text": "Well uhh dying is bad. @ +{% faster W7 mob respawn rate",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 100
+     }
+    },
+    {
+     "name": "Advice on Being Tired",
+     "text": "It feels better to not be. @ +{% Max Stamina in Spelunking",
+     "curve": {
+      "kind": "decay",
+      "x1": 8,
+      "x2": 100
+     }
+    },
+    {
+     "name": "Advice on Sleeping",
+     "text": "Don't do it while awake. @ +{% Spelunking AFK Gains",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     }
+    },
+    {
+     "name": "Advice on Murder One",
+     "text": "Only do it in video games. @ +{% Kill per Kill in W7",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 100
+     }
+    },
+    {
+     "name": "Advice on Being Smart",
+     "text": "Use 100% of your brain. @ }x Class EXP Gain",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 100
+     }
+    },
+    {
+     "name": "Advice on Materialism",
+     "text": "Two things better than one tbh. @ +{% Double Gold Food drop chance",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 100
+     }
+    },
+    {
+     "name": "Advice on Settlement",
+     "text": "Clear mobs build outpost ez. @ +{% extra mob clear for Royal Guardian",
+     "curve": {
+      "kind": "decay",
+      "x1": 15,
+      "x2": 100
+     }
+    }
+   ],
+   "constant": {
+    "fill": "curve",
+    "bonus_text": null,
+    "multi_text": null
+   },
+   "fields": [
+    "bonus_text",
+    "curve",
+    "fill",
+    "multi_text",
+    "name",
+    "text"
+   ]
+  }
+ }
+}

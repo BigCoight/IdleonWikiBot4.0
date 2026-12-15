@@ -4878,6 +4878,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:DailyGifts/test3",
+  "revid": 108452,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Divinity/doc",
   "revid": 103449,
   "summary": "What this module is, and where its help is",
@@ -6780,6 +6786,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:TheRift/test2",
+  "revid": 108449,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:TheRift/test2/data.json",
+  "revid": 108448,
+  "summary": "Sandbox data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Tome/doc",
   "revid": 103690,
   "summary": "What this module is, and where its help is",
@@ -6789,6 +6807,18 @@
   "title": "Module:Tome/sandbox",
   "revid": 103925,
   "summary": "Draft of the next change: the game's own explanations and hints drawn from the data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tome/test2",
+  "revid": 108451,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Tome/test2/data.json",
+  "revid": 108450,
+  "summary": "Sandbox data",
   "how": "created by the bot"
  },
  {
@@ -7848,6 +7878,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Changes/The Rift, Daily Gifts, Glimmerwick Candle",
+  "revid": 108456,
+  "summary": "Change list",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Cooking",
   "revid": 99225,
   "summary": "W13 sandbox: Cooking's recipes and ribbons beside their drafts",
@@ -7868,6 +7904,12 @@
  {
   "title": "User:BigCoight/sandbox/Daily Gifts",
   "revid": 108211,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Daily Gifts Rewards",
+  "revid": 108454,
   "summary": "Sandbox draft",
   "how": "created by the bot"
  },
@@ -8175,6 +8217,12 @@
   "title": "User:BigCoight/sandbox/Gaming Bonuses",
   "revid": 108169,
   "summary": "Sandbox",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Glimmerwick Candle",
+  "revid": 108455,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -9045,6 +9093,12 @@
   "title": "User:BigCoight/sandbox/Talent Book Library",
   "revid": 107827,
   "summary": "Sandbox draft: Talent Book Library",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/The Rift",
+  "revid": 108453,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {

@@ -1,0 +1,12 @@
+{
+  "daily_gift_calendar": {
+    "scale": 43758.5453,
+    "frequency": 12.9898,
+    "dayStart": 28800,
+    "dayLength": 86400,
+    "weekLength": 7,
+    "weekShift": 4,
+    "mostType": 1,
+    "skillShift": 1723
+  }
+}

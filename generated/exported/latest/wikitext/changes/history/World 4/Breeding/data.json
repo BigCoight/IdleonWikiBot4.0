@@ -1,0 +1,3104 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 4",
+ "system": "Breeding",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Infinite Territory",
+     "changed": [
+      {
+       "name": "Territory 0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|27300000}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1773050385009.6162}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|12757213730355564}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|55066082361641070000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|27933599.999999993}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1711086690377.625}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|12106447068180722}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|51939071399544630000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|54132341.87159999}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|3094265336306.076}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|21537815800429304}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|91847985663753910000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|27371381.97566583}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1449837954724.958}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|9932192054120046}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|42106001679853860000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|66320962.58874397}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|3242288127205.3564}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|21869252664991384}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|92172895210779540000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|79967621.89506209}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|3601925653305.3916}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|23929978470315770}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|100281438250468770000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|174017149.00257462}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|7220956908261.568}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|47270455718047620}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|196976620032689640000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|328922620.99193287}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|12587726090264.55}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|81224314975955400}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|336584744124723000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|339255808.4605447}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|11996148965640.934}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|76326427664254110}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|314559488213034500000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|554700852.842189}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|18166177930232.824}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|114008208945150500}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|467324618955326160000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|123630598.8064156}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|3759934515599.72}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|23282644949582896}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|94930104555213010000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|669025844.937239}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|18948441945739.543}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|115808410352531490}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|469715093582114460000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|368204012.693331}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|9739702305034.242}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|58770209149262904}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|237141386375481660000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|523642714.7903711}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|12973666425074.14}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|77311689654733280}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|310372478171544800000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|1870597188.7850819}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|43530758653204.72}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|256254330898197920}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|1023596280491023400000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|1529410307.7224805}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|33520248162924.34}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|194981012732029980}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|774997150375291400000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|1292872036.926824}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|26757062139952.785}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|153832225831449380}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|608465005278884500000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|817329749.5895065}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|16012588773861.246}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|91013162059658580}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|358263485319866160000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|3435214233.9205403}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|63859953646484.8}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|358931356080995260}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|1406205366586109600000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|7344183963.427491}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|129839058629297}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|721823950494748000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|2814725148357873400000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|8286128681.566819}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|159403789149934.94}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|1001015343382262400}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|4436228166620672000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|2868321634.4387574}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|52694027371543.89}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|327448434057504260}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|1444569261303939500000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|5835663555.415659}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|102573962994853.38}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|630887148033636900}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|2770741981035472400000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|17946514650.25997}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|302358011904230.94}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|1841025315519342600}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|8049691248743502000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|5594024654.893101}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|90489490893834.83}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|545567026819834100}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|2375025171769505300000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|13052541797.4197}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|203047884333380.3}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|1212398633672645600}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|5255224256846229000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|5404432717.746197}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|80973330020842.27}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|478926357155343100}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|2067115977495790500000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|16083613585.291832}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|232427216297953.34}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|1361989681447040500}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|5853886629722829000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|19910799636.55578}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|277902708313167.94}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|1613681045069597000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|6906948173319347000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|41016620465.5656}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|553633530049519.2}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|3186112563998552600}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|13581595492781770000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|78462795901.32515}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1025446226857891.2}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|5849772773008255000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|24835480738446623000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|37431373699.500626}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|474211412794685.6}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|2681988800132190000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|11341140184606773000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 32",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|46067750143.075775}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|566363181548989.8}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|3176203315536962000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|13378151235208505000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 33",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|61341724616.9033}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|732598787503964.5}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|4074509560306508000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|17095139366091675000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 34",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|173776721533.7037}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|2018095747539462.8}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|11133006324154814000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|46530777180897300000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 35",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|142050441621.74084}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1605606860309752.8}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|8786892910932314000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|36585954162172005000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 36",
+       "key": "36",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|113085000376.06775}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1245187299005697.2}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|6761116049302483000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|28045870056924350000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 37",
+       "key": "37",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|159635598680.63208}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1713801006268595.5}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|9234049235978977000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|38162260143365780000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 38",
+       "key": "38",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|117059145065.8181}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1226273549455125}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|6557316195522521000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|27000943382650580000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 39",
+       "key": "39",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|492283189101.3361}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|5035960592597106}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|26729165528887280000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|109665065843762020000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 40",
+       "key": "40",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|107655026899.37952}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1228362333820412.2}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|7387045949164887000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|34468604762883990000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 41",
+       "key": "41",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|157847729768.05243}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|1761319898906737.8}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|10516158147936901000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|48896461663357540000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 42",
+       "key": "42",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|385395797503.4125}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|4208282258312787.5}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|24948893711266513000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|115599832114493230000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 43",
+       "key": "43",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|1410254543047.748}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|15078938057857940}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|88776172010186920000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|409926273327232500000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 44",
+       "key": "44",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|954858241486.677}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|10003517880047398}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|58493552181708210000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|269177213776175100000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 45",
+       "key": "45",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|1162815079969.7593}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|11943150366972202}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|69366987179451210000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|318142220945987000000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 46",
+       "key": "46",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|1556486970635.6636}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|15681626833659332}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|90479798174860210000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|413594923191163800000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 47",
+       "key": "47",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|2580884059399.798}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|25520212466870316}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|146291159470572200000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|666520306587159400000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 48",
+       "key": "48",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|3031539506010.871}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|29435561848162310}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|167658273234848250000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|761392090205120900000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Territory 49",
+       "key": "49",
+       "fields": [
+        {
+         "label": "Hp hard by cycle",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|4061977168125.3486}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|38748411684217736}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|219315790549687800000}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|992790021235276700000000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Infinite Territory",
+     "place": [
+      "World 4",
+      "Breeding"
+     ],
+     "repository": "BreedingInfiniteTerritoryRepo"
+    },
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Rank 16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "1.25X GREY DNA FROM TRASHING"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "5X ORION FEATHER GAINS"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+25% RESEARCH EXP GAINS"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "1.30X TOTAL SPELUNKING POW"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+10% HOURLY LUMI GAINS"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "10X COOKING SPEED"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "1.25X GREY DNA FROM TRASHING"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "4X POPPY FISH GAINS"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "1.50X TOTAL SPELUNKING POW"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "35% RESEARCH EXP GAINS"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "3X BUBBA MEAT GAINS"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "1.25X GREY DNA FROM TRASHING"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|125}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "20X COOKING SPEED"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "1.25X GREY DNA FROM TRASHING"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|175}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+25% HOURLY LUMI GAINS"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Rank 31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "1.20X CLASS EXP"
+        },
+        {
+         "label": "Round",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Crucible",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Arena Bonus",
+     "place": [
+      "World 4",
+      "Breeding",
+      "Pet Arena"
+     ],
+     "repository": "BreedingArenaBonusRepo"
+    }
+   ],
+   "size": 103555
+  },
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Pet Stat",
+     "changed": [
+      {
+       "name": "{{MonsterDisplay|Mechanical Mouse}}",
+       "key": "Pet7",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Mecho Mouse",
+         "after": "Mechanical Mouse"
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Pet Stat",
+     "place": [
+      "World 4",
+      "Breeding"
+     ],
+     "repository": "BreedingPetStatRepo"
+    },
+    {
+     "name": "Pet",
+     "changed": [
+      {
+       "name": "Mechanical Mouse",
+       "key": "Pet7",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Mecho Mouse",
+         "after": "Mechanical Mouse"
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Pet",
+     "place": [
+      "World 4",
+      "Breeding",
+      "Shiny Pets"
+     ],
+     "repository": "BreedingPetRepo"
+    }
+   ],
+   "size": 2835
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Gene",
+     "changed": [
+      {
+       "name": "Fighter",
+       "key": "Fighter",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets on team deal 1.20x Damage",
+         "after": "When in combat, all Mobs on team deal 1.20x Damage"
+        }
+       ]
+      },
+      {
+       "name": "Defender",
+       "key": "Defender",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Throws an Armored Shield, which gives 85% block chance to pets it passes over, and deals 50% Damage",
+         "after": "Throws an Armored Shield, which gives 85% block chance to Mobs it passes over, and deals 50% Damage"
+        },
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets have +12% Block Chance",
+         "after": "When in combat, all Mobs have +12% Block Chance"
+        }
+       ]
+      },
+      {
+       "name": "Forager",
+       "key": "Forager",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Heals all pets by 25% HP",
+         "after": "Heals all Mobs by 25% HP"
+        },
+        {
+         "label": "Combat description",
+         "before": "When foraging, this pet contributes 2x Foraging Speed",
+         "after": "When foraging, this Mob contributes 2x Foraging Speed"
+        }
+       ]
+      },
+      {
+       "name": "Fleeter",
+       "key": "Fleeter",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Boosts ability recharge rate for all pets by +30% for 8 sec. Doesn't boost other Fleeter pets though.",
+         "after": "Boosts ability recharge rate for all Mobs by +30% for 8 sec. Doesn't boost other Fleeter Mobs though."
+        },
+        {
+         "label": "Combat description",
+         "before": "When foraging, all pets contribute 1.30x more Foraging Speed",
+         "after": "When foraging, all Mobs contribute 1.30x more Foraging Speed"
+        }
+       ]
+      },
+      {
+       "name": "Breeder",
+       "key": "Breeder",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Every 1 sec, heal whatever pet you are holding down on for 10% HP. On PC, you just need you mouse over the pet. On Phones, your finger must be on the pet. This lasts 15 seconds.",
+         "after": "Every 1 sec, heal whatever Mob you are holding down on for 10% HP. On PC, you just need you mouse over the Mob. On Phones, your finger must be on the Mob. This lasts 15 seconds."
+        },
+        {
+         "label": "Combat description",
+         "before": "When in Fence Yard, increases Breedability Multiplier of this pet species",
+         "after": "When in Fence Yard, increases Breedability Multiplier of this Mob species"
+        }
+       ]
+      },
+      {
+       "name": "Shiny",
+       "key": "Shiny",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in Fence Yard, levels up the Shiny Passive Bonus of this pet species over time",
+         "after": "When in Fence Yard, levels up the Shiny Passive Bonus of this Mob species over time"
+        }
+       ]
+      },
+      {
+       "name": "Boomer",
+       "key": "Boomer",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, the pet in front of this one has ability reset to 30%",
+         "after": "When in combat, the Mob in front of this one has ability reset to 30%"
+        }
+       ]
+      },
+      {
+       "name": "Sniper",
+       "key": "Sniper",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets have +25% Crit DMG",
+         "after": "When in combat, all Mobs have +25% Crit DMG"
+        }
+       ]
+      },
+      {
+       "name": "Amplifier",
+       "key": "Amplifier",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets have +10% Crit Chance",
+         "after": "When in combat, all Mobs have +10% Crit Chance"
+        }
+       ]
+      },
+      {
+       "name": "Rattler",
+       "key": "Rattler",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, this pet's Basic Attack is now a Bone instead of a Fist",
+         "after": "When in combat, this Mob's Basic Attack is now a Bone instead of a Fist"
+        }
+       ]
+      },
+      {
+       "name": "Cursory",
+       "key": "Cursory",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, pets in front and behind this one deal 1.50x Damage",
+         "after": "When in combat, Mobs in front and behind this one deal 1.50x Damage"
+        }
+       ]
+      },
+      {
+       "name": "Fastidious",
+       "key": "Fastidious",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Permanently gives all pets +1% Crit Chance, +5% Crit DMG, and +2% ability regen speed. After 20 stacks, additional stacks give less bonus.",
+         "after": "Permanently gives all Mobs +1% Crit Chance, +5% Crit DMG, and +2% ability regen speed. After 20 stacks, additional stacks give less bonus."
+        },
+        {
+         "label": "Combat description",
+         "before": "When foraging, all pets contribute 1.50x more Foraging Speed if there is at least 1 Combat Pet in team",
+         "after": "When foraging, all Mobs contribute 1.50x more Foraging Speed if there is at least 1 Combat Pet in team"
+        }
+       ]
+      },
+      {
+       "name": "Flashy",
+       "key": "Flashy",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When foraging, all pets contribute 1.50x more Foraging Speed if there are no Combat Pets in team",
+         "after": "When foraging, all Mobs contribute 1.50x more Foraging Speed if there are no Combat Pets in team"
+        }
+       ]
+      },
+      {
+       "name": "Opticular",
+       "key": "Opticular",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Permanently boosts the Crit Chance of all pets. Only recharges when an attack Critical Hits",
+         "after": "Permanently boosts the Crit Chance of all Mobs. Only recharges when an attack Critical Hits"
+        },
+        {
+         "label": "Combat description",
+         "before": "When foraging, this pet contributes 3x Foraging Speed if it has the largest Number on the team",
+         "after": "When foraging, this Mob contributes 3x Foraging Speed if it has the largest Number on the team"
+        }
+       ]
+      },
+      {
+       "name": "Monolithic",
+       "key": "Monolithic",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Freezes time for 6 seconds. During this, pet continue to shoot Basic Attacks and regenerate abilities",
+         "after": "Freezes time for 6 seconds. During this, Mob continue to shoot Basic Attacks and regenerate abilities"
+        }
+       ]
+      },
+      {
+       "name": "Badumdum",
+       "key": "Badumdum",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Permanently boost the Basic Attack speed of all pets. Only recharges when a Basic Attack hits",
+         "after": "Permanently boost the Basic Attack speed of all Mobs. Only recharges when a Basic Attack hits"
+        },
+        {
+         "label": "Combat description",
+         "before": "When foraging, the pets in the territory above and below contribute 1.20x Foraging Speed",
+         "after": "When foraging, the Mobs in the territory above and below contribute 1.20x Foraging Speed"
+        }
+       ]
+      },
+      {
+       "name": "Defstone",
+       "key": "Defstone",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets start 2x max HP. Multiplies with other defstone pets.",
+         "after": "When in combat, all Mobs start 2x max HP. Multiplies with other defstone Mobs."
+        }
+       ]
+      },
+      {
+       "name": "Targeter",
+       "key": "Targeter",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When foraging, this pet contributes 5x Foraging Speed if the pet above this one is also a Targeter",
+         "after": "When foraging, this Mob contributes 5x Foraging Speed if the Mob above this one is also a Targeter"
+        }
+       ]
+      },
+      {
+       "name": "Looter",
+       "key": "Looter",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Activates a random ability, selected from all the abilites across all pets you've ever unlocked",
+         "after": "Activates a random ability, selected from all the abilites across all Mobs you've ever unlocked"
+        }
+       ]
+      },
+      {
+       "name": "Eggshell",
+       "key": "Eggshell",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "For 10 seconds, every critical hit boosts the block chance of all pets by 1%",
+         "after": "For 10 seconds, every critical hit boosts the block chance of all Mobs by 1%"
+        },
+        {
+         "label": "Combat description",
+         "before": "When in Fence Yard, randomly lays eggs which can be picked up and will appear in your incubator. Egg laying time takes MANY hours, but will stay until you revisit the pet yard personally, you don't need to stand around personally and wait.",
+         "after": "When in Fence Yard, randomly lays eggs which can be picked up and will appear in your incubator. Egg laying time takes MANY hours, but will stay until you revisit the Mob yard personally, you don't need to stand around personally and wait."
+        }
+       ]
+      },
+      {
+       "name": "Lazarus",
+       "key": "Lazarus",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets have their abilities fill up +10% faster",
+         "after": "When in combat, all Mobs have their abilities fill up +10% faster"
+        }
+       ]
+      },
+      {
+       "name": "Trasher",
+       "key": "Trasher",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in Fence Yard, +25 daily spice claims. Only works if pet is in Fence Yard before the start of the day.",
+         "after": "When in Fence Yard, +25 daily spice claims. Only works if Mob is in Fence Yard before the start of the day."
+        }
+       ]
+      },
+      {
+       "name": "Miasma",
+       "key": "Miasma",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Fully heal all pets. Also, for 60 sec all enemies have -100% crit chance and all pets have +20% block chance. Always starts 100% filled",
+         "after": "Fully heal all Mobs. Also, for 60 sec all enemies have -100% crit chance and all Mobs have +20% block chance. Always starts 100% filled"
+        },
+        {
+         "label": "Combat description",
+         "before": "When foraging, all pets on the team contribute 4.00x more Foraging Speed if there aren't two pets of the same type.",
+         "after": "When foraging, all Mobs on the team contribute 4.00x more Foraging Speed if there aren't two Mobs of the same type."
+        }
+       ]
+      },
+      {
+       "name": "Converter",
+       "key": "Converter",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "For 15 seconds, all basic fist attacks have a 30% chance to turn into the weapon of that pet's ability, but only if their ability is a weapon.",
+         "after": "For 15 seconds, all basic fist attacks have a 30% chance to turn into the weapon of that Mob's ability, but only if their ability is a weapon."
+        },
+        {
+         "label": "Combat description",
+         "before": "When foraging, there is a 50% chance to not reset trekking progress when claiming, essentially giving you FREE SPICE! Multiple converter pets won't stack.<br>WARNING: Placing this pet in a territory will reset that territory's trekking progress.",
+         "after": "When foraging, there is a 50% chance to not reset trekking progress when claiming, essentially giving you FREE SPICE! Multiple converter Mobs won't stack.<br>WARNING: Placing this Mob in a territory will reset that territory's trekking progress."
+        }
+       ]
+      },
+      {
+       "name": "Heavyweight",
+       "key": "Heavyweight",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets shoot their basic fist attacks +10% faster",
+         "after": "When in combat, all Mobs shoot their basic fist attacks +10% faster"
+        }
+       ]
+      },
+      {
+       "name": "Fastihoop",
+       "key": "Fastihoop",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets have a +20% crit chance",
+         "after": "When in combat, all Mobs have a +20% crit chance"
+        }
+       ]
+      },
+      {
+       "name": "Ninja",
+       "key": "Ninja",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, adjacent pets and this one throw ninja stars instead of basic attacks",
+         "after": "When in combat, adjacent Mobs and this one throw ninja stars instead of basic attacks"
+        }
+       ]
+      },
+      {
+       "name": "Superboomer",
+       "key": "Superboomer",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets deal 1.40x Damage",
+         "after": "When in combat, all Mobs deal 1.40x Damage"
+        }
+       ]
+      },
+      {
+       "name": "Peapeapod",
+       "key": "Peapeapod",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, all pets have a 25% chance to shoot another basic attack. This can happen multiple times in a row.",
+         "after": "When in combat, all Mobs have a 25% chance to shoot another basic attack. This can happen multiple times in a row."
+        }
+       ]
+      },
+      {
+       "name": "Borger",
+       "key": "Borger",
+       "fields": [
+        {
+         "label": "Combat description",
+         "before": "When in combat, this pet has +2000% hp. Big borger, big health.<br>When foraging, this pet contributes 10x more foraging speed if the territory above has at least one Forager type (the Green Leaf type) pet.",
+         "after": "When in combat, this Mob has +2000% hp. Big borger, big health.<br>When foraging, this Mob contributes 10x more foraging speed if the territory above has at least one Forager type (the Green Leaf type) Mob."
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Gene",
+     "place": [
+      "World 4",
+      "Breeding"
+     ],
+     "repository": "BreedingGeneRepo"
+    },
+    {
+     "name": "Territory Fight",
+     "new": [
+      {
+       "name": "The Koi Gee Biv Crew",
+       "key": "The Koi Gee Biv Crew",
+       "fields": [
+        {
+         "label": "Image",
+         "after": "33bg.png"
+        },
+        {
+         "label": "Trek req",
+         "after": "{{Numdisplay|1500000000}}"
+        },
+        {
+         "label": "Enemy attack",
+         "after": "{{Numdisplay|3000000}}"
+        },
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|50000000000}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|60000000000}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|90}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|120000000000}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|150}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|170000000000}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|210}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Territory Fight",
+     "place": [
+      "World 4",
+      "Breeding"
+     ],
+     "repository": "BreedingTerritoryFightRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Fence Extension",
+       "key": "Fence Extension",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Increases the number of slots in your Fence Yard, allowing for more pets to roam around, free range style!",
+         "after": "Increases the number of slots in your Fence Yard, allowing for more Mobs to roam around, free range style!"
+        }
+       ]
+      },
+      {
+       "name": "Blooming Axe",
+       "key": "Blooming Axe",
+       "fields": [
+        {
+         "label": "Cost mat scale",
+         "before": "{{Numdisplay|1.25}}",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Description",
+         "before": "All pets do more damage in battle!",
+         "after": "All Mobs do more damage in battle!"
+        },
+        {
+         "label": "Boost effect",
+         "before": "+x% Pet Damage",
+         "after": "+x% Mob Damage"
+        }
+       ]
+      },
+      {
+       "name": "Pastpresent Brood",
+       "key": "Pastpresent Brood",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Unlocks the 4th Breeding Multi, Pastpres. This increases based on the number of different pets discovered from the previous world.",
+         "after": "Unlocks the 4th Breeding Multi, Pastpres. This increases based on the number of different Mobs discovered from the previous world."
+        }
+       ]
+      },
+      {
+       "name": "Paint Bucket",
+       "key": "Paint Bucket",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Unlocks Shiny Pet Breeding. Shiny Pets come in 1 of 5 colours, and boost their Special Passive bonus when in the Fenceyard.",
+         "after": "Unlocks Shiny Mob Breeding. Shiny Mobs come in 1 of 5 colours, and boost their Special Passive bonus when in the Fenceyard."
+        }
+       ]
+      },
+      {
+       "name": "Overwhelmed Golden Egg",
+       "key": "Overwhelmed Golden Egg",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Your New Pet Chance is multiplied for every 100 kitchen upgrade levels across all kitchens! So 200 Lvs would apply it twice!!",
+         "after": "Your New Mob Chance is multiplied for every 100 kitchen upgrade levels across all kitchens! So 200 Lvs would apply it twice!!"
+        }
+       ]
+      },
+      {
+       "name": "Failsafe Restitution Cloud",
+       "key": "Failsafe Restitution Cloud",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Unlocks the 5th Breeding Multiplier, Failure. This increases every time you fail to get a new/shiny pet, up to a max, and depletes when you succeed.",
+         "after": "Unlocks the 5th Breeding Multiplier, Failure. This increases every time you fail to get a new/shiny Mob, up to a max, and depletes when you succeed."
+        }
+       ]
+      },
+      {
+       "name": "Grand Martial of Shinytown",
+       "key": "Grand Martial of Shinytown",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Boosts the rate at which shiny pets level up from being in the fenceyard. This will help you rack up those 100+ Day requirements!",
+         "after": "Boosts the rate at which Shiny Mobs level up from being in the fenceyard. This will help you rack up those 100+ Day requirements!"
+        },
+        {
+         "label": "Boost effect",
+         "before": "+x% Shiny Pet LV Up Rate",
+         "after": "+x% Shiny Mob LV Up Rate"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Gene Splicing x Helps unlock next Mob type",
+       "key": "Gene Splicing } Helps unlock next Mob type",
+       "fields": [
+        {
+         "label": "Material",
+         "after": "PetDeadCell"
+        },
+        {
+         "label": "Base mat cost",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Cost mat scale",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Cost scale",
+         "after": "{{Numdisplay|2.5}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlocks Gene Boosting, which increases chance to breed new Mobs. Use the DNA Splicer tool from the Town Shop to get Genes."
+        },
+        {
+         "label": "Boost effect",
+         "after": "-x% Gene Boost Cost"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Breedability Mobs",
+       "key": "Breedability Mobs",
+       "fields": [
+        {
+         "label": "Material",
+         "after": "PetDeadCell"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Base mat cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost mat scale",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost scale",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlocks Breedability, which increases chance to breed new Mobs. Put a 'pink' Mobs in the Fenceyard to increase their multiplier."
+        },
+        {
+         "label": "Boost effect",
+         "after": "+x% Breedability Spd"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Gene Splicing x Helps unlock next pet type",
+       "key": "Gene Splicing } Helps unlock next pet type",
+       "fields": [
+        {
+         "label": "Material",
+         "before": "PetDeadCell"
+        },
+        {
+         "label": "Base mat cost",
+         "before": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Cost mat scale",
+         "before": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Base cost",
+         "before": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Cost scale",
+         "before": "{{Numdisplay|2.5}}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "before": "Unlocks Gene Boosting, which increases chance to breed new pets. Use the DNA Splicer tool from the Town Shop to get Genes."
+        },
+        {
+         "label": "Boost effect",
+         "before": "-x% Gene Boost Cost"
+        },
+        {
+         "label": "Bonus qty",
+         "before": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Breedability Pets",
+       "key": "Breedability Pets",
+       "fields": [
+        {
+         "label": "Material",
+         "before": "PetDeadCell"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Base mat cost",
+         "before": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost mat scale",
+         "before": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Base cost",
+         "before": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost scale",
+         "before": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "before": "Unlocks Breedability, which increases chance to breed new pets. Put a 'pink' pets in the Fenceyard to increase their multiplier."
+        },
+        {
+         "label": "Boost effect",
+         "before": "+x% Breedability Spd"
+        },
+        {
+         "label": "Bonus qty",
+         "before": "{{Numdisplay|25}}"
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Upgrade",
+     "place": [
+      "World 4",
+      "Breeding",
+      "Breeding Upgrades"
+     ],
+     "repository": "BreedingUpgradeRepo"
+    },
+    {
+     "name": "Pet",
+     "changed": [
+      {
+       "name": "Green Mushroom",
+       "key": "mushG",
+       "fields": [
+        {
+         "label": "Shiny bonus",
+         "inside": [
+          {
+           "label": "Description",
+           "before": "+{3 per level}% Faster Shiny Pet Lv Up Rate",
+           "after": "+{3 per level}% Faster Shiny Mob Lv Up Rate"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Wode Board",
+       "key": "plank",
+       "picture": "Wode Board.png",
+       "fields": [
+        {
+         "label": "Shiny bonus",
+         "inside": [
+          {
+           "label": "Description",
+           "before": "+{3 per level}% Faster Shiny Pet Lv Up Rate",
+           "after": "+{3 per level}% Faster Shiny Mob Lv Up Rate"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Crescent Spud",
+       "key": "potatoB",
+       "fields": [
+        {
+         "label": "Shiny bonus",
+         "inside": [
+          {
+           "label": "Description",
+           "before": "+{3 per level}% Faster Shiny Pet Lv Up Rate",
+           "after": "+{3 per level}% Faster Shiny Mob Lv Up Rate"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Quenchie",
+       "key": "glass",
+       "fields": [
+        {
+         "label": "Shiny bonus",
+         "inside": [
+          {
+           "label": "Description",
+           "before": "+{3 per level}% Faster Shiny Pet Lv Up Rate",
+           "after": "+{3 per level}% Faster Shiny Mob Lv Up Rate"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Pet",
+     "place": [
+      "World 4",
+      "Breeding",
+      "Shiny Pets"
+     ],
+     "repository": "BreedingPetRepo"
+    }
+   ],
+   "size": 98645
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Pet Stat",
+     "changed": [
+      {
+       "name": "{{MonsterDisplay|Mr Pig}}",
+       "key": "Pet1",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Piggo",
+         "after": "Mr Pig"
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Pet Stat",
+     "place": [
+      "World 4",
+      "Breeding"
+     ],
+     "repository": "BreedingPetStatRepo"
+    },
+    {
+     "name": "Territory Fight",
+     "changed": [
+      {
+       "name": "The Big Fissure Wurm",
+       "key": "The Big Fissure Wurm",
+       "fields": [
+        {
+         "label": "Enemies 1",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|100000000}}",
+           "after": "{{Numdisplay|10000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Calamity Clammies",
+       "key": "Calamity Clammies",
+       "fields": [
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|250000000}}",
+           "after": "{{Numdisplay|25000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|250000000}}",
+           "after": "{{Numdisplay|25000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "The Suggma Ballers",
+       "key": "The Suggma Ballers",
+       "fields": [
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|400000000}}",
+           "after": "{{Numdisplay|40000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|400000000}}",
+           "after": "{{Numdisplay|40000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|400000000}}",
+           "after": "{{Numdisplay|40000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|400000000}}",
+           "after": "{{Numdisplay|40000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "The Juicer Gang",
+       "key": "The Juicer Gang",
+       "fields": [
+        {
+         "label": "Enemy attack",
+         "before": "{{Numdisplay|300000}}",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|5000000000}}",
+           "after": "{{Numdisplay|60000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|4800000000}}",
+           "after": "{{Numdisplay|60000000}}"
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Health",
+             "before": "{{Numdisplay|100000000}}",
+             "after": "{{Numdisplay|60000000}}"
+            },
+            {
+             "label": "Size",
+             "before": "{{Numdisplay|100}}",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Health",
+             "before": "{{Numdisplay|50000000}}",
+             "after": "{{Numdisplay|60000000}}"
+            },
+            {
+             "label": "Size",
+             "before": "{{Numdisplay|100}}",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "The Ultrawurm et All",
+       "key": "The Ultrawurm et All",
+       "fields": [
+        {
+         "label": "Enemy attack",
+         "before": "{{Numdisplay|450000}}",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|50000000000}}",
+           "after": "{{Numdisplay|90000000}}"
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Health",
+             "before": "{{Numdisplay|1000000000}}",
+             "after": "{{Numdisplay|90000000}}"
+            },
+            {
+             "label": "Size",
+             "before": "{{Numdisplay|100}}",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|2500000000}}",
+           "after": "{{Numdisplay|90000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|4000000000}}",
+           "after": "{{Numdisplay|90000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|6000000000}}",
+           "after": "{{Numdisplay|90000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "The Dihydrogen Monoxiders",
+       "key": "The Dihydrogen Monoxiders",
+       "fields": [
+        {
+         "label": "Enemy attack",
+         "before": "{{Numdisplay|900000}}",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|100000000000}}",
+           "after": "{{Numdisplay|200000000}}"
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Health",
+             "before": "{{Numdisplay|50000000000}}",
+             "after": "{{Numdisplay|200000000}}"
+            },
+            {
+             "label": "Size",
+             "before": "{{Numdisplay|100}}",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|400000000000}}",
+           "after": "{{Numdisplay|200000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Mama Mia and the Babbies",
+       "key": "Mama Mia and the Babbies",
+       "fields": [
+        {
+         "label": "Enemy attack",
+         "before": "{{Numdisplay|1500000}}",
+         "after": "{{Numdisplay|700000}}"
+        },
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|500000000000}}",
+           "after": "{{Numdisplay|700000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|200000000000}}",
+           "after": "{{Numdisplay|700000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|100000000000}}",
+           "after": "{{Numdisplay|200000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|100000000000}}",
+           "after": "{{Numdisplay|100000000}}"
+          },
+          {
+           "label": "Size",
+           "before": "{{Numdisplay|100}}",
+           "after": "{{Numdisplay|200}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Mr Johnson's Pottery Class",
+       "key": "Mr Johnson's Pottery Class",
+       "fields": [
+        {
+         "label": "Enemy attack",
+         "before": "{{Numdisplay|4000000}}",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|7500000000000}}",
+           "after": "{{Numdisplay|1500000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|1500000000000}}",
+           "after": "{{Numdisplay|700000000}}"
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Health",
+             "before": "{{Numdisplay|500000000000}}",
+             "after": "{{Numdisplay|500000000}}"
+            },
+            {
+             "label": "Size",
+             "before": "{{Numdisplay|100}}",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|3000000000000}}",
+           "after": "{{Numdisplay|300000000}}"
+          },
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|1500000000000}}",
+           "after": "{{Numdisplay|200000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Green Eggs and BLAM",
+       "key": "Green Eggs and BLAM",
+       "fields": [
+        {
+         "label": "Trek req",
+         "before": "{{Numdisplay|1000000000}}",
+         "after": "{{Numdisplay|500000000}}"
+        },
+        {
+         "label": "Enemy attack",
+         "before": "{{Numdisplay|10000000}}",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "Health",
+           "before": "{{Numdisplay|500000000000000}}",
+           "after": "{{Numdisplay|4000000000}}"
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Health",
+             "before": "{{Numdisplay|5000000000000}}",
+             "after": "{{Numdisplay|1000000000}}"
+            },
+            {
+             "label": "Size",
+             "before": "{{Numdisplay|100}}",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "The Doodling School",
+       "key": "The Doodling School",
+       "fields": [
+        {
+         "label": "Image",
+         "after": "32bg.png"
+        },
+        {
+         "label": "Trek req",
+         "after": "{{Numdisplay|1000000000}}"
+        },
+        {
+         "label": "Enemy attack",
+         "after": "{{Numdisplay|2100000}}"
+        },
+        {
+         "label": "Enemies",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|25000000000}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|25000000000}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|340}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|25000000000}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|330}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|25000000000}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|320}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Health",
+             "after": "{{Numdisplay|25000000000}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|310}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|200}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Territory Fight",
+     "place": [
+      "World 4",
+      "Breeding"
+     ],
+     "repository": "BreedingTerritoryFightRepo"
+    },
+    {
+     "name": "Pet",
+     "changed": [
+      {
+       "name": "Mr Pig",
+       "key": "Pet1",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Piggo",
+         "after": "Mr Pig"
+        }
+       ]
+      }
+     ],
+     "table": "Breeding Pet",
+     "place": [
+      "World 4",
+      "Breeding",
+      "Shiny Pets"
+     ],
+     "repository": "BreedingPetRepo"
+    }
+   ],
+   "size": 36035
+  }
+ ]
+}

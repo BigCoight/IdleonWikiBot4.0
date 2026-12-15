@@ -1,0 +1,338 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "upgrades": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Poppy Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "tasty Fishbait",
+     "text": "Catch { Fish every 30 seconds",
+     "per_level": 10,
+     "cost_formula": "(1 + L) * 4 * pow(1.06, L)",
+     "image_file": "Poppy_Upgrade_1.png"
+    },
+    {
+     "name": "Quick Reeling",
+     "text": "Bluefin fishing speed is ]x Faster",
+     "per_level": 5,
+     "cost_formula": "150 * pow(1.2, L)",
+     "image_file": "Poppy_Upgrade_2.png"
+    },
+    {
+     "name": "Shiny Lure",
+     "text": "Catch Shiny Fish at a rate of {%/hr",
+     "per_level": 50,
+     "cost_formula": "500 * pow(3.5, L)",
+     "image_file": "Poppy_Upgrade_3.png"
+    },
+    {
+     "name": "Bonuses from Poppy",
+     "text": "Gain a permanent bonus in the real game!",
+     "per_level": 10,
+     "cost_formula": "10000 * pow(3, L)",
+     "image_file": "Poppy_Upgrade_4.png"
+    },
+    {
+     "name": "fishy discount",
+     "text": "All fish upgrades are ~% cheaper",
+     "per_level": 10,
+     "cost_formula": "1 / (1 + 10 * L / 100) * 30000 * pow(1.13, L)",
+     "image_file": "Poppy_Upgrade_5.png"
+    },
+    {
+     "name": "Juicy Worm",
+     "text": "Catch +{ more Bluefin Fish each time",
+     "per_level": 50,
+     "cost_formula": "150000 * pow(1.07, L)",
+     "image_file": "Poppy_Upgrade_6.png"
+    },
+    {
+     "name": "Fisheroo Reset",
+     "text": "Reset all upgrades and fish for bonuses!",
+     "per_level": 1,
+     "cost_formula": "40000000 * pow(20, L)",
+     "image_file": "Poppy_Upgrade_7.png"
+    },
+    {
+     "name": "Fishing Buddy",
+     "text": "Recruit a new Bluefin fisherman!",
+     "per_level": 1,
+     "cost_formula": "1200000000 * pow(7.5, L)",
+     "image_file": "Poppy_Upgrade_8.png"
+    },
+    {
+     "name": "Lightning Quickness",
+     "text": "Shiny fishing speed is ]x faster",
+     "per_level": 5,
+     "cost_formula": "600000000 * pow(1.12, L)",
+     "image_file": "Poppy_Upgrade_9.png"
+    },
+    {
+     "name": "Fisheroo Investing",
+     "text": "Next Fisheroo Reset gives +{ more pts!",
+     "per_level": 1,
+     "cost_formula": "7500000000 * pow(1.7, L)",
+     "image_file": "Poppy_Upgrade_10.png"
+    },
+    {
+     "name": "Multihook Fishing",
+     "text": "Catch +{ more Bluefin Fish each time",
+     "per_level": 200,
+     "cost_formula": "20000000000 * pow(1.12, L)",
+     "image_file": "Poppy_Upgrade_11.png"
+    },
+    {
+     "name": "Greatest Catch",
+     "text": "Reset it all. Gain a permanent Megafish",
+     "per_level": 5,
+     "cost_formula": "1500000000000 * pow(15, L)",
+     "image_file": "Poppy_Upgrade_12.png"
+    }
+   ],
+   "fields": [
+    "cost_formula",
+    "image_file",
+    "name",
+    "per_level",
+    "text"
+   ]
+  },
+  "tarUpgrades": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Poppy Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Super Yummy bait",
+     "text": "Catch +{ more Bluefin Fish each time",
+     "per_level": 100,
+     "cost_formula": "L + pow(1.15, L)",
+     "image_file": "Poppy_Tar Upgrade_1.png"
+    },
+    {
+     "name": "Bonus Catching",
+     "text": "+?% chance for extra shiny catches",
+     "per_level": 700,
+     "cost_formula": "L + pow(1.1, L)",
+     "image_file": "Poppy_Tar Upgrade_2.png"
+    },
+    {
+     "name": "Bluefin Frenzy",
+     "text": "Boosts the amount of Bluefin Fish caught by +{%",
+     "per_level": 8,
+     "cost_formula": "L + pow(1.2, L)",
+     "image_file": "Poppy_Tar Upgrade_3.png"
+    },
+    {
+     "name": "Fishy Reductions",
+     "text": "All bluefin fish upgrades are ~% cheaper",
+     "per_level": 15,
+     "cost_formula": "L + 4 * pow(1.15, L)",
+     "image_file": "Poppy_Tar Upgrade_4.png"
+    },
+    {
+     "name": "Super Tarbait",
+     "text": "Catch Tartar Fish ]x faster",
+     "per_level": 5,
+     "cost_formula": "L + 2 * pow(1.15, L)",
+     "image_file": "Poppy_Tar Upgrade_5.png"
+    },
+    {
+     "name": "Tarrific Resets",
+     "text": "Next Fisheroo Reset gives +{ more pts to spend!",
+     "per_level": 1,
+     "cost_formula": "L + 3 * pow(2, L)",
+     "image_file": "Poppy_Tar Upgrade_6.png"
+    },
+    {
+     "name": "Mongo Multipliers",
+     "text": "Multipliers in Shiny Fishing show up ?% more often!",
+     "per_level": 30,
+     "cost_formula": "L + 2 * pow(1.1, L)",
+     "image_file": "Poppy_Tar Upgrade_7.png"
+    },
+    {
+     "name": "King Worm",
+     "text": "Catch +{ more Bluefin Fish every 100 seconds",
+     "per_level": 1000,
+     "cost_formula": "L + 5 * pow(1.2, L)",
+     "image_file": "Poppy_Tar Upgrade_8.png"
+    }
+   ],
+   "fields": [
+    "cost_formula",
+    "image_file",
+    "name",
+    "per_level",
+    "text"
+   ]
+  },
+  "bonuses": {
+   "key": "position",
+   "notes": {
+    "page": "Data:Poppy Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "position": 1,
+     "bonus": "+{% Fish Efficiency",
+     "amount": 3,
+     "image_file": "Poppy_Bonus_1.png"
+    },
+    {
+     "position": 2,
+     "bonus": "+{ Defence",
+     "amount": 3,
+     "image_file": "Poppy_Bonus_2.png"
+    },
+    {
+     "position": 3,
+     "bonus": "+{% Fishing XP",
+     "amount": 5,
+     "image_file": "Poppy_Bonus_3.png"
+    },
+    {
+     "position": 4,
+     "bonus": "+{% Accuracy",
+     "amount": 2,
+     "image_file": "Poppy_Bonus_4.png"
+    },
+    {
+     "position": 5,
+     "bonus": "+{% Total DMG",
+     "amount": 2,
+     "image_file": "Poppy_Bonus_5.png"
+    },
+    {
+     "position": 6,
+     "bonus": "+{% AFK Gains",
+     "amount": 0.5,
+     "image_file": "Poppy_Bonus_6.png"
+    },
+    {
+     "position": 7,
+     "bonus": "+{% Cash",
+     "amount": 3,
+     "image_file": "Poppy_Bonus_7.png"
+    }
+   ],
+   "fields": [
+    "amount",
+    "bonus",
+    "image_file",
+    "position"
+   ]
+  },
+  "megas": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Poppy Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Squid Megafish",
+     "description": "Unlocks the first 3 upgrades in the Tar Pit, visit through top left corner",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 1.png"
+    },
+    {
+     "name": "Sequin Megafish",
+     "description": "Boosts all of Poppy's Bonuses by 1.5x their base amount",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 2.png"
+    },
+    {
+     "name": "Nautilus Megafish",
+     "description": "Adds two more Reset Spirals to upgrade, and gives +5 Pts when Fisheroo Resetting",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 3.png"
+    },
+    {
+     "name": "Koi Megafish",
+     "description": "Boosts all of Poppy's Bonuses by 2x their base amount.",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 4.png"
+    },
+    {
+     "name": "Angler Megafish",
+     "description": "Unlocks another 3 upgrades in the Tar Pit, and boosts Tartar Fish gain by 3x",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 5.png"
+    },
+    {
+     "name": "Leech Megafish",
+     "description": "The Fishing Buddy upgrade now gives +50% Bluefin caught and +50% Shiny Speed per Lv past Lv.5!",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 6.png"
+    },
+    {
+     "name": "Aquaray Megafish",
+     "description": "Boosts all of Poppy's Bonuses by 2.5x their base amount",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 7.png"
+    },
+    {
+     "name": "Jettison Megafish",
+     "description": "Unlocks the final 2 upgrades in the Tar Pit, and boosts Tartar Fish gain by another 3x",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 8.png"
+    },
+    {
+     "name": "Shoal Megafish",
+     "description": "Boosts all of Poppy's Bonuses by 3x their base amount",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 9.png"
+    },
+    {
+     "name": "Eel Megafish",
+     "description": "Shiny fishing is 1% faster per upgrade LV of the Tasty Fishbait upgrade",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 10.png"
+    },
+    {
+     "name": "Marlin Megafish",
+     "description": "All upgrades, including Tar Pit upgrades, are 5% cheaper per LV of King Worm upgrade",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Poppy Megafish 11.png"
+    },
+    {
+     "name": "Eclectic Megafish",
+     "description": "Poppy's bonuses are now {x higher than they were at first",
+     "repeat_first": 3.5,
+     "repeat_step": 0.25,
+     "image_file": "Poppy Megafish 12.png"
+    }
+   ],
+   "fields": [
+    "description",
+    "image_file",
+    "name",
+    "repeat_first",
+    "repeat_step"
+   ]
+  }
+ }
+}

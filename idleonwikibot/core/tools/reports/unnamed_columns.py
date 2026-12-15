@@ -45,6 +45,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.base import Model
@@ -76,7 +77,7 @@ VALUE_LIMIT = 32
 ENOUGH_ROWS = 3
 
 
-class UnaddressableColumn(ValueError):
+class UnaddressableColumn(Carried, ValueError):
     """A placeholder field whose column nothing states.
 
     Raised rather than skipped. A field left out of the sweep is a question the

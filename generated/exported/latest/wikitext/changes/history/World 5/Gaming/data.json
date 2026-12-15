@@ -1,0 +1,3635 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 5",
+ "system": "Gaming",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Superbit",
+     "new": [
+      {
+       "name": "Lumi Gainz",
+       "key": "1.25x hourly Lumi Gains for the Menagerie",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Not Happening",
+       "key": "You? Buying THIS?? YOU'RE BROOOOKE!!!",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Name",
+         "before": "Not Happening"
+        },
+        {
+         "label": "Page",
+         "before": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "before": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Superbit",
+     "place": [
+      "World 5",
+      "Gaming",
+      "Gaming Superbits"
+     ],
+     "repository": "GamingSuperbit"
+    }
+   ],
+   "size": 5340
+  },
+  {
+   "build": "1.22",
+   "old": "1.21",
+   "tables": [
+    {
+     "name": "Shop Upgrade",
+     "changed": [
+      {
+       "name": "King Rat of Olde (Crown Chance)",
+       "key": "King Rat of Olde (Crown Chance)",
+       "fields": [
+        {
+         "label": "Bonus formula",
+         "before": "min(1, 0.05 * (1 + 0.5 * 0) * (1 + 0 / 100) * (1 + (0 + (0 + 0)) / 100) * pow(1.5, L))",
+         "after": "min(1, 0.05 * (1 + 0.5 * 0) * (1 + 0 / 100) * (1 + 0 / 100) * (1 + (0 + (0 + 0)) / 100) * pow(1.5, L))"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Shop Upgrade",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingShopUpgradeRepo"
+    },
+    {
+     "name": "Palette",
+     "changed": [
+      {
+       "name": "Mossy Green",
+       "key": "Mossy Green",
+       "fields": [
+        {
+         "label": "Bonus value",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Uses decay",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "before": "Nothing yet...",
+         "after": "+{3 × level ÷ (25 + level)}% all Cell DMG in Jelly Operator"
+        },
+        {
+         "label": "Read",
+         "before": "False",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|2.4}} · {{Numdisplay|2.926829268}} · {{Numdisplay|2.992518703}} · {{Numdisplay|2.999250187}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Palette",
+     "place": [
+      "World 5",
+      "Gaming",
+      "Gaming Palette"
+     ],
+     "repository": "GamingPalette"
+    }
+   ],
+   "size": 6565
+  },
+  {
+   "build": "1.17",
+   "old": "1.16",
+   "tables": [
+    {
+     "name": "Superbit",
+     "new": [
+      {
+       "name": "Cooking Master",
+       "key": "Boosts your Cooking Mastery EXP gain rate by 1.40x",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|40000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Not Today",
+       "key": "You can't buy this today, or tomorrow, or the next day.",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Name",
+         "before": "Not Today"
+        },
+        {
+         "label": "Page",
+         "before": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "before": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Superbit",
+     "place": [
+      "World 5",
+      "Gaming",
+      "Gaming Superbits"
+     ],
+     "repository": "GamingSuperbit"
+    }
+   ],
+   "size": 5375
+  },
+  {
+   "build": "1.10",
+   "old": "1.09a",
+   "tables": [
+    {
+     "name": "Shop Upgrade",
+     "changed": [
+      {
+       "name": "King Rat of Olde (Crown Chance)",
+       "key": "King Rat of Olde (Crown Chance)",
+       "fields": [
+        {
+         "label": "Bonus formula",
+         "before": "min(1, 0.05 * (1 + 0.5 * 0) * (1 + (0 + (0 + 0)) / 100) * pow(1.5, L))",
+         "after": "min(1, 0.05 * (1 + 0.5 * 0) * (1 + 0 / 100) * (1 + (0 + (0 + 0)) / 100) * pow(1.5, L))"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Shop Upgrade",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingShopUpgradeRepo"
+    },
+    {
+     "name": "Superbit",
+     "new": [
+      {
+       "name": "Less Charge",
+       "key": "Opponents in Mr. Minehead's Depth Charge always have 1 less mine.",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Gratuity",
+       "key": "Your sushi generate +100% more Bucks at the Sushi Station!",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Not Yet",
+       "key": "Dont buy this. Not like you can afford it regardless.",
+       "picture": "Not Yet.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "before": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Nuh Uh",
+       "key": "You can't buy this. At least not with so few bits.",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Name",
+         "before": "Nuh Uh"
+        },
+        {
+         "label": "Page",
+         "before": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "before": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Superbit",
+     "place": [
+      "World 5",
+      "Gaming",
+      "Gaming Superbits"
+     ],
+     "repository": "GamingSuperbit"
+    }
+   ],
+   "size": 11360
+  },
+  {
+   "build": "1.08",
+   "old": "1.07",
+   "tables": [
+    {
+     "name": "Shop Upgrade",
+     "changed": [
+      {
+       "name": "Autumn Squirrel (Upgrade 3)",
+       "key": "Autumn Squirrel (Upgrade 3)",
+       "picture": "Gaming Imports Autumn Squirrel.png",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Lucky by +{level^0.8}%",
+         "after": "Luck by +{level^0.8}%"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Shop Upgrade",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingShopUpgradeRepo"
+    }
+   ],
+   "size": 1855
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Shop Upgrade",
+     "new": [
+      {
+       "name": "Little Sprinkler",
+       "key": "Little Sprinkler",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "Recharges +{1 per level}% faster"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "jsround(L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "2 * pow(10, 5) / 4 * pow(1.4, L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dirty Shovel",
+       "key": "Dirty Shovel",
+       "picture": "Gaming Imports Dirty Shovel.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "+{floor(10 × (1 + pow(60 × level ÷ (250 + level), 1.7))) ÷ 10}% big nugget luck"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "floor(10 * (1 + pow(60 * L / (250 + L), 1.7))) / 10"
+        },
+        {
+         "label": "Cost formula",
+         "after": "3 * pow(10, 6) / 4 * pow(1.4, L)"
+        }
+       ]
+      },
+      {
+       "name": "Autumn Squirrel",
+       "key": "Autumn Squirrel",
+       "picture": "Gaming Imports Autumn Squirrel.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "+{5 per level}% acorns found"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "jsround(5 * L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "5 * pow(10, 8) / 4 * pow(1.4, L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Elegant Seashell",
+       "key": "Elegant Seashell",
+       "picture": "Gaming Imports Elegant Seashell.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "+{1 per level}% ₣ per Rank"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "jsround(L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "1 * pow(10, 12) / 4 * pow(1.4, L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Kitsune Roxie",
+       "key": "Kitsune Roxie",
+       "picture": "Gaming Imports Kitsune Roxie.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "+{1 per level}% faster active bonus"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "jsround(L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "15 * pow(10, 14) / 4 * pow(1.4, L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Bog Log",
+       "key": "Bog Log",
+       "picture": "Gaming Imports Bog Log.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "{floor(60 × level ÷ (100 + level) × 10) ÷ 10}% chance for free game"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "floor(60 * L / (100 + L) * 10) / 10"
+        },
+        {
+         "label": "Cost formula",
+         "after": "80 * pow(10, 17) / 4 * pow(1.4, L)"
+        }
+       ]
+      },
+      {
+       "name": "POiNG Controller",
+       "key": "POiNG Controller",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "No bonus. It's all skill."
+        },
+        {
+         "label": "Bonus formula",
+         "after": "jsround(L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "375 * pow(10, 21) / 4 * pow(1.4, L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Immortal Snail",
+       "key": "Immortal Snail",
+       "picture": "Gaming Imports Immortal Snail.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "+{1 per level}% chance for 2x daily mail"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "jsround(L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "611 * pow(10, 27) / 4 * pow(1.4, L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "King Rat of Olde",
+       "key": "King Rat of Olde",
+       "picture": "Gaming Imports King Rat of Olde.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "import"
+        },
+        {
+         "label": "Text",
+         "after": "+{1 per level}% chance to find Crowns"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "jsround(L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "1 * pow(10, 50) / 4 * pow(1.4, L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Autumn Squirrel (Upgrade 1)",
+       "key": "Autumn Squirrel (Upgrade 1)",
+       "picture": "Gaming Imports Autumn Squirrel.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "acorn"
+        },
+        {
+         "label": "Text",
+         "after": "x{1 + 8 × level ÷ (250 + level)}₣"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "1 + 8 * L / (250 + L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "1 + L + 2 * max(0, L - 5)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3.285714286}} · {{Numdisplay|7.4}} · {{Numdisplay|8.804878049}} · {{Numdisplay|8.980049875}}"
+        }
+       ]
+      },
+      {
+       "name": "King Rat of Olde (Upgrade 1)",
+       "key": "King Rat of Olde (Upgrade 1)",
+       "picture": "Gaming Imports King Rat of Olde.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "rat"
+        },
+        {
+         "label": "Text",
+         "after": "+{5 per level}% extra King Tokens/hr"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "5 * L"
+        },
+        {
+         "label": "Cost formula",
+         "after": "2 * (pow(1.15, L) + L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Autumn Squirrel (Upgrade 2)",
+       "key": "Autumn Squirrel (Upgrade 2)",
+       "picture": "Gaming Imports Autumn Squirrel.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "acorn"
+        },
+        {
+         "label": "Text",
+         "after": "+{(3 × level)^0.8}% faster"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "pow(3 * L, 0.8)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "1 + L + 2 * max(0, L - 5)"
+        }
+       ]
+      },
+      {
+       "name": "King Rat of Olde (Upgrade 2)",
+       "key": "King Rat of Olde (Upgrade 2)",
+       "picture": "Gaming Imports King Rat of Olde.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "rat"
+        },
+        {
+         "label": "Text",
+         "after": "{1 + 0.03 per level}x Palette Luck Multi"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "3 * L"
+        },
+        {
+         "label": "Cost formula",
+         "after": "2 * (pow(1.15, L) + L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|4}} · {{Numdisplay|31}} · {{Numdisplay|301}} · {{Numdisplay|3001}}"
+        }
+       ]
+      },
+      {
+       "name": "Autumn Squirrel (Upgrade 3)",
+       "key": "Autumn Squirrel (Upgrade 3)",
+       "picture": "Gaming Imports Autumn Squirrel.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "acorn"
+        },
+        {
+         "label": "Text",
+         "after": "Lucky by +{level^0.8}%"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "pow(L, 0.8)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "4 + L + 3 * max(0, L - 5)"
+        }
+       ]
+      },
+      {
+       "name": "King Rat of Olde (Upgrade 3)",
+       "key": "King Rat of Olde (Upgrade 3)",
+       "picture": "Gaming Imports King Rat of Olde.png",
+       "fields": [
+        {
+         "label": "Shop",
+         "after": "rat"
+        },
+        {
+         "label": "Text",
+         "after": "{1 + 0.02 per level}x chance to find Crowns"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "2 * L"
+        },
+        {
+         "label": "Cost formula",
+         "after": "2 * (pow(1.15, L) + L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3}} · {{Numdisplay|21}} · {{Numdisplay|201}} · {{Numdisplay|2001}}"
+        }
+       ]
+      },
+      {
+       "name": "Mutation (Upgrade)",
+       "key": "Mutation (Upgrade)",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{0.13 + 0.11 × level ÷ (150 + level)}"
+        },
+        {
+         "label": "Shop",
+         "after": "mutate"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "0.13 + 0.11 * L / (150 + L)"
+        },
+        {
+         "label": "Cost formula",
+         "after": "(25 + (10 * (L + 1) + pow(L + 1, 2))) * pow(1.3, L)"
+        }
+       ]
+      },
+      {
+       "name": "Bog Log (Highest Round)",
+       "key": "Bog Log (Highest Round)",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{max(1, 1.2^(level − 1))}"
+        },
+        {
+         "label": "Shop",
+         "after": "log"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "max(1, pow(1.2, L - 1))"
+        }
+       ]
+      },
+      {
+       "name": "Immortal Snail (Success Chance)",
+       "key": "Immortal Snail (Success Chance)",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{ifless(24, level, min(1, 1 − 0.6 × (level − 24)^0.16), min(1, 1 − 0.1 × level^0.71))}"
+        },
+        {
+         "label": "Shop",
+         "after": "snail"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "ifless(24, L, min(1, (1 - 0.6 * pow(L - 24, 0.16)) * (1 + 0 / 100) * (1 + 50 * 0 / (3 + 0) / 100)), min(1, (1 - 0.1 * pow(L, 0.71)) * (1 + 0 / 100) * (1 + 110 * 0 / (25 + 0) / 100)))"
+        }
+       ]
+      },
+      {
+       "name": "Immortal Snail (Reset Chance If It Fails)",
+       "key": "Immortal Snail (Reset Chance If It Fails)",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{ifless(24, level, max(0, pow(level + (0 − 24), 0.19) − 0.9), max(0, (level + 1)^0.07 − 1))}"
+        },
+        {
+         "label": "Shop",
+         "after": "snail"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "ifless(24, L, max(0, (pow(L + (0 - 24), 0.19) - 0.9) / (1 + 60 * 0 / (3 + 0) / 100)), max(0, (pow(L + 1, 0.07) - 1) / (1 + 300 * 0 / (100 + 0) / 100)))"
+        }
+       ]
+      },
+      {
+       "name": "Immortal Snail (Bits Multiplier)",
+       "key": "Immortal Snail (Bits Multiplier)",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{pow(2, max(0, min(25, level))) × pow(1.5, max(0, min(25, level − 25)))}"
+        },
+        {
+         "label": "Shop",
+         "after": "snail"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "pow(2, max(0, min(25, L))) * pow(1.5, max(0, min(25, L - 25)))"
+        }
+       ]
+      },
+      {
+       "name": "Biggest Gold Nugget",
+       "key": "Biggest Gold Nugget",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Shop",
+         "after": "nugget"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "max(1, L)"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Palette Screen On",
+       "key": "Palette Screen On",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 + 99 per level}"
+        },
+        {
+         "label": "Shop",
+         "after": "palette"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "1 + 99 * L"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|9901}} · {{Numdisplay|99001}} · {{Numdisplay|990001}} · {{Numdisplay|9900001}}"
+        }
+       ]
+      },
+      {
+       "name": "POiNG High Score",
+       "key": "POiNG High Score",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{max(1 + level^0.5 ÷ 100, 1)}"
+        },
+        {
+         "label": "Shop",
+         "after": "poing"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "max(1 + pow(L, 0.5) / 100, 1)"
+        }
+       ]
+      },
+      {
+       "name": "King Rat Crowns Found",
+       "key": "King Rat Crowns Found",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{max(1, 1.13^level + (100 × min(10, level) + 50 × max(0, level − 10)) ÷ 100)}"
+        },
+        {
+         "label": "Shop",
+         "after": "crowns"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "max(1, pow(1.13, L) + (100 * min(10, L) + 50 * max(0, L - 10)) / 100)"
+        }
+       ]
+      },
+      {
+       "name": "Log Book Species Discovered",
+       "key": "Log Book Species Discovered",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1.08^level}"
+        },
+        {
+         "label": "Shop",
+         "after": "logbook"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "max(1, pow(1.08, L) + 0 * L / 100)"
+        },
+        {
+         "label": "At level 100 · 1,000",
+         "after": "{{Numdisplay|2199.761256}} · {{Numdisplay|2653111408000000000000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "King Rat of Olde (Crown Chance)",
+       "key": "King Rat of Olde (Crown Chance)",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{min(1, 0.05 × 1.5^level)}"
+        },
+        {
+         "label": "Shop",
+         "after": "crown"
+        },
+        {
+         "label": "Bonus formula",
+         "after": "min(1, 0.05 * (1 + 0.5 * 0) * (1 + (0 + (0 + 0)) / 100) * pow(1.5, L))"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Shop Upgrade",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingShopUpgradeRepo",
+     "arrived": true
+    },
+    {
+     "name": "Import",
+     "changed": [
+      {
+       "name": "Autumn Squirrel",
+       "key": "Autumn Squirrel",
+       "fields": [
+        {
+         "label": "Flavour",
+         "before": "Everyones favorite garden rodent, other than the king rat of olde. This furry fella just cant help but gather all the nuts it can find!",
+         "after": "Everyones favorite garden rodent, other than the King Rat of Olde. This furry fella just cant help but gather all the nuts it can find!"
+        }
+       ]
+      },
+      {
+       "name": "Bog Log",
+       "key": "Bog Log",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "Lets you play the Log Minigame, which awards Instant Progress if you find stars!"
+        }
+       ]
+      },
+      {
+       "name": "Immortal Snail",
+       "key": "Immortal Snail",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "+x% chance for extra daily mail",
+         "after": "+x% chance for 2x daily mail"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "POiNG Controller",
+       "key": "POiNG Controller",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "Retro technology capable of moving a rectangle into the direct path of a circle, in the hopes that the opposing rectangle wont do it as well."
+        },
+        {
+         "label": "Effect",
+         "after": "Lets you play POiNG, and adds a new ₣ Multi based on your Highscore"
+        },
+        {
+         "label": "Bonus",
+         "after": "No bonus. It's all skill."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|375000000000000000000000}}",
+         "after": "{{Numdisplay|375000000000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "King Rat of Olde",
+       "key": "King Rat of Olde",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "He used to rule the garden... IMPORTANT INFO: Higher evolved Royale Sprouts have higher chances of finding new Crowns!"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts ₣ for every Crown found, and generates King Tokens to spend on upgrades"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% chance to find Crowns"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|100000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|100000000000000000000000000000000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Pong Controller",
+       "key": "Pong Controller",
+       "fields": [
+        {
+         "label": "Flavour",
+         "before": "Retro technology capable of moving a rectangle into the direct path of a circle, in the hopes that the opposing rectangle wont do it as well."
+        },
+        {
+         "label": "Bonus",
+         "before": "No bonus. It's all skill."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|375000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Import",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingImportRepo"
+    },
+    {
+     "name": "Mutation",
+     "new": [
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Has a chance of recovering one of King Rat's 100 missing crowns. You can't get duplicate crowns, just so you know..."
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|382}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|205}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Mutation",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingMutationRepo"
+    },
+    {
+     "name": "Palette",
+     "changed": [
+      {
+       "name": "Lilac Purple",
+       "key": "Lilac Purple",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "{1 + 0.05 per level}x Pet Damage in Breeding fights",
+         "after": "{1 + 0.05 per level}x Mob Damage in Breeding fights"
+        }
+       ]
+      },
+      {
+       "name": "Magenta",
+       "key": "Magenta",
+       "fields": [
+        {
+         "label": "Bonus value",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Uses decay",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "before": "Nothing yet...",
+         "after": "{1 + 0.4 × level ÷ (25 + level)}x extra King Tokens per hour"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}}",
+         "after": "{{Numdisplay|1.32}} · {{Numdisplay|1.390243902}} · {{Numdisplay|1.399002494}} · {{Numdisplay|1.399900025}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Palette",
+     "place": [
+      "World 5",
+      "Gaming",
+      "Gaming Palette"
+     ],
+     "repository": "GamingPalette"
+    },
+    {
+     "name": "Superbit",
+     "new": [
+      {
+       "name": "MSA Spelunking",
+       "key": "MSA now gives +2.5% Spelunking POW per 10 Waves over 300",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|60000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|60000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Slabby Research",
+       "key": "Adds a new bonus to The Slab: +% Research EXP gain",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|30000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|30000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Colourful Luck",
+       "key": "+1% Palette Luck per Total Colour LVs.        Total Bonus: +{% Luck",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|60000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|60000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "MSA Research",
+       "key": "MSA now gives +0.3% Research EXP per 10 Waves over 300",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Plant evo",
+       "key": "+1 Max Evolution for all plants. This is 250Kx rarer than normal evolutions",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|10000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|10000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Peachier Peach",
+       "key": "The Palette bonus from 'Peachy Pink' is 2x bigger now",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|30000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|30000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "A Kings Ransom",
+       "key": "Earn 1.50x more King Tokens to spend on King Rat's upgrades",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|50000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|50000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Bluer Ocean",
+       "key": "The Palette bonus from 'Ocean Blue' is 2x bigger now",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|60000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|60000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Redder Orange",
+       "key": "The Palette bonus from 'Red Orange' is 2x bigger now",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|800000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|800000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Prayers Aint Meta",
+       "key": "If no Prayers equipped, get 3/5th bonus of all prayers, and no curses",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Further Offcolour",
+       "key": "The Palette bonus from 'Offwhite' is 2x bigger now",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Mo Stickers Mo Bonusers",
+       "key": "+2% Megacrop chance per Farming LV over 300  Total Bonus: {x Chance",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|600000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|600000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Pro Log Flipper",
+       "key": "Adds a new Bits Gain multi based on best Log Minigame highscore",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|1000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|1000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Plant evo",
+       "key": "+1 Max Evolution for all plants. This is 10Mx rarer than normal evolutions",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|800000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|800000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Everybody Talks",
+       "key": "The Palette bonus from 'Neon Tree' is 2x bigger now",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Colourier Colours",
+       "key": "All the '2x Palette bonus from specific colours' upgrades now give 2.5x",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Royal Flora",
+       "key": "Boosts odds of finding one of King Rat's Crowns by 1.50x",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|9000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|9000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Babbiest Blue",
+       "key": "The Palette bonus from 'Babby Blue' is 2x bigger now",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Bettah Stickahs",
+       "key": "All Farming Stickers give 1.20x higher bonuses now and forever",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Experienced Gamer",
+       "key": "1.10x Class EXP for all players",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Destructive Gamer",
+       "key": "1.10x Damage Multi for all players, unaffected by DMG scaling",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|700000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Artistic Gamer",
+       "key": "1.30x Palette Luck, straight up multiplier for your colouring needs",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Not Yet",
+       "key": "Dont buy this. Not like you can afford it regardless.",
+       "picture": "Not Yet.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Nuh Uh",
+       "key": "You can't buy this. At least not with so few bits.",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Not Today",
+       "key": "You can't buy this today, or tomorrow, or the next day.",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Not Happening",
+       "key": "You? Buying THIS?? YOU'RE BROOOOKE!!!",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "No Way",
+       "key": "Aint no way I'm lettin' ya buy this here upgrade, no way no how.",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "No How",
+       "key": "Yea, what he said.",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Page",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "MSA Spelunking",
+       "key": "MSA now gives +1% Spelunking POW per 10 total Waves",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|60000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Name",
+         "before": "MSA Spelunking"
+        },
+        {
+         "label": "Page",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Column",
+         "before": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Slabby Something",
+       "key": "Adds a new bonus to slab when W7 Skill 2 comes out",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|30000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Name",
+         "before": "Slabby Something"
+        },
+        {
+         "label": "Page",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Column",
+         "before": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Colourful Luck",
+       "key": "+1% Palette Luck per Total Colour LVs.          Total Bonus: +{% Luck",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|60000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Name",
+         "before": "Colourful Luck"
+        },
+        {
+         "label": "Page",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Column",
+         "before": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "MSA Something",
+       "key": "MSA will give a bonus for W7 skill 2 when released...",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|100000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Name",
+         "before": "MSA Something"
+        },
+        {
+         "label": "Page",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Column",
+         "before": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Superbit",
+     "place": [
+      "World 5",
+      "Gaming",
+      "Gaming Superbits"
+     ],
+     "repository": "GamingSuperbit"
+    }
+   ],
+   "size": 148225
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Palette",
+     "new": [
+      {
+       "name": "Olive Green",
+       "key": "Olive Green",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{10 per level}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|128}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "2100000"
+        },
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mossy Green",
+       "key": "Mossy Green",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|147}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "650000"
+        },
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Lime Green",
+       "key": "Lime Green",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|145}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "110000"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.25 per level}x New Collectible Chance from Jars in Cavern 11"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|26}} · {{Numdisplay|251}} · {{Numdisplay|2501}} · {{Numdisplay|25001}}"
+        }
+       ]
+      },
+      {
+       "name": "Neon Tree",
+       "key": "Neon Tree",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|600}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "60000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{80 × level ÷ (25 + level)}% Palette Luck"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|64}} · {{Numdisplay|78.04878049}} · {{Numdisplay|79.80049875}} · {{Numdisplay|79.980005}}"
+        }
+       ]
+      },
+      {
+       "name": "Bold Teal",
+       "key": "Bold Teal",
+       "fields": [
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|227}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|156}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "600000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% Extra Dust for Windwalkers"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Bright Cyan",
+       "key": "Bright Cyan",
+       "fields": [
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|248}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1000000"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 3 × level ÷ (25 + level)}x Artifact Find chance"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3.4}} · {{Numdisplay|3.926829268}} · {{Numdisplay|3.992518703}} · {{Numdisplay|3.999250187}}"
+        }
+       ]
+      },
+      {
+       "name": "Sky Blue",
+       "key": "Sky Blue",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|189}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "2500000"
+        },
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "DJ Musto",
+       "key": "DJ Musto",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|190}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|190}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1100000"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.1 per level}x extra Bits gained from all Sprouts"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}} · {{Numdisplay|10001}}"
+        }
+       ]
+      },
+      {
+       "name": "Chartreuse",
+       "key": "Chartreuse",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|213}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|227}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.18}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "100000"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.1 per level}x Sprout Growth speed"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}} · {{Numdisplay|10001}}"
+        }
+       ]
+      },
+      {
+       "name": "Zesty Green",
+       "key": "Zesty Green",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|203}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|72}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "3500"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{30 × level ÷ (25 + level)}% higher chance for a Free Log Game"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|24}} · {{Numdisplay|29.26829268}} · {{Numdisplay|29.92518703}} · {{Numdisplay|29.99250187}}"
+        }
+       ]
+      },
+      {
+       "name": "Pair Green",
+       "key": "Pair Green",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|177}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|131}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "200"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% All Skill Efficiency"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Minty Blue",
+       "key": "Minty Blue",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|153}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|196}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "500"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.08 per level}x Sprout Growth speed"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|9}} · {{Numdisplay|81}} · {{Numdisplay|801}} · {{Numdisplay|8001}}"
+        }
+       ]
+      },
+      {
+       "name": "Babby Blue",
+       "key": "Babby Blue",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|127}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|246}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "6000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{2 per level}% Critters when collecting from Trapping Drone"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ocean Blue",
+       "key": "Ocean Blue",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|102}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|203}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|600}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.32}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "150000"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 2 × level ÷ (25 + level)}x Total Spelunking POW"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2.6}} · {{Numdisplay|2.951219512}} · {{Numdisplay|2.995012469}} · {{Numdisplay|2.999500125}}"
+        }
+       ]
+      },
+      {
+       "name": "Bleu Royale",
+       "key": "Bleu Royale",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|108}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "800000"
+        },
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Golden Yellow",
+       "key": "Golden Yellow",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{40 × level ÷ (25 + level)}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|202}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "400000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+#% Gold Ball gain from Arcade"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|32}} · {{Numdisplay|39.02439024}} · {{Numdisplay|39.90024938}} · {{Numdisplay|39.9900025}}"
+        }
+       ]
+      },
+      {
+       "name": "Lemon Yellow",
+       "key": "Lemon Yellow",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{25 × level ÷ (25 + level)}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|232}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "35000"
+        },
+        {
+         "label": "Bonus",
+         "after": "Gold Sprinkler has +#% chance to not use up charge"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|24.3902439}} · {{Numdisplay|24.93765586}} · {{Numdisplay|24.99375156}}"
+        }
+       ]
+      },
+      {
+       "name": "Pastel Yellow",
+       "key": "Pastel Yellow",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|252}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|171}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.23}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{100 × level ÷ (25 + level)}% chance for Double Snail Mail"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|80}} · {{Numdisplay|97.56097561}} · {{Numdisplay|99.75062344}} · {{Numdisplay|99.97500625}}"
+        }
+       ]
+      },
+      {
+       "name": "Offwhite",
+       "key": "Offwhite",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|234}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|234}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|234}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.06 per level}x extra Bits gained from all Sprouts"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|7}} · {{Numdisplay|61}} · {{Numdisplay|601}} · {{Numdisplay|6001}}"
+        }
+       ]
+      },
+      {
+       "name": "Light Cyan",
+       "key": "Light Cyan",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{25 × level ÷ (25 + level)}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|212}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|245}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1"
+        },
+        {
+         "label": "Bonus",
+         "after": "+#% chance for monsters to drop double Statues"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|24.3902439}} · {{Numdisplay|24.93765586}} · {{Numdisplay|24.99375156}}"
+        }
+       ]
+      },
+      {
+       "name": "Periwinkle",
+       "key": "Periwinkle",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|167}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|184}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "20000"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 1.5 × level ÷ (25 + level)}x Sigil EXP gain"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2.2}} · {{Numdisplay|2.463414634}} · {{Numdisplay|2.496259352}} · {{Numdisplay|2.499625094}}"
+        }
+       ]
+      },
+      {
+       "name": "Lavendar",
+       "key": "Lavendar",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|155}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|132}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "500000"
+        },
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Toasty Orange",
+       "key": "Toasty Orange",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|227}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|140}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "300000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% extra Bones for Deathbringers"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Honey Yellow",
+       "key": "Honey Yellow",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{8 × level ÷ (25 + level)}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|202}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|77}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "80000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+#% higher Exalted Stamp bonus"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6.4}} · {{Numdisplay|7.804878049}} · {{Numdisplay|7.980049875}} · {{Numdisplay|7.9980005}}"
+        }
+       ]
+      },
+      {
+       "name": "Creamy Orange",
+       "key": "Creamy Orange",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{25 × level ÷ (25 + level)}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|210}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|146}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|175}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "15000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+#% chance for monsters to drop double Gold Food"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|24.3902439}} · {{Numdisplay|24.93765586}} · {{Numdisplay|24.99375156}}"
+        }
+       ]
+      },
+      {
+       "name": "Peachy Pink",
+       "key": "Peachy Pink",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|219}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|216}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "850"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.01 per level}x higher Construction Build Rate"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}}"
+        }
+       ]
+      },
+      {
+       "name": "Lilac Purple",
+       "key": "Lilac Purple",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|236}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|220}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1500"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.05 per level}x Pet Damage in Breeding fights"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6}} · {{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}}"
+        }
+       ]
+      },
+      {
+       "name": "Heather Purple",
+       "key": "Heather Purple",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|217}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|178}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|140}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "10000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{2 per level}% Laboratory EXP gain"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Violet",
+       "key": "Violet",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{6 × level ÷ (25 + level)}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|214}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|122}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "420069"
+        },
+        {
+         "label": "Bonus",
+         "after": "+#% higher Prisma Bubble bonus"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|4.8}} · {{Numdisplay|5.853658537}} · {{Numdisplay|5.985037406}} · {{Numdisplay|5.998500375}}"
+        }
+       ]
+      },
+      {
+       "name": "Fuchsia",
+       "key": "Fuchsia",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|210}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|71}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1000000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% extra Tachyons for Arcane Cultists"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Shifted",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Burnt Sienna",
+       "key": "Burnt Sienna",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|232}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|93}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1500000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{1 per level} Max Charm LV in Sneaking"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Red Orange",
+       "key": "Red Orange",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{15 × level ÷ (25 + level)}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|118}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "750000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+#% chance for a Mega Nut from Squirrel worth 50x"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|12}} · {{Numdisplay|14.63414634}} · {{Numdisplay|14.96259352}} · {{Numdisplay|14.99625094}}"
+        }
+       ]
+      },
+      {
+       "name": "Orange Red",
+       "key": "Orange Red",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{10 × level ÷ (25 + level)}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|156}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|135}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "400000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+#% Bonus Ballot multiplier"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|8}} · {{Numdisplay|9.756097561}} · {{Numdisplay|9.975062344}} · {{Numdisplay|9.997500625}}"
+        }
+       ]
+      },
+      {
+       "name": "Balmy Red",
+       "key": "Balmy Red",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|117}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|104}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "1200000"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{100 × level ÷ (25 + level)}% chance to get an extra Ribbon each day"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|80}} · {{Numdisplay|97.56097561}} · {{Numdisplay|99.75062344}} · {{Numdisplay|99.97500625}}"
+        }
+       ]
+      },
+      {
+       "name": "Maroon Four",
+       "key": "Maroon Four",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "300000"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.5 × level ÷ (25 + level)}x total Damage for all players"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1.4}} · {{Numdisplay|1.487804878}} · {{Numdisplay|1.498753117}} · {{Numdisplay|1.499875031}}"
+        }
+       ]
+      },
+      {
+       "name": "Hot Pink",
+       "key": "Hot Pink",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|173}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Uses decay",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "900000"
+        },
+        {
+         "label": "Bonus",
+         "after": "{80 × level ÷ (25 + level)}% cheaper Atom costs at the Atom Collider"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|64}} · {{Numdisplay|78.04878049}} · {{Numdisplay|79.80049875}} · {{Numdisplay|79.980005}}"
+        }
+       ]
+      },
+      {
+       "name": "Magenta",
+       "key": "Magenta",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|203}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|192}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level up base",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level up exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Unlock chance base",
+         "after": "3500000"
+        },
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Palette",
+     "place": [
+      "World 5",
+      "Gaming",
+      "Gaming Palette"
+     ],
+     "repository": "GamingPalette",
+     "arrived": true
+    }
+   ],
+   "size": 144230
+  }
+ ]
+}

@@ -14,6 +14,9 @@
 - **nametagReset** (`TomeRulesFacts`): the nametag claim interval's length; ``Module:Tome`` dates the
   intervals around the day a page is drawn.
 
+The **wishes** (`TomeTierWishes`): each Tome tier by the screen's number, its name, and the
+Glimmerwick Candle's chance to come true there; the tier below 0, an account in no tier, has no name.
+
 Each is a data-only table: ``Module:Tome`` draws them itself.
 """
 
@@ -33,6 +36,7 @@ from idleonwikibot.repos.account.tome.tome_listing_repo import (
     TomeListingRepoRow,
 )
 from idleonwikibot.repos.account.tome.tome_rules_facts import TomeRulesFacts
+from idleonwikibot.repos.account.tome.tome_wish_repos import TomeTierWishes
 
 
 class LineShown(d.Shown[TomeListingRepoRow]):
@@ -75,3 +79,5 @@ class Tome(d.Subject):
                             names={"bonus": "text", "bonus_max": "most", "tome_score_threshold": "from"})
     nametagReset = d.Table(TomeRulesFacts, key="seconds", where="nametag_reset_seconds", notes=False,  # noqa: N815
                            hidden=("bonuses", "epilogue"), names={"nametag_reset_seconds": "seconds"})
+    # Each Tome tier's name and the Glimmerwick Candle's chance to come true there.
+    wishes = d.Table(TomeTierWishes, key="tier", fields=("name", "chance"), notes=False)

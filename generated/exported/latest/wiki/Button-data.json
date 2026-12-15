@@ -1,0 +1,5033 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "presses": {
+   "key": "press",
+   "range": "press",
+   "notes": {
+    "page": "Data:Button Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "press": 1,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 500,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 2,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 27,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 3,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 132,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 4,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 2222,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 5,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 27,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 6,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 78,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 7,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 506,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 8,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 254,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 9,
+     "task": 54,
+     "task_text": "Save up { Bucks at your Sushi Station",
+     "requirement": 10395333,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 10,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 114,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 11,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 115,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 12,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 539,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 13,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 1546,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 14,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 4898011,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 15,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 291929260254,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 16,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 1935,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 17,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 2022,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 18,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 1076126,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 19,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 43,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 20,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 129,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 21,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 130,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 22,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 132,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 23,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 274680,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 24,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 299,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 25,
+     "task": 47,
+     "task_text": "Have a total of {% Golden Food Bonus, as shown by The Beanstalk",
+     "requirement": 2900,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 26,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 138,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 27,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 142242,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 28,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 18,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 29,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 361832,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 30,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 607503,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 31,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 561,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 32,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 38,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 33,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 91,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 34,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 10070,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 35,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 4466,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 36,
+     "task": 56,
+     "task_text": "Save up { Meat Slices for best friend Bubba",
+     "requirement": 133175523,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 37,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 154,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 38,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 193,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 39,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 4775,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 40,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 765,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 41,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 6639077582,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 42,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 104217,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 43,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 163,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 44,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 758,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 45,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 232,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 46,
+     "task": 52,
+     "task_text": "Save up { Coins in your inventory... like, money, those coins",
+     "requirement": 3.6722007727913363e+17,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 47,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 99,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 48,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 171,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 49,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 8271,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 50,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 411,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 51,
+     "task": 45,
+     "task_text": "Check a Crop Transfer Ticket worth at least { Magic Beans",
+     "requirement": 184202,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 52,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 177,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 53,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 143313697,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 54,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 102,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 55,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 734913031,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 56,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 2022358,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 57,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 11763,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 58,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 91380,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 59,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 703,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 60,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 1.4130386091738736e+37,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 61,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 190,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 62,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 121275326,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 63,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 106,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 64,
+     "task": 53,
+     "task_text": "Reach Showdown { or higher at the Emperor's Castle in World 6",
+     "requirement": 57,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 65,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 1808,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 66,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 129,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 67,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 10293,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 68,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 301,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 69,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 202,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 70,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 84085771,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 71,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 789746957,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 72,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 7.509466514979724e+42,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 73,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 4.770574165868067e+21,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 74,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 24859,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 75,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 47,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 76,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 478468405627,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 77,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 254,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 78,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 216,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 79,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 127,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 80,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 9,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 81,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 9,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 82,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 9697501,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 83,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 223,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 84,
+     "task": 44,
+     "task_text": "Reach a total of { Total Career Wins in Summoning",
+     "requirement": 216,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 85,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 2999062754,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 86,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 3724,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 87,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 11666,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 88,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 318,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 89,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 184925,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 90,
+     "task": 48,
+     "task_text": "Find a total of { Crops, as shown by your Crop Scientist",
+     "requirement": 159,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 91,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 40560,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 92,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 27281,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 93,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 4737,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 94,
+     "task": 50,
+     "task_text": "Have a total Spelunking POW of { or more",
+     "requirement": 1.075138100970878e+17,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 95,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 13982,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 96,
+     "task": 43,
+     "task_text": "Save up { White Essence in Summoning",
+     "requirement": 6.677570304223297e+19,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 97,
+     "task": 55,
+     "task_text": "Save up { Fish for your pal Poppy",
+     "requirement": 1.959553324262941e+19,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 98,
+     "task": 49,
+     "task_text": "Have a max damage range of { crystal damage, as shown in Player Info",
+     "requirement": 426943,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 99,
+     "task": 46,
+     "task_text": "Save up { Jade from the Ninja Castle",
+     "requirement": 9.956824444577827e+44,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 100,
+     "task": 51,
+     "task_text": "Have a Best Depth of at least { in Chucklemire",
+     "requirement": 90,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 101,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 1100,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 102,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 157,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 103,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 155302954,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 104,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 1089659844,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 105,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 67,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 106,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 128,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 107,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 25562,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 108,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 7937,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 109,
+     "task": 54,
+     "task_text": "Save up { Bucks at your Sushi Station",
+     "requirement": 5.337258326178814e+19,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 110,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 264,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 111,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 265,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 112,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 889,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 113,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 58509,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 114,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 995094013732,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 115,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 1.1868710380581243e+29,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 116,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 157897,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 117,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 165002,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 118,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 1263709706710,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 119,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 917,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 120,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 279,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 121,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 280,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 122,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 282,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 123,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 27132834,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 124,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 729,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 125,
+     "task": 47,
+     "task_text": "Have a total of {% Golden Food Bonus, as shown by The Beanstalk",
+     "requirement": 12900,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 126,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 288,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 127,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 397034181154,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 128,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 140,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 129,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 35741704,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 130,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 9370201858626,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 131,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 17510,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 132,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 78,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 133,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 141,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 134,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 11825316330,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 135,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 364404,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 136,
+     "task": 56,
+     "task_text": "Save up { Meat Slices for best friend Bubba",
+     "requirement": 156389808458965,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 137,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 304,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 138,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 443,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 139,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 292244,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 140,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 23864,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 141,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 1348814083718655,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 142,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 8704447225,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 143,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 313,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 144,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 1358,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 145,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 532,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 146,
+     "task": 52,
+     "task_text": "Save up { Coins in your inventory... like, money, those coins",
+     "requirement": 3.9636585466715804e+36,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 147,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 259,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 148,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 321,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 149,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 674856,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 150,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 841,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 151,
+     "task": 45,
+     "task_text": "Check a Crop Transfer Ticket worth at least { Magic Beans",
+     "requirement": 62499967,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 152,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 327,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 153,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 168295201645061,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 154,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 152,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 155,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 149307043695973,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 156,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 991615293540,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 157,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 959713,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 158,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 888003,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 159,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 1053,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 160,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 7.282483350946405e+84,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 161,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 340,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 162,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 1870566622015761,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 163,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 156,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 164,
+     "task": 53,
+     "task_text": "Reach Showdown { or higher at the Emperor's Castle in World 6",
+     "requirement": 107,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 165,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 56396,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 166,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 289,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 167,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 30737,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 168,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 601,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 169,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 352,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 170,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 234704509534597,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 171,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 10883196658208,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 172,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 3.8702102345103074e+90,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 173,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 1.9395302503943986e+39,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 174,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 2028235,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 175,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 372,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 176,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 9.720701651460464e+16,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 177,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 5388,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 178,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 366,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 179,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 257,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 180,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 14,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 181,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 14,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 182,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 809957261426,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 183,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 373,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 184,
+     "task": 44,
+     "task_text": "Reach a total of { Total Career Wins in Summoning",
+     "requirement": 416,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 185,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 41328921198080,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 186,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 116143,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 187,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 589198,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 188,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 568,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 189,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 1797046,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 190,
+     "task": 48,
+     "task_text": "Find a total of { Crops, as shown by your Crop Scientist",
+     "requirement": 259,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 191,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 2482371,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 192,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 1032149,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 193,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 147767,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 194,
+     "task": 50,
+     "task_text": "Have a total Spelunking POW of { or more",
+     "requirement": 4.649939691345993e+25,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 195,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 41754,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 196,
+     "task": 43,
+     "task_text": "Save up { White Essence in Summoning",
+     "requirement": 1.6555934511204606e+31,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 197,
+     "task": 55,
+     "task_text": "Save up { Fish for your pal Poppy",
+     "requirement": 1.030751679195398e+30,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 198,
+     "task": 49,
+     "task_text": "Have a max damage range of { crystal damage, as shown in Player Info",
+     "requirement": 2360587452,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 199,
+     "task": 46,
+     "task_text": "Save up { Jade from the Ninja Castle",
+     "requirement": 6.196147063758909e+84,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 200,
+     "task": 51,
+     "task_text": "Have a Best Depth of at least { in Chucklemire",
+     "requirement": 140,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 201,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 1700,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 202,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 287,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 203,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 182374347645543,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 204,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 534288812248096,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 205,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 107,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 206,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 178,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 207,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 1291005,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 208,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 247561,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 209,
+     "task": 54,
+     "task_text": "Save up { Bucks at your Sushi Station",
+     "requirement": 2.7402996792857196e+32,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 210,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 414,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 211,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 415,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 212,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 1239,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 213,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 2213586,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 214,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 2.0216615995730474e+17,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 215,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 4.825356868153543e+46,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 216,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 12882568,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 217,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 13462284,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 218,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 1.4839913063700554e+18,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 219,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 19424,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 220,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 429,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 221,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 430,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 222,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 432,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 223,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 2680176116,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 224,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 1159,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 225,
+     "task": 47,
+     "task_text": "Have a total of {% Golden Food Bonus, as shown by The Beanstalk",
+     "requirement": 22900,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 226,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 438,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 227,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 1.1082221343396032e+18,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 228,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 1119,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 229,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 3530558588,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 230,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 1.4452722944816364e+20,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 231,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 546148,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 232,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 118,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 233,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 191,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 234,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 1.3886628024635382e+16,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 235,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 29731168,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 236,
+     "task": 56,
+     "task_text": "Save up { Meat Slices for best friend Bubba",
+     "requirement": 1.8365065562580287e+20,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 237,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 454,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 238,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 693,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 239,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 17886160,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 240,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 744344,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 241,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 2.7402894604803873e+20,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 242,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 727015154115152,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 243,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 463,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 244,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 1958,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 245,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 832,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 246,
+     "task": 52,
+     "task_text": "Save up { Coins in your inventory... like, money, those coins",
+     "requirement": 4.278248942979399e+55,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 247,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 419,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 248,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 471,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 249,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 55060485,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 250,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 1271,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 251,
+     "task": 45,
+     "task_text": "Check a Crop Transfer Ticket worth at least { Magic Beans",
+     "requirement": 21206369105,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 252,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 477,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 253,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 1.9763131898011134e+20,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 254,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 202,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 255,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 3.0333648139820417e+19,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 256,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 4.862149965503401e+17,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 257,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 78301549,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 258,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 8629346,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 259,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 1403,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 260,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 3.753228214182908e+132,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 261,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 490,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 262,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 2.885186631590914e+22,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 263,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 206,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 264,
+     "task": 53,
+     "task_text": "Reach Showdown { or higher at the Emperor's Castle in World 6",
+     "requirement": 157,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 265,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 1759067,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 266,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 449,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 267,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 91786,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 268,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 901,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 269,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 502,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 270,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 6.551192437371049e+20,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 271,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 1.4997711416480918e+17,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 272,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 1.994619355373579e+138,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 273,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 7.885377024655175e+56,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 274,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 165480678,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 275,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 2972,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 276,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 1.9748856870275415e+22,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 277,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 114112,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 278,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 516,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 279,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 387,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 280,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 19,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 281,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 19,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 282,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 6.764946561599273e+16,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 283,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 523,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 284,
+     "task": 44,
+     "task_text": "Reach a total of { Total Career Wins in Summoning",
+     "requirement": 616,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 285,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 5.695378414538108e+17,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 286,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 3622678,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 287,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 29757403,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 288,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 818,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 289,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 17463147,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 290,
+     "task": 48,
+     "task_text": "Find a total of { Crops, as shown by your Crop Scientist",
+     "requirement": 359,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 291,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 151928237,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 292,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 39049737,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 293,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 4609058,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 294,
+     "task": 50,
+     "task_text": "Have a total Spelunking POW of { or more",
+     "requirement": 2.0110848191157656e+34,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 295,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 124684,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 296,
+     "task": 43,
+     "task_text": "Save up { White Essence in Summoning",
+     "requirement": 4.104770972848299e+42,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 297,
+     "task": 55,
+     "task_text": "Save up { Fish for your pal Poppy",
+     "requirement": 5.421893913316996e+40,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 298,
+     "task": 49,
+     "task_text": "Have a max damage range of { crystal damage, as shown in Player Info",
+     "requirement": 13051784316451,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 299,
+     "task": 46,
+     "task_text": "Save up { Jade from the Ninja Castle",
+     "requirement": 3.8558717841646144e+124,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 300,
+     "task": 51,
+     "task_text": "Have a Best Depth of at least { in Chucklemire",
+     "requirement": 190,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 301,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 2300,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 302,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 417,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 303,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 2.1416464950284966e+20,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 304,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 2.6197582338266415e+20,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 305,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 147,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 306,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 228,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 307,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 65202135,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 308,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 7721779,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 309,
+     "task": 54,
+     "task_text": "Save up { Bucks at your Sushi Station",
+     "requirement": 1.4069475137564915e+45,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 310,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 564,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 311,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 565,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 312,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 1589,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 313,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 83747527,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 314,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 4.107265812864615e+22,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 315,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 1.9618027703441427e+64,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 316,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 1051069638,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 317,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 1098367772,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 318,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 1.7426709517926355e+24,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 319,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 411335,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 320,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 579,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 321,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 580,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 322,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 582,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 323,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 264747276162,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 324,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 1589,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 325,
+     "task": 47,
+     "task_text": "Have a total of {% Golden Food Bonus, as shown by The Beanstalk",
+     "requirement": 32900,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 326,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 588,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 327,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 3.0933263616490607e+24,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 328,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 8942,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 329,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 348747891563,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 330,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 2.2292070509381788e+27,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 331,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 17035129,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 332,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 158,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 333,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 241,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 334,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 1.6307254074200778e+22,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 335,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 2425721901,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 336,
+     "task": 56,
+     "task_text": "Save up { Meat Slices for best friend Bubba",
+     "requirement": 2.1566343513130528e+26,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 337,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 604,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 338,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 943,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 339,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 1094684603,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 340,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 23217132,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 341,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 5.567250830090093e+25,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 342,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 6.072195288922409e+19,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 343,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 613,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 344,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 2558,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 345,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 1132,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 346,
+     "task": 52,
+     "task_text": "Save up { Coins in your inventory... like, money, those coins",
+     "requirement": 4.617807967710626e+74,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 347,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 579,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 348,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 621,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 349,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 4492303356,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 350,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 1701,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 351,
+     "task": 45,
+     "task_text": "Check a Crop Transfer Ticket worth at least { Magic Beans",
+     "requirement": 7195365220992,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 352,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 627,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 353,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 2.3208111615798217e+26,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 354,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 252,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 355,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 6.162671141919122e+24,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 356,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 2.3840397017919887e+23,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 357,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 6388507355,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 358,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 83857371,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 359,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 1753,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 360,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 1.9343294517670214e+180,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 361,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 640,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 362,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 4.450149917750851e+29,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 363,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 256,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 364,
+     "task": 53,
+     "task_text": "Reach Showdown { or higher at the Emperor's Castle in World 6",
+     "requirement": 207,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 365,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 54867771,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 366,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 609,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 367,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 274090,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 368,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 1201,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 369,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 652,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 370,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 1.8286023748146723e+27,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 371,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 2.0667764701505195e+21,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 372,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 1.0279819781765176e+186,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 373,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 3.20588816845294e+74,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 374,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 13501323295,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 375,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 23748,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 376,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 4.0122345244905986e+27,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 377,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 2416563,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 378,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 666,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 379,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 517,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 380,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 24,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 381,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 24,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 382,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 5.650236643437092e+21,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 383,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 673,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 384,
+     "task": 44,
+     "task_text": "Reach a total of { Total Career Wins in Summoning",
+     "requirement": 816,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 385,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 7.84858020593419e+21,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 386,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 112996415,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 387,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 1502896111,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 388,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 1068,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 389,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 169701581,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 390,
+     "task": 48,
+     "task_text": "Find a total of { Crops, as shown by your Crop Scientist",
+     "requirement": 459,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 391,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 9298446481,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 392,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 1477385214,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 393,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 143762996,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 394,
+     "task": 50,
+     "task_text": "Have a total Spelunking POW of { or more",
+     "requirement": 8.697880871885383e+42,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 395,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 372328,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 396,
+     "task": 43,
+     "task_text": "Save up { White Essence in Summoning",
+     "requirement": 1.0177102795456776e+54,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 397,
+     "task": 55,
+     "task_text": "Save up { Fish for your pal Poppy",
+     "requirement": 2.851989882782539e+51,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 398,
+     "task": 49,
+     "task_text": "Have a max damage range of { crystal damage, as shown in Player Info",
+     "requirement": 7.216384789177373e+16,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 399,
+     "task": 46,
+     "task_text": "Save up { Jade from the Ninja Castle",
+     "requirement": 2.39951490223301e+164,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 400,
+     "task": 51,
+     "task_text": "Have a Best Depth of at least { in Chucklemire",
+     "requirement": 240,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 401,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 2900,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 402,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 547,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 403,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 2.5149642857570728e+26,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 404,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 1.2845361995930408e+26,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 405,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 187,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 406,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 278,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 407,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 3293030451,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 408,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 240853167,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 409,
+     "task": 54,
+     "task_text": "Save up { Bucks at your Sushi Station",
+     "requirement": 7.223667255916863e+57,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 410,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 714,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 411,
+     "task": 11,
+     "task_text": "Level up your OCEANMAN Statue to at least LV {",
+     "requirement": 715,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 412,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 1939,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 413,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 3168455648,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 414,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 8.344439277616542e+27,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 415,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 7.975928444029621e+81,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 416,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 85755214097,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 417,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 89614198732,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 418,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 2.04644193883475e+30,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 419,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 8710881,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 420,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 729,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 421,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 730,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 422,
+     "task": 9,
+     "task_text": "Level up your MINING Statue to at least LV {",
+     "requirement": 732,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 423,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 26151684517891,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 424,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 2019,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 425,
+     "task": 47,
+     "task_text": "Have a total of {% Golden Food Bonus, as shown by The Beanstalk",
+     "requirement": 42900,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 426,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 738,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 427,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 8.634250917010467e+30,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 428,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 71448,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 429,
+     "task": 26,
+     "task_text": "Have a Foraging Speed of at least { in the Desert Oasis Breeding grounds",
+     "requirement": 34449248991885,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 430,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 3.4383583598236836e+34,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 431,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 531349660,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 432,
+     "task": 28,
+     "task_text": "Level up your Sausy Sausage meal to at least LV {",
+     "requirement": 198,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 433,
+     "task": 34,
+     "task_text": "Reach Choppin LV { or higher",
+     "requirement": 291,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 434,
+     "task": 15,
+     "task_text": "Have a {x Class EXP multi or higher",
+     "requirement": 1.9149827803320907e+28,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 435,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 197911055064,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 436,
+     "task": 56,
+     "task_text": "Save up { Meat Slices for best friend Bubba",
+     "requirement": 2.5325647269891893e+32,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 437,
+     "task": 13,
+     "task_text": "Level up your BOX Statue to at least LV {",
+     "requirement": 754,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 438,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 1193,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 439,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 66997856148,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 440,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 724175045,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 441,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 1.1310586801915946e+31,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 442,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 5.071635084647964e+24,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 443,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 763,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 444,
+     "task": 42,
+     "task_text": "Find at least { items, as shown by the Slab",
+     "requirement": 3158,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 445,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 1432,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 446,
+     "task": 52,
+     "task_text": "Save up { Coins in your inventory... like, money, those coins",
+     "requirement": 4.984317348256381e+93,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 447,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 739,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 448,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 771,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 449,
+     "task": 2,
+     "task_text": "Have a total of { WIS or more",
+     "requirement": 366520373357,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 450,
+     "task": 31,
+     "task_text": "Reach Sneaking LV { or higher",
+     "requirement": 2131,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 451,
+     "task": 45,
+     "task_text": "Check a Crop Transfer Ticket worth at least { Magic Beans",
+     "requirement": 2441402411130411,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 452,
+     "task": 12,
+     "task_text": "Level up your OL RELIABLE Statue to at least LV {",
+     "requirement": 777,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 453,
+     "task": 22,
+     "task_text": "Have a 3d Printer sample of Copper Ore of at least {/hr",
+     "requirement": 2.725359763578524e+32,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 454,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 302,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 455,
+     "task": 37,
+     "task_text": "Save up { bars of gold in Sailing",
+     "requirement": 1.2520259821167549e+30,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 456,
+     "task": 6,
+     "task_text": "Have { of the 3rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 1.1689572185237977e+29,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 457,
+     "task": 0,
+     "task_text": "Have a total of { STR or more",
+     "requirement": 521228847568,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 458,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 814900558,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 459,
+     "task": 24,
+     "task_text": "Have a total of { Waves, according to your Miniature Soul Apparatus",
+     "requirement": 2103,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 460,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 9.969099171305982e+227,
+     "bonus": 1,
+     "per_press": 0.03,
+     "head_after": "×",
+     "bonus_name": "Minehead"
+    },
+    {
+     "press": 461,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 790,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 462,
+     "task": 4,
+     "task_text": "Have { of the 1st type of Deathbringer Bones in your Grimoire",
+     "requirement": 6.863969933043091e+36,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 463,
+     "task": 33,
+     "task_text": "Reach Mining LV { or higher",
+     "requirement": 306,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 464,
+     "task": 53,
+     "task_text": "Reach Showdown { or higher at the Emperor's Castle in World 6",
+     "requirement": 257,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 465,
+     "task": 19,
+     "task_text": "Level up your Swift Steppin Bubble to at least LV {",
+     "requirement": 1711403042,
+     "bonus": 2,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Sushi"
+    },
+    {
+     "press": 466,
+     "task": 17,
+     "task_text": "Level up your Crystallin Stamp to at least LV {",
+     "requirement": 769,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 467,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 818481,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 468,
+     "task": 30,
+     "task_text": "Reach Laboratory LV { or higher",
+     "requirement": 1501,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 469,
+     "task": 10,
+     "task_text": "Level up your LUMBERBOB Statue to at least LV {",
+     "requirement": 802,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 470,
+     "task": 5,
+     "task_text": "Have { of the 2nd type of Windwalker Dust in your Compass",
+     "requirement": 5.104088571880967e+33,
+     "bonus": 3,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Arti. Odds"
+    },
+    {
+     "press": 471,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 2.8481445328210793e+25,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 472,
+     "task": 39,
+     "task_text": "Save up { Gaming Bits",
+     "requirement": 5.297988032698022e+233,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 473,
+     "task": 23,
+     "task_text": "Save up { Feathers for your pal Orion",
+     "requirement": 1.3033896688124417e+92,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 474,
+     "task": 1,
+     "task_text": "Have a total of { AGI or more",
+     "requirement": 1101552959110,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 475,
+     "task": 41,
+     "task_text": "Have a total Palette Multi of {x or higher in Gaming",
+     "requirement": 189759,
+     "bonus": 4,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Xtra"
+    },
+    {
+     "press": 476,
+     "task": 21,
+     "task_text": "Have a Construction Build Rate of at least {/hr",
+     "requirement": 8.151370980739605e+32,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 477,
+     "task": 16,
+     "task_text": "Have a {x Drop Rate multi or higher",
+     "requirement": 51175805,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 478,
+     "task": 8,
+     "task_text": "Level up your DRAGON Statue to at least LV {",
+     "requirement": 816,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 479,
+     "task": 32,
+     "task_text": "Reach Spelunking LV { or higher",
+     "requirement": 647,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 480,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 29,
+     "bonus": 5,
+     "per_press": 0.05,
+     "head_after": "×",
+     "bonus_name": "Spelunk"
+    },
+    {
+     "press": 481,
+     "task": 27,
+     "task_text": "Put a Tier { or better Ribbon on Yumi Peachring in Cooking",
+     "requirement": 29,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 482,
+     "task": 7,
+     "task_text": "Have { of the 4rd type of Arcane Cultist Tachyon in your Tesseract",
+     "requirement": 4.719205663509625e+26,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 483,
+     "task": 14,
+     "task_text": "Level up your TWOSOUL Statue to at least LV {",
+     "requirement": 823,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 484,
+     "task": 44,
+     "task_text": "Reach a total of { Total Career Wins in Summoning",
+     "requirement": 1016,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 485,
+     "task": 36,
+     "task_text": "Save up { Divinity PTS",
+     "requirement": 1.0815824123598237e+26,
+     "bonus": 6,
+     "per_press": 0.04,
+     "head_after": "×",
+     "bonus_name": "Cooking SPD"
+    },
+    {
+     "press": 486,
+     "task": 20,
+     "task_text": "Level up your Stable Jenius Bubble to at least LV {",
+     "requirement": 3524517289,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 487,
+     "task": 3,
+     "task_text": "Have a total of { LUK or more",
+     "requirement": 75903690215,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 488,
+     "task": 35,
+     "task_text": "Reach Divinity LV { or higher",
+     "requirement": 1318,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 489,
+     "task": 25,
+     "task_text": "Have a Breeding Mob with at least { power in your 1st storage slot",
+     "requirement": 1649108614,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 490,
+     "task": 48,
+     "task_text": "Find a total of { Crops, as shown by your Crop Scientist",
+     "requirement": 559,
+     "bonus": 7,
+     "per_press": 0.25,
+     "head_after": "×",
+     "bonus_name": "Crop Evo"
+    },
+    {
+     "press": 491,
+     "task": 40,
+     "task_text": "Evolve a total of { Plants in Gaming, as shown by your Elegant Seashell",
+     "requirement": 569091753062,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 492,
+     "task": 38,
+     "task_text": "Have a total Artifact Find Chance multi of {x or higher in Sailing",
+     "requirement": 55894540086,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 493,
+     "task": 18,
+     "task_text": "Level up your Roid Ragin Bubble to at least LV {",
+     "requirement": 4484170258,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 494,
+     "task": 50,
+     "task_text": "Have a total Spelunking POW of { or more",
+     "requirement": 3.761807107408468e+51,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 495,
+     "task": 29,
+     "task_text": "Have a Tome Score of at least { PTS",
+     "requirement": 1111836,
+     "bonus": 8,
+     "per_press": 5,
+     "head_after": "%",
+     "bonus_name": "Class XP"
+    },
+    {
+     "press": 496,
+     "task": 43,
+     "task_text": "Save up { White Essence in Summoning",
+     "requirement": 2.5232448288686017e+65,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 497,
+     "task": 55,
+     "task_text": "Save up { Fish for your pal Poppy",
+     "requirement": 1.5001854373277202e+62,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 498,
+     "task": 49,
+     "task_text": "Have a max damage range of { crystal damage, as shown in Player Info",
+     "requirement": 3.989968586887378e+20,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 499,
+     "task": 46,
+     "task_text": "Save up { Jade from the Ninja Castle",
+     "requirement": 1.4932217896051503e+204,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    },
+    {
+     "press": 500,
+     "task": 51,
+     "task_text": "Have a Best Depth of at least { in Chucklemire",
+     "requirement": 290,
+     "bonus": 0,
+     "per_press": 0.02,
+     "head_after": "×",
+     "bonus_name": "Res. XP"
+    }
+   ],
+   "constant": {
+    "head_before": "+"
+   },
+   "fields": [
+    "bonus",
+    "bonus_name",
+    "head_after",
+    "head_before",
+    "per_press",
+    "press",
+    "requirement",
+    "task",
+    "task_text"
+   ]
+  }
+ }
+}

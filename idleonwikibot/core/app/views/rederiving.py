@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.rederive import SECONDS_PER_BUILD, needs_rederiving
@@ -28,7 +29,7 @@ class Rederiving:
     rederive: bool = True
 
 
-class NeedsRederiving(Exception):
+class NeedsRederiving(Carried):
     """This pair has no usable re-derivation cached, so the page must build one."""
 
     def __init__(self, pending: Rederiving) -> None:

@@ -1,0 +1,832 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "slots": {
+   "key": "row",
+   "filters": [
+    "tab"
+   ],
+   "notes": {
+    "page": "Data:Obols Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "slot_heads": [
+     "Slot 1",
+     "Slot 2",
+     "Slot 3",
+     "Slot 4",
+     "Slot 5"
+    ]
+   },
+   "rows": [
+    {
+     "row": 1,
+     "tab": "personal",
+     "slots": [
+      {
+       "shape": "Square",
+       "level": 32
+      },
+      {
+       "shape": "Circle",
+       "level": 0
+      },
+      {
+       "shape": "Hexagon",
+       "level": 105
+      },
+      {
+       "shape": "Circle",
+       "level": 40
+      },
+      {
+       "shape": "Square",
+       "level": 60
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "tab": "personal",
+     "slots": [
+      {
+       "shape": "Circle",
+       "level": 25
+      },
+      {
+       "shape": "Circle",
+       "level": 130
+      },
+      {
+       "shape": "Circle",
+       "level": 152
+      },
+      {
+       "shape": "Circle",
+       "level": 48
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "tab": "personal",
+     "slots": [
+      {
+       "shape": "Square",
+       "level": 190
+      },
+      {
+       "shape": "Sparkle",
+       "level": 250
+      },
+      {
+       "shape": "Square",
+       "level": 140
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "tab": "personal",
+     "slots": [
+      {
+       "shape": "Circle",
+       "level": 112
+      },
+      {
+       "shape": "Circle",
+       "level": 210
+      },
+      {
+       "shape": "Circle",
+       "level": 170
+      },
+      {
+       "shape": "Circle",
+       "level": 80
+      }
+     ]
+    },
+    {
+     "row": 5,
+     "tab": "personal",
+     "slots": [
+      {
+       "shape": "Square",
+       "level": 120
+      },
+      {
+       "shape": "Circle",
+       "level": 98
+      },
+      {
+       "shape": "Hexagon",
+       "level": 180
+      },
+      {
+       "shape": "Circle",
+       "level": 70
+      },
+      {
+       "shape": "Square",
+       "level": 90
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "tab": "family",
+     "slots": [
+      {
+       "shape": "Circle",
+       "level": 60
+      },
+      {
+       "shape": "Circle",
+       "level": 250
+      },
+      {
+       "shape": "Square",
+       "level": 200
+      },
+      {
+       "shape": "Circle",
+       "level": 350
+      },
+      {
+       "shape": "Circle",
+       "level": 100
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "tab": "family",
+     "slots": [
+      {
+       "shape": "Circle",
+       "level": 1250
+      },
+      {
+       "shape": "Hexagon",
+       "level": 400
+      },
+      {
+       "shape": "Sparkle",
+       "level": 650
+      },
+      {
+       "shape": "Hexagon",
+       "level": 900
+      },
+      {
+       "shape": "Circle",
+       "level": 1500
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "tab": "family",
+     "slots": [
+      {
+       "shape": "Square",
+       "level": 1150
+      },
+      {
+       "shape": "Sparkle",
+       "level": 1200
+      },
+      {
+       "shape": "Sparkle",
+       "level": 2500
+      },
+      {
+       "shape": "Square",
+       "level": 2000
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "tab": "family",
+     "slots": [
+      {
+       "shape": "Circle",
+       "level": 2100
+      },
+      {
+       "shape": "Hexagon",
+       "level": 3000
+      },
+      {
+       "shape": "Sparkle",
+       "level": 5000
+      },
+      {
+       "shape": "Hexagon",
+       "level": 1750
+      },
+      {
+       "shape": "Circle",
+       "level": 400
+      }
+     ]
+    },
+    {
+     "row": 5,
+     "tab": "family",
+     "slots": [
+      {
+       "shape": "Circle",
+       "level": 160
+      },
+      {
+       "shape": "Circle",
+       "level": 875
+      },
+      {
+       "shape": "Square",
+       "level": 700
+      },
+      {
+       "shape": "Circle",
+       "level": 470
+      },
+      {
+       "shape": "Circle",
+       "level": 80
+      }
+     ]
+    }
+   ],
+   "shared": {
+    "by": [
+     "tab"
+    ],
+    "values": {
+     "=personal": {
+      "tab_caption": "Personal Obol Level Reqs"
+     },
+     "=family": {
+      "tab_caption": "Family Obol Level Reqs"
+     }
+    }
+   },
+   "fields": [
+    "row",
+    "slots",
+    "tab",
+    "tab_caption"
+   ]
+  },
+  "combining": {
+   "key": "what",
+   "notes": {
+    "page": "Data:Obols Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "tier_heads": [
+     "Bronze",
+     "Silver",
+     "Golden",
+     "Platinum",
+     "Dementia"
+    ]
+   },
+   "rows": [
+    {
+     "what": "Success",
+     "figure": "chance",
+     "values": [
+      0.25,
+      0.2,
+      0.166666666667,
+      0.142857142857,
+      0.125
+     ]
+    },
+    {
+     "what": "Lost Obol",
+     "figure": "chance",
+     "values": [
+      0.1,
+      0.05,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "what": "Frag. Cost",
+     "figure": "amount",
+     "values": [
+      2,
+      6,
+      14,
+      32,
+      80
+     ]
+    },
+    {
+     "what": "Gold Cost",
+     "figure": "coins",
+     "values": [
+      1414,
+      16750,
+      152218,
+      1196280,
+      9401508
+     ]
+    }
+   ],
+   "constant": {
+    "names": [
+     "Bronze",
+     "Silver",
+     "Golden",
+     "Platinum",
+     "Dementia"
+    ]
+   },
+   "fields": [
+    "figure",
+    "names",
+    "values",
+    "what"
+   ]
+  },
+  "reroll": {
+   "key": "stat",
+   "notes": {
+    "page": "Data:Obols Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "shape_heads": [
+     "Circle",
+     "Square",
+     "Hexagon",
+     "Sparkle"
+    ],
+    "footer": "Tier: Bronze 0, Silver 1, Golden 2, Platinum 3, Dementia 4, Hyper 5."
+   },
+   "rows": [
+    {
+     "stat": "Weapon Power",
+     "chances": [
+      {
+       "chance": 0,
+       "low": null,
+       "high_curve": null,
+       "high_text": null
+      },
+      {
+       "chance": 0,
+       "low": null,
+       "high_curve": null,
+       "high_text": null
+      },
+      {
+       "chance": 0.09090909090909091,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      },
+      {
+       "chance": 0.09090909090909091,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      }
+     ]
+    },
+    {
+     "stat": "Str",
+     "chances": [
+      {
+       "chance": 0.2,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.2,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.18181818181818182,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.18181818181818182,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      }
+     ]
+    },
+    {
+     "stat": "Agi",
+     "chances": [
+      {
+       "chance": 0.2,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.2,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.18181818181818182,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.18181818181818182,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      }
+     ]
+    },
+    {
+     "stat": "Wis",
+     "chances": [
+      {
+       "chance": 0.2,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.2,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.1818181818181818,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.1818181818181818,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      }
+     ]
+    },
+    {
+     "stat": "Luk",
+     "chances": [
+      {
+       "chance": 0.13333333333333336,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.13333333333333336,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.12121212121212122,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      },
+      {
+       "chance": 0.12121212121212122,
+       "low": -1,
+       "high_curve": {
+        "kind": "add",
+        "per": 1,
+        "base": 1,
+        "counter": "tier"
+       },
+       "high_text": null
+      }
+     ]
+    },
+    {
+     "stat": "Misc (an obol with one misc bonus)",
+     "chances": [
+      {
+       "chance": 0.2666666666666668,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      },
+      {
+       "chance": 0.2666666666666668,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      },
+      {
+       "chance": 0.24242424242424246,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      },
+      {
+       "chance": 0.24242424242424246,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      }
+     ]
+    },
+    {
+     "stat": "Misc 1 and Misc 2, each (an obol with two)",
+     "chances": [
+      {
+       "chance": 0.1333333333333334,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      },
+      {
+       "chance": 0.1333333333333334,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      },
+      {
+       "chance": 0.12121212121212123,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      },
+      {
+       "chance": 0.12121212121212123,
+       "low": -1,
+       "high_curve": null,
+       "high_text": "1"
+      }
+     ]
+    },
+    {
+     "stat": "Nothing (an obol with no misc bonus)",
+     "chances": [
+      {
+       "chance": 0.2666666666666668,
+       "low": null,
+       "high_curve": null,
+       "high_text": null
+      },
+      {
+       "chance": 0.2666666666666668,
+       "low": null,
+       "high_curve": null,
+       "high_text": null
+      },
+      {
+       "chance": 0.24242424242424246,
+       "low": null,
+       "high_curve": null,
+       "high_text": null
+      },
+      {
+       "chance": 0.24242424242424246,
+       "low": null,
+       "high_curve": null,
+       "high_text": null
+      }
+     ]
+    }
+   ],
+   "constant": {
+    "shapes": [
+     "Circle",
+     "Square",
+     "Hexagon",
+     "Sparkle"
+    ],
+    "tiers": [
+     {
+      "name": "Bronze",
+      "tier": 0
+     },
+     {
+      "name": "Silver",
+      "tier": 1
+     },
+     {
+      "name": "Golden",
+      "tier": 2
+     },
+     {
+      "name": "Platinum",
+      "tier": 3
+     },
+     {
+      "name": "Dementia",
+      "tier": 4
+     },
+     {
+      "name": "Hyper",
+      "tier": 5
+     }
+    ]
+   },
+   "fields": [
+    "chances",
+    "shapes",
+    "stat",
+    "tiers"
+   ]
+  },
+  "fragmenting": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Obols Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Bronze",
+     "tier": 0,
+     "combines": true,
+     "success": 0.25,
+     "loss": 0.1,
+     "fragmentCost": 2,
+     "coinCost": 1414,
+     "fragments": 1,
+     "fragmentsWithAchievement": 1,
+     "exceptions": []
+    },
+    {
+     "name": "Silver",
+     "tier": 1,
+     "combines": true,
+     "success": 0.2,
+     "loss": 0.05,
+     "fragmentCost": 6,
+     "coinCost": 16750,
+     "fragments": 3,
+     "fragmentsWithAchievement": 3,
+     "exceptions": []
+    },
+    {
+     "name": "Golden",
+     "tier": 2,
+     "combines": true,
+     "success": 0.166666666667,
+     "loss": 0,
+     "fragmentCost": 14,
+     "coinCost": 152218,
+     "fragments": 8,
+     "fragmentsWithAchievement": 9,
+     "exceptions": [
+      "Grumpy Obol of the Grandfrogger",
+      "Vigilant Obol of Ice Guard"
+     ]
+    },
+    {
+     "name": "Platinum",
+     "tier": 3,
+     "combines": true,
+     "success": 0.142857142857,
+     "loss": 0,
+     "fragmentCost": 32,
+     "coinCost": 1196280,
+     "fragments": 20,
+     "fragmentsWithAchievement": 24,
+     "exceptions": []
+    },
+    {
+     "name": "Dementia",
+     "tier": 4,
+     "combines": true,
+     "success": 0.125,
+     "loss": 0,
+     "fragmentCost": 80,
+     "coinCost": 9401508,
+     "fragments": 50,
+     "fragmentsWithAchievement": 60,
+     "exceptions": []
+    },
+    {
+     "name": "Hyper",
+     "tier": 5,
+     "combines": false,
+     "success": 0.111111111111,
+     "loss": 0,
+     "fragmentCost": 2,
+     "coinCost": 1414,
+     "fragments": 1,
+     "fragmentsWithAchievement": 1,
+     "exceptions": []
+    }
+   ],
+   "fields": [
+    "coinCost",
+    "combines",
+    "exceptions",
+    "fragmentCost",
+    "fragments",
+    "fragmentsWithAchievement",
+    "loss",
+    "name",
+    "success",
+    "tier"
+   ]
+  }
+ }
+}

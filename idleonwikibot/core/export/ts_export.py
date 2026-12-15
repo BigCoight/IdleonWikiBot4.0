@@ -26,6 +26,7 @@ from typing import Annotated, Any
 from pydantic import SerializeAsAny
 from pydantic.fields import FieldInfo
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
 from idleonwikibot.models._core.types import (
@@ -86,7 +87,7 @@ export class GameText extends String {
 """
 
 
-class UnsupportedType(TypeError):
+class UnsupportedType(Carried, TypeError):
     """A field annotation the TypeScript emitter has no rule for."""
 
     def __init__(self, model: str, field: str, annotation: Any) -> None:

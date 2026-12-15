@@ -1,0 +1,397 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "chips": {
+   "key": "index",
+   "notes": {
+    "page": "Data:Lab Rotation Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "index": 0,
+     "name": "Grounded Nanochip",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Grounded Nanochip.png"
+    },
+    {
+     "index": 1,
+     "name": "Grounded Motherboard",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Grounded Motherboard.png"
+    },
+    {
+     "index": 2,
+     "name": "Grounded Software",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Grounded Software.png"
+    },
+    {
+     "index": 3,
+     "name": "Grounded Processor",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Grounded Processor.png"
+    },
+    {
+     "index": 4,
+     "name": "Potato Chip",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Potato Chip.png"
+    },
+    {
+     "index": 5,
+     "name": "Conductive Nanochip",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Conductive Nanochip.png"
+    },
+    {
+     "index": 6,
+     "name": "Conductive Motherboard",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Conductive Motherboard.png"
+    },
+    {
+     "index": 7,
+     "name": "Conductive Software",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Conductive Software.png"
+    },
+    {
+     "index": 8,
+     "name": "Conductive Processor",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Conductive Processor.png"
+    },
+    {
+     "index": 9,
+     "name": "Chocolatey Chip",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Chocolatey Chip.png"
+    },
+    {
+     "index": 10,
+     "name": "Galvanic Nanochip",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Galvanic Nanochip.png"
+    },
+    {
+     "index": 11,
+     "name": "Galvanic Motherboard",
+     "slots": [
+      1,
+      2
+     ],
+     "file": "Lab - Galvanic Motherboard.png"
+    },
+    {
+     "index": 12,
+     "name": "Galvanic Software",
+     "slots": [
+      2
+     ],
+     "file": "Lab - Galvanic Software.png"
+    },
+    {
+     "index": 13,
+     "name": "Galvanic Processor",
+     "slots": [
+      2
+     ],
+     "file": "Lab - Galvanic Processor.png"
+    },
+    {
+     "index": 14,
+     "name": "Wood Chip",
+     "slots": [
+      2
+     ],
+     "file": "Lab - Wood Chip.png"
+    },
+    {
+     "index": 15,
+     "name": "Silkrode Nanochip",
+     "slots": [
+      2
+     ],
+     "file": "Lab - Silkrode Nanochip.png"
+    },
+    {
+     "index": 16,
+     "name": "Silkrode Motherboard",
+     "slots": [
+      2
+     ],
+     "file": "Lab - Silkrode Motherboard.png"
+    },
+    {
+     "index": 17,
+     "name": "Silkrode Software",
+     "slots": [
+      2
+     ],
+     "file": "Lab - Silkrode Software.png"
+    },
+    {
+     "index": 18,
+     "name": "Silkrode Processor",
+     "slots": [
+      2
+     ],
+     "swap": 8,
+     "swapWhen": "withoutBling",
+     "file": "Lab - Silkrode Processor.png"
+    },
+    {
+     "index": 19,
+     "name": "Poker Chip",
+     "slots": [
+      2
+     ],
+     "swap": 9,
+     "swapWhen": "withoutBling",
+     "file": "Lab - Poker Chip.png"
+    },
+    {
+     "index": 20,
+     "name": "Omega Nanochip",
+     "slots": [
+      2
+     ],
+     "swap": 10,
+     "swapWhen": "withoutBling",
+     "file": "Lab - Omega Nanochip.png"
+    },
+    {
+     "index": 21,
+     "name": "Omega Motherboard",
+     "slots": [
+      2
+     ],
+     "swap": 11,
+     "swapWhen": "always",
+     "file": "Lab - Omega Motherboard.png"
+    }
+   ],
+   "fields": [
+    "file",
+    "index",
+    "name",
+    "slots",
+    "swap",
+    "swapWhen"
+   ]
+  },
+  "jewels": {
+   "key": "index",
+   "notes": {
+    "page": "Data:Lab Rotation Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "index": 0,
+     "name": "Amethyst Rhinestone",
+     "file": "Console Jewel Amethyst Rhinestone.png"
+    },
+    {
+     "index": 1,
+     "name": "Purple Navette",
+     "file": "Console Jewel Purple Navette.png"
+    },
+    {
+     "index": 2,
+     "name": "Purple Rhombol",
+     "file": "Console Jewel Purple Rhombol.png"
+    },
+    {
+     "index": 3,
+     "name": "Sapphire Rhinestone",
+     "file": "Console Jewel Sapphire Rhinestone.png"
+    },
+    {
+     "index": 4,
+     "name": "Sapphire Navette",
+     "file": "Console Jewel Sapphire Navette.png"
+    },
+    {
+     "index": 5,
+     "name": "Sapphire Rhombol",
+     "file": "Console Jewel Sapphire Rhombol.png"
+    },
+    {
+     "index": 6,
+     "name": "Sapphire Pyramite",
+     "file": "Console Jewel Sapphire Pyramite.png"
+    },
+    {
+     "index": 7,
+     "name": "Pyrite Rhinestone",
+     "file": "Console Jewel Pyrite Rhinestone.png"
+    },
+    {
+     "index": 8,
+     "name": "Pyrite Navette",
+     "file": "Console Jewel Pyrite Navette.png"
+    },
+    {
+     "index": 9,
+     "name": "Pyrite Rhombol",
+     "file": "Console Jewel Pyrite Rhombol.png"
+    },
+    {
+     "index": 10,
+     "name": "Pyrite Pyramite",
+     "file": "Console Jewel Pyrite Pyramite.png"
+    },
+    {
+     "index": 11,
+     "name": "Emerald Rhinestone",
+     "file": "Console Jewel Emerald Rhinestone.png"
+    },
+    {
+     "index": 12,
+     "name": "Emerald Navette",
+     "file": "Console Jewel Emerald Navette.png"
+    },
+    {
+     "index": 13,
+     "name": "Emerald Rhombol",
+     "file": "Console Jewel Emerald Rhombol.png"
+    },
+    {
+     "index": 14,
+     "name": "Emerald Pyramite",
+     "file": "Console Jewel Emerald Pyramite.png"
+    },
+    {
+     "index": 15,
+     "name": "Emerald Ulthurite",
+     "file": "Console Jewel Emerald Ulthurite.png"
+    },
+    {
+     "index": 16,
+     "name": "Black Diamond Rhinestone",
+     "file": "Console Jewel Black Diamond Rhinestone.png"
+    },
+    {
+     "index": 17,
+     "name": "Black Diamond Ulthurite",
+     "file": "Console Jewel Black Diamond Ulthurite.png"
+    },
+    {
+     "index": 18,
+     "name": "Pure Opal Rhinestone",
+     "swap": 8,
+     "swapWhen": "withoutBling",
+     "file": "Console Jewel Pure Opal Rhinestone.png"
+    },
+    {
+     "index": 19,
+     "name": "Pure Opal Navette",
+     "swap": 9,
+     "swapWhen": "withoutBling",
+     "file": "Console Jewel Pure Opal Navette.png"
+    },
+    {
+     "index": 20,
+     "name": "Pure Opal Rhombol",
+     "swap": 10,
+     "swapWhen": "withoutBling",
+     "file": "Console Jewel Pure Opal Rhombol.png"
+    },
+    {
+     "index": 21,
+     "name": "Deadly Wrath Jewel",
+     "swap": 11,
+     "swapWhen": "always",
+     "file": "Console Jewel Deadly Wrath Jewel.png"
+    },
+    {
+     "index": 22,
+     "name": "North Winds Jewel",
+     "swap": 12,
+     "swapWhen": "always",
+     "file": "Console Jewel North Winds Jewel.png"
+    },
+    {
+     "index": 23,
+     "name": "Eternal Energy Jewel",
+     "swap": 13,
+     "swapWhen": "always",
+     "file": "Console Jewel Eternal Energy Jewel.png"
+    }
+   ],
+   "constant": {
+    "slots": [
+     3
+    ]
+   },
+   "fields": [
+    "file",
+    "index",
+    "name",
+    "slots",
+    "swap",
+    "swapWhen"
+   ]
+  },
+  "roll": {
+   "key": "key",
+   "values": {
+    "weekSeconds": 604800,
+    "rollScale": 1000,
+    "slotSeeds": [
+     0,
+     500,
+     1000
+    ],
+    "chipOneShort": 10,
+    "slotStep": 500,
+    "rerollStep": 765,
+    "rerollAttempts": 100,
+    "bling": "Laboratory Bling",
+    "blingText": "Adds 3 new Jewels to unlock at the Jewel Spinner in W4 Town. Or, get one for free every 700 total Lab LV as shown in Rift Skill Mastery.",
+    "blingNote": "The game's text says Laboratory Bling adds new jewels; the code also lets chip slot 2 show Silkrode Processor, Poker Chip and Omega Nanochip only with it bought, and shows the chip 10 places earlier in the list without it."
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

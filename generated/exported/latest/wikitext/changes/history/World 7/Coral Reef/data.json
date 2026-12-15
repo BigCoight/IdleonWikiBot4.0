@@ -1,0 +1,907 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 7",
+ "system": "Coral Reef",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Upgrade 1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Orange...",
+         "after": "Instantly gives +{1 per level} Shells for the Luminous Menagerie!"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Cost base",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "before": "{{Numdisplay|1.5}}",
+         "after": "{{Numdisplay|2.7}}"
+        },
+        {
+         "label": "Mark curves",
+         "inside": [
+          {
+           "label": "{",
+           "after": "{1 per level}",
+           "first": true
+          },
+          {
+           "label": "At level 100 · 1,000 · 10,000 · 100,000",
+           "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Coral Reef Upgrade",
+     "place": [
+      "World 7",
+      "Coral Reef"
+     ],
+     "repository": "CoralReefUpgradeRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, +{10 per level}% Divinity EXP gain for all!",
+         "after": "Lets you click the volcano, linking the divinity of your choice to ALL players! Also, {1 + 0.1 per level}x Divinity EXP gain for all!"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Unlock level",
+         "before": "{{Numdisplay|1250}}",
+         "after": "{{Numdisplay|1200}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Unlock level",
+         "before": "{{Numdisplay|1700}}",
+         "after": "{{Numdisplay|1500}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Unlock level",
+         "before": "{{Numdisplay|2200}}",
+         "after": "{{Numdisplay|1750}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You can Transmute Divinity PTS into Singularity Spirals! Get Time Elapse by claiming Divinity AFK. Also, {1 + 1 per level}x Div PTS"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus",
+         "inside": [
+          {
+           "label": "Kind",
+           "after": "linear"
+          },
+          {
+           "label": "Per",
+           "after": "{{Numdisplay|100}}"
+          }
+         ]
+        },
+        {
+         "label": "Unlock level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|101}} · {{Numdisplay|1001}} · {{Numdisplay|10001}} · {{Numdisplay|100001}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "The base value of the Transmute, which is based on how many Divinity PTS you have, is now {1 + 0.1 per level}x higher!"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus",
+         "inside": [
+          {
+           "label": "Kind",
+           "after": "linear"
+          },
+          {
+           "label": "Per",
+           "after": "{{Numdisplay|10}}"
+          }
+         ]
+        },
+        {
+         "label": "Unlock level",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}} · {{Numdisplay|10001}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Your Divinity EXP gain for all characters is boosted by a staggering {1 + 0.5 per level}x"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus",
+         "inside": [
+          {
+           "label": "Kind",
+           "after": "linear"
+          },
+          {
+           "label": "Per",
+           "after": "{{Numdisplay|50}}"
+          }
+         ]
+        },
+        {
+         "label": "Unlock level",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}} · {{Numdisplay|50001}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You now get Time Elapsed when claiming any AFK Gains, not just from Divinity skill! However, you only get $% as many hours."
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus",
+         "inside": [
+          {
+           "label": "Bonus curve",
+           "after": "{125 × level ÷ (100 + level)}"
+          },
+          {
+           "label": "Kind",
+           "after": "curve"
+          },
+          {
+           "label": "Most",
+           "after": "{{Numdisplay|125}}"
+          },
+          {
+           "label": "Half",
+           "after": "{{Numdisplay|100}}"
+          },
+          {
+           "label": "At level 100 · 1,000 · 10,000 · 100,000",
+           "after": "{{Numdisplay|62.5}} · {{Numdisplay|113.6363636}} · {{Numdisplay|123.7623762}} · {{Numdisplay|124.8751249}}"
+          }
+         ]
+        },
+        {
+         "label": "Unlock level",
+         "after": "{{Numdisplay|8000}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts your Lumi hourly gain over at the Luminous Menagerie by a massive {1 + 0.05 per level}x"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.85}}"
+        },
+        {
+         "label": "Bonus",
+         "inside": [
+          {
+           "label": "Kind",
+           "after": "linear"
+          },
+          {
+           "label": "Per",
+           "after": "{{Numdisplay|5}}"
+          }
+         ]
+        },
+        {
+         "label": "Unlock level",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6}} · {{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Each God Rank above 25 now also gives {1 + 0.01 per level}x DMG to all players!"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.85}}"
+        },
+        {
+         "label": "Bonus",
+         "inside": [
+          {
+           "label": "Kind",
+           "after": "linear"
+          },
+          {
+           "label": "Per",
+           "after": "{{Numdisplay|1}}"
+          }
+         ]
+        },
+        {
+         "label": "Unlock level",
+         "after": "{{Numdisplay|12000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}}"
+        }
+       ]
+      }
+     ],
+     "table": "Coral Kid Upgrade",
+     "place": [
+      "World 7",
+      "Coral Reef",
+      "Coral Kid"
+     ],
+     "repository": "CoralKidUpgradeRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Crescent Shrine",
+       "key": "6",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% Lumi Gains"
+        }
+       ]
+      }
+     ],
+     "table": "Dancing Coral Upgrade",
+     "place": [
+      "World 7",
+      "Coral Reef",
+      "Dancing Coral"
+     ],
+     "repository": "DancingCoralUpgradeRepo"
+    }
+   ],
+   "size": 28940
+  },
+  {
+   "build": "1.20c",
+   "old": "1.20b",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Summereading Shrine",
+       "key": "5",
+       "picture": "Summereading Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|10000}}",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% Minehead DMG潤Money"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Crescent Shrine",
+       "key": "6",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|25000}}",
+         "after": "{{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Undead Shrine",
+       "key": "7",
+       "picture": "Undead Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|100000}}",
+         "after": "{{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Primordial Shrine",
+       "key": "8",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|500000}}",
+         "after": "{{Numdisplay|250000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Dancing Coral Upgrade",
+     "place": [
+      "World 7",
+      "Coral Reef",
+      "Dancing Coral"
+     ],
+     "repository": "DancingCoralUpgradeRepo"
+    }
+   ],
+   "size": 6470
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Upgrade 2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Cost scaling",
+         "before": "{{Numdisplay|1.65}}",
+         "after": "{{Numdisplay|1.75}}"
+        }
+       ]
+      },
+      {
+       "name": "Upgrade 3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Cost scaling",
+         "before": "{{Numdisplay|1.55}}",
+         "after": "{{Numdisplay|1.65}}"
+        }
+       ]
+      },
+      {
+       "name": "Upgrade 4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Cost scaling",
+         "before": "{{Numdisplay|1.5}}",
+         "after": "{{Numdisplay|1.6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Coral Reef Upgrade",
+     "place": [
+      "World 7",
+      "Coral Reef"
+     ],
+     "repository": "CoralReefUpgradeRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Clover Shrine",
+       "key": "4",
+       "picture": "Clover Shrine.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% Research EXP"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Dancing Coral Upgrade",
+     "place": [
+      "World 7",
+      "Coral Reef",
+      "Dancing Coral"
+     ],
+     "repository": "DancingCoralUpgradeRepo"
+    }
+   ],
+   "size": 6065
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Upgrade 0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Every day you play, your Grind Time bubble gets +x LVs"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        }
+       ]
+      },
+      {
+       "name": "Upgrade 1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Orange..."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Upgrade 2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Adds a new bonus to your Tome's Epilogue in World 4, which goes up with your Tome Score!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.65}}"
+        }
+       ]
+      },
+      {
+       "name": "Upgrade 3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Adds a new mini 'Ninja Knowledge' upgrade, level it up with your Jade!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.55}}"
+        }
+       ]
+      },
+      {
+       "name": "Upgrade 4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "The Gallery gives +x% higher bonuses,<br>and has +x more slots for Trophies"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Upgrade 5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Blue..."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Coral Reef Upgrade",
+     "place": [
+      "World 7",
+      "Coral Reef"
+     ],
+     "repository": "CoralReefUpgradeRepo",
+     "arrived": true
+    },
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Woodular Shrine",
+       "key": "0",
+       "picture": "Woodular Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{2 per level}% Daily Reef Coral"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Isaccian Shrine",
+       "key": "1",
+       "picture": "Isaccian Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% Spelunking POW"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Crystal Shrine",
+       "key": "2",
+       "picture": "Crystal Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% Spelunking Amber gain"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pantheon Shrine",
+       "key": "3",
+       "picture": "Pantheon Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.04 per level}x Class EXP gain"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5}} · {{Numdisplay|41}} · {{Numdisplay|401}} · {{Numdisplay|4001}}"
+        }
+       ]
+      },
+      {
+       "name": "Clover Shrine",
+       "key": "4",
+       "picture": "Clover Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% who knows"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Summereading Shrine",
+       "key": "5",
+       "picture": "Summereading Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% who knows"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Crescent Shrine",
+       "key": "6",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% who knows"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Undead Shrine",
+       "key": "7",
+       "picture": "Undead Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% who knows"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Primordial Shrine",
+       "key": "8",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% who knows"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Dancing Coral Upgrade",
+     "place": [
+      "World 7",
+      "Coral Reef",
+      "Dancing Coral"
+     ],
+     "repository": "DancingCoralUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 29335,
+   "arrived": true
+  }
+ ]
+}

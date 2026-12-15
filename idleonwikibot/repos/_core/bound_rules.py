@@ -22,7 +22,7 @@ def bound(row: Model, terms: tuple[tuple[str, str], ...]) -> dict[str, GameValue
     found: dict[str, GameValue] = {}
     for term, name in terms:
         value = field_value(row, name)
-        if isinstance(value, int | float | str):
+        if isinstance(value, (int, float, str)):
             found[term] = value
     return found if len(found) == len(terms) else None
 

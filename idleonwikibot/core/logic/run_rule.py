@@ -42,7 +42,7 @@ from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.arithmetic import whole
-from idleonwikibot.core.extract.errors import ExtractionError
+from idleonwikibot.core.extract.errors import Carried, ExtractionError
 from idleonwikibot.core.extract.evaluate import Evaluator
 from idleonwikibot.core.extract.evaluate_body import NO_RETURN, Unreturned
 from idleonwikibot.core.extract.evaluate_values import (
@@ -69,7 +69,7 @@ def refused_problem(repository: str, what: str, error: Exception) -> str:
     return f"{repository}: {what} {REFUSED}: {error}"
 
 
-class ReadsSave(RuleRefused):
+class ReadsSave(Carried, RuleRefused):
     """A refusal its repository means: the value is the player's own state.
 
     A screen's number that reads a station's fuel, or a fill that is text, has

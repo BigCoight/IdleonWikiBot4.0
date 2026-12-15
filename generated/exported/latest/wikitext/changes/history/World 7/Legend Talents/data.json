@@ -1,0 +1,118 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 7",
+ "system": "Legend Talents",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Talent",
+     "changed": [
+      {
+       "name": "Obsolete No More",
+       "key": "Obsolete No More",
+       "picture": "Legend Talent 36.png",
+       "fields": [
+        {
+         "label": "Bonus value",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "before": "All them big words above will become true",
+         "after": "Perma Metal Detector, and {1 + 0.25 per level}x Equinox Bar Fill Rate"
+        },
+        {
+         "label": "Description",
+         "before": "The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget",
+         "after": "The Metal Detector bonus from Equinox Valley no longer resets when you find a new best nugget. Also, {1 + 0.25 per level}x Equinox Bar Fill Rate"
+        },
+        {
+         "label": "At level 1",
+         "before": "{{Numdisplay|1.01}}",
+         "after": "{{Numdisplay|1.25}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Minehead My Beloved",
+       "key": "Minehead My Beloved",
+       "picture": "Legend Talent 41.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.5 per level}x Minehead Currency and DMG"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.5 per level}x Minehead Currency Gain and Damage. Also, opponent gets -1 Depth Charge the 1st, 3rd, and 5th time you upgrade this!"
+        },
+        {
+         "label": "Menagerie unlock",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "At level 6",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Time Jelly Operation",
+       "key": "Two Time Jelly Operation",
+       "picture": "Legend Talent 42.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.5 per level}x Jelly Operator DMG"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.5 per level}x Jelly Operator Damage. Also, you get +1 Slot Unlock to use the 1st, 3rd, and 5th time you upgrade this!"
+        },
+        {
+         "label": "Menagerie unlock",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "At level 6",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Legend Talent",
+     "place": [
+      "World 7",
+      "Legend Talents"
+     ],
+     "repository": "LegendTalentRepo"
+    }
+   ],
+   "size": 10180
+  }
+ ]
+}

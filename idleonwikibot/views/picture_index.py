@@ -31,6 +31,7 @@ from dataclasses import dataclass, field
 from functools import cache, cached_property
 from pathlib import Path
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.base import Model
@@ -60,7 +61,7 @@ SPRITES = "assets/data/"
 
 
 
-class MissingIndex(FileNotFoundError):
+class MissingIndex(Carried, FileNotFoundError):
     """A build has no picture index yet."""
 
     def __init__(self, label: str, path: Path) -> None:

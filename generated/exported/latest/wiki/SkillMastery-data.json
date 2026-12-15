@@ -1,0 +1,967 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "skills": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Mining",
+     "skill": 0,
+     "word": "MINING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% MINING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+10% MINING EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "ALL MINING CARDS ARE NOW PASSIVE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Mining Skill Icon.png"
+    },
+    {
+     "name": "Smithing",
+     "skill": 1,
+     "word": "SMITHING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% SMITHING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+25% FORGE ORE CAPACITY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Smithing.png"
+    },
+    {
+     "name": "Chopping",
+     "skill": 2,
+     "word": "CHOPPING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% CHOPPING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+10% CHOPPING EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "ALL CHOPPING CARDS ARE NOW PASSIVE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Choppin Skill Icon.png"
+    },
+    {
+     "name": "Fishing",
+     "skill": 3,
+     "word": "FISHING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% FISHING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+10% FISHING EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "ALL FISHING CARDS ARE NOW PASSIVE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Fishing Skill Icon.png"
+    },
+    {
+     "name": "Alchemy",
+     "skill": 4,
+     "word": "ALCHEMY",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% ALCHEMY EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+5% ALL LIQUID CAP"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Alchemy Skill Icon.png"
+    },
+    {
+     "name": "Catching",
+     "skill": 5,
+     "word": "CATCHING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% CATCHING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+10% CATCHING EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "ALL CATCHING CARDS ARE NOW PASSIVE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Catching Skill Icon.png"
+    },
+    {
+     "name": "Trapping",
+     "skill": 6,
+     "word": "TRAPPING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% TRAPPING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+10% TRAPPING EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "ALL TRAPPING CARDS ARE NOW PASSIVE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Trapping Skill Icon.png"
+    },
+    {
+     "name": "Construction",
+     "skill": 7,
+     "word": "CONSTRUCTION",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% CONSTRUCTION EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+15% SHRINE LV UP RATE"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Construction Skill Icon.png"
+    },
+    {
+     "name": "Worship",
+     "skill": 8,
+     "word": "WORSHIP",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% WORSHIP EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+10% WORSHIP EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "ALL WORSHIP CARDS ARE NOW PASSIVE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Worship Skill Icon.png"
+    },
+    {
+     "name": "Cooking",
+     "skill": 9,
+     "word": "COOKING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% COOKING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+10% COOKING EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Cooking Skill Icon.png"
+    },
+    {
+     "name": "Breeding",
+     "skill": 10,
+     "word": "BREEDING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% BREEDING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+15% EGG INCUBATION SPEED"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Breeding Skill Icon.png"
+    },
+    {
+     "name": "Laboratory",
+     "skill": 11,
+     "word": "LABORATORY",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% LABORATORY EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+10% LABORATORY EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Laboratory Skill Icon.png"
+    },
+    {
+     "name": "Sailing",
+     "skill": 12,
+     "word": "SAILING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% SAILING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+15% BOAT SAILING SPEED"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Sailing Skill Icon.png"
+    },
+    {
+     "name": "Divinity",
+     "skill": 13,
+     "word": "DIVINITY",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% DIVINITY EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+15% DIVINITY PTS GAINED"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Divinity Skill Icon.png"
+    },
+    {
+     "name": "Gaming",
+     "skill": 14,
+     "word": "GAMING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% GAMING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "1.15X GAMING BITS GAINED"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Gaming Skill Icon.png"
+    },
+    {
+     "name": "Farming",
+     "skill": 15,
+     "word": "FARMING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% FARMING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "1.15X CROP EVO CHANCE"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Farming Skill Icon.png"
+    },
+    {
+     "name": "Sneaking",
+     "skill": 16,
+     "word": "SNEAKING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% SNEAKING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "1.10X JADE COIN GAIN"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Sneaking Class Icon.png"
+    },
+    {
+     "name": "Summoning",
+     "skill": 17,
+     "word": "SUMMONING",
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% SUMMONING EXP GAIN"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "1.10X ESSENCE GAIN"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+5% TOTAL DAMAGE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+10% ALL SKILL EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+5% ALL SKILL EFFICIENCY"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+1% PRINTER OUTPUT"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+25% ALL SKILL EXP"
+      }
+     ],
+     "icon": "Summoning Class Icon.png"
+    },
+    {
+     "name": "Spelunking",
+     "skill": 18,
+     "word": null,
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+25% SPELUNKING EXP"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+30% SPELUNKING EFFICIENCY"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "ALL SPELUNKING CARDS ARE NOW PASSIVE"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+15 MAX STAMINA FOR EVERYONE"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+3 DAILY PAGE READS"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "+10% STAMINA REGEN RATE"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "1.50X ALL AMBER GAIN"
+      }
+     ],
+     "icon": "Spelunking Skill Icon.png"
+    },
+    {
+     "name": "Research",
+     "skill": 19,
+     "word": null,
+     "lines": [
+      {
+       "line": 0,
+       "level": 150,
+       "bonus": "+10% RESEARCH EXP"
+      },
+      {
+       "line": 1,
+       "level": 200,
+       "bonus": "+1 MINIMUM ROLL FOR OBSERVATIONS"
+      },
+      {
+       "line": 2,
+       "level": 300,
+       "bonus": "+1 RESEARCH PTS"
+      },
+      {
+       "line": 3,
+       "level": 400,
+       "bonus": "+15% RESEARCH EXP"
+      },
+      {
+       "line": 4,
+       "level": 500,
+       "bonus": "+1 RESEARCH PTS"
+      },
+      {
+       "line": 5,
+       "level": 750,
+       "bonus": "1.10X RESEARCH EXP"
+      },
+      {
+       "line": 6,
+       "level": 1000,
+       "bonus": "+1 MAX ROLL FOR OBSERVATIONS"
+      }
+     ],
+     "icon": "Research Skill Icon.png"
+    }
+   ],
+   "fields": [
+    "icon",
+    "lines",
+    "name",
+    "skill",
+    "word"
+   ]
+  },
+  "construct": {
+   "key": "level",
+   "rows": [
+    {
+     "level": 250,
+     "line": 0,
+     "bonus": "+1% REFINERY SPD PER 10 TOT LV"
+    },
+    {
+     "level": 500,
+     "line": 1,
+     "bonus": "+35 MAX LV FOR TRAPPER DRONE"
+    },
+    {
+     "level": 750,
+     "line": 2,
+     "bonus": "+2% DMG PER 10 TOT LV OVER 750"
+    },
+    {
+     "level": 1000,
+     "line": 3,
+     "bonus": "+100 MAX LV FOR TALENT LIBRARY IN CONSTRUCTION"
+    },
+    {
+     "level": 1250,
+     "line": 4,
+     "bonus": "+5% BUILD SPD PER 10 TOT LV OVER 1250"
+    },
+    {
+     "level": 1500,
+     "line": 5,
+     "bonus": "+100 MAX LV FOR ALL SHRINES"
+    },
+    {
+     "level": 2500,
+     "line": 6,
+     "bonus": "+30 MAX LV FOR ALL WIZARD TOWERS"
+    }
+   ],
+   "fields": [
+    "bonus",
+    "level",
+    "line"
+   ]
+  },
+  "sneak": {
+   "key": "rank",
+   "rows": [
+    {
+     "rank": 1,
+     "text": "Gemstone Ninja Knowledge { +30% DROP RATE"
+    },
+    {
+     "rank": 2,
+     "text": "New Gold Charms added { +10% ALL STAT"
+    },
+    {
+     "rank": 3,
+     "text": "Bargain Ninja Knowledge { +5 All Talent LV"
+    },
+    {
+     "rank": 4,
+     "text": "+30 Max LV for Sneaking Items { 1.10# DMG MULTI"
+    },
+    {
+     "rank": 5,
+     "text": "Centurion Ninja Knowledge { +10% DAILY CORAL"
+    },
+    {
+     "rank": 6,
+     "text": "Haha yea there's no bonus here yet."
+    },
+    {
+     "rank": 7,
+     "text": "Haha yea there's no bonus here yet."
+    },
+    {
+     "rank": 8,
+     "text": "Haha yea there's no bonus here yet."
+    }
+   ],
+   "fields": [
+    "rank",
+    "text"
+   ]
+  }
+ }
+}

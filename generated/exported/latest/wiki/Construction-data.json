@@ -1,0 +1,2279 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "flags": {
+   "key": "row",
+   "values": {
+    "c_heads": [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "head_rows": [
+     "! colspan=\"12\" | Main Board Flag Requirements"
+    ]
+   },
+   "rows": [
+    {
+     "row": 1,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 250000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 17500000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 300000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 100000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 31250
+      },
+      {
+       "kind": "requirement",
+       "requirement": 31250
+      },
+      {
+       "kind": "requirement",
+       "requirement": 100000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 300000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 17500000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 250000000
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 50000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 187500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 8750
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 625
+      },
+      {
+       "kind": "requirement",
+       "requirement": 625
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 8750
+      },
+      {
+       "kind": "requirement",
+       "requirement": 187500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000000
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 17500000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 312500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 15000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 225
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "requirement",
+       "requirement": 225
+      },
+      {
+       "kind": "requirement",
+       "requirement": 15000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 312500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 17500000
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 2500000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 3250
+      },
+      {
+       "kind": "requirement",
+       "requirement": 100
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "requirement",
+       "requirement": 100
+      },
+      {
+       "kind": "requirement",
+       "requirement": 3250
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 2500000
+      }
+     ]
+    },
+    {
+     "row": 5,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 2500000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 3250
+      },
+      {
+       "kind": "requirement",
+       "requirement": 100
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "requirement",
+       "requirement": 100
+      },
+      {
+       "kind": "requirement",
+       "requirement": 3250
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 2500000
+      }
+     ]
+    },
+    {
+     "row": 6,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 17500000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 312500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 15000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 225
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "open",
+       "requirement": null
+      },
+      {
+       "kind": "requirement",
+       "requirement": 225
+      },
+      {
+       "kind": "requirement",
+       "requirement": 15000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 312500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 17500000
+      }
+     ]
+    },
+    {
+     "row": 7,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 50000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 187500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 8750
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 625
+      },
+      {
+       "kind": "requirement",
+       "requirement": 625
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 8750
+      },
+      {
+       "kind": "requirement",
+       "requirement": 187500
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000000
+      }
+     ]
+    },
+    {
+     "row": 8,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 250000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 17500000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 300000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 100000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 31250
+      },
+      {
+       "kind": "requirement",
+       "requirement": 31250
+      },
+      {
+       "kind": "requirement",
+       "requirement": 100000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 300000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 17500000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 50000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 250000000
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "row",
+    "slots"
+   ]
+  },
+  "tinyFlags": {
+   "key": "row",
+   "values": {
+    "c_heads": [
+     "",
+     ""
+    ],
+    "head_rows": [
+     "! colspan=\"2\" | Tiny Cogs",
+     "! Column 1 !! Column 2"
+    ]
+   },
+   "rows": [
+    {
+     "row": 1,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 5000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1.00663296e+16
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 200000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 4.36207616e+16
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 1600000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1.879048192e+17
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 9600000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 8.05306368e+17
+      }
+     ]
+    },
+    {
+     "row": 5,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 51200000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 3.4359738368e+18
+      }
+     ]
+    },
+    {
+     "row": 6,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 256000000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1.46028888064e+19
+      }
+     ]
+    },
+    {
+     "row": 7,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 1228800000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 6.18475290624e+19
+      }
+     ]
+    },
+    {
+     "row": 8,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 5734400000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 2.611340115968e+20
+      }
+     ]
+    },
+    {
+     "row": 9,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 26214400000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1.099511627776e+21
+      }
+     ]
+    },
+    {
+     "row": 10,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 117964800000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 4.6179488366592e+21
+      }
+     ]
+    },
+    {
+     "row": 11,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 524288000000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 1.93514046488576e+22
+      }
+     ]
+    },
+    {
+     "row": 12,
+     "slots": [
+      {
+       "kind": "requirement",
+       "requirement": 2306867200000000
+      },
+      {
+       "kind": "requirement",
+       "requirement": 8.09240558043136e+22
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "row",
+    "slots"
+   ]
+  },
+  "tinyCogs": {
+   "key": "tier",
+   "values": {
+    "k_heads": [
+     "Total Flaggy Rate",
+     "Total Build Rate",
+     "Total Construction XP"
+    ],
+    "start": {
+     "startCap": 2,
+     "climbs": 9,
+     "climbChance": 0.5,
+     "tierCap": 9,
+     "square": {
+      "name": "Adequate Sized, Actually",
+      "perLevel": 50,
+      "maxLevel": 2
+     },
+     "shapes": [
+      1.15,
+      1.6
+     ],
+     "jelly": {
+      "name": "Cosmico",
+      "bonus": 20
+     },
+     "unlockRaises": "cap"
+    }
+   },
+   "rows": [
+    {
+     "tier": 1,
+     "tier_shown": "T1",
+     "chance": 0.5,
+     "chance_most": 0,
+     "multipliers": [
+      "1.5x",
+      "2x",
+      "1.25x"
+     ]
+    },
+    {
+     "tier": 2,
+     "tier_shown": "T2",
+     "chance": 0.25,
+     "chance_most": 0,
+     "multipliers": [
+      "2.2x",
+      "3.4x",
+      "1.6x"
+     ]
+    },
+    {
+     "tier": 3,
+     "tier_shown": "T3",
+     "chance": 0.125,
+     "chance_most": 0.5,
+     "multipliers": [
+      "4.5x",
+      "8x",
+      "2.75x"
+     ]
+    },
+    {
+     "tier": 4,
+     "tier_shown": "T4",
+     "chance": 0.0625,
+     "chance_most": 0.25,
+     "multipliers": [
+      "9x",
+      "17x",
+      "5x"
+     ]
+    },
+    {
+     "tier": 5,
+     "tier_shown": "T5",
+     "chance": 0.03125,
+     "chance_most": 0.125,
+     "multipliers": [
+      "16.3x",
+      "31.6x",
+      "8.65x"
+     ]
+    },
+    {
+     "tier": 6,
+     "tier_shown": "T6",
+     "chance": 0.015625,
+     "chance_most": 0.0625,
+     "multipliers": [
+      "27x",
+      "53x",
+      "14x"
+     ]
+    },
+    {
+     "tier": 7,
+     "tier_shown": "T7",
+     "chance": 0.0078125,
+     "chance_most": 0.03125,
+     "multipliers": [
+      "41.7x",
+      "82.4x",
+      "21.35x"
+     ]
+    },
+    {
+     "tier": 8,
+     "tier_shown": "T8",
+     "chance": 0.00390625,
+     "chance_most": 0.015625,
+     "multipliers": [
+      "61x",
+      "121x",
+      "31x"
+     ]
+    },
+    {
+     "tier": 9,
+     "tier_shown": "T9",
+     "chance": 0.001953125,
+     "chance_most": 0.0078125,
+     "multipliers": [
+      "85.5x",
+      "170x",
+      "43.25x"
+     ]
+    },
+    {
+     "tier": 10,
+     "tier_shown": "T10",
+     "chance": 0.001953125,
+     "chance_most": 0.00390625,
+     "multipliers": [
+      "115.8x",
+      "230.6x",
+      "58.4x"
+     ]
+    },
+    {
+     "tier": 11,
+     "tier_shown": "T11",
+     "chance": 0,
+     "chance_most": 0.00390625,
+     "multipliers": [
+      "152.5x",
+      "304x",
+      "76.75x"
+     ]
+    }
+   ],
+   "constant": {
+    "chance_unlocked": null,
+    "unlock_text": "Boost the Max Tiny Cog Tier to T11",
+    "unlock_details": "Each Tier is 2x rarer than the last, making a T11 Tiny Cog about a 1 in 2000 chance!",
+    "unlock_rank": 37,
+    "kind_heads": [
+     "Total Flaggy Rate",
+     "Total Build Rate",
+     "Total Construction XP"
+    ]
+   },
+   "fields": [
+    "chance",
+    "chance_most",
+    "chance_unlocked",
+    "kind_heads",
+    "multipliers",
+    "tier",
+    "tier_shown",
+    "unlock_details",
+    "unlock_rank",
+    "unlock_text"
+   ]
+  },
+  "jewelCogs": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Topaz Cog",
+     "chance": 0.65,
+     "chance_or_better": 1,
+     "boost_kind": "none",
+     "boost_low": null,
+     "boost_high": null,
+     "boost_none": "—",
+     "type_file": "Topaz Cog.png"
+    },
+    {
+     "name": "Ruby Cog",
+     "chance": 0.22749999999999998,
+     "chance_or_better": 0.35,
+     "boost_kind": "range",
+     "boost_low": 53,
+     "boost_high": 63,
+     "boost_none": null,
+     "type_file": "Ruby Cog.png"
+    },
+    {
+     "name": "Amethyst Cog",
+     "chance": 0.07962499999999999,
+     "chance_or_better": 0.12249999999999998,
+     "boost_kind": "range",
+     "boost_low": 76,
+     "boost_high": 86,
+     "boost_none": null,
+     "type_file": "Amethyst Cog.png"
+    },
+    {
+     "name": "Garnet Cog",
+     "chance": 0.027868749999999994,
+     "chance_or_better": 0.04287499999999999,
+     "boost_kind": "range",
+     "boost_low": 99,
+     "boost_high": 109,
+     "boost_none": null,
+     "type_file": "Garnet Cog.png"
+    },
+    {
+     "name": "Emerald Cog",
+     "chance": 0.009754062499999999,
+     "chance_or_better": 0.015006249999999997,
+     "boost_kind": "range",
+     "boost_low": 122,
+     "boost_high": 132,
+     "boost_none": null,
+     "type_file": "Emerald Cog.png"
+    },
+    {
+     "name": "Bluegem Cog",
+     "chance": 0.005252187499999998,
+     "chance_or_better": 0.005252187499999998,
+     "boost_kind": "range",
+     "boost_low": 145,
+     "boost_high": 155,
+     "boost_none": null,
+     "type_file": "Bluegem Cog.png"
+    }
+   ],
+   "fields": [
+    "boost_high",
+    "boost_kind",
+    "boost_low",
+    "boost_none",
+    "chance",
+    "chance_or_better",
+    "name",
+    "type_file"
+   ]
+  },
+  "basicCogs": {
+   "key": "code",
+   "notes": {
+    "page": "Data:Construction Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "t_heads": [
+     "Nooby (Lvl 1+)",
+     "Decent (Lvl 15+)",
+     "Superb (Lvl 40+)",
+     "Ultimate (Lvl 70+)"
+    ]
+   },
+   "rows": [
+    {
+     "code": "A00",
+     "tiers": [
+      {
+       "kind": "cog",
+       "cog_file": "Cog_Nooby.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Cog_Decent.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Cog_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Cog_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Cog (Broken)"
+    },
+    {
+     "code": "A0",
+     "tiers": [
+      {
+       "kind": "cog",
+       "cog_file": "CogB_Nooby.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "CogB_Decent.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "CogB_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "CogB_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Cog"
+    },
+    {
+     "code": "A1",
+     "tiers": [
+      {
+       "kind": "cog",
+       "cog_file": "Average_Nooby.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Average_Decent.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Average_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Average_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Average"
+    },
+    {
+     "code": "A2",
+     "tiers": [
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Spur_Decent.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Spur_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Spur_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Spur"
+    },
+    {
+     "code": "A3",
+     "tiers": [
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Stacked_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Stacked_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Stacked"
+    },
+    {
+     "code": "A4",
+     "tiers": [
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "cog",
+       "cog_file": "DeckeredB_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Deckered"
+    },
+    {
+     "code": "B0",
+     "tiers": [
+      {
+       "kind": "cog",
+       "cog_file": "Double_Nooby.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Double_Decent.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Double_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Double_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Double"
+    },
+    {
+     "code": "B1",
+     "tiers": [
+      {
+       "kind": "cog",
+       "cog_file": "Trips_Nooby.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Trips_Decent.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Trips_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Trips_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Trips"
+    },
+    {
+     "code": "B2",
+     "tiers": [
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Trabble_Decent.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Trabble_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Trabble_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Trabble"
+    },
+    {
+     "code": "B3",
+     "tiers": [
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Quad_Superb.png",
+       "text": null
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Quad_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Quad"
+    },
+    {
+     "code": "B4",
+     "tiers": [
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "none",
+       "cog_file": null,
+       "text": "Not Available"
+      },
+      {
+       "kind": "cog",
+       "cog_file": "Penta_Ultimate.png",
+       "text": null
+      }
+     ],
+     "type": "Penta"
+    }
+   ],
+   "constant": {
+    "tier_heads": [
+     "Nooby (Lvl 1+)",
+     "Decent (Lvl 15+)",
+     "Superb (Lvl 40+)",
+     "Ultimate (Lvl 70+)"
+    ]
+   },
+   "fields": [
+    "code",
+    "tier_heads",
+    "tiers",
+    "type"
+   ]
+  },
+  "boostCogs": {
+   "key": "area",
+   "notes": {
+    "page": "Data:Construction Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "t_heads": [
+     "Nooby (10%)",
+     "Decent (25%)",
+     "Superb (10%)",
+     "Ultimate (10%)"
+    ]
+   },
+   "rows": [
+    {
+     "area": "adjacent",
+     "type": "Adjay (Adjacent)",
+     "boost_file": "Adjay Boost.png",
+     "tiers": [
+      {
+       "kind": "cog",
+       "pct": 50,
+       "text": null,
+       "cog_file": "Adjacent_Nooby.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 40,
+       "text": null,
+       "cog_file": "Adjacent_Decent.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 30,
+       "text": null,
+       "cog_file": "Adjacent_Superb.png"
+      },
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      }
+     ],
+     "area_file": "Adjay Boost.png"
+    },
+    {
+     "area": "diagonal",
+     "type": "Diggle (Diagonal)",
+     "boost_file": "Diggle Boost.png",
+     "tiers": [
+      {
+       "kind": "cog",
+       "pct": 50,
+       "text": null,
+       "cog_file": "Diagonal_Nooby.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 40,
+       "text": null,
+       "cog_file": "Diagonal_Decent.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 30,
+       "text": null,
+       "cog_file": "Diagonal_Superb.png"
+      },
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      }
+     ],
+     "area_file": "Diggle Boost.png"
+    },
+    {
+     "area": "up",
+     "type": "Uppy (Up)",
+     "boost_file": "Uppy Boost.png",
+     "tiers": [
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "cog",
+       "pct": 5,
+       "text": null,
+       "cog_file": "Up_Decent.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 8,
+       "text": null,
+       "cog_file": "Up_Superb.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 15,
+       "text": null,
+       "cog_file": "Up_Ultimate.png"
+      }
+     ],
+     "area_file": "Uppy Boost.png"
+    },
+    {
+     "area": "down",
+     "type": "Downer (Down)",
+     "boost_file": "Downer Boost.png",
+     "tiers": [
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "cog",
+       "pct": 5.01,
+       "text": null,
+       "cog_file": "Down_Decent.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 8.02,
+       "text": null,
+       "cog_file": "Down_Superb.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 15.03,
+       "text": null,
+       "cog_file": "Down_Ultimate.png"
+      }
+     ],
+     "area_file": "Downer Boost.png"
+    },
+    {
+     "area": "left",
+     "type": "Leff (Left)",
+     "boost_file": "Leff Boost.png",
+     "tiers": [
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "cog",
+       "pct": 4.99,
+       "text": null,
+       "cog_file": "Left_Decent.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 7.99,
+       "text": null,
+       "cog_file": "Left_Superb.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 14.98,
+       "text": null,
+       "cog_file": "Left_Ultimate.png"
+      }
+     ],
+     "area_file": "Leff Boost.png"
+    },
+    {
+     "area": "right",
+     "type": "Rite (Right)",
+     "boost_file": "Rite Boost.png",
+     "tiers": [
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "cog",
+       "pct": 4.99,
+       "text": null,
+       "cog_file": "Right_Decent.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 7.99,
+       "text": null,
+       "cog_file": "Right_Superb.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 14.98,
+       "text": null,
+       "cog_file": "Right_Ultimate.png"
+      }
+     ],
+     "area_file": "Rite Boost.png"
+    },
+    {
+     "area": "row",
+     "type": "Rowow (Row)",
+     "boost_file": "Rowow Boost.png",
+     "tiers": [
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "cog",
+       "pct": 4,
+       "text": null,
+       "cog_file": "Row_Superb.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 16,
+       "text": null,
+       "cog_file": "Row_Ultimate.png"
+      }
+     ],
+     "area_file": "Rowow Boost.png"
+    },
+    {
+     "area": "column",
+     "type": "Collumm (Column)",
+     "boost_file": "Collumm Boost.png",
+     "tiers": [
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "cog",
+       "pct": 4,
+       "text": null,
+       "cog_file": "Column_Superb.png"
+      },
+      {
+       "kind": "cog",
+       "pct": 19.2,
+       "text": null,
+       "cog_file": "Column_Ultimate.png"
+      }
+     ],
+     "area_file": "Collumm Boost.png"
+    },
+    {
+     "area": "corners",
+     "type": "Omni (Corner)",
+     "boost_file": "Omni Boost.png",
+     "tiers": [
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "none",
+       "pct": null,
+       "text": "Not Available",
+       "cog_file": null
+      },
+      {
+       "kind": "cog",
+       "pct": 4.8,
+       "text": null,
+       "cog_file": "Corner_Ultimate.png"
+      }
+     ],
+     "area_file": "Omni Boost.png"
+    }
+   ],
+   "constant": {
+    "tier_heads": [
+     "Nooby (10%)",
+     "Decent (25%)",
+     "Superb (10%)",
+     "Ultimate (10%)"
+    ]
+   },
+   "fields": [
+    "area",
+    "area_file",
+    "boost_file",
+    "tier_heads",
+    "tiers",
+    "type"
+   ]
+  },
+  "boostBonuses": {
+   "key": "label",
+   "notes": {
+    "page": "Data:Construction Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "label": "% Build Rate",
+     "chances": [
+      {
+       "tier": "Nooby",
+       "pct": 100
+      },
+      {
+       "tier": "Decent",
+       "pct": 70
+      },
+      {
+       "tier": "Superb",
+       "pct": 65
+      },
+      {
+       "tier": "Ulti",
+       "pct": 50
+      }
+     ],
+     "ranges": [
+      {
+       "tier": "Nooby",
+       "low": 5,
+       "high": 10
+      },
+      {
+       "tier": "Decent",
+       "low": 8,
+       "high": 15
+      },
+      {
+       "tier": "Superb",
+       "low": 12,
+       "high": 40
+      },
+      {
+       "tier": "Ulti",
+       "low": 20,
+       "high": 65
+      }
+     ]
+    },
+    {
+     "label": "% Flaggy Rate",
+     "chances": [
+      {
+       "tier": "Decent",
+       "pct": 30
+      },
+      {
+       "tier": "Superb",
+       "pct": 14
+      },
+      {
+       "tier": "Ulti",
+       "pct": 15
+      }
+     ],
+     "ranges": [
+      {
+       "tier": "Decent",
+       "low": 8,
+       "high": 15
+      },
+      {
+       "tier": "Superb",
+       "low": 12,
+       "high": 40
+      },
+      {
+       "tier": "Ulti",
+       "low": 20,
+       "high": 65
+      }
+     ]
+    },
+    {
+     "label": "% Player Construct XP",
+     "chances": [
+      {
+       "tier": "Superb",
+       "pct": 10.5
+      },
+      {
+       "tier": "Ulti",
+       "pct": 10.5
+      }
+     ],
+     "ranges": [
+      {
+       "tier": "Superb",
+       "low": 12,
+       "high": 40
+      },
+      {
+       "tier": "Ulti",
+       "low": 20,
+       "high": 65
+      }
+     ]
+    },
+    {
+     "label": "% Nothing sowwy",
+     "chances": [
+      {
+       "tier": "Superb",
+       "pct": 10.5
+      }
+     ],
+     "ranges": [
+      {
+       "tier": "Superb",
+       "low": 12,
+       "high": 40
+      }
+     ]
+    },
+    {
+     "label": "% Speed to Flags",
+     "chances": [
+      {
+       "tier": "Ulti",
+       "pct": 24.5
+      }
+     ],
+     "ranges": [
+      {
+       "tier": "Ulti",
+       "low": 20,
+       "high": 65
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "chances",
+    "label",
+    "ranges"
+   ]
+  },
+  "refineryRanks": {
+   "key": "rank",
+   "rows": [
+    {
+     "rank": 1,
+     "cost_multi": 1,
+     "per_cycle": 1,
+     "cap": 50,
+     "cycles": 50,
+     "efficiency": 100
+    },
+    {
+     "rank": 2,
+     "cost_multi": 2,
+     "per_cycle": 2,
+     "cap": 200,
+     "cycles": 100,
+     "efficiency": 100
+    },
+    {
+     "rank": 3,
+     "cost_multi": 5,
+     "per_cycle": 4,
+     "cap": 800,
+     "cycles": 200,
+     "efficiency": 80
+    },
+    {
+     "rank": 4,
+     "cost_multi": 8,
+     "per_cycle": 6,
+     "cap": 3000,
+     "cycles": 500,
+     "efficiency": 75
+    },
+    {
+     "rank": 5,
+     "cost_multi": 11,
+     "per_cycle": 8,
+     "cap": 8000,
+     "cycles": 1000,
+     "efficiency": 72.73
+    },
+    {
+     "rank": 6,
+     "cost_multi": 14,
+     "per_cycle": 10,
+     "cap": 14000,
+     "cycles": 1400,
+     "efficiency": 71.43
+    },
+    {
+     "rank": 7,
+     "cost_multi": 18,
+     "per_cycle": 12,
+     "cap": 20000,
+     "cycles": 1666,
+     "efficiency": 66.67
+    },
+    {
+     "rank": 8,
+     "cost_multi": 22,
+     "per_cycle": 14,
+     "cap": 30000,
+     "cycles": 2142,
+     "efficiency": 63.64
+    },
+    {
+     "rank": 9,
+     "cost_multi": 27,
+     "per_cycle": 17,
+     "cap": 40000,
+     "cycles": 2352,
+     "efficiency": 62.96
+    },
+    {
+     "rank": 10,
+     "cost_multi": 31,
+     "per_cycle": 19,
+     "cap": 50000,
+     "cycles": 2631,
+     "efficiency": 61.29
+    },
+    {
+     "rank": 11,
+     "cost_multi": 36,
+     "per_cycle": 22,
+     "cap": 65000,
+     "cycles": 2954,
+     "efficiency": 61.11
+    },
+    {
+     "rank": 12,
+     "cost_multi": 41,
+     "per_cycle": 25,
+     "cap": 80000,
+     "cycles": 3200,
+     "efficiency": 60.98
+    },
+    {
+     "rank": 13,
+     "cost_multi": 46,
+     "per_cycle": 28,
+     "cap": 100000,
+     "cycles": 3571,
+     "efficiency": 60.87
+    },
+    {
+     "rank": 14,
+     "cost_multi": 52,
+     "per_cycle": 30,
+     "cap": 200000,
+     "cycles": 6666,
+     "efficiency": 57.69
+    },
+    {
+     "rank": 15,
+     "cost_multi": 58,
+     "per_cycle": 33,
+     "cap": 300000,
+     "cycles": 9090,
+     "efficiency": 56.9
+    },
+    {
+     "rank": 16,
+     "cost_multi": 64,
+     "per_cycle": 36,
+     "cap": 400000,
+     "cycles": 11111,
+     "efficiency": 56.25
+    },
+    {
+     "rank": 17,
+     "cost_multi": 70,
+     "per_cycle": 39,
+     "cap": 500000,
+     "cycles": 12820,
+     "efficiency": 55.71
+    },
+    {
+     "rank": 18,
+     "cost_multi": 76,
+     "per_cycle": 42,
+     "cap": 600000,
+     "cycles": 14285,
+     "efficiency": 55.26
+    },
+    {
+     "rank": 19,
+     "cost_multi": 82,
+     "per_cycle": 45,
+     "cap": 700000,
+     "cycles": 15555,
+     "efficiency": 54.88
+    },
+    {
+     "rank": 20,
+     "cost_multi": 89,
+     "per_cycle": 49,
+     "cap": 800000,
+     "cycles": 16326,
+     "efficiency": 55.06
+    },
+    {
+     "rank": 21,
+     "cost_multi": 96,
+     "per_cycle": 52,
+     "cap": 900000,
+     "cycles": 17307,
+     "efficiency": 54.17
+    },
+    {
+     "rank": 22,
+     "cost_multi": 103,
+     "per_cycle": 55,
+     "cap": 1000000,
+     "cycles": 18181,
+     "efficiency": 53.4
+    },
+    {
+     "rank": 23,
+     "cost_multi": 110,
+     "per_cycle": 58,
+     "cap": 1000000,
+     "cycles": 17241,
+     "efficiency": 52.73
+    },
+    {
+     "rank": 24,
+     "cost_multi": 117,
+     "per_cycle": 62,
+     "cap": 1000000,
+     "cycles": 16129,
+     "efficiency": 52.99
+    }
+   ],
+   "fields": [
+    "cap",
+    "cost_multi",
+    "cycles",
+    "efficiency",
+    "per_cycle",
+    "rank"
+   ]
+  },
+  "salts": {
+   "key": "salt",
+   "values": {
+    "r_heads": [
+     "Resource 1",
+     "Resource 2",
+     "Resource 3",
+     "Resource 4",
+     "Resource 5",
+     "Resource 6"
+    ]
+   },
+   "rows": [
+    {
+     "salt": "Redox Salts",
+     "unlock": null,
+     "unlock_salt": null,
+     "unlock_file": "",
+     "costs": [
+      {
+       "quantity": 10,
+       "item": "Spore Cap",
+       "item_file": "Spore Cap.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Copper Ore",
+       "item_file": "Copper Ore.png"
+      }
+     ],
+     "unlock_salt_file": ""
+    },
+    {
+     "salt": "Explosive Salts",
+     "unlock": 40,
+     "unlock_salt": "Redox Salts",
+     "unlock_file": "Redox Salts.png",
+     "costs": [
+      {
+       "quantity": 10,
+       "item": "Bullfrog Horn",
+       "item_file": "Bullfrog Horn.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Forest Fibres",
+       "item_file": "Forest Fibres.png"
+      },
+      {
+       "quantity": 2,
+       "item": "Redox Salts",
+       "item_file": "Redox Salts.png"
+      }
+     ],
+     "unlock_salt_file": "Redox Salts.png"
+    },
+    {
+     "salt": "Spontaneity Salts",
+     "unlock": 150,
+     "unlock_salt": "Explosive Salts",
+     "unlock_file": "Explosive Salts.png",
+     "costs": [
+      {
+       "quantity": 50,
+       "item": "Pocket Sand",
+       "item_file": "Pocket Sand.png"
+      },
+      {
+       "quantity": 30,
+       "item": "Goldfish",
+       "item_file": "Goldfish.png"
+      },
+      {
+       "quantity": 40,
+       "item": "Fly",
+       "item_file": "Fly.png"
+      },
+      {
+       "quantity": 2,
+       "item": "Explosive Salts",
+       "item_file": "Explosive Salts.png"
+      }
+     ],
+     "unlock_salt_file": "Explosive Salts.png"
+    },
+    {
+     "salt": "Dioxide Synthesis",
+     "unlock": 300,
+     "unlock_salt": "Spontaneity Salts",
+     "unlock_file": "Spontaneity Salts.png",
+     "costs": [
+      {
+       "quantity": 10,
+       "item": "Floof Ploof",
+       "item_file": "Floof Ploof.png"
+      },
+      {
+       "quantity": 2,
+       "item": "Dune Soul",
+       "item_file": "Dune Soul.png"
+      },
+      {
+       "quantity": 1,
+       "item": "Scorpie",
+       "item_file": "Scorpie.png"
+      },
+      {
+       "quantity": 1,
+       "item": "Spontaneity Salts",
+       "item_file": "Spontaneity Salts.png"
+      }
+     ],
+     "unlock_salt_file": "Spontaneity Salts.png"
+    },
+    {
+     "salt": "Purple Salt",
+     "unlock": 500,
+     "unlock_salt": "Dioxide Synthesis",
+     "unlock_file": "Dioxide Synthesis.png",
+     "costs": [
+      {
+       "quantity": 25,
+       "item": "Cracked Glass",
+       "item_file": "Cracked Glass.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Bloach",
+       "item_file": "Bloach.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Sentient Cereal",
+       "item_file": "Sentient Cereal.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Mousey",
+       "item_file": "Mousey.png"
+      },
+      {
+       "quantity": 2,
+       "item": "Dioxide Synthesis",
+       "item_file": "Dioxide Synthesis.png"
+      }
+     ],
+     "unlock_salt_file": "Dioxide Synthesis.png"
+    },
+    {
+     "salt": "Nullo Salt",
+     "unlock": 750,
+     "unlock_salt": "Purple Salt",
+     "unlock_file": "Purple Salt.png",
+     "costs": [
+      {
+       "quantity": 50,
+       "item": "Contact Lense",
+       "item_file": "Contact Lense.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Void Bar",
+       "item_file": "Void Bar.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Wispy Lumber",
+       "item_file": "Wispy Lumber.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Flycicle",
+       "item_file": "Flycicle.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Frigid Soul",
+       "item_file": "Frigid Soul.png"
+      },
+      {
+       "quantity": 2,
+       "item": "Purple Salt",
+       "item_file": "Purple Salt.png"
+      }
+     ],
+     "unlock_salt_file": "Purple Salt.png"
+    },
+    {
+     "salt": "Crosslink Salt",
+     "unlock": 10000,
+     "unlock_salt": "Nullo Salt",
+     "unlock_file": "Nullo Salt.png",
+     "costs": [
+      {
+       "quantity": 10,
+       "item": "Light Lantern",
+       "item_file": "Light Lantern.png"
+      },
+      {
+       "quantity": 2,
+       "item": "Breezy Soul",
+       "item_file": "Breezy Soul.png"
+      },
+      {
+       "quantity": 1,
+       "item": "Tuttle",
+       "item_file": "Tuttle.png"
+      },
+      {
+       "quantity": 1,
+       "item": "Nullo Salt",
+       "item_file": "Nullo Salt.png"
+      }
+     ],
+     "unlock_salt_file": "Nullo Salt.png"
+    },
+    {
+     "salt": "Propagated Salt",
+     "unlock": 100000,
+     "unlock_salt": "Crosslink Salt",
+     "unlock_file": "Crosslink Salt.png",
+     "costs": [
+      {
+       "quantity": 25,
+       "item": "Equinox Flesh",
+       "item_file": "Equinox Flesh.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Caulifish",
+       "item_file": "Caulifish.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Litterbug",
+       "item_file": "Litterbug.png"
+      },
+      {
+       "quantity": 5,
+       "item": "Prehistrium Bar",
+       "item_file": "Prehistrium Bar.png"
+      },
+      {
+       "quantity": 2,
+       "item": "Crosslink Salt",
+       "item_file": "Crosslink Salt.png"
+      }
+     ],
+     "unlock_salt_file": "Crosslink Salt.png"
+    }
+   ],
+   "fields": [
+    "costs",
+    "salt",
+    "unlock",
+    "unlock_file",
+    "unlock_salt",
+    "unlock_salt_file"
+   ]
+  },
+  "max_levels": {
+   "key": "key",
+   "values": {
+    "tower50": {
+     "base": 50,
+     "adds": null,
+     "most": null,
+     "sources": [
+      {
+       "name": "Carbon - Wizard Maximizer",
+       "system": "Atom Collider",
+       "page": "Atom Collider",
+       "perLevel": 2,
+       "per": "atom level",
+       "most": null
+      },
+      {
+       "name": "+30 Max Lv For All Wizard Towers",
+       "system": "Construct Mastery",
+       "page": "The Rift",
+       "fixed": 30,
+       "most": 30,
+       "text": "Reached at 2500 total Construction levels"
+      },
+      {
+       "name": "Gambit Bonus",
+       "system": "Gambit",
+       "page": "The Caverns",
+       "text": "+1 Trim Slot and +100 Wiz Max LV",
+       "times": 100,
+       "fixed": 100,
+       "most": 100
+      }
+     ],
+     "appliesTo": [
+      "Pulse Mage",
+      "Fireball Lobber",
+      "Boulder Roller",
+      "Frozone Malone",
+      "Stormcaller",
+      "Party Starter",
+      "Kraken Cosplayer",
+      "Poisonic Elder",
+      "Voidinator"
+     ]
+    },
+    "tower101": {
+     "base": 101,
+     "adds": 100,
+     "most": 201,
+     "sources": [
+      {
+       "name": "+100 Max Lv For Talent Library In Construction",
+       "system": "Construct Mastery",
+       "page": "The Rift",
+       "fixed": 100,
+       "most": 100,
+       "text": "Reached at 1000 total Construction levels"
+      }
+     ],
+     "appliesTo": [
+      "Talent Book Library"
+     ]
+    },
+    "tower15": {
+     "base": 15,
+     "adds": 35,
+     "most": 50,
+     "sources": [
+      {
+       "name": "+35 Max Lv For Trapper Drone",
+       "system": "Construct Mastery",
+       "page": "The Rift",
+       "fixed": 35,
+       "most": 35,
+       "text": "Reached at 500 total Construction levels"
+      }
+     ],
+     "appliesTo": [
+      "Trapper Drone"
+     ]
+    },
+    "tower100": {
+     "base": 100,
+     "adds": null,
+     "most": null,
+     "sources": [
+      {
+       "name": "+100 Max Lv For All Shrines",
+       "system": "Construct Mastery",
+       "page": "The Rift",
+       "fixed": 100,
+       "most": 100,
+       "text": "Reached at 1500 total Construction levels"
+      },
+      {
+       "name": "Later shrines",
+       "system": "Spelunking",
+       "page": "Spelunking",
+       "fixed": 100,
+       "most": 100,
+       "text": "Each shrine from the 19th on, while Spelunking currency 7 is more than its place past the 18th"
+      },
+      {
+       "name": "Golthulu Roll",
+       "system": "Sushi Station",
+       "page": "Sushi Station",
+       "text": "+{ Max Build LVs for all Shrines in Construction",
+       "picture": "Sushi Station Sushi 59.png",
+       "times": 1,
+       "fixed": 10,
+       "most": 10
+      },
+      {
+       "name": "Menagerie Boost 6",
+       "system": "Luminous Menagerie",
+       "page": "Luminous Menagerie",
+       "text": "+{ Max LV for all Shrines in Construction",
+       "picture": "Menagerie Boost 6.png",
+       "times": 1,
+       "perLevel": 10,
+       "mostLevels": null,
+       "most": null
+      }
+     ],
+     "appliesTo": [
+      "Woodular Shrine",
+      "Isaccian Shrine",
+      "Crystal Shrine",
+      "Pantheon Shrine",
+      "Clover Shrine",
+      "Summereading Shrine",
+      "Crescent Shrine",
+      "Undead Shrine",
+      "Primordial Shrine"
+     ]
+    }
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

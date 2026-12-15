@@ -1,0 +1,3481 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 3",
+ "system": "Construction",
+ "builds": [
+  {
+   "build": "1.17",
+   "old": "1.16",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Salt Lick",
+       "key": "Salt Lick",
+       "picture": "Salt Lick.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|11}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    },
+    {
+     "name": "Lick",
+     "changed": [
+      {
+       "name": "Redox Salts",
+       "key": "1",
+       "picture": "Redox Salts.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Froge}}",
+         "after": "{{ItemDisplay|Redox Salts}}"
+        },
+        {
+         "label": "Base cost",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|1.92}}",
+         "after": "{{Numdisplay|2.3}}"
+        },
+        {
+         "label": "Display name",
+         "before": "Froge",
+         "after": "Redox Salts"
+        }
+       ]
+      },
+      {
+       "name": "Explosive Salts",
+       "key": "3",
+       "picture": "Explosive Salts.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Dune Soul}}",
+         "after": "{{ItemDisplay|Explosive Salts}}"
+        },
+        {
+         "label": "Base cost",
+         "before": "{{Numdisplay|250}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|1.079}}",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Display name",
+         "before": "Dune Soul",
+         "after": "Explosive Salts"
+        }
+       ]
+      },
+      {
+       "name": "Spontaneity Salts",
+       "key": "5",
+       "picture": "Spontaneity Salts.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Mousey}}",
+         "after": "{{ItemDisplay|Spontaneity Salts}}"
+        },
+        {
+         "label": "Base cost",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Display name",
+         "before": "Mousey",
+         "after": "Spontaneity Salts"
+        }
+       ]
+      },
+      {
+       "name": "Dioxide Synthesis",
+       "key": "6",
+       "picture": "Dioxide Synthesis.png",
+       "fields": [
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|2.1}}"
+        }
+       ]
+      },
+      {
+       "name": "Dioxide Synthesis",
+       "key": "7",
+       "picture": "Dioxide Synthesis.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Frigid Soul}}",
+         "after": "{{ItemDisplay|Dioxide Synthesis}}"
+        },
+        {
+         "label": "Base cost",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|1.15}}",
+         "after": "{{Numdisplay|1.4}}"
+        },
+        {
+         "label": "Display name",
+         "before": "Frigid Soul",
+         "after": "Dioxide Synthesis"
+        }
+       ]
+      },
+      {
+       "name": "Purple Salt",
+       "key": "9",
+       "picture": "Purple Salt.png",
+       "fields": [
+        {
+         "label": "Item",
+         "before": "{{ItemDisplay|Pingy}}",
+         "after": "{{ItemDisplay|Purple Salt}}"
+        },
+        {
+         "label": "Base cost",
+         "before": "{{Numdisplay|250}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Display name",
+         "before": "Pingy",
+         "after": "Purple Salt"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Nullo Salt",
+       "key": "10",
+       "picture": "Nullo Salt.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{1 per level}% Cooking Mastery EXP gain, a feature unlocked via Rift 61 deep in World 4."
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|1.22}}"
+        },
+        {
+         "label": "At level 100",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      }
+     ],
+     "table": "Salt Lick",
+     "place": [
+      "World 3",
+      "Construction",
+      "Salt Lick"
+     ],
+     "repository": "SaltLickRepo"
+    }
+   ],
+   "size": 15520
+  },
+  {
+   "build": "1.15",
+   "old": "1.14a",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "3D Printer",
+       "key": "3D Printer",
+       "picture": "3D Printer.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|11}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 1600
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Flag Slot",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|250000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|17500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|12000}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|4000}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|31250}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1250}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|31250}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1250}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|4000}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|12000}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|17500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|250000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|40000}}"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|187500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|7500}}"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|8750}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|350}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|625}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|625}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|8750}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|350}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|187500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|7500}}"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|40000}}"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|17500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|312500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|12500}}"
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|225}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "32",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|225}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "33",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "34",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|312500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|12500}}"
+        }
+       ]
+      },
+      {
+       "name": "35",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|17500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "36",
+       "key": "36",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "37",
+       "key": "37",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000}}"
+        }
+       ]
+      },
+      {
+       "name": "38",
+       "key": "38",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3250}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "39",
+       "key": "39",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "40",
+       "key": "40",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "41",
+       "key": "41",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "42",
+       "key": "42",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "43",
+       "key": "43",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "44",
+       "key": "44",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "45",
+       "key": "45",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3250}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "46",
+       "key": "46",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000}}"
+        }
+       ]
+      },
+      {
+       "name": "47",
+       "key": "47",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "48",
+       "key": "48",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "49",
+       "key": "49",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000}}"
+        }
+       ]
+      },
+      {
+       "name": "50",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3250}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "51",
+       "key": "51",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "52",
+       "key": "52",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "53",
+       "key": "53",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "54",
+       "key": "54",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "55",
+       "key": "55",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "56",
+       "key": "56",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "57",
+       "key": "57",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3250}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "58",
+       "key": "58",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000}}"
+        }
+       ]
+      },
+      {
+       "name": "59",
+       "key": "59",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "60",
+       "key": "60",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|17500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "61",
+       "key": "61",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|312500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|12500}}"
+        }
+       ]
+      },
+      {
+       "name": "62",
+       "key": "62",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "63",
+       "key": "63",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|225}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "64",
+       "key": "64",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "65",
+       "key": "65",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "66",
+       "key": "66",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "67",
+       "key": "67",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "68",
+       "key": "68",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|225}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "69",
+       "key": "69",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "70",
+       "key": "70",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|312500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|12500}}"
+        }
+       ]
+      },
+      {
+       "name": "71",
+       "key": "71",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|17500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "72",
+       "key": "72",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "73",
+       "key": "73",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|40000}}"
+        }
+       ]
+      },
+      {
+       "name": "74",
+       "key": "74",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|187500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|7500}}"
+        }
+       ]
+      },
+      {
+       "name": "75",
+       "key": "75",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|8750}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|350}}"
+        }
+       ]
+      },
+      {
+       "name": "76",
+       "key": "76",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "77",
+       "key": "77",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|625}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "78",
+       "key": "78",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|625}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "79",
+       "key": "79",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "80",
+       "key": "80",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|8750}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|350}}"
+        }
+       ]
+      },
+      {
+       "name": "81",
+       "key": "81",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|187500}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|7500}}"
+        }
+       ]
+      },
+      {
+       "name": "82",
+       "key": "82",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|40000}}"
+        }
+       ]
+      },
+      {
+       "name": "83",
+       "key": "83",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "84",
+       "key": "84",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|250000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "85",
+       "key": "85",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "86",
+       "key": "86",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|17500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "87",
+       "key": "87",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|12000}}"
+        }
+       ]
+      },
+      {
+       "name": "88",
+       "key": "88",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|4000}}"
+        }
+       ]
+      },
+      {
+       "name": "89",
+       "key": "89",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|31250}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1250}}"
+        }
+       ]
+      },
+      {
+       "name": "90",
+       "key": "90",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|31250}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|1250}}"
+        }
+       ]
+      },
+      {
+       "name": "91",
+       "key": "91",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|4000}}"
+        }
+       ]
+      },
+      {
+       "name": "92",
+       "key": "92",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|12000}}"
+        }
+       ]
+      },
+      {
+       "name": "93",
+       "key": "93",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|17500000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "94",
+       "key": "94",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "95",
+       "key": "95",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "main"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|250000000}}"
+        },
+        {
+         "label": "Stored requirement",
+         "after": "{{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "96",
+       "key": "96",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "97",
+       "key": "97",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|200000000}}"
+        }
+       ]
+      },
+      {
+       "name": "98",
+       "key": "98",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1600000000}}"
+        }
+       ]
+      },
+      {
+       "name": "99",
+       "key": "99",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|9600000000}}"
+        }
+       ]
+      },
+      {
+       "name": "100",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|51200000000}}"
+        }
+       ]
+      },
+      {
+       "name": "101",
+       "key": "101",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|256000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "102",
+       "key": "102",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1228800000000}}"
+        }
+       ]
+      },
+      {
+       "name": "103",
+       "key": "103",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5734400000000}}"
+        }
+       ]
+      },
+      {
+       "name": "104",
+       "key": "104",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|26214400000000}}"
+        }
+       ]
+      },
+      {
+       "name": "105",
+       "key": "105",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|117964800000000}}"
+        }
+       ]
+      },
+      {
+       "name": "106",
+       "key": "106",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|524288000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "107",
+       "key": "107",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|2306867200000000}}"
+        }
+       ]
+      },
+      {
+       "name": "108",
+       "key": "108",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|10066329600000000}}"
+        }
+       ]
+      },
+      {
+       "name": "109",
+       "key": "109",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|43620761600000000}}"
+        }
+       ]
+      },
+      {
+       "name": "110",
+       "key": "110",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|187904819200000000}}"
+        }
+       ]
+      },
+      {
+       "name": "111",
+       "key": "111",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|805306368000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "112",
+       "key": "112",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3435973836800000000}}"
+        }
+       ]
+      },
+      {
+       "name": "113",
+       "key": "113",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|14602888806400000000}}"
+        }
+       ]
+      },
+      {
+       "name": "114",
+       "key": "114",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|61847529062400000000}}"
+        }
+       ]
+      },
+      {
+       "name": "115",
+       "key": "115",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|261134011596800000000}}"
+        }
+       ]
+      },
+      {
+       "name": "116",
+       "key": "116",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1099511627776000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "117",
+       "key": "117",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|4617948836659200000000}}"
+        }
+       ]
+      },
+      {
+       "name": "118",
+       "key": "118",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|19351404648857600000000}}"
+        }
+       ]
+      },
+      {
+       "name": "119",
+       "key": "119",
+       "fields": [
+        {
+         "label": "Board",
+         "after": "tiny"
+        },
+        {
+         "label": "Column",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|80924055804313600000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Flag Slot",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionFlagSlot",
+     "arrived": true
+    },
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Talent Book Library",
+       "key": "Talent Book Library",
+       "picture": "Talent Book Library.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Froge}}",
+           "before": "100x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Death Note",
+       "key": "Death Note",
+       "picture": "Death Note.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Forest Soul}}",
+           "before": "200x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Salt Lick",
+       "key": "Salt Lick",
+       "picture": "Salt Lick.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Crabbo}}",
+           "before": "60x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Chest Space",
+       "key": "Chest Space",
+       "picture": "Chest Space.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Oak Logs}}",
+           "before": "500x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Cost Cruncher",
+       "key": "Cost Cruncher",
+       "picture": "Cost Cruncher.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Fruitfly}}",
+           "before": "500x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Trapper Drone",
+       "key": "Trapper Drone",
+       "picture": "Trapper Drone.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Crescent Scorpie}}",
+           "before": "5x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Automation Arm",
+       "key": "Automation Arm",
+       "picture": "Automation Arm.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Cryosnake Skin}}",
+           "before": "300x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Atom Collider",
+       "key": "Atom Collider",
+       "picture": "Atom Collider.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Shattered Skull}}",
+           "before": "25x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Fireball Lobber",
+       "key": "Fireball Lobber",
+       "picture": "Fireball Lobber.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Froge}}",
+           "before": "50x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Boulder Roller",
+       "key": "Boulder Roller",
+       "picture": "Boulder Roller.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "before": "30x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Frozone Malone",
+       "key": "Frozone Malone",
+       "picture": "Frozone Malone.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Bleach Logs}}",
+           "before": "200x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Stormcaller",
+       "key": "Stormcaller",
+       "picture": "Stormcaller.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Scorpie}}",
+           "before": "200x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Party Starter",
+       "key": "Party Starter",
+       "picture": "Party Starter.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Mosquisnow}}",
+           "before": "300x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Kraken Cosplayer",
+       "key": "Kraken Cosplayer",
+       "picture": "Kraken Cosplayer.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Dementia Ore}}",
+           "before": "200x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Poisonic Elder",
+       "key": "Poisonic Elder",
+       "picture": "Poisonic Elder.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Purple Mush Cap}}",
+           "before": "600x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Voidinator",
+       "key": "Voidinator",
+       "picture": "Voidinator.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Suggma Ashes}}",
+           "before": "5000x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Isaccian Shrine",
+       "key": "Isaccian Shrine",
+       "picture": "Isaccian Shrine.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Forest Soul}}",
+           "before": "30x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Crystal Shrine",
+       "key": "Crystal Shrine",
+       "picture": "Crystal Shrine.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Gold Bar}}",
+           "before": "25x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Pantheon Shrine",
+       "key": "Pantheon Shrine",
+       "picture": "Pantheon Shrine.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Jungle Logs}}",
+           "before": "300x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Clover Shrine",
+       "key": "Clover Shrine",
+       "picture": "Clover Shrine.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Rooted Soul}}",
+           "before": "50x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Summereading Shrine",
+       "key": "Summereading Shrine",
+       "picture": "Summereading Shrine.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Flycicle}}",
+           "before": "100x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Crescent Shrine",
+       "key": "Crescent Shrine",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Void Ore}}",
+           "before": "200x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Undead Shrine",
+       "key": "Undead Shrine",
+       "picture": "Undead Shrine.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Wispy Lumber}}",
+           "before": "350x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Black Lense}}",
+           "before": "1x"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    },
+    {
+     "name": "Refinery Cost",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Crosslink Salt}}",
+       "key": "Refinery7",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Light Lantern}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Breezy Soul}}",
+           "after": "2x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Tuttle}}",
+           "after": "1x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Nullo Salt}}",
+           "after": "1x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Propagated Salt}}",
+       "key": "Refinery8",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Equinox Flesh}}",
+           "after": "25x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Caulifish}}",
+           "after": "5x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Litterbug}}",
+           "after": "5x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Prehistrium Bar}}",
+           "after": "5x"
+          },
+          {
+           "label": "5",
+           "subject": "{{ItemDisplay|Crosslink Salt}}",
+           "after": "2x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Anionic Salt}}",
+       "key": "Refinery9",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Magmaspike}}",
+           "after": "50x"
+          },
+          {
+           "label": "5",
+           "subject": "{{ItemDisplay|Deepsea Soul}}",
+           "after": "5x"
+          },
+          {
+           "label": "6",
+           "subject": "{{ItemDisplay|Propagated Salt}}",
+           "after": "2x"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Refinery Cost",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "RefineryCostRepo"
+    }
+   ],
+   "size": 168915
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Cog Tier",
+     "new": [
+      {
+       "name": "Ulti",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Boost chance",
+         "after": "0.1"
+        },
+        {
+         "label": "Areas",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "up"
+            },
+            {
+             "label": "Name",
+             "after": "Uppy"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "down"
+            },
+            {
+             "label": "Name",
+             "after": "Downer"
+            },
+            {
+             "label": "Chance",
+             "after": "0.1503"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "left"
+            },
+            {
+             "label": "Name",
+             "after": "Leff"
+            },
+            {
+             "label": "Chance",
+             "after": "0.14984999999999996"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "right"
+            },
+            {
+             "label": "Name",
+             "after": "Rite"
+            },
+            {
+             "label": "Chance",
+             "after": "0.14984999999999996"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "row"
+            },
+            {
+             "label": "Name",
+             "after": "Rowow"
+            },
+            {
+             "label": "Chance",
+             "after": "0.16000000000000003"
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "column"
+            },
+            {
+             "label": "Name",
+             "after": "Collumm"
+            },
+            {
+             "label": "Chance",
+             "after": "0.192"
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "corners"
+            },
+            {
+             "label": "Name",
+             "after": "Omni"
+            },
+            {
+             "label": "Chance",
+             "after": "0.04799999999999999"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Stats",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "e"
+            },
+            {
+             "label": "Label",
+             "after": "% Build Rate"
+            },
+            {
+             "label": "Chance",
+             "after": "0.5"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|65}}"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "g"
+            },
+            {
+             "label": "Label",
+             "after": "% Flaggy Rate"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|65}}"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "f"
+            },
+            {
+             "label": "Label",
+             "after": "% Player Construct XP"
+            },
+            {
+             "label": "Chance",
+             "after": "0.105"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|65}}"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "j"
+            },
+            {
+             "label": "Label",
+             "after": "% Speed to Flags"
+            },
+            {
+             "label": "Chance",
+             "after": "0.24499999999999997"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|65}}"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "From level",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Most",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Cog Tier",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "CogTier"
+    },
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Crescent Shrine",
+       "key": "Crescent Shrine",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "This shrine increases Crystal and Giant Spawn chance, and Active EXP gain, of all characters on the same map. U know how to lvl it up lol.",
+         "after": "This shrine increases Crystal and Giant Spawn chance, and Active EXP gain, of all characters on the same map."
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 14780
+  }
+ ]
+}

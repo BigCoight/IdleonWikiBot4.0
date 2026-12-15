@@ -1,0 +1,1834 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "observations": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Research Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Bored Tree",
+     "study_level_requirement": 1,
+     "roll_requirement": 1,
+     "description": "Found in World 1, where boredom meets bean",
+     "found_on": "Valley Of The Beans",
+     "name_file": "Research Observation 1.png"
+    },
+    {
+     "name": "Shopping Oyseter",
+     "study_level_requirement": 3,
+     "roll_requirement": 30,
+     "description": "Found in World 7 town, inscribed with a four letter word",
+     "found_on": "Shimmerfin Grove",
+     "name_file": "Research Observation 2.png"
+    },
+    {
+     "name": "Bridge Plank",
+     "study_level_requirement": 5,
+     "roll_requirement": 50,
+     "description": "Found in World 2, the only wood pieces east of the Town",
+     "found_on": "Jar Bridge",
+     "name_file": "Research Observation 3.png"
+    },
+    {
+     "name": "Carrot Patch",
+     "study_level_requirement": 6,
+     "roll_requirement": 60,
+     "description": "Found in World 1, they grow long and orange with a tuft of green",
+     "found_on": "Vegetable Patch",
+     "name_file": "Research Observation 4.png"
+    },
+    {
+     "name": "Salty Seawebs",
+     "study_level_requirement": 8,
+     "roll_requirement": 70,
+     "description": "Found in World 7, spun in a cave by a spider you'll never see",
+     "found_on": "Refraction Bend",
+     "name_file": "Research Observation 5.png"
+    },
+    {
+     "name": "Dogbone Tombstone",
+     "study_level_requirement": 10,
+     "roll_requirement": 75,
+     "description": "Found in World 1, the final resting place of a poor villager",
+     "found_on": "Encroaching Forest Villas",
+     "name_file": "Research Observation 6.png"
+    },
+    {
+     "name": "Ominous Signage",
+     "study_level_requirement": 11,
+     "roll_requirement": 80,
+     "description": "Found in World 1, pointing you in the right direction to find Amarok",
+     "found_on": "Winding Willows",
+     "name_file": "Research Observation 7.png"
+    },
+    {
+     "name": "Canyon Pointerino",
+     "study_level_requirement": 13,
+     "roll_requirement": 82,
+     "description": "Found in World 2, one of many arrows leading you to a secret platform",
+     "found_on": "Pincer Plateau",
+     "name_file": "Research Observation 8.png"
+    },
+    {
+     "name": "Corange Coral",
+     "study_level_requirement": 15,
+     "roll_requirement": 85,
+     "description": "Found in World 7, growing among the doodlefish",
+     "found_on": "Doodle Reef",
+     "name_file": "Research Observation 9.png"
+    },
+    {
+     "name": "Oasis Erosion",
+     "study_level_requirement": 17,
+     "roll_requirement": 90,
+     "description": "Found in World 2, these waters are home of the much beloved Poppy",
+     "found_on": "The Oasis",
+     "name_file": "Research Observation 10.png"
+    },
+    {
+     "name": "Barnacle Brothers",
+     "study_level_requirement": 20,
+     "roll_requirement": 92,
+     "description": "Found in World 7, covered in a sludge of either snail or slug origin",
+     "found_on": "Barnacle Curb",
+     "name_file": "Research Observation 11.png"
+    },
+    {
+     "name": "Green Shallowrock",
+     "study_level_requirement": 22,
+     "roll_requirement": 93,
+     "description": "Found in World 7, growing among the seaweed and stubble of the shallow waters",
+     "found_on": "Seaweed Street",
+     "name_file": "Research Observation 12.png"
+    },
+    {
+     "name": "Broken Spacerocks",
+     "study_level_requirement": 24,
+     "roll_requirement": 93,
+     "description": "Found in World 4, the only broken platform among many walkable ones",
+     "found_on": "Outskirts of Fallstar Isle",
+     "name_file": "Research Observation 13.png"
+    },
+    {
+     "name": "Meenie Cactus",
+     "study_level_requirement": 27,
+     "roll_requirement": 94,
+     "description": "Found in World 2, next to the tomb of the late great King",
+     "found_on": "Mummy Memorial",
+     "name_file": "Research Observation 14.png"
+    },
+    {
+     "name": "Coraltree Branch",
+     "study_level_requirement": 30,
+     "roll_requirement": 95,
+     "description": "Found in World 7, growing unbelieveably larger than any other coral",
+     "found_on": "Balloon Bay",
+     "name_file": "Research Observation 15.png"
+    },
+    {
+     "name": "Useless Anchor",
+     "study_level_requirement": 31,
+     "roll_requirement": 95,
+     "description": "Found in World 2, sitting atop the board while yearning to be below the waves",
+     "found_on": "Deepwater Docks",
+     "name_file": "Research Observation 16.png"
+    },
+    {
+     "name": "Oboe Coral Trio",
+     "study_level_requirement": 34,
+     "roll_requirement": 96,
+     "description": "Found in World 7, half way up your climb to Pinpoint Summit",
+     "found_on": "Puffpuff Overpass",
+     "name_file": "Research Observation 17.png"
+    },
+    {
+     "name": "Spadespire",
+     "study_level_requirement": 37,
+     "roll_requirement": 96,
+     "description": "Found in World 2, at the enterance of Snakenhotep's Crypt",
+     "found_on": "Heaty Hole",
+     "name_file": "Research Observation 18.png"
+    },
+    {
+     "name": "Seaswept Ruins",
+     "study_level_requirement": 40,
+     "roll_requirement": 97,
+     "description": "Found in World 7, sitting crumbled and defeated under the watchful gaze of Billroy",
+     "found_on": "Plastic Basin",
+     "name_file": "Research Observation 19.png"
+    },
+    {
+     "name": "Tetrino Stones",
+     "study_level_requirement": 42,
+     "roll_requirement": 97,
+     "description": "Found in World 2, gaming scholars still debate these which sit atop the pyramid",
+     "found_on": "Djonnuttown",
+     "name_file": "Research Observation 20.png"
+    },
+    {
+     "name": "Stalagtite",
+     "study_level_requirement": 45,
+     "roll_requirement": 97,
+     "description": "Found in World 3, tucked away in an igloo where nobody goes no more",
+     "found_on": "Inside the Igloo",
+     "name_file": "Research Observation 21.png"
+    },
+    {
+     "name": "OG Secret Rock",
+     "study_level_requirement": 48,
+     "roll_requirement": 98,
+     "description": "Found in World 2, it's the only rock that just feels out of place",
+     "found_on": "Sands of Time",
+     "name_file": "Research Observation 22.png"
+    },
+    {
+     "name": "Happy Piggy",
+     "study_level_requirement": 50,
+     "roll_requirement": 98,
+     "description": "Found in World 4, where the party never ends",
+     "found_on": "Jelly Cube Bridge",
+     "name_file": "Research Observation 23.png"
+    },
+    {
+     "name": "Treeception",
+     "study_level_requirement": 52,
+     "roll_requirement": 99,
+     "description": "Found in World 1, you'll find this tree within, well, another tree",
+     "found_on": "Hollowed Trunk",
+     "name_file": "Research Observation 24.png"
+    },
+    {
+     "name": "Keymaster",
+     "study_level_requirement": 55,
+     "roll_requirement": 100,
+     "description": "Found in World 1, they're the long forgotten character of a long forgotten game",
+     "found_on": "Slip Slidy Ledges",
+     "name_file": "Research Observation 25.png"
+    },
+    {
+     "name": "Space Drip",
+     "study_level_requirement": 57,
+     "roll_requirement": 100,
+     "description": "Found in World 4, flowing from one region into another",
+     "found_on": "Standstill Plains",
+     "name_file": "Research Observation 26.png"
+    },
+    {
+     "name": "Coralcave Coral",
+     "study_level_requirement": 60,
+     "roll_requirement": 100,
+     "description": "Found in World 7, at the outskirts of a crustacean kingdom",
+     "found_on": "Coralcave Outskirts",
+     "name_file": "Research Observation 27.png"
+    },
+    {
+     "name": "Unblinking Eye",
+     "study_level_requirement": 63,
+     "roll_requirement": 100,
+     "description": "Found in World 4, with a gaze that's unbreakable and unmistakable",
+     "found_on": "Enclave of Eyes",
+     "name_file": "Research Observation 28.png"
+    },
+    {
+     "name": "Monster Decoy",
+     "study_level_requirement": 66,
+     "roll_requirement": 101,
+     "description": "Found in World 7, it looks like a monster but aint no monster of mine",
+     "found_on": "Deep End of the Koipond",
+     "name_file": "Research Observation 29.png"
+    },
+    {
+     "name": "Standard Stump",
+     "study_level_requirement": 70,
+     "roll_requirement": 101,
+     "description": "Found in World 1, surrounded by sludge and slime",
+     "found_on": "Jungle Perimeter",
+     "name_file": "Research Observation 30.png"
+    },
+    {
+     "name": "Big Ol Reef",
+     "study_level_requirement": 72,
+     "roll_requirement": 101,
+     "description": "Found in World 7, sitting off to the left on your final steps to the Summit",
+     "found_on": "Pinpoint Summit",
+     "name_file": "Research Observation 31.png"
+    },
+    {
+     "name": "Oasis Palm",
+     "study_level_requirement": 74,
+     "roll_requirement": 101,
+     "description": "Found in World 2, the oasis sitting just beyond it's palmy leaves",
+     "found_on": "Dessert Dunes",
+     "name_file": "Research Observation 32.png"
+    },
+    {
+     "name": "Stalagmite",
+     "study_level_requirement": 76,
+     "roll_requirement": 102,
+     "description": "Found in World 3, clear as glass and cold as ice",
+     "found_on": "Waterlogged Entrance",
+     "name_file": "Research Observation 33.png"
+    },
+    {
+     "name": "Rope Lamp",
+     "study_level_requirement": 78,
+     "roll_requirement": 102,
+     "description": "Found in World 2, lighting the way and holding the path further into the desert",
+     "found_on": "The Ring",
+     "name_file": "Research Observation 34.png"
+    },
+    {
+     "name": "Unremarkable Rock",
+     "study_level_requirement": 80,
+     "roll_requirement": 102,
+     "description": "Found in World 7, surrounded by what was once the most fearsome foe in the ocean",
+     "found_on": "Coralcave Perimeter",
+     "name_file": "Research Observation 35.png"
+    },
+    {
+     "name": "Standard Mine",
+     "study_level_requirement": 82,
+     "roll_requirement": 103,
+     "description": "Found in World 7, just one floating disaster waiting to happen",
+     "found_on": "Minefield",
+     "name_file": "Research Observation 36.png"
+    },
+    {
+     "name": "Ancient Chainrope",
+     "study_level_requirement": 84,
+     "roll_requirement": 103,
+     "description": "Found in World 1, it leads down to a path that never existed",
+     "found_on": "Echoing Egress",
+     "name_file": "Research Observation 37.png"
+    },
+    {
+     "name": "Birchtree Bitty",
+     "study_level_requirement": 87,
+     "roll_requirement": 104,
+     "description": "Found in World 1, where houses walk",
+     "found_on": "Birch Enclave",
+     "name_file": "Research Observation 38.png"
+    },
+    {
+     "name": "Unreachable Grate",
+     "study_level_requirement": 90,
+     "roll_requirement": 104,
+     "description": "Found in World 1, just a few dirty bars that'll never be broken",
+     "found_on": "Rats Nest",
+     "name_file": "Research Observation 39.png"
+    },
+    {
+     "name": "Genuine Deadwood",
+     "study_level_requirement": 92,
+     "roll_requirement": 104,
+     "description": "Found in World 1, it twists and turns looking for even a slimmer of sunlight",
+     "found_on": "Forest Outskirts",
+     "name_file": "Research Observation 40.png"
+    },
+    {
+     "name": "Rifty Crystals",
+     "study_level_requirement": 94,
+     "roll_requirement": 105,
+     "description": "Found in World 4, just waiting to change colour once again",
+     "found_on": "The Rift",
+     "name_file": "Research Observation 41.png"
+    },
+    {
+     "name": "Pirate Flag",
+     "study_level_requirement": 97,
+     "roll_requirement": 105,
+     "description": "Found in World 7, a sign to many that their sailing days are about to end",
+     "found_on": "Minefield",
+     "name_file": "Research Observation 42.png"
+    },
+    {
+     "name": "Happy Tree",
+     "study_level_requirement": 100,
+     "roll_requirement": 105,
+     "description": "Found in World 1, where the adventure began all those years ago",
+     "found_on": "Spore Meadows",
+     "name_file": "Research Observation 43.png"
+    }
+   ],
+   "fields": [
+    "description",
+    "found_on",
+    "name",
+    "name_file",
+    "roll_requirement",
+    "study_level_requirement"
+   ]
+  },
+  "postyNotes": {
+   "key": "number",
+   "notes": {
+    "page": "Data:Research Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "number": 1,
+     "description": "Adds a new Magnifier for you to use! Drag it around just like you do with your other magnifier!",
+     "research_level": 10,
+     "image_file": "Research Posty Note 1.png"
+    },
+    {
+     "number": 2,
+     "description": "Adds a new shape to your Research Grid, which boosts the bonuses of all squares it touches!",
+     "research_level": 20,
+     "image_file": "Research Posty Note 2.png"
+    },
+    {
+     "number": 3,
+     "description": "Adds another shape to your Research Grid! Keep in mind, each grid upgrade can only be boosted by one shape at a time. No point in overlapping shapes!",
+     "research_level": 30,
+     "image_file": "Research Posty Note 3.png"
+    },
+    {
+     "number": 4,
+     "description": "You can now place TWO magnifiers on the same Observation!",
+     "research_level": 40,
+     "image_file": "Research Posty Note 4.png"
+    },
+    {
+     "number": 5,
+     "description": "Adds another shape to your Research Grid!",
+     "research_level": 50,
+     "image_file": "Research Posty Note 5.png"
+    },
+    {
+     "number": 6,
+     "description": "You now get an additional Grid Point every 10 Research Levels!",
+     "research_level": 60,
+     "image_file": "Research Posty Note 6.png"
+    },
+    {
+     "number": 7,
+     "description": "You can now place THREE magnifiers on the same Observation!",
+     "research_level": 70,
+     "image_file": "Research Posty Note 7.png"
+    },
+    {
+     "number": 8,
+     "description": "Adds another shape to your Research Grid!",
+     "research_level": 80,
+     "image_file": "Research Posty Note 8.png"
+    },
+    {
+     "number": 9,
+     "description": "You can now rotate your shapes! You'll find the rotation buttons after selecting a shape.",
+     "research_level": 90,
+     "image_file": "Research Posty Note 9.png"
+    },
+    {
+     "number": 10,
+     "description": "Adds yet another Magnifier to your Clipboard! Those Observations wont observe themselves!",
+     "research_level": 100,
+     "image_file": "Research Posty Note 10.png"
+    },
+    {
+     "number": 11,
+     "description": "Adds another shape to your Research Grid!",
+     "research_level": 110,
+     "image_file": "Research Posty Note 11.png"
+    },
+    {
+     "number": 12,
+     "description": "You can now place TWENTY magnif.... wait, wait no, I meant four... FOUR magnifiers on the same Observation!",
+     "research_level": 120,
+     "image_file": "Research Posty Note 12.png"
+    },
+    {
+     "number": 13,
+     "description": "Adds an additional Magnifier to your Clipboard!",
+     "research_level": 130,
+     "image_file": "Research Posty Note 13.png"
+    },
+    {
+     "number": 14,
+     "description": "+1 Magnifier! Bro why you even clicking on this one, you absolutely knew what this did from the picture...",
+     "research_level": 140,
+     "image_file": "Research Posty Note 14.png"
+    }
+   ],
+   "fields": [
+    "description",
+    "image_file",
+    "number",
+    "research_level"
+   ]
+  },
+  "shapes": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Research Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Purple Diamond",
+     "description": "Multiplies highlighted bonuses by }x",
+     "screen_text": "Multiplies Grid Bonuses by 1.25x",
+     "bonus": 25,
+     "multiplier": 1.25,
+     "image_file": "Research Shape Purple Diamond.png"
+    },
+    {
+     "name": "Blue Circle",
+     "description": "Multiplies highlighted bonuses by }x",
+     "screen_text": "Multiplies Grid Bonuses by 1.15x",
+     "bonus": 15,
+     "multiplier": 1.15,
+     "image_file": "Research Shape Blue Circle.png"
+    },
+    {
+     "name": "Green Microsquare",
+     "description": "Multiplies highlighted bonuses by }x",
+     "screen_text": "Multiplies Grid Bonuses by 1.50x",
+     "bonus": 50,
+     "multiplier": 1.5,
+     "image_file": "Research Shape Green Microsquare.png"
+    },
+    {
+     "name": "Cyan Hexagon",
+     "description": "+{% Research EXP per highlighted bonus",
+     "screen_text": "Multiplies Grid Bonuses by 1.20x",
+     "bonus": 20,
+     "multiplier": 1.2,
+     "image_file": "Research Shape Cyan Hexagon.png"
+    },
+    {
+     "name": "Golden Rectangle",
+     "description": "Multiplies highlighted bonuses by }x",
+     "screen_text": "Multiplies Grid Bonuses by 1.20x",
+     "bonus": 20,
+     "multiplier": 1.2,
+     "image_file": "Research Shape Golden Rectangle.png"
+    },
+    {
+     "name": "Orange Star",
+     "description": "Multiplies highlighted bonuses by }x",
+     "screen_text": "Multiplies Grid Bonuses by 1.35x",
+     "bonus": 35,
+     "multiplier": 1.35,
+     "image_file": "Research Shape Orange Star.png"
+    },
+    {
+     "name": "Maroon Triangle",
+     "description": "+{% Research EXP per highlighted bonus",
+     "screen_text": "Multiplies Grid Bonuses by 1.25x",
+     "bonus": 25,
+     "multiplier": 1.25,
+     "image_file": "Research Shape Maroon Triangle.png"
+    },
+    {
+     "name": "White Moon",
+     "description": "Multiplies highlighted bonuses by }x",
+     "screen_text": "Multiplies Grid Bonuses by 1.30x",
+     "bonus": 30,
+     "multiplier": 1.3,
+     "image_file": "Research Shape White Moon.png"
+    },
+    {
+     "name": "Pink Heart",
+     "description": "Multiplies highlighted bonuses by }x",
+     "screen_text": "Multiplies Grid Bonuses by 1.35x",
+     "bonus": 35,
+     "multiplier": 1.35,
+     "image_file": "Research Shape Pink Heart.png"
+    },
+    {
+     "name": "Bat Symbol",
+     "description": "Multiplies highlighted bonuses by }x",
+     "screen_text": "Multiplies Grid Bonuses by 1.60x",
+     "bonus": 60,
+     "multiplier": 1.6,
+     "image_file": "Research Shape Bat Symbol.png"
+    }
+   ],
+   "fields": [
+    "bonus",
+    "description",
+    "image_file",
+    "multiplier",
+    "name",
+    "screen_text"
+   ]
+  },
+  "observationColours": {
+   "key": "level",
+   "rows": [
+    {
+     "level": 0,
+     "shownLevel": "0",
+     "hex": "#959494"
+    },
+    {
+     "level": 1,
+     "shownLevel": "1",
+     "hex": "#987463"
+    },
+    {
+     "level": 2,
+     "shownLevel": "2",
+     "hex": "#74bbcf"
+    },
+    {
+     "level": 3,
+     "shownLevel": "3",
+     "hex": "#cca75d"
+    },
+    {
+     "level": 4,
+     "shownLevel": "4",
+     "hex": "#4d73ef"
+    },
+    {
+     "level": 5,
+     "shownLevel": "5",
+     "hex": "#ca2fe1"
+    },
+    {
+     "level": 6,
+     "shownLevel": "6",
+     "hex": "#e12f2f"
+    },
+    {
+     "level": 7,
+     "shownLevel": "7",
+     "hex": "#2c9745"
+    },
+    {
+     "level": 8,
+     "shownLevel": "8",
+     "hex": "#ff8ac3"
+    },
+    {
+     "level": 9,
+     "shownLevel": "9",
+     "hex": "#ff892e"
+    },
+    {
+     "level": 10,
+     "shownLevel": "10",
+     "hex": "#766879"
+    },
+    {
+     "level": 11,
+     "shownLevel": "11",
+     "hex": "#6e6071"
+    },
+    {
+     "level": 12,
+     "shownLevel": "12",
+     "hex": "#665869"
+    },
+    {
+     "level": 13,
+     "shownLevel": "13",
+     "hex": "#5e5061"
+    },
+    {
+     "level": 14,
+     "shownLevel": "14",
+     "hex": "#564859"
+    },
+    {
+     "level": 15,
+     "shownLevel": "15",
+     "hex": "#4e4051"
+    },
+    {
+     "level": 16,
+     "shownLevel": "16",
+     "hex": "#463849"
+    },
+    {
+     "level": 17,
+     "shownLevel": "17",
+     "hex": "#3e3041"
+    },
+    {
+     "level": 18,
+     "shownLevel": "18",
+     "hex": "#362839"
+    },
+    {
+     "level": 19,
+     "shownLevel": "19",
+     "hex": "#2e2031"
+    },
+    {
+     "level": 20,
+     "shownLevel": "20",
+     "hex": "#261829"
+    },
+    {
+     "level": 21,
+     "shownLevel": "21",
+     "hex": "#1e1021"
+    },
+    {
+     "level": 22,
+     "shownLevel": "22",
+     "hex": "#160819"
+    },
+    {
+     "level": 23,
+     "shownLevel": "23",
+     "hex": "#0e0011"
+    },
+    {
+     "level": 24,
+     "shownLevel": "24",
+     "hex": "#060009"
+    },
+    {
+     "level": 25,
+     "shownLevel": "25",
+     "hex": "#000001"
+    },
+    {
+     "level": 26,
+     "shownLevel": "26+",
+     "hex": "#000000"
+    }
+   ],
+   "fields": [
+    "hex",
+    "level",
+    "shownLevel"
+   ]
+  },
+  "grid": {
+   "key": "square",
+   "rows": [
+    {
+     "square": 31,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": {
+      "kind": "add",
+      "per": 25
+     },
+     "explain": [],
+     "name": "Smart Eye",
+     "maxLevel": 3,
+     "perLevel": 5,
+     "text": "Raises the minimum possible Roll by +1 for each failed Roll, up to +$. This resets back to 0 upon a successful Roll. Also +{% Research EXP Gain.",
+     "grid_row": 0,
+     "grid_column": 7,
+     "grid_label": "L11",
+     "grid_box": "grid31"
+    },
+    {
+     "square": 47,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Sticker-it To Em!",
+     "maxLevel": 2,
+     "perLevel": 1,
+     "text": "Unlocks a new TRUE Damage Multiplier as shown in the Sticker Depot, which goes up by +{% for every Sticker you find!",
+     "grid_row": 1,
+     "grid_column": 3,
+     "grid_label": "H10",
+     "grid_box": "grid47"
+    },
+    {
+     "square": 48,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Materials Science",
+     "maxLevel": 4,
+     "perLevel": 25,
+     "text": "Reduces the Cycle Time for the Polymerization tab in the Refinery by {%",
+     "grid_row": 1,
+     "grid_column": 4,
+     "grid_label": "I10",
+     "grid_box": "grid48"
+    },
+    {
+     "square": 49,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Polymer Refinery",
+     "maxLevel": 2,
+     "perLevel": 5,
+     "text": "Unlocks a new tab in the Refinery, POLYMERIZATION! Also, +{% faster refinery cycles for ALL tabs!",
+     "grid_row": 1,
+     "grid_column": 5,
+     "grid_label": "J10",
+     "grid_box": "grid49"
+    },
+    {
+     "square": 50,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Pts Every Ten",
+     "maxLevel": 1,
+     "perLevel": 5,
+     "text": "Get +| extra Research PTS every 10 Research LVs! Also, +{% Research EXP Gain!",
+     "grid_row": 1,
+     "grid_column": 6,
+     "grid_label": "K10",
+     "grid_box": "grid50"
+    },
+    {
+     "square": 51,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Sharp Eye",
+     "maxLevel": 4,
+     "perLevel": 5,
+     "text": "Increase the max possible Roll while searching for new observations by +|, and +{% Research EXP gain!",
+     "grid_row": 1,
+     "grid_column": 7,
+     "grid_label": "L10",
+     "grid_box": "grid51"
+    },
+    {
+     "square": 52,
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Holding Onto You",
+     "maxLevel": 3,
+     "perLevel": 10,
+     "text": "Twists the Kaleidoscope behind both of your eyes, increasing their effect by +{%",
+     "grid_row": 1,
+     "grid_column": 8,
+     "grid_label": "M10",
+     "grid_box": "grid52"
+    },
+    {
+     "square": 67,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Stickery Crowns",
+     "maxLevel": 3,
+     "perLevel": 25,
+     "text": "For every King Rat Crown you reclaim, your Megacrop growth chance goes up by {%.",
+     "grid_row": 2,
+     "grid_column": 3,
+     "grid_label": "H9",
+     "grid_box": "grid67"
+    },
+    {
+     "square": 68,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Boony Crowns",
+     "maxLevel": 1,
+     "perLevel": 1,
+     "text": "For every King Rat Crown you reclaim, all your stickers gives {% higher bonuses.",
+     "grid_row": 2,
+     "grid_column": 4,
+     "grid_label": "I9",
+     "grid_box": "grid68"
+    },
+    {
+     "square": 69,
+     "curve": {
+      "kind": "add",
+      "per": 50
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Adequate Sized, Actually",
+     "maxLevel": 2,
+     "perLevel": 50,
+     "text": "All Tiny Cogs you get have a {% chance be 1 Tier higher than they otherwise would've been! Huge, honestly!",
+     "grid_row": 2,
+     "grid_column": 5,
+     "grid_label": "J9",
+     "grid_box": "grid69"
+    },
+    {
+     "square": 70,
+     "curve": {
+      "kind": "add",
+      "per": 12
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Takin' Notes",
+     "maxLevel": 4,
+     "perLevel": 12,
+     "text": "Multiplies Research EXP gain by }x, TRUE multiplier style! So this bonus will never be additive!",
+     "grid_row": 2,
+     "grid_column": 6,
+     "grid_label": "K9",
+     "grid_box": "grid70"
+    },
+    {
+     "square": 71,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Powered Down Research",
+     "maxLevel": 2,
+     "perLevel": 1,
+     "text": "Further increases your Research AFK Gains rate by +{%, in your unending quest for 100%",
+     "grid_row": 2,
+     "grid_column": 7,
+     "grid_label": "L9",
+     "grid_box": "grid71"
+    },
+    {
+     "square": 72,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Kaleidoscope",
+     "maxLevel": 4,
+     "perLevel": 5,
+     "text": "Gives +| Kaleidoscopes to use for Observations! Also, +{% Kaleidoscope effect!",
+     "grid_row": 2,
+     "grid_column": 8,
+     "grid_label": "M9",
+     "grid_box": "grid72"
+    },
+    {
+     "square": 86,
+     "curve": {
+      "kind": "add",
+      "per": 20
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Equinox Nightmares",
+     "maxLevel": 3,
+     "perLevel": 20,
+     "text": "Unlocks new dreams to complete at the Equinox Valley in World 3! @ Also boosts Equinox Bar Fill Rate by }x",
+     "grid_row": 3,
+     "grid_column": 2,
+     "grid_label": "G8",
+     "grid_box": "grid86"
+    },
+    {
+     "square": 87,
+     "curve": {
+      "kind": "add",
+      "per": 200
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Gaming Zuperbits",
+     "maxLevel": 2,
+     "perLevel": 200,
+     "text": "Unlocks the Zuperbits page of Superbits in Gaming! Yea, you ain't done with those just yet! Also gives }x Gaming Bit Multi!",
+     "grid_row": 3,
+     "grid_column": 3,
+     "grid_label": "H8",
+     "grid_box": "grid87"
+    },
+    {
+     "square": 88,
+     "curve": {
+      "kind": "add",
+      "per": 50
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Sticker Depot",
+     "maxLevel": 3,
+     "perLevel": 50,
+     "text": "Unlocks the Sticker mechanic for Farming! Also, boosts Megacrop growth chance by }x",
+     "grid_row": 3,
+     "grid_column": 4,
+     "grid_label": "I8",
+     "grid_box": "grid88"
+    },
+    {
+     "square": 89,
+     "curve": {
+      "kind": "add",
+      "per": 200
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Tiny Cogs",
+     "maxLevel": 4,
+     "perLevel": 200,
+     "text": "Unlocks the Tiny Cog board, and generates a single Tiny Cog per day! Also boosts Flaggy Rate by }x",
+     "grid_row": 3,
+     "grid_column": 5,
+     "grid_label": "J8",
+     "grid_box": "grid89"
+    },
+    {
+     "square": 90,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Observationalistic",
+     "maxLevel": 4,
+     "perLevel": 1,
+     "text": "Gives you +| more Daily Rolls for getting new Observations! Also, +{% Research EXP gain!",
+     "grid_row": 3,
+     "grid_column": 6,
+     "grid_label": "K8",
+     "grid_box": "grid90"
+    },
+    {
+     "square": 91,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Optical Monocle",
+     "maxLevel": 4,
+     "perLevel": 1,
+     "text": "Gives +| Optical Monocles to use for Observations! Also +{% Insight EXP gain, to level up your Observations faster with!",
+     "grid_row": 3,
+     "grid_column": 7,
+     "grid_label": "L8",
+     "grid_box": "grid91"
+    },
+    {
+     "square": 92,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Oracular Spectacular",
+     "maxLevel": 2,
+     "perLevel": 25,
+     "text": "Taking only what you need from it, your Optical Monocles generate +{% more Insight!",
+     "grid_row": 3,
+     "grid_column": 8,
+     "grid_label": "M8",
+     "grid_box": "grid92"
+    },
+    {
+     "square": 93,
+     "curve": {
+      "kind": "add",
+      "per": 4
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Game Design 101",
+     "maxLevel": 3,
+     "perLevel": 4,
+     "text": "Psst... you forgot to give Observation LV a purpose while helping Lava research new content! How about you do... Observations give }x more EXP per LV!",
+     "grid_row": 3,
+     "grid_column": 9,
+     "grid_label": "N8",
+     "grid_box": "grid93"
+    },
+    {
+     "square": 94,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Game Design 102",
+     "maxLevel": 4,
+     "perLevel": 1,
+     "text": "Design problem, why would players level up old Observations? How about... +{% Research EXP per TOTAL Observation LV! ",
+     "grid_row": 3,
+     "grid_column": 10,
+     "grid_label": "O8",
+     "grid_box": "grid94"
+    },
+    {
+     "square": 105,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Revival of the Undead Battalion",
+     "maxLevel": 1,
+     "perLevel": 1,
+     "text": "Your Sailing Boats turn into the Undead Battalion at LV 400+ These boats find 3x more Treasure, are 3x faster, and have 3x higher Artifact Find Chance!",
+     "grid_row": 4,
+     "grid_column": 1,
+     "grid_label": "F7",
+     "grid_box": "grid105"
+    },
+    {
+     "square": 106,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "The Maw",
+     "maxLevel": 4,
+     "perLevel": 25,
+     "text": "Unlocks a new island in Sailing, THE MAW! @ Also, }x Artifact Find Chance. You'll need it.",
+     "grid_row": 4,
+     "grid_column": 2,
+     "grid_label": "G7",
+     "grid_box": "grid106"
+    },
+    {
+     "square": 107,
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Palettable Crowns",
+     "maxLevel": 1,
+     "perLevel": 3,
+     "text": "+{% Palette Luck for every King Rat Crown you reclaim. ",
+     "grid_row": 4,
+     "grid_column": 3,
+     "grid_label": "H7",
+     "grid_box": "grid107"
+    },
+    {
+     "square": 108,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Rat King of Olde",
+     "maxLevel": 2,
+     "perLevel": 25,
+     "text": "You can now buy the Rat King from the Import Shop in Gaming! Also, +{% King Tokens per hour!",
+     "grid_row": 4,
+     "grid_column": 4,
+     "grid_label": "I7",
+     "grid_box": "grid108"
+    },
+    {
+     "square": 109,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Transcendent Artifacts",
+     "maxLevel": 1,
+     "perLevel": 25,
+     "text": "Unlocks Transcendent Sailing Artifacts tier, and boosts Artifact Find Chance by a smol +{%",
+     "grid_row": 4,
+     "grid_column": 5,
+     "grid_label": "J7",
+     "grid_box": "grid109"
+    },
+    {
+     "square": 110,
+     "curve": {
+      "kind": "add",
+      "per": 50
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "All Night Studying",
+     "maxLevel": 2,
+     "perLevel": 50,
+     "text": "Boosts Research EXP gain by +{% @ You'll be filling out this Grid in no time at all!",
+     "grid_row": 4,
+     "grid_column": 6,
+     "grid_label": "K7",
+     "grid_box": "grid110"
+    },
+    {
+     "square": 111,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Research AFK Gains",
+     "maxLevel": 2,
+     "perLevel": 5,
+     "text": "+{% Research AFK Gains. This affects OFFLINE gains for Research, Minehead, Insight... everything Research related!",
+     "grid_row": 4,
+     "grid_column": 7,
+     "grid_label": "L7",
+     "grid_box": "grid111"
+    },
+    {
+     "square": 112,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "See 'Em All",
+     "maxLevel": 1,
+     "perLevel": 5,
+     "text": "+{% Research EXP gain per Observation found! ",
+     "grid_row": 4,
+     "grid_column": 8,
+     "grid_label": "M7",
+     "grid_box": "grid112"
+    },
+    {
+     "square": 125,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Better Button",
+     "maxLevel": 3,
+     "perLevel": 5,
+     "text": "All button bonuses are +{% bigger, which is ballin' since all button upgrades sans Class EXP are multiplicative!",
+     "grid_row": 5,
+     "grid_column": 1,
+     "grid_label": "F6",
+     "grid_box": "grid125"
+    },
+    {
+     "square": 126,
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Insta Skips",
+     "maxLevel": 2,
+     "perLevel": 3,
+     "text": "Every week, you get +| Insta uses for The Button on the Mantaray map, which let you skip the current demand. @ Also, +{% chance for +1 use every day",
+     "grid_row": 5,
+     "grid_column": 2,
+     "grid_label": "G6",
+     "grid_box": "grid126"
+    },
+    {
+     "square": 127,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Eclectoplasmaticism",
+     "maxLevel": 1,
+     "perLevel": 1,
+     "text": "What kind of word is Eclectopl... whatever, this gives you +{% TRUE DMG Multi per Eclectic Sigil!",
+     "grid_row": 5,
+     "grid_column": 3,
+     "grid_label": "H6",
+     "grid_box": "grid127"
+    },
+    {
+     "square": 128,
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Eclectic Sigils",
+     "maxLevel": 1,
+     "perLevel": 10,
+     "text": "Sigils can be upgraded a 5th time to Eclectic! @ NOTE:You must defeat Lore Boss 7 in Spelunking first!",
+     "grid_row": 5,
+     "grid_column": 4,
+     "grid_label": "I6",
+     "grid_box": "grid128"
+    },
+    {
+     "square": 129,
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Mr Minehead Linguistics",
+     "maxLevel": 4,
+     "perLevel": 10,
+     "text": "You can now speak to Mr Minehead and play his Depth Charge game! Also, +{ base Minehead Currency/hr",
+     "grid_row": 5,
+     "grid_column": 5,
+     "grid_label": "J6",
+     "grid_box": "grid129"
+    },
+    {
+     "square": 130,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [
+      "Talents raised: Double Aint Enough, Blue Ribbon Certification, Extended Database, Cog Lover, Kruk be Bubblin'."
+     ],
+     "name": "Legendary Yellow Fever",
+     "maxLevel": 3,
+     "perLevel": 5,
+     "text": "Raises the Max LV of certain Yellow Legend Talents by +|. Also, }x Class EXP gain!",
+     "grid_row": 5,
+     "grid_column": 6,
+     "grid_label": "K6",
+     "grid_box": "grid130"
+    },
+    {
+     "square": 131,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [
+      "Talents raised: Superb Gallerium, Daily Shopping Spree, Inevitable Builder, Greatest Drop Party Ever, Thanatos's Teachings."
+     ],
+     "name": "Legendary Red Fever",
+     "maxLevel": 3,
+     "perLevel": 5,
+     "text": "Raises the Max LV of certain Red Legend Talents by +|. @ Also, }x Class EXP gain!",
+     "grid_row": 5,
+     "grid_column": 7,
+     "grid_label": "L6",
+     "grid_box": "grid131"
+    },
+    {
+     "square": 132,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [
+      "Talents raised: Skillium Fancyson, Big Sig Fig, More Soot More Salt, Best Story Ever Told, Buy One Get One Free."
+     ],
+     "name": "Legendary Brown Fever",
+     "maxLevel": 3,
+     "perLevel": 5,
+     "text": "Raises the Max LV of certain Brown Legend Talents by +|. Also, }x Class EXP gain!",
+     "grid_row": 5,
+     "grid_column": 8,
+     "grid_label": "M6",
+     "grid_box": "grid132"
+    },
+    {
+     "square": 146,
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Risky Strategy",
+     "maxLevel": 2,
+     "perLevel": 10,
+     "text": "Your Minehead Damage is boosted by +{% for every tile revealed in a single turn. This resets at the start of every turn.",
+     "grid_row": 6,
+     "grid_column": 2,
+     "grid_label": "G5",
+     "grid_box": "grid146"
+    },
+    {
+     "square": 147,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Depth Charge Rematch!",
+     "maxLevel": 4,
+     "perLevel": 25,
+     "text": "Gives you +| more tries every day at Mr Minehead's Depth Charge! Also, +{% Minehead Currency/hr",
+     "grid_row": 6,
+     "grid_column": 3,
+     "grid_label": "H5",
+     "grid_box": "grid147"
+    },
+    {
+     "square": 148,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "More of that Minehead Money Pls",
+     "maxLevel": 4,
+     "perLevel": 25,
+     "text": "Multiplies Minehead Currency/hr by }x",
+     "grid_row": 6,
+     "grid_column": 4,
+     "grid_label": "I5",
+     "grid_box": "grid148"
+    },
+    {
+     "square": 149,
+     "curve": {
+      "kind": "add",
+      "per": 15
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Glimbo Linguistics",
+     "maxLevel": 1,
+     "perLevel": 15,
+     "text": "You can now speak to Glimbo, and make trades with him! Also boosts coins dropped by monsters by }x!",
+     "grid_row": 6,
+     "grid_column": 5,
+     "grid_label": "J5",
+     "grid_box": "grid149"
+    },
+    {
+     "square": 150,
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Masterclass Research",
+     "maxLevel": 2,
+     "perLevel": 10,
+     "text": "Reduces the cost of all OG Masterclass upgrades (DB, WW, AC) by {% every day, FOREVER!",
+     "grid_row": 6,
+     "grid_column": 6,
+     "grid_label": "K5",
+     "grid_box": "grid150"
+    },
+    {
+     "square": 151,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Spelunking Research",
+     "maxLevel": 2,
+     "perLevel": 25,
+     "text": "Boosts Spelunking POW by +{% every day, FOREVER! ",
+     "grid_row": 6,
+     "grid_column": 7,
+     "grid_label": "L5",
+     "grid_box": "grid151"
+    },
+    {
+     "square": 152,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [
+      "Talents raised: Blessed Be Thy Luck, Lightning Fast Naps, Whats in your Jar?, The Charms got Rizz, Furry Friends Forever."
+     ],
+     "name": "Legendary Green Fever",
+     "maxLevel": 3,
+     "perLevel": 5,
+     "text": "Raises the Max LV of certain Green Legend Talents by +|. Also, }x Class EXP gain!",
+     "grid_row": 6,
+     "grid_column": 8,
+     "grid_label": "M5",
+     "grid_box": "grid152"
+    },
+    {
+     "square": 164,
+     "curve": {
+      "kind": "add",
+      "per": 8
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Menagerie Missionary",
+     "maxLevel": 4,
+     "perLevel": 8,
+     "text": "Unlocks +| more Missions for the Luminous Menagerie, so you can claim more shells and rank up! @ Also, +{% hourly Lumi Gains",
+     "grid_row": 7,
+     "grid_column": 0,
+     "grid_label": "E4",
+     "grid_box": "grid164"
+    },
+    {
+     "square": 165,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Lil' Baby Menagerie",
+     "maxLevel": 4,
+     "perLevel": 5,
+     "text": "Adds a baby menagerie jellyfish here in town for quick access to the Luminous Menagerie! @ Also boosts hourly Lumi Gains by }x",
+     "grid_row": 7,
+     "grid_column": 1,
+     "grid_label": "F4",
+     "grid_box": "grid165"
+    },
+    {
+     "square": 166,
+     "curve": {
+      "kind": "add",
+      "per": 15
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Minehead Copium",
+     "maxLevel": 4,
+     "perLevel": 15,
+     "text": "If your 1st click is on a depth charge, 50% chance it wiggles and doesn't count! Happens up to | times per game. @ Also, +{% Minehead Currency gain!",
+     "grid_row": 7,
+     "grid_column": 2,
+     "grid_label": "G4",
+     "grid_box": "grid166"
+    },
+    {
+     "square": 167,
+     "curve": {
+      "kind": "add",
+      "per": 15
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Minehead Damagio",
+     "maxLevel": 3,
+     "perLevel": 15,
+     "text": "Multiplies all damage you deal in Mr Minehead's Depth Charge by }x",
+     "grid_row": 7,
+     "grid_column": 3,
+     "grid_label": "H4",
+     "grid_box": "grid167"
+    },
+    {
+     "square": 168,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Glimbo Insider Trading Secrets",
+     "maxLevel": 1,
+     "perLevel": 1,
+     "text": "+{% Drop Rate TRUE Multi per 100 Glimbo Trades! ",
+     "grid_row": 7,
+     "grid_column": 4,
+     "grid_label": "I4",
+     "grid_box": "grid168"
+    },
+    {
+     "square": 169,
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Glimbo BOGO Offer",
+     "maxLevel": 2,
+     "perLevel": 10,
+     "text": "Some of Glimbo's trades give +| additional LVs! This works retroactively. Also, }x Coin gain",
+     "grid_row": 7,
+     "grid_column": 5,
+     "grid_label": "J4",
+     "grid_box": "grid169"
+    },
+    {
+     "square": 170,
+     "curve": {
+      "kind": "add",
+      "per": 50
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "All Quick All Done",
+     "maxLevel": 3,
+     "perLevel": 50,
+     "text": "Every day, the first 'All Quick' use at the MSA in World 3 gives }x more Souls and EXP!",
+     "grid_row": 7,
+     "grid_column": 6,
+     "grid_label": "K4",
+     "grid_box": "grid170"
+    },
+    {
+     "square": 171,
+     "curve": {
+      "kind": "add",
+      "per": 50
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Day 'N' Nite",
+     "maxLevel": 4,
+     "perLevel": 50,
+     "text": "Increases the Max LV of all Day and Night Market upgrades by +{",
+     "grid_row": 7,
+     "grid_column": 7,
+     "grid_label": "L4",
+     "grid_box": "grid171"
+    },
+    {
+     "square": 172,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Well Dressed",
+     "maxLevel": 2,
+     "perLevel": 25,
+     "text": "The first MISC Bonus on your Attire Equipment (i.e. Clothing) gives }x more bonus!",
+     "grid_row": 7,
+     "grid_column": 8,
+     "grid_label": "M4",
+     "grid_box": "grid172"
+    },
+    {
+     "square": 173,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [
+      "With King Doot owned: Arctis nods in approval... all Research Grid bonuses are 1.05x higher"
+     ],
+     "name": "Divine Design",
+     "maxLevel": 1,
+     "perLevel": 25,
+     "text": "You are now permanently linked to Arctis on all characters.. Also, +{% Drop Rate.",
+     "grid_row": 7,
+     "grid_column": 9,
+     "grid_label": "N4",
+     "grid_box": "grid173"
+    },
+    {
+     "square": 185,
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Cellular Warfare",
+     "maxLevel": 4,
+     "perLevel": 5,
+     "text": "Multiplies all damage dealt by your cells during operations by }x @ A true operator must consider the indirect bloodcell gain...",
+     "grid_row": 8,
+     "grid_column": 1,
+     "grid_label": "F3",
+     "grid_box": "grid185"
+    },
+    {
+     "square": 186,
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Daily Operating Procedure",
+     "maxLevel": 4,
+     "perLevel": 2,
+     "text": "Gives you +| more operations to start every day at the Jelly Operator game!",
+     "grid_row": 8,
+     "grid_column": 2,
+     "grid_label": "G3",
+     "grid_box": "grid186"
+    },
+    {
+     "square": 187,
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Jelly Operator Linguistics",
+     "maxLevel": 4,
+     "perLevel": 10,
+     "text": "You can now speak to the Jelly found in the Jellofish map to play the Jelly Operator game! @ Also, }x more Bloodcells gained from operations!",
+     "grid_row": 8,
+     "grid_column": 3,
+     "grid_label": "H3",
+     "grid_box": "grid187"
+    },
+    {
+     "square": 188,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Shakin' It",
+     "maxLevel": 2,
+     "perLevel": 1,
+     "text": "Every day, you get another +| extra uses for ALL your shakers at the Sushi Station! @ And +{% chance for free use when using Shakers!",
+     "grid_row": 8,
+     "grid_column": 4,
+     "grid_label": "I3",
+     "grid_box": "grid188"
+    },
+    {
+     "square": 189,
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Sushi Station Linguistics",
+     "maxLevel": 4,
+     "perLevel": 25,
+     "text": "You can now speak to the knife found in the map past Glimbo to play the Sushi Station game! @ Also, }x more Bucks gained from your Sushi!",
+     "grid_row": 8,
+     "grid_column": 5,
+     "grid_label": "J3",
+     "grid_box": "grid189"
+    },
+    {
+     "square": 190,
+     "curve": {
+      "kind": "add",
+      "per": 75
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Masterius Cookerius",
+     "maxLevel": 4,
+     "perLevel": 75,
+     "text": "Multiplies your EXP gain for Cooking Mastery, a feature unlocked at Rift 61, by a massive }x @ Also gives +| Yellow PTS to spend on Meals!",
+     "grid_row": 8,
+     "grid_column": 6,
+     "grid_label": "K3",
+     "grid_box": "grid190"
+    },
+    {
+     "square": 191,
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "explain": [],
+     "name": "Royal Rewards",
+     "maxLevel": 4,
+     "perLevel": 10,
+     "text": "Regal Mobs now have a {% chance to give +3 kills for your Royal Guardian's Orb of Virisimilitude instead of simply +2 kills",
+     "grid_row": 8,
+     "grid_column": 7,
+     "grid_label": "L3",
+     "grid_box": "grid191"
+    }
+   ],
+   "constant": {
+    "one_per_level": 1
+   },
+   "fields": [
+    "curve",
+    "dollar",
+    "explain",
+    "grid_box",
+    "grid_column",
+    "grid_label",
+    "grid_row",
+    "maxLevel",
+    "name",
+    "one_per_level",
+    "perLevel",
+    "square",
+    "text"
+   ]
+  },
+  "lenses": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Research Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Magnifying Glass",
+     "description": "When placed on an observation, this lens will give you Research EXP!",
+     "lens_fill": null,
+     "lens_file": "Research Lens Magnifying Glass.png"
+    },
+    {
+     "name": "Optical Monocle",
+     "description": "When placed on an observation, this lens will give insight for that observation, which levels it up over time!",
+     "lens_fill": null,
+     "lens_file": "Research Lens Optical Monocle.png"
+    },
+    {
+     "name": "Kaleidoscope",
+     "description": "When placed on an observation, all adjacent lenses will be {% more powerful!",
+     "lens_fill": 30,
+     "lens_file": "Research Lens Kaleidoscope.png"
+    }
+   ],
+   "fields": [
+    "description",
+    "lens_file",
+    "lens_fill",
+    "name"
+   ]
+  }
+ }
+}

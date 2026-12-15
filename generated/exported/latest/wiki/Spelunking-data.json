@@ -1,0 +1,4361 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "rocks": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Smol Pebbles",
+     "nameKey": "Smol Pebbles",
+     "tunnel": 0,
+     "order": 1,
+     "powRequirement": 1,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 1,
+     "amberMultiplier": 1,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Smooth Rocks",
+     "nameKey": "Smooth Rocks",
+     "tunnel": 0,
+     "order": 2,
+     "powRequirement": 10,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 1,
+     "amberMultiplier": 1.3,
+     "minimumDepth": 2,
+     "isBoss": 0
+    },
+    {
+     "name": "Big Stone",
+     "nameKey": "Big Stone",
+     "tunnel": 0,
+     "order": 3,
+     "powRequirement": 1000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 1.5,
+     "minimumDepth": 6,
+     "isBoss": 0
+    },
+    {
+     "name": "Gravel Pile",
+     "nameKey": "Gravel Pile",
+     "tunnel": 0,
+     "order": 4,
+     "powRequirement": 30000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 1.8,
+     "minimumDepth": 11,
+     "isBoss": 0
+    },
+    {
+     "name": "Granite Stack",
+     "nameKey": "Granite Stack",
+     "tunnel": 0,
+     "order": 5,
+     "powRequirement": 500000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 2.1,
+     "minimumDepth": 16,
+     "isBoss": 0
+    },
+    {
+     "name": "Stonespire",
+     "nameKey": "Stonespire",
+     "tunnel": 0,
+     "order": 6,
+     "powRequirement": 3000000,
+     "powMulti": 1.2,
+     "infinitePowScaling": 1,
+     "health": 4,
+     "amberMultiplier": 3,
+     "minimumDepth": 20,
+     "isBoss": 0
+    },
+    {
+     "name": "Scoundrel Pommsie",
+     "nameKey": "Scoundrel Pommsie",
+     "tunnel": 0,
+     "order": 7,
+     "powRequirement": 100,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 10,
+     "amberMultiplier": 10,
+     "minimumDepth": 7,
+     "isBoss": 1
+    },
+    {
+     "name": "Stubby Coral",
+     "nameKey": "Stubby Coral",
+     "tunnel": 1,
+     "order": 1,
+     "powRequirement": 1000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 1,
+     "amberMultiplier": 2,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Fuzzy Fungi",
+     "nameKey": "Fuzzy Fungi",
+     "tunnel": 1,
+     "order": 2,
+     "powRequirement": 4000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 1,
+     "amberMultiplier": 2.5,
+     "minimumDepth": 2,
+     "isBoss": 0
+    },
+    {
+     "name": "Vibrant Coral",
+     "nameKey": "Vibrant Coral",
+     "tunnel": 1,
+     "order": 3,
+     "powRequirement": 20000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 3,
+     "minimumDepth": 7,
+     "isBoss": 0
+    },
+    {
+     "name": "Spikey Shell",
+     "nameKey": "Spikey Shell",
+     "tunnel": 1,
+     "order": 4,
+     "powRequirement": 100000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 3.7,
+     "minimumDepth": 14,
+     "isBoss": 0
+    },
+    {
+     "name": "Seaweed Tuft",
+     "nameKey": "Seaweed Tuft",
+     "tunnel": 1,
+     "order": 5,
+     "powRequirement": 500000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 4,
+     "amberMultiplier": 4.5,
+     "minimumDepth": 20,
+     "isBoss": 0
+    },
+    {
+     "name": "Giant Conch",
+     "nameKey": "Giant Conch",
+     "tunnel": 1,
+     "order": 6,
+     "powRequirement": 1500000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 5.5,
+     "minimumDepth": 26,
+     "isBoss": 0
+    },
+    {
+     "name": "Coralissimus",
+     "nameKey": "Coralissimus",
+     "tunnel": 1,
+     "order": 7,
+     "powRequirement": 5000000,
+     "powMulti": 1.2,
+     "infinitePowScaling": 1,
+     "health": 6,
+     "amberMultiplier": 7,
+     "minimumDepth": 31,
+     "isBoss": 0
+    },
+    {
+     "name": "Esquire Numbo",
+     "nameKey": "Esquire Numbo",
+     "tunnel": 1,
+     "order": 8,
+     "powRequirement": 250000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 15,
+     "amberMultiplier": 25,
+     "minimumDepth": 11,
+     "isBoss": 1
+    },
+    {
+     "name": "Sheet Metal",
+     "nameKey": "Sheet Metal",
+     "tunnel": 2,
+     "order": 1,
+     "powRequirement": 150000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 1,
+     "amberMultiplier": 4,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "CTR Television",
+     "nameKey": "CTR Television",
+     "tunnel": 2,
+     "order": 2,
+     "powRequirement": 600000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 5,
+     "minimumDepth": 3,
+     "isBoss": 0
+    },
+    {
+     "name": "Rusted Girders",
+     "nameKey": "Rusted Girders",
+     "tunnel": 2,
+     "order": 3,
+     "powRequirement": 2250000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 6,
+     "minimumDepth": 7,
+     "isBoss": 0
+    },
+    {
+     "name": "Corroded Pipe",
+     "nameKey": "Corroded Pipe",
+     "tunnel": 2,
+     "order": 4,
+     "powRequirement": 4500000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 7,
+     "minimumDepth": 12,
+     "isBoss": 0
+    },
+    {
+     "name": "Sign of Haltage",
+     "nameKey": "Sign of Haltage",
+     "tunnel": 2,
+     "order": 5,
+     "powRequirement": 11250000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 4,
+     "amberMultiplier": 8,
+     "minimumDepth": 17,
+     "isBoss": 0
+    },
+    {
+     "name": "E-Waste Pile",
+     "nameKey": "E-Waste Pile",
+     "tunnel": 2,
+     "order": 6,
+     "powRequirement": 37500000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 10,
+     "minimumDepth": 24,
+     "isBoss": 0
+    },
+    {
+     "name": "Scrap Heap",
+     "nameKey": "Scrap Heap",
+     "tunnel": 2,
+     "order": 7,
+     "powRequirement": 75000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 6,
+     "amberMultiplier": 12,
+     "minimumDepth": 30,
+     "isBoss": 0
+    },
+    {
+     "name": "No Man's Crossroad",
+     "nameKey": "No Mans Crossroad",
+     "tunnel": 2,
+     "order": 8,
+     "powRequirement": 150000000,
+     "powMulti": 1.2,
+     "infinitePowScaling": 1,
+     "health": 7,
+     "amberMultiplier": 15,
+     "minimumDepth": 35,
+     "isBoss": 0
+    },
+    {
+     "name": "Sentinelbot 447",
+     "nameKey": "Sentinelbot 447",
+     "tunnel": 2,
+     "order": 9,
+     "powRequirement": 4500000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 40,
+     "amberMultiplier": 50,
+     "minimumDepth": 20,
+     "isBoss": 1
+    },
+    {
+     "name": "Lil Shroomie",
+     "nameKey": "Lil Shroomie",
+     "tunnel": 3,
+     "order": 1,
+     "powRequirement": 8000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 8,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Fly Amanita",
+     "nameKey": "Fly Amanita",
+     "tunnel": 3,
+     "order": 2,
+     "powRequirement": 24000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 12,
+     "minimumDepth": 4,
+     "isBoss": 0
+    },
+    {
+     "name": "Toadstool Sprouts",
+     "nameKey": "Toadstool Sprouts",
+     "tunnel": 3,
+     "order": 3,
+     "powRequirement": 40000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 4,
+     "amberMultiplier": 15,
+     "minimumDepth": 8,
+     "isBoss": 0
+    },
+    {
+     "name": "Fungi Trunk",
+     "nameKey": "Fungi Trunk",
+     "tunnel": 3,
+     "order": 4,
+     "powRequirement": 96000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 4,
+     "amberMultiplier": 20,
+     "minimumDepth": 11,
+     "isBoss": 0
+    },
+    {
+     "name": "Tabletop Shroomie",
+     "nameKey": "Tabletop Shroomie",
+     "tunnel": 3,
+     "order": 5,
+     "powRequirement": 240000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 25,
+     "minimumDepth": 15,
+     "isBoss": 0
+    },
+    {
+     "name": "Speckled Amanita",
+     "nameKey": "Speckled Amanita",
+     "tunnel": 3,
+     "order": 6,
+     "powRequirement": 560000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 6,
+     "amberMultiplier": 32,
+     "minimumDepth": 19,
+     "isBoss": 0
+    },
+    {
+     "name": "Toadshool Thicket",
+     "nameKey": "Toadshool Thicket",
+     "tunnel": 3,
+     "order": 7,
+     "powRequirement": 1600000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 7,
+     "amberMultiplier": 40,
+     "minimumDepth": 25,
+     "isBoss": 0
+    },
+    {
+     "name": "Rotwood Colony",
+     "nameKey": "Rotwood Colony",
+     "tunnel": 3,
+     "order": 8,
+     "powRequirement": 16000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 8,
+     "amberMultiplier": 50,
+     "minimumDepth": 32,
+     "isBoss": 0
+    },
+    {
+     "name": "Plurabella",
+     "nameKey": "Plurabella",
+     "tunnel": 3,
+     "order": 9,
+     "powRequirement": 80000000000,
+     "powMulti": 1.2,
+     "infinitePowScaling": 1,
+     "health": 9,
+     "amberMultiplier": 65,
+     "minimumDepth": 40,
+     "isBoss": 0
+    },
+    {
+     "name": "Greg",
+     "nameKey": "Greg",
+     "tunnel": 3,
+     "order": 10,
+     "powRequirement": 8000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 100,
+     "amberMultiplier": 100,
+     "minimumDepth": 30,
+     "isBoss": 1
+    },
+    {
+     "name": "Cotton Candy",
+     "nameKey": "Cotton Candy",
+     "tunnel": 4,
+     "order": 1,
+     "powRequirement": 5000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 25,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Tiny Teddy",
+     "nameKey": "Tiny Teddy",
+     "tunnel": 4,
+     "order": 2,
+     "powRequirement": 15000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 35,
+     "minimumDepth": 3,
+     "isBoss": 0
+    },
+    {
+     "name": "Nacho Box",
+     "nameKey": "Nacho Box",
+     "tunnel": 4,
+     "order": 3,
+     "powRequirement": 25000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 4,
+     "amberMultiplier": 50,
+     "minimumDepth": 7,
+     "isBoss": 0
+    },
+    {
+     "name": "Milk Stack",
+     "nameKey": "Milk Stack",
+     "tunnel": 4,
+     "order": 4,
+     "powRequirement": 100000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 100,
+     "minimumDepth": 10,
+     "isBoss": 0
+    },
+    {
+     "name": "Stuffed Grizzly",
+     "nameKey": "Stuffed Grizzly",
+     "tunnel": 4,
+     "order": 5,
+     "powRequirement": 175000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 120,
+     "minimumDepth": 15,
+     "isBoss": 0
+    },
+    {
+     "name": "Discarded Popcorn",
+     "nameKey": "Discarded Popcorn",
+     "tunnel": 4,
+     "order": 6,
+     "powRequirement": 500000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 6,
+     "amberMultiplier": 180,
+     "minimumDepth": 21,
+     "isBoss": 0
+    },
+    {
+     "name": "Broken Horsey",
+     "nameKey": "Broken Horsey",
+     "tunnel": 4,
+     "order": 7,
+     "powRequirement": 3500000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 7,
+     "amberMultiplier": 230,
+     "minimumDepth": 28,
+     "isBoss": 0
+    },
+    {
+     "name": "Broken Dispenser",
+     "nameKey": "Broken Dispenser",
+     "tunnel": 4,
+     "order": 8,
+     "powRequirement": 5000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 8,
+     "amberMultiplier": 260,
+     "minimumDepth": 34,
+     "isBoss": 0
+    },
+    {
+     "name": "Knockdown Tower",
+     "nameKey": "Knockdown Tower",
+     "tunnel": 4,
+     "order": 9,
+     "powRequirement": 12500000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 9,
+     "amberMultiplier": 350,
+     "minimumDepth": 39,
+     "isBoss": 0
+    },
+    {
+     "name": "Forgotten Funhouse",
+     "nameKey": "Forgotten Funhouse",
+     "tunnel": 4,
+     "order": 10,
+     "powRequirement": 100000000000000,
+     "powMulti": 1.23,
+     "infinitePowScaling": 1,
+     "health": 10,
+     "amberMultiplier": 600,
+     "minimumDepth": 45,
+     "isBoss": 0
+    },
+    {
+     "name": "Blind Gallopera",
+     "nameKey": "Blind Gallopera",
+     "tunnel": 4,
+     "order": 11,
+     "powRequirement": 6250000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 150,
+     "amberMultiplier": 500,
+     "minimumDepth": 40,
+     "isBoss": 1
+    },
+    {
+     "name": "Skull Pile",
+     "nameKey": "Skull Pile",
+     "tunnel": 5,
+     "order": 1,
+     "powRequirement": 60000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 150,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Stuck Sword",
+     "nameKey": "Stuck Sword",
+     "tunnel": 5,
+     "order": 2,
+     "powRequirement": 120000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 220,
+     "minimumDepth": 4,
+     "isBoss": 0
+    },
+    {
+     "name": "Proud Flag",
+     "nameKey": "Proud Flag",
+     "tunnel": 5,
+     "order": 3,
+     "powRequirement": 900000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 420,
+     "minimumDepth": 7,
+     "isBoss": 0
+    },
+    {
+     "name": "Old Bones",
+     "nameKey": "Old Bones",
+     "tunnel": 5,
+     "order": 4,
+     "powRequirement": 1200000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 4,
+     "amberMultiplier": 500,
+     "minimumDepth": 13,
+     "isBoss": 0
+    },
+    {
+     "name": "Wall Remnants",
+     "nameKey": "Wall Remnants",
+     "tunnel": 5,
+     "order": 5,
+     "powRequirement": 12000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 800,
+     "minimumDepth": 19,
+     "isBoss": 0
+    },
+    {
+     "name": "Heroic Remains",
+     "nameKey": "Heroic Remains",
+     "tunnel": 5,
+     "order": 6,
+     "powRequirement": 18000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 6,
+     "amberMultiplier": 920,
+     "minimumDepth": 25,
+     "isBoss": 0
+    },
+    {
+     "name": "Knightly Twohander",
+     "nameKey": "Knightly Twohander",
+     "tunnel": 5,
+     "order": 7,
+     "powRequirement": 36000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 7,
+     "amberMultiplier": 1200,
+     "minimumDepth": 30,
+     "isBoss": 0
+    },
+    {
+     "name": "Vacant Throne",
+     "nameKey": "Vacant Throne",
+     "tunnel": 5,
+     "order": 8,
+     "powRequirement": 90000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 8,
+     "amberMultiplier": 1500,
+     "minimumDepth": 36,
+     "isBoss": 0
+    },
+    {
+     "name": "Kingdom Flags",
+     "nameKey": "Kingdom Flags",
+     "tunnel": 5,
+     "order": 9,
+     "powRequirement": 300000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 9,
+     "amberMultiplier": 1900,
+     "minimumDepth": 39,
+     "isBoss": 0
+    },
+    {
+     "name": "Fallen Castle",
+     "nameKey": "Fallen Castle",
+     "tunnel": 5,
+     "order": 10,
+     "powRequirement": 1200000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 10,
+     "amberMultiplier": 2500,
+     "minimumDepth": 44,
+     "isBoss": 0
+    },
+    {
+     "name": "Monolith",
+     "nameKey": "Monolith",
+     "tunnel": 5,
+     "order": 11,
+     "powRequirement": 6600000000000000000,
+     "powMulti": 1.25,
+     "infinitePowScaling": 1,
+     "health": 11,
+     "amberMultiplier": 4500,
+     "minimumDepth": 51,
+     "isBoss": 0
+    },
+    {
+     "name": "Esquire Skuumbus",
+     "nameKey": "Esquire Skuumbus",
+     "tunnel": 5,
+     "order": 12,
+     "powRequirement": 900000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 250,
+     "amberMultiplier": 3000,
+     "minimumDepth": 50,
+     "isBoss": 1
+    },
+    {
+     "name": "Lil Peeper",
+     "nameKey": "Lil Peeper",
+     "tunnel": 6,
+     "order": 1,
+     "powRequirement": 20000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 1200,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Snoozebox",
+     "nameKey": "Snoozebox",
+     "tunnel": 6,
+     "order": 2,
+     "powRequirement": 60000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 1900,
+     "minimumDepth": 4,
+     "isBoss": 0
+    },
+    {
+     "name": "Stuckstream",
+     "nameKey": "Stuckstream",
+     "tunnel": 6,
+     "order": 3,
+     "powRequirement": 180000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 3000,
+     "minimumDepth": 8,
+     "isBoss": 0
+    },
+    {
+     "name": "Stacked Gaze",
+     "nameKey": "Stacked Gaze",
+     "tunnel": 6,
+     "order": 4,
+     "powRequirement": 500000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 4,
+     "amberMultiplier": 4500,
+     "minimumDepth": 12,
+     "isBoss": 0
+    },
+    {
+     "name": "Upstairs",
+     "nameKey": "Upstairs",
+     "tunnel": 6,
+     "order": 5,
+     "powRequirement": 1600000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 6000,
+     "minimumDepth": 16,
+     "isBoss": 0
+    },
+    {
+     "name": "Oz Mirror",
+     "nameKey": "Oz Mirror",
+     "tunnel": 6,
+     "order": 6,
+     "powRequirement": 6000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 6,
+     "amberMultiplier": 8000,
+     "minimumDepth": 21,
+     "isBoss": 0
+    },
+    {
+     "name": "Flowffee",
+     "nameKey": "Flowffee",
+     "tunnel": 6,
+     "order": 7,
+     "powRequirement": 20000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 7,
+     "amberMultiplier": 11500,
+     "minimumDepth": 27,
+     "isBoss": 0
+    },
+    {
+     "name": "Ordinary Door",
+     "nameKey": "Ordinary Door",
+     "tunnel": 6,
+     "order": 8,
+     "powRequirement": 100000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 8,
+     "amberMultiplier": 15000,
+     "minimumDepth": 31,
+     "isBoss": 0
+    },
+    {
+     "name": "Grandmother Clock",
+     "nameKey": "Grandmother Clock",
+     "tunnel": 6,
+     "order": 9,
+     "powRequirement": 400000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 9,
+     "amberMultiplier": 21000,
+     "minimumDepth": 35,
+     "isBoss": 0
+    },
+    {
+     "name": "Implausible Statue",
+     "nameKey": "Implausible Statue",
+     "tunnel": 6,
+     "order": 10,
+     "powRequirement": 2000000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 10,
+     "amberMultiplier": 30000,
+     "minimumDepth": 40,
+     "isBoss": 0
+    },
+    {
+     "name": "Robust Mirror",
+     "nameKey": "Robust Mirror",
+     "tunnel": 6,
+     "order": 11,
+     "powRequirement": 6000000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 11,
+     "amberMultiplier": 50000,
+     "minimumDepth": 49,
+     "isBoss": 0
+    },
+    {
+     "name": "Persisting Time",
+     "nameKey": "Persisting Time",
+     "tunnel": 6,
+     "order": 12,
+     "powRequirement": 20000000000000000000000,
+     "powMulti": 1.28,
+     "infinitePowScaling": 1,
+     "health": 15,
+     "amberMultiplier": 75000,
+     "minimumDepth": 56,
+     "isBoss": 0
+    },
+    {
+     "name": "Mister Jazzie",
+     "nameKey": "Mister Jazzie",
+     "tunnel": 6,
+     "order": 13,
+     "powRequirement": 4000000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 500,
+     "amberMultiplier": 100,
+     "minimumDepth": 70,
+     "isBoss": 1
+    },
+    {
+     "name": "Opie",
+     "nameKey": "Opie",
+     "tunnel": 7,
+     "order": 1,
+     "powRequirement": 500000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 15000,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Bloo",
+     "nameKey": "Bloo",
+     "tunnel": 7,
+     "order": 2,
+     "powRequirement": 1000000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 20000,
+     "minimumDepth": 5,
+     "isBoss": 0
+    },
+    {
+     "name": "Onyx",
+     "nameKey": "Onyx",
+     "tunnel": 7,
+     "order": 3,
+     "powRequirement": 5000000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 32000,
+     "minimumDepth": 12,
+     "isBoss": 0
+    },
+    {
+     "name": "Merald",
+     "nameKey": "Merald",
+     "tunnel": 7,
+     "order": 4,
+     "powRequirement": 10000000000000000000000,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 4,
+     "amberMultiplier": 45000,
+     "minimumDepth": 24,
+     "isBoss": 0
+    },
+    {
+     "name": "Gumborox",
+     "nameKey": "Gumborox",
+     "tunnel": 7,
+     "order": 5,
+     "powRequirement": 49999999999999995805696,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 65000,
+     "minimumDepth": 33,
+     "isBoss": 0
+    },
+    {
+     "name": "Beeg Rubee",
+     "nameKey": "Beeg Rubee",
+     "tunnel": 7,
+     "order": 6,
+     "powRequirement": 99999999999999991611392,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 6,
+     "amberMultiplier": 80000,
+     "minimumDepth": 42,
+     "isBoss": 0
+    },
+    {
+     "name": "Chaomeraldi",
+     "nameKey": "Chaomeraldi",
+     "tunnel": 7,
+     "order": 7,
+     "powRequirement": 249999999999999995805696,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 7,
+     "amberMultiplier": 110000,
+     "minimumDepth": 54,
+     "isBoss": 0
+    },
+    {
+     "name": "Ammatheist",
+     "nameKey": "Ammatheist",
+     "tunnel": 7,
+     "order": 8,
+     "powRequirement": 499999999999999991611392,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 8,
+     "amberMultiplier": 140000,
+     "minimumDepth": 68,
+     "isBoss": 0
+    },
+    {
+     "name": "Solidary Pilar",
+     "nameKey": "Solidary Pilar",
+     "tunnel": 7,
+     "order": 9,
+     "powRequirement": 2500000000000000226492416,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 9,
+     "amberMultiplier": 190000,
+     "minimumDepth": 80,
+     "isBoss": 0
+    },
+    {
+     "name": "Supreme Onyx",
+     "nameKey": "Supreme Onyx",
+     "tunnel": 7,
+     "order": 10,
+     "powRequirement": 12500000000000000595591168,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 10,
+     "amberMultiplier": 250000,
+     "minimumDepth": 91,
+     "isBoss": 0
+    },
+    {
+     "name": "Spagettical",
+     "nameKey": "Spagettical",
+     "tunnel": 7,
+     "order": 11,
+     "powRequirement": 74999999999999999278579712,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 11,
+     "amberMultiplier": 350000,
+     "minimumDepth": 105,
+     "isBoss": 0
+    },
+    {
+     "name": "Flaming Lavarock",
+     "nameKey": "Flaming Lavarock",
+     "tunnel": 7,
+     "order": 12,
+     "powRequirement": 1000000000000000013287555072,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 12,
+     "amberMultiplier": 600000,
+     "minimumDepth": 120,
+     "isBoss": 0
+    },
+    {
+     "name": "Magnum Opus",
+     "nameKey": "Magnum Opus",
+     "tunnel": 7,
+     "order": 13,
+     "powRequirement": 4999999999999999791559868416,
+     "powMulti": 1.3,
+     "infinitePowScaling": 1,
+     "health": 25,
+     "amberMultiplier": 1000000,
+     "minimumDepth": 130,
+     "isBoss": 0
+    },
+    {
+     "name": "Bah Dazzul",
+     "nameKey": "Bah Dazzul",
+     "tunnel": 7,
+     "order": 14,
+     "powRequirement": 1249999999999999947889967104,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 1000,
+     "amberMultiplier": 250000,
+     "minimumDepth": 100,
+     "isBoss": 1
+    },
+    {
+     "name": "Snow",
+     "nameKey": "Snow",
+     "tunnel": 8,
+     "order": 1,
+     "powRequirement": 799999999999999932891136,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 15000,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Keep Out",
+     "nameKey": "Keep Out",
+     "tunnel": 8,
+     "order": 2,
+     "powRequirement": 1599999999999999865782272,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 20000,
+     "minimumDepth": 5,
+     "isBoss": 0
+    },
+    {
+     "name": "Radi Ooze",
+     "nameKey": "Radi Ooze",
+     "tunnel": 8,
+     "order": 3,
+     "powRequirement": 7999999999999999865782272,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 32000,
+     "minimumDepth": 12,
+     "isBoss": 0
+    },
+    {
+     "name": "Smolman",
+     "nameKey": "Smolman",
+     "tunnel": 8,
+     "order": 4,
+     "powRequirement": 15999999999999999731564544,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 8,
+     "amberMultiplier": 45000,
+     "minimumDepth": 24,
+     "isBoss": 0
+    },
+    {
+     "name": "Dead Tree",
+     "nameKey": "Dead Tree",
+     "tunnel": 8,
+     "order": 5,
+     "powRequirement": 80000000000000007247757312,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 10,
+     "amberMultiplier": 65000,
+     "minimumDepth": 33,
+     "isBoss": 0
+    },
+    {
+     "name": "Barbed Wire",
+     "nameKey": "Barbed Wire",
+     "tunnel": 8,
+     "order": 6,
+     "powRequirement": 160000000000000014495514624,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 15,
+     "amberMultiplier": 80000,
+     "minimumDepth": 42,
+     "isBoss": 0
+    },
+    {
+     "name": "Small Sonar",
+     "nameKey": "Small Sonar",
+     "tunnel": 8,
+     "order": 7,
+     "powRequirement": 400000000000000019058917376,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 25,
+     "amberMultiplier": 110000,
+     "minimumDepth": 54,
+     "isBoss": 0
+    },
+    {
+     "name": "Cherno Bile",
+     "nameKey": "Cherno Bile",
+     "tunnel": 8,
+     "order": 8,
+     "powRequirement": 800000000000000038117834752,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 35,
+     "amberMultiplier": 140000,
+     "minimumDepth": 68,
+     "isBoss": 0
+    },
+    {
+     "name": "Incognisnow",
+     "nameKey": "Incognisnow",
+     "tunnel": 8,
+     "order": 9,
+     "powRequirement": 4000000000000000053150220288,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 40,
+     "amberMultiplier": 190000,
+     "minimumDepth": 80,
+     "isBoss": 0
+    },
+    {
+     "name": "Labeled Waste",
+     "nameKey": "Labeled Waste",
+     "tunnel": 8,
+     "order": 10,
+     "powRequirement": 19999999999999999166239473664,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 50,
+     "amberMultiplier": 250000,
+     "minimumDepth": 91,
+     "isBoss": 0
+    },
+    {
+     "name": "Artificial Tree",
+     "nameKey": "Artificial Tree",
+     "tunnel": 8,
+     "order": 11,
+     "powRequirement": 120000000000000003793529864192,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 60,
+     "amberMultiplier": 350000,
+     "minimumDepth": 105,
+     "isBoss": 0
+    },
+    {
+     "name": "Contained Impurity",
+     "nameKey": "Contained Impurity",
+     "tunnel": 8,
+     "order": 12,
+     "powRequirement": 1599999999999999862930413715456,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 80,
+     "amberMultiplier": 600000,
+     "minimumDepth": 120,
+     "isBoss": 0
+    },
+    {
+     "name": "Legrange Sonar",
+     "nameKey": "Legrange Sonar",
+     "tunnel": 8,
+     "order": 13,
+     "powRequirement": 8000000000000000159076998709248,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 100,
+     "amberMultiplier": 1000000,
+     "minimumDepth": 130,
+     "isBoss": 0
+    },
+    {
+     "name": "DMK Snowgoon",
+     "nameKey": "DMK Snowgoon",
+     "tunnel": 8,
+     "order": 14,
+     "powRequirement": 23999999999999998225431182442496,
+     "powMulti": 1.32,
+     "infinitePowScaling": 1,
+     "health": 120,
+     "amberMultiplier": 1200000,
+     "minimumDepth": 140,
+     "isBoss": 0
+    },
+    {
+     "name": "SCP 4745",
+     "nameKey": "SCP 4745",
+     "tunnel": 8,
+     "order": 15,
+     "powRequirement": 2399999999999999935133108928512,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2500,
+     "amberMultiplier": 250000,
+     "minimumDepth": 115,
+     "isBoss": 1
+    },
+    {
+     "name": "Candles",
+     "nameKey": "Candles",
+     "tunnel": 9,
+     "order": 1,
+     "powRequirement": 1750000000000000105166837645312,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 2,
+     "amberMultiplier": 15000,
+     "minimumDepth": 0,
+     "isBoss": 0
+    },
+    {
+     "name": "Lil Jar",
+     "nameKey": "Lil Jar",
+     "tunnel": 9,
+     "order": 2,
+     "powRequirement": 3500000000000000210333675290624,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 3,
+     "amberMultiplier": 20000,
+     "minimumDepth": 5,
+     "isBoss": 0
+    },
+    {
+     "name": "Wreath",
+     "nameKey": "Wreath",
+     "tunnel": 9,
+     "order": 3,
+     "powRequirement": 8750000000000000244359211515904,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 5,
+     "amberMultiplier": 32000,
+     "minimumDepth": 12,
+     "isBoss": 0
+    },
+    {
+     "name": "Stool",
+     "nameKey": "Stool",
+     "tunnel": 9,
+     "order": 4,
+     "powRequirement": 17500000000000000488718423031808,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 8,
+     "amberMultiplier": 45000,
+     "minimumDepth": 24,
+     "isBoss": 0
+    },
+    {
+     "name": "Candlssimo",
+     "nameKey": "Candlssimo",
+     "tunnel": 9,
+     "order": 5,
+     "powRequirement": 87500000000000002443592115159040,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 10,
+     "amberMultiplier": 65000,
+     "minimumDepth": 33,
+     "isBoss": 0
+    },
+    {
+     "name": "Vase of Air",
+     "nameKey": "Vase of Air",
+     "tunnel": 9,
+     "order": 6,
+     "powRequirement": 218750000000000006108980287897600,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 15,
+     "amberMultiplier": 80000,
+     "minimumDepth": 42,
+     "isBoss": 0
+    },
+    {
+     "name": "Barrier Rope",
+     "nameKey": "Barrier Rope",
+     "tunnel": 9,
+     "order": 7,
+     "powRequirement": 525000000000000014661552690954240,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 25,
+     "amberMultiplier": 110000,
+     "minimumDepth": 54,
+     "isBoss": 0
+    },
+    {
+     "name": "Vase of Thistle",
+     "nameKey": "Vase of Thistle",
+     "tunnel": 9,
+     "order": 8,
+     "powRequirement": 1312500000000000108711475765313536,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 35,
+     "amberMultiplier": 140000,
+     "minimumDepth": 68,
+     "isBoss": 0
+    },
+    {
+     "name": "Chair",
+     "nameKey": "Chair",
+     "tunnel": 9,
+     "order": 9,
+     "powRequirement": 5250000000000000434845903061254144,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 40,
+     "amberMultiplier": 190000,
+     "minimumDepth": 80,
+     "isBoss": 0
+    },
+    {
+     "name": "Marble Urn",
+     "nameKey": "Marble Urn",
+     "tunnel": 9,
+     "order": 10,
+     "powRequirement": 26249999999999998715465001485729792,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 50,
+     "amberMultiplier": 250000,
+     "minimumDepth": 91,
+     "isBoss": 0
+    },
+    {
+     "name": "Holy Visage",
+     "nameKey": "Holy Visage",
+     "tunnel": 9,
+     "order": 11,
+     "powRequirement": 104999999999999994861860005942919168,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 60,
+     "amberMultiplier": 350000,
+     "minimumDepth": 105,
+     "isBoss": 0
+    },
+    {
+     "name": "Candelabra",
+     "nameKey": "Candelabra",
+     "tunnel": 9,
+     "order": 12,
+     "powRequirement": 350000000000000007468525451422466048,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 80,
+     "amberMultiplier": 600000,
+     "minimumDepth": 120,
+     "isBoss": 0
+    },
+    {
+     "name": "Squarelumn",
+     "nameKey": "Squarelumn",
+     "tunnel": 9,
+     "order": 13,
+     "powRequirement": 8750000000000000039139183695885238272,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 100,
+     "amberMultiplier": 1000000,
+     "minimumDepth": 140,
+     "isBoss": 0
+    },
+    {
+     "name": "Crown Jewel",
+     "nameKey": "Crown Jewel",
+     "tunnel": 9,
+     "order": 14,
+     "powRequirement": 35000000000000000156556734783540953088,
+     "powMulti": 1,
+     "infinitePowScaling": 1,
+     "health": 120,
+     "amberMultiplier": 1200000,
+     "minimumDepth": 160,
+     "isBoss": 0
+    },
+    {
+     "name": "Vase of Sanctimony",
+     "nameKey": "Vase of Sanctimony",
+     "tunnel": 9,
+     "order": 15,
+     "powRequirement": 105000000000000000469670204350622859264,
+     "powMulti": 1.35,
+     "infinitePowScaling": 1,
+     "health": 150,
+     "amberMultiplier": 1500000,
+     "minimumDepth": 180,
+     "isBoss": 0
+    },
+    {
+     "name": "Esquire Morose",
+     "nameKey": "Esquire Morose",
+     "tunnel": 9,
+     "order": 16,
+     "powRequirement": 17500000000000000078278367391770476544,
+     "powMulti": 1,
+     "infinitePowScaling": 0,
+     "health": 15000,
+     "amberMultiplier": 250000,
+     "minimumDepth": 130,
+     "isBoss": 1
+    }
+   ],
+   "fields": [
+    "amberMultiplier",
+    "health",
+    "infinitePowScaling",
+    "isBoss",
+    "minimumDepth",
+    "name",
+    "nameKey",
+    "order",
+    "powMulti",
+    "powRequirement",
+    "tunnel"
+   ]
+  },
+  "tunnels": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Pebble Cove",
+     "nameKey": "Pebble Cove",
+     "position": 0,
+     "bossDepth": 7,
+     "loreBonus": "World's End island & Omnipotent Artifact tier unlocked in Sailing!",
+     "rocks": 7
+    },
+    {
+     "name": "Sedimeadow",
+     "nameKey": "Sedimeadow",
+     "position": 1,
+     "bossDepth": 11,
+     "loreBonus": "Superbits in Gaming now has a 2nd page full of new upgrades!",
+     "rocks": 8
+    },
+    {
+     "name": "Rustbelt 03",
+     "nameKey": "Rustbelt 03",
+     "position": 2,
+     "bossDepth": 20,
+     "loreBonus": "Cards can now be upgraded to 6-Star Majestic quality!",
+     "rocks": 9
+    },
+    {
+     "name": "Blushpit",
+     "nameKey": "Blushpit",
+     "position": 3,
+     "bossDepth": 30,
+     "loreBonus": "Unlocks the Exotic Market tab & Medal seed type in Farming!",
+     "rocks": 10
+    },
+    {
+     "name": "Chucklemire",
+     "nameKey": "Chucklemire",
+     "position": 4,
+     "bossDepth": 40,
+     "loreBonus": "Teal Summoning is now available, with new upgrades and opponents!",
+     "rocks": 11
+    },
+    {
+     "name": "Lunarheim",
+     "nameKey": "Lunarheim",
+     "position": 5,
+     "bossDepth": 50,
+     "loreBonus": "+30 Max LV for Cooking Meals! @ +1 Super Talent PTS! @ +2 Gallery Slots!",
+     "rocks": 12
+    },
+    {
+     "name": "Bizarrio",
+     "nameKey": "Bizarrio",
+     "position": 6,
+     "bossDepth": 70,
+     "loreBonus": "Sigils can be upgraded a 4th time to Ethereal! @ Each one also gives +0.2% Prisma Bubble Multi!",
+     "rocks": 13
+    },
+    {
+     "name": "Glitter End",
+     "nameKey": "Glitter End",
+     "position": 7,
+     "bossDepth": 100,
+     "loreBonus": "Get a brand new Shape for your Research Grid!",
+     "rocks": 14
+    },
+    {
+     "name": "Scoutpost",
+     "nameKey": "Scoutpost",
+     "position": 8,
+     "bossDepth": 115,
+     "loreBonus": "Palette Colours now give 1.50x bonuses, and Palette Luck is +4% higher per Gaming LV",
+     "rocks": 15
+    },
+    {
+     "name": "Exiled Throne",
+     "nameKey": "Exiled Throne",
+     "position": 9,
+     "bossDepth": 130,
+     "loreBonus": "1.50x chance for Marble Drops on Royal Guardians, and +50 Royal Guardian Talent PTS!",
+     "rocks": 16
+    }
+   ],
+   "fields": [
+    "bossDepth",
+    "loreBonus",
+    "name",
+    "nameKey",
+    "position",
+    "rocks"
+   ]
+  },
+  "upgrades": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Learning the POW",
+     "nameKey": "Learning the POW",
+     "order": 1,
+     "column": 1,
+     "tier": 1,
+     "unlockCost": "1",
+     "levelCost": "1",
+     "costFormula": "0.25 * ((10 + L) * 0.07) * pow(1.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{ POW per total Spelunking LV of all players. @ POW is needed to destroy tougher objects in Tunnels!",
+     "filled": "+{ POW per total Spelunking LV of all players. @ POW is needed to destroy tougher objects in Tunnels!",
+     "totalBonus": "Total Bonus:+$ POW",
+     "bonusPerLevel": 1,
+     "costBase": 0.07,
+     "costIncrement": 1.5,
+     "maxLevel": 99999,
+     "unlockedBy": ""
+    },
+    {
+     "name": "Discovering the POW",
+     "nameKey": "Discovering the POW",
+     "order": 2,
+     "column": 1,
+     "tier": 2,
+     "unlockCost": "567",
+     "levelCost": "158",
+     "costFormula": "0.25 * ((10 + L) * 10 * 6.3) * pow(1.11, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% POW. This is multiplied by 1.05x for every Discovery made as seen in your Lore!",
+     "filled": "+{% POW. This is multiplied by 1.05x for every Discovery made as seen in your Lore!",
+     "totalBonus": "(You have ^ Discoveries) Total Bonus:+$% POW",
+     "bonusPerLevel": 12,
+     "costBase": 10,
+     "costIncrement": 1.11,
+     "maxLevel": 99999,
+     "unlockedBy": 1
+    },
+    {
+     "name": "Depthing the POW",
+     "nameKey": "Depthing the POW",
+     "order": 3,
+     "column": 1,
+     "tier": 3,
+     "unlockCost": "214326",
+     "levelCost": "59535",
+     "costFormula": "0.25 * ((10 + L) * 600 * 39.69) * pow(1.13, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% POW. This is multiplied by 1.02x for every Depth of your Best Depth reached, added up across every Tunnel!",
+     "filled": "+{% POW. This is multiplied by 1.02x for every Depth of your Best Depth reached, added up across every Tunnel!",
+     "totalBonus": "(You have ^ Depths) Total Bonus:+$% POW",
+     "bonusPerLevel": 7,
+     "costBase": 600,
+     "costIncrement": 1.13,
+     "maxLevel": 99999,
+     "unlockedBy": 2
+    },
+    {
+     "name": "Hauling the POW",
+     "nameKey": "Hauling the POW",
+     "order": 4,
+     "column": 1,
+     "tier": 4,
+     "unlockCost": "33756345",
+     "levelCost": "9376763",
+     "costFormula": "0.25 * ((10 + L) * 15000 * 250.04699999999997) * pow(1.12, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% POW. This is multiplied by 1.03x for every digit of your Biggest Haul, added up across every Tunnel!",
+     "filled": "+{% POW. This is multiplied by 1.03x for every digit of your Biggest Haul, added up across every Tunnel!",
+     "totalBonus": "(You have ^ Digits) Total Bonus:+$% POW",
+     "bonusPerLevel": 5,
+     "costBase": 15000,
+     "costIncrement": 1.12,
+     "maxLevel": 99999,
+     "unlockedBy": 3
+    },
+    {
+     "name": "Big Time Stamina",
+     "nameKey": "Big Time Stamina",
+     "order": 5,
+     "column": 2,
+     "tier": 1,
+     "unlockCost": "26",
+     "levelCost": "8",
+     "costFormula": "0.25 * ((10 + L) * 0.3 * 9.5) * pow(2.8, L) + (pow(L, 2) + 5 * L)",
+     "description": "Each player gets +{ Max Stamina for every 10 LV of their Spelunking Skill! @ (INFO: Players also get +1 Max Stamina per Spelunking Skill LV)",
+     "filled": "Each player gets +{ Max Stamina for every 10 LV of their Spelunking Skill! @ (INFO: Players also get +1 Max Stamina per Spelunking Skill LV)",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 0.3,
+     "costIncrement": 2.8,
+     "maxLevel": 50,
+     "unlockedBy": 1
+    },
+    {
+     "name": "Stamina Resurgence",
+     "nameKey": "Stamina Resurgence",
+     "order": 6,
+     "column": 2,
+     "tier": 2,
+     "unlockCost": "216",
+     "levelCost": "60",
+     "costFormula": "0.25 * ((10 + L) * 0.4 * 9.5 * 6.3) * pow(1.9, L) + (pow(L, 2) + 5 * L)",
+     "description": "All players regenerate Stamina +{% faster, and get +{ Max Stamina. @ The current regen rate is $/hr",
+     "filled": "All players regenerate Stamina +{% faster, and get +{ Max Stamina. @ The current regen rate is ?/hr",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 0.4,
+     "costIncrement": 1.9,
+     "maxLevel": 150,
+     "unlockedBy": 5
+    },
+    {
+     "name": "Overstim Meter",
+     "nameKey": "Overstim Meter",
+     "order": 7,
+     "column": 2,
+     "tier": 3,
+     "unlockCost": "16968",
+     "levelCost": "4714",
+     "costFormula": "0.25 * ((10 + L) * 5 * 9.5 * 39.69) * pow(1.4, L) + (pow(L, 2) + 5 * L)",
+     "description": "Unlocks the Overstimmed Meter. This meter fills up when players generate stamina while at max stamina, and boosts Amber gain of your next Delve. @ Each Overstim LV gives +$% bonus Amber!",
+     "filled": "Unlocks the Overstimmed Meter. This meter fills up when players generate stamina while at max stamina, and boosts Amber gain of your next Delve. @ Each Overstim LV gives +(30 + {)% bonus Amber!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 5,
+     "costIncrement": 1.4,
+     "maxLevel": 99999,
+     "unlockedBy": 6
+    },
+    {
+     "name": "Amber on the Rocks",
+     "nameKey": "Amber on the Rocks",
+     "order": 8,
+     "column": 3,
+     "tier": 1,
+     "unlockCost": "28",
+     "levelCost": "8",
+     "costFormula": "0.25 * ((10 + L) * 0.034 * 90.25) * pow(1.08, L) + (pow(L, 2) + 5 * L)",
+     "description": "All objects in Tunnels have a ~% chance of dropping Amber. @ When they do drop Amber, they drop +{% more!",
+     "filled": "All objects in Tunnels have a ?% chance of dropping Amber. @ When they do drop Amber, they drop +{% more!",
+     "totalBonus": "",
+     "bonusPerLevel": 25,
+     "costBase": 0.034,
+     "costIncrement": 1.08,
+     "maxLevel": 99999,
+     "unlockedBy": 5
+    },
+    {
+     "name": "Amber on the Brain",
+     "nameKey": "Amber on the Brain",
+     "order": 9,
+     "column": 3,
+     "tier": 2,
+     "unlockCost": "5118",
+     "levelCost": "1422",
+     "costFormula": "0.25 * ((10 + L) * 90.25 * 6.3) * pow(1.11, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% more Amber. This is multiplied by 1.01x for each Spelunking LV added up across all players!",
+     "filled": "+{% more Amber. This is multiplied by 1.01x for each Spelunking LV added up across all players!",
+     "totalBonus": "(You have ^ Spelunking LVs) Total Bonus:+$% Amber",
+     "bonusPerLevel": 5,
+     "costBase": 1,
+     "costIncrement": 1.11,
+     "maxLevel": 99999,
+     "unlockedBy": 8
+    },
+    {
+     "name": "Amber from the Depths",
+     "nameKey": "Amber from the Depths",
+     "order": 10,
+     "column": 3,
+     "tier": 3,
+     "unlockCost": "32238203",
+     "levelCost": "8955057",
+     "costFormula": "0.25 * ((10 + L) * 1000 * 90.25 * 39.69) * pow(1.15, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% more Amber. This is multiplied by 1.01x for every Depth of your Best Depth reached, added up across every Tunnel!",
+     "filled": "+{% more Amber. This is multiplied by 1.01x for every Depth of your Best Depth reached, added up across every Tunnel!",
+     "totalBonus": "(^ Depths) Total Bonus:+$% Amber",
+     "bonusPerLevel": 4,
+     "costBase": 1000,
+     "costIncrement": 1.15,
+     "maxLevel": 99999,
+     "unlockedBy": 9
+    },
+    {
+     "name": "Amber from 'Em All",
+     "nameKey": "Amber from Em All",
+     "order": 11,
+     "column": 3,
+     "tier": 4,
+     "unlockCost": "30465101363",
+     "levelCost": "8462528157",
+     "costFormula": "0.25 * ((10 + L) * 150000 * 90.25 * 250.04699999999997) * pow(1.14, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% more Amber. This is multiplied by 1.05x for every Discovery made as seen in your Lore!",
+     "filled": "+{% more Amber. This is multiplied by 1.05x for every Discovery made as seen in your Lore!",
+     "totalBonus": "(You have ^ Discoveries) Total Bonus:+$% Amber",
+     "bonusPerLevel": 3,
+     "costBase": 150000,
+     "costIncrement": 1.14,
+     "maxLevel": 99999,
+     "unlockedBy": 10
+    },
+    {
+     "name": "The Biggest Haul",
+     "nameKey": "The Biggest Haul",
+     "order": 12,
+     "column": 4,
+     "tier": 1,
+     "unlockCost": "3859",
+     "levelCost": "1072",
+     "costFormula": "0.25 * ((10 + L) * 0.5 * 857.375) * pow(1.999, L) + (pow(L, 2) + 5 * L)",
+     "description": "Tunnels now track and display the most Amber you've found in a single delve, called the Biggest Haul!",
+     "filled": "Tunnels now track and display the most Amber you've found in a single delve, called the Biggest Haul!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 0.5,
+     "costIncrement": 1.999,
+     "maxLevel": 1,
+     "unlockedBy": 8
+    },
+    {
+     "name": "Auto Button",
+     "nameKey": "Auto Button",
+     "order": 13,
+     "column": 4,
+     "tier": 3,
+     "unlockCost": "24502",
+     "levelCost": "6806",
+     "costFormula": "0.25 * ((10 + L) * 0.08 * 857.375 * 39.69) * pow(1.999, L) + (pow(L, 2) + 5 * L)",
+     "description": "Adds the AUTO button. Enable it during a Delve and the rocks will click themselves! If you buy the upgrade from the Gemshop, you can click AUTO multiple times to make it go faster!!!",
+     "filled": "Adds the AUTO button. Enable it during a Delve and the rocks will click themselves! If you buy the upgrade from the Gemshop, you can click AUTO multiple times to make it go faster!!!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 0.08,
+     "costIncrement": 1.999,
+     "maxLevel": 1,
+     "unlockedBy": 14
+    },
+    {
+     "name": "Unexplainable daily Amber Gains to satiate the playerbase",
+     "nameKey": "Unexplainable daily Amber Gains to satiate the playerbase",
+     "order": 14,
+     "column": 4,
+     "tier": 2,
+     "unlockCost": "2431",
+     "levelCost": "676",
+     "costFormula": "0.25 * ((10 + L) * 0.05 * 857.375 * 6.3) * pow(2.4, L) + (pow(L, 2) + 5 * L)",
+     "description": "Every day you play IdleOn, each Tunnel gives you amber equal to {% of its Biggest Haul! I don't know how this is possible either, but let's not question it!",
+     "filled": "Every day you play IdleOn, each Tunnel gives you amber equal to {% of its Biggest Haul! I don't know how this is possible either, but let's not question it!",
+     "totalBonus": "",
+     "bonusPerLevel": 4,
+     "costBase": 0.05,
+     "costIncrement": 2.4,
+     "maxLevel": 50,
+     "unlockedBy": 12
+    },
+    {
+     "name": "The Reliable Mace",
+     "nameKey": "The Reliable Mace",
+     "order": 15,
+     "column": 5,
+     "tier": 1,
+     "unlockCost": "10263",
+     "levelCost": "2851",
+     "costFormula": "0.25 * ((10 + L) * 0.14 * 8145.0625) * pow(1.15, L) + (pow(L, 2) + 5 * L)",
+     "description": "Adds the Mace to your Toolkit, which has a 40 pixel radius, does 2x DMG, but uses 2 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help smash rocks!",
+     "filled": "Adds the Mace to your Toolkit, which has a 40 pixel radius, does 2x DMG, but uses 2 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help smash rocks!",
+     "totalBonus": "",
+     "bonusPerLevel": 2,
+     "costBase": 0.14,
+     "costIncrement": 1.15,
+     "maxLevel": 99999,
+     "unlockedBy": 12
+    },
+    {
+     "name": "The Sturdy Mallet",
+     "nameKey": "The Sturdy Mallet",
+     "order": 16,
+     "column": 5,
+     "tier": 2,
+     "unlockCost": "23091253",
+     "levelCost": "6414237",
+     "costFormula": "0.25 * ((10 + L) * 50 * 8145.0625 * 6.3) * pow(1.25, L) + (pow(L, 2) + 5 * L)",
+     "description": "Adds the Mallet to your Toolkit, which has a 50 pixel radius, does 4x DMG, but uses 3 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help bash rocks!",
+     "filled": "Adds the Mallet to your Toolkit, which has a 50 pixel radius, does 4x DMG, but uses 3 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help bash rocks!",
+     "totalBonus": "",
+     "bonusPerLevel": 5,
+     "costBase": 50,
+     "costIncrement": 1.25,
+     "maxLevel": 99999,
+     "unlockedBy": 15
+    },
+    {
+     "name": "The Risque Flail",
+     "nameKey": "The Risque Flail",
+     "order": 17,
+     "column": 5,
+     "tier": 3,
+     "unlockCost": "14547488879",
+     "levelCost": "4040969133",
+     "costFormula": "0.25 * ((10 + L) * 5000 * 8145.0625 * 39.69) * pow(1.33, L) + (pow(L, 2) + 5 * L)",
+     "description": "Adds the Flail to your Toolkit, which has a 60 pixel radius, does 7x DMG, but uses 4 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help gash rocks!",
+     "filled": "Adds the Flail to your Toolkit, which has a 60 pixel radius, does 7x DMG, but uses 4 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help gash rocks!",
+     "totalBonus": "",
+     "bonusPerLevel": 10,
+     "costBase": 5000,
+     "costIncrement": 1.33,
+     "maxLevel": 99999,
+     "unlockedBy": 16
+    },
+    {
+     "name": "The Unaffiliated Warhammer",
+     "nameKey": "The Unaffiliated Warhammer",
+     "order": 18,
+     "column": 5,
+     "tier": 4,
+     "unlockCost": "18329835986438",
+     "levelCost": "5091621107344",
+     "costFormula": "0.25 * ((10 + L) * 1000000 * 8145.0625 * 250.04699999999997) * pow(1.45, L) + (pow(L, 2) + 5 * L)",
+     "description": "Adds the Warhammer to your Toolkit, which has a 85 pixel radius, does 15x DMG, but uses 7 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help gnash rocks!",
+     "filled": "Adds the Warhammer to your Toolkit, which has a 85 pixel radius, does 15x DMG, but uses 7 Stamina. Equip it at any time during your next Delve! @ Also, +{% Total POW to help gnash rocks!",
+     "totalBonus": "",
+     "bonusPerLevel": 30,
+     "costBase": 1000000,
+     "costIncrement": 1.45,
+     "maxLevel": 99999,
+     "unlockedBy": 17
+    },
+    {
+     "name": "Uncanny Ability to Find Narrow Passages",
+     "nameKey": "Uncanny Ability to Find Narrow Passages",
+     "order": 19,
+     "column": 6,
+     "tier": 1,
+     "unlockCost": "208921",
+     "levelCost": "58034",
+     "costFormula": "0.25 * ((10 + L) * 0.3 * 77378.09375) * pow(7500, L) + (pow(L, 2) + 5 * L)",
+     "description": "You are now }x more likely to find the hole to the next Depth, making it easier to descend! Most of these are barely big enough to squeeze into... which is PERFECT!",
+     "filled": "You are now ?x more likely to find the hole to the next Depth, making it easier to descend! Most of these are barely big enough to squeeze into... which is PERFECT!",
+     "totalBonus": "",
+     "bonusPerLevel": 12,
+     "costBase": 0.3,
+     "costIncrement": 7500,
+     "maxLevel": 10,
+     "unlockedBy": 15
+    },
+    {
+     "name": "Less Taxes",
+     "nameKey": "Less Taxes",
+     "order": 20,
+     "column": 6,
+     "tier": 2,
+     "unlockCost": "1754936",
+     "levelCost": "487482",
+     "costFormula": "0.25 * ((10 + L) * 0.4 * 77378.09375 * 6.3) * pow(7.2, L) + (pow(L, 2) + 5 * L)",
+     "description": "Lose only $% of your loot when taking the emergency Toll Tunnel exit, instead of the normal 50% rate!",
+     "filled": "Lose only max(10, 50 - {)% of your loot when taking the emergency Toll Tunnel exit, instead of the normal 50% rate!",
+     "totalBonus": "",
+     "bonusPerLevel": 2,
+     "costBase": 0.4,
+     "costIncrement": 7.2,
+     "maxLevel": 20,
+     "unlockedBy": 19
+    },
+    {
+     "name": "Blue Amber Exclusivity Agreement",
+     "nameKey": "Blue Amber Exclusivity Agreement",
+     "order": 21,
+     "column": 7,
+     "tier": 1,
+     "unlockCost": "1323166",
+     "levelCost": "367546",
+     "costFormula": "0.25 * ((10 + L) * 0.2 * 735091.890625) * pow(1.22, L) + (pow(L, 2) + 5 * L)",
+     "description": "You now deal in Blue Amber, worth 1000 Orange Amber each. As a reward for this agreement, you get +{% more amber.",
+     "filled": "You now deal in Blue Amber, worth 1000 Orange Amber each. As a reward for this agreement, you get +{% more amber.",
+     "totalBonus": "",
+     "bonusPerLevel": 3,
+     "costBase": 0.2,
+     "costIncrement": 1.22,
+     "maxLevel": 99999,
+     "unlockedBy": 19
+    },
+    {
+     "name": "Deep Pockets",
+     "nameKey": "Deep Pockets",
+     "order": 22,
+     "column": 7,
+     "tier": 2,
+     "unlockCost": "83359421",
+     "levelCost": "23155395",
+     "costFormula": "0.25 * ((10 + L) * 2 * 735091.890625 * 6.3) * pow(6, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% more amber per current Depth you are on during a delve. For example, on Depth 7, objects will drop $x more amber!",
+     "filled": "+{% more amber per current Depth you are on during a delve. For example, on Depth 7, objects will drop ?x more amber!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 2,
+     "costIncrement": 6,
+     "maxLevel": 40,
+     "unlockedBy": 21
+    },
+    {
+     "name": "Rope Subsidy",
+     "nameKey": "Rope Subsidy",
+     "order": 23,
+     "column": 7,
+     "tier": 3,
+     "unlockCost": "262582175",
+     "levelCost": "72939493",
+     "costFormula": "0.25 * ((10 + L) * 735091.890625 * 39.69) * pow(1.85, L) + (pow(L, 2) + 5 * L)",
+     "description": "Taking the Escape Rope exit will get you }x more amber than you actually found!",
+     "filled": "Taking the Escape Rope exit will get you ?x more amber than you actually found!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.85,
+     "maxLevel": 99999,
+     "unlockedBy": 22
+    },
+    {
+     "name": "New Brand of Elixir",
+     "nameKey": "New Brand of Elixir",
+     "order": 24,
+     "column": 8,
+     "tier": 1,
+     "unlockCost": "12570072",
+     "levelCost": "3491687",
+     "costFormula": "0.25 * ((10 + L) * 0.2 * 6983372.9609375) * pow(12, L) + (pow(L, 2) + 5 * L)",
+     "description": "Unlock a new Elixir type to bring with you! You can equip these at the new Elixir Belt.",
+     "filled": "Unlock a new Elixir type to bring with you! You can equip these at the new Elixir Belt.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 0.2,
+     "costIncrement": 12,
+     "maxLevel": 12,
+     "unlockedBy": 21
+    },
+    {
+     "name": "Elixir Slot",
+     "nameKey": "Elixir Slot",
+     "order": 25,
+     "column": 8,
+     "tier": 2,
+     "unlockCost": "395957247",
+     "levelCost": "109988125",
+     "costFormula": "0.25 * ((10 + L) * 6983372.9609375 * 6.3) * pow(400000, L) + (pow(L, 2) + 5 * L)",
+     "description": "Add another slot to your Elixir Belt, letting you equip another elixir!",
+     "filled": "Add another slot to your Elixir Belt, letting you equip another elixir!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 400000,
+     "maxLevel": 4,
+     "unlockedBy": 24
+    },
+    {
+     "name": "Duplicate Elixirs",
+     "nameKey": "Duplicate Elixirs",
+     "order": 26,
+     "column": 8,
+     "tier": 3,
+     "unlockCost": "2494530656",
+     "levelCost": "692925183",
+     "costFormula": "0.25 * ((10 + L) * 6983372.9609375 * 39.69) * pow(25000, L) + (pow(L, 2) + 5 * L)",
+     "description": "You can now equip $ of the same elixir at the same time!",
+     "filled": "You can now equip min(5, 1 + {) of the same elixir at the same time!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 25000,
+     "maxLevel": 4,
+     "unlockedBy": 25
+    },
+    {
+     "name": "Free Refills",
+     "nameKey": "Free Refills",
+     "order": 27,
+     "column": 8,
+     "tier": 4,
+     "unlockCost": "15715543129",
+     "levelCost": "4365428647",
+     "costFormula": "0.25 * ((10 + L) * 6983372.9609375 * 250.04699999999997) * pow(7, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% chance to get an instant refill when using an elixir! In other words, a FREE use!",
+     "filled": "+{% chance to get an instant refill when using an elixir! In other words, a FREE use!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 7,
+     "maxLevel": 50,
+     "unlockedBy": 26
+    },
+    {
+     "name": "A Truly Exalted Find",
+     "nameKey": "A Truly Exalted Find",
+     "order": 28,
+     "column": 9,
+     "tier": 1,
+     "unlockCost": "477662711",
+     "levelCost": "132684087",
+     "costFormula": "0.25 * ((10 + L) * 0.8 * 66342043.12890625) * pow(1.25, L) + (pow(L, 2) + 5 * L)",
+     "description": "Objects have a 1 in $ chance of dropping Exalted Stamp Fragments, which boost Exalt Bonus by +0.01x.",
+     "filled": "Objects have a 1 in ? chance of dropping Exalted Stamp Fragments, which boost Exalt Bonus by +0.01x.",
+     "totalBonus": "You've found # of these so far.",
+     "bonusPerLevel": 2,
+     "costBase": 0.8,
+     "costIncrement": 1.25,
+     "maxLevel": 99999,
+     "unlockedBy": 24
+    },
+    {
+     "name": "A Scintillatingly Prismatic Find",
+     "nameKey": "A Scintillatingly Prismatic Find",
+     "order": 29,
+     "column": 9,
+     "tier": 2,
+     "unlockCost": "3761593846",
+     "levelCost": "1044887180",
+     "costFormula": "0.25 * ((10 + L) * 66342043.12890625 * 6.3) * pow(1.25, L) + (pow(L, 2) + 5 * L)",
+     "description": "Objects have a 1 in $ chance of dropping a Prisma Bubble!",
+     "filled": "Objects have a 1 in ? chance of dropping a Prisma Bubble!",
+     "totalBonus": "You've found # of these so far.",
+     "bonusPerLevel": 2,
+     "costBase": 1,
+     "costIncrement": 1.25,
+     "maxLevel": 99999,
+     "unlockedBy": 28
+    },
+    {
+     "name": "A Bunch-of-Random-Junk-ly Find",
+     "nameKey": "A Bunch-of-Random-Junk-ly Find",
+     "order": 30,
+     "column": 9,
+     "tier": 3,
+     "unlockCost": "23698041227",
+     "levelCost": "6582789230",
+     "costFormula": "0.25 * ((10 + L) * 66342043.12890625 * 39.69) * pow(1.25, L) + (pow(L, 2) + 5 * L)",
+     "description": "Objects can drop snail mail, blinding lanterns, sigil syrup (used within Alchemy, give 24hrs of Sigil EXP), and peace offerings! This upgrade gives a +{% chance for these to drop.",
+     "filled": "Objects can drop snail mail, blinding lanterns, sigil syrup (used within Alchemy, give 24hrs of Sigil EXP), and peace offerings! This upgrade gives a +{% chance for these to drop.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.25,
+     "maxLevel": 99999,
+     "unlockedBy": 29
+    },
+    {
+     "name": "由[申由?-由申~[申",
+     "nameKey": "由[申由?-由申~[申",
+     "order": 31,
+     "column": 9,
+     "tier": 4,
+     "unlockCost": "149297659725",
+     "levelCost": "41471572146",
+     "costFormula": "0.25 * ((10 + L) * 66342043.12890625 * 250.04699999999997) * pow(1.4, L) + (pow(L, 2) + 5 * L)",
+     "description": "Objects can drop a... well, I'm not actually sure. @ The wiki does say it's in the game, but who knows. I've never gotten it, but seeing that I'm a description I haven't really tried to.",
+     "filled": "Objects can drop a... well, I'm not actually sure. @ The wiki does say it's in the game, but who knows. I've never gotten it, but seeing that I'm a description I haven't really tried to.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.4,
+     "maxLevel": 99999,
+     "unlockedBy": 30
+    },
+    {
+     "name": "Shadow Strike",
+     "nameKey": "Shadow Strike",
+     "order": 32,
+     "column": 10,
+     "tier": 1,
+     "unlockCost": "5672244688",
+     "levelCost": "1575623525",
+     "costFormula": "0.25 * ((10 + L) * 630249409.7246094) * pow(5, L) + (pow(L, 2) + 5 * L)",
+     "description": "When striking an object, {% chance for a Shadow Strike to trigger. These mimick your strike on nearby objects without using any Stamina!",
+     "filled": "When striking an object, {% chance for a Shadow Strike to trigger. These mimick your strike on nearby objects without using any Stamina!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 5,
+     "maxLevel": 60,
+     "unlockedBy": 28
+    },
+    {
+     "name": "More Shadow Strikes",
+     "nameKey": "More Shadow Strikes",
+     "order": 33,
+     "column": 10,
+     "tier": 2,
+     "unlockCost": "35735141532",
+     "levelCost": "9926428204",
+     "costFormula": "0.25 * ((10 + L) * 630249409.7246094 * 6.3) * pow(2.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "Shadow strikes have a {% chance of triggering multiple times instead of just once",
+     "filled": "Shadow strikes have a {% chance of triggering multiple times instead of just once",
+     "totalBonus": "",
+     "bonusPerLevel": 4,
+     "costBase": 1,
+     "costIncrement": 2.5,
+     "maxLevel": 100,
+     "unlockedBy": 32
+    },
+    {
+     "name": "Critical Impact",
+     "nameKey": "Critical Impact",
+     "order": 34,
+     "column": 11,
+     "tier": 1,
+     "unlockCost": "53886324532",
+     "levelCost": "14968423481",
+     "costFormula": "0.25 * ((10 + L) * 5987369392.383789) * pow(1.2, L) + (pow(L, 2) + 5 * L)",
+     "description": "You now deal +{% more damage to objects",
+     "filled": "You now deal +{% more damage to objects",
+     "totalBonus": "",
+     "bonusPerLevel": 2,
+     "costBase": 1,
+     "costIncrement": 1.2,
+     "maxLevel": 99999,
+     "unlockedBy": 32
+    },
+    {
+     "name": "Overpow Technique",
+     "nameKey": "Overpow Technique",
+     "order": 35,
+     "column": 11,
+     "tier": 2,
+     "unlockCost": "339483844549",
+     "levelCost": "94301067931",
+     "costFormula": "0.25 * ((10 + L) * 5987369392.383789 * 6.3) * pow(1.999, L) + (pow(L, 2) + 5 * L)",
+     "description": "You now deal 2x damage to objects if you have 10x their POW Required, 3x damage if you have 100x POW, 4x damage if 1000x POW, and so on...",
+     "filled": "You now deal 2x damage to objects if you have 10x their POW Required, 3x damage if you have 100x POW, 4x damage if 1000x POW, and so on...",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.999,
+     "maxLevel": 1,
+     "unlockedBy": 34
+    },
+    {
+     "name": "Jobs All Done",
+     "nameKey": "Jobs All Done",
+     "order": 36,
+     "column": 11,
+     "tier": 3,
+     "unlockCost": "2138748220654",
+     "levelCost": "594096727960",
+     "costFormula": "0.25 * ((10 + L) * 5987369392.383789 * 39.69) * pow(1.35, L) + (pow(L, 2) + 5 * L)",
+     "description": "Clearing an entire Depth of all objects gives a +{% bonus multiplier to amber found for the rest of the delve. @ So yea, this bonus resets at the start of every new delve.",
+     "filled": "Clearing an entire Depth of all objects gives a +{% bonus multiplier to amber found for the rest of the delve. @ So yea, this bonus resets at the start of every new delve.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.35,
+     "maxLevel": 99999,
+     "unlockedBy": 35
+    },
+    {
+     "name": "Hidden Elixirs",
+     "nameKey": "Hidden Elixirs",
+     "order": 37,
+     "column": 13,
+     "tier": 1,
+     "unlockCost": "4863240788964",
+     "levelCost": "1350900219157",
+     "costFormula": "0.25 * ((10 + L) * 540360087662.63696) * pow(1.999, L) + (pow(L, 2) + 5 * L)",
+     "description": "Every 5th Depth, there will always be one object that drops an elixir! So you can find an elixir somewhere on Depth 5, 10, 15, 20, and so on.",
+     "filled": "Every 5th Depth, there will always be one object that drops an elixir! So you can find an elixir somewhere on Depth 5, 10, 15, 20, and so on.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.999,
+     "maxLevel": 1,
+     "unlockedBy": 42
+    },
+    {
+     "name": "Partaking in Skull Fluid",
+     "nameKey": "Partaking in Skull Fluid",
+     "order": 38,
+     "column": 13,
+     "tier": 2,
+     "unlockCost": "30638416970472",
+     "levelCost": "8510671380687",
+     "costFormula": "0.25 * ((10 + L) * 540360087662.63696 * 6.3) * pow(25000, L) + (pow(L, 2) + 5 * L)",
+     "description": "Defeating the lore boss now drops { elixirs! This can only happen once per run though...",
+     "filled": "Defeating the lore boss now drops { elixirs! This can only happen once per run though...",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 25000,
+     "maxLevel": 3,
+     "unlockedBy": 37
+    },
+    {
+     "name": "Nova Blast",
+     "nameKey": "Nova Blast",
+     "order": 39,
+     "column": 14,
+     "tier": 1,
+     "unlockCost": "46200787495156",
+     "levelCost": "12833552081988",
+     "costFormula": "0.25 * ((10 + L) * 5133420832795.051) * pow(1.75, L) + (pow(L, 2) + 5 * L)",
+     "description": "Trigger a Nova Blast when running out of stamina on any player except the last. These have a $% chance of hitting each object!",
+     "filled": "Trigger a Nova Blast when running out of stamina on any player except the last. These have a (20 + {)% chance of hitting each object!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.75,
+     "maxLevel": 30,
+     "unlockedBy": 37
+    },
+    {
+     "name": "Nova X Elixir Crossover Events",
+     "nameKey": "Nova X Elixir Crossover Events",
+     "order": 40,
+     "column": 14,
+     "tier": 2,
+     "unlockCost": "291064961219480",
+     "levelCost": "80851378116523",
+     "costFormula": "0.25 * ((10 + L) * 5133420832795.051 * 6.3) * pow(1.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "When using an elixir, you have a {% chance of triggering a Nova Blast!",
+     "filled": "When using an elixir, you have a {% chance of triggering a Nova Blast!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.5,
+     "maxLevel": 30,
+     "unlockedBy": 39
+    },
+    {
+     "name": "Min-Maxed Nova Blasts",
+     "nameKey": "Min-Maxed Nova Blasts",
+     "order": 41,
+     "column": 14,
+     "tier": 3,
+     "unlockCost": "1833709255682720",
+     "levelCost": "509363682134089",
+     "costFormula": "0.25 * ((10 + L) * 5133420832795.051 * 39.69) * pow(1.999, L) + (pow(L, 2) + 5 * L)",
+     "description": "Nova Blasts now deal damage equal to that of the best tool you've unlocked, which is the $ that does #x Damage!",
+     "filled": "Nova Blasts now deal damage equal to that of the best tool you've unlocked, which is the ? that does ?x Damage!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.999,
+     "maxLevel": 1,
+     "unlockedBy": 40
+    },
+    {
+     "name": "The Green Amber Clause of the Contract",
+     "nameKey": "The Green Amber Clause of the Contract",
+     "order": 42,
+     "column": 12,
+     "tier": 1,
+     "unlockCost": "511920083049",
+     "levelCost": "142200023070",
+     "costFormula": "0.25 * ((10 + L) * 56880009227.645996) * pow(1.13, L) + (pow(L, 2) + 5 * L)",
+     "description": "Forget Blue, you now deal in Green Amber, worth 1M Blue Amber (or 1B Orange Amber) each. As a reward for staying committed to our agreements, you get +{% more amber.",
+     "filled": "Forget Blue, you now deal in Green Amber, worth 1M Blue Amber (or 1B Orange Amber) each. As a reward for staying committed to our agreements, you get +{% more amber.",
+     "totalBonus": "",
+     "bonusPerLevel": 4,
+     "costBase": 1,
+     "costIncrement": 1.13,
+     "maxLevel": 99999,
+     "unlockedBy": 34
+    },
+    {
+     "name": "Amber Mitosis",
+     "nameKey": "Amber Mitosis",
+     "order": 43,
+     "column": 12,
+     "tier": 2,
+     "unlockCost": "3225096523208",
+     "levelCost": "895860145336",
+     "costFormula": "0.25 * ((10 + L) * 56880009227.645996 * 6.3) * pow(1.8, L) + (pow(L, 2) + 5 * L)",
+     "description": "Objects now have a {% chance to drop DOUBLE amber when being destroyed",
+     "filled": "Objects now have a {% chance to drop DOUBLE amber when being destroyed",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.8,
+     "maxLevel": 40,
+     "unlockedBy": 42
+    },
+    {
+     "name": "Grand Discoveries",
+     "nameKey": "Grand Discoveries",
+     "order": 44,
+     "column": 15,
+     "tier": 1,
+     "unlockCost": "21945374060198844",
+     "levelCost": "6095937238944123",
+     "costFormula": "0.25 * ((10 + L) * 50 * 48767497911552.984) * pow(1.15, L) + (pow(L, 2) + 5 * L)",
+     "description": "When destroying the final object type of a tunnel, there is a 1 in $ chance of making a Grand Discovery. This can be done 10 times per tunnel, with each additional Grand Discovery being 2x rarer than the last...",
+     "filled": "When destroying the final object type of a tunnel, there is a 1 in ? chance of making a Grand Discovery. This can be done 10 times per tunnel, with each additional Grand Discovery being 2x rarer than the last...",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 50,
+     "costIncrement": 1.15,
+     "maxLevel": 800,
+     "unlockedBy": 42
+    },
+    {
+     "name": "Grandiose Amber",
+     "nameKey": "Grandiose Amber",
+     "order": 45,
+     "column": 15,
+     "tier": 2,
+     "unlockCost": "553023426317010880",
+     "levelCost": "153617618421391904",
+     "costFormula": "0.25 * ((10 + L) * 200 * 48767497911552.984 * 6.3) * pow(1.8, L) + (pow(L, 2) + 5 * L)",
+     "description": "Each Grand Discovery you make boosts amber by +{%. This is a new multiplier, so it's super great!",
+     "filled": "Each Grand Discovery you make boosts amber by +{%. This is a new multiplier, so it's super great!",
+     "totalBonus": "Total Bonus:+$% Amber",
+     "bonusPerLevel": 1,
+     "costBase": 200,
+     "costIncrement": 1.8,
+     "maxLevel": 100,
+     "unlockedBy": 44
+    },
+    {
+     "name": "Grandiose EXP",
+     "nameKey": "Grandiose EXP",
+     "order": 46,
+     "column": 15,
+     "tier": 3,
+     "unlockCost": "69680951715943358464",
+     "levelCost": "19355819921095376896",
+     "costFormula": "0.25 * ((10 + L) * 4000 * 48767497911552.984 * 39.69) * pow(1.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "Each Grand Discovery you make boosts Spelunking EXP Gain by +{%. This is an additive bonus, so it's super mid!",
+     "filled": "Each Grand Discovery you make boosts Spelunking EXP Gain by +{%. This is an additive bonus, so it's super mid!",
+     "totalBonus": "Total Bonus:+$% Spelunking EXP",
+     "bonusPerLevel": 1,
+     "costBase": 4000,
+     "costIncrement": 1.5,
+     "maxLevel": 100,
+     "unlockedBy": 45
+    },
+    {
+     "name": "Grandiose POW",
+     "nameKey": "Grandiose POW",
+     "order": 47,
+     "column": 15,
+     "tier": 4,
+     "unlockCost": "8779799916208862527488",
+     "levelCost": "2438833310058017193984",
+     "costFormula": "0.25 * ((10 + L) * 80000 * 48767497911552.984 * 250.04699999999997) * pow(2.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "Each Grand Discovery you make boots POW by +{%. This is a new multiplier, so it's super great!",
+     "filled": "Each Grand Discovery you make boots POW by +{%. This is a new multiplier, so it's super great!",
+     "totalBonus": "Total Bonus:+$% Total POW",
+     "bonusPerLevel": 1,
+     "costBase": 80000,
+     "costIncrement": 2.5,
+     "maxLevel": 100,
+     "unlockedBy": 46
+    },
+    {
+     "name": "Mirage Hardhat",
+     "nameKey": "Mirage Hardhat",
+     "order": 48,
+     "column": 16,
+     "tier": 1,
+     "unlockCost": "4169621071437780480",
+     "levelCost": "1158228075399383552",
+     "costFormula": "0.25 * ((10 + L) * 1000 * 463291230159753.4) * pow(1.6, L) + (pow(L, 2) + 5 * L)",
+     "description": "Kattlekruk gives +{% more LVs to his bubbles every day.",
+     "filled": "Kattlekruk gives +{% more LVs to his bubbles every day.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1000,
+     "costIncrement": 1.6,
+     "maxLevel": 100,
+     "unlockedBy": 44
+    },
+    {
+     "name": "Grey Hardhat",
+     "nameKey": "Grey Hardhat",
+     "order": 49,
+     "column": 16,
+     "tier": 2,
+     "unlockCost": "157611676500348076032",
+     "levelCost": "43781021250096693248",
+     "costFormula": "0.25 * ((10 + L) * 6000 * 463291230159753.4 * 6.3) * pow(1.32, L) + (pow(L, 2) + 5 * L)",
+     "description": "When a '2x Statue Drop' occurs, it comes with an additional +{% Statues. This of course stacks with Whallamus's Yellow 6 Legend Talent... @ Imagine explaining that last part to a player back in 2021...",
+     "filled": "When a '2x Statue Drop' occurs, it comes with an additional +{% Statues. This of course stacks with Whallamus's Yellow 6 Legend Talent... @ Imagine explaining that last part to a player back in 2021...",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 6000,
+     "costIncrement": 1.32,
+     "maxLevel": 200,
+     "unlockedBy": 48
+    },
+    {
+     "name": "Turquoise Hardhat",
+     "nameKey": "Turquoise Hardhat",
+     "order": 50,
+     "column": 16,
+     "tier": 3,
+     "unlockCost": "4964767809760964640768",
+     "levelCost": "1379102169378045820928",
+     "costFormula": "0.25 * ((10 + L) * 30000 * 463291230159753.4 * 39.69) * pow(1.4, L) + (pow(L, 2) + 5 * L)",
+     "description": "}x more resources dropped for all W6 Masterclasses! Bones, Dust, Tachyons, what more could you ask for?",
+     "filled": "(1 + {%)x more resources dropped for all W6 Masterclasses! Bones, Dust, Tachyons, what more could you ask for?",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 30000,
+     "costIncrement": 1.4,
+     "maxLevel": 250,
+     "unlockedBy": 49
+    },
+    {
+     "name": "Golden Hardhat",
+     "nameKey": "Golden Hardhat",
+     "order": 51,
+     "column": 16,
+     "tier": 4,
+     "unlockCost": "417040496019921017241600",
+     "levelCost": "115844582227755843715072",
+     "costFormula": "0.25 * ((10 + L) * 400000 * 463291230159753.4 * 250.04699999999997) * pow(1.25, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% Drop Rate. For all characters, all the time, except for the past. Only works starting now!",
+     "filled": "+{% Drop Rate. For all characters, all the time, except for the past. Only works starting now!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 400000,
+     "costIncrement": 1.25,
+     "maxLevel": 500,
+     "unlockedBy": 50
+    },
+    {
+     "name": "The Red Amber Fine Print of the Contract",
+     "nameKey": "The Red Amber Fine Print of the Contract",
+     "order": 52,
+     "column": 17,
+     "tier": 1,
+     "unlockCost": "118834200535976743272448",
+     "levelCost": "33009500148882426822656",
+     "costFormula": "0.25 * ((10 + L) * 3000000 * 4401266686517657) * pow(1.15, L) + (pow(L, 2) + 5 * L)",
+     "description": "Green was yesterday's news. Now, you deal in Red Amber, worth 1T Green Amber (or 1000QQ Orange Amber) each. As a reward for not suing over these contract changes, you get +{% more amber.",
+     "filled": "Green was yesterday's news. Now, you deal in Red Amber, worth 1T Green Amber (or 1000QQ Orange Amber) each. As a reward for not suing over these contract changes, you get +{% more amber.",
+     "totalBonus": "",
+     "bonusPerLevel": 5,
+     "costBase": 3000000,
+     "costIncrement": 1.15,
+     "maxLevel": 99999,
+     "unlockedBy": 48
+    },
+    {
+     "name": "Amber Be Here",
+     "nameKey": "Amber Be Here",
+     "order": 53,
+     "column": 17,
+     "tier": 2,
+     "unlockCost": "2495518211255511407394816",
+     "levelCost": "693199503126530946498560",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 4401266686517657 * 6.3)) * pow(29.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "Amber now drops +{% more often from destroying rocks, moving you ever closer to your childhood dreams of having 100% Amber Drop Chance!",
+     "filled": "Amber now drops +{% more often from destroying rocks, moving you ever closer to your childhood dreams of having 100% Amber Drop Chance!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 29.5,
+     "maxLevel": 10,
+     "unlockedBy": 52
+    },
+    {
+     "name": "Manic Mode",
+     "nameKey": "Manic Mode",
+     "order": 54,
+     "column": 18,
+     "tier": 1,
+     "unlockCost": "3763083016972597026881536",
+     "levelCost": "1045300838047943678230528",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 41812033521917744)) * pow(29.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "You can now toggle Manic Mode ON and OFF before entering a tunnel. When ON, Stamina Costs are 30x higher, but you get credited with a new 'Manic Best Depth' for the tunnel!",
+     "filled": "You can now toggle Manic Mode ON and OFF before entering a tunnel. When ON, Stamina Costs are 30x higher, but you get credited with a new 'Manic Best Depth' for the tunnel!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 29.5,
+     "maxLevel": 1,
+     "unlockedBy": 52
+    },
+    {
+     "name": "Manic POW",
+     "nameKey": "Manic POW",
+     "order": 55,
+     "column": 18,
+     "tier": 2,
+     "unlockCost": "237074230069273592829313024",
+     "levelCost": "65853952797020443407024128",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 10 * 41812033521917744 * 6.3)) * pow(2.15, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% POW. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels",
+     "filled": "+{% POW. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels",
+     "totalBonus": "which is currently ^! Total Bonus:+$% POW",
+     "bonusPerLevel": 1,
+     "costBase": 10,
+     "costIncrement": 2.15,
+     "maxLevel": 100,
+     "unlockedBy": 54
+    },
+    {
+     "name": "Manic Discoveries",
+     "nameKey": "Manic Discoveries",
+     "order": 56,
+     "column": 18,
+     "tier": 3,
+     "unlockCost": "3733919123591059241680502784",
+     "levelCost": "1037199756553072011577917440",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 25 * 41812033521917744 * 39.69)) * pow(2.2, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% Grand Discovery Chance. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels",
+     "filled": "+{% Grand Discovery Chance. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels",
+     "totalBonus": "which is currently ^! Total Bonus:+$% Grand Discovery Chance",
+     "bonusPerLevel": 1,
+     "costBase": 25,
+     "costIncrement": 2.2,
+     "maxLevel": 100,
+     "unlockedBy": 55
+    },
+    {
+     "name": "Manic Efficiency",
+     "nameKey": "Manic Efficiency",
+     "order": 57,
+     "column": 18,
+     "tier": 4,
+     "unlockCost": "188189523828989340041013624832",
+     "levelCost": "52274867730274820587434016768",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 200 * 41812033521917744 * 250.04699999999997)) * pow(2.3, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% Spelunking Efficiency. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels",
+     "filled": "+{% Spelunking Efficiency. This bonus is increased by 1.05x for every Manic Depth you've reached across all tunnels",
+     "totalBonus": "which is currently ^! Total Bonus:+$% Spelunking Efficiency",
+     "bonusPerLevel": 1,
+     "costBase": 200,
+     "costIncrement": 2.3,
+     "maxLevel": 100,
+     "unlockedBy": 56
+    },
+    {
+     "name": "Elixir Memorization",
+     "nameKey": "Elixir Memorization",
+     "order": 58,
+     "column": 19,
+     "tier": 1,
+     "unlockCost": "42899146393487605784326963200",
+     "levelCost": "11916429553746557895320797184",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 1200 * 397214318458218560)) * pow(300000000, L) + (pow(L, 2) + 5 * L)",
+     "description": "Hold down on an Elixir Option (the 12 on the left-side) to memorize it. You start every run with one usage of each memorize elixir! @ You can memorize up to { different elixirs.",
+     "filled": "Hold down on an Elixir Option (the 12 on the left-side) to memorize it. You start every run with one usage of each memorize elixir! @ You can memorize up to { different elixirs.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1200,
+     "costIncrement": 300000000,
+     "maxLevel": 5,
+     "unlockedBy": 54
+    },
+    {
+     "name": "Doublethink Memory",
+     "nameKey": "Doublethink Memory",
+     "order": 59,
+     "column": 19,
+     "tier": 2,
+     "unlockCost": "900882074263239589529470894080",
+     "levelCost": "250245020628677687214434418688",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 4000 * 397214318458218560 * 6.3)) * pow(2.4, L) + (pow(L, 2) + 5 * L)",
+     "description": "There's a {% chance to get TWO elixir usages from your Memorized Elixirs, instead of just one!",
+     "filled": "There's a {% chance to get TWO elixir usages from your Memorized Elixirs, instead of just one!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 4000,
+     "costIncrement": 2.4,
+     "maxLevel": 100,
+     "unlockedBy": 58
+    },
+    {
+     "name": "Stamina Trackometer",
+     "nameKey": "Stamina Trackometer",
+     "order": 60,
+     "column": 20,
+     "tier": 1,
+     "unlockCost": "6792364845635537767236389306368",
+     "levelCost": "1886768012676537862101808447488",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 20000 * 3773536025353076224)) * pow(3.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "Unlocks the Stamina Trackometer. This meter fills up whenever you use stamina during a delve, and levels up when you've used enough! @ Each Trackometer LV gives +{% Stamina EXP Gain",
+     "filled": "Unlocks the Stamina Trackometer. This meter fills up whenever you use stamina during a delve, and levels up when you've used enough! @ Each Trackometer LV gives +{% Stamina EXP Gain",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 20000,
+     "costIncrement": 3.5,
+     "maxLevel": 50,
+     "unlockedBy": 58
+    },
+    {
+     "name": "Amber-Track",
+     "nameKey": "Amber-Track",
+     "order": 61,
+     "column": 20,
+     "tier": 2,
+     "unlockCost": "160469619478139563284673559789568",
+     "levelCost": "44574894299483212023520433274880",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 75000 * 3773536025353076224 * 6.3)) * pow(3.6, L) + (pow(L, 2) + 5 * L)",
+     "description": "Your Trackometer now gives +{% Amber per LV!",
+     "filled": "Your Trackometer now gives +{% Amber per LV!",
+     "totalBonus": "Total Bonus: +$% Amber Gains",
+     "bonusPerLevel": 2,
+     "costBase": 75000,
+     "costIncrement": 3.6,
+     "maxLevel": 50,
+     "unlockedBy": 60
+    },
+    {
+     "name": "Maxima-Track",
+     "nameKey": "Maxima-Track",
+     "order": 62,
+     "column": 20,
+     "tier": 3,
+     "unlockCost": "2695889607232744634359478189293568",
+     "levelCost": "748858224231317889937549241090048",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 200000 * 3773536025353076224 * 39.69)) * pow(100, L) + (pow(L, 2) + 5 * L)",
+     "description": "Your Trackometer now gives +{ Max Stamina per LV!",
+     "filled": "Your Trackometer now gives +{ Max Stamina per LV!",
+     "totalBonus": "Total Bonus: +$ Max Stamina for all characters",
+     "bonusPerLevel": 1,
+     "costBase": 200000,
+     "costIncrement": 100,
+     "maxLevel": 25,
+     "unlockedBy": 61
+    },
+    {
+     "name": "Royal Hardhat",
+     "nameKey": "Royal Hardhat",
+     "order": 63,
+     "column": 21,
+     "tier": 1,
+     "unlockCost": "3226373301676880039742817991393280",
+     "levelCost": "896214806021355662672019270402048",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 1000000 * 35848592240854224896)) * pow(5.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{ Talent PTS for your Royal Guardians!",
+     "filled": "+{ Talent PTS for your Royal Guardians!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1000000,
+     "costIncrement": 5.5,
+     "maxLevel": 50,
+     "unlockedBy": 60
+    },
+    {
+     "name": "Paper Hardhat",
+     "nameKey": "Paper Hardhat",
+     "order": 64,
+     "column": 21,
+     "tier": 2,
+     "unlockCost": "101630759002821713469678610632671232",
+     "levelCost": "28230766389672702797707854714241024",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 5000000 * 35848592240854224896 * 6.3)) * pow(2.2, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% Research EXP gain!",
+     "filled": "+{% Research EXP gain!",
+     "totalBonus": "",
+     "bonusPerLevel": 2,
+     "costBase": 5000000,
+     "costIncrement": 2.2,
+     "maxLevel": 200,
+     "unlockedBy": 63
+    },
+    {
+     "name": "Fire Hardhat",
+     "nameKey": "Fire Hardhat",
+     "order": 65,
+     "column": 21,
+     "tier": 3,
+     "unlockCost": "7683285380613323323952529298914541568",
+     "levelCost": "2134245939059256019756738970705199104",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 60000000 * 35848592240854224896 * 39.69)) * pow(1.85, L) + (pow(L, 2) + 5 * L)",
+     "description": "+{% Total Damage for all characters for like, fighting monsters and stuff and things!",
+     "filled": "+{% Total Damage for all characters for like, fighting monsters and stuff and things!",
+     "totalBonus": "",
+     "bonusPerLevel": 4,
+     "costBase": 60000000,
+     "costIncrement": 1.85,
+     "maxLevel": 250,
+     "unlockedBy": 64
+    },
+    {
+     "name": "Striped Hardhat",
+     "nameKey": "Striped Hardhat",
+     "order": 66,
+     "column": 21,
+     "tier": 4,
+     "unlockCost": "100843120620549850032558920749025329152",
+     "levelCost": "28011977950152737694277416720166551552",
+     "costFormula": "0.25 * (10000000 * ((10 + L) * 125000000 * 35848592240854224896 * 250.04699999999997)) * pow(1.7, L) + (pow(L, 2) + 5 * L)",
+     "description": "Your Priest units generate }x more Purity EXP, so you can purify maps that much faster!",
+     "filled": "Your Priest units generate (1 + {%)x more Purity EXP, so you can purify maps that much faster!",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 125000000,
+     "costIncrement": 1.7,
+     "maxLevel": 300,
+     "unlockedBy": 65
+    },
+    {
+     "name": "The Pink Amber Purposefully-Misleading-Part of the Contract",
+     "nameKey": "The Pink Amber Purposefully-Misleading-Part of the Contract",
+     "order": 67,
+     "column": 22,
+     "tier": 1,
+     "unlockCost": "30650546365930362879396435915094097920",
+     "levelCost": "8514040657202878052902734102010003456",
+     "costFormula": "0.25 * (1000000000 * (10000000 * ((10 + L) * 340561626288115154944))) * pow(1.25, L) + (pow(L, 2) + 5 * L)",
+     "description": "Red was never part of the agreement, clearly!! We only work with Pink Amber, worth 1Q Red Amber (or 1e24 Orange Amber) each. As a show of good faith despite your misunderstanding, you get +{% more amber.",
+     "filled": "Red was never part of the agreement, clearly!! We only work with Pink Amber, worth 1Q Red Amber (or 1e24 Orange Amber) each. As a show of good faith despite your misunderstanding, you get +{% more amber.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 1,
+     "costIncrement": 1.25,
+     "maxLevel": 99999,
+     "unlockedBy": 63
+    },
+    {
+     "name": "Amber Supply Swap",
+     "nameKey": "Amber Supply Swap",
+     "order": 68,
+     "column": 22,
+     "tier": 2,
+     "unlockCost": "386196884210722633671159369835573411840",
+     "levelCost": "107276912280756272439070767137651949568",
+     "costFormula": "0.25 * (1000000000 * (10000000 * ((10 + L) * 2 * 340561626288115154944 * 6.3))) * pow(29.5, L) + (pow(L, 2) + 5 * L)",
+     "description": "Amber is worth 15x more but now drops 10x less often, utterly destroying your naive childhood fantasy of achieving 100% Amber Drop Chance. Oh, what a shame.",
+     "filled": "Amber is worth 15x more but now drops 10x less often, utterly destroying your naive childhood fantasy of achieving 100% Amber Drop Chance. Oh, what a shame.",
+     "totalBonus": "",
+     "bonusPerLevel": 1,
+     "costBase": 2,
+     "costIncrement": 29.5,
+     "maxLevel": 1,
+     "unlockedBy": 67
+    }
+   ],
+   "fields": [
+    "bonusPerLevel",
+    "column",
+    "costBase",
+    "costFormula",
+    "costIncrement",
+    "description",
+    "filled",
+    "levelCost",
+    "maxLevel",
+    "name",
+    "nameKey",
+    "order",
+    "tier",
+    "totalBonus",
+    "unlockCost",
+    "unlockedBy"
+   ]
+  },
+  "elixirs": {
+   "key": "position",
+   "rows": [
+    {
+     "position": 1,
+     "description": "For the current player, {% of all stamina used is given right back! @ (Effect wears off when player runs out of Stamina)",
+     "quantity": 25
+    },
+    {
+     "position": 2,
+     "description": "Highlights an area on the floor. @ The hole to the next depth is guaranteed to be in that area!",
+     "quantity": 1
+    },
+    {
+     "position": 3,
+     "description": "Gives the current player a 50% chance to regenerate @ {% Stamina when they run out. @ (Cannot be used a 2nd time while the effect is active)",
+     "quantity": 30
+    },
+    {
+     "position": 4,
+     "description": "Boosts your amber gain by +{% per 10 stamina used during the delve @ at the time this elixir was used. @ (Effect persists for the entire Delve)",
+     "quantity": 1
+    },
+    {
+     "position": 5,
+     "description": "Boosts POW to 5x your normal amount. @ However, you now lose {% POW each time you descend! @ (Effect persists for the entire Delve)",
+     "quantity": 20
+    },
+    {
+     "position": 6,
+     "description": "For the next 2 depths, whenever an object is destroyed it has a {% chance of hitting an adjacent object with the power of your Hammer tool.",
+     "quantity": 60
+    },
+    {
+     "position": 7,
+     "description": "All objects have a +{% chance of dropping Double Amber @ instead of a single amber chunk @ (Effect lasts for the entire Delve)",
+     "quantity": 25
+    },
+    {
+     "position": 8,
+     "description": "Shadow Strikes are 1.5x more common, @ and have a +{% higher chance to trigger a multi strike @ (Effect lasts for the entire Delve)",
+     "quantity": 30
+    },
+    {
+     "position": 9,
+     "description": "Triggers a Nova Blast. Woah...",
+     "quantity": 1
+    },
+    {
+     "position": 10,
+     "description": "Increases Stamina Costs by 2x, reduces POW by 100x, but boosts Grand Discovery chance by 5x",
+     "quantity": 1
+    },
+    {
+     "position": 11,
+     "description": "Increases Stamina Costs by 4x, boosts POW by 100x. @ Each use adds a stack of this effect, so 8x and 200x on the 2nd use. @ (Effect persists for the entire Delve)",
+     "quantity": 1
+    },
+    {
+     "position": 12,
+     "description": "This elixir doesn't have a label on it. At least, that's what the label says...",
+     "quantity": 0
+    }
+   ],
+   "fields": [
+    "description",
+    "position",
+    "quantity"
+   ]
+  },
+  "hauls": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Amber",
+     "position": 1,
+     "nameKey": "Amber",
+     "colour": "255,206,70",
+     "x1": 2
+    },
+    {
+     "name": "Prisma Bubbles",
+     "position": 2,
+     "nameKey": "Prisma Bubbles",
+     "colour": "241,179,187",
+     "x1": 10
+    },
+    {
+     "name": "Exalted Stamp Frags",
+     "position": 3,
+     "nameKey": "Exalted Stamp Frags",
+     "colour": "129,255,255",
+     "x1": 2
+    },
+    {
+     "name": "Snail Mail",
+     "position": 4,
+     "nameKey": "Snail Mail",
+     "colour": "255,163,73",
+     "x1": 1
+    },
+    {
+     "name": "Blinding Lantern",
+     "position": 5,
+     "nameKey": "Blinding Lantern",
+     "colour": "190,255,90",
+     "x1": 2
+    },
+    {
+     "name": "Sigil Syrup",
+     "position": 6,
+     "nameKey": "Sigil Syrup",
+     "colour": "235,115,7",
+     "x1": 3
+    },
+    {
+     "name": "Spirit Offering",
+     "position": 7,
+     "nameKey": "Spirit Offering",
+     "colour": "188,255,189",
+     "x1": 1
+    },
+    {
+     "name": "Strange Gold Piece",
+     "position": 8,
+     "nameKey": "Strange Gold Piece",
+     "colour": "214,145,255",
+     "x1": 1
+    },
+    {
+     "name": "Rockenstone",
+     "position": 9,
+     "nameKey": "Rockenstone",
+     "colour": "255,230,136",
+     "x1": 4
+    },
+    {
+     "name": "Sheetmetal",
+     "position": 10,
+     "nameKey": "Sheetmetal",
+     "colour": "249,241,179",
+     "x1": 1
+    },
+    {
+     "name": "Popcorn",
+     "position": 11,
+     "nameKey": "Popcorn",
+     "colour": "255,75,69",
+     "x1": 1
+    },
+    {
+     "name": "Pillario",
+     "position": 12,
+     "nameKey": "Pillario",
+     "colour": "255,116,239",
+     "x1": 1
+    }
+   ],
+   "fields": [
+    "colour",
+    "name",
+    "nameKey",
+    "position",
+    "x1"
+   ]
+  },
+  "amber": {
+   "key": "tier",
+   "rows": [
+    {
+     "tier": 0,
+     "denominator": "1",
+     "colour": "",
+     "unlockedBy": ""
+    },
+    {
+     "tier": 1,
+     "denominator": "1000",
+     "colour": "Blue",
+     "unlockedBy": "Blue Amber Exclusivity Agreement"
+    },
+    {
+     "tier": 2,
+     "denominator": "1000000000",
+     "colour": "Green",
+     "unlockedBy": "The Green Amber Clause of the Contract"
+    },
+    {
+     "tier": 3,
+     "denominator": "1000000000000000000000",
+     "colour": "Red",
+     "unlockedBy": "The Red Amber Fine Print of the Contract"
+    },
+    {
+     "tier": 4,
+     "denominator": "1000000000000000000000000000000000000",
+     "colour": "Pink",
+     "unlockedBy": "The Pink Amber Purposefully-Misleading-Part of the Contract"
+    }
+   ],
+   "fields": [
+    "colour",
+    "denominator",
+    "tier",
+    "unlockedBy"
+   ]
+  },
+  "chapters": {
+   "key": "position",
+   "rows": [
+    {
+     "position": 1,
+     "chapter": 1,
+     "chapterName": "The Fear Within",
+     "chapterItem": "Chapter One 'The Fear Within'",
+     "order": 1,
+     "bonus": "+{ Base Spelunking Efficiency",
+     "form": "add",
+     "x1": 5,
+     "x2": 0,
+     "requiredPages": 100,
+     "leastPages": 100,
+     "tryChance": null,
+     "thresholds": [
+      100,
+      2000,
+      25000
+     ],
+     "readChances": [
+      1,
+      0.625,
+      0.546875
+     ]
+    },
+    {
+     "position": 2,
+     "chapter": 1,
+     "chapterName": "The Fear Within",
+     "chapterItem": "Chapter One 'The Fear Within'",
+     "order": 2,
+     "bonus": "+{% Total Spelunking Efficiency",
+     "form": "decay",
+     "x1": 1000,
+     "x2": 1000,
+     "requiredPages": 2000,
+     "leastPages": 2000,
+     "tryChance": 0.375,
+     "thresholds": [
+      100,
+      2000,
+      25000
+     ],
+     "readChances": [
+      0,
+      0.375,
+      0.328125
+     ]
+    },
+    {
+     "position": 3,
+     "chapter": 1,
+     "chapterName": "The Fear Within",
+     "chapterItem": "Chapter One 'The Fear Within'",
+     "order": 3,
+     "bonus": "+{% Faster Spelunking Speed",
+     "form": "decay",
+     "x1": 30,
+     "x2": 2000,
+     "requiredPages": 25000,
+     "leastPages": 25000,
+     "tryChance": 0.125,
+     "thresholds": [
+      100,
+      2000,
+      25000
+     ],
+     "readChances": [
+      0,
+      0,
+      0.125
+     ]
+    },
+    {
+     "position": 4,
+     "chapter": 2,
+     "chapterName": "Decay Surrounds",
+     "chapterItem": "Chapter Two 'Decay Surrounds'",
+     "order": 1,
+     "bonus": "+{ Base Spelunking Efficiency",
+     "form": "add",
+     "x1": 10,
+     "x2": 0,
+     "requiredPages": 100,
+     "leastPages": 100,
+     "tryChance": null,
+     "thresholds": [
+      100,
+      2500,
+      10000,
+      200000
+     ],
+     "readChances": [
+      1,
+      0.5,
+      0.3125,
+      0.2734375
+     ]
+    },
+    {
+     "position": 5,
+     "chapter": 2,
+     "chapterName": "Decay Surrounds",
+     "chapterItem": "Chapter Two 'Decay Surrounds'",
+     "order": 2,
+     "bonus": "+{% Spelunking EXP gain",
+     "form": "decay",
+     "x1": 30,
+     "x2": 500,
+     "requiredPages": 2500,
+     "leastPages": 2500,
+     "tryChance": 0.5,
+     "thresholds": [
+      100,
+      2500,
+      10000,
+      200000
+     ],
+     "readChances": [
+      0,
+      0.5,
+      0.3125,
+      0.2734375
+     ]
+    },
+    {
+     "position": 6,
+     "chapter": 2,
+     "chapterName": "Decay Surrounds",
+     "chapterItem": "Chapter Two 'Decay Surrounds'",
+     "order": 3,
+     "bonus": "}x Total Spelunking POW",
+     "form": "decayMulti",
+     "x1": 4,
+     "x2": 1000,
+     "requiredPages": 10000,
+     "leastPages": 10000,
+     "tryChance": 0.375,
+     "thresholds": [
+      100,
+      2500,
+      10000,
+      200000
+     ],
+     "readChances": [
+      0,
+      0,
+      0.375,
+      0.328125
+     ]
+    },
+    {
+     "position": 7,
+     "chapter": 2,
+     "chapterName": "Decay Surrounds",
+     "chapterItem": "Chapter Two 'Decay Surrounds'",
+     "order": 4,
+     "bonus": "}x Total Amber Found",
+     "form": "decayMulti",
+     "x1": 4,
+     "x2": 1000,
+     "requiredPages": 200000,
+     "leastPages": 200000,
+     "tryChance": 0.125,
+     "thresholds": [
+      100,
+      2500,
+      10000,
+      200000
+     ],
+     "readChances": [
+      0,
+      0,
+      0,
+      0.125
+     ]
+    },
+    {
+     "position": 8,
+     "chapter": 3,
+     "chapterName": "This is Gospel",
+     "chapterItem": "Chapter Three 'This is Gospel'",
+     "order": 1,
+     "bonus": "+{ Max Stamina for All Players",
+     "form": "decay",
+     "x1": 25,
+     "x2": 500,
+     "requiredPages": 100,
+     "leastPages": 100,
+     "tryChance": null,
+     "thresholds": [
+      100,
+      10000,
+      200000
+     ],
+     "readChances": [
+      1,
+      0.625,
+      0.546875
+     ]
+    },
+    {
+     "position": 9,
+     "chapter": 3,
+     "chapterName": "This is Gospel",
+     "chapterItem": "Chapter Three 'This is Gospel'",
+     "order": 2,
+     "bonus": "+{% Faster Stamina Regeneration",
+     "form": "decay",
+     "x1": 50,
+     "x2": 600,
+     "requiredPages": 10000,
+     "leastPages": 10000,
+     "tryChance": 0.375,
+     "thresholds": [
+      100,
+      10000,
+      200000
+     ],
+     "readChances": [
+      0,
+      0.375,
+      0.328125
+     ]
+    },
+    {
+     "position": 10,
+     "chapter": 3,
+     "chapterName": "This is Gospel",
+     "chapterItem": "Chapter Three 'This is Gospel'",
+     "order": 3,
+     "bonus": "{% extra Overstim Fill Rate",
+     "form": "decay",
+     "x1": 250,
+     "x2": 1000,
+     "requiredPages": 200000,
+     "leastPages": 200000,
+     "tryChance": 0.125,
+     "thresholds": [
+      100,
+      10000,
+      200000
+     ],
+     "readChances": [
+      0,
+      0,
+      0.125
+     ]
+    },
+    {
+     "position": 11,
+     "chapter": 4,
+     "chapterName": "No Escape",
+     "chapterItem": "Chapter Four 'No Escape'",
+     "order": 1,
+     "bonus": "+{% Max Stamina for All Players",
+     "form": "decay",
+     "x1": 10,
+     "x2": 400,
+     "requiredPages": 100,
+     "leastPages": 100,
+     "tryChance": null,
+     "thresholds": [
+      100,
+      4000,
+      100000,
+      500000
+     ],
+     "readChances": [
+      1,
+      0.5,
+      0.3125,
+      0.2734375
+     ]
+    },
+    {
+     "position": 12,
+     "chapter": 4,
+     "chapterName": "No Escape",
+     "chapterItem": "Chapter Four 'No Escape'",
+     "order": 2,
+     "bonus": "+{% Spelunking EXP gain",
+     "form": "decay",
+     "x1": 50,
+     "x2": 600,
+     "requiredPages": 4000,
+     "leastPages": 4000,
+     "tryChance": 0.5,
+     "thresholds": [
+      100,
+      4000,
+      100000,
+      500000
+     ],
+     "readChances": [
+      0,
+      0.5,
+      0.3125,
+      0.2734375
+     ]
+    },
+    {
+     "position": 13,
+     "chapter": 4,
+     "chapterName": "No Escape",
+     "chapterItem": "Chapter Four 'No Escape'",
+     "order": 3,
+     "bonus": "+{% chance to not use up Elixir",
+     "form": "decay",
+     "x1": 3,
+     "x2": 1000,
+     "requiredPages": 100000,
+     "leastPages": 100000,
+     "tryChance": 0.375,
+     "thresholds": [
+      100,
+      4000,
+      100000,
+      500000
+     ],
+     "readChances": [
+      0,
+      0,
+      0.375,
+      0.328125
+     ]
+    },
+    {
+     "position": 14,
+     "chapter": 4,
+     "chapterName": "No Escape",
+     "chapterItem": "Chapter Four 'No Escape'",
+     "order": 4,
+     "bonus": "{% extra Chapter LVs from Pages",
+     "form": "decay",
+     "x1": 50,
+     "x2": 2000,
+     "requiredPages": 500000,
+     "leastPages": 500000,
+     "tryChance": 0.125,
+     "thresholds": [
+      100,
+      4000,
+      100000,
+      500000
+     ],
+     "readChances": [
+      0,
+      0,
+      0,
+      0.125
+     ]
+    },
+    {
+     "position": 15,
+     "chapter": 5,
+     "chapterName": "Sunken Plunder",
+     "chapterItem": "Chapter Five 'Sunken Plunder'",
+     "order": 1,
+     "bonus": "+{% Grand Discovery Chance",
+     "form": "decay",
+     "x1": 25,
+     "x2": 1000,
+     "requiredPages": 100,
+     "leastPages": 100,
+     "tryChance": null,
+     "thresholds": [
+      100,
+      80000,
+      1000000
+     ],
+     "readChances": [
+      1,
+      0.625,
+      0.546875
+     ]
+    },
+    {
+     "position": 16,
+     "chapter": 5,
+     "chapterName": "Sunken Plunder",
+     "chapterItem": "Chapter Five 'Sunken Plunder'",
+     "order": 2,
+     "bonus": "}x Total Amber Found",
+     "form": "decay",
+     "x1": 3,
+     "x2": 3500,
+     "requiredPages": 80000,
+     "leastPages": 80000,
+     "tryChance": 0.375,
+     "thresholds": [
+      100,
+      80000,
+      1000000
+     ],
+     "readChances": [
+      0,
+      0.375,
+      0.328125
+     ]
+    },
+    {
+     "position": 17,
+     "chapter": 5,
+     "chapterName": "Sunken Plunder",
+     "chapterItem": "Chapter Five 'Sunken Plunder'",
+     "order": 3,
+     "bonus": "}x Total Spelunking POW",
+     "form": "decay",
+     "x1": 3,
+     "x2": 3500,
+     "requiredPages": 1000000,
+     "leastPages": 1000000,
+     "tryChance": 0.125,
+     "thresholds": [
+      100,
+      80000,
+      1000000
+     ],
+     "readChances": [
+      0,
+      0,
+      0.125
+     ]
+    },
+    {
+     "position": 18,
+     "chapter": 6,
+     "chapterName": "Kelp Primeval",
+     "chapterItem": "Chapter Six 'Kelp Primeval'",
+     "order": 1,
+     "bonus": "}x Total Spelunking POW",
+     "form": "decay",
+     "x1": 10,
+     "x2": 3500,
+     "requiredPages": 5000,
+     "leastPages": 100,
+     "tryChance": null,
+     "thresholds": [
+      100,
+      80000,
+      1500000
+     ],
+     "readChances": [
+      1,
+      0.625,
+      0.546875
+     ]
+    },
+    {
+     "position": 19,
+     "chapter": 6,
+     "chapterName": "Kelp Primeval",
+     "chapterItem": "Chapter Six 'Kelp Primeval'",
+     "order": 2,
+     "bonus": "}x Total Amber Found",
+     "form": "decay",
+     "x1": 10,
+     "x2": 3500,
+     "requiredPages": 80000,
+     "leastPages": 80000,
+     "tryChance": 0.375,
+     "thresholds": [
+      100,
+      80000,
+      1500000
+     ],
+     "readChances": [
+      0,
+      0.375,
+      0.328125
+     ]
+    },
+    {
+     "position": 20,
+     "chapter": 6,
+     "chapterName": "Kelp Primeval",
+     "chapterItem": "Chapter Six 'Kelp Primeval'",
+     "order": 3,
+     "bonus": "+{% Faster Stamina Regeneration",
+     "form": "decay",
+     "x1": 60,
+     "x2": 6000,
+     "requiredPages": 1500000,
+     "leastPages": 1500000,
+     "tryChance": 0.125,
+     "thresholds": [
+      100,
+      80000,
+      1500000
+     ],
+     "readChances": [
+      0,
+      0,
+      0.125
+     ]
+    },
+    {
+     "position": 21,
+     "chapter": 7,
+     "chapterName": "Burning Crusade",
+     "chapterItem": "Chapter Seven 'Burning Crusade'",
+     "order": 1,
+     "bonus": "+{% Spelunking EXP gain",
+     "form": "decay",
+     "x1": 80,
+     "x2": 1000,
+     "requiredPages": 100,
+     "leastPages": 100,
+     "tryChance": null,
+     "thresholds": [
+      100,
+      50000,
+      2000000
+     ],
+     "readChances": [
+      1,
+      0.625,
+      0.546875
+     ]
+    },
+    {
+     "position": 22,
+     "chapter": 7,
+     "chapterName": "Burning Crusade",
+     "chapterItem": "Chapter Seven 'Burning Crusade'",
+     "order": 2,
+     "bonus": "}x Grand Discovery Chance",
+     "form": "decay",
+     "x1": 2,
+     "x2": 3000,
+     "requiredPages": 50000,
+     "leastPages": 50000,
+     "tryChance": 0.375,
+     "thresholds": [
+      100,
+      50000,
+      2000000
+     ],
+     "readChances": [
+      0,
+      0.375,
+      0.328125
+     ]
+    },
+    {
+     "position": 23,
+     "chapter": 7,
+     "chapterName": "Burning Crusade",
+     "chapterItem": "Chapter Seven 'Burning Crusade'",
+     "order": 3,
+     "bonus": "}x Total Spelunking POW",
+     "form": "decay",
+     "x1": 12,
+     "x2": 3500,
+     "requiredPages": 2000000,
+     "leastPages": 2000000,
+     "tryChance": 0.125,
+     "thresholds": [
+      100,
+      50000,
+      2000000
+     ],
+     "readChances": [
+      0,
+      0,
+      0.125
+     ]
+    }
+   ],
+   "fields": [
+    "bonus",
+    "chapter",
+    "chapterItem",
+    "chapterName",
+    "form",
+    "leastPages",
+    "order",
+    "position",
+    "readChances",
+    "requiredPages",
+    "thresholds",
+    "tryChance",
+    "x1",
+    "x2"
+   ]
+  },
+  "values": {
+   "key": "key",
+   "values": {
+    "auto": {
+     "shopUpgrade": "Auto Button",
+     "gemPurchase": "Super Auto Mode",
+     "tutorialSteps": 15,
+     "updateMs": 10,
+     "spotTries": 25,
+     "tiers": [
+      {
+       "tier": 1,
+       "purchases": 0,
+       "updates": 36,
+       "seconds": 0.36,
+       "perSecond": 2.78,
+       "relative": 1,
+       "afterElixir": 0.21,
+       "afterHole": 1.66
+      },
+      {
+       "tier": 2,
+       "purchases": 1,
+       "updates": 18,
+       "seconds": 0.18,
+       "perSecond": 5.56,
+       "relative": 2,
+       "afterElixir": 0.11,
+       "afterHole": 0.83
+      },
+      {
+       "tier": 3,
+       "purchases": 2,
+       "updates": 12,
+       "seconds": 0.12,
+       "perSecond": 8.33,
+       "relative": 3,
+       "afterElixir": 0.07,
+       "afterHole": 0.56
+      },
+      {
+       "tier": 4,
+       "purchases": 3,
+       "updates": 9,
+       "seconds": 0.09,
+       "perSecond": 11.11,
+       "relative": 4,
+       "afterElixir": 0.06,
+       "afterHole": 0.42
+      },
+      {
+       "tier": 5,
+       "purchases": 4,
+       "updates": 6,
+       "seconds": 0.06,
+       "perSecond": 16.67,
+       "relative": 6,
+       "afterElixir": 0.04,
+       "afterHole": 0.28
+      }
+     ],
+     "elixirs": [
+      {
+       "position": 1,
+       "when": "inactive"
+      },
+      {
+       "position": 2,
+       "when": "flag",
+       "source": "new_depth"
+      },
+      {
+       "position": 3,
+       "when": "inactive"
+      },
+      {
+       "position": 4,
+       "when": "stamina",
+       "percent": 60
+      },
+      {
+       "position": 5,
+       "when": "decayed",
+       "source": "failed_pow",
+       "decayBase": 5,
+       "decayPercent": 20,
+       "decayDepths": 9
+      },
+      {
+       "position": 6,
+       "when": "flag",
+       "source": "new_depth_chance",
+       "chance": 0.007,
+       "cells": 144
+      },
+      {
+       "position": 7,
+       "when": "always"
+      },
+      {
+       "position": 8,
+       "when": "always"
+      },
+      {
+       "position": 9,
+       "when": "flag",
+       "source": "new_depth",
+       "notWhile": 6
+      },
+      {
+       "position": 10,
+       "when": "never"
+      },
+      {
+       "position": 11,
+       "when": "never"
+      },
+      {
+       "position": 12,
+       "when": "never"
+      }
+     ]
+    },
+    "pageReads": {
+     "rows": [
+      {
+       "levels": 1,
+       "canFrom": 100,
+       "alwaysFrom": 100
+      },
+      {
+       "levels": 2,
+       "canFrom": 101,
+       "alwaysFrom": 144
+      },
+      {
+       "levels": 3,
+       "canFrom": 144,
+       "alwaysFrom": 208
+      },
+      {
+       "levels": 4,
+       "canFrom": 208,
+       "alwaysFrom": 299
+      },
+      {
+       "levels": 5,
+       "canFrom": 299,
+       "alwaysFrom": 430
+      },
+      {
+       "levels": 6,
+       "canFrom": 430,
+       "alwaysFrom": 618
+      },
+      {
+       "levels": 7,
+       "canFrom": 618,
+       "alwaysFrom": 890
+      },
+      {
+       "levels": 8,
+       "canFrom": 890,
+       "alwaysFrom": 1281
+      },
+      {
+       "levels": 9,
+       "canFrom": 1281,
+       "alwaysFrom": 1843
+      },
+      {
+       "levels": 10,
+       "canFrom": 1843,
+       "alwaysFrom": 2653
+      },
+      {
+       "levels": 11,
+       "canFrom": 2653,
+       "alwaysFrom": 3818
+      },
+      {
+       "levels": 12,
+       "canFrom": 3818,
+       "alwaysFrom": 5496
+      },
+      {
+       "levels": 13,
+       "canFrom": 5496,
+       "alwaysFrom": 7910
+      },
+      {
+       "levels": 14,
+       "canFrom": 7910,
+       "alwaysFrom": 11386
+      },
+      {
+       "levels": 15,
+       "canFrom": 11386,
+       "alwaysFrom": 16388
+      },
+      {
+       "levels": 16,
+       "canFrom": 16388,
+       "alwaysFrom": 23589
+      },
+      {
+       "levels": 17,
+       "canFrom": 23589,
+       "alwaysFrom": 33953
+      },
+      {
+       "levels": 18,
+       "canFrom": 33953,
+       "alwaysFrom": 48872
+      },
+      {
+       "levels": 19,
+       "canFrom": 48872,
+       "alwaysFrom": 70346
+      },
+      {
+       "levels": 20,
+       "canFrom": 70346,
+       "alwaysFrom": 101255
+      },
+      {
+       "levels": 21,
+       "canFrom": 101255,
+       "alwaysFrom": 145746
+      },
+      {
+       "levels": 22,
+       "canFrom": 145746,
+       "alwaysFrom": 209786
+      },
+      {
+       "levels": 23,
+       "canFrom": 209786,
+       "alwaysFrom": 301964
+      },
+      {
+       "levels": 24,
+       "canFrom": 301964,
+       "alwaysFrom": 434645
+      },
+      {
+       "levels": 25,
+       "canFrom": 434645,
+       "alwaysFrom": 625625
+      },
+      {
+       "levels": 26,
+       "canFrom": 625625,
+       "alwaysFrom": 900521
+      },
+      {
+       "levels": 27,
+       "canFrom": 900521,
+       "alwaysFrom": 1296205
+      },
+      {
+       "levels": 28,
+       "canFrom": 1296205,
+       "alwaysFrom": 1865750
+      },
+      {
+       "levels": 29,
+       "canFrom": 1865750,
+       "alwaysFrom": 2685549
+      },
+      {
+       "levels": 30,
+       "canFrom": 2685549,
+       "alwaysFrom": 3865564
+      },
+      {
+       "levels": 31,
+       "canFrom": 3865564,
+       "alwaysFrom": 5564070
+      },
+      {
+       "levels": 32,
+       "canFrom": 5564070,
+       "alwaysFrom": 8008890
+      },
+      {
+       "levels": 33,
+       "canFrom": 8008890,
+       "alwaysFrom": 11527949
+      },
+      {
+       "levels": 34,
+       "canFrom": 11527949,
+       "alwaysFrom": 16593263
+      },
+      {
+       "levels": 35,
+       "canFrom": 16593263,
+       "alwaysFrom": 23884246
+      },
+      {
+       "levels": 36,
+       "canFrom": 23884246,
+       "alwaysFrom": 34378845
+      },
+      {
+       "levels": 37,
+       "canFrom": 34378845,
+       "alwaysFrom": 49484711
+      },
+      {
+       "levels": 38,
+       "canFrom": 49484711,
+       "alwaysFrom": 71228006
+      },
+      {
+       "levels": 39,
+       "canFrom": 71228006,
+       "alwaysFrom": 102525179
+      },
+      {
+       "levels": 40,
+       "canFrom": 102525179,
+       "alwaysFrom": 147574149
+      },
+      {
+       "levels": 41,
+       "canFrom": 147574149,
+       "alwaysFrom": 212417375
+      },
+      {
+       "levels": 42,
+       "canFrom": 212417375,
+       "alwaysFrom": 305752339
+      },
+      {
+       "levels": 43,
+       "canFrom": 305752339,
+       "alwaysFrom": 440098145
+      },
+      {
+       "levels": 44,
+       "canFrom": 440098145,
+       "alwaysFrom": 633474721
+      },
+      {
+       "levels": 45,
+       "canFrom": 633474721,
+       "alwaysFrom": 911819845
+      },
+      {
+       "levels": 46,
+       "canFrom": 911819845,
+       "alwaysFrom": 1312468204
+      },
+      {
+       "levels": 47,
+       "canFrom": 1312468204,
+       "alwaysFrom": 1889159131
+      },
+      {
+       "levels": 48,
+       "canFrom": 1889159131,
+       "alwaysFrom": 2719244711
+      },
+      {
+       "levels": 49,
+       "canFrom": 2719244711,
+       "alwaysFrom": 3914065089,
+       "pastCap": true
+      },
+      {
+       "levels": 50,
+       "canFrom": 3914065089,
+       "alwaysFrom": 5633882619,
+       "pastCap": true
+      },
+      {
+       "levels": 51,
+       "canFrom": 5633882619,
+       "alwaysFrom": 8109378013,
+       "pastCap": true
+      },
+      {
+       "levels": 52,
+       "canFrom": 8109378013,
+       "alwaysFrom": 11672591745,
+       "pastCap": true
+      },
+      {
+       "levels": 53,
+       "canFrom": 11672591745,
+       "alwaysFrom": 16801460954,
+       "pastCap": true
+      },
+      {
+       "levels": 54,
+       "canFrom": 16801460954,
+       "alwaysFrom": 24183925590,
+       "pastCap": true
+      },
+      {
+       "levels": 55,
+       "canFrom": 24183925590,
+       "alwaysFrom": 34810202430,
+       "pastCap": true
+      },
+      {
+       "levels": 56,
+       "canFrom": 34810202430,
+       "alwaysFrom": 50105603769,
+       "pastCap": true
+      },
+      {
+       "levels": 57,
+       "canFrom": 50105603769,
+       "alwaysFrom": 72121715872,
+       "pastCap": true
+      },
+      {
+       "levels": 58,
+       "canFrom": 72121715872,
+       "alwaysFrom": 103811580124,
+       "pastCap": true
+      },
+      {
+       "levels": 59,
+       "canFrom": 103811580124,
+       "alwaysFrom": 149425787193,
+       "pastCap": true
+      },
+      {
+       "levels": 60,
+       "canFrom": 149425787193,
+       "alwaysFrom": 215082612667,
+       "pastCap": true
+      },
+      {
+       "levels": 61,
+       "canFrom": 215082612667,
+       "alwaysFrom": 309588666995,
+       "pastCap": true
+      },
+      {
+       "levels": 62,
+       "canFrom": 309588666995,
+       "alwaysFrom": 445620134251,
+       "pastCap": true
+      },
+      {
+       "levels": 63,
+       "canFrom": 445620134251,
+       "alwaysFrom": 641423040376,
+       "pastCap": true
+      },
+      {
+       "levels": 64,
+       "canFrom": 641423040376,
+       "alwaysFrom": 923260609434,
+       "pastCap": true
+      },
+      {
+       "levels": 65,
+       "canFrom": 923260609435,
+       "alwaysFrom": 1328935974040,
+       "pastCap": true
+      },
+      {
+       "levels": 66,
+       "canFrom": 1328935974040,
+       "alwaysFrom": 1912862744333,
+       "pastCap": true
+      },
+      {
+       "levels": 67,
+       "canFrom": 1912862744334,
+       "alwaysFrom": 2753363555609,
+       "pastCap": true
+      },
+      {
+       "levels": 68,
+       "canFrom": 2753363555610,
+       "alwaysFrom": 3963175555492,
+       "pastCap": true
+      },
+      {
+       "levels": 69,
+       "canFrom": 3963175555494,
+       "alwaysFrom": 5704571941347,
+       "pastCap": true
+      },
+      {
+       "levels": 70,
+       "canFrom": 5704571941349,
+       "alwaysFrom": 8211127813630,
+       "pastCap": true
+      },
+      {
+       "levels": 71,
+       "canFrom": 8211127813633,
+       "alwaysFrom": 11819049819162,
+       "pastCap": true
+      },
+      {
+       "levels": 72,
+       "canFrom": 11819049819166,
+       "alwaysFrom": 17012271858191,
+       "pastCap": true
+      },
+      {
+       "levels": 73,
+       "canFrom": 17012271858198,
+       "alwaysFrom": 24487365583973,
+       "pastCap": true
+      },
+      {
+       "levels": 74,
+       "canFrom": 24487365583982,
+       "alwaysFrom": 35246972199921,
+       "pastCap": true
+      },
+      {
+       "levels": 75,
+       "canFrom": 35246972199934,
+       "alwaysFrom": 50734287647304,
+       "pastCap": true
+      },
+      {
+       "levels": 76,
+       "canFrom": 50734287647322,
+       "alwaysFrom": 73026639805536,
+       "pastCap": true
+      },
+      {
+       "levels": 77,
+       "canFrom": 73026639805562,
+       "alwaysFrom": 105114122393140,
+       "pastCap": true
+      },
+      {
+       "levels": 78,
+       "canFrom": 105114122393178,
+       "alwaysFrom": 151300658991057,
+       "pastCap": true
+      },
+      {
+       "levels": 79,
+       "canFrom": 151300658991111,
+       "alwaysFrom": 217781292274976,
+       "pastCap": true
+      },
+      {
+       "levels": 80,
+       "canFrom": 217781292275055,
+       "alwaysFrom": 313473130792919,
+       "pastCap": true
+      },
+      {
+       "levels": 81,
+       "canFrom": 313473130793032,
+       "alwaysFrom": 451211408944358,
+       "pastCap": true
+      },
+      {
+       "levels": 82,
+       "canFrom": 451211408944521,
+       "alwaysFrom": 649471088787016,
+       "pastCap": true
+      },
+      {
+       "levels": 83,
+       "canFrom": 649471088787252,
+       "alwaysFrom": 934844923706726,
+       "pastCap": true
+      },
+      {
+       "levels": 84,
+       "canFrom": 934844923707065,
+       "alwaysFrom": 1345610368911783,
+       "pastCap": true
+      },
+      {
+       "levels": 85,
+       "canFrom": 1345610368912276,
+       "alwaysFrom": 1936863771740332,
+       "pastCap": true
+      },
+      {
+       "levels": 86,
+       "canFrom": 1936863771741034,
+       "alwaysFrom": 2787910495453466,
+       "pastCap": true
+      },
+      {
+       "levels": 87,
+       "canFrom": 2787910495454476,
+       "alwaysFrom": 4012902220622277,
+       "pastCap": true
+      },
+      {
+       "levels": 88,
+       "canFrom": 4012902220623718,
+       "alwaysFrom": 5776148215136966,
+       "pastCap": true
+      },
+      {
+       "levels": 89,
+       "canFrom": 5776148215139059,
+       "alwaysFrom": 8314154287580997,
+       "pastCap": true
+      },
+      {
+       "levels": 90,
+       "canFrom": 8314154287584009,
+       "alwaysFrom": 11967345529076287,
+       "pastCap": true
+      },
+      {
+       "levels": 91,
+       "canFrom": 11967345529080623,
+       "alwaysFrom": 17225727844169140,
+       "pastCap": true
+      },
+      {
+       "levels": 92,
+       "canFrom": 17225727844175380,
+       "alwaysFrom": 24794612893932802,
+       "pastCap": true
+      },
+      {
+       "levels": 93,
+       "canFrom": 24794612893941786,
+       "alwaysFrom": 35689222198415129,
+       "pastCap": true
+      },
+      {
+       "levels": 94,
+       "canFrom": 35689222198428060,
+       "alwaysFrom": 51370859733790166,
+       "pastCap": true
+      },
+      {
+       "levels": 95,
+       "canFrom": 51370859733809147,
+       "alwaysFrom": 73942917980038032,
+       "pastCap": true
+      },
+      {
+       "levels": 96,
+       "canFrom": 73942917980064832,
+       "alwaysFrom": 106433007890779069,
+       "pastCap": true
+      },
+      {
+       "levels": 97,
+       "canFrom": 106433007890817632,
+       "alwaysFrom": 153199055137867213,
+       "pastCap": true
+      },
+      {
+       "levels": 98,
+       "canFrom": 153199055137922713,
+       "alwaysFrom": 220513832693895138,
+       "pastCap": true
+      },
+      {
+       "levels": 99,
+       "canFrom": 220513832693975063,
+       "alwaysFrom": 317406333646061026,
+       "pastCap": true
+      },
+      {
+       "levels": 100,
+       "canFrom": 317406333646176026,
+       "alwaysFrom": 456872838351531451,
+       "pastCap": true
+      },
+      {
+       "levels": 101,
+       "canFrom": 456872838351697051,
+       "alwaysFrom": 657620117486828350,
+       "pastCap": true
+      },
+      {
+       "levels": 102,
+       "canFrom": 657620117487061950,
+       "alwaysFrom": 946574588421106901,
+       "pastCap": true
+      },
+      {
+       "levels": 103,
+       "canFrom": 946574588421456501,
+       "alwaysFrom": null,
+       "pastCap": true
+      }
+     ],
+     "boostedBy": "{% extra Chapter LVs from Pages",
+     "stackCap": 2050000000
+    }
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

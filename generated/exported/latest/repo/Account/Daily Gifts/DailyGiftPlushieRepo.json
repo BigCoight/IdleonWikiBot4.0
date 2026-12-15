@@ -1,0 +1,72 @@
+{
+  "0": {
+    "plushie": 0,
+    "set": 0,
+    "name": "Mushie",
+    "rarity": 3,
+    "unreadColumn3": "f",
+    "unreadColumn4": "f",
+    "level0": {"text": "+{ $", "bonus": 0, "amount": 200},
+    "level1": {"text": "+{ $", "bonus": 0, "amount": 500},
+    "level2": {"text": "+{ $ (Daily)", "bonus": 0, "amount": 100},
+    "unreadLevel3": "",
+    "unreadLevel4": "",
+    "unreadLevel5": ""
+  },
+  "1": {
+    "plushie": 1,
+    "set": 0,
+    "name": "Shroom",
+    "rarity": 2,
+    "unreadColumn3": "f",
+    "unreadColumn4": "f",
+    "level0": {"text": "+{ $", "bonus": 1, "amount": 100},
+    "level1": {"text": "+{ $ (Daily)", "bonus": 1, "amount": 25},
+    "level2": {"text": "+{ $", "bonus": 1, "amount": 500},
+    "unreadLevel3": "",
+    "unreadLevel4": "",
+    "unreadLevel5": ""
+  },
+  "2": {
+    "plushie": 2,
+    "set": 0,
+    "name": "Coco",
+    "rarity": 2,
+    "unreadColumn3": "f",
+    "unreadColumn4": "f",
+    "level0": {"text": "+{ $", "bonus": 2, "amount": 100},
+    "level1": {"text": "+{ $", "bonus": 2, "amount": 1000},
+    "level2": {"text": "+{ $", "bonus": 2, "amount": 3000},
+    "unreadLevel3": "",
+    "unreadLevel4": "",
+    "unreadLevel5": ""
+  },
+  "3": {
+    "plushie": 3,
+    "set": 0,
+    "name": "Mashed",
+    "rarity": 1,
+    "unreadColumn3": "f",
+    "unreadColumn4": "f",
+    "level0": {"text": "+{ $", "bonus": 3, "amount": 25},
+    "level1": {"text": "+{ $", "bonus": 3, "amount": 100},
+    "level2": {"text": "+{ $ (Daily)", "bonus": 3, "amount": 10},
+    "unreadLevel3": "",
+    "unreadLevel4": "",
+    "unreadLevel5": ""
+  },
+  "4": {
+    "plushie": 4,
+    "set": 0,
+    "name": "Moonmoon",
+    "rarity": 0,
+    "unreadColumn3": "f",
+    "unreadColumn4": "f",
+    "level0": {"text": "+{ $", "bonus": 1, "amount": 300},
+    "level1": {"text": "+{ $", "bonus": 0, "amount": 5000},
+    "level2": {"text": "All Mining Plushies give 2x Daily Bonus", "bonus": null, "amount": null},
+    "unreadLevel3": "",
+    "unreadLevel4": "",
+    "unreadLevel5": ""
+  }
+}

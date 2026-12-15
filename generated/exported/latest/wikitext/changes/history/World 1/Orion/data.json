@@ -1,0 +1,71 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 1",
+ "system": "Orion",
+ "builds": [
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Feather",
+     "changed": [
+      {
+       "name": "Bonuses of Orion",
+       "key": "Bonuses of Orion",
+       "fields": [
+        {
+         "label": "Bonus2",
+         "before": "Gain a permanent bonus for outside this map! This upgrade never resets...",
+         "after": "Gain a permanent bonus in the real game! This upgrade never resets."
+        }
+       ]
+      },
+      {
+       "name": "Bonuses from Poppy",
+       "key": "Bonuses from Poppy",
+       "fields": [
+        {
+         "label": "Bonus2",
+         "before": "Gain a permanent bonus for outside this map!",
+         "after": "Gain a permanent bonus in the real game!"
+        }
+       ]
+      }
+     ],
+     "table": "Orion Feather",
+     "place": [
+      "World 1",
+      "Orion"
+     ],
+     "repository": "OrionFeatherRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Bonuses of Orion",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Gain a permanent bonus for outside this map! This upgrade never resets...",
+         "after": "Gain a permanent bonus in the real game! This upgrade never resets."
+        }
+       ]
+      }
+     ],
+     "table": "Orion Upgrade",
+     "place": [
+      "World 1",
+      "Orion"
+     ],
+     "repository": "OrionUpgradeRepo"
+    }
+   ],
+   "size": 4795
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Items",
+ "system": "Vendors",
+ "builds": [
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Blunder Hills",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Stock 24",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Shimmerfin Grove",
+       "key": "300",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|9000000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|9000000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 5255
+  }
+ ]
+}

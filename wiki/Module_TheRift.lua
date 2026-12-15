@@ -6,7 +6,8 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- An article draws a table with {{#invoke:TheRift|<table>}}. The tables: challenges, bonuses.
+-- An article draws a table with {{#invoke:TheRift|<table>}}. The tables: challenges, bonuses, skulls.
+-- {{#invoke:TheRift|skullCalculator}} draws the Celestial Skull calculator.
 
 local T = require('Module:GameTable')
 
@@ -49,4 +50,32 @@ layout.bonuses = {
     },
 }
 
-return T.subject('TheRift', layout)
+layout.skulls = {
+    caption = 'Celestial Skulls',
+    class_name = 'mw-collapsible wikitable',
+    columns = {
+        { kind = 'number', head = 'Skull', id = 'number', field = 'number', format = '%d' },
+        { kind = 'picture', head = 'colspan=2 | Monster', id = 'picture', field = 'picture_file', size = 40,
+            link = false },
+        { kind = 'link', id = 'name', field = 'name' },
+        { kind = 'amount', head = 'Deathnote Kills', id = 'kills', field = 'kills' },
+        { kind = 'amount', head = 'Crystal Skulls', id = 'skulls', field = 'crystalSkulls' },
+        { kind = 'chance', head = 'Crystal Skull Drop', id = 'chance', field = 'dropChance' },
+    },
+}
+
+local p = T.subject('TheRift', layout)
+
+-- The Celestial Skull calculator: a box for the skulls claimed, and what the next skull's tasks
+-- ask, each formula the bot's from the game's rule (the data page's skullCalculator).
+function p.skullCalculator(frame)
+    local one = T.values('TheRift', 'values').skullCalculator[1]
+    -- Each box starts at its least (Drop Rarity at 1), which the data calls `least`.
+    local inputs = {}
+    for _, input in ipairs(one.inputs) do
+        inputs[#inputs + 1] = { name = input.name, label = input.label, min = input.least }
+    end
+    return T.calculator({ name = 'skulls', inputs = inputs, outputs = one.outputs, frame = frame })
+end
+
+return p

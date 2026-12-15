@@ -1,0 +1,43 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 2",
+ "system": "Post Office",
+ "builds": [
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Box",
+     "changed": [
+      {
+       "name": "Non Predatory Loot Box",
+       "key": "Non Predatory Loot Box",
+       "fields": [
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "before": "% Drop Rarity",
+           "after": "% Drop Rate"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Post Office Box",
+     "place": [
+      "World 2",
+      "Post Office"
+     ],
+     "repository": "PostOfficeBox"
+    }
+   ],
+   "size": 1570
+  }
+ ]
+}

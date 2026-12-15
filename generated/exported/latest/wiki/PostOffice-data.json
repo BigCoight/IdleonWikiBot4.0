@@ -1,0 +1,3466 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "streaks": {
+   "key": "key",
+   "values": {
+    "streak_heads": [
+     "5",
+     "10",
+     "15",
+     "20",
+     "25",
+     "30",
+     "35",
+     "40",
+     "45",
+     "50",
+     "55",
+     "60",
+     "65",
+     "70",
+     "75",
+     "80",
+     "85",
+     "90",
+     "95",
+     "100",
+     "105",
+     "110",
+     "115",
+     "120",
+     "125",
+     "130",
+     "135",
+     "140",
+     "145",
+     "150",
+     "155",
+     "160",
+     "165",
+     "170",
+     "175",
+     "180",
+     "185",
+     "190",
+     "195",
+     "200"
+    ],
+    "extra_boxes": "ifequal(L % 100, 0, 9, ifequal(L % 50, 0, 5, ifequal(L % 20, 0, 3, ifequal(L % 5, 0, 1, 0))))"
+   },
+   "rows": [
+    {
+     "key": "boxes",
+     "what": "Extra Boxes",
+     "streaks": [
+      {
+       "streak": 5,
+       "boxes": 1
+      },
+      {
+       "streak": 10,
+       "boxes": 1
+      },
+      {
+       "streak": 15,
+       "boxes": 1
+      },
+      {
+       "streak": 20,
+       "boxes": 3
+      },
+      {
+       "streak": 25,
+       "boxes": 1
+      },
+      {
+       "streak": 30,
+       "boxes": 1
+      },
+      {
+       "streak": 35,
+       "boxes": 1
+      },
+      {
+       "streak": 40,
+       "boxes": 3
+      },
+      {
+       "streak": 45,
+       "boxes": 1
+      },
+      {
+       "streak": 50,
+       "boxes": 5
+      },
+      {
+       "streak": 55,
+       "boxes": 1
+      },
+      {
+       "streak": 60,
+       "boxes": 3
+      },
+      {
+       "streak": 65,
+       "boxes": 1
+      },
+      {
+       "streak": 70,
+       "boxes": 1
+      },
+      {
+       "streak": 75,
+       "boxes": 1
+      },
+      {
+       "streak": 80,
+       "boxes": 3
+      },
+      {
+       "streak": 85,
+       "boxes": 1
+      },
+      {
+       "streak": 90,
+       "boxes": 1
+      },
+      {
+       "streak": 95,
+       "boxes": 1
+      },
+      {
+       "streak": 100,
+       "boxes": 9
+      },
+      {
+       "streak": 105,
+       "boxes": 1
+      },
+      {
+       "streak": 110,
+       "boxes": 1
+      },
+      {
+       "streak": 115,
+       "boxes": 1
+      },
+      {
+       "streak": 120,
+       "boxes": 3
+      },
+      {
+       "streak": 125,
+       "boxes": 1
+      },
+      {
+       "streak": 130,
+       "boxes": 1
+      },
+      {
+       "streak": 135,
+       "boxes": 1
+      },
+      {
+       "streak": 140,
+       "boxes": 3
+      },
+      {
+       "streak": 145,
+       "boxes": 1
+      },
+      {
+       "streak": 150,
+       "boxes": 5
+      },
+      {
+       "streak": 155,
+       "boxes": 1
+      },
+      {
+       "streak": 160,
+       "boxes": 3
+      },
+      {
+       "streak": 165,
+       "boxes": 1
+      },
+      {
+       "streak": 170,
+       "boxes": 1
+      },
+      {
+       "streak": 175,
+       "boxes": 1
+      },
+      {
+       "streak": 180,
+       "boxes": 3
+      },
+      {
+       "streak": 185,
+       "boxes": 1
+      },
+      {
+       "streak": 190,
+       "boxes": 1
+      },
+      {
+       "streak": 195,
+       "boxes": 1
+      },
+      {
+       "streak": 200,
+       "boxes": 9
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "key",
+    "streaks",
+    "what"
+   ]
+  },
+  "laterStreaks": {
+   "key": "key",
+   "values": {
+    "streak_heads": [
+     "5",
+     "10",
+     "15",
+     "20",
+     "25",
+     "30",
+     "35",
+     "40",
+     "45",
+     "50",
+     "55",
+     "60",
+     "65",
+     "70",
+     "75",
+     "80",
+     "85",
+     "90",
+     "95",
+     "100",
+     "105",
+     "110",
+     "115",
+     "120",
+     "125",
+     "130",
+     "135",
+     "140",
+     "145",
+     "150",
+     "155",
+     "160",
+     "165",
+     "170",
+     "175",
+     "180",
+     "185",
+     "190",
+     "195",
+     "200"
+    ]
+   },
+   "rows": [
+    {
+     "key": "boxes",
+     "what": "Extra Boxes",
+     "streaks": [
+      {
+       "streak": 5,
+       "boxes": 1
+      },
+      {
+       "streak": 10,
+       "boxes": 1
+      },
+      {
+       "streak": 15,
+       "boxes": 1
+      },
+      {
+       "streak": 20,
+       "boxes": 3
+      },
+      {
+       "streak": 25,
+       "boxes": 1
+      },
+      {
+       "streak": 30,
+       "boxes": 1
+      },
+      {
+       "streak": 35,
+       "boxes": 1
+      },
+      {
+       "streak": 40,
+       "boxes": 3
+      },
+      {
+       "streak": 45,
+       "boxes": 1
+      },
+      {
+       "streak": 50,
+       "boxes": 5
+      },
+      {
+       "streak": 55,
+       "boxes": 1
+      },
+      {
+       "streak": 60,
+       "boxes": 3
+      },
+      {
+       "streak": 65,
+       "boxes": 1
+      },
+      {
+       "streak": 70,
+       "boxes": 1
+      },
+      {
+       "streak": 75,
+       "boxes": 1
+      },
+      {
+       "streak": 80,
+       "boxes": 3
+      },
+      {
+       "streak": 85,
+       "boxes": 1
+      },
+      {
+       "streak": 90,
+       "boxes": 1
+      },
+      {
+       "streak": 95,
+       "boxes": 1
+      },
+      {
+       "streak": 100,
+       "boxes": 9
+      },
+      {
+       "streak": 105,
+       "boxes": 1
+      },
+      {
+       "streak": 110,
+       "boxes": 1
+      },
+      {
+       "streak": 115,
+       "boxes": 1
+      },
+      {
+       "streak": 120,
+       "boxes": 3
+      },
+      {
+       "streak": 125,
+       "boxes": 1
+      },
+      {
+       "streak": 130,
+       "boxes": 1
+      },
+      {
+       "streak": 135,
+       "boxes": 1
+      },
+      {
+       "streak": 140,
+       "boxes": 3
+      },
+      {
+       "streak": 145,
+       "boxes": 1
+      },
+      {
+       "streak": 150,
+       "boxes": 5
+      },
+      {
+       "streak": 155,
+       "boxes": 1
+      },
+      {
+       "streak": 160,
+       "boxes": 3
+      },
+      {
+       "streak": 165,
+       "boxes": 1
+      },
+      {
+       "streak": 170,
+       "boxes": 1
+      },
+      {
+       "streak": 175,
+       "boxes": 1
+      },
+      {
+       "streak": 180,
+       "boxes": 3
+      },
+      {
+       "streak": 185,
+       "boxes": 1
+      },
+      {
+       "streak": 190,
+       "boxes": 1
+      },
+      {
+       "streak": 195,
+       "boxes": 1
+      },
+      {
+       "streak": 200,
+       "boxes": 9
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "key",
+    "streaks",
+    "what"
+   ]
+  },
+  "boxes": {
+   "key": "name",
+   "range": "number",
+   "notes": {
+    "page": "Data:Post Office Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Civil War Memory Box",
+     "number": 1,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 1
+       },
+       "at_most": 400,
+       "tail": " Base Damage",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 13,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 8.478260869565217,
+       "tail": "% Fight AFK Gains",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 10,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 6,
+       "tail": "% Critical Chance",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Civil War Memory Box",
+     "image_file": "Fight Shipment.png"
+    },
+    {
+     "name": "Locally Sourced Organs",
+     "number": 2,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "intervalAdd",
+        "x1": 1,
+        "x2": 2
+       },
+       "at_most": 201,
+       "tail": " Base Max HP",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.1,
+        "offset": -25
+       },
+       "at_most": 37.5,
+       "tail": "% Max HP",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 30,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 18,
+       "tail": "% Faster Respawns",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Locally Sourced Organs",
+     "image_file": "Health Shipment.png"
+    },
+    {
+     "name": "Magician Starterpack",
+     "number": 3,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "intervalAdd",
+        "x1": 1,
+        "x2": 3
+       },
+       "at_most": 134,
+       "tail": " Base Max MP",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.1,
+        "offset": -25
+       },
+       "at_most": 37.5,
+       "tail": "% Max MP",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 17,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 10.2,
+       "tail": "% Faster Cooldowns",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Magician Starterpack",
+     "image_file": "Mana Shipment.png"
+    },
+    {
+     "name": "Box of Unwanted Stats",
+     "number": 4,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.25
+       },
+       "at_most": 100,
+       "tail": " Base Accuracy",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.3,
+        "offset": -25
+       },
+       "at_most": 112.5,
+       "tail": " Base Defence",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 29,
+        "x2": 170,
+        "offset": -100
+       },
+       "at_most": 18.51063829787234,
+       "tail": "% Monster EXP",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Box of Unwanted Stats",
+     "image_file": "Utility Shipment.png"
+    },
+    {
+     "name": "Dwarven Supplies",
+     "number": 5,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200
+       },
+       "at_most": 33.333333333333336,
+       "tail": "% Mining Efficiency",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 40,
+        "x2": 150,
+        "offset": -25
+       },
+       "at_most": 28.571428571428573,
+       "tail": "% Prowess Effect",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 15,
+        "x2": 175,
+        "offset": -100
+       },
+       "at_most": 9.473684210526315,
+       "tail": "% Mining AFK Gain",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Dwarven Supplies",
+     "image_file": "Mine Shipment.png"
+    },
+    {
+     "name": "Blacksmith Box",
+     "number": 6,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200
+       },
+       "at_most": 33.333333333333336,
+       "tail": "% Smithing EXP",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 75,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 48.91304347826087,
+       "tail": "% Production Speed",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 30,
+        "x2": 150,
+        "offset": -100
+       },
+       "at_most": 20,
+       "tail": "% to Craft +1 Slot",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Blacksmith Box",
+     "image_file": "Smith Shipment.png"
+    },
+    {
+     "name": "Taped Up Timber",
+     "number": 7,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200
+       },
+       "at_most": 33.333333333333336,
+       "tail": "% Choppin Efficiency",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 40,
+        "x2": 150,
+        "offset": -25
+       },
+       "at_most": 28.571428571428573,
+       "tail": "% Prowess Effect",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 15,
+        "x2": 175,
+        "offset": -100
+       },
+       "at_most": 9.473684210526315,
+       "tail": "% Choppin AFK Gain",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Taped Up Timber",
+     "image_file": "Chop Shipment.png"
+    },
+    {
+     "name": "Carepack From Mum",
+     "number": 8,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 23,
+        "x2": 200
+       },
+       "at_most": 15.333333333333334,
+       "tail": "% Not Consume Food",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 30,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 19.565217391304348,
+       "tail": "% Health Food Effect",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 30,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 18,
+       "tail": "% Boost Food Effect",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Carepack From Mum",
+     "image_file": "Food Shipment.png"
+    },
+    {
+     "name": "Sealed Fishheads",
+     "number": 9,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200
+       },
+       "at_most": 33.333333333333336,
+       "tail": "% Fishin Efficiency",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 40,
+        "x2": 150,
+        "offset": -25
+       },
+       "at_most": 28.571428571428573,
+       "tail": "% Prowess Effect",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 15,
+        "x2": 175,
+        "offset": -100
+       },
+       "at_most": 9.473684210526315,
+       "tail": "% Fishin AFK Gain",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Sealed Fishheads",
+     "image_file": "Fish Shipment.png"
+    },
+    {
+     "name": "Potion Package",
+     "number": 10,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 70,
+        "x2": 200
+       },
+       "at_most": 46.666666666666664,
+       "tail": "% Brewing Speed",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 60,
+        "x2": 150,
+        "offset": -25
+       },
+       "at_most": 42.857142857142854,
+       "tail": "% Alchemy EXP",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.1,
+        "offset": -100
+       },
+       "at_most": 30,
+       "tail": " Cranium Cook Time",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Potion Package",
+     "image_file": "Alchemy Shipment.png"
+    },
+    {
+     "name": "Bug Hunting Supplies",
+     "number": 11,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200
+       },
+       "at_most": 33.333333333333336,
+       "tail": "% Catchin Efficiency",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 40,
+        "x2": 150,
+        "offset": -25
+       },
+       "at_most": 28.571428571428573,
+       "tail": "% Prowess Effect",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 15,
+        "x2": 175,
+        "offset": -100
+       },
+       "at_most": 9.473684210526315,
+       "tail": "% Catchin AFK Gain",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Bug Hunting Supplies",
+     "image_file": "Catching Shipment.png"
+    },
+    {
+     "name": "Non Predatory Loot Box",
+     "number": 12,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200
+       },
+       "at_most": 33.333333333333336,
+       "tail": "% Drop Rate",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.25,
+        "offset": -25
+       },
+       "at_most": 93.75,
+       "tail": " LUK",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 65,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 39,
+       "tail": "% Crystal Mob Spawn",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Non Predatory Loot Box",
+     "image_file": "Drop Shipment.png"
+    },
+    {
+     "name": "Deaths Storage Unit",
+     "number": 13,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 22,
+        "x2": 200
+       },
+       "at_most": 14.666666666666666,
+       "tail": " Weapon Power",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 15,
+        "x2": 150,
+        "offset": -25
+       },
+       "at_most": 10.714285714285714,
+       "tail": "% Basic Atk Speed",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 15,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 9,
+       "tail": "% Total Damage",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Deaths Storage Unit",
+     "image_file": "DMG Shipment.png"
+    },
+    {
+     "name": "Utilitarian Capsule",
+     "number": 14,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 5,
+        "x2": 200
+       },
+       "at_most": 3.3333333333333335,
+       "tail": "% Printer Sample Size",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 15,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 9.782608695652174,
+       "tail": "% Multikill per Tier",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 39,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 23.4,
+       "tail": "% Cash from Mobs",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Utilitarian Capsule",
+     "image_file": "Utility2 Shipment.png"
+    },
+    {
+     "name": "Lazzzy Lootcrate",
+     "number": 15,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 30,
+        "x2": 200
+       },
+       "at_most": 20,
+       "tail": "% 2X AFK XP chance",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 35,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 22.82608695652174,
+       "tail": "% AFK exp if 36hr+",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 35,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 21,
+       "tail": "% AFK Cash if 36hr+",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Lazzzy Lootcrate",
+     "image_file": "BigZ Shipment.png"
+    },
+    {
+     "name": "Science Spare Parts",
+     "number": 16,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 4
+       },
+       "at_most": 1600,
+       "tail": " Lab Efficiency",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 40,
+        "x2": 150,
+        "offset": -25
+       },
+       "at_most": 28.571428571428573,
+       "tail": "% Lab EXP gain",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 30,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 18,
+       "tail": " Base LUK",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Science Spare Parts",
+     "image_file": "Lab Shipment.png"
+    },
+    {
+     "name": "Trapping Lockbox",
+     "number": 17,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200
+       },
+       "at_most": 33.333333333333336,
+       "tail": "% Trapping Efficiency",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 32.608695652173914,
+       "tail": "% Trapping EXP",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 45,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 27,
+       "tail": "% Critters Trapped",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Trapping Lockbox",
+     "image_file": "Trap Shipment.png"
+    },
+    {
+     "name": "Construction Container",
+     "number": 18,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.25
+       },
+       "at_most": 100,
+       "tail": "% Base Build Rate",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 75,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 48.91304347826087,
+       "tail": "% Shrine Charge Rate",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.5,
+        "offset": -100
+       },
+       "at_most": 150,
+       "tail": "% Construction EXP",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Construction Container",
+     "image_file": "Cons Shipment.png"
+    },
+    {
+     "name": "Crate of the Creator",
+     "number": 19,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 200
+       },
+       "at_most": 33.333333333333336,
+       "tail": "% Worship Efficiency",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 200,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 130.43478260869566,
+       "tail": "% Max Charge",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 90,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 54,
+       "tail": " Starting Worship Pts",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Crate of the Creator",
+     "image_file": "WSP Shipment.png"
+    },
+    {
+     "name": "Chefs Essentials",
+     "number": 20,
+     "most": 400,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 4
+       },
+       "at_most": 1600,
+       "tail": " Cooking Efficiency",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 60,
+        "x2": 200,
+        "offset": -25
+       },
+       "at_most": 39.130434782608695,
+       "tail": "% Cooking EXP gain",
+       "most_before": "From 25 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 88,
+        "x2": 200,
+        "offset": -100
+       },
+       "at_most": 52.8,
+       "tail": "% for 2x Ladle Drop",
+       "most_before": "From 100 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Chefs Essentials",
+     "image_file": "Cooking Shipment.png"
+    },
+    {
+     "name": "Myriad Crate",
+     "number": 21,
+     "most": 100000,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 400,
+        "x2": 20000
+       },
+       "at_most": 333.3333333333333,
+       "tail": " Base All Stat",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 1000,
+        "x2": 20000,
+        "offset": -100
+       },
+       "at_most": 833.1943286071727,
+       "tail": " Base All Efficiency",
+       "most_before": "From 100 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 100,
+        "x2": 20000,
+        "offset": -300
+       },
+       "at_most": 83.29156223893067,
+       "tail": "% All Skills exp",
+       "most_before": "From 300 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Myriad Crate",
+     "image_file": "Myriad Shipment.png"
+    },
+    {
+     "name": "Scurvy C'arr'ate",
+     "number": 22,
+     "most": 800,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 8,
+        "x2": 400
+       },
+       "at_most": 5.333333333333333,
+       "tail": "% afk counts for sailing",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.2,
+        "offset": -50
+       },
+       "at_most": 150,
+       "tail": " AGI",
+       "most_before": "From 50 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 25,
+        "x2": 400,
+        "offset": -200
+       },
+       "at_most": 15,
+       "tail": "% Total Damage",
+       "most_before": "From 200 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Scurvy C'arr'ate",
+     "image_file": "Scurvy Shipment.png"
+    },
+    {
+     "name": "Box of Gosh",
+     "number": 23,
+     "most": 800,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 75,
+        "x2": 400
+       },
+       "at_most": 50,
+       "tail": "% Divinity EXP",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.2,
+        "offset": -50
+       },
+       "at_most": 150,
+       "tail": " WIS",
+       "most_before": "From 50 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 30,
+        "x2": 400,
+        "offset": -200
+       },
+       "at_most": 18,
+       "tail": "% Divinity Gain",
+       "most_before": "From 200 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Box of Gosh",
+     "image_file": "Divine Shipment.png"
+    },
+    {
+     "name": "Gaming Lootcrate",
+     "number": 24,
+     "most": 800,
+     "bonuses": [
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 14,
+        "x2": 400
+       },
+       "at_most": 9.333333333333334,
+       "tail": "% afk counts for gaming",
+       "most_before": "at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "add",
+        "per": 0.2,
+        "offset": -50
+       },
+       "at_most": 150,
+       "tail": " STR",
+       "most_before": "From 50 boxes; at most +"
+      },
+      {
+       "kind": "fill",
+       "fill": {
+        "kind": "decay",
+        "x1": 25,
+        "x2": 400,
+        "offset": -200
+       },
+       "at_most": 15,
+       "tail": "% Total Damage",
+       "most_before": "From 200 boxes; at most +"
+      }
+     ],
+     "calculator": "Post Office/calculator#Gaming Lootcrate",
+     "image_file": "Gaming Shipment.png"
+    }
+   ],
+   "fields": [
+    "bonuses",
+    "calculator",
+    "image_file",
+    "most",
+    "name",
+    "number"
+   ]
+  },
+  "orders": {
+   "key": "item",
+   "filters": [
+    "company"
+   ],
+   "rows": [
+    {
+     "item": "Copper Ore",
+     "company": "Simple Shippin",
+     "base": 150,
+     "growth": 1.27
+    },
+    {
+     "item": "Iron Ore",
+     "company": "Simple Shippin",
+     "base": 150,
+     "growth": 1.23
+    },
+    {
+     "item": "Copper Bar",
+     "company": "Simple Shippin",
+     "base": 50,
+     "growth": 1.25
+    },
+    {
+     "item": "Oak Logs",
+     "company": "Simple Shippin",
+     "base": 200,
+     "growth": 1.27
+    },
+    {
+     "item": "Bleach Logs",
+     "company": "Simple Shippin",
+     "base": 100,
+     "growth": 1.26
+    },
+    {
+     "item": "Jungle Logs",
+     "company": "Simple Shippin",
+     "base": 80,
+     "growth": 1.25
+    },
+    {
+     "item": "Goldfish",
+     "company": "Simple Shippin",
+     "base": 120,
+     "growth": 1.23
+    },
+    {
+     "item": "Fly",
+     "company": "Simple Shippin",
+     "base": 120,
+     "growth": 1.23
+    },
+    {
+     "item": "Hermit Can",
+     "company": "Simple Shippin",
+     "base": 100,
+     "growth": 1.22
+    },
+    {
+     "item": "Butterfly",
+     "company": "Simple Shippin",
+     "base": 100,
+     "growth": 1.22
+    },
+    {
+     "item": "Iron Bar",
+     "company": "Simple Shippin",
+     "base": 50,
+     "growth": 1.18
+    },
+    {
+     "item": "Thread",
+     "company": "Simple Shippin",
+     "base": 100,
+     "growth": 1.2
+    },
+    {
+     "item": "Trusty Nails",
+     "company": "Simple Shippin",
+     "base": 40,
+     "growth": 1.2
+    },
+    {
+     "item": "Gold Ore",
+     "company": "Simple Shippin",
+     "base": 100,
+     "growth": 1.23
+    },
+    {
+     "item": "Gold Bar",
+     "company": "Simple Shippin",
+     "base": 25,
+     "growth": 1.15
+    },
+    {
+     "item": "Potty Rolls",
+     "company": "Simple Shippin",
+     "base": 125,
+     "growth": 1.22
+    },
+    {
+     "item": "Jellyfish",
+     "company": "Simple Shippin",
+     "base": 70,
+     "growth": 1.2
+    },
+    {
+     "item": "Sentient Cereal",
+     "company": "Simple Shippin",
+     "base": 90,
+     "growth": 1.2
+    },
+    {
+     "item": "Boring Brick",
+     "company": "Simple Shippin",
+     "base": 25,
+     "growth": 1.19
+    },
+    {
+     "item": "Tropilogs",
+     "company": "Simple Shippin",
+     "base": 110,
+     "growth": 1.23
+    },
+    {
+     "item": "Bloach",
+     "company": "Simple Shippin",
+     "base": 40,
+     "growth": 1.18
+    },
+    {
+     "item": "Veiny Logs",
+     "company": "Simple Shippin",
+     "base": 100,
+     "growth": 1.21
+    },
+    {
+     "item": "Fruitfly",
+     "company": "Simple Shippin",
+     "base": 65,
+     "growth": 1.18
+    },
+    {
+     "item": "Farmer Brim",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.023
+    },
+    {
+     "item": "Wooden Spear",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.02
+    },
+    {
+     "item": "Flip Flops",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.02
+    },
+    {
+     "item": "Copper Boots",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.02
+    },
+    {
+     "item": "Iron Boots",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.02
+    },
+    {
+     "item": "Leather Cap",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.02
+    },
+    {
+     "item": "Copper Platebody",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.02
+    },
+    {
+     "item": "Top Hat",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.018
+    },
+    {
+     "item": "Blue Tee",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1.018
+    },
+    {
+     "item": "Birch Longbow",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Iron Pickaxe",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Iron Helmet",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Gold Helmet",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Bandage Wraps",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Starlight",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Royal Bayonet",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Iron Hatchet",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Green Tee",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Gold Boots",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Copper Band",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Carrot Launcher",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Black Tee",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Spiked Menace",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Gold Fishing Rod",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Golden Net",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Pharaoh Bow",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Plat Fishing Rod",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Platinum Shins",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Plat Hatchet",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Platinum Pickaxe",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Platinum Boots",
+     "company": "Plan-it Express",
+     "base": 1,
+     "growth": 1
+    },
+    {
+     "item": "Spore Cap",
+     "company": "Dudes Next Door",
+     "base": 125,
+     "growth": 1.25
+    },
+    {
+     "item": "Frog Leg",
+     "company": "Dudes Next Door",
+     "base": 120,
+     "growth": 1.24
+    },
+    {
+     "item": "Bean Slices",
+     "company": "Dudes Next Door",
+     "base": 115,
+     "growth": 1.23
+    },
+    {
+     "item": "Slime Sludge",
+     "company": "Dudes Next Door",
+     "base": 110,
+     "growth": 1.22
+    },
+    {
+     "item": "Snake Skin",
+     "company": "Dudes Next Door",
+     "base": 105,
+     "growth": 1.22
+    },
+    {
+     "item": "Carrot Cube",
+     "company": "Dudes Next Door",
+     "base": 100,
+     "growth": 1.21
+    },
+    {
+     "item": "Glublin Ear",
+     "company": "Dudes Next Door",
+     "base": 100,
+     "growth": 1.21
+    },
+    {
+     "item": "Plank",
+     "company": "Dudes Next Door",
+     "base": 90,
+     "growth": 1.22
+    },
+    {
+     "item": "Bullfrog Horn",
+     "company": "Dudes Next Door",
+     "base": 90,
+     "growth": 1.22
+    },
+    {
+     "item": "Pocket Sand",
+     "company": "Dudes Next Door",
+     "base": 100,
+     "growth": 1.25
+    },
+    {
+     "item": "Corn Kernels",
+     "company": "Dudes Next Door",
+     "base": 100,
+     "growth": 1.21
+    },
+    {
+     "item": "Megalodon Tooth",
+     "company": "Dudes Next Door",
+     "base": 95,
+     "growth": 1.24
+    },
+    {
+     "item": "Stick",
+     "company": "Dudes Next Door",
+     "base": 80,
+     "growth": 1.21
+    },
+    {
+     "item": "Crabby Cakey",
+     "company": "Dudes Next Door",
+     "base": 150,
+     "growth": 1.23
+    },
+    {
+     "item": "Rats Tail",
+     "company": "Dudes Next Door",
+     "base": 100,
+     "growth": 1.2
+    },
+    {
+     "item": "Acorn",
+     "company": "Dudes Next Door",
+     "base": 70,
+     "growth": 1.21
+    },
+    {
+     "item": "Amarok Slab",
+     "company": "Dudes Next Door",
+     "base": 2,
+     "growth": 1.04
+    },
+    {
+     "item": "Coconotnotto",
+     "company": "Dudes Next Door",
+     "base": 100,
+     "growth": 1.23
+    },
+    {
+     "item": "Furled Flag",
+     "company": "Dudes Next Door",
+     "base": 100,
+     "growth": 1.23
+    },
+    {
+     "item": "Pincer Arm",
+     "company": "Dudes Next Door",
+     "base": 80,
+     "growth": 1.22
+    },
+    {
+     "item": "Potato Remains",
+     "company": "Dudes Next Door",
+     "base": 80,
+     "growth": 1.22
+    },
+    {
+     "item": "High Steaks",
+     "company": "Dudes Next Door",
+     "base": 80,
+     "growth": 1.22
+    },
+    {
+     "item": "Wakka Cherry",
+     "company": "Dudes Next Door",
+     "base": 80,
+     "growth": 1.21
+    },
+    {
+     "item": "Singlecle",
+     "company": "Dudes Next Door",
+     "base": 80,
+     "growth": 1.21
+    },
+    {
+     "item": "Shrapshell",
+     "company": "Dudes Next Door",
+     "base": 80,
+     "growth": 1.21
+    },
+    {
+     "item": "Ripped Tunic",
+     "company": "Dudes Next Door",
+     "base": 2,
+     "growth": 1.04
+    },
+    {
+     "item": "Nuget Cake",
+     "company": "Down Undelivery",
+     "base": 1,
+     "growth": 1.03
+    },
+    {
+     "item": "Glass Shard",
+     "company": "Down Undelivery",
+     "base": 1,
+     "growth": 1.03
+    },
+    {
+     "item": "Ghost",
+     "company": "Down Undelivery",
+     "base": 5,
+     "growth": 1.03
+    },
+    {
+     "item": "Woodular Circle",
+     "company": "Down Undelivery",
+     "base": 1,
+     "growth": 1.03
+    },
+    {
+     "item": "Golden Plop",
+     "company": "Down Undelivery",
+     "base": 1,
+     "growth": 1.03
+    },
+    {
+     "item": "Yellow Snowflake",
+     "company": "Down Undelivery",
+     "base": 1,
+     "growth": 1.03
+    },
+    {
+     "item": "Ice Age 3",
+     "company": "Down Undelivery",
+     "base": 1,
+     "growth": 1.03
+    },
+    {
+     "item": "Black Lense",
+     "company": "Down Undelivery",
+     "base": 1,
+     "growth": 1.03
+    },
+    {
+     "item": "Floof Ploof",
+     "company": "Alpine Suppliers",
+     "base": 250,
+     "growth": 1.3
+    },
+    {
+     "item": "Melty Cube",
+     "company": "Alpine Suppliers",
+     "base": 230,
+     "growth": 1.29
+    },
+    {
+     "item": "Moustache Comb",
+     "company": "Alpine Suppliers",
+     "base": 220,
+     "growth": 1.28
+    },
+    {
+     "item": "Sticky Stick",
+     "company": "Alpine Suppliers",
+     "base": 210,
+     "growth": 1.273
+    },
+    {
+     "item": "Mamooth Tusk",
+     "company": "Alpine Suppliers",
+     "base": 200,
+     "growth": 1.265
+    },
+    {
+     "item": "Snow Ball",
+     "company": "Alpine Suppliers",
+     "base": 180,
+     "growth": 1.26
+    },
+    {
+     "item": "Pen",
+     "company": "Alpine Suppliers",
+     "base": 170,
+     "growth": 1.255
+    },
+    {
+     "item": "Cracked Glass",
+     "company": "Alpine Suppliers",
+     "base": 160,
+     "growth": 1.25
+    },
+    {
+     "item": "Sippy Straw",
+     "company": "Alpine Suppliers",
+     "base": 150,
+     "growth": 1.25
+    },
+    {
+     "item": "Cryosnake Skin",
+     "company": "Alpine Suppliers",
+     "base": 145,
+     "growth": 1.245
+    },
+    {
+     "item": "Audio Cord",
+     "company": "Alpine Suppliers",
+     "base": 140,
+     "growth": 1.24
+    },
+    {
+     "item": "Contact Lense",
+     "company": "Alpine Suppliers",
+     "base": 135,
+     "growth": 1.235
+    },
+    {
+     "item": "Ram Wool",
+     "company": "Alpine Suppliers",
+     "base": 100,
+     "growth": 1.23
+    },
+    {
+     "item": "Blood Bone",
+     "company": "Alpine Suppliers",
+     "base": 50,
+     "growth": 1.15
+    },
+    {
+     "item": "Purple Mush Cap",
+     "company": "Cosmic Carrier",
+     "base": 500,
+     "growth": 1.4
+    },
+    {
+     "item": "Half Eaten Donut",
+     "company": "Cosmic Carrier",
+     "base": 500,
+     "growth": 1.4
+    },
+    {
+     "item": "Lost Batteries",
+     "company": "Cosmic Carrier",
+     "base": 1,
+     "growth": 1.03
+    },
+    {
+     "item": "Alien Hive Chunk",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    },
+    {
+     "item": "Skelefish",
+     "company": "Cosmic Carrier",
+     "base": 250,
+     "growth": 1.4
+    },
+    {
+     "item": "Bottle Cap",
+     "company": "Cosmic Carrier",
+     "base": 1000,
+     "growth": 1.4
+    },
+    {
+     "item": "Worker Bee",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    },
+    {
+     "item": "Tongue Bone",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    },
+    {
+     "item": "Crumpled Wrapper",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    },
+    {
+     "item": "Lustre Ore",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    },
+    {
+     "item": "Empty Oyster Shell",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    },
+    {
+     "item": "Cubed Logs",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    },
+    {
+     "item": "Pearler Shell",
+     "company": "Cosmic Carrier",
+     "base": 1,
+     "growth": 1.02
+    },
+    {
+     "item": "Condensed Zap",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    },
+    {
+     "item": "Starfire Ore",
+     "company": "Cosmic Carrier",
+     "base": 100,
+     "growth": 1.4
+    },
+    {
+     "item": "Fairy",
+     "company": "Cosmic Carrier",
+     "base": 300,
+     "growth": 1.4
+    }
+   ],
+   "fields": [
+    "base",
+    "company",
+    "growth",
+    "item"
+   ]
+  },
+  "rewards": {
+   "key": "item",
+   "filters": [
+    "company"
+   ],
+   "rows": [
+    {
+     "item": "Armor Upgrade Stone I",
+     "company": "Simple Shippin",
+     "quantity": 2,
+     "chance": 0.1362847222222222,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone I",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.1362847222222222,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Tool Upgrade Stone I",
+     "company": "Simple Shippin",
+     "quantity": 2,
+     "chance": 0.1362847222222222,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Golden Jam",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.1362847222222222,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Peanut",
+     "company": "Simple Shippin",
+     "quantity": 50,
+     "chance": 0.1362847222222222,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Power Statue",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.1362847222222222,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Small Experience Balloon",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.05295138888888888,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Feasty Statue",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.05295138888888888,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Forest Villa Key",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.05295138888888888,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Efaunt's Tomb Key",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.01128472222222222,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Helmet Upgrade Stone I",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.01128472222222222,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Gem",
+     "company": "Simple Shippin",
+     "quantity": 1,
+     "chance": 0.0008680555555555555,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Armor Upgrade Stone I",
+     "company": "Plan-it Express",
+     "quantity": 2,
+     "chance": 0.11804444444444455,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone I",
+     "company": "Plan-it Express",
+     "quantity": 2,
+     "chance": 0.11804444444444442,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Golden Nomwich",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.11804444444444442,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Average Speed Potion",
+     "company": "Plan-it Express",
+     "quantity": 100,
+     "chance": 0.11804444444444442,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Small Experience Balloon",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.11804444444444442,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Feasty Statue",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.11804444444444442,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Armor Upgrade Stone II",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.05137777777777776,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Tool Upgrade Stone II",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.05137777777777776,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Kachow Statue",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.05137777777777776,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Forest Villa Key",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.05137777777777776,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Helmet Upgrade Stone I",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.05137777777777776,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Small EXP Potion",
+     "company": "Plan-it Express",
+     "quantity": 100,
+     "chance": 0.011377777777777771,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Efaunt's Tomb Key",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.011377777777777771,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone II",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.011377777777777771,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Gem",
+     "company": "Plan-it Express",
+     "quantity": 1,
+     "chance": 0.0007111111111111107,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Armor Upgrade Stone I",
+     "company": "Dudes Next Door",
+     "quantity": 2,
+     "chance": 0.11203665139525201,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone I",
+     "company": "Dudes Next Door",
+     "quantity": 2,
+     "chance": 0.11203665139525196,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Golden Kebabs",
+     "company": "Dudes Next Door",
+     "quantity": 1,
+     "chance": 0.11203665139525196,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Average EXP Potion",
+     "company": "Dudes Next Door",
+     "quantity": 100,
+     "chance": 0.11203665139525196,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Radioactive Waste",
+     "company": "Dudes Next Door",
+     "quantity": 20,
+     "chance": 0.11203665139525196,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Small Experience Balloon",
+     "company": "Dudes Next Door",
+     "quantity": 1,
+     "chance": 0.11203665139525196,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Armor Upgrade Stone II",
+     "company": "Dudes Next Door",
+     "quantity": 1,
+     "chance": 0.11203665139525196,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Tool Upgrade Stone II",
+     "company": "Dudes Next Door",
+     "quantity": 1,
+     "chance": 0.11203665139525196,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone II",
+     "company": "Dudes Next Door",
+     "quantity": 1,
+     "chance": 0.04060807996668054,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Efaunt's Tomb Key",
+     "company": "Dudes Next Door",
+     "quantity": 1,
+     "chance": 0.04060807996668054,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Armor Upgrade Stone II",
+     "company": "Dudes Next Door",
+     "quantity": 2,
+     "chance": 0.00999583506872136,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Tool Upgrade Stone II",
+     "company": "Dudes Next Door",
+     "quantity": 2,
+     "chance": 0.00999583506872136,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone III",
+     "company": "Dudes Next Door",
+     "quantity": 1,
+     "chance": 0.001249479383590171,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Gem",
+     "company": "Dudes Next Door",
+     "quantity": 2,
+     "chance": 0.001249479383590171,
+     "leastShipments": 10,
+     "least": 10
+    },
+    {
+     "item": "Armor Upgrade Stone II",
+     "company": "Down Undelivery",
+     "quantity": 2,
+     "chance": 0.09772392571928007,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone II",
+     "company": "Down Undelivery",
+     "quantity": 2,
+     "chance": 0.09772392571928021,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Golden Ham",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.09772392571928021,
+     "leastShipments": 10,
+     "least": 10
+    },
+    {
+     "item": "Decent Speed Potion",
+     "company": "Down Undelivery",
+     "quantity": 100,
+     "chance": 0.09772392571928021,
+     "leastShipments": 30,
+     "least": 30
+    },
+    {
+     "item": "Radioactive Waste",
+     "company": "Down Undelivery",
+     "quantity": 30,
+     "chance": 0.09772392571928021,
+     "leastShipments": 50,
+     "least": 50
+    },
+    {
+     "item": "Small Experience Balloon",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.09772392571928021,
+     "leastShipments": 70,
+     "least": 70
+    },
+    {
+     "item": "Cauldron Statue",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.09772392571928021,
+     "leastShipments": 90,
+     "least": 90
+    },
+    {
+     "item": "Beholder Statue",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.09772392571928021,
+     "leastShipments": 110,
+     "least": 110
+    },
+    {
+     "item": "Armor Upgrade Stone II",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.038900396307515496,
+     "leastShipments": 130,
+     "least": 130
+    },
+    {
+     "item": "Tool Upgrade Stone II",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.038900396307515496,
+     "leastShipments": 150,
+     "least": 150
+    },
+    {
+     "item": "Bullseye Statue",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.038900396307515496,
+     "leastShipments": 170,
+     "least": 170
+    },
+    {
+     "item": "Forest Villa Key",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.038900396307515496,
+     "leastShipments": 190,
+     "least": 190
+    },
+    {
+     "item": "Helmet Upgrade Stone I",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.038900396307515496,
+     "leastShipments": 210,
+     "least": 210
+    },
+    {
+     "item": "Average EXP Potion",
+     "company": "Down Undelivery",
+     "quantity": 100,
+     "chance": 0.007758527795404747,
+     "leastShipments": 230,
+     "least": 230
+    },
+    {
+     "item": "Efaunt's Tomb Key",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.007758527795404747,
+     "leastShipments": 250,
+     "least": 250
+    },
+    {
+     "item": "Weapon Upgrade Stone III",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.007758527795404747,
+     "leastShipments": 270,
+     "least": 270
+    },
+    {
+     "item": "Gem",
+     "company": "Down Undelivery",
+     "quantity": 1,
+     "chance": 0.0004310293219669301,
+     "leastShipments": 290,
+     "least": 290
+    },
+    {
+     "item": "Armor Upgrade Stone I",
+     "company": "Alpine Suppliers",
+     "quantity": 2,
+     "chance": 0.08764352301767278,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone I",
+     "company": "Alpine Suppliers",
+     "quantity": 2,
+     "chance": 0.08764352301767278,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Golden Bread",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.08764352301767278,
+     "leastShipments": 10,
+     "least": 10
+    },
+    {
+     "item": "Decent Speed Potion",
+     "company": "Alpine Suppliers",
+     "quantity": 100,
+     "chance": 0.08764352301767278,
+     "leastShipments": 30,
+     "least": 30
+    },
+    {
+     "item": "Radioactive Waste",
+     "company": "Alpine Suppliers",
+     "quantity": 50,
+     "chance": 0.08764352301767278,
+     "leastShipments": 50,
+     "least": 50
+    },
+    {
+     "item": "Small Experience Balloon",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.08764352301767278,
+     "leastShipments": 70,
+     "least": 70
+    },
+    {
+     "item": "EhExPee Statue",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.08764352301767278,
+     "leastShipments": 90,
+     "least": 90
+    },
+    {
+     "item": "Radioactive Waste",
+     "company": "Alpine Suppliers",
+     "quantity": 100,
+     "chance": 0.04002447539862516,
+     "leastShipments": 110,
+     "least": 110
+    },
+    {
+     "item": "Nuget Cake",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.04002447539862516,
+     "leastShipments": 130,
+     "least": 130
+    },
+    {
+     "item": "Woodular Circle",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.04002447539862516,
+     "leastShipments": 150,
+     "least": 150
+    },
+    {
+     "item": "Golden Plop",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.04002447539862516,
+     "leastShipments": 170,
+     "least": 170
+    },
+    {
+     "item": "Armor Upgrade Stone III",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.04002447539862516,
+     "leastShipments": 190,
+     "least": 190
+    },
+    {
+     "item": "Tool Upgrade Stone III",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.04002447539862516,
+     "leastShipments": 210,
+     "least": 210
+    },
+    {
+     "item": "Seesaw Statue",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.04002447539862516,
+     "leastShipments": 230,
+     "least": 230
+    },
+    {
+     "item": "Efaunt's Tomb Key",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.04002447539862516,
+     "leastShipments": 250,
+     "least": 250
+    },
+    {
+     "item": "Helmet Upgrade Stone I",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.04002447539862516,
+     "leastShipments": 270,
+     "least": 270
+    },
+    {
+     "item": "Average EXP Potion",
+     "company": "Alpine Suppliers",
+     "quantity": 100,
+     "chance": 0.008278443652593294,
+     "leastShipments": 290,
+     "least": 290
+    },
+    {
+     "item": "Chizoar's Cavern Key",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.008278443652593294,
+     "leastShipments": 310,
+     "least": 310
+    },
+    {
+     "item": "Weapon Upgrade Stone III",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.008278443652593294,
+     "leastShipments": 330,
+     "least": 330
+    },
+    {
+     "item": "Warped Helmet Upgrade Stone",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.0007198646654428978,
+     "leastShipments": 350,
+     "least": 350
+    },
+    {
+     "item": "Gem",
+     "company": "Alpine Suppliers",
+     "quantity": 1,
+     "chance": 0.0007198646654428978,
+     "leastShipments": 370,
+     "least": 370
+    },
+    {
+     "item": "Armor Upgrade Stone IV",
+     "company": "Cosmic Carrier",
+     "quantity": 3,
+     "chance": 0.17878372199359854,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Weapon Upgrade Stone IV",
+     "company": "Cosmic Carrier",
+     "quantity": 2,
+     "chance": 0.17878372199359854,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Tool Upgrade Stone IV",
+     "company": "Cosmic Carrier",
+     "quantity": 2,
+     "chance": 0.17878372199359854,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Golden Ribs",
+     "company": "Cosmic Carrier",
+     "quantity": 1,
+     "chance": 0.17878372199359854,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Cooking Ladle",
+     "company": "Cosmic Carrier",
+     "quantity": 3,
+     "chance": 0.17878372199359854,
+     "leastShipments": 0,
+     "least": 0
+    },
+    {
+     "item": "Medium Experience Balloon",
+     "company": "Cosmic Carrier",
+     "quantity": 1,
+     "chance": 0.06767261088248742,
+     "leastShipments": 10,
+     "least": 10
+    },
+    {
+     "item": "Colosseum Ticket",
+     "company": "Cosmic Carrier",
+     "quantity": 1,
+     "chance": 0.0018289894833104703,
+     "leastShipments": 30,
+     "least": 30
+    },
+    {
+     "item": "Armor Upgrade Stone C",
+     "company": "Cosmic Carrier",
+     "quantity": 1,
+     "chance": 0.018289894833104704,
+     "leastShipments": 50,
+     "least": 50
+    },
+    {
+     "item": "Weapon Upgrade Stone C",
+     "company": "Cosmic Carrier",
+     "quantity": 1,
+     "chance": 0.018289894833104704,
+     "leastShipments": 70,
+     "least": 70
+    }
+   ],
+   "fields": [
+    "chance",
+    "company",
+    "item",
+    "least",
+    "leastShipments",
+    "quantity"
+   ]
+  },
+  "calculator": {
+   "key": "name",
+   "range": "number",
+   "notes": {
+    "page": "Data:Post Office Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Civil War Memory Box",
+     "number": 1,
+     "max": "400",
+     "textArr1": "Base Damage",
+     "form1": "add",
+     "x1": "1",
+     "x2": "0",
+     "textArr2": "% Fight AFK Gains",
+     "form2": "decay",
+     "y1": "13",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "% Critical Chance",
+     "form3": "decay",
+     "z1": "10",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Fight Shipment"
+    },
+    {
+     "name": "Locally Sourced Organs",
+     "number": 2,
+     "max": "400",
+     "textArr1": "Base Max HP",
+     "form1": "intervalAdd",
+     "x1": "1",
+     "x2": "2",
+     "textArr2": "% Max HP",
+     "form2": "add",
+     "y1": "0.1",
+     "y2": "0",
+     "offset2": "25",
+     "textArr3": "% Faster Respawns",
+     "form3": "decay",
+     "z1": "30",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Health Shipment"
+    },
+    {
+     "name": "Magician Starterpack",
+     "number": 3,
+     "max": "400",
+     "textArr1": "Base Max MP",
+     "form1": "intervalAdd",
+     "x1": "1",
+     "x2": "3",
+     "textArr2": "% Max MP",
+     "form2": "add",
+     "y1": "0.1",
+     "y2": "0",
+     "offset2": "25",
+     "textArr3": "% Faster Cooldowns",
+     "form3": "decay",
+     "z1": "17",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Mana Shipment"
+    },
+    {
+     "name": "Box of Unwanted Stats",
+     "number": 4,
+     "max": "400",
+     "textArr1": "Base Accuracy",
+     "form1": "add",
+     "x1": "0.25",
+     "x2": "0",
+     "textArr2": "Base Defence",
+     "form2": "add",
+     "y1": "0.3",
+     "y2": "0",
+     "offset2": "25",
+     "textArr3": "% Monster EXP",
+     "form3": "decay",
+     "z1": "29",
+     "z2": "170",
+     "offset3": "100",
+     "file_name": "Utility Shipment"
+    },
+    {
+     "name": "Dwarven Supplies",
+     "number": 5,
+     "max": "400",
+     "textArr1": "% Mining Efficiency",
+     "form1": "decay",
+     "x1": "50",
+     "x2": "200",
+     "textArr2": "% Prowess Effect",
+     "form2": "decay",
+     "y1": "40",
+     "y2": "150",
+     "offset2": "25",
+     "textArr3": "% Mining AFK Gain",
+     "form3": "decay",
+     "z1": "15",
+     "z2": "175",
+     "offset3": "100",
+     "file_name": "Mine Shipment"
+    },
+    {
+     "name": "Blacksmith Box",
+     "number": 6,
+     "max": "400",
+     "textArr1": "% Smithing EXP",
+     "form1": "decay",
+     "x1": "50",
+     "x2": "200",
+     "textArr2": "% Production Speed",
+     "form2": "decay",
+     "y1": "75",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "% to Craft +1 Slot",
+     "form3": "decay",
+     "z1": "30",
+     "z2": "150",
+     "offset3": "100",
+     "file_name": "Smith Shipment"
+    },
+    {
+     "name": "Taped Up Timber",
+     "number": 7,
+     "max": "400",
+     "textArr1": "% Choppin Efficiency",
+     "form1": "decay",
+     "x1": "50",
+     "x2": "200",
+     "textArr2": "% Prowess Effect",
+     "form2": "decay",
+     "y1": "40",
+     "y2": "150",
+     "offset2": "25",
+     "textArr3": "% Choppin AFK Gain",
+     "form3": "decay",
+     "z1": "15",
+     "z2": "175",
+     "offset3": "100",
+     "file_name": "Chop Shipment"
+    },
+    {
+     "name": "Carepack From Mum",
+     "number": 8,
+     "max": "400",
+     "textArr1": "% Not Consume Food",
+     "form1": "decay",
+     "x1": "23",
+     "x2": "200",
+     "textArr2": "% Health Food Effect",
+     "form2": "decay",
+     "y1": "30",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "% Boost Food Effect",
+     "form3": "decay",
+     "z1": "30",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Food Shipment"
+    },
+    {
+     "name": "Sealed Fishheads",
+     "number": 9,
+     "max": "400",
+     "textArr1": "% Fishin Efficiency",
+     "form1": "decay",
+     "x1": "50",
+     "x2": "200",
+     "textArr2": "% Prowess Effect",
+     "form2": "decay",
+     "y1": "40",
+     "y2": "150",
+     "offset2": "25",
+     "textArr3": "% Fishin AFK Gain",
+     "form3": "decay",
+     "z1": "15",
+     "z2": "175",
+     "offset3": "100",
+     "file_name": "Fish Shipment"
+    },
+    {
+     "name": "Potion Package",
+     "number": 10,
+     "max": "400",
+     "textArr1": "% Brewing Speed",
+     "form1": "decay",
+     "x1": "70",
+     "x2": "200",
+     "textArr2": "% Alchemy EXP",
+     "form2": "decay",
+     "y1": "60",
+     "y2": "150",
+     "offset2": "25",
+     "textArr3": "Cranium Cook Time",
+     "form3": "add",
+     "z1": "0.1",
+     "z2": "0",
+     "offset3": "100",
+     "file_name": "Alchemy Shipment"
+    },
+    {
+     "name": "Bug Hunting Supplies",
+     "number": 11,
+     "max": "400",
+     "textArr1": "% Catchin Efficiency",
+     "form1": "decay",
+     "x1": "50",
+     "x2": "200",
+     "textArr2": "% Prowess Effect",
+     "form2": "decay",
+     "y1": "40",
+     "y2": "150",
+     "offset2": "25",
+     "textArr3": "% Catchin AFK Gain",
+     "form3": "decay",
+     "z1": "15",
+     "z2": "175",
+     "offset3": "100",
+     "file_name": "Catching Shipment"
+    },
+    {
+     "name": "Non Predatory Loot Box",
+     "number": 12,
+     "max": "400",
+     "textArr1": "% Drop Rate",
+     "form1": "decay",
+     "x1": "50",
+     "x2": "200",
+     "textArr2": "LUK",
+     "form2": "add",
+     "y1": "0.25",
+     "y2": "0",
+     "offset2": "25",
+     "textArr3": "% Crystal Mob Spawn",
+     "form3": "decay",
+     "z1": "65",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Drop Shipment"
+    },
+    {
+     "name": "Deaths Storage Unit",
+     "number": 13,
+     "max": "400",
+     "textArr1": "Weapon Power",
+     "form1": "decay",
+     "x1": "22",
+     "x2": "200",
+     "textArr2": "% Basic Atk Speed",
+     "form2": "decay",
+     "y1": "15",
+     "y2": "150",
+     "offset2": "25",
+     "textArr3": "% Total Damage",
+     "form3": "decay",
+     "z1": "15",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "DMG Shipment"
+    },
+    {
+     "name": "Utilitarian Capsule",
+     "number": 14,
+     "max": "400",
+     "textArr1": "% Printer Sample Size",
+     "form1": "decay",
+     "x1": "5",
+     "x2": "200",
+     "textArr2": "% Multikill per Tier",
+     "form2": "decay",
+     "y1": "15",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "% Cash from Mobs",
+     "form3": "decay",
+     "z1": "39",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Utility2 Shipment"
+    },
+    {
+     "name": "Lazzzy Lootcrate",
+     "number": 15,
+     "max": "400",
+     "textArr1": "% 2X AFK XP chance",
+     "form1": "decay",
+     "x1": "30",
+     "x2": "200",
+     "textArr2": "% AFK exp if 36hr+",
+     "form2": "decay",
+     "y1": "35",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "% AFK Cash if 36hr+",
+     "form3": "decay",
+     "z1": "35",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "BigZ Shipment"
+    },
+    {
+     "name": "Science Spare Parts",
+     "number": 16,
+     "max": "400",
+     "textArr1": "Lab Efficiency",
+     "form1": "add",
+     "x1": "4",
+     "x2": "0",
+     "textArr2": "% Lab EXP gain",
+     "form2": "decay",
+     "y1": "40",
+     "y2": "150",
+     "offset2": "25",
+     "textArr3": "Base LUK",
+     "form3": "decay",
+     "z1": "30",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Lab Shipment"
+    },
+    {
+     "name": "Trapping Lockbox",
+     "number": 17,
+     "max": "400",
+     "textArr1": "% Trapping Efficiency",
+     "form1": "decay",
+     "x1": "50",
+     "x2": "200",
+     "textArr2": "% Trapping EXP",
+     "form2": "decay",
+     "y1": "50",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "% Critters Trapped",
+     "form3": "decay",
+     "z1": "45",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Trap Shipment"
+    },
+    {
+     "name": "Construction Container",
+     "number": 18,
+     "max": "400",
+     "textArr1": "% Base Build Rate",
+     "form1": "add",
+     "x1": "0.25",
+     "x2": "0",
+     "textArr2": "% Shrine Charge Rate",
+     "form2": "decay",
+     "y1": "75",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "% Construction EXP",
+     "form3": "add",
+     "z1": "0.5",
+     "z2": "0",
+     "offset3": "100",
+     "file_name": "Cons Shipment"
+    },
+    {
+     "name": "Crate of the Creator",
+     "number": 19,
+     "max": "400",
+     "textArr1": "% Worship Efficiency",
+     "form1": "decay",
+     "x1": "50",
+     "x2": "200",
+     "textArr2": "% Max Charge",
+     "form2": "decay",
+     "y1": "200",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "Starting Worship Pts",
+     "form3": "decay",
+     "z1": "90",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "WSP Shipment"
+    },
+    {
+     "name": "Chefs Essentials",
+     "number": 20,
+     "max": "400",
+     "textArr1": "Cooking Efficiency",
+     "form1": "add",
+     "x1": "4",
+     "x2": "0",
+     "textArr2": "% Cooking EXP gain",
+     "form2": "decay",
+     "y1": "60",
+     "y2": "200",
+     "offset2": "25",
+     "textArr3": "% for 2x Ladle Drop",
+     "form3": "decay",
+     "z1": "88",
+     "z2": "200",
+     "offset3": "100",
+     "file_name": "Cooking Shipment"
+    },
+    {
+     "name": "Myriad Crate",
+     "number": 21,
+     "max": "100000",
+     "textArr1": "Base All Stat",
+     "form1": "decay",
+     "x1": "400",
+     "x2": "20000",
+     "textArr2": "Base All Efficiency",
+     "form2": "decay",
+     "y1": "1000",
+     "y2": "20000",
+     "offset2": "100",
+     "textArr3": "% All Skills exp",
+     "form3": "decay",
+     "z1": "100",
+     "z2": "20000",
+     "offset3": "300",
+     "file_name": "Myriad Shipment"
+    },
+    {
+     "name": "Scurvy C'arr'ate",
+     "number": 22,
+     "max": "800",
+     "textArr1": "% afk counts for sailing",
+     "form1": "decay",
+     "x1": "8",
+     "x2": "400",
+     "textArr2": "AGI",
+     "form2": "add",
+     "y1": "0.2",
+     "y2": "0",
+     "offset2": "50",
+     "textArr3": "% Total Damage",
+     "form3": "decay",
+     "z1": "25",
+     "z2": "400",
+     "offset3": "200",
+     "file_name": "Scurvy Shipment"
+    },
+    {
+     "name": "Box of Gosh",
+     "number": 23,
+     "max": "800",
+     "textArr1": "% Divinity EXP",
+     "form1": "decay",
+     "x1": "75",
+     "x2": "400",
+     "textArr2": "WIS",
+     "form2": "add",
+     "y1": "0.2",
+     "y2": "0",
+     "offset2": "50",
+     "textArr3": "% Divinity Gain",
+     "form3": "decay",
+     "z1": "30",
+     "z2": "400",
+     "offset3": "200",
+     "file_name": "Divine Shipment"
+    },
+    {
+     "name": "Gaming Lootcrate",
+     "number": 24,
+     "max": "800",
+     "textArr1": "% afk counts for gaming",
+     "form1": "decay",
+     "x1": "14",
+     "x2": "400",
+     "textArr2": "STR",
+     "form2": "add",
+     "y1": "0.2",
+     "y2": "0",
+     "offset2": "50",
+     "textArr3": "% Total Damage",
+     "form3": "decay",
+     "z1": "25",
+     "z2": "400",
+     "offset3": "200",
+     "file_name": "Gaming Shipment"
+    }
+   ],
+   "constant": {
+    "no_file": null
+   },
+   "fields": [
+    "file_name",
+    "form1",
+    "form2",
+    "form3",
+    "max",
+    "name",
+    "no_file",
+    "number",
+    "offset2",
+    "offset3",
+    "textArr1",
+    "textArr2",
+    "textArr3",
+    "x1",
+    "x2",
+    "y1",
+    "y2",
+    "z1",
+    "z2"
+   ]
+  }
+ }
+}
