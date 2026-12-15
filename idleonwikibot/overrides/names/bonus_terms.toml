@@ -500,6 +500,22 @@ match = "#key"
 evidence = "BundlesReceived.ban_a is whether the Gem Shop bundle ban_a is owned; named in named_bonuses.toml."
 
 [[source]]
+save = "BundlesReceived"
+dispatch = "bun_p"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "BundlesReceived.bun_p is whether the Gem Shop bundle bun_p is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "BundlesReceived"
+dispatch = "bun_u"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "BundlesReceived.bun_u is whether the Gem Shop bundle bun_u is owned; named in named_bonuses.toml."
+
+[[source]]
 table = "ArcMultBon"
 repository = "NamedBonusRepo"
 match = "#all"

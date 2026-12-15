@@ -143,3 +143,21 @@ page = "Deathnote"
 family = "World 3"
 text = "+1 max Multikill damage tier for each Celestial Skull"
 evidence = "RunCodeOfTypeXforThingY(\"MaxOverkillTierz\") is round(49 + OptionsListAccount[670]). OptionsListAccount[670] is the Celestial Skulls collected: the Deathnote screen says \"Complete all 5 tasks to get that monster's Celestial Skull in Deathnote! These skulls give an accountwide bonus of CelestSkullBon, and also raise the max Multikill DMG Tier\"."
+
+[[bonus]]
+key = "bun_p"
+name = "Island Explorer Pack"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "+30 Bottles on Bottle Island and 1.2x Drop Rate"
+evidence = "RandomEvent(\"BottleIslandBonus\") adds 30 when BundlesReceived.bun_p is 1, and TotalStats(\"Drop_Rarity\") multiplies by 1.2 when it is; the bundle's banner (bun_p.png) names it and reads +30% Bottles and 1.20x Multi Drop Rate (and +10% Fight AFK Gain, which no stat formula reads through bun_p)."
+
+[[bonus]]
+key = "bun_u"
+name = "Ancient Echoes Pack"
+system = "Gem Shop"
+page = "Gem Shop"
+family = "Account"
+text = "+30% AFK Gains and 1.5x Villager EXP"
+evidence = "AFKgainrates multiplies by 1 + 30 * min(1, BundlesReceived.bun_u) / 100, and Holes(\"VillagerExpPerHour\") by 1 + 50 * bun_u / 100; the bundle's banner (bun_u.png) names it and reads +30% AFK Gains and 1.50x Villager XP."

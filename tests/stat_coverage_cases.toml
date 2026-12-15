@@ -1,106 +1,23 @@
 # The unmapped factors each rule may still hold (`tests/test_stat_coverage.py`). Only falls.
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
-["AFKcode.AnvilPA"]
-count = 4
-factors = [
-    "AFKcode.AnvilPA: save.AnvilPA",
-    "AFKcode.AnvilPA: save.AnvilPAselect",
-    "AFKcode.AnvilPA: save.MenuType2",
-    "AFKcode.AnvilPA: save.PixelHelperActor[3]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
 ["AFKcode.Forge"]
-count = 6
+count = 1
 factors = [
     "AFKcode.Forge: FoodBonuses(·)",
-    "AFKcode.Forge: removeitems(·, ·, 'Storage')",
-    "AFKcode.Forge: save.ForgeItemOrder",
-    "AFKcode.Forge: save.ForgeItemQuantity",
-    "AFKcode.Forge: save.Lab[16, 0]",
-    "AFKcode.Forge: save.PixelHelperActor[5]",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["AFKfoodsTimeRedux.AFKfoodsTimeRedux"]
-count = 18
+count = 1
 factors = [
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: DNSM.AFKfoodConsumeWARNING",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: DNSM.AFKfoodTimesDum",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: DNSM.AFKfoodTimesDum2",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: DNSM.AFKfoodTimesFINAL",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: DNSM.AFKfoodTimesFINAL[·, 0]",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: DNSM.AFKfoodTimesFINAL[·, 1]",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: DNSM.AFKfoodTimesFINAL[·, 2]",
     "AFKfoodsTimeRedux.AFKfoodsTimeRedux: FoodBonuses(·)",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: HourlyKillRate(·)",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: removeitems(·, ·, 'Storage')",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: save.DummyMap['Amount']",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: save.DummyMap['Cooldown']",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: save.DummyMap['Effect']",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: save.DummyMap['Trigger']",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: save.DummyText3",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: save.EquipmentQuantity[2]",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: save.FoodSlotsOwned",
-    "AFKfoodsTimeRedux.AFKfoodsTimeRedux: save.Lab[16, 1]",
-]
-
-["AFKgainrates.AllSkills"]
-count = 2
-factors = [
-    "AFKgainrates.AllSkills: save.BundlesReceived['bun_u']",
-    "AFKgainrates.AllSkills: save.UserInfo[0]",
-]
-
-["AFKgainrates.Catching"]
-count = 2
-factors = [
-    "AFKgainrates.Catching: save.BundlesReceived['bun_u']",
-    "AFKgainrates.Catching: save.UserInfo[0]",
-]
-
-["AFKgainrates.Choppin"]
-count = 2
-factors = [
-    "AFKgainrates.Choppin: save.BundlesReceived['bun_u']",
-    "AFKgainrates.Choppin: save.UserInfo[0]",
-]
-
-["AFKgainrates.Cooking"]
-count = 2
-factors = [
-    "AFKgainrates.Cooking: save.BundlesReceived['bun_u']",
-    "AFKgainrates.Cooking: save.UserInfo[0]",
 ]
 
 ["AFKgainrates.Fighting"]
-count = 3
+count = 1
 factors = [
-    "AFKgainrates.Fighting: save.BundlesReceived['bun_u']",
     "AFKgainrates.Fighting: save.Holes[0]",
-    "AFKgainrates.Fighting: save.UserInfo[0]",
-]
-
-["AFKgainrates.Fishing"]
-count = 2
-factors = [
-    "AFKgainrates.Fishing: save.BundlesReceived['bun_u']",
-    "AFKgainrates.Fishing: save.UserInfo[0]",
-]
-
-["AFKgainrates.Laboratory"]
-count = 2
-factors = [
-    "AFKgainrates.Laboratory: save.BundlesReceived['bun_u']",
-    "AFKgainrates.Laboratory: save.UserInfo[0]",
-]
-
-["AFKgainrates.Mining"]
-count = 2
-factors = [
-    "AFKgainrates.Mining: save.BundlesReceived['bun_u']",
-    "AFKgainrates.Mining: save.UserInfo[0]",
 ]
 
 ["AFKgainrates.Research"]
@@ -110,62 +27,51 @@ factors = [
 ]
 
 ["AFKgainrates.Spelunking"]
-count = 3
+count = 1
 factors = [
     "AFKgainrates.Spelunking: Spelunk('SpelunkingAFKgains_PCTofALL', 0, 0)",
-    "AFKgainrates.Spelunking: save.BundlesReceived['bun_u']",
-    "AFKgainrates.Spelunking: save.UserInfo[0]",
 ]
 
 ["AFKgains.CATCHING"]
-count = 7
+count = 5
 factors = [
     "AFKgains.CATCHING: ExpMulti(·)",
     "AFKgains.CATCHING: prayersReal(2, 1)",
     "AFKgains.CATCHING: save.AFKtarget",
     "AFKgains.CATCHING: save.PixelHelperActor[23]",
     "AFKgains.CATCHING: save.PlayerStuff[0]",
-    "AFKgains.CATCHING: save.TimeAway['GlobalTime']",
-    "AFKgains.CATCHING: save.TimeAway['Player']",
 ]
 
 ["AFKgains.CHOPPIN"]
-count = 7
+count = 5
 factors = [
     "AFKgains.CHOPPIN: ExpMulti(·)",
     "AFKgains.CHOPPIN: prayersReal(2, 1)",
     "AFKgains.CHOPPIN: save.AFKtarget",
     "AFKgains.CHOPPIN: save.PixelHelperActor[23]",
     "AFKgains.CHOPPIN: save.PlayerStuff[0]",
-    "AFKgains.CHOPPIN: save.TimeAway['GlobalTime']",
-    "AFKgains.CHOPPIN: save.TimeAway['Player']",
 ]
 
 ["AFKgains.COOKING"]
-count = 7
+count = 5
 factors = [
     "AFKgains.COOKING: DNSM.BoxRewards['19c']",
     "AFKgains.COOKING: ExpMulti(·)",
     "AFKgains.COOKING: prayersReal(2, 1)",
     "AFKgains.COOKING: save.PixelHelperActor[23]",
     "AFKgains.COOKING: save.PlayerStuff[0]",
-    "AFKgains.COOKING: save.TimeAway['GlobalTime']",
-    "AFKgains.COOKING: save.TimeAway['Player']",
 ]
 
 ["AFKgains.DIVINITY"]
-count = 6
+count = 3
 factors = [
     "AFKgains.DIVINITY: prayersReal(2, 1)",
     "AFKgains.DIVINITY: save.PixelHelperActor[23]",
     "AFKgains.DIVINITY: save.PlayerStuff[0]",
-    "AFKgains.DIVINITY: save.TimeAway['GlobalTime']",
-    "AFKgains.DIVINITY: save.TimeAway['Player']",
-    "AFKgains.DIVINITY: save.UserInfo[0]",
 ]
 
 ["AFKgains.FIGHTING"]
-count = 12
+count = 10
 factors = [
     "AFKgains.FIGHTING: ExpMulti(·)",
     "AFKgains.FIGHTING: GetBuffBonuses(45, 1)",
@@ -177,12 +83,10 @@ factors = [
     "AFKgains.FIGHTING: save.OptionsListAccount[452]",
     "AFKgains.FIGHTING: save.PixelHelperActor[23]",
     "AFKgains.FIGHTING: save.PlayerStuff[0]",
-    "AFKgains.FIGHTING: save.TimeAway['GlobalTime']",
-    "AFKgains.FIGHTING: save.TimeAway['Player']",
 ]
 
 ["AFKgains.FISHING"]
-count = 8
+count = 6
 factors = [
     "AFKgains.FISHING: ExpMulti(·)",
     "AFKgains.FISHING: FishingToolkit(·)",
@@ -190,78 +94,47 @@ factors = [
     "AFKgains.FISHING: save.AFKtarget",
     "AFKgains.FISHING: save.PixelHelperActor[23]",
     "AFKgains.FISHING: save.PlayerStuff[0]",
-    "AFKgains.FISHING: save.TimeAway['GlobalTime']",
-    "AFKgains.FISHING: save.TimeAway['Player']",
 ]
 
 ["AFKgains.LABORATORY"]
-count = 8
+count = 5
 factors = [
     "AFKgains.LABORATORY: Divinity('Bonus_MAJOR', ·, 5)",
     "AFKgains.LABORATORY: ExpMulti(·)",
     "AFKgains.LABORATORY: prayersReal(2, 1)",
     "AFKgains.LABORATORY: save.PixelHelperActor[23]",
     "AFKgains.LABORATORY: save.PlayerStuff[0]",
-    "AFKgains.LABORATORY: save.TimeAway['GlobalTime']",
-    "AFKgains.LABORATORY: save.TimeAway['Player']",
-    "AFKgains.LABORATORY: save.UserInfo[0]",
 ]
 
 ["AFKgains.MINING"]
-count = 7
+count = 5
 factors = [
     "AFKgains.MINING: ExpMulti(·)",
     "AFKgains.MINING: prayersReal(2, 1)",
     "AFKgains.MINING: save.AFKtarget",
     "AFKgains.MINING: save.PixelHelperActor[23]",
     "AFKgains.MINING: save.PlayerStuff[0]",
-    "AFKgains.MINING: save.TimeAway['GlobalTime']",
-    "AFKgains.MINING: save.TimeAway['Player']",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["AFKgains.Nothing"]
-count = 5
+count = 1
 factors = [
     "AFKgains.Nothing: save.OptionsListAccount[184]",
-    "AFKgains.Nothing: save.PixelHelperActor[23]",
-    "AFKgains.Nothing: save.PlayerStuff[0]",
-    "AFKgains.Nothing: save.TimeAway['GlobalTime']",
-    "AFKgains.Nothing: save.TimeAway['Player']",
 ]
 
 ["AFKgains.Paying_Respect"]
-count = 4
+count = 2
 factors = [
     "AFKgains.Paying_Respect: save.PixelHelperActor[23]",
     "AFKgains.Paying_Respect: save.PlayerStuff[0]",
-    "AFKgains.Paying_Respect: save.TimeAway['GlobalTime']",
-    "AFKgains.Paying_Respect: save.TimeAway['Player']",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["ActionBlock.AutoUseAllEggies"]
-count = 3
-factors = [
-    "ActionBlock.AutoUseAllEggies: save.Breeding[0, 0]",
-    "ActionBlock.AutoUseAllEggies: save.Breeding[0]",
-    "ActionBlock.AutoUseAllEggies: steamachieve(59, 1)",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["ActionBlock.GiveBreedEXP"]
-count = 2
-factors = [
-    "ActionBlock.GiveBreedEXP: giveEXP(11.5, ·)",
-    "ActionBlock.GiveBreedEXP: save.Breeding[0, 0]",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["ActionBlock.anyBasicAttack"]
-count = 2
+count = 1
 factors = [
     "ActionBlock.anyBasicAttack: DNSM.DungeonStats['atkManaRegen']",
-    "ActionBlock.anyBasicAttack: save.PlayerMP",
 ]
 
 ["AnvilProduceStats.Cap"]
@@ -295,21 +168,17 @@ factors = [
 ]
 
 ["AnvilProduceStats.QuickDespositALL"]
-count = 4
+count = 2
 factors = [
-    "AnvilProduceStats.QuickDespositALL: giveEXP(2, ·)",
-    "AnvilProduceStats.QuickDespositALL: save.AnvilPA",
     "AnvilProduceStats.QuickDespositALL: save.ChestOrder",
     "AnvilProduceStats.QuickDespositALL: save.ChestSlotsOwned",
 ]
 
 ["AnvilProduceStats.QuickDespositALLautoALL"]
-count = 4
+count = 2
 factors = [
-    "AnvilProduceStats.QuickDespositALLautoALL: giveEXP(2, ·)",
     "AnvilProduceStats.QuickDespositALLautoALL: save.ChestOrder",
     "AnvilProduceStats.QuickDespositALLautoALL: save.ChestSlotsOwned",
-    "AnvilProduceStats.QuickDespositALLautoALL: save.UserInfo[0]",
 ]
 
 ["ArbitraryCode.AllStat"]
@@ -332,17 +201,10 @@ factors = [
 ]
 
 ["ArbitraryCode.HitChancePCT"]
-count = 3
+count = 2
 factors = [
     "ArbitraryCode.HitChancePCT: DNSM.arbAcc3",
     "ArbitraryCode.HitChancePCT: save.AFKtarget",
-    "ArbitraryCode.HitChancePCT: save.UserInfo[0]",
-]
-
-["ArbitraryCode.KillPerKill"]
-count = 1
-factors = [
-    "ArbitraryCode.KillPerKill: save.UserInfo[0]",
 ]
 
 ["ArbitraryCode.MonsterCash"]
@@ -355,12 +217,10 @@ factors = [
 ]
 
 ["ArbitraryCode.PctMPperSec"]
-count = 4
+count = 2
 factors = [
     "ArbitraryCode.PctMPperSec: FoodBonuses(·)",
     "ArbitraryCode.PctMPperSec: save.DungItems",
-    "ArbitraryCode.PctMPperSec: save.EquipmentQuantity[2]",
-    "ArbitraryCode.PctMPperSec: save.FoodSlotsOwned",
 ]
 
 ["ArbitraryCode.StatueOnyxOwned"]
@@ -375,13 +235,6 @@ count = 2
 factors = [
     "ArbitraryCode.TotalQuestsComplete: DNSM.TomeQTY[4]",
     "ArbitraryCode.TotalQuestsComplete: save.PixelHelperActor[1]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["ArcadeBonus.ArcadeBonus"]
-count = 1
-factors = [
-    "ArcadeBonus.ArcadeBonus: save.ArcadeUpg",
 ]
 
 ["ArcaneType.ArcaneMapMulti_bon"]
@@ -491,9 +344,8 @@ factors = [
 ]
 
 ["Breeding.3rdMulti"]
-count = 2
+count = 1
 factors = [
-    "Breeding.3rdMulti: save.Breeding[0, 0]",
     "Breeding.3rdMulti: save.PixelHelperActor[22]",
 ]
 
@@ -509,13 +361,6 @@ count = 2
 factors = [
     "Breeding.5thMulti: save.OptionsListAccount[86]",
     "Breeding.5thMulti: save.PixelHelperActor[22]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["Breeding.BREED_RIG"]
-count = 1
-factors = [
-    "Breeding.BREED_RIG: save.Exp0[11]",
 ]
 
 ["Breeding.BaseBreedChance"]
@@ -549,12 +394,6 @@ count = 2
 factors = [
     "Breeding.TotalBreedChance: save.Cooking",
     "Breeding.TotalBreedChance: save.Rift[0]",
-]
-
-["Breeding.TotalEggCapacity"]
-count = 1
-factors = [
-    "Breeding.TotalEggCapacity: save.Breeding[0]",
 ]
 
 ["Bubbastuff.BubbaRoG_Bonuses"]
@@ -596,7 +435,7 @@ factors = [
 ]
 
 ["CastAttackofID1.CastAttackofID1"]
-count = 56
+count = 53
 factors = [
     "CastAttackofID1.CastAttackofID1: GetBuffBonuses(135, 1)",
     "CastAttackofID1.CastAttackofID1: GetBuffBonuses(45, 1)",
@@ -634,8 +473,6 @@ factors = [
     "CastAttackofID1.CastAttackofID1: save.DummyList",
     "CastAttackofID1.CastAttackofID1: save.DummyNumber",
     "CastAttackofID1.CastAttackofID1: save.DummyNumber2",
-    "CastAttackofID1.CastAttackofID1: save.DummyNumber3",
-    "CastAttackofID1.CastAttackofID1: save.DummyNumber4",
     "CastAttackofID1.CastAttackofID1: save.DummyNumber5",
     "CastAttackofID1.CastAttackofID1: save.KillsLeft2Advance",
     "CastAttackofID1.CastAttackofID1: save.MapMonstersList",
@@ -650,7 +487,6 @@ factors = [
     "CastAttackofID1.CastAttackofID1: save.PixelHelperActor[8]",
     "CastAttackofID1.CastAttackofID1: save.Refinery[0, 0]",
     "CastAttackofID1.CastAttackofID1: save.SceneEvents_n",
-    "CastAttackofID1.CastAttackofID1: save.UserInfo[0]",
     "CastAttackofID1.CastAttackofID1: save.WeaponType",
     "CastAttackofID1.CastAttackofID1: save.dummyActor[0]",
     "CastAttackofID1.CastAttackofID1: save.dummyActor[1]",
@@ -705,12 +541,10 @@ factors = [
 ]
 
 ["CauldronStats.ResearchSpeed"]
-count = 4
+count = 2
 factors = [
     "CauldronStats.ResearchSpeed: save.CauldronJobs[1]",
-    "CauldronStats.ResearchSpeed: save.DummyText3",
     "CauldronStats.ResearchSpeed: save.PixelHelperActor[5]",
-    "CauldronStats.ResearchSpeed: save.UserInfo[0]",
 ]
 
 ["CauldronStats.SpecificSpdBonuses"]
@@ -760,7 +594,7 @@ factors = [
 ]
 
 ["CreateDmgPixel.CreateDmgPixel"]
-count = 27
+count = 26
 factors = [
     "CreateDmgPixel.CreateDmgPixel: DNSM.DungeonStats['critGodU']",
     "CreateDmgPixel.CreateDmgPixel: DNSM.DungeonStats['manaGodU']",
@@ -782,7 +616,6 @@ factors = [
     "CreateDmgPixel.CreateDmgPixel: save.PixelHelperActor[4]",
     "CreateDmgPixel.CreateDmgPixel: save.PixelHelperActor[7]",
     "CreateDmgPixel.CreateDmgPixel: save.PixelHelperActor[9]",
-    "CreateDmgPixel.CreateDmgPixel: save.PlayerMP",
     "CreateDmgPixel.CreateDmgPixel: save.QuestComplete['Royal_Worm5']",
     "CreateDmgPixel.CreateDmgPixel: save.QuestStatus['Royal_Worm5', 1]",
     "CreateDmgPixel.CreateDmgPixel: save.SkillLevels[640]",
@@ -792,16 +625,14 @@ factors = [
 ]
 
 ["DamageDealed.Max"]
-count = 22
+count = 19
 factors = [
     "DamageDealed.Max: FoodBonuses(·)",
     "DamageDealed.Max: Summoning('TomeBonus', 6, 0)",
     "DamageDealed.Max: TotalStats(·)",
     "DamageDealed.Max: save.BundlesReceived['bon_a']",
     "DamageDealed.Max: save.Divinity[25]",
-    "DamageDealed.Max: save.EquipmentQuantity[2]",
     "DamageDealed.Max: save.FamilyValuesMap['MinigameHiscores', 0]",
-    "DamageDealed.Max: save.FoodSlotsOwned",
     "DamageDealed.Max: save.Menagerie[5, 2]",
     "DamageDealed.Max: save.OptionsListAccount[161]",
     "DamageDealed.Max: save.OptionsListAccount[178]",
@@ -814,7 +645,6 @@ factors = [
     "DamageDealed.Max: save.OptionsListAccount[71]",
     "DamageDealed.Max: save.PixelHelperActor[0]",
     "DamageDealed.Max: save.QuestComplete['Cactolyte3']",
-    "DamageDealed.Max: save.UserInfo[0]",
     "DamageDealed.Max: save.WeeklyBoss['g']",
 ]
 
@@ -831,7 +661,7 @@ factors = [
 ]
 
 ["DealDmgToPlayer.DealDmgToPlayer"]
-count = 14
+count = 12
 factors = [
     "DealDmgToPlayer.DealDmgToPlayer: DNSM.BlCrDungDL",
     "DealDmgToPlayer.DealDmgToPlayer: GetBuffBonuses(469, 1)",
@@ -840,12 +670,10 @@ factors = [
     "DealDmgToPlayer.DealDmgToPlayer: save.PixelHelperActor[2]",
     "DealDmgToPlayer.DealDmgToPlayer: save.PixelHelperActor[9]",
     "DealDmgToPlayer.DealDmgToPlayer: save.PlayerHP",
-    "DealDmgToPlayer.DealDmgToPlayer: save.PlayerMP",
     "DealDmgToPlayer.DealDmgToPlayer: save.SceneEvents_n",
     "DealDmgToPlayer.DealDmgToPlayer: save.TakeDmgTimer",
     "DealDmgToPlayer.DealDmgToPlayer: save.Tasks[1, 1, 6]",
     "DealDmgToPlayer.DealDmgToPlayer: save.Tasks[1, 2, 6]",
-    "DealDmgToPlayer.DealDmgToPlayer: save.UserInfo[0]",
     "DealDmgToPlayer.DealDmgToPlayer: save.dummyDamageDealt",
 ]
 
@@ -875,12 +703,6 @@ factors = [
     "Divinity.Bonus_Minor: save.OptionsListAccount[425]",
 ]
 
-["Divinity.DivMinorBonus"]
-count = 1
-factors = [
-    "Divinity.DivMinorBonus: save.UserInfo[0]",
-]
-
 ["Divinity.DivPTSPerHr"]
 count = 7
 factors = [
@@ -894,13 +716,12 @@ factors = [
 ]
 
 ["Divinity.DivPerHr"]
-count = 5
+count = 4
 factors = [
     "Divinity.DivPerHr: save.AFKtarget",
     "Divinity.DivPerHr: save.Divinity",
     "Divinity.DivPerHr: save.Holes[11, 29]",
     "Divinity.DivPerHr: save.Holes[11, 30]",
-    "Divinity.DivPerHr: save.UserInfo[0]",
 ]
 
 ["Divinity.DivPerHr_EXP"]
@@ -984,7 +805,7 @@ factors = [
 ]
 
 ["DungeonStat.DMG"]
-count = 7
+count = 6
 factors = [
     "DungeonStat.DMG: DNSM.DungeonStats['QTYofItemRAR1']",
     "DungeonStat.DMG: DNSM.DungeonStats['QTYofItemRAR3']",
@@ -992,7 +813,6 @@ factors = [
     "DungeonStat.DMG: DNSM.skillingDmgVAL",
     "DungeonStat.DMG: save.PixelHelperActor[9]",
     "DungeonStat.DMG: save.PlayerHP",
-    "DungeonStat.DMG: save.PlayerMP",
 ]
 
 ["DungeonStat.DropRarity"]
@@ -1046,7 +866,7 @@ factors = [
 ]
 
 ["ExpMulti.0"]
-count = 10
+count = 9
 factors = [
     "ExpMulti.0: MealBonus('Clexp')",
     "ExpMulti.0: save.BundlesReceived['bun_q']",
@@ -1056,7 +876,6 @@ factors = [
     "ExpMulti.0: save.OptionsListAccount[421]",
     "ExpMulti.0: save.PixelHelperActor[26]",
     "ExpMulti.0: save.Spelunk[6]",
-    "ExpMulti.0: save.UserInfo[0]",
     "ExpMulti.0: save.WeeklyBoss['c']",
 ]
 
@@ -1154,45 +973,12 @@ factors = [
     "FarmingStuffs.TotalStickers: save.Research[9]",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["FishingToolkit.D1"]
-count = 1
-factors = [
-    "FishingToolkit.D1: DNSM.FishTKdl2[1]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["FishingToolkit.D2"]
-count = 1
-factors = [
-    "FishingToolkit.D2: DNSM.FishTKdl2[2]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["FishingToolkit.D3"]
-count = 1
-factors = [
-    "FishingToolkit.D3: DNSM.FishTKdl2[3]",
-]
-
 ["FoodBonuses.HealthEffectBonus"]
 count = 3
 factors = [
     "FoodBonuses.HealthEffectBonus: DungeonStat('FOODHP')",
     "FoodBonuses.HealthEffectBonus: GoldFoodBonuses('HealthFoods')",
     "FoodBonuses.HealthEffectBonus: StampBonusOfTypeX('HFood')",
-]
-
-["ForgeEtcDetails.BarsMade"]
-count = 1
-factors = [
-    "ForgeEtcDetails.BarsMade: save.ForgeItemOrder",
-]
-
-["ForgeSpeeed.ForgeSpeeed"]
-count = 1
-factors = [
-    "ForgeSpeeed.ForgeSpeeed: save.ForgeItemOrder",
 ]
 
 ["Gallery.CapevineBonusMulti"]
@@ -1287,13 +1073,9 @@ factors = [
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["GenerateMonsterDrops.GenerateMonsterDrops"]
-count = 5
+count = 1
 factors = [
     "GenerateMonsterDrops.GenerateMonsterDrops: GetTalentNumber(1, 29)",
-    "GenerateMonsterDrops.GenerateMonsterDrops: save.CustomMaps['DropTables']",
-    "GenerateMonsterDrops.GenerateMonsterDrops: save.CustomMaps['MonsterDrops']",
-    "GenerateMonsterDrops.GenerateMonsterDrops: save.PrinterXtra",
-    "GenerateMonsterDrops.GenerateMonsterDrops: save.QuestComplete",
 ]
 
 ["GetBuffBonuses.GetBuffBonuses"]
@@ -1304,10 +1086,8 @@ factors = [
 ]
 
 ["GoldFoodBonuses.Filler"]
-count = 3
+count = 1
 factors = [
-    "GoldFoodBonuses.Filler: save.EquipmentQuantity[2]",
-    "GoldFoodBonuses.Filler: save.FoodSlotsOwned",
     "GoldFoodBonuses.Filler: save.Ninja[104]",
 ]
 
@@ -1529,9 +1309,8 @@ factors = [
 ]
 
 ["Holes.VillagerExpPerHour"]
-count = 4
+count = 3
 factors = [
-    "Holes.VillagerExpPerHour: save.BundlesReceived['bun_u']",
     "Holes.VillagerExpPerHour: save.Holes[23]",
     "Holes.VillagerExpPerHour: save.Holes[3]",
     "Holes.VillagerExpPerHour: save.OptionsListAccount[355]",
@@ -1617,13 +1396,6 @@ factors = [
     "Holes2.Fount_LuckyCoinChance: save.Holes[30]",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["Holes2.GambitPts"]
-count = 1
-factors = [
-    "Holes2.GambitPts: save.Holes[11]",
-]
-
 ["Holes2.Gambit_SummoningDoublersLeft"]
 count = 1
 factors = [
@@ -1634,15 +1406,6 @@ factors = [
 count = 1
 factors = [
     "Holes2.JarCollectibleBonus: save.Holes[24]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["Holes2.LeastOpalsInVillager"]
-count = 3
-factors = [
-    "Holes2.LeastOpalsInVillager: save.Holes[1]",
-    "Holes2.LeastOpalsInVillager: save.Holes[3, 0]",
-    "Holes2.LeastOpalsInVillager: save.Holes[3]",
 ]
 
 ["Holes2.W_attempts"]
@@ -1673,7 +1436,7 @@ factors = [
 ]
 
 ["HourlyKillRate.SurvivabilityPCT"]
-count = 12
+count = 7
 factors = [
     "HourlyKillRate.SurvivabilityPCT: DNSM.HourlyKillsHealsHRdn2",
     "HourlyKillRate.SurvivabilityPCT: FishingToolkit(·)",
@@ -1681,11 +1444,6 @@ factors = [
     "HourlyKillRate.SurvivabilityPCT: GetTalentNumber(1, 469)",
     "HourlyKillRate.SurvivabilityPCT: GetTalentNumber(1, 627)",
     "HourlyKillRate.SurvivabilityPCT: save.AFKtarget",
-    "HourlyKillRate.SurvivabilityPCT: save.DummyMap['Amount']",
-    "HourlyKillRate.SurvivabilityPCT: save.DummyMap['Cooldown']",
-    "HourlyKillRate.SurvivabilityPCT: save.DummyMap['Effect']",
-    "HourlyKillRate.SurvivabilityPCT: save.DummyMap['Trigger']",
-    "HourlyKillRate.SurvivabilityPCT: save.FoodSlotsOwned",
     "HourlyKillRate.SurvivabilityPCT: save.MapMonstersList",
 ]
 
@@ -1754,10 +1512,9 @@ factors = [
 ]
 
 ["Labb.Dist"]
-count = 2
+count = 1
 factors = [
     "Labb.Dist: save.Lab",
-    "Labb.Dist: save.UserInfo[0]",
 ]
 
 ["Labb.Player"]
@@ -2014,16 +1771,14 @@ factors = [
 ]
 
 ["Ninja.GemstoneBonus"]
-count = 2
+count = 1
 factors = [
-    "Ninja.GemstoneBonus: save.CustomMaps['NjEQ']",
     "Ninja.GemstoneBonus: save.OptionsListAccount",
 ]
 
 ["Ninja.GenerateItem"]
-count = 7
+count = 6
 factors = [
-    "Ninja.GenerateItem: save.CustomMaps['NjEQ']",
     "Ninja.GenerateItem: save.Ninja",
     "Ninja.GenerateItem: save.Ninja[102, 10]",
     "Ninja.GenerateItem: save.Ninja[102, 5]",
@@ -2067,19 +1822,17 @@ factors = [
 ]
 
 ["Ninja.Stealth"]
-count = 3
+count = 2
 factors = [
     "Ninja.Stealth: save.Ninja",
     "Ninja.Stealth: save.Ninja[102, 0]",
-    "Ninja.Stealth: save.UserInfo[0]",
 ]
 
 ["Ninja.coin"]
-count = 3
+count = 2
 factors = [
     "Ninja.coin: save.Ninja",
     "Ninja.coin: save.Ninja[102, 0]",
-    "Ninja.coin: save.UserInfo[0]",
 ]
 
 ["Ninja.xp"]
@@ -2087,13 +1840,6 @@ count = 2
 factors = [
     "Ninja.xp: save.Ninja",
     "Ninja.xp: save.Ninja[102, 0]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["OreMunch.TotalCostRedux"]
-count = 1
-factors = [
-    "OreMunch.TotalCostRedux: save.Research[19]",
 ]
 
 ["PetStuff.PetBonusDMG"]
@@ -2123,10 +1869,9 @@ factors = [
 ]
 
 ["PlayerAccTot.PlayerAccTot"]
-count = 2
+count = 1
 factors = [
     "PlayerAccTot.PlayerAccTot: TotalStats(·)",
-    "PlayerAccTot.PlayerAccTot: save.UserInfo[0]",
 ]
 
 ["PlayerHPmax.PlayerHPmax"]
@@ -2145,32 +1890,23 @@ factors = [
 ]
 
 ["PlayerSpeedBonus.PlayerSpeedBonus"]
-count = 4
+count = 2
 factors = [
     "PlayerSpeedBonus.PlayerSpeedBonus: FoodBonuses(·)",
-    "PlayerSpeedBonus.PlayerSpeedBonus: save.EquipmentQuantity[2]",
-    "PlayerSpeedBonus.PlayerSpeedBonus: save.FoodSlotsOwned",
     "PlayerSpeedBonus.PlayerSpeedBonus: save.OptionsListAccount[438]",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["RandomEvent.BossKilledNice"]
-count = 7
+count = 1
 factors = [
-    "RandomEvent.BossKilledNice: DNSM.RandomEventqDL",
-    "RandomEvent.BossKilledNice: DNSM.RandomEventqDL[·]",
-    "RandomEvent.BossKilledNice: DropSomething('Island0', 1, 0, ·, 10, 0, 0, ·, ·)",
-    "RandomEvent.BossKilledNice: DropSomething(·, 1, 0, ·, 6, 0, 0, ·, ·)",
-    "RandomEvent.BossKilledNice: DropSomething(·, ·, 0, ·, ·, 0, 0, ·, ·)",
     "RandomEvent.BossKilledNice: save.OptionsListAccount[193]",
-    "RandomEvent.BossKilledNice: save.PixelHelperActor[8]",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["RandomEvent.BottleIslandBonus"]
-count = 8
+count = 7
 factors = [
-    "RandomEvent.BottleIslandBonus: save.BundlesReceived['bun_p']",
     "RandomEvent.BottleIslandBonus: save.OptionsListAccount[164]",
     "RandomEvent.BottleIslandBonus: save.QuestComplete['Omar_Da_Ogar1']",
     "RandomEvent.BottleIslandBonus: save.QuestComplete['Omar_Da_Ogar2']",
@@ -2250,40 +1986,10 @@ factors = [
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
-["RiftStuff.KillroyDMG"]
-count = 1
-factors = [
-    "RiftStuff.KillroyDMG: save.DummyNumber3",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
 ["RiftStuff.RiftSkillETC"]
 count = 1
 factors = [
     "RiftStuff.RiftSkillETC: RiftStuff(·, ·)",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["RiftStuff.eclipseSkulls"]
-count = 3
-factors = [
-    "RiftStuff.eclipseSkulls: save.DummyNumber3",
-    "RiftStuff.eclipseSkulls: save.DummyNumber4",
-    "RiftStuff.eclipseSkulls: save.UserInfo[0]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["RiftStuff.enabledStarSigns"]
-count = 1
-factors = [
-    "RiftStuff.enabledStarSigns: save.Rift[0]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["RiftStuff.riftBonus"]
-count = 1
-factors = [
-    "RiftStuff.riftBonus: save.Rift[0]",
 ]
 
 ["RoyalG.ArmoryUpgCost"]
@@ -2355,26 +2061,10 @@ factors = [
     "RoyalG.TotalStatz: save.RoyalMaps",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["RunCodeOfType.CelestSkullBon"]
-count = 2
-factors = [
-    "RunCodeOfType.CelestSkullBon: NotateNumber(·, 'MultiplierInfo')",
-    "RunCodeOfType.CelestSkullBon: save.OptionsListAccount[670]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["RunCodeOfType.ExpMultiFRFR"]
+["RunCodeOfTypeXforThingY.ChanceToHarvest"]
 count = 1
 factors = [
-    "RunCodeOfType.ExpMultiFRFR: NotateNumber(·, 'MultiplierInfo')",
-]
-
-["RunCodeOfTypeXforThingY.ChanceToHarvest"]
-count = 2
-factors = [
     "RunCodeOfTypeXforThingY.ChanceToHarvest: save.AFKtarget",
-    "RunCodeOfTypeXforThingY.ChanceToHarvest: save.UserInfo[0]",
 ]
 
 ["RunCodeOfTypeXforThingY.RevProwCalc"]
@@ -2491,12 +2181,6 @@ count = 2
 factors = [
     "SkillStats.AllEfficiencies: save.OptionsListAccount[180]",
     "SkillStats.AllEfficiencies: save.OptionsListAccount[422]",
-]
-
-["SkillStats.AllSkillxpz"]
-count = 1
-factors = [
-    "SkillStats.AllSkillxpz: save.UserInfo[0]",
 ]
 
 ["SkillStats.CatchingEfficiency"]
@@ -2650,12 +2334,6 @@ factors = [
     "Spelunk.SpelunkingOreValue: ArbitraryCode('SpelunkingProwess')",
 ]
 
-["Spelunk.StaminaMax"]
-count = 1
-factors = [
-    "Spelunk.StaminaMax: save.UserInfo[0]",
-]
-
 ["StampBonusOfTypeX.StampBonusOfTypeX"]
 count = 3
 factors = [
@@ -2665,19 +2343,11 @@ factors = [
 ]
 
 ["StampCostss.StampCostss"]
-count = 4
+count = 3
 factors = [
-    "StampCostss.StampCostss: save.DummyText3",
     "StampCostss.StampCostss: save.OptionsListAccount[154]",
     "StampCostss.StampCostss: save.StampLevel",
     "StampCostss.StampCostss: save.StampLevelMAX",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["StampOverLevel.StampOverLevel"]
-count = 1
-factors = [
-    "StampOverLevel.StampOverLevel: save.StampLevel",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
@@ -2686,13 +2356,6 @@ count = 2
 factors = [
     "Stuff2.ActiveKillPerKill: DNSM.AlchVials['MultiKillPlay']",
     "Stuff2.ActiveKillPerKill: Summoning('VaultUpgBonus', 43, 0)",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["Stuff2.TotalOpalsEarned"]
-count = 1
-factors = [
-    "Stuff2.TotalOpalsEarned: save.Holes[7]",
 ]
 
 ["Summoning.AllMasterclassCostReduxPrefix"]
@@ -2858,7 +2521,7 @@ factors = [
 ]
 
 ["Summoning.VaultKillzTotal"]
-count = 7
+count = 6
 factors = [
     "Summoning.VaultKillzTotal: DNSM.VaultKillzTOT",
     "Summoning.VaultKillzTotal: DNSM.VaultKillzTOT[·]",
@@ -2866,7 +2529,6 @@ factors = [
     "Summoning.VaultKillzTotal: save.KillsLeft2Advance",
     "Summoning.VaultKillzTotal: save.KillsLeft2Advance[101, 0]",
     "Summoning.VaultKillzTotal: save.Tasks[3]",
-    "Summoning.VaultKillzTotal: save.UserInfo[0]",
 ]
 
 ["Summoning.VaultUpgBonus"]
@@ -2895,13 +2557,6 @@ count = 2
 factors = [
     "Summoning.WinBonus: save.OptionsListAccount[319]",
     "Summoning.WinBonus: save.Summon[1]",
-]
-
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["Summoning2.MeritocBonusz"]
-count = 1
-factors = [
-    "Summoning2.MeritocBonusz: save.OptionsListAccount[453]",
 ]
 
 ["Summoning2.MeritocBonuszMulti"]
@@ -2978,14 +2633,6 @@ factors = [
     "Summoning2.UnitTypeDraw: save.Summon[0, 9]",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["Summoning2.VotingBonusz"]
-count = 2
-factors = [
-    "Summoning2.VotingBonusz: save.PixelHelperActor[25]",
-    "Summoning2.VotingBonusz: save.PixelHelperActor[3]",
-]
-
 ["Summoning2.isMasteryUnlocked"]
 count = 1
 factors = [
@@ -3033,7 +2680,7 @@ factors = [
 ]
 
 ["TalentCalc.TalentCalc"]
-count = 69
+count = 65
 factors = [
     "TalentCalc.TalentCalc: Companions(4)",
     "TalentCalc.TalentCalc: DNSM.CalcTalentDL2",
@@ -3083,9 +2730,6 @@ factors = [
     "TalentCalc.TalentCalc: save.CauldronInfo[4]",
     "TalentCalc.TalentCalc: save.CauldronJobs[1]",
     "TalentCalc.TalentCalc: save.Cooking",
-    "TalentCalc.TalentCalc: save.CustomMaps['IDforCardBonus']",
-    "TalentCalc.TalentCalc: save.DummyNumber3",
-    "TalentCalc.TalentCalc: save.DummyNumber4",
     "TalentCalc.TalentCalc: save.DummyText",
     "TalentCalc.TalentCalc: save.GreenStacks",
     "TalentCalc.TalentCalc: save.KillsLeft2Advance",
@@ -3102,7 +2746,6 @@ factors = [
     "TalentCalc.TalentCalc: save.RoyalG[0]",
     "TalentCalc.TalentCalc: save.StampLevelMAX",
     "TalentCalc.TalentCalc: save.Summon[0]",
-    "TalentCalc.TalentCalc: save.UserInfo[0]",
     "TalentCalc.TalentCalc: save.WeeklyBoss",
 ]
 
@@ -3143,10 +2786,9 @@ factors = [
 ]
 
 ["Thingies.LegendPTS_owned"]
-count = 2
+count = 1
 factors = [
     "Thingies.LegendPTS_owned: save.Sailing[3, 34]",
-    "Thingies.LegendPTS_owned: save.UserInfo[0]",
 ]
 
 ["Thingies.LoreEpiBon"]
@@ -3208,22 +2850,19 @@ factors = [
 ]
 
 ["TotalStats.Defence"]
-count = 2
+count = 1
 factors = [
     "TotalStats.Defence: save.PixelHelperActor[0]",
-    "TotalStats.Defence: save.UserInfo[0]",
 ]
 
 ["TotalStats.Drop_Rarity"]
-count = 7
+count = 5
 factors = [
     "TotalStats.Drop_Rarity: EtcBonuses('102')",
     "TotalStats.Drop_Rarity: Summoning('TomeBonus', 7, 0)",
-    "TotalStats.Drop_Rarity: save.BundlesReceived['bun_p']",
     "TotalStats.Drop_Rarity: save.Holes[0]",
     "TotalStats.Drop_Rarity: save.OptionsListAccount[189]",
     "TotalStats.Drop_Rarity: save.OptionsListAccount[232]",
-    "TotalStats.Drop_Rarity: save.UserInfo[0]",
 ]
 
 ["TotalStats.Dung_Power"]
@@ -3512,28 +3151,23 @@ factors = [
 ]
 
 ["WorkbenchStuff.MultiKill_base"]
-count = 2
+count = 1
 factors = [
     "WorkbenchStuff.MultiKill_base: save.Holes[0]",
-    "WorkbenchStuff.MultiKill_base: save.UserInfo[0]",
 ]
 
 ["WorkbenchStuff.MultiKill_perTier"]
-count = 3
+count = 2
 factors = [
     "WorkbenchStuff.MultiKill_perTier: save.Holes[0]",
     "WorkbenchStuff.MultiKill_perTier: save.OptionsListAccount[158]",
-    "WorkbenchStuff.MultiKill_perTier: save.UserInfo[0]",
 ]
 
 ["WorkbenchStuff.OverkillQTY"]
-count = 5
+count = 2
 factors = [
     "WorkbenchStuff.OverkillQTY: DNSM.OKqtyZZ",
     "WorkbenchStuff.OverkillQTY: DNSM.OKqtyZZ[·]",
-    "WorkbenchStuff.OverkillQTY: save.DummyNumber3",
-    "WorkbenchStuff.OverkillQTY: save.DummyNumber4",
-    "WorkbenchStuff.OverkillQTY: save.UserInfo[0]",
 ]
 
 ["WorkbenchStuff.PlayerBuildSpd"]
@@ -3543,11 +3177,10 @@ factors = [
 ]
 
 ["WorkbenchStuff.PlayerConExp"]
-count = 3
+count = 2
 factors = [
     "WorkbenchStuff.PlayerConExp: save.CauldronBubbles",
     "WorkbenchStuff.PlayerConExp: save.PostOfficeInfo[3, 17, 0]",
-    "WorkbenchStuff.PlayerConExp: save.UserInfo[0]",
 ]
 
 ["WorkbenchStuff.SampleSizeBONUS"]
@@ -3597,25 +3230,11 @@ factors = [
     "afkAttackBonses.afkAttackBonses: save.SkillLevels",
 ]
 
-# Read once a build's facts are extracted under the current stat_formulas declaration.
-["cauldronp2wbonuses.CauldronBonus"]
-count = 4
-factors = [
-    "cauldronp2wbonuses.CauldronBonus: save.CauldronP2W[0]",
-    "cauldronp2wbonuses.CauldronBonus: save.CauldronP2W[1]",
-    "cauldronp2wbonuses.CauldronBonus: save.CauldronP2W[2]",
-    "cauldronp2wbonuses.CauldronBonus: save.CauldronP2W[3]",
-]
-
 ["performETCaction.MonsterRespawnTimeReset"]
-count = 10
+count = 6
 factors = [
     "performETCaction.MonsterRespawnTimeReset: changemonsterDEF()",
     "performETCaction.MonsterRespawnTimeReset: save.Holes",
-    "performETCaction.MonsterRespawnTimeReset: save.MonsterDefinitionsGET",
-    "performETCaction.MonsterRespawnTimeReset: save.MonsterDefinitionsGET['caveB', 'RespawnTime']",
-    "performETCaction.MonsterRespawnTimeReset: save.MonsterDefinitionsGET['caveC', 'RespawnTime']",
-    "performETCaction.MonsterRespawnTimeReset: save.MonsterDefinitionsGET['caveD', 'RespawnTime']",
     "performETCaction.MonsterRespawnTimeReset: save.NONdummies[55]",
     "performETCaction.MonsterRespawnTimeReset: save.RoyalG",
     "performETCaction.MonsterRespawnTimeReset: save.Spelunk",
@@ -3631,40 +3250,29 @@ factors = [
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["skillstats2.CookingBaseLadlePerDay"]
-count = 2
+count = 1
 factors = [
     "skillstats2.CookingBaseLadlePerDay: ArbitraryCode('CookingProwess')",
-    "skillstats2.CookingBaseLadlePerDay: save.MonsterDefinitionsGET['Cooking', 'Defence']",
 ]
 
 ["skillstats2.CookingEXPmulti"]
-count = 3
+count = 2
 factors = [
     "skillstats2.CookingEXPmulti: ArbitraryCode('CookingProwess')",
     "skillstats2.CookingEXPmulti: DNSM.CalcTalentMAP[42, 9]",
-    "skillstats2.CookingEXPmulti: save.MonsterDefinitionsGET['Cooking', 'Defence']",
 ]
 
 ["skillstats2.LaboratoryEXPmulti"]
-count = 3
-factors = [
-    "skillstats2.LaboratoryEXPmulti: ArbitraryCode('LaboratoryProwess')",
-    "skillstats2.LaboratoryEXPmulti: save.MonsterDefinitionsGET['Laboratory', 'Defence']",
-    "skillstats2.LaboratoryEXPmulti: save.UserInfo[0]",
-]
-
-["skillstats2.LaboratoryEXPmulti_DispA"]
 count = 1
 factors = [
-    "skillstats2.LaboratoryEXPmulti_DispA: save.UserInfo[0]",
+    "skillstats2.LaboratoryEXPmulti: ArbitraryCode('LaboratoryProwess')",
 ]
 
 # Read once a build's facts are extracted under the current stat_formulas declaration.
 ["skillstats2.LaboratoryEXPmulti_DispB"]
-count = 2
+count = 1
 factors = [
     "skillstats2.LaboratoryEXPmulti_DispB: ArbitraryCode('LaboratoryProwess')",
-    "skillstats2.LaboratoryEXPmulti_DispB: save.MonsterDefinitionsGET['Laboratory', 'Defence']",
 ]
 
 ["skillstats2.TrappingEfficiency"]
