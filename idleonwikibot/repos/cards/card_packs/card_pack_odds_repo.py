@@ -18,7 +18,7 @@ from idleonwikibot.models.cards.card_packs.card_pack_odds import (
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.cards.card_packs.card_pack_repo import CardPackRepo
+from idleonwikibot.repos.cards.card_packs.card_pack_entry_repo import CardPackEntryRepo
 from idleonwikibot.repos.cards.card_packs.pack_tests import PackTests, pack_cards
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
@@ -63,7 +63,7 @@ class CardPackOddsRepo(Repository[CardPackOdds]):
     sections = ()
     place = Place("Card Packs")
 
-    packs: CardPackRepo
+    packs: CardPackEntryRepo
     cards: CardRepo
     names: DisplayNameRepo
 

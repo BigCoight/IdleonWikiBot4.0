@@ -18,6 +18,9 @@ class MismatchRow(Model):
     reaches: tuple[str, ...] = ()
     values: tuple[float, ...] = ()
 
+    class Meta:
+        hide = ("key",)
+
     @classmethod
     def of(cls, found: object) -> MismatchRow:
         """A mismatch's fields, read by name."""

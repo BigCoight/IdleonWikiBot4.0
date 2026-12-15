@@ -16,8 +16,8 @@ from idleonwikibot.models.cards.card_packs.card_pack_odds import (
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.cards.card_packs.card_pack_entry_repo import CardPackEntryRepo
 from idleonwikibot.repos.cards.card_packs.card_pack_odds_repo import CardPackOddsRepo
-from idleonwikibot.repos.cards.card_packs.card_pack_repo import CardPackRepo
 from idleonwikibot.repos.cards.card_repo import CardRepo
 
 #: The card set whose cards are the boss cards, as `overrides/tables/item_tables.toml` names the sets.
@@ -31,7 +31,7 @@ class CardPackSummaryRepo(Repository[CardPackSummary]):
     sections = ()
     place = Place("Card Packs")
 
-    packs: CardPackRepo
+    packs: CardPackEntryRepo
     odds: CardPackOddsRepo
     cards: CardRepo
 

@@ -24,14 +24,14 @@ from idleonwikibot.models.cards.card_packs.card_pack_outcome import (
 from idleonwikibot.repos.cards.card_packs.card_pack_card_repo import (
     CardPackCardRepo as CardPackCardRepo,
 )
+from idleonwikibot.repos.cards.card_packs.card_pack_entry_repo import (
+    CardPackEntryRepo as CardPackEntryRepo,
+)
 from idleonwikibot.repos.cards.card_packs.card_pack_facts import (
     CardPackFacts as CardPackFacts,
 )
 from idleonwikibot.repos.cards.card_packs.card_pack_odds_repo import (
     CardPackOddsRepo as CardPackOddsRepo,
-)
-from idleonwikibot.repos.cards.card_packs.card_pack_repo import (
-    CardPackRepo as CardPackRepo,
 )
 from idleonwikibot.repos.cards.card_packs.card_pack_share_repo import (
     CardPackBossRepo as CardPackBossRepo,

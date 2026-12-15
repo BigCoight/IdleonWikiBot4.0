@@ -17,7 +17,7 @@ from idleonwikibot.repos.events.event_box_facts import EventBoxFacts
 PACK = "CardPack"
 
 
-class CardPackRepo(Repository[CardPack]):
+class CardPackEntryRepo(Repository[CardPack]):
     """One row per pack, keyed by its item id, in id order.
 
     `CardPackFacts` holds the packs the inventory opens in place, each with its passes; `EventBoxFacts`

@@ -8,8 +8,8 @@ from idleonwikibot.models.cards.card_packs.card_pack_card import CardPackCard
 from idleonwikibot.models.cards.card_packs.card_pack_odds import CardPack, CardPackOdds
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.cards.card_packs.card_pack_entry_repo import CardPackEntryRepo
 from idleonwikibot.repos.cards.card_packs.card_pack_odds_repo import CardPackOddsRepo
-from idleonwikibot.repos.cards.card_packs.card_pack_repo import CardPackRepo
 
 
 class CardPackCardRepo(Repository[CardPackCard]):
@@ -24,7 +24,7 @@ class CardPackCardRepo(Repository[CardPackCard]):
     sections = ()
     place = Place("Card Packs")
 
-    packs: CardPackRepo
+    packs: CardPackEntryRepo
     odds: CardPackOddsRepo
 
     def build(self) -> None:
