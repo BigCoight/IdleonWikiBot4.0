@@ -1,0 +1,2945 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "waves": {
+   "key": "wave",
+   "filters": [
+    "name"
+   ],
+   "notes": {
+    "page": "Data:Colosseum Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "wave": "1",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Green Mushroom",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "2",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Frog",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "3",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Green Mushroom",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Bored Bean",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "4",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Frog",
+       "count": 5,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Bored Bean",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Slime",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e4": []
+    },
+    {
+     "wave": "5",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Slime",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "6",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Boa",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "7",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Carrotman",
+       "count": 14,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "8",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Glublin",
+       "count": 16,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "9",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Wode Board",
+       "count": 18,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "10",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Gigafrog",
+       "count": 12,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Frog",
+       "count": 28,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "11",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Walking Stick",
+       "count": 14,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Boa",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "12",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Nutto",
+       "count": 16,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "13",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Poop",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "14",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Rat",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Poop",
+       "count": 11,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "15",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Walking Stick",
+       "count": 12,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Wode Board",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Red Mushroom",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e4": [
+      {
+       "kind": "enemy",
+       "enemy": "Baba Yaga",
+       "count": 1,
+       "total_file": null
+      }
+     ]
+    },
+    {
+     "wave": "Total",
+     "name": "Dewdrop",
+     "e1": [
+      {
+       "kind": "total",
+       "enemy": null,
+       "count": 297,
+       "total_file": "Dewdrop_Colosseum.png"
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "1",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sandy Pot",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "2",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Mimic",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "3",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sandy Pot",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Mimic",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "4",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sandy Pot",
+       "count": 19,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "5",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Crabcake",
+       "count": 18,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Mimic",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "6",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Mafioso",
+       "count": 12,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "7",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sand Castle",
+       "count": 16,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Mafioso",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "8",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Dig Doug",
+       "count": 17,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "9",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Pincermin",
+       "count": 18,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "10",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Mashed Potato",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Pincermin",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Sand Castle",
+       "count": 7,
+       "total_file": null
+      }
+     ],
+     "e4": []
+    },
+    {
+     "wave": "11",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Tyson",
+       "count": 14,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "12",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Moonmoon",
+       "count": 16,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Tyson",
+       "count": 7,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "13",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sand Giant",
+       "count": 28,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "14",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Snelbie",
+       "count": 18,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Moonmoon",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "15",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Snelbie",
+       "count": 12,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Sand Giant",
+       "count": 7,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Moonmoon",
+       "count": 5,
+       "total_file": null
+      }
+     ],
+     "e4": [
+      {
+       "kind": "enemy",
+       "enemy": "Biggie Hours",
+       "count": 1,
+       "total_file": null
+      }
+     ]
+    },
+    {
+     "wave": "Total",
+     "name": "Sandstone",
+     "e1": [
+      {
+       "kind": "total",
+       "enemy": null,
+       "count": 299,
+       "total_file": "Sandstone_Colosseum.png"
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "1",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sheepie",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "2",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Frost Flake",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "3",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sheepie",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Frost Flake",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Skeleton Rune",
+       "count": 1,
+       "total_file": null
+      }
+     ],
+     "e4": []
+    },
+    {
+     "wave": "4",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sheepie",
+       "count": 5,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Frost Flake",
+       "count": 4,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Sir Stache",
+       "count": 9,
+       "total_file": null
+      }
+     ],
+     "e4": []
+    },
+    {
+     "wave": "5",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Bloque",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Skeleton Rune",
+       "count": 1,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "6",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Bloque",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Mamooth",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "7",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Snowman",
+       "count": 24,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Skeleton Rune",
+       "count": 1,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "8",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Penguin",
+       "count": 17,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Mamooth",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "9",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Thermister",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "10",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Thermister",
+       "count": 14,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Penguin",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Snowman",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e4": [
+      {
+       "kind": "enemy",
+       "enemy": "Skeleton Rune",
+       "count": 1,
+       "total_file": null
+      }
+     ]
+    },
+    {
+     "wave": "11",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Quenchie",
+       "count": 14,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Skeleton Rune",
+       "count": 1,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "12",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Cryosnake",
+       "count": 19,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Skeleton Rune",
+       "count": 1,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "13",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Bop Box",
+       "count": 30,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "14",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Neyeptune",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Cryosnake",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Skeleton Rune",
+       "count": 1,
+       "total_file": null
+      }
+     ],
+     "e4": []
+    },
+    {
+     "wave": "15",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Neyeptune",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Bop Box",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Quenchie",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e4": [
+      {
+       "kind": "enemy",
+       "enemy": "Dilapidated Slush",
+       "count": 1,
+       "total_file": null
+      }
+     ]
+    },
+    {
+     "wave": "Total",
+     "name": "Chillsnap",
+     "e1": [
+      {
+       "kind": "total",
+       "enemy": null,
+       "count": 323,
+       "total_file": "Chillsnap_Colosseum.png"
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "1",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Purp Mushroom",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "2",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "TV",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "3",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Purp Mushroom",
+       "count": 4,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "TV",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "4",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Donut",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "5",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "TV",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Donut",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Demon Genie",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e4": []
+    },
+    {
+     "wave": "6",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Flying Worm",
+       "count": 12,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "7",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Soda Can",
+       "count": 14,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Flying Worm",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "8",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Gelatinous Cuboid",
+       "count": 16,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "9",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Choccie",
+       "count": 12,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Soda Can",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Flying Worm",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e4": []
+    },
+    {
+     "wave": "10",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Biggole Wurm",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "11",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Clammie",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "12",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Octodar",
+       "count": 17,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "13",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Flombeige",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Clammie",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "14",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Stilted Seeker",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "15",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Flombeige",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Octodar",
+       "count": 6,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Stilted Seeker",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e4": [
+      {
+       "kind": "enemy",
+       "enemy": "Mutated Mush",
+       "count": 1,
+       "total_file": null
+      }
+     ]
+    },
+    {
+     "wave": "Total",
+     "name": "Astro",
+     "e1": [
+      {
+       "kind": "total",
+       "enemy": null,
+       "count": 263,
+       "total_file": "Astro_Colosseum.png"
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "1",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Suggma",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "2",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Suggma",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "3",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Suggma",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "4",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Suggma",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "5",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Suggma",
+       "count": 31,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "6",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Maccie",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "7",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Maccie",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "8",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Maccie",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "9",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Maccie",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "10",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Maccie",
+       "count": 31,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "11",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Mister Brightside",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "12",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Mister Brightside",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "13",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Mister Brightside",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "14",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Mister Brightside",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "15",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Mister Brightside",
+       "count": 31,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "16",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Cheese Nub",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "17",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Cheese Nub",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "18",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Cheese Nub",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "19",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Cheese Nub",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "20",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Cheese Nub",
+       "count": 31,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "21",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Stiltmole",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "22",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Stiltmole",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "23",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Stiltmole",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "24",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Stiltmole",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "25",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Suggma",
+       "count": 5,
+       "total_file": null
+      },
+      {
+       "kind": "enemy",
+       "enemy": "Stiltmole",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Maccie",
+       "count": 8,
+       "total_file": null
+      },
+      {
+       "kind": "enemy",
+       "enemy": "Domeo Magmus",
+       "count": 1,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "Cheese Nub",
+       "count": 16,
+       "total_file": null
+      }
+     ],
+     "e4": [
+      {
+       "kind": "enemy",
+       "enemy": "Mister Brightside",
+       "count": 10,
+       "total_file": null
+      }
+     ]
+    },
+    {
+     "wave": "Total",
+     "name": "Molten",
+     "e1": [
+      {
+       "kind": "total",
+       "enemy": null,
+       "count": 574,
+       "total_file": "Molten_Colosseum.png"
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "1",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "2",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "3",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "4",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "5",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 23,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "6",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "7",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "8",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "9",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "10",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 23,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "11",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "12",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "13",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "14",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "15",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "16",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "17",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "18",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "19",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "20",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "21",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "22",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "23",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "24",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "25",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "26",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "27",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "28",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "29",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "30",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "31",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Troll",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "32",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Troll",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "33",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Troll",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "34",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Troll",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "35",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Troll",
+       "count": 23,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "36",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 22,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "37",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "38",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "39",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "40",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 23,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "41",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "42",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "43",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 25,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "44",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "45",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "46",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Woodlin Spirit",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Troll",
+       "count": 14,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "47",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Ricecake",
+       "count": 13,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "48",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Woodlin Spirit",
+       "count": 15,
+       "total_file": null
+      }
+     ],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "49",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Baby Troll",
+       "count": 20,
+       "total_file": null
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    },
+    {
+     "wave": "50",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "enemy",
+       "enemy": "Demented Spiritlord",
+       "count": 1,
+       "total_file": null
+      }
+     ],
+     "e2": [
+      {
+       "kind": "enemy",
+       "enemy": "Sprout Spirit",
+       "count": 8,
+       "total_file": null
+      }
+     ],
+     "e3": [
+      {
+       "kind": "enemy",
+       "enemy": "River Spirit",
+       "count": 10,
+       "total_file": null
+      }
+     ],
+     "e4": [
+      {
+       "kind": "enemy",
+       "enemy": "Woodlin Spirit",
+       "count": 10,
+       "total_file": null
+      }
+     ]
+    },
+    {
+     "wave": "Total",
+     "name": "Whimsical",
+     "e1": [
+      {
+       "kind": "total",
+       "enemy": null,
+       "count": 976,
+       "total_file": "Whimsical_Colosseum.png"
+      }
+     ],
+     "e2": [],
+     "e3": [],
+     "e4": []
+    }
+   ],
+   "fields": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "name",
+    "wave"
+   ]
+  },
+  "thresholds": {
+   "key": "chest_key",
+   "filters": [
+    "name"
+   ],
+   "notes": {
+    "page": "Data:Colosseum Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "chest_key": "ChestA 0",
+     "name": "Dewdrop",
+     "chest": "ChestA",
+     "score": 0,
+     "ordinal": "First",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestA 1",
+     "name": "Dewdrop",
+     "chest": "ChestA",
+     "score": 10000,
+     "ordinal": "Second",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 0",
+     "name": "Dewdrop",
+     "chest": "ChestB",
+     "score": 10000,
+     "ordinal": "First",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 0",
+     "name": "Dewdrop",
+     "chest": "ChestC",
+     "score": 50000,
+     "ordinal": "First",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestB 1",
+     "name": "Dewdrop",
+     "chest": "ChestB",
+     "score": 160000,
+     "ordinal": "Second",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 1",
+     "name": "Dewdrop",
+     "chest": "ChestC",
+     "score": 200000,
+     "ordinal": "Second",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 2",
+     "name": "Dewdrop",
+     "chest": "ChestA",
+     "score": 320000,
+     "ordinal": "Third",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestC 2",
+     "name": "Dewdrop",
+     "chest": "ChestC",
+     "score": 450000,
+     "ordinal": "Third",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 0",
+     "name": "Sandstone",
+     "chest": "ChestA",
+     "score": 0,
+     "ordinal": "First",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestA 1",
+     "name": "Sandstone",
+     "chest": "ChestA",
+     "score": 25000,
+     "ordinal": "Second",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 0",
+     "name": "Sandstone",
+     "chest": "ChestB",
+     "score": 60000,
+     "ordinal": "First",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 0",
+     "name": "Sandstone",
+     "chest": "ChestC",
+     "score": 125000,
+     "ordinal": "First",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestC 1",
+     "name": "Sandstone",
+     "chest": "ChestC",
+     "score": 500000,
+     "ordinal": "Second",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 2",
+     "name": "Sandstone",
+     "chest": "ChestA",
+     "score": 800000,
+     "ordinal": "Third",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 1",
+     "name": "Sandstone",
+     "chest": "ChestB",
+     "score": 960000,
+     "ordinal": "Second",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 2",
+     "name": "Sandstone",
+     "chest": "ChestC",
+     "score": 1125000,
+     "ordinal": "Third",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 0",
+     "name": "Chillsnap",
+     "chest": "ChestA",
+     "score": 0,
+     "ordinal": "First",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestA 1",
+     "name": "Chillsnap",
+     "chest": "ChestA",
+     "score": 50000,
+     "ordinal": "Second",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 0",
+     "name": "Chillsnap",
+     "chest": "ChestB",
+     "score": 125000,
+     "ordinal": "First",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 0",
+     "name": "Chillsnap",
+     "chest": "ChestC",
+     "score": 300000,
+     "ordinal": "First",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestC 1",
+     "name": "Chillsnap",
+     "chest": "ChestC",
+     "score": 1200000,
+     "ordinal": "Second",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 2",
+     "name": "Chillsnap",
+     "chest": "ChestA",
+     "score": 1600000,
+     "ordinal": "Third",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 1",
+     "name": "Chillsnap",
+     "chest": "ChestB",
+     "score": 2000000,
+     "ordinal": "Second",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 2",
+     "name": "Chillsnap",
+     "chest": "ChestC",
+     "score": 2700000,
+     "ordinal": "Third",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 0",
+     "name": "Astro",
+     "chest": "ChestA",
+     "score": 0,
+     "ordinal": "First",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestA 1",
+     "name": "Astro",
+     "chest": "ChestA",
+     "score": 125000,
+     "ordinal": "Second",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 0",
+     "name": "Astro",
+     "chest": "ChestB",
+     "score": 325000,
+     "ordinal": "First",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 0",
+     "name": "Astro",
+     "chest": "ChestC",
+     "score": 650000,
+     "ordinal": "First",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestC 1",
+     "name": "Astro",
+     "chest": "ChestC",
+     "score": 2600000,
+     "ordinal": "Second",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 2",
+     "name": "Astro",
+     "chest": "ChestA",
+     "score": 4000000,
+     "ordinal": "Third",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 1",
+     "name": "Astro",
+     "chest": "ChestB",
+     "score": 5200000,
+     "ordinal": "Second",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 2",
+     "name": "Astro",
+     "chest": "ChestC",
+     "score": 5850000,
+     "ordinal": "Third",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 0",
+     "name": "Molten",
+     "chest": "ChestA",
+     "score": 0,
+     "ordinal": "First",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestA 1",
+     "name": "Molten",
+     "chest": "ChestA",
+     "score": 800000,
+     "ordinal": "Second",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 0",
+     "name": "Molten",
+     "chest": "ChestB",
+     "score": 3000000,
+     "ordinal": "First",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 0",
+     "name": "Molten",
+     "chest": "ChestC",
+     "score": 7000000,
+     "ordinal": "First",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 2",
+     "name": "Molten",
+     "chest": "ChestA",
+     "score": 25600000,
+     "ordinal": "Third",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestC 1",
+     "name": "Molten",
+     "chest": "ChestC",
+     "score": 28000000,
+     "ordinal": "Second",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestB 1",
+     "name": "Molten",
+     "chest": "ChestB",
+     "score": 48000000,
+     "ordinal": "Second",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 2",
+     "name": "Molten",
+     "chest": "ChestC",
+     "score": 63000000,
+     "ordinal": "Third",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 0",
+     "name": "Whimsical",
+     "chest": "ChestA",
+     "score": 0,
+     "ordinal": "First",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestA 1",
+     "name": "Whimsical",
+     "chest": "ChestA",
+     "score": 5000000,
+     "ordinal": "Second",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestB 0",
+     "name": "Whimsical",
+     "chest": "ChestB",
+     "score": 20000000,
+     "ordinal": "First",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 0",
+     "name": "Whimsical",
+     "chest": "ChestC",
+     "score": 40000000,
+     "ordinal": "First",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestA 2",
+     "name": "Whimsical",
+     "chest": "ChestA",
+     "score": 160000000,
+     "ordinal": "Third",
+     "chest_file": "ChestA.png"
+    },
+    {
+     "chest_key": "ChestC 1",
+     "name": "Whimsical",
+     "chest": "ChestC",
+     "score": 160000000,
+     "ordinal": "Second",
+     "chest_file": "ChestC.png"
+    },
+    {
+     "chest_key": "ChestB 1",
+     "name": "Whimsical",
+     "chest": "ChestB",
+     "score": 320000000,
+     "ordinal": "Second",
+     "chest_file": "ChestB.png"
+    },
+    {
+     "chest_key": "ChestC 2",
+     "name": "Whimsical",
+     "chest": "ChestC",
+     "score": 360000000,
+     "ordinal": "Third",
+     "chest_file": "ChestC.png"
+    }
+   ],
+   "fields": [
+    "chest",
+    "chest_file",
+    "chest_key",
+    "name",
+    "ordinal",
+    "score"
+   ]
+  }
+ }
+}

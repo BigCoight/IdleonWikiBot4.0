@@ -1,0 +1,2149 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "bonuses": {
+   "key": "order",
+   "rows": [
+    {
+     "order": 1,
+     "bonus": "Base Damage",
+     "effect": "+{ Base Damage",
+     "unit": "flat",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 2,
+     "bonus": "Base Defence",
+     "effect": "+{ Base Defence",
+     "unit": "flat",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 0.2
+     }
+    },
+    {
+     "order": 3,
+     "bonus": "Total Accuracy",
+     "effect": "+{% Total Accuracy",
+     "unit": "percent",
+     "maxBonus": 30,
+     "topBonus": 360,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 100
+     }
+    },
+    {
+     "order": 4,
+     "bonus": "Mining EXP gain",
+     "effect": "+{% Mining EXP gain",
+     "unit": "percent",
+     "maxBonus": 30,
+     "topBonus": 360,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 100
+     }
+    },
+    {
+     "order": 5,
+     "bonus": "Fishing EXP gain",
+     "effect": "+{% Fishing EXP gain",
+     "unit": "percent",
+     "maxBonus": 30,
+     "topBonus": 360,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 100
+     }
+    },
+    {
+     "order": 6,
+     "bonus": "Sample Size",
+     "effect": "+{% Sample Size",
+     "unit": "percent",
+     "maxBonus": 2,
+     "topBonus": 24,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 4,
+      "x2": 100
+     }
+    },
+    {
+     "order": 7,
+     "bonus": "AFK Gains Rate",
+     "effect": "+{% AFK Gains Rate",
+     "unit": "percent",
+     "maxBonus": 2,
+     "topBonus": 24,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 4,
+      "x2": 100
+     }
+    },
+    {
+     "order": 8,
+     "bonus": "Cap for all Liquids",
+     "effect": "+{ Cap for all Liquids",
+     "unit": "flat",
+     "maxBonus": 12.5,
+     "topBonus": 150,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 100
+     }
+    },
+    {
+     "order": 9,
+     "bonus": "Multikill per Tier",
+     "effect": "+{% Multikill per Tier",
+     "unit": "percent",
+     "maxBonus": 5,
+     "topBonus": 60,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 100
+     }
+    },
+    {
+     "order": 10,
+     "bonus": "Catching EXP gain",
+     "effect": "+{% Catching EXP gain",
+     "unit": "percent",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "order": 11,
+     "bonus": "Cash from Mobs",
+     "effect": "+{% Cash from Mobs",
+     "unit": "percent",
+     "maxBonus": 10,
+     "topBonus": 120,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     }
+    },
+    {
+     "order": 12,
+     "bonus": "Cash from Mobs",
+     "effect": "+{% Cash from Mobs",
+     "unit": "percent",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "order": 13,
+     "bonus": "Class EXP gain",
+     "effect": "+{% Class EXP gain",
+     "unit": "percent",
+     "maxBonus": 10,
+     "topBonus": 120,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     }
+    },
+    {
+     "order": 14,
+     "bonus": "Shiny Chance",
+     "effect": "+{% Shiny Chance",
+     "unit": "percent",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     }
+    },
+    {
+     "order": 15,
+     "bonus": "Trapping EXP",
+     "effect": "+{% Trapping EXP",
+     "unit": "percent",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "order": 16,
+     "bonus": "Starting TD Pts",
+     "effect": "+{ Starting TD Pts",
+     "unit": "flat",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 17,
+     "bonus": "Tab 1 Talent Pt",
+     "effect": "+{ Tab 1 Talent Pt",
+     "unit": "flat",
+     "maxBonus": 11,
+     "topBonus": 132,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 10
+     }
+    },
+    {
+     "order": 18,
+     "bonus": "Weapon Power",
+     "effect": "+{ Weapon Power",
+     "unit": "flat",
+     "maxBonus": 7.000000000000001,
+     "topBonus": 84.00000000000001,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 0.07
+     }
+    },
+    {
+     "order": 19,
+     "bonus": "Skill EXP gain",
+     "effect": "+{% Skill EXP gain",
+     "unit": "percent",
+     "maxBonus": 10,
+     "topBonus": 120,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     }
+    },
+    {
+     "order": 20,
+     "bonus": "Base STR",
+     "effect": "+{ Base STR",
+     "unit": "flat",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 21,
+     "bonus": "Base AGI",
+     "effect": "+{ Base AGI",
+     "unit": "flat",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 22,
+     "bonus": "Base WIS",
+     "effect": "+{ Base WIS",
+     "unit": "flat",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 23,
+     "bonus": "Base LUK",
+     "effect": "+{ Base LUK",
+     "unit": "flat",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 24,
+     "bonus": "Trapping Critters",
+     "effect": "}x Trapping Critters",
+     "unit": "multiplier",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Trapping Critters",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 25,
+     "bonus": "Worship Souls",
+     "effect": "}x Worship Souls",
+     "unit": "multiplier",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Worship Souls",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 26,
+     "bonus": "Refinery Speed",
+     "effect": "+{% Refinery Speed",
+     "unit": "percent",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "order": 27,
+     "bonus": "Forge Capacity",
+     "effect": "+{% Forge Capacity",
+     "unit": "percent",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     }
+    },
+    {
+     "order": 28,
+     "bonus": "Drop Rate",
+     "effect": "+{% Drop Rate",
+     "unit": "percent",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "order": 29,
+     "bonus": "Cooking Speed",
+     "effect": "}x Cooking Speed",
+     "unit": "multiplier",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "bonus": "Cook SPD multi",
+       "effect": "+{% Cook SPD multi",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 30,
+     "bonus": "Lab EXP gain",
+     "effect": "+{% Lab EXP gain",
+     "unit": "percent",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "order": 31,
+     "bonus": "Breed Mob DMG",
+     "effect": "+{% Breed Mob DMG",
+     "unit": "percent",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     }
+    },
+    {
+     "order": 32,
+     "bonus": "Nugget Regen",
+     "effect": "+{% Nugget Regen",
+     "unit": "percent",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "order": 33,
+     "bonus": "Artifact Find",
+     "effect": "+{% Artifact Find",
+     "unit": "percent",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "order": 34,
+     "bonus": "Sailing Loot",
+     "effect": "+{% Sailing Loot",
+     "unit": "percent",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "order": 35,
+     "bonus": "W Ess gain",
+     "effect": "+{% W Ess gain",
+     "unit": "percent",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     }
+    },
+    {
+     "order": 36,
+     "bonus": "Jade gain",
+     "effect": "+{% Jade gain",
+     "unit": "percent",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "order": 37,
+     "bonus": "Farming EXP",
+     "effect": "+{% Farming EXP",
+     "unit": "percent",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "order": 38,
+     "bonus": "Divinity EXP",
+     "effect": "+{% Divinity EXP",
+     "unit": "percent",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     }
+    },
+    {
+     "order": 39,
+     "bonus": "Villager XP multi",
+     "effect": "}x Villager XP multi",
+     "unit": "multiplier",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Villager XP multi",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 40,
+     "bonus": "Gold Ball Gain",
+     "effect": "+{% Gold Ball Gain",
+     "unit": "percent",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 15350,
+     "costToMaxReduced": 9210,
+     "costFormula": "jsround(5 + 3 * L)",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 41,
+     "bonus": "Deathbringer Bones",
+     "effect": "+{% Deathbringer Bones",
+     "unit": "percent",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 42,
+     "bonus": "Equinox Fill Rate",
+     "effect": "+{% Equinox Fill Rate",
+     "unit": "percent",
+     "maxBonus": 75,
+     "topBonus": 900,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 0.75
+     }
+    },
+    {
+     "order": 43,
+     "bonus": "Monument AFK",
+     "effect": "+{% Monument AFK",
+     "unit": "percent",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 0.5
+     }
+    },
+    {
+     "order": 44,
+     "bonus": "Sigil EXP gains",
+     "effect": "}x Sigil EXP gains",
+     "unit": "multiplier",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "history": [
+      {
+       "through": 73,
+       "bonus": "Sigil Speed",
+       "effect": "+{% Sigil Speed",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 45,
+     "bonus": "Construction Build",
+     "effect": "+{% Construction Build",
+     "unit": "percent",
+     "maxBonus": 200,
+     "topBonus": 2400,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     }
+    },
+    {
+     "order": 46,
+     "bonus": "Burger",
+     "effect": "+{% Burger",
+     "unit": "percent",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 47,
+     "bonus": "Total Damage",
+     "effect": "+{% Total Damage",
+     "unit": "percent",
+     "maxBonus": 200,
+     "topBonus": 2400,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     }
+    },
+    {
+     "order": 48,
+     "bonus": "Windwalker Dust",
+     "effect": "+{% Windwalker Dust",
+     "unit": "percent",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 49,
+     "bonus": "Medallion Chance",
+     "effect": "}x Medallion Chance",
+     "unit": "multiplier",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 0.5
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Medallion Chance",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 50,
+     "bonus": "Breedability Rate",
+     "effect": "}x Breedability Rate",
+     "unit": "multiplier",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Breedability Rate",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 51,
+     "bonus": "Arcane Tachyons",
+     "effect": "+{% Arcane Tachyons",
+     "unit": "percent",
+     "maxBonus": 100,
+     "topBonus": 1200,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "order": 52,
+     "bonus": "Emperor Bonuses",
+     "effect": "+{% Emperor Bonuses",
+     "unit": "percent",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 55201,
+     "costToMaxReduced": 33121,
+     "costFormula": "jsround(10 + (5 * L + pow(L, 1.43)))",
+     "curve": {
+      "kind": "add",
+      "per": 0.2
+     }
+    },
+    {
+     "order": 53,
+     "bonus": "Sneaking XP multi",
+     "effect": "+{% Sneaking XP multi",
+     "unit": "percent",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     }
+    },
+    {
+     "order": 54,
+     "bonus": "Summon XP multi",
+     "effect": "}x Summon XP multi",
+     "unit": "multiplier",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Summon XP multi",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 55,
+     "bonus": "Prisma Bonuses",
+     "effect": "+{% Prisma Bonuses",
+     "unit": "percent",
+     "maxBonus": 5,
+     "topBonus": 60,
+     "costToMax": 55201,
+     "costToMaxReduced": 33121,
+     "costFormula": "jsround(10 + (5 * L + pow(L, 1.43)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 100
+     }
+    },
+    {
+     "order": 56,
+     "bonus": "Spelunking Amber",
+     "effect": "}x Spelunking Amber",
+     "unit": "multiplier",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Spelunking Amber",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 57,
+     "bonus": "Spelunk XP multi",
+     "effect": "+{% Spelunk XP multi",
+     "unit": "percent",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "order": 58,
+     "bonus": "Daily Coral",
+     "effect": "+{% Daily Coral",
+     "unit": "percent",
+     "maxBonus": 5,
+     "topBonus": 60,
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 100
+     }
+    },
+    {
+     "order": 59,
+     "bonus": "Palette Luck",
+     "effect": "+{% Palette Luck",
+     "unit": "percent",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "order": 60,
+     "bonus": "Meritocracy Bonus",
+     "effect": "+{% Meritocracy Bonus",
+     "unit": "percent",
+     "maxBonus": 5,
+     "topBonus": 60,
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 100
+     }
+    },
+    {
+     "order": 61,
+     "bonus": "Class XP multi",
+     "effect": "+{% Class XP multi",
+     "unit": "percent",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "order": 62,
+     "bonus": "Kruk Bubble LVs",
+     "effect": "+{% Kruk Bubble LVs",
+     "unit": "percent",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     }
+    },
+    {
+     "order": 63,
+     "bonus": "Minehead Currency",
+     "effect": "}x Minehead Currency",
+     "unit": "multiplier",
+     "maxBonus": 12.5,
+     "topBonus": 150,
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Minehead Currency",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 64,
+     "bonus": "Research XP",
+     "effect": "}x Research XP",
+     "unit": "multiplier",
+     "maxBonus": 10,
+     "topBonus": 120,
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Research XP",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 65,
+     "bonus": "Megacrop Chance",
+     "effect": "+{% Megacrop Chance",
+     "unit": "percent",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "order": 66,
+     "bonus": "New Crown Chance",
+     "effect": "+{% New Crown Chance",
+     "unit": "percent",
+     "maxBonus": 7.5,
+     "topBonus": 90,
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 15,
+      "x2": 100
+     }
+    },
+    {
+     "order": 67,
+     "bonus": "Artifact Find",
+     "effect": "+{% Artifact Find",
+     "unit": "percent",
+     "maxBonus": 30,
+     "topBonus": 360,
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 100
+     }
+    },
+    {
+     "order": 68,
+     "bonus": "Sushi Bucks",
+     "effect": "}x Sushi Bucks",
+     "unit": "multiplier",
+     "maxBonus": 12.5,
+     "topBonus": 150,
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Sushi Bucks",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 69,
+     "bonus": "Fountain Speed",
+     "effect": "}x Fountain Speed",
+     "unit": "multiplier",
+     "maxBonus": 15,
+     "topBonus": 180,
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Fountain Speed",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 70,
+     "bonus": "Cook Mastery EXP",
+     "effect": "+{% Cook Mastery EXP",
+     "unit": "percent",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     }
+    },
+    {
+     "order": 71,
+     "bonus": "Kingdom Resources",
+     "effect": "+{% Kingdom Resources",
+     "unit": "percent",
+     "maxBonus": 3,
+     "topBonus": 36,
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 6,
+      "x2": 100
+     }
+    },
+    {
+     "order": 72,
+     "bonus": "Marble Drop Rate",
+     "effect": "+{% Marble Drop Rate",
+     "unit": "percent",
+     "maxBonus": 1.5,
+     "topBonus": 18,
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 3,
+      "x2": 100
+     }
+    },
+    {
+     "order": 73,
+     "bonus": "Jelly Bloodcells",
+     "effect": "}x Jelly Bloodcells",
+     "unit": "multiplier",
+     "maxBonus": 2.5,
+     "topBonus": 30,
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 5,
+      "x2": 100
+     },
+     "history": [
+      {
+       "through": 73,
+       "effect": "+{% Jelly Bloodcells",
+       "unit": "percent"
+      }
+     ]
+    },
+    {
+     "order": 74,
+     "bonus": "hourly Lumi Gain",
+     "effect": "}x hourly Lumi Gain",
+     "unit": "multiplier",
+     "maxBonus": 20,
+     "topBonus": 240,
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     }
+    },
+    {
+     "order": 75,
+     "bonus": "Mining EXP Gain",
+     "effect": "}x Mining EXP Gain",
+     "unit": "multiplier",
+     "maxBonus": 25,
+     "topBonus": 300,
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "order": 76,
+     "bonus": "Mining Efficiency",
+     "effect": "}x Mining Efficiency",
+     "unit": "multiplier",
+     "maxBonus": 50,
+     "topBonus": 600,
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     }
+    },
+    {
+     "order": 77,
+     "bonus": "Ore Muncher EXP",
+     "effect": "}x Ore Muncher EXP",
+     "unit": "multiplier",
+     "maxBonus": 12.5,
+     "topBonus": 150,
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 100
+     }
+    }
+   ],
+   "constant": {
+    "maxLevel": 100,
+    "topLevel": 102
+   },
+   "fields": [
+    "bonus",
+    "costFormula",
+    "costToMax",
+    "costToMaxReduced",
+    "curve",
+    "effect",
+    "history",
+    "maxBonus",
+    "maxLevel",
+    "order",
+    "topBonus",
+    "topLevel",
+    "unit"
+   ]
+  },
+  "buckets": {
+   "key": "tier",
+   "rows": [
+    {
+     "tier": 0,
+     "name": "White",
+     "rewards": [
+      {
+       "id": "a0",
+       "picture": 1,
+       "amount": "1",
+       "chance": 0.25,
+       "portal": "d0"
+      },
+      {
+       "id": "a7",
+       "picture": 8,
+       "amount": "3",
+       "chance": 0.333,
+       "slots": [
+        75
+       ]
+      },
+      {
+       "id": "a8",
+       "picture": 9,
+       "amount": "50xLV",
+       "chance": 0.417,
+       "money": true
+      }
+     ]
+    },
+    {
+     "tier": 1,
+     "name": "Copper",
+     "rewards": [
+      {
+       "id": "a1",
+       "picture": 2,
+       "amount": "1",
+       "chance": 0.3,
+       "portal": "d1"
+      },
+      {
+       "id": "a7",
+       "picture": 8,
+       "amount": "6",
+       "chance": 0.4,
+       "slots": [
+        75
+       ]
+      },
+      {
+       "id": "a9",
+       "picture": 10,
+       "amount": "1",
+       "chance": 0.122,
+       "currencies": [
+        "ObolFragments"
+       ]
+      },
+      {
+       "id": "a10",
+       "picture": 11,
+       "amount": "1",
+       "chance": 0.014,
+       "items": [
+        {
+         "item": "1 HR Time Candy",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a15",
+       "picture": 16,
+       "amount": "1",
+       "chance": 0.044,
+       "items": [
+        {
+         "item": "Gold Food Coupon",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "picture": 17,
+       "amount": "1",
+       "chance": 0.12,
+       "gems": true
+      }
+     ]
+    },
+    {
+     "tier": 2,
+     "name": "Silver",
+     "rewards": [
+      {
+       "id": "a2",
+       "picture": 3,
+       "amount": "1",
+       "chance": 0.31,
+       "portal": "d2"
+      },
+      {
+       "id": "a7",
+       "picture": 8,
+       "amount": "12",
+       "chance": 0.2,
+       "slots": [
+        75
+       ]
+      },
+      {
+       "id": "a9",
+       "picture": 10,
+       "amount": "3",
+       "chance": 0.04,
+       "currencies": [
+        "ObolFragments"
+       ]
+      },
+      {
+       "id": "a11",
+       "picture": 12,
+       "amount": "1",
+       "chance": 0.01,
+       "items": [
+        {
+         "item": "2 HR Time Candy",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a17",
+       "picture": 18,
+       "amount": "1",
+       "chance": 0.04,
+       "items": [
+        {
+         "item": "Resource Coupon",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "picture": 17,
+       "amount": "4",
+       "chance": 0.165,
+       "gems": true
+      },
+      {
+       "id": "a4",
+       "picture": 5,
+       "amount": "1",
+       "chance": 0.08,
+       "placed": "PachiDice"
+      },
+      {
+       "id": "a5",
+       "picture": 6,
+       "amount": "8",
+       "chance": 0.155,
+       "slots": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "tier": 3,
+     "name": "Gold",
+     "rewards": [
+      {
+       "id": "a3",
+       "picture": 4,
+       "amount": "1",
+       "chance": 0.33,
+       "portal": "d3"
+      },
+      {
+       "id": "a7",
+       "picture": 8,
+       "amount": "75",
+       "chance": 0.18,
+       "slots": [
+        75
+       ]
+      },
+      {
+       "id": "a12",
+       "picture": 13,
+       "amount": "1",
+       "chance": 0.01,
+       "items": [
+        {
+         "item": "4 HR Time Candy",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a20",
+       "picture": 21,
+       "amount": "1",
+       "chance": 0.033,
+       "items": [
+        {
+         "item": "Medium Experience Balloon",
+         "count": 2,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a19",
+       "picture": 20,
+       "amount": "1",
+       "chance": 0.0009,
+       "items": [
+        {
+         "item": "Arcade Ball Stamp",
+         "count": 1,
+         "share": 0.08
+        },
+        {
+         "item": "Gold Ball Stamp",
+         "count": 1,
+         "share": 0.18400000000000002
+        },
+        {
+         "item": "Ball Timer Stamp",
+         "count": 1,
+         "share": 0.736
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "picture": 17,
+       "amount": "16",
+       "chance": 0.1661,
+       "gems": true
+      },
+      {
+       "id": "a4",
+       "picture": 5,
+       "amount": "1",
+       "chance": 0.12,
+       "placed": "PachiDice"
+      },
+      {
+       "id": "a5",
+       "picture": 6,
+       "amount": "20",
+       "chance": 0.16,
+       "slots": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "tier": 4,
+     "name": "Dementia",
+     "rewards": [
+      {
+       "id": "a7",
+       "picture": 8,
+       "amount": "200",
+       "chance": 0.25,
+       "slots": [
+        75
+       ]
+      },
+      {
+       "id": "a18",
+       "picture": 19,
+       "amount": "1",
+       "chance": 0.06,
+       "items": [
+        {
+         "item": "Really Really Resource Coupon",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a13",
+       "picture": 14,
+       "amount": "1",
+       "chance": 0.02,
+       "items": [
+        {
+         "item": "12 HR Time Candy",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a21",
+       "picture": 22,
+       "amount": "1",
+       "chance": 0.08,
+       "items": [
+        {
+         "item": "Premium STR Stone",
+         "count": 1,
+         "share": 0.2500000000000002
+        },
+        {
+         "item": "Premium WIS Stone",
+         "count": 1,
+         "share": 0.2500000000000002
+        },
+        {
+         "item": "Premium AGI Stone",
+         "count": 1,
+         "share": 0.2500000000000002
+        },
+        {
+         "item": "Premium LUK Stone",
+         "count": 1,
+         "share": 0.24999999999999953
+        }
+       ]
+      },
+      {
+       "id": "a23",
+       "picture": 24,
+       "amount": "1",
+       "chance": 0.05,
+       "items": [
+        {
+         "item": "Quality Obol Stack",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "picture": 17,
+       "amount": "50",
+       "chance": 0.18,
+       "gems": true
+      },
+      {
+       "id": "a27",
+       "picture": 28,
+       "amount": null,
+       "chance": 0.01,
+       "items": [
+        {
+         "item": "BallJoePickle",
+         "count": 1,
+         "share": 1
+        }
+       ],
+       "panelNote": "The game's bucket panel does not list this reward; its code draws it at 1%."
+      },
+      {
+       "id": "a4",
+       "picture": 5,
+       "amount": "1",
+       "chance": 0.17,
+       "placed": "PachiDice",
+       "panelNote": "The game's bucket panel shows 18%; its code draws it at 17%."
+      },
+      {
+       "id": "a5",
+       "picture": 6,
+       "amount": "40",
+       "chance": 0.18,
+       "slots": [
+        74
+       ]
+      }
+     ]
+    },
+    {
+     "tier": 5,
+     "name": "Dreadlo",
+     "rewards": [
+      {
+       "id": "a7",
+       "picture": 8,
+       "amount": "500",
+       "chance": 0.2,
+       "slots": [
+        75
+       ]
+      },
+      {
+       "id": "a14",
+       "picture": 15,
+       "amount": "1",
+       "chance": 0.07,
+       "items": [
+        {
+         "item": "72 HR Time Candy",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a16",
+       "picture": 17,
+       "amount": "250",
+       "chance": 0.17,
+       "gems": true
+      },
+      {
+       "id": "a5",
+       "picture": 6,
+       "amount": "100",
+       "chance": 0.35,
+       "slots": [
+        74
+       ]
+      },
+      {
+       "id": "a24",
+       "picture": 25,
+       "amount": "1",
+       "chance": 0.08,
+       "items": [
+        {
+         "item": "Marvelous Obol Stack",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a22",
+       "picture": 23,
+       "amount": "1",
+       "chance": 0.02,
+       "items": [
+        {
+         "item": "The Red Boaty",
+         "count": 1,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a25",
+       "picture": 26,
+       "amount": "3",
+       "chance": 0.08,
+       "items": [
+        {
+         "item": "Large Experience Balloon",
+         "count": 3,
+         "share": 1
+        }
+       ]
+      },
+      {
+       "id": "a26",
+       "picture": 27,
+       "amount": "1",
+       "chance": 0.03,
+       "items": [
+        {
+         "item": "Ancient Card Pack",
+         "count": 1,
+         "share": 0.6666666666666673
+        },
+        {
+         "item": "Eternal Card Pack",
+         "count": 1,
+         "share": 0.33333333333333365
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "tier": 6,
+     "name": "Godshard (Jackpot)",
+     "rewards": [
+      {
+       "id": "a16",
+       "picture": 17,
+       "amount": "2000",
+       "chance": 1,
+       "gems": true
+      },
+      {
+       "id": "a7",
+       "picture": 8,
+       "amount": "3000",
+       "chance": 1,
+       "slots": [
+        75
+       ]
+      },
+      {
+       "id": "a5",
+       "picture": 6,
+       "amount": "250",
+       "chance": 1,
+       "slots": [
+        74
+       ]
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "name",
+    "rewards",
+    "tier"
+   ]
+  },
+  "odds": {
+   "key": "id",
+   "rows": [
+    {
+     "id": "a7",
+     "picture": 8,
+     "perLaunch": 0.4694025591358014
+    },
+    {
+     "id": "a8",
+     "picture": 9,
+     "perLaunch": 0.36571266018097776
+    },
+    {
+     "id": "a16",
+     "picture": 17,
+     "perLaunch": 0.06429862729821377
+    },
+    {
+     "id": "a9",
+     "picture": 10,
+     "perLaunch": 0.05102168155289063
+    },
+    {
+     "id": "a15",
+     "picture": 16,
+     "perLaunch": 0.017238992270302206,
+     "items": [
+      {
+       "item": "Gold Food Coupon",
+       "perLaunch": 0.017238992270302206
+      }
+     ]
+    },
+    {
+     "id": "a5",
+     "picture": 6,
+     "perLaunch": 0.016490473394504292
+    },
+    {
+     "id": "a4",
+     "picture": 5,
+     "perLaunch": 0.00936537815425387
+    },
+    {
+     "id": "a10",
+     "picture": 11,
+     "perLaunch": 0.005485133904187066,
+     "items": [
+      {
+       "item": "1 HR Time Candy",
+       "perLaunch": 0.005485133904187066
+      }
+     ]
+    },
+    {
+     "id": "a17",
+     "picture": 18,
+     "perLaunch": 0.0032226575306890577,
+     "items": [
+      {
+       "item": "Resource Coupon",
+       "perLaunch": 0.0032226575306890577
+      }
+     ]
+    },
+    {
+     "id": "a11",
+     "picture": 12,
+     "perLaunch": 0.0008056643826722644,
+     "items": [
+      {
+       "item": "2 HR Time Candy",
+       "perLaunch": 0.0008056643826722644
+      }
+     ]
+    },
+    {
+     "id": "a20",
+     "picture": 21,
+     "perLaunch": 0.0006381200410049906,
+     "items": [
+      {
+       "item": "Medium Experience Balloon",
+       "perLaunch": 0.0006381200410049906
+      }
+     ]
+    },
+    {
+     "id": "a21",
+     "picture": 22,
+     "perLaunch": 0.0002821772141789817,
+     "items": [
+      {
+       "item": "Premium STR Stone",
+       "perLaunch": 7.054430354474547e-05
+      },
+      {
+       "item": "Premium WIS Stone",
+       "perLaunch": 7.054430354474547e-05
+      },
+      {
+       "item": "Premium AGI Stone",
+       "perLaunch": 7.054430354474547e-05
+      },
+      {
+       "item": "Premium LUK Stone",
+       "perLaunch": 7.054430354474527e-05
+      }
+     ]
+    },
+    {
+     "id": "a18",
+     "picture": 19,
+     "perLaunch": 0.0002116329106342362,
+     "items": [
+      {
+       "item": "Really Really Resource Coupon",
+       "perLaunch": 0.0002116329106342362
+      }
+     ]
+    },
+    {
+     "id": "a12",
+     "picture": 13,
+     "perLaunch": 0.0001933697093954517,
+     "items": [
+      {
+       "item": "4 HR Time Candy",
+       "perLaunch": 0.0001933697093954517
+      }
+     ]
+    },
+    {
+     "id": "a23",
+     "picture": 24,
+     "perLaunch": 0.0001763607588618635,
+     "items": [
+      {
+       "item": "Quality Obol Stack",
+       "perLaunch": 0.0001763607588618635
+      }
+     ]
+    },
+    {
+     "id": "a13",
+     "picture": 14,
+     "perLaunch": 7.05443035447454e-05,
+     "items": [
+      {
+       "item": "12 HR Time Candy",
+       "perLaunch": 7.05443035447454e-05
+      }
+     ]
+    },
+    {
+     "id": "a24",
+     "picture": 25,
+     "perLaunch": 5.817754051315086e-05,
+     "items": [
+      {
+       "item": "Marvelous Obol Stack",
+       "perLaunch": 5.817754051315086e-05
+      }
+     ]
+    },
+    {
+     "id": "a25",
+     "picture": 26,
+     "perLaunch": 5.817754051315086e-05,
+     "items": [
+      {
+       "item": "Large Experience Balloon",
+       "perLaunch": 5.817754051315086e-05
+      }
+     ]
+    },
+    {
+     "id": "a14",
+     "picture": 15,
+     "perLaunch": 5.090534794900701e-05,
+     "items": [
+      {
+       "item": "72 HR Time Candy",
+       "perLaunch": 5.090534794900701e-05
+      }
+     ]
+    },
+    {
+     "id": "a27",
+     "picture": 28,
+     "perLaunch": 3.52721517723727e-05,
+     "items": [
+      {
+       "item": "BallJoePickle",
+       "perLaunch": 3.52721517723727e-05
+      }
+     ]
+    },
+    {
+     "id": "a26",
+     "picture": 27,
+     "perLaunch": 2.1816577692431593e-05,
+     "items": [
+      {
+       "item": "Ancient Card Pack",
+       "perLaunch": 1.4544385128287729e-05
+      },
+      {
+       "item": "Eternal Card Pack",
+       "perLaunch": 7.2721925641438645e-06
+      }
+     ]
+    },
+    {
+     "id": "a19",
+     "picture": 20,
+     "perLaunch": 1.7403273845590653e-05,
+     "items": [
+      {
+       "item": "Arcade Ball Stamp",
+       "perLaunch": 1.3922619076472522e-06
+      },
+      {
+       "item": "Gold Ball Stamp",
+       "perLaunch": 3.2022023875886806e-06
+      },
+      {
+       "item": "Ball Timer Stamp",
+       "perLaunch": 1.280880955035472e-05
+      }
+     ]
+    },
+    {
+     "id": "a22",
+     "picture": 23,
+     "perLaunch": 1.4544385128287715e-05,
+     "items": [
+      {
+       "item": "The Red Boaty",
+       "perLaunch": 1.4544385128287715e-05
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "id",
+    "items",
+    "perLaunch",
+    "picture"
+   ]
+  },
+  "beyond": {
+   "key": "level",
+   "rows": [
+    {
+     "level": 101,
+     "price": 5,
+     "currency": "Cosmic Ball",
+     "multiplier": 2
+    },
+    {
+     "level": 102,
+     "price": 2,
+     "currency": "Omega Arcade Ball",
+     "multiplier": 6
+    }
+   ],
+   "fields": [
+    "currency",
+    "level",
+    "multiplier",
+    "price"
+   ]
+  }
+ }
+}

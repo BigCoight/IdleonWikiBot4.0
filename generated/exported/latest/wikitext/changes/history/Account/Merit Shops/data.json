@@ -1,0 +1,282 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Account",
+ "system": "Merit Shops",
+ "builds": [
+  {
+   "build": "1.21",
+   "old": "1.20d",
+   "tables": [
+    {
+     "name": "Task Shop Upgrade",
+     "new": [
+      {
+       "name": "6:0",
+       "key": "6:0",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "multiplier!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Tasksy1"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "6:1",
+       "key": "6:1",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "faster. This boosts AFK kills per hour!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Tasksy2"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "6:2",
+       "key": "6:2",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "in Spelunking!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Tasksy3"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "6:3",
+       "key": "6:3",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Save these PTS for an emergency only!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Tasksy4"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "6:4",
+       "key": "6:4",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "This is a multiplier too!!!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Tasksy5"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "6:5",
+       "key": "6:5",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Descline2"
+        },
+        {
+         "label": "Requires task",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Required task",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Required task count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Level text",
+         "after": "Shoes Pants Torso Helmet SoldOut"
+        },
+        {
+         "label": "Reward",
+         "after": "{{ItemDisplay|Virtuoso Recipe}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Task Shop Upgrade",
+     "place": [
+      "Account",
+      "Merit Shops"
+     ],
+     "repository": "TaskShopUpgradeRepo"
+    }
+   ],
+   "size": 12485
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Task Shop Upgrade",
+     "changed": [
+      {
+       "name": "5:0",
+       "key": "5:0",
+       "fields": [
+        {
+         "label": "Description 1",
+         "before": "+{5 per level} Talent Pts for Tab 5, for all the",
+         "after": "+{5 per level} Talent Pts for the 5th tab, which"
+        },
+        {
+         "label": "Description 2",
+         "before": "Classes that aren't out yet! Exciting!",
+         "after": "is the Master Class's tab!"
+        }
+       ]
+      }
+     ],
+     "table": "Task Shop Upgrade",
+     "place": [
+      "Account",
+      "Merit Shops"
+     ],
+     "repository": "TaskShopUpgradeRepo"
+    }
+   ],
+   "size": 2305
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Task Shop Upgrade",
+     "changed": [
+      {
+       "name": "3:2",
+       "key": "3:2",
+       "fields": [
+        {
+         "label": "Description 1",
+         "before": "+{1 per level} egg capacity in the Nest. Those pets",
+         "after": "+{1 per level} egg capacity in the Nest. Those Mobs"
+        }
+       ]
+      }
+     ],
+     "table": "Task Shop Upgrade",
+     "place": [
+      "Account",
+      "Merit Shops"
+     ],
+     "repository": "TaskShopUpgradeRepo"
+    }
+   ],
+   "size": 1740
+  }
+ ]
+}

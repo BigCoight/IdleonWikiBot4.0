@@ -47,6 +47,21 @@
  "BreedingPetStatRepo": [
   "PetStats holds 1 group(s) past the 8 worlds -- 30 row(s) of a different width, left unread. See reports/questions-for-the-developer.md."
  ],
+ "CelestialSkullCalculatorRepo": [
+  "CelestialSkullCalculatorRepo: celestial_skull_rules is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "CelestialSkullFindsRepo": [
+  "CelestialSkullFindsRepo: celestial_skull_rules is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "CelestialSkullKillsRepo": [
+  "CelestialSkullKillsRepo: celestial_skull_rules is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "CelestialSkullOddsRepo": [
+  "CelestialSkullOddsRepo: celestial_skull_rules is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "CelestialSkullRepo": [
+  "CelestialSkullRepo: celestial_skull_rules is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
  "ClamworksClassExpFacts": [
   "ClamworksClassExpFacts: _customblocks holds no clamworks_class_exp record on this build"
  ],
@@ -220,5 +235,11 @@
   "timely sources: Valenslimes Day 2025's build 0.2.30 is not in the history",
   "timely sources: Anniversary 2025's build 0.2.34d is not in the history",
   "timely sources: Summer Break 2025's build 0.2.40a is not in the history"
+ ],
+ "TomeTierRepo": [
+  "TomeTierRepo: tome_tiers is not in _customblocks; the extract stage could not read it from this build's code"
+ ],
+ "TomeWishChanceRepo": [
+  "TomeWishChanceRepo: tome_wish_rules is not in _customblocks; the extract stage could not read it from this build's code"
  ]
 }

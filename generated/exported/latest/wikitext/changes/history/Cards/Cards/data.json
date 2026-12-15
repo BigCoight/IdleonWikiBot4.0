@@ -1,0 +1,3520 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Cards",
+ "system": "Cards",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Poisonic Frog Card}}",
+       "key": "X0",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Globohopper Card}}",
+       "key": "X1",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|King Frog Card}}",
+       "key": "X2",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lava Slimer Card}}",
+       "key": "X14",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chromatium Frog Card}}",
+       "key": "X15",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Eldritch Croaker Card}}",
+       "key": "X22",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Grandfrogger Card}}",
+       "key": "X3",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Rotting Grandfrogger Card}}",
+       "key": "X4",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Forlorn Grandfrogger Card}}",
+       "key": "X5",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Vengeful Grandfrogger Card}}",
+       "key": "X21",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Target Card}}",
+       "key": "X6",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Grumblo Card}}",
+       "key": "X7",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Beefie Card}}",
+       "key": "X9",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lazlo Card}}",
+       "key": "X16",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Cactopunk Card}}",
+       "key": "X8",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Crescent Spud Card}}",
+       "key": "X10",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Snakenhotep Card}}",
+       "key": "X11",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enraged Snakenhotep Card}}",
+       "key": "X12",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Inevitable Snakenhotep Card}}",
+       "key": "X13",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Ice Guard Card}}",
+       "key": "X17",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Glaciaxus Card}}",
+       "key": "X18",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Golden Glaciaxus Card}}",
+       "key": "X19",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Caustic Glaciaxus Card}}",
+       "key": "X20",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Glunko The Massive Card}}",
+       "key": "Z26",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Baba Yaga Card}}",
+       "key": "Z0",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dr Defecaus Card}}",
+       "key": "Z1",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Boop Card}}",
+       "key": "A15",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Amarok Card}}",
+       "key": "Z2",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Amarok Card}}",
+       "key": "Z4",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Radiant Amarok Card}}",
+       "key": "Z14",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Biggie Hours Card}}",
+       "key": "Z5",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|King Doot Card}}",
+       "key": "Z6",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Efaunt Card}}",
+       "key": "Z3",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Efaunt Card}}",
+       "key": "Z7",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Gilded Efaunt Card}}",
+       "key": "Z15",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dilapidated Slush Card}}",
+       "key": "Z12",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chizoar Card}}",
+       "key": "Z8",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Chizoar Card}}",
+       "key": "Z9",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Blighted Chizoar Card}}",
+       "key": "Z16",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mutated Mush Card}}",
+       "key": "Z13",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Massive Troll Card}}",
+       "key": "Z10",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Troll Card}}",
+       "key": "Z11",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Blitzkrieg Troll Card}}",
+       "key": "Z17",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Domeo Magmus Card}}",
+       "key": "Z24",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Kattlekruk Card}}",
+       "key": "Z18",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Kattlekruk Card}}",
+       "key": "Z19",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Sacrilegious Kattlekruk Card}}",
+       "key": "Z20",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Demented Spiritlord Card}}",
+       "key": "Z25",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Emperor Card}}",
+       "key": "Z21",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Emperor Card}}",
+       "key": "Z22",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Sovereign Emperor Card}}",
+       "key": "Z23",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Verminous Card}}",
+       "key": "Z27",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Ghost Card}}",
+       "key": "Y0",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giftmas Blobulyte Card}}",
+       "key": "Y1",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Meaning of Giftmas Card}}",
+       "key": "Y2",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Valenslime Card}}",
+       "key": "Y3",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Loveulyte Card}}",
+       "key": "Y4",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chocco Box Card}}",
+       "key": "Y5",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giant Rose Card}}",
+       "key": "Y15",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Floofie Card}}",
+       "key": "Y6",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Shell Snake Card}}",
+       "key": "Y7",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Egggulyte Card}}",
+       "key": "Y8",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Egg Capsule Card}}",
+       "key": "Y9",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Plasti Doug Card}}",
+       "key": "Y13",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mr Blueberry Card}}",
+       "key": "Y10",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Coastiolyte Card}}",
+       "key": "Y11",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Summer Spirit Card}}",
+       "key": "Y12",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Golden Giftmas Box Card}}",
+       "key": "Y14",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bubbulyte Card}}",
+       "key": "Y16",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Spring Splendor Card}}",
+       "key": "Y17",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Halloween Pumpkin Card}}",
+       "key": "Y18",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|IdleOn 4th Anniversary Card}}",
+       "key": "Y19",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bort The Cornhusk Card}}",
+       "key": "Y20",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Big Ol Giftmas Box Card}}",
+       "key": "Y21",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Luckulyte Card}}",
+       "key": "Y22",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Potluck Card}}",
+       "key": "Y23",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|IdleOn 5th Anniversary Card}}",
+       "key": "Y24",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Halloween Grave Card}}",
+       "key": "Y25",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Event"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{ItemDisplay|Sparkie Ore Card}}",
+       "key": "K1",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{25 per level}% Mining Effncy Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2500}} · {{Numdisplay|25000}} · {{Numdisplay|250000}} · {{Numdisplay|2500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Flintil Ore Card}}",
+       "key": "K2",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|20000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{80 per level}% Mining EXP Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}} · {{Numdisplay|8000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lunarite Ore Card}}",
+       "key": "K3",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{50 per level}% Mining Effncy Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Celestium Ore Card}}",
+       "key": "K4",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{5 per level}% Multi Ore Drop (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Faberge Ore Card}}",
+       "key": "K5",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{150 per level}% Mining EXP Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}} · {{Numdisplay|15000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Vampirium Ore Card}}",
+       "key": "K6",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|350000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{75 per level}% Mining Effncy Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|7500}} · {{Numdisplay|75000}} · {{Numdisplay|750000}} · {{Numdisplay|7500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Glausse Ore Card}}",
+       "key": "K7",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{100 per level}% Mining Effncy Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}} · {{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Evermere Ore Card}}",
+       "key": "K8",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{250 per level}% Mining EXP Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25000}} · {{Numdisplay|250000}} · {{Numdisplay|2500000}} · {{Numdisplay|25000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Molt Ore Card}}",
+       "key": "K9",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{7 per level}% Multi Ore Drop (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|700}} · {{Numdisplay|7000}} · {{Numdisplay|70000}} · {{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bauble Ore Card}}",
+       "key": "K10",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{300 per level}% Mining EXP Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|3000000}} · {{Numdisplay|30000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Gemerald Ore Card}}",
+       "key": "K11",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{150 per level}% Mining Effncy Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}} · {{Numdisplay|15000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Topazium Ore Card}}",
+       "key": "K12",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|10000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{500 per level}% Mining EXP Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|5000000}} · {{Numdisplay|50000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Quartz Ore Card}}",
+       "key": "K13",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{200 per level}% Mining Effncy Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|2000000}} · {{Numdisplay|20000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Behemoure Ore Card}}",
+       "key": "K14",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|35000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{18 per level}% Multi Ore Drop (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1800}} · {{Numdisplay|18000}} · {{Numdisplay|180000}} · {{Numdisplay|1800000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 81045
+  },
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Halloween Pumpkin Card}}",
+       "key": "Y18",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Falloween Pumpkin Card",
+         "after": "Halloween Pumpkin Card"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{ItemDisplay|Halloween Grave Card}}",
+       "key": "Y25",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Total Damage (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 3525
+  },
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Magni Pufferfin Card}}",
+       "key": "J22",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{1 per level}% Drop Rate Multi",
+         "after": "+{5 per level}% Lumi Hourly Gains (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{ItemDisplay|Burned Tunnel Card}}",
+       "key": "F51",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|4000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{30 per level}% Spelunking EXP"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|3000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 5360
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Card",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Verminous Card}}",
+       "key": "Z27",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Masterclass Drops (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 2615
+  },
+  {
+   "build": "1.18",
+   "old": "1.17b",
+   "tables": [
+    {
+     "name": "Card",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Crystal Glunko Card}}",
+       "key": "H17",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{6 per level}% Total Drop Rate (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 2620
+  },
+  {
+   "build": "1.15",
+   "old": "1.14a",
+   "tables": [
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Dreadnaught Captain Card}}",
+       "key": "J24",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "before": "{{Numdisplay|100000000}}",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "Effect",
+         "before": "+{1 per level}% Drop Rate Multi",
+         "after": "+{10 per level}% Spelunk Amber (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 3775
+  },
+  {
+   "build": "1.13",
+   "old": "1.12a",
+   "tables": [
+    {
+     "name": "Card",
+     "new": [
+      {
+       "name": "{{ItemDisplay|IdleOn 5th Anniversary Card}}",
+       "key": "Y24",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{5 per level}% Gold Food Effect (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 2635
+  },
+  {
+   "build": "1.11a",
+   "old": "1.11",
+   "tables": [
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Glowfish Card}}",
+       "key": "J20",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{1 per level}% Drop Rate Multi",
+         "after": "+{3 per level}% Research EXP (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 3160
+  },
+  {
+   "build": "1.09",
+   "old": "1.08",
+   "tables": [
+    {
+     "name": "Card",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Luckulyte Card}}",
+       "key": "Y22",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{3 per level}% Drop Rate (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Potluck Card}}",
+       "key": "Y23",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{4 per level}% Money from Monsters"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 4565
+  },
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Valenslime Card}}",
+       "key": "Y3",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Valentslime Card",
+         "after": "Valenslime Card"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 1290
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|One Way Opening Card}}",
+       "key": "F48",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "before": "{{Numdisplay|50000}}",
+         "after": "{{Numdisplay|40000}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{ItemDisplay|Plunder Cranny Card}}",
+       "key": "F49",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{2 per level}% Spelunking AFK Gain"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Kelp Forest Card}}",
+       "key": "F50",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{15 per level}% Spelunking EXP"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Trench Fish Card}}",
+       "key": "J13",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Research EXP (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Boomy Mine Card}}",
+       "key": "J14",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{20 per level}% Gaming Bit Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pirate Underling Card}}",
+       "key": "J15",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{10 per level}% Flaggy Rate Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Eggroll Card}}",
+       "key": "J16",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|900000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{2 per level}% Research EXP (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Jellofish Card}}",
+       "key": "J17",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{50 per level}% Farming EVO Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Kelpfish Card}}",
+       "key": "J18",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|3500000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{5 per level}% Class EXP Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mantaray Card}}",
+       "key": "J19",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|6000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Drop Rate Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Glowfish Card}}",
+       "key": "J20",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|10000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Drop Rate Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Ancientfish Card}}",
+       "key": "J21",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Drop Rate Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Magni Pufferfin Card}}",
+       "key": "J22",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|30000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Drop Rate Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pirate Deckhand Card}}",
+       "key": "J23",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Research AFK gain (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dreadnaught Captain Card}}",
+       "key": "J24",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Drop Rate Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 30755
+  },
+  {
+   "build": "1.04",
+   "old": "1.03c",
+   "tables": [
+    {
+     "name": "Card",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Big Ol Giftmas Box Card}}",
+       "key": "Y21",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{2 per level}% Catching Away Gains"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 2580
+  },
+  {
+   "build": "1.00e",
+   "old": "1.00d",
+   "tables": [
+    {
+     "name": "Card",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Bort The Cornhusk Card}}",
+       "key": "Y20",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{4 per level}% Gold Food Effect (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 2610
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "97",
+       "key": "97",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Spelunking EXP"
+        }
+       ]
+      },
+      {
+       "name": "98",
+       "key": "98",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Spelunking Efficiency"
+        }
+       ]
+      },
+      {
+       "name": "99",
+       "key": "99",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Spelunking AFK Gain"
+        }
+       ]
+      },
+      {
+       "name": "100",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Class EXP Multi"
+        }
+       ]
+      },
+      {
+       "name": "101",
+       "key": "101",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Drop Rate Multi"
+        }
+       ]
+      }
+     ],
+     "table": "Card Bonus",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardBonusRepo"
+    },
+    {
+     "name": "Card",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Lustre Ore Card}}",
+       "key": "D4",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Tundra Logs Card}}",
+       "key": "D8",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Wispy Lumber Card}}",
+       "key": "F2",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Alien Hive Chunk Card}}",
+       "key": "F13",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Cubed Logs Card}}",
+       "key": "F12",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Skelefish Card}}",
+       "key": "F20",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Sand Shark Card}}",
+       "key": "F21",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Manta Ray Card}}",
+       "key": "F22",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Kraken Card}}",
+       "key": "F23",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mosquisnow Card}}",
+       "key": "F8",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Flycicle Card}}",
+       "key": "F9",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Worker Bee Card}}",
+       "key": "F14",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Rooted Soul Card}}",
+       "key": "F3",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Frigid Soul Card}}",
+       "key": "F10",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mousey Card}}",
+       "key": "F4",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Owlio Card}}",
+       "key": "F5",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Hard Resources",
+         "after": "Medium Resources"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Poisonic Frog Card}}",
+       "key": "X0",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Globohopper Card}}",
+       "key": "X1",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|King Frog Card}}",
+       "key": "X2",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lava Slimer Card}}",
+       "key": "X14",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chromatium Frog Card}}",
+       "key": "X15",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Eldritch Croaker Card}}",
+       "key": "X22",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Grandfrogger Card}}",
+       "key": "X3",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Rotting Grandfrogger Card}}",
+       "key": "X4",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Forlorn Grandfrogger Card}}",
+       "key": "X5",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Vengeful Grandfrogger Card}}",
+       "key": "X21",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Target Card}}",
+       "key": "X6",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Grumblo Card}}",
+       "key": "X7",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Beefie Card}}",
+       "key": "X9",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lazlo Card}}",
+       "key": "X16",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Cactopunk Card}}",
+       "key": "X8",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Crescent Spud Card}}",
+       "key": "X10",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Snakenhotep Card}}",
+       "key": "X11",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enraged Snakenhotep Card}}",
+       "key": "X12",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Inevitable Snakenhotep Card}}",
+       "key": "X13",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Ice Guard Card}}",
+       "key": "X17",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Glaciaxus Card}}",
+       "key": "X18",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Golden Glaciaxus Card}}",
+       "key": "X19",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Caustic Glaciaxus Card}}",
+       "key": "X20",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Shimmerfin Deep",
+         "after": "Dungeons"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Glunko The Massive Card}}",
+       "key": "Z26",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Baba Yaga Card}}",
+       "key": "Z0",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dr Defecaus Card}}",
+       "key": "Z1",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Boop Card}}",
+       "key": "A15",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Amarok Card}}",
+       "key": "Z2",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Amarok Card}}",
+       "key": "Z4",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Radiant Amarok Card}}",
+       "key": "Z14",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Biggie Hours Card}}",
+       "key": "Z5",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|King Doot Card}}",
+       "key": "Z6",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Efaunt Card}}",
+       "key": "Z3",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Efaunt Card}}",
+       "key": "Z7",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Gilded Efaunt Card}}",
+       "key": "Z15",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dilapidated Slush Card}}",
+       "key": "Z12",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chizoar Card}}",
+       "key": "Z8",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Chizoar Card}}",
+       "key": "Z9",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Blighted Chizoar Card}}",
+       "key": "Z16",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mutated Mush Card}}",
+       "key": "Z13",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Massive Troll Card}}",
+       "key": "Z10",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Troll Card}}",
+       "key": "Z11",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Blitzkrieg Troll Card}}",
+       "key": "Z17",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Domeo Magmus Card}}",
+       "key": "Z24",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Kattlekruk Card}}",
+       "key": "Z18",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Kattlekruk Card}}",
+       "key": "Z19",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Sacrilegious Kattlekruk Card}}",
+       "key": "Z20",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Demented Spiritlord Card}}",
+       "key": "Z25",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Emperor Card}}",
+       "key": "Z21",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chaotic Emperor Card}}",
+       "key": "Z22",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Sovereign Emperor Card}}",
+       "key": "Z23",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Dungeons",
+         "after": "Bosses"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Ghost Card}}",
+       "key": "Y0",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giftmas Blobulyte Card}}",
+       "key": "Y1",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Meaning of Giftmas Card}}",
+       "key": "Y2",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Valenslime Card}}",
+       "key": "Y3",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Loveulyte Card}}",
+       "key": "Y4",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chocco Box Card}}",
+       "key": "Y5",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giant Rose Card}}",
+       "key": "Y15",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Floofie Card}}",
+       "key": "Y6",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Shell Snake Card}}",
+       "key": "Y7",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Egggulyte Card}}",
+       "key": "Y8",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Egg Capsule Card}}",
+       "key": "Y9",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Plasti Doug Card}}",
+       "key": "Y13",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mr Blueberry Card}}",
+       "key": "Y10",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Coastiolyte Card}}",
+       "key": "Y11",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Summer Spirit Card}}",
+       "key": "Y12",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Golden Giftmas Box Card}}",
+       "key": "Y14",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bubbulyte Card}}",
+       "key": "Y16",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Spring Splendor Card}}",
+       "key": "Y17",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Halloween Pumpkin Card}}",
+       "key": "Y18",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|IdleOn 4th Anniversary Card}}",
+       "key": "Y19",
+       "fields": [
+        {
+         "label": "Category",
+         "before": "Bosses",
+         "after": "Event"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{ItemDisplay|Prehistrium Ore Card}}",
+       "key": "F44",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{5 per level}% Mining Away Gains"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Seaweed Logs Card}}",
+       "key": "F40",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{5 per level}% Choppin Away Gains"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Fractal Fly Card}}",
+       "key": "F46",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{8 per level}% Total Catching Efficiency"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Tuttle Card}}",
+       "key": "F47",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{15 per level}% Shiny Critter Chance"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Deepsea Soul Card}}",
+       "key": "F45",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{50 per level} Starting Pts in Worship"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Fearful Tunnel Card}}",
+       "key": "F41",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{4 per level}% Spelunking EXP"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Decaying Crevasse Card}}",
+       "key": "F42",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{8 per level}% Spelunking Efficiency"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Buried Church Card}}",
+       "key": "F43",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{2 per level}% Spelunking AFK Gain"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|One Way Opening Card}}",
+       "key": "F48",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{8 per level}% Spelunking EXP"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Equinox Broadbass Card}}",
+       "key": "J1",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{7 per level}% Spelunking Efficiency"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|700}} · {{Numdisplay|7000}} · {{Numdisplay|70000}} · {{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Doodlefish Card}}",
+       "key": "J2",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|7000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{3 per level}% Total Damage Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Eamsy Earl Card}}",
+       "key": "J3",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|8500}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{3 per level}% Class EXP Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Shellslug Card}}",
+       "key": "J4",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|11000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{3 per level}% Spelunking AFK Gain"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Balloonfish Card}}",
+       "key": "J5",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{4 per level}% Spelunk POW (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Noble Clam Card}}",
+       "key": "J6",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{3 per level}% Spelunking EXP"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Litterfish Card}}",
+       "key": "J7",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|35000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{5 per level}% Spelunk Amber (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pufferblob Card}}",
+       "key": "J8",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|65000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{3 per level}% Class EXP Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Demonblub Card}}",
+       "key": "J9",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{2 per level}% Daily Coral (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Spearfish Card}}",
+       "key": "J10",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{2 per level}% Stamina Regen (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Coralcave Crab Card}}",
+       "key": "J11",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Gallery Bonus (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Coralcave Guardian Card}}",
+       "key": "J12",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|400000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1 per level}% Drop Rate Multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Crystal Cuttlefish Card}}",
+       "key": "J99",
+       "fields": [
+        {
+         "label": "Tier requirement",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Effect",
+         "after": "+{1.5 per level}% Damage Multi (Passive)"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|150}} · {{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card",
+     "place": [
+      "Cards",
+      "Cards"
+     ],
+     "repository": "CardRepo"
+    }
+   ],
+   "size": 110660
+  }
+ ]
+}

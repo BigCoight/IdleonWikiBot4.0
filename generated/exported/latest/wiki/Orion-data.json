@@ -1,0 +1,241 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "upgrades": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Orion Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Feather Generation",
+     "text": "Generates } feather per second",
+     "unlock": 100,
+     "fill_per_level": 1,
+     "cost_formula": "5 * L * pow(1.1, L)",
+     "image_file": "Orion Upgrade 1.png"
+    },
+    {
+     "name": "Bonuses of Orion",
+     "text": "Gain a permanent bonus in the real game! This upgrade never resets.",
+     "unlock": 1000,
+     "fill_per_level": 0,
+     "cost_formula": "350 * pow(25, L)",
+     "image_file": "Orion Upgrade 2.png"
+    },
+    {
+     "name": "Feather Multiplier",
+     "text": "Boosts feather generation by +}%",
+     "unlock": 2500,
+     "fill_per_level": 5,
+     "cost_formula": "500 * pow(1.11, L)",
+     "image_file": "Orion Upgrade 3.png"
+    },
+    {
+     "name": "Feather Cheapener",
+     "text": "All feather upgrades are @% cheaper",
+     "unlock": 30000,
+     "fill_per_level": 10,
+     "cost_formula": "1 / (1 + 10 * L / 100) * 3000 * pow(1.16, L)",
+     "image_file": "Orion Upgrade 4.png"
+    },
+    {
+     "name": "Feather Restart",
+     "text": "Reset almost all Upgrades and Feathers. Generate {x Feathers",
+     "unlock": 750000,
+     "fill_per_level": 0,
+     "cost_formula": "1000000 * pow(14, L)",
+     "image_file": "Orion Upgrade 5.png"
+    },
+    {
+     "name": "Super Feather Production",
+     "text": "Generates +} more feathers per second",
+     "unlock": 10000000,
+     "fill_per_level": 5,
+     "cost_formula": "2000000 * pow(1.12, L)",
+     "image_file": "Orion Upgrade 6.png"
+    },
+    {
+     "name": "Shiny Feathers",
+     "text": "Rare chance for a Shiny Feather, each one gives +}% feather generation",
+     "unlock": 250000000,
+     "fill_per_level": 1,
+     "cost_formula": "5000000 * pow(1.4, L)",
+     "image_file": "Orion Upgrade 7.png"
+    },
+    {
+     "name": "Super Feather Cheapener",
+     "text": "All feather upgrades are }% cheaper",
+     "unlock": 5000000000,
+     "fill_per_level": 20,
+     "cost_formula": "1 / (1 + 20 * L / 100) * 50000000 * pow(1.27, L)",
+     "image_file": "Orion Upgrade 8.png"
+    },
+    {
+     "name": "The Great Mega Reset",
+     "text": "Reset almost everything. Gain a permanent Megafeather",
+     "unlock": 100000000000,
+     "fill_per_level": 0,
+     "cost_formula": "250000000000 * pow(20, L)",
+     "image_file": "Orion Upgrade 9.png"
+    }
+   ],
+   "constant": {
+    "discount_per_level": 10,
+    "restart": "{3^(resets + 1)}"
+   },
+   "fields": [
+    "cost_formula",
+    "discount_per_level",
+    "fill_per_level",
+    "image_file",
+    "name",
+    "restart",
+    "text",
+    "unlock"
+   ]
+  },
+  "bonuses": {
+   "key": "position",
+   "notes": {
+    "page": "Data:Orion Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "position": 1,
+     "bonus": "+{% Class XP",
+     "amount": 5,
+     "image_file": "Orion_Bonus_1.png"
+    },
+    {
+     "position": 2,
+     "bonus": "+{ Base DMG",
+     "amount": 10,
+     "image_file": "Orion_Bonus_2.png"
+    },
+    {
+     "position": 3,
+     "bonus": "+{% Total DMG",
+     "amount": 2,
+     "image_file": "Orion_Bonus_3.png"
+    },
+    {
+     "position": 4,
+     "bonus": "+{% Skill XP",
+     "amount": 4,
+     "image_file": "Orion_Bonus_4.png"
+    },
+    {
+     "position": 5,
+     "bonus": "+{% Drop Rate",
+     "amount": 1,
+     "image_file": "Orion_Bonus_5.png"
+    },
+    {
+     "position": 6,
+     "bonus": "+{ All Stat",
+     "amount": 2,
+     "image_file": "Orion_Bonus_6.png"
+    }
+   ],
+   "fields": [
+    "amount",
+    "bonus",
+    "image_file",
+    "position"
+   ]
+  },
+  "megas": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Orion Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Maple Megafeather",
+     "description": "Multiplies all Feather generation by 10x. Multiplicative, so extra powerful!",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 1.png"
+    },
+    {
+     "name": "Amethyst Megafeather",
+     "description": "Boosts all of Orion's Bonuses by double their base amount.",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 2.png"
+    },
+    {
+     "name": "Frostraven Megafeather",
+     "description": "All upgrades cost 1% less feathers per LV of Feather Generation.",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 3.png"
+    },
+    {
+     "name": "Phoenix Megafeather",
+     "description": "Instead of double, all of Orion's Bonuses are now triple.",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 4.png"
+    },
+    {
+     "name": "Obsidian Megafeather",
+     "description": "The Feather Cheapener upgrades now give +2 and +4 Feathers/sec each LV, respectively.",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 5.png"
+    },
+    {
+     "name": "Evergreen Megafeather",
+     "description": "Forget triple, Orion's Bonuses are now quadruple!",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 6.png"
+    },
+    {
+     "name": "Pristine Megafeather",
+     "description": "The upgrade Feather Restart now gives a 5x feather bonus instead of the previous 3x.",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 7.png"
+    },
+    {
+     "name": "Lavathian Megafeather",
+     "description": "Quadruple? Pfft more like Noobruple, Orion's Bonuses are now Quintuple as big, that's 5x!",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 8.png"
+    },
+    {
+     "name": "Midas Megafeather",
+     "description": "The cost of Feather Generation upgrade now goes up 25% slower.",
+     "repeat_first": null,
+     "repeat_step": null,
+     "image_file": "Orion Megafeather 9.png"
+    },
+    {
+     "name": "Fractal Megafeather",
+     "description": "Orion's bonuses are now {x higher than they were at first.",
+     "repeat_first": 6,
+     "repeat_step": 0.5,
+     "image_file": "Orion Megafeather 10.png"
+    }
+   ],
+   "fields": [
+    "description",
+    "image_file",
+    "name",
+    "repeat_first",
+    "repeat_step"
+   ]
+  }
+ }
+}

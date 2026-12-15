@@ -1,0 +1,875 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "General",
+ "system": "Skills",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Skilling Node",
+     "changed": [
+      {
+       "name": "Toilet Tree",
+       "key": "ToiletTree",
+       "picture": "Toilet Tree.png",
+       "fields": [
+        {
+         "label": "Areas 1",
+         "before": "Poopy Sewers",
+         "after": "Ploppy Sewers"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Sparkie",
+       "key": "Ore1",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|75000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|10000000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|18750000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|749321132813}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 12000000000000 · 2) 60750000000000 · 3) 192000000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Firespark Gulch"
+        }
+       ]
+      },
+      {
+       "name": "Flintil",
+       "key": "Ore2",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|25000000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|500000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|19981896875000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 320000000000000 · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Firespark Gulch"
+        }
+       ]
+      },
+      {
+       "name": "Lunarite",
+       "key": "Ore3",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|600000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|150000000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Astronomer Passageway"
+        }
+       ]
+      },
+      {
+       "name": "Celestium",
+       "key": "Ore4",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|500000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Astronomer Passageway"
+        }
+       ]
+      },
+      {
+       "name": "Faberge",
+       "key": "Ore5",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|3000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|4000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Dwarven Upper Village"
+        }
+       ]
+      },
+      {
+       "name": "Vampirium",
+       "key": "Ore6",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|500000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|30000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Dwarven Upper Village"
+        }
+       ]
+      },
+      {
+       "name": "Glausse",
+       "key": "Ore7",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|25000000000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|250000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Dwarven Lower Village"
+        }
+       ]
+      },
+      {
+       "name": "Evermere",
+       "key": "Ore8",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|75000000000000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|1000000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Dwarven Lower Village · 2) Blunder Mountain Core"
+        }
+       ]
+      },
+      {
+       "name": "Molt",
+       "key": "Ore9",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|100000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|5000000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Crimsondrop Cave"
+        }
+       ]
+      },
+      {
+       "name": "Bauble",
+       "key": "Ore10",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|900000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|60000000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Crimsondrop Cave"
+        }
+       ]
+      },
+      {
+       "name": "Gemerald",
+       "key": "Ore11",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|500000000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Glistening Gallows"
+        }
+       ]
+      },
+      {
+       "name": "Topazium",
+       "key": "Ore12",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|4000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|1250000000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Glistening Gallows"
+        }
+       ]
+      },
+      {
+       "name": "Quartz",
+       "key": "Ore13",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|5000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|7500000000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Blunder Mountain Core"
+        }
+       ]
+      },
+      {
+       "name": "Behemoure",
+       "key": "Ore14",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|1000000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|50000000000000000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) -- · 2) -- · 3) --"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Blunder Mountain Core"
+        }
+       ]
+      }
+     ],
+     "table": "Skilling Node",
+     "place": [
+      "General",
+      "Skills"
+     ],
+     "repository": "SkillingNodeRepo"
+    }
+   ],
+   "size": 27815
+  },
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Skilling Node",
+     "new": [
+      {
+       "name": "Burned Tunnel",
+       "key": "Spelunking6",
+       "picture": "Chapter Seven 'Burning Crusade'.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|100000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|25000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|999094843750}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 16000000000000 · 2) 81000000000000 · 3) 256000000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Molten Edge"
+        }
+       ]
+      }
+     ],
+     "table": "Skilling Node",
+     "place": [
+      "General",
+      "Skills"
+     ],
+     "repository": "SkillingNodeRepo"
+    }
+   ],
+   "size": 3350
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Skilling Node",
+     "changed": [
+      {
+       "name": "One Way Opening",
+       "key": "Spelunking3",
+       "picture": "One Way Opening.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|5000000}}",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|1250000}}",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|49954743}}",
+         "after": "{{Numdisplay|19981897}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|800000000}}",
+           "after": "{{Numdisplay|320000000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|4050000000}}",
+           "after": "{{Numdisplay|1620000000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|12800000000}}",
+           "after": "{{Numdisplay|5120000000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Plunder Cranny",
+       "key": "Spelunking4",
+       "picture": "Chapter Five 'Sunken Plunder'.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|15000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|3750000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|149864227}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 2400000000 · 2) 12150000000 · 3) 38400000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Pirate Upper Deck"
+        }
+       ]
+      },
+      {
+       "name": "Kelp Forest",
+       "key": "Spelunking5",
+       "picture": "Chapter Six 'Kelp Primeval'.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|500000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|125000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|4995474219}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 80000000000 · 2) 405000000000 · 3) 1280000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Where the Kelp Meets Trench"
+        }
+       ]
+      }
+     ],
+     "table": "Skilling Node",
+     "place": [
+      "General",
+      "Skills"
+     ],
+     "repository": "SkillingNodeRepo"
+    }
+   ],
+   "size": 9505
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Skilling Node",
+     "new": [
+      {
+       "name": "Prehistrium",
+       "key": "Prehistrium",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|1200000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|300000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|11989138125}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 192000000000 · 2) 972000000000 · 3) 3072000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Balloon Bay"
+        }
+       ]
+      },
+      {
+       "name": "Ancient Seaweed",
+       "key": "Tree14",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|500000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|19981896875}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 320000000000 · 2) 1620000000000 · 3) 5120000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Doodle Reef"
+        }
+       ]
+      },
+      {
+       "name": "Litterbug",
+       "key": "Bug15",
+       "picture": "Litterbug.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2000000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|110000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|500000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|19981896875}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 320000000000 · 2) 1620000000000 · 3) 5120000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Plastic Basin"
+        },
+        {
+         "label": "Nest",
+         "after": "Litter Nest"
+        }
+       ]
+      },
+      {
+       "name": "Fearful Tunnel",
+       "key": "Spelunking0",
+       "picture": "Fearful Tunnel.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 16000 · 2) 81000 · 3) 256000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Refraction Bend"
+        }
+       ]
+      },
+      {
+       "name": "Decaying Crevasse",
+       "key": "Spelunking1",
+       "picture": "Decaying Crevasse.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|625}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|24978}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 400000 · 2) 2025000 · 3) 6400000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Barnacle Curb"
+        }
+       ]
+      },
+      {
+       "name": "Buried Church",
+       "key": "Spelunking2",
+       "picture": "Buried Church.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|999095}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 16000000 · 2) 81000000 · 3) 256000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Middle of Nowhere"
+        }
+       ]
+      },
+      {
+       "name": "One Way Opening",
+       "key": "Spelunking3",
+       "picture": "One Way Opening.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|1250000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|49954743}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 800000000 · 2) 4050000000 · 3) 12800000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Coralcave Perimeter"
+        }
+       ]
+      }
+     ],
+     "table": "Skilling Node",
+     "place": [
+      "General",
+      "Skills"
+     ],
+     "repository": "SkillingNodeRepo"
+    }
+   ],
+   "size": 17900
+  }
+ ]
+}

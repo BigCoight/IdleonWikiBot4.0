@@ -1,0 +1,996 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "summary": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Guilds Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Guild Gifts",
+     "max_level": 100,
+     "effect_text": "+{% chance for an extra Guild Gift to be added to your Storage Chest every week.",
+     "curve": {
+      "kind": "decay",
+      "x1": 700,
+      "x2": 100
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": null,
+     "needs_level": null,
+     "icon_file": "Guild Gifts.png"
+    },
+    {
+     "name": "Stat Runes",
+     "max_level": 50,
+     "effect_text": "+{ Total All Stats",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Guild Gifts",
+     "needs_level": 2,
+     "icon_file": "Stat Runes.png"
+    },
+    {
+     "name": "Rucksack",
+     "max_level": 50,
+     "effect_text": "+{% Total Carry Cap",
+     "curve": {
+      "kind": "decay",
+      "x1": 70,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Stat Runes",
+     "needs_level": 4,
+     "icon_file": "Rucksack.png"
+    },
+    {
+     "name": "Power of Pow",
+     "max_level": 50,
+     "effect_text": "+{ Weapon Power",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Rucksack",
+     "needs_level": 5,
+     "icon_file": "Power of Pow.png"
+    },
+    {
+     "name": "REM Fighting",
+     "max_level": 50,
+     "effect_text": "+{% Fight AFK gain rate",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Power of Pow",
+     "needs_level": 8,
+     "icon_file": "REM Fighting.png"
+    },
+    {
+     "name": "Make or Break",
+     "max_level": 50,
+     "effect_text": "+{% Production Rate in Town Skills",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "REM Fighting",
+     "needs_level": 10,
+     "icon_file": "Make or Break.png"
+    },
+    {
+     "name": "Multi Tool",
+     "max_level": 50,
+     "effect_text": "+{% Total Skill Efficiency",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Rucksack",
+     "needs_level": 5,
+     "icon_file": "Multi Tool.png"
+    },
+    {
+     "name": "Sleepy Skiller",
+     "max_level": 50,
+     "effect_text": "+{% Skill AFK gain rate",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Multi Tool",
+     "needs_level": 8,
+     "icon_file": "Sleepy Skiller.png"
+    },
+    {
+     "name": "Coin Supercharger",
+     "max_level": 100,
+     "effect_text": "+{% Cash for each world you've reached",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 20
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Sleepy Skiller",
+     "needs_level": 5,
+     "icon_file": "Coin Supercharger.png"
+    },
+    {
+     "name": "Bonus GP for small guilds",
+     "max_level": 50,
+     "effect_text": "+}% GP earned if your guild has ] members or less. Upgrading this DECREASES the bonus % GP, but raises the Cap",
+     "curve": {
+      "kind": "decay",
+      "x1": 200,
+      "x2": 50
+     },
+     "inverse_curve": {
+      "kind": "decay",
+      "x1": -200,
+      "x2": 50,
+      "base": 100
+     },
+     "members_curve": {
+      "kind": "add",
+      "per": 1,
+      "base": 10
+     },
+     "needs": "Guild Gifts",
+     "needs_level": 2,
+     "icon_file": "Bonus GP for small guilds.png"
+    },
+    {
+     "name": "Gold Charm",
+     "max_level": 50,
+     "effect_text": "+{% Total Drop Rate",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Guild Gifts",
+     "needs_level": 2,
+     "icon_file": "Gold Charm.png"
+    },
+    {
+     "name": "Star Dazzle",
+     "max_level": 50,
+     "effect_text": "+{ Star Talent Points",
+     "curve": {
+      "kind": "decay",
+      "x1": 120,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Gold Charm",
+     "needs_level": 4,
+     "icon_file": "Star Dazzle.png"
+    },
+    {
+     "name": "C2 Card Spotter",
+     "max_level": 50,
+     "effect_text": "+{% Card Drop Rate",
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Star Dazzle",
+     "needs_level": 5,
+     "icon_file": "C2 Card Spotter.png"
+    },
+    {
+     "name": "Bestone",
+     "max_level": 50,
+     "effect_text": "+{% Stone Upgrade Success chance",
+     "curve": {
+      "kind": "decay",
+      "x1": 16,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "C2 Card Spotter",
+     "needs_level": 8,
+     "icon_file": "Bestone.png"
+    },
+    {
+     "name": "Skilley Skillet",
+     "max_level": 200,
+     "effect_text": "+{% Skill EXP for all skills",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 120
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Bestone",
+     "needs_level": 5,
+     "icon_file": "Skilley Skillet.png"
+    },
+    {
+     "name": "Craps",
+     "max_level": 50,
+     "effect_text": "+{% chance to get an AFK Reroll",
+     "curve": {
+      "kind": "decay",
+      "x1": 28,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Star Dazzle",
+     "needs_level": 5,
+     "icon_file": "Craps.png"
+    },
+    {
+     "name": "Anotha One",
+     "max_level": 50,
+     "effect_text": "+{% chance for 2x EXP when claiming AFK",
+     "curve": {
+      "kind": "decay",
+      "x1": 26,
+      "x2": 50
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Craps",
+     "needs_level": 8,
+     "icon_file": "Anotha One.png"
+    },
+    {
+     "name": "Wait A Minute",
+     "max_level": 0,
+     "effect_text": "+{% Nothing Yet",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "inverse_curve": null,
+     "members_curve": null,
+     "needs": "Anotha One",
+     "needs_level": 5,
+     "icon_file": "Wait A Minute.png"
+    }
+   ],
+   "fields": [
+    "curve",
+    "effect_text",
+    "icon_file",
+    "inverse_curve",
+    "max_level",
+    "members_curve",
+    "name",
+    "needs",
+    "needs_level"
+   ]
+  },
+  "tasks": {
+   "key": "name",
+   "filters": [
+    "kind"
+   ],
+   "notes": {
+    "page": "Data:Guilds Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Defeat Monsters",
+     "kind": "daily",
+     "objective": 300
+    },
+    {
+     "name": "W1 Daily Task",
+     "kind": "daily",
+     "objective": 1
+    },
+    {
+     "name": "W2 Daily Task",
+     "kind": "daily",
+     "objective": 1
+    },
+    {
+     "name": "Defeat any Boss",
+     "kind": "weekly",
+     "objective": 20
+    },
+    {
+     "name": "Claim 5+ Hour AFK gain",
+     "kind": "weekly",
+     "objective": 35
+    },
+    {
+     "name": "Claim Guild Points",
+     "kind": "weekly",
+     "objective": 250
+    },
+    {
+     "name": "Choppin Minigame Score",
+     "kind": "daily",
+     "objective": 20
+    },
+    {
+     "name": "Pick up Item Drops",
+     "kind": "daily",
+     "objective": 300
+    },
+    {
+     "name": "Play W1 Colosseum",
+     "kind": "daily",
+     "objective": 1
+    },
+    {
+     "name": "Play W2 Colosseum",
+     "kind": "daily",
+     "objective": 1
+    },
+    {
+     "name": "Defeat a World Boss",
+     "kind": "daily",
+     "objective": 1
+    },
+    {
+     "name": "Fishing Minigame Score",
+     "kind": "daily",
+     "objective": 4
+    },
+    {
+     "name": "Sign Post Office Order",
+     "kind": "daily",
+     "objective": 1
+    },
+    {
+     "name": "Catching Minigame Score",
+     "kind": "daily",
+     "objective": 11
+    },
+    {
+     "name": "Mining Minigame Score",
+     "kind": "daily",
+     "objective": 5
+    },
+    {
+     "name": "Play Party Dungeon",
+     "kind": "daily",
+     "objective": 1
+    },
+    {
+     "name": "Collect Cards",
+     "kind": "weekly",
+     "objective": 25
+    },
+    {
+     "name": "Defeat Crystal Mobs",
+     "kind": "weekly",
+     "objective": 5
+    },
+    {
+     "name": "Defeat a Chaotic Boss",
+     "kind": "weekly",
+     "objective": 1
+    },
+    {
+     "name": "Play Party Dungeons",
+     "kind": "weekly",
+     "objective": 4
+    }
+   ],
+   "shared": {
+    "by": [
+     "kind"
+    ],
+    "values": {
+     "=daily": {
+      "gp": 10
+     },
+     "=weekly": {
+      "gp": 30
+     }
+    }
+   },
+   "fields": [
+    "gp",
+    "kind",
+    "name",
+    "objective"
+   ]
+  },
+  "giftbox": {
+   "key": "position",
+   "notes": {
+    "page": "Data:Guilds Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "position": 1,
+     "item": "Ultra Unboxer",
+     "type": "Trophy",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.002,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 2,
+     "item": "Decent EXP Potion",
+     "type": "Boost Food",
+     "quantity": 400,
+     "low": null,
+     "high": null,
+     "chance": 0.0028,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 3,
+     "item": "Average EXP Potion",
+     "type": "Boost Food",
+     "quantity": 400,
+     "low": null,
+     "high": null,
+     "chance": 0.1772,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 4,
+     "item": "Gem",
+     "type": "Gem",
+     "quantity": 25,
+     "low": null,
+     "high": null,
+     "chance": 0.128,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 5,
+     "item": "Gem",
+     "type": "Gem",
+     "quantity": 69,
+     "low": null,
+     "high": null,
+     "chance": 0.012,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 6,
+     "item": "Armor Upgrade Stone C",
+     "type": "Upgrade",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.088,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 7,
+     "item": "Weapon Upgrade Stone II",
+     "type": "Upgrade",
+     "quantity": 3,
+     "low": null,
+     "high": null,
+     "chance": 0.07,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 8,
+     "item": "Armor Upgrade Stone II",
+     "type": "Upgrade",
+     "quantity": 4,
+     "low": null,
+     "high": null,
+     "chance": 0.07,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 9,
+     "item": "Premium LUK Stone",
+     "type": "Upgrade",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.003,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 10,
+     "item": "Warped Helmet Upgrade Stone",
+     "type": "Upgrade",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.022,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 11,
+     "item": "Warped Weapon Upgrade Stone",
+     "type": "Upgrade",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.025,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 12,
+     "item": "Small Experience Balloon",
+     "type": "Exp Balloon",
+     "quantity": null,
+     "low": 1,
+     "high": 4,
+     "chance": 0.08,
+     "quantity_kind": "range"
+    },
+    {
+     "position": 13,
+     "item": "Medium Experience Balloon",
+     "type": "Exp Balloon",
+     "quantity": null,
+     "low": 1,
+     "high": 3,
+     "chance": 0.05,
+     "quantity_kind": "range"
+    },
+    {
+     "position": 14,
+     "item": "Large Experience Balloon",
+     "type": "Exp Balloon",
+     "quantity": null,
+     "low": 1,
+     "high": 2,
+     "chance": 0.02,
+     "quantity_kind": "range"
+    },
+    {
+     "position": 15,
+     "item": "Talent Point Reset Fragment",
+     "type": "Fragment",
+     "quantity": 3,
+     "low": null,
+     "high": null,
+     "chance": 0.05,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 16,
+     "item": "12 HR Time Candy",
+     "type": "Time Candy",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.015,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 17,
+     "item": "4 HR Time Candy",
+     "type": "Time Candy",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.025,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 18,
+     "item": "2 HR Time Candy",
+     "type": "Time Candy",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.05,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 19,
+     "item": "1 HR Time Candy",
+     "type": "Time Candy",
+     "quantity": 1,
+     "low": null,
+     "high": null,
+     "chance": 0.084,
+     "quantity_kind": "one"
+    },
+    {
+     "position": 20,
+     "item": "Gem",
+     "type": "Gem",
+     "quantity": 25,
+     "low": null,
+     "high": null,
+     "chance": 0.026,
+     "quantity_kind": "one"
+    }
+   ],
+   "fields": [
+    "chance",
+    "high",
+    "item",
+    "low",
+    "position",
+    "quantity",
+    "quantity_kind",
+    "type"
+   ]
+  },
+  "bonuses": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Guild Gifts",
+     "text": "+{% chance for an extra Guild Gift to be added to your...",
+     "x1": 700,
+     "x2": 100,
+     "form": "decay",
+     "maxLevel": 100,
+     "needs": null,
+     "needsLevel": 0,
+     "baseCost": 10,
+     "costIncrease": 40,
+     "curve": {
+      "kind": "decay",
+      "x1": 700,
+      "x2": 100
+     },
+     "screenText": "+{% chance for an extra Guild Gift to be added to your Storage Chest every week."
+    },
+    {
+     "name": "Stat Runes",
+     "text": "+{ Total All Stats",
+     "x1": 40,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Guild Gifts",
+     "needsLevel": 2,
+     "baseCost": 20,
+     "costIncrease": 60,
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Rucksack",
+     "text": "+{% Total Carry Cap",
+     "x1": 70,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Stat Runes",
+     "needsLevel": 4,
+     "baseCost": 20,
+     "costIncrease": 70,
+     "curve": {
+      "kind": "decay",
+      "x1": 70,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Power of Pow",
+     "text": "+{ Weapon Power",
+     "x1": 10,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Rucksack",
+     "needsLevel": 5,
+     "baseCost": 20,
+     "costIncrease": 80,
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 50
+     }
+    },
+    {
+     "name": "REM Fighting",
+     "text": "+{% Fight AFK gain rate",
+     "x1": 10,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Power of Pow",
+     "needsLevel": 8,
+     "baseCost": 30,
+     "costIncrease": 90,
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Make or Break",
+     "text": "+{% Production Rate in Town Skills",
+     "x1": 30,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "REM Fighting",
+     "needsLevel": 10,
+     "baseCost": 30,
+     "costIncrease": 100,
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Multi Tool",
+     "text": "+{% Total Skill Efficiency",
+     "x1": 30,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Rucksack",
+     "needsLevel": 5,
+     "baseCost": 20,
+     "costIncrease": 80,
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Sleepy Skiller",
+     "text": "+{% Skill AFK gain rate",
+     "x1": 10,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Multi Tool",
+     "needsLevel": 8,
+     "baseCost": 30,
+     "costIncrease": 90,
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Coin Supercharger",
+     "text": "+{% Cash for each world you've reached",
+     "x1": 20,
+     "x2": 20,
+     "form": "decay",
+     "maxLevel": 100,
+     "needs": "Sleepy Skiller",
+     "needsLevel": 5,
+     "baseCost": 30,
+     "costIncrease": 120,
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 20
+     }
+    },
+    {
+     "name": "Bonus GP for small guilds",
+     "text": "+}% GP earned if your guild has ] members or less...",
+     "x1": 200,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Guild Gifts",
+     "needsLevel": 2,
+     "baseCost": 10,
+     "costIncrease": 10,
+     "curve": {
+      "kind": "decay",
+      "x1": 200,
+      "x2": 50
+     },
+     "inverseCurve": {
+      "kind": "decay",
+      "x1": -200,
+      "x2": 50,
+      "base": 100
+     },
+     "membersCurve": {
+      "kind": "add",
+      "per": 1,
+      "base": 10
+     },
+     "screenText": "+}% GP earned if your guild has ] members or less. Upgrading this DECREASES the bonus % GP, but raises the Cap"
+    },
+    {
+     "name": "Gold Charm",
+     "text": "+{% Total Drop Rate",
+     "x1": 40,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Guild Gifts",
+     "needsLevel": 2,
+     "baseCost": 20,
+     "costIncrease": 60,
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Star Dazzle",
+     "text": "+{ Star Talent Points",
+     "x1": 120,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Gold Charm",
+     "needsLevel": 4,
+     "baseCost": 20,
+     "costIncrease": 70,
+     "curve": {
+      "kind": "decay",
+      "x1": 120,
+      "x2": 50
+     }
+    },
+    {
+     "name": "C2 Card Spotter",
+     "text": "+{% Card Drop Rate",
+     "x1": 60,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Star Dazzle",
+     "needsLevel": 5,
+     "baseCost": 20,
+     "costIncrease": 80,
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Bestone",
+     "text": "+{% Stone Upgrade Success chance",
+     "x1": 16,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "C2 Card Spotter",
+     "needsLevel": 8,
+     "baseCost": 30,
+     "costIncrease": 90,
+     "curve": {
+      "kind": "decay",
+      "x1": 16,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Skilley Skillet",
+     "text": "+{% Skill EXP for all skills",
+     "x1": 30,
+     "x2": 120,
+     "form": "decay",
+     "maxLevel": 200,
+     "needs": "Bestone",
+     "needsLevel": 5,
+     "baseCost": 40,
+     "costIncrease": 150,
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 120
+     }
+    },
+    {
+     "name": "Craps",
+     "text": "+{% chance to get an AFK Reroll",
+     "x1": 28,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Star Dazzle",
+     "needsLevel": 5,
+     "baseCost": 20,
+     "costIncrease": 80,
+     "curve": {
+      "kind": "decay",
+      "x1": 28,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Anotha One",
+     "text": "+{% chance for 2x EXP when claiming AFK",
+     "x1": 26,
+     "x2": 50,
+     "form": "decay",
+     "maxLevel": 50,
+     "needs": "Craps",
+     "needsLevel": 8,
+     "baseCost": 30,
+     "costIncrease": 90,
+     "curve": {
+      "kind": "decay",
+      "x1": 26,
+      "x2": 50
+     }
+    },
+    {
+     "name": "Wait A Minute",
+     "text": "+{% Nothing Yet",
+     "x1": 1,
+     "x2": 0,
+     "form": "add",
+     "maxLevel": 0,
+     "needs": "Anotha One",
+     "needsLevel": 5,
+     "baseCost": 20,
+     "costIncrease": 80,
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    }
+   ],
+   "fields": [
+    "baseCost",
+    "costIncrease",
+    "curve",
+    "form",
+    "inverseCurve",
+    "maxLevel",
+    "membersCurve",
+    "name",
+    "needs",
+    "needsLevel",
+    "screenText",
+    "text",
+    "x1",
+    "x2"
+   ]
+  }
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "General",
+ "system": "Hints",
+ "builds": [
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Hyperion Nebula 偏",
+       "key": "3:0",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "You made it to world 4! This world puts the IDLE back in IdleOn, and features 3 skills dedicated to idle gameplay.<br>Pet Breeding and cooking both require minimal input while continuing for days inbetween play sessions!<br>Even better, the new LAB system allows you to 'deactivate' your players for massive bonuses, allow you to focus on a few characters instead of all of them!",
+         "after": "You made it to world 4! This world puts the IDLE back in IdleOn, and features 3 skills dedicated to idle gameplay.<br>Mob Breeding and cooking both require minimal input while continuing for days inbetween play sessions!<br>Even better, the new LAB system allows you to 'deactivate' your players for massive bonuses, allow you to focus on a few characters instead of all of them!"
+        }
+       ]
+      },
+      {
+       "name": "Cooking 做",
+       "key": "3:1",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Unlock new recipes by selecting spices found from Pet Foraging.<br>After discovering a recipe, you can cook it.<br>Spend these cooked meals at the Menu Diner, or to level up Pet Upgrades.<br>Remember to upgrade your kitchens using spices!",
+         "after": "Unlock new recipes by selecting spices found from Mob Foraging.<br>After discovering a recipe, you can cook it.<br>Spend these cooked meals at the Menu Diner, or to level up Mob Upgrades.<br>Remember to upgrade your kitchens using spices!"
+        }
+       ]
+      },
+      {
+       "name": "Mobs - Hatching 健",
+       "key": "3:3",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Pets - Hatching 健",
+         "after": "Mobs - Hatching 健"
+        },
+        {
+         "label": "Hint",
+         "before": "Use eggs, which refill over time, to breed pets.<br>Pet Power, the number below the pet, is mainly based on your Breeding Lv. It affects its Damage, HP, and Forage Spd.<br>Upgrades in the 'Upgrade' tab are 100% necessary in order to unlock vital multipliers to your 'New Pet Chance'.",
+         "after": "Use eggs, which refill over time, to breed Mobs.<br>Mob Power, the number below the Mob, is mainly based on your Breeding Lv. It affects its Damage, HP, and Forage Spd.<br>Upgrades in the 'Upgrade' tab are 100% necessary in order to unlock vital multipliers to your 'New Mob Chance'."
+        }
+       ]
+      },
+      {
+       "name": "Mobs - Teams 健",
+       "key": "3:4",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Pets - Teams 健",
+         "after": "Mobs - Teams 健"
+        },
+        {
+         "label": "Hint",
+         "before": "The Fenceyard is for Breedability and Shiny Pets. You'll know what these are later.<br>Only 'Forage Type' pets, shown in Green Squares like the Squirrel, will add to your Foraging speed.<br>Unlock the other 4 Fighting Slots in the Arena, unlocked at Lv.8 Breeding",
+         "after": "The Fenceyard is for Breedability and Shiny Mobs. You'll know what these are later.<br>Only 'Forage Type' Mobs, shown in Green Squares like the Squirrel, will add to your Foraging speed.<br>Unlock the other 4 Fighting Slots in the Arena, unlocked at Lv.8 Breeding"
+        }
+       ]
+      },
+      {
+       "name": "DNA Splicing 偷",
+       "key": "3:5",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "The 1st Pet Multiplier is DNA upgrading.<br>You get DNA by 'splicing' AFK gains.<br>YOU MUST HAVE A DNA GUN TOOL EQUIPPED TO SPLICE. You can buy your 1st gun from the town shop.<br>The amount of DNA from splicing is based on the number of kills you got while AFK.",
+         "after": "The 1st Mob Multiplier is DNA upgrading.<br>You get DNA by 'splicing' AFK gains.<br>YOU MUST HAVE A DNA GUN TOOL EQUIPPED TO SPLICE. You can buy your 1st gun from the town shop.<br>The amount of DNA from splicing is based on the number of kills you got while AFK."
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 18150
+  }
+ ]
+}

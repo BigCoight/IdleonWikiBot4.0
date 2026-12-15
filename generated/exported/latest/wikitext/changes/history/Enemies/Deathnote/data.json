@@ -1,0 +1,321 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Enemies",
+ "system": "Deathnote",
+ "builds": [
+  {
+   "build": "1.21",
+   "old": "1.20d",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Pirate Deckhand}}",
+       "key": "w7b11",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Dreadnaught Captain}}",
+       "key": "w7b12",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Glowfish}}",
+       "key": "w7b8",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Ancientfish}}",
+       "key": "w7b9",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Magni Pufferfin}}",
+       "key": "w7b10",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 3805
+  },
+  {
+   "build": "1.12",
+   "old": "1.11a",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Mantaray}}",
+       "key": "w7b7",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 1310
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Trench Fish}}",
+       "key": "w7b1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Boomy Mine}}",
+       "key": "w7b2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Pirate Underling}}",
+       "key": "w7b3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Eggroll}}",
+       "key": "w7b4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Jellofish}}",
+       "key": "w7b5",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Kelpfish}}",
+       "key": "w7b6",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 4300
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Equinox Broadbass}}",
+       "key": "w7a1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Doodlefish}}",
+       "key": "w7a2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Eamsy Earl}}",
+       "key": "w7a3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Shellslug}}",
+       "key": "w7a4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Balloonfish}}",
+       "key": "w7a5",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Noble Clam}}",
+       "key": "w7a6",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Litterfish}}",
+       "key": "w7a7",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Pufferblob}}",
+       "key": "w7a8",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Demonblub}}",
+       "key": "w7a9",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Spearfish}}",
+       "key": "w7a10",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Coralcave Crab}}",
+       "key": "w7a11",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Coralcave Guardian}}",
+       "key": "w7a12",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 7965
+  }
+ ]
+}

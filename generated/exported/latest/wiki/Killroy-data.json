@@ -1,0 +1,2021 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "shop": {
+   "key": "offer",
+   "rows": [
+    {
+     "offer": 0,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 5,
+     "text": "Get a random time candy! Pick it up off the floor.",
+     "quantity": 1,
+     "rewards": [
+      {
+       "item": "1 HR Time Candy",
+       "share": 0.45
+      },
+      {
+       "item": "2 HR Time Candy",
+       "share": 0.5
+      },
+      {
+       "item": "4 HR Time Candy",
+       "share": 0.05
+      }
+     ],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 1,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 9,
+     "text": "Get a black pearl, gives Skill EXP! Pick it up off the floor.",
+     "quantity": 1,
+     "rewards": [
+      {
+       "item": "Black Pearl",
+       "share": 1
+      }
+     ],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 2,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 10,
+     "text": "Get a white pearl, gives Class EXP! Pick it up off the floor.",
+     "quantity": 1,
+     "rewards": [
+      {
+       "item": "Holy Pearl",
+       "share": 1
+      }
+     ],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 3,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 3,
+     "text": "Your next kill spawns 1 Crystal Mob! Expires at end of day!",
+     "quantity": null,
+     "rewards": [],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 4,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 6,
+     "text": "Get a Dungeon Loot Dice! Pick it up off the floor.",
+     "quantity": 1,
+     "rewards": [
+      {
+       "item": "Loot Dice",
+       "share": 1
+      }
+     ],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 5,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 4,
+     "text": "Get 10 Balls! They're put right into the arcade!",
+     "quantity": null,
+     "rewards": [],
+     "bonus": null,
+     "weeklyLimit": 50
+    },
+    {
+     "offer": 6,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 8,
+     "text": "Get 2 Library Checkouts! It's put right into the library!",
+     "quantity": null,
+     "rewards": [],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 7,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 1,
+     "text": "Complete 1 Refinery Cycle auto- matically, right here right now!",
+     "quantity": null,
+     "rewards": [],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 8,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 8,
+     "text": "Get 2 Mob Eggs! Pick them up off the floor.",
+     "quantity": 2,
+     "rewards": [
+      {
+       "item": "Mob Egg",
+       "share": 1
+      }
+     ],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 9,
+     "tier": 1,
+     "unlockedBy": null,
+     "unlockedAt": null,
+     "price": 5,
+     "text": "Get 3 Kitchen Ladles! Pick them up off the floor.",
+     "quantity": 3,
+     "rewards": [
+      {
+       "item": "Cooking Ladle",
+       "share": 1
+      }
+     ],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 10,
+     "tier": 2,
+     "unlockedBy": "KillroyXtra",
+     "unlockedAt": 50,
+     "price": 4,
+     "text": "1% Chance to permanently unlock the 3rd Killroy Weekly Fight!",
+     "quantity": null,
+     "rewards": [],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 11,
+     "tier": 2,
+     "unlockedBy": "KillroyXtra",
+     "unlockedAt": 50,
+     "price": 9,
+     "text": "Permanently boosts Artifact Find Chance! Current bonus is {x",
+     "quantity": null,
+     "rewards": [],
+     "bonus": {
+      "mark": "{",
+      "unit": "x",
+      "from": 1,
+      "to": 2,
+      "curve": "1 + L / (300 + L)",
+      "rounding": "floor",
+      "text": null,
+      "firstLine": null,
+      "textFrom": null,
+      "purchaseChance": 1,
+      "rollWhileBelow": null,
+      "examplePurchases": 100,
+      "exampleShown": 1.25,
+      "disagrees": false,
+      "readers": [
+       {
+        "place": "Sailing.BoatArtiMulti",
+        "term": "max(1, v)",
+        "sum": "none",
+        "reading": "Agrees",
+        "applied": 1.25,
+        "capApplied": 2
+       }
+      ]
+     },
+     "weeklyLimit": null
+    },
+    {
+     "offer": 12,
+     "tier": 2,
+     "unlockedBy": "KillroyXtra",
+     "unlockedAt": 50,
+     "price": 5,
+     "text": "Adds 1 nugget to your Shovel in Gaming, go dig it up!",
+     "quantity": null,
+     "rewards": [],
+     "bonus": null,
+     "weeklyLimit": null
+    },
+    {
+     "offer": 13,
+     "tier": 2,
+     "unlockedBy": "KillroyXtra",
+     "unlockedAt": 50,
+     "price": 6,
+     "text": "Permanently boosts Crop Evolution Chance! Current bonus is {x",
+     "quantity": null,
+     "rewards": [],
+     "bonus": {
+      "mark": "{",
+      "unit": "x",
+      "from": 1,
+      "to": 10,
+      "curve": "1 + 9 · L / (300 + L)",
+      "rounding": "floor",
+      "text": null,
+      "firstLine": null,
+      "textFrom": null,
+      "purchaseChance": 1,
+      "rollWhileBelow": null,
+      "examplePurchases": 100,
+      "exampleShown": 3.25,
+      "disagrees": false,
+      "readers": [
+       {
+        "place": "FarmingStuffs.NextCropChance",
+        "term": "max(1, v)",
+        "sum": "none",
+        "reading": "Agrees",
+        "applied": 3.25,
+        "capApplied": 10
+       }
+      ]
+     },
+     "weeklyLimit": null
+    },
+    {
+     "offer": 14,
+     "tier": 2,
+     "unlockedBy": "KillroyXtra",
+     "unlockedAt": 50,
+     "price": 7,
+     "text": "Permanently boosts Jade Gain! Current bonus is {x",
+     "quantity": null,
+     "rewards": [],
+     "bonus": {
+      "mark": "{",
+      "unit": "x",
+      "from": 1,
+      "to": 3,
+      "curve": "1 + 2 · L / (300 + L)",
+      "rounding": "floor",
+      "text": null,
+      "firstLine": null,
+      "textFrom": null,
+      "purchaseChance": 1,
+      "rollWhileBelow": null,
+      "examplePurchases": 100,
+      "exampleShown": 1.5,
+      "disagrees": false,
+      "readers": [
+       {
+        "place": "Ninja.coin",
+        "term": "max(1, v)",
+        "sum": "none",
+        "reading": "Agrees",
+        "applied": 1.5,
+        "capApplied": 3
+       }
+      ]
+     },
+     "weeklyLimit": null
+    },
+    {
+     "offer": 15,
+     "tier": 3,
+     "unlockedBy": "KillroyXtra2",
+     "unlockedAt": 3,
+     "price": 15,
+     "text": "5% Chance for +1 Grade for your Gallery in World 7!",
+     "quantity": null,
+     "rewards": [],
+     "bonus": {
+      "mark": "}",
+      "unit": "x",
+      "from": 0,
+      "to": 0.1,
+      "curve": "0.1 · L / (200 + L)",
+      "rounding": "floor",
+      "text": "Multiplier by +}x",
+      "firstLine": "Permanently boosts your Gallery",
+      "textFrom": 2,
+      "purchaseChance": 0.05,
+      "rollWhileBelow": 2,
+      "examplePurchases": 100,
+      "exampleShown": 0.03,
+      "disagrees": false,
+      "readers": [
+       {
+        "place": "Gallery.GalleryBonusMulti",
+        "term": "v",
+        "sum": "percent",
+        "reading": "Agrees",
+        "applied": 0.03333333333333333,
+        "capApplied": 0.1
+       },
+       {
+        "place": "Gallery.PodiumsOwned_Lv2",
+        "term": "min(2, v)",
+        "sum": "plain",
+        "reading": "Unstated",
+        "applied": 2,
+        "capApplied": 2
+       }
+      ]
+     },
+     "weeklyLimit": null
+    },
+    {
+     "offer": 16,
+     "tier": 3,
+     "unlockedBy": "KillroyXtra2",
+     "unlockedAt": 3,
+     "price": 7,
+     "text": "Permanently boosts the drops of Masterclasses by {x",
+     "quantity": null,
+     "rewards": [],
+     "bonus": {
+      "mark": "{",
+      "unit": "x",
+      "from": 1,
+      "to": 2.3,
+      "curve": "1 + 1.3 · L / (200 + L)",
+      "rounding": "ceil",
+      "text": null,
+      "firstLine": null,
+      "textFrom": null,
+      "purchaseChance": 1,
+      "rollWhileBelow": null,
+      "examplePurchases": 100,
+      "exampleShown": 1.44,
+      "disagrees": false,
+      "readers": [
+       {
+        "place": "Summoning.AllMasterclassDropz",
+        "term": "max(1, v)",
+        "sum": "none",
+        "reading": "Agrees",
+        "applied": 1.4333333333333333,
+        "capApplied": 2.3
+       }
+      ]
+     },
+     "weeklyLimit": null
+    },
+    {
+     "offer": 17,
+     "tier": 3,
+     "unlockedBy": "KillroyXtra2",
+     "unlockedAt": 3,
+     "price": 6,
+     "text": "Permanently boosts EXP gain for all World 7 skills by {x",
+     "quantity": null,
+     "rewards": [],
+     "bonus": {
+      "mark": "{",
+      "unit": "x",
+      "from": 1,
+      "to": 1.8,
+      "curve": "1 + 0.8 · L / (150 + L)",
+      "rounding": "ceil",
+      "text": null,
+      "firstLine": null,
+      "textFrom": null,
+      "purchaseChance": 1,
+      "rollWhileBelow": null,
+      "examplePurchases": 100,
+      "exampleShown": 1.32,
+      "disagrees": false,
+      "readers": [
+       {
+        "place": "ResearchStuff.ResearchEXPmulti",
+        "term": "max(1, v)",
+        "sum": "none",
+        "reading": "Agrees",
+        "applied": 1.32,
+        "capApplied": 1.8
+       },
+       {
+        "place": "Spelunk.SpelunkingExpMulti",
+        "term": "max(1, v)",
+        "sum": "none",
+        "reading": "Agrees",
+        "applied": 1.32,
+        "capApplied": 1.8
+       }
+      ]
+     },
+     "weeklyLimit": null
+    },
+    {
+     "offer": 18,
+     "tier": 3,
+     "unlockedBy": "KillroyXtra2",
+     "unlockedAt": 3,
+     "price": 10,
+     "text": "Permanently boosts daily coral gain by +{%",
+     "quantity": null,
+     "rewards": [],
+     "bonus": {
+      "mark": "{",
+      "unit": "%",
+      "from": 0,
+      "to": 25,
+      "curve": "25 · L / (250 + L)",
+      "rounding": "ceil",
+      "text": null,
+      "firstLine": null,
+      "textFrom": null,
+      "purchaseChance": 1,
+      "rollWhileBelow": null,
+      "examplePurchases": 100,
+      "exampleShown": 7.15,
+      "disagrees": false,
+      "readers": [
+       {
+        "place": "Thingies.ReefDayGains",
+        "term": "v",
+        "sum": "percent",
+        "reading": "Agrees",
+        "applied": 0.07142857142857142,
+        "capApplied": 0.25
+       }
+      ]
+     },
+     "weeklyLimit": null
+    },
+    {
+     "offer": 19,
+     "tier": 3,
+     "unlockedBy": "KillroyXtra2",
+     "unlockedAt": 3,
+     "price": 12,
+     "text": "Permanently boosts something... Current bonus is {x",
+     "quantity": null,
+     "rewards": [],
+     "bonus": {
+      "mark": "{",
+      "unit": "x",
+      "from": 1,
+      "to": 3,
+      "curve": "1 + 2 · L / (200 + L)",
+      "rounding": "ceil",
+      "text": null,
+      "firstLine": null,
+      "textFrom": null,
+      "purchaseChance": 1,
+      "rollWhileBelow": null,
+      "examplePurchases": 100,
+      "exampleShown": 1.67,
+      "disagrees": false,
+      "readers": []
+     },
+     "weeklyLimit": null
+    }
+   ],
+   "fields": [
+    "bonus",
+    "offer",
+    "price",
+    "quantity",
+    "rewards",
+    "text",
+    "tier",
+    "unlockedAt",
+    "unlockedBy",
+    "weeklyLimit"
+   ]
+  },
+  "rooms": {
+   "key": "slot",
+   "rows": [
+    {
+     "slot": 106,
+     "position": 0,
+     "name": "Run time",
+     "picture": "Killroy Upgrade 1.png",
+     "runs": 0,
+     "kind": "value",
+     "formula": "100 + L",
+     "terms": [
+      {
+       "symbol": "S",
+       "means": "the level of the Equinox upgrade Shades of K",
+       "runAt": 0
+      }
+     ],
+     "needsLevel": false,
+     "atLevelOne": 101,
+     "perLevel": 1,
+     "capLevel": null,
+     "drops": [],
+     "cycle": []
+    },
+    {
+     "slot": 107,
+     "position": 1,
+     "name": "Talent Point drops",
+     "picture": "Killroy Upgrade 2.png",
+     "runs": 2,
+     "kind": "chance",
+     "formula": "(1 + 0.05 · L) / max(10, T^2 + 10 · (T + 1))",
+     "terms": [
+      {
+       "symbol": "T",
+       "means": "Talent Points this account has had from Killroy rooms",
+       "runAt": 0
+      },
+      {
+       "symbol": "S",
+       "means": "the level of the Equinox upgrade Shades of K",
+       "runAt": 0
+      }
+     ],
+     "needsLevel": true,
+     "atLevelOne": 0.105,
+     "perLevel": 0.005,
+     "capLevel": null,
+     "drops": [],
+     "cycle": [
+      "Talent Point Tab 1",
+      "Talent Point Tab 2",
+      "Talent Point Tab 3",
+      "Talent Point Tab 4",
+      "Talent Point Tab 1",
+      "Talent Point Tab 2",
+      "Talent Point Tab 3",
+      "Talent Point Special Tab",
+      "Talent Point Tab 1",
+      "Talent Point Tab 2",
+      "Talent Point Tab 3",
+      "Talent Point Tab 4",
+      "Talent Point Tab 1",
+      "Talent Point Tab 2",
+      "Talent Point Tab 3",
+      "Talent Point Tab 4",
+      "Talent Point Special Tab",
+      "Talent Point Tab 2",
+      "Talent Point Tab 3",
+      "Talent Point Tab 4",
+      "Talent Point Tab 1",
+      "Talent Point Tab 2",
+      "Talent Point Tab 3",
+      "Talent Point Tab 4",
+      "Talent Point Tab 1",
+      "Talent Point Special Tab",
+      "Talent Point Tab 3",
+      "Talent Point Tab 4",
+      "Talent Point Tab 1",
+      "Talent Point Tab 2",
+      "Talent Point Tab 3",
+      "Talent Point Tab 4",
+      "Talent Point Tab 1",
+      "Talent Point Tab 2",
+      "Talent Point Special Tab",
+      "Talent Point Tab 4"
+     ]
+    },
+    {
+     "slot": 108,
+     "position": 2,
+     "name": "Skull drops",
+     "picture": "Killroy Upgrade 3.png",
+     "runs": 16,
+     "kind": "chance",
+     "formula": "(1 + M / 100) · min(0.25, 0.25 · (1 + L / 100) · max(0.1, 1 − 0.995 · K / (K + 50)))",
+     "terms": [
+      {
+       "symbol": "K",
+       "means": "kills so far in the run",
+       "runAt": 1000000000
+      },
+      {
+       "symbol": "M",
+       "means": "the Meritocracy bonus to Killroy Skulls, in percent",
+       "runAt": 0
+      },
+      {
+       "symbol": "S",
+       "means": "the level of the Equinox upgrade Shades of K",
+       "runAt": 0
+      }
+     ],
+     "needsLevel": false,
+     "atLevelOne": 0.02525,
+     "perLevel": null,
+     "capLevel": 900,
+     "drops": [
+      {
+       "item": "Skull",
+       "share": 1
+      }
+     ],
+     "cycle": []
+    },
+    {
+     "slot": 109,
+     "position": 3,
+     "name": "Extra spawns",
+     "picture": "Killroy Upgrade 4.png",
+     "runs": 36,
+     "kind": "count",
+     "formula": "L / 100",
+     "terms": [
+      {
+       "symbol": "S",
+       "means": "the level of the Equinox upgrade Shades of K",
+       "runAt": 0
+      }
+     ],
+     "needsLevel": false,
+     "atLevelOne": 0.01,
+     "perLevel": 0.01,
+     "capLevel": null,
+     "drops": [],
+     "cycle": []
+    },
+    {
+     "slot": 110,
+     "position": 4,
+     "name": "Dungeon Credit drops",
+     "picture": "Killroy Upgrade 5.png",
+     "runs": 64,
+     "kind": "chance",
+     "formula": "0.01 · (1 + L / 100)",
+     "terms": [
+      {
+       "symbol": "S",
+       "means": "the level of the Equinox upgrade Shades of K",
+       "runAt": 0
+      }
+     ],
+     "needsLevel": true,
+     "atLevelOne": 0.0101,
+     "perLevel": 0.0001,
+     "capLevel": null,
+     "drops": [
+      {
+       "item": "Dungeon Credits",
+       "share": 0.5
+      },
+      {
+       "item": "Dungeon Credits Flurbo Edition",
+       "share": 0.5
+      }
+     ],
+     "cycle": []
+    },
+    {
+     "slot": 111,
+     "position": 5,
+     "name": "Pearl drops",
+     "picture": "Killroy Upgrade 6.png",
+     "runs": 100,
+     "kind": "chance",
+     "formula": "0.002 · (1 + L / 100)",
+     "terms": [
+      {
+       "symbol": "S",
+       "means": "the level of the Equinox upgrade Shades of K",
+       "runAt": 0
+      }
+     ],
+     "needsLevel": true,
+     "atLevelOne": 0.00202,
+     "perLevel": 2e-05,
+     "capLevel": null,
+     "drops": [
+      {
+       "item": "Black Pearl",
+       "share": 0.5
+      },
+      {
+       "item": "Holy Pearl",
+       "share": 0.45
+      },
+      {
+       "item": "Divinity Pearl",
+       "share": 0.05
+      }
+     ],
+     "cycle": []
+    }
+   ],
+   "constant": {
+    "offered": "round(3 + S)"
+   },
+   "fields": [
+    "atLevelOne",
+    "capLevel",
+    "cycle",
+    "drops",
+    "formula",
+    "kind",
+    "name",
+    "needsLevel",
+    "offered",
+    "perLevel",
+    "picture",
+    "position",
+    "runs",
+    "slot",
+    "terms"
+   ]
+  },
+  "prime": {
+   "key": "kills",
+   "values": {
+    "percent": "floor(pow(L, 0.4))",
+    "damage": "min(2, floor(pow(L, 0.4)) / 100)"
+   },
+   "rows": [
+    {
+     "kills": 0,
+     "percent": 0,
+     "damage": 0
+    },
+    {
+     "kills": 1,
+     "percent": 1,
+     "damage": 1
+    },
+    {
+     "kills": 6,
+     "percent": 2,
+     "damage": 2
+    },
+    {
+     "kills": 16,
+     "percent": 3,
+     "damage": 3
+    },
+    {
+     "kills": 32,
+     "percent": 4,
+     "damage": 4
+    },
+    {
+     "kills": 56,
+     "percent": 5,
+     "damage": 5
+    },
+    {
+     "kills": 89,
+     "percent": 6,
+     "damage": 6
+    },
+    {
+     "kills": 130,
+     "percent": 7,
+     "damage": 7
+    },
+    {
+     "kills": 182,
+     "percent": 8,
+     "damage": 8
+    },
+    {
+     "kills": 243,
+     "percent": 9,
+     "damage": 9
+    },
+    {
+     "kills": 317,
+     "percent": 10,
+     "damage": 10
+    },
+    {
+     "kills": 402,
+     "percent": 11,
+     "damage": 11
+    },
+    {
+     "kills": 499,
+     "percent": 12,
+     "damage": 12
+    },
+    {
+     "kills": 610,
+     "percent": 13,
+     "damage": 13
+    },
+    {
+     "kills": 734,
+     "percent": 14,
+     "damage": 14
+    },
+    {
+     "kills": 872,
+     "percent": 15,
+     "damage": 15
+    },
+    {
+     "kills": 1024,
+     "percent": 16,
+     "damage": 16
+    },
+    {
+     "kills": 1192,
+     "percent": 17,
+     "damage": 17
+    },
+    {
+     "kills": 1375,
+     "percent": 18,
+     "damage": 18
+    },
+    {
+     "kills": 1574,
+     "percent": 19,
+     "damage": 19
+    },
+    {
+     "kills": 1789,
+     "percent": 20,
+     "damage": 20
+    },
+    {
+     "kills": 2021,
+     "percent": 21,
+     "damage": 21
+    },
+    {
+     "kills": 2271,
+     "percent": 22,
+     "damage": 22
+    },
+    {
+     "kills": 2537,
+     "percent": 23,
+     "damage": 23
+    },
+    {
+     "kills": 2822,
+     "percent": 24,
+     "damage": 24
+    },
+    {
+     "kills": 3125,
+     "percent": 25,
+     "damage": 25
+    },
+    {
+     "kills": 3447,
+     "percent": 26,
+     "damage": 26
+    },
+    {
+     "kills": 3788,
+     "percent": 27,
+     "damage": 27
+    },
+    {
+     "kills": 4149,
+     "percent": 28,
+     "damage": 28
+    },
+    {
+     "kills": 4529,
+     "percent": 29,
+     "damage": 29
+    },
+    {
+     "kills": 4930,
+     "percent": 30,
+     "damage": 30
+    },
+    {
+     "kills": 5351,
+     "percent": 31,
+     "damage": 31
+    },
+    {
+     "kills": 5793,
+     "percent": 32,
+     "damage": 32
+    },
+    {
+     "kills": 6256,
+     "percent": 33,
+     "damage": 33
+    },
+    {
+     "kills": 6741,
+     "percent": 34,
+     "damage": 34
+    },
+    {
+     "kills": 7248,
+     "percent": 35,
+     "damage": 35
+    },
+    {
+     "kills": 7776,
+     "percent": 36,
+     "damage": 36
+    },
+    {
+     "kills": 8328,
+     "percent": 37,
+     "damage": 37
+    },
+    {
+     "kills": 8902,
+     "percent": 38,
+     "damage": 38
+    },
+    {
+     "kills": 9499,
+     "percent": 39,
+     "damage": 39
+    },
+    {
+     "kills": 10120,
+     "percent": 40,
+     "damage": 40
+    },
+    {
+     "kills": 10764,
+     "percent": 41,
+     "damage": 41
+    },
+    {
+     "kills": 11433,
+     "percent": 42,
+     "damage": 42
+    },
+    {
+     "kills": 12125,
+     "percent": 43,
+     "damage": 43
+    },
+    {
+     "kills": 12842,
+     "percent": 44,
+     "damage": 44
+    },
+    {
+     "kills": 13585,
+     "percent": 45,
+     "damage": 45
+    },
+    {
+     "kills": 14352,
+     "percent": 46,
+     "damage": 46
+    },
+    {
+     "kills": 15145,
+     "percent": 47,
+     "damage": 47
+    },
+    {
+     "kills": 15963,
+     "percent": 48,
+     "damage": 48
+    },
+    {
+     "kills": 16807,
+     "percent": 49,
+     "damage": 49
+    },
+    {
+     "kills": 17678,
+     "percent": 50,
+     "damage": 50
+    },
+    {
+     "kills": 18575,
+     "percent": 51,
+     "damage": 51
+    },
+    {
+     "kills": 19499,
+     "percent": 52,
+     "damage": 52
+    },
+    {
+     "kills": 20450,
+     "percent": 53,
+     "damage": 53
+    },
+    {
+     "kills": 21429,
+     "percent": 54,
+     "damage": 54
+    },
+    {
+     "kills": 22435,
+     "percent": 55,
+     "damage": 55
+    },
+    {
+     "kills": 23468,
+     "percent": 56,
+     "damage": 56
+    },
+    {
+     "kills": 24530,
+     "percent": 57,
+     "damage": 57
+    },
+    {
+     "kills": 25620,
+     "percent": 58,
+     "damage": 58
+    },
+    {
+     "kills": 26739,
+     "percent": 59,
+     "damage": 59
+    },
+    {
+     "kills": 27886,
+     "percent": 60,
+     "damage": 60
+    },
+    {
+     "kills": 29062,
+     "percent": 61,
+     "damage": 61
+    },
+    {
+     "kills": 30268,
+     "percent": 62,
+     "damage": 62
+    },
+    {
+     "kills": 31503,
+     "percent": 63,
+     "damage": 63
+    },
+    {
+     "kills": 32768,
+     "percent": 64,
+     "damage": 64
+    },
+    {
+     "kills": 34064,
+     "percent": 65,
+     "damage": 65
+    },
+    {
+     "kills": 35389,
+     "percent": 66,
+     "damage": 66
+    },
+    {
+     "kills": 36745,
+     "percent": 67,
+     "damage": 67
+    },
+    {
+     "kills": 38131,
+     "percent": 68,
+     "damage": 68
+    },
+    {
+     "kills": 39548,
+     "percent": 69,
+     "damage": 69
+    },
+    {
+     "kills": 40997,
+     "percent": 70,
+     "damage": 70
+    },
+    {
+     "kills": 42477,
+     "percent": 71,
+     "damage": 71
+    },
+    {
+     "kills": 43988,
+     "percent": 72,
+     "damage": 72
+    },
+    {
+     "kills": 45531,
+     "percent": 73,
+     "damage": 73
+    },
+    {
+     "kills": 47107,
+     "percent": 74,
+     "damage": 74
+    },
+    {
+     "kills": 48714,
+     "percent": 75,
+     "damage": 75
+    },
+    {
+     "kills": 50355,
+     "percent": 76,
+     "damage": 76
+    },
+    {
+     "kills": 52027,
+     "percent": 77,
+     "damage": 77
+    },
+    {
+     "kills": 53733,
+     "percent": 78,
+     "damage": 78
+    },
+    {
+     "kills": 55472,
+     "percent": 79,
+     "damage": 79
+    },
+    {
+     "kills": 57244,
+     "percent": 80,
+     "damage": 80
+    },
+    {
+     "kills": 59049,
+     "percent": 81,
+     "damage": 81
+    },
+    {
+     "kills": 60889,
+     "percent": 82,
+     "damage": 82
+    },
+    {
+     "kills": 62762,
+     "percent": 83,
+     "damage": 83
+    },
+    {
+     "kills": 64670,
+     "percent": 84,
+     "damage": 84
+    },
+    {
+     "kills": 66612,
+     "percent": 85,
+     "damage": 85
+    },
+    {
+     "kills": 68588,
+     "percent": 86,
+     "damage": 86
+    },
+    {
+     "kills": 70599,
+     "percent": 87,
+     "damage": 87
+    },
+    {
+     "kills": 72646,
+     "percent": 88,
+     "damage": 88
+    },
+    {
+     "kills": 74727,
+     "percent": 89,
+     "damage": 89
+    },
+    {
+     "kills": 76844,
+     "percent": 90,
+     "damage": 90
+    },
+    {
+     "kills": 78996,
+     "percent": 91,
+     "damage": 91
+    },
+    {
+     "kills": 81184,
+     "percent": 92,
+     "damage": 92
+    },
+    {
+     "kills": 83408,
+     "percent": 93,
+     "damage": 93
+    },
+    {
+     "kills": 85669,
+     "percent": 94,
+     "damage": 94
+    },
+    {
+     "kills": 87965,
+     "percent": 95,
+     "damage": 95
+    },
+    {
+     "kills": 90298,
+     "percent": 96,
+     "damage": 96
+    },
+    {
+     "kills": 92668,
+     "percent": 97,
+     "damage": 97
+    },
+    {
+     "kills": 95075,
+     "percent": 98,
+     "damage": 98
+    },
+    {
+     "kills": 97519,
+     "percent": 99,
+     "damage": 99
+    },
+    {
+     "kills": 100000,
+     "percent": 100,
+     "damage": 100
+    },
+    {
+     "kills": 102519,
+     "percent": 101,
+     "damage": 101
+    },
+    {
+     "kills": 105076,
+     "percent": 102,
+     "damage": 102
+    },
+    {
+     "kills": 107670,
+     "percent": 103,
+     "damage": 103
+    },
+    {
+     "kills": 110302,
+     "percent": 104,
+     "damage": 104
+    },
+    {
+     "kills": 112973,
+     "percent": 105,
+     "damage": 105
+    },
+    {
+     "kills": 115682,
+     "percent": 106,
+     "damage": 106
+    },
+    {
+     "kills": 118430,
+     "percent": 107,
+     "damage": 107
+    },
+    {
+     "kills": 121216,
+     "percent": 108,
+     "damage": 108
+    },
+    {
+     "kills": 124042,
+     "percent": 109,
+     "damage": 109
+    },
+    {
+     "kills": 126906,
+     "percent": 110,
+     "damage": 110
+    },
+    {
+     "kills": 129810,
+     "percent": 111,
+     "damage": 111
+    },
+    {
+     "kills": 132754,
+     "percent": 112,
+     "damage": 112
+    },
+    {
+     "kills": 135737,
+     "percent": 113,
+     "damage": 113
+    },
+    {
+     "kills": 138760,
+     "percent": 114,
+     "damage": 114
+    },
+    {
+     "kills": 141823,
+     "percent": 115,
+     "damage": 115
+    },
+    {
+     "kills": 144926,
+     "percent": 116,
+     "damage": 116
+    },
+    {
+     "kills": 148070,
+     "percent": 117,
+     "damage": 117
+    },
+    {
+     "kills": 151254,
+     "percent": 118,
+     "damage": 118
+    },
+    {
+     "kills": 154479,
+     "percent": 119,
+     "damage": 119
+    },
+    {
+     "kills": 157745,
+     "percent": 120,
+     "damage": 120
+    },
+    {
+     "kills": 161051,
+     "percent": 121,
+     "damage": 121
+    },
+    {
+     "kills": 164400,
+     "percent": 122,
+     "damage": 122
+    },
+    {
+     "kills": 167789,
+     "percent": 123,
+     "damage": 123
+    },
+    {
+     "kills": 171220,
+     "percent": 124,
+     "damage": 124
+    },
+    {
+     "kills": 174693,
+     "percent": 125,
+     "damage": 125
+    },
+    {
+     "kills": 178208,
+     "percent": 126,
+     "damage": 126
+    },
+    {
+     "kills": 181765,
+     "percent": 127,
+     "damage": 127
+    },
+    {
+     "kills": 185364,
+     "percent": 128,
+     "damage": 128
+    },
+    {
+     "kills": 189006,
+     "percent": 129,
+     "damage": 129
+    },
+    {
+     "kills": 192690,
+     "percent": 130,
+     "damage": 130
+    },
+    {
+     "kills": 196417,
+     "percent": 131,
+     "damage": 131
+    },
+    {
+     "kills": 200187,
+     "percent": 132,
+     "damage": 132
+    },
+    {
+     "kills": 204000,
+     "percent": 133,
+     "damage": 133
+    },
+    {
+     "kills": 207856,
+     "percent": 134,
+     "damage": 134
+    },
+    {
+     "kills": 211756,
+     "percent": 135,
+     "damage": 135
+    },
+    {
+     "kills": 215699,
+     "percent": 136,
+     "damage": 136
+    },
+    {
+     "kills": 219686,
+     "percent": 137,
+     "damage": 137
+    },
+    {
+     "kills": 223717,
+     "percent": 138,
+     "damage": 138
+    },
+    {
+     "kills": 227792,
+     "percent": 139,
+     "damage": 139
+    },
+    {
+     "kills": 231911,
+     "percent": 140,
+     "damage": 140
+    },
+    {
+     "kills": 236074,
+     "percent": 141,
+     "damage": 141
+    },
+    {
+     "kills": 240282,
+     "percent": 142,
+     "damage": 142
+    },
+    {
+     "kills": 244535,
+     "percent": 143,
+     "damage": 143
+    },
+    {
+     "kills": 248832,
+     "percent": 144,
+     "damage": 144
+    },
+    {
+     "kills": 253175,
+     "percent": 145,
+     "damage": 145
+    },
+    {
+     "kills": 257563,
+     "percent": 146,
+     "damage": 146
+    },
+    {
+     "kills": 261996,
+     "percent": 147,
+     "damage": 147
+    },
+    {
+     "kills": 266474,
+     "percent": 148,
+     "damage": 148
+    },
+    {
+     "kills": 270998,
+     "percent": 149,
+     "damage": 149
+    },
+    {
+     "kills": 275568,
+     "percent": 150,
+     "damage": 150
+    },
+    {
+     "kills": 280184,
+     "percent": 151,
+     "damage": 151
+    },
+    {
+     "kills": 284846,
+     "percent": 152,
+     "damage": 152
+    },
+    {
+     "kills": 289554,
+     "percent": 153,
+     "damage": 153
+    },
+    {
+     "kills": 294308,
+     "percent": 154,
+     "damage": 154
+    },
+    {
+     "kills": 299109,
+     "percent": 155,
+     "damage": 155
+    },
+    {
+     "kills": 303957,
+     "percent": 156,
+     "damage": 156
+    },
+    {
+     "kills": 308852,
+     "percent": 157,
+     "damage": 157
+    },
+    {
+     "kills": 313793,
+     "percent": 158,
+     "damage": 158
+    },
+    {
+     "kills": 318782,
+     "percent": 159,
+     "damage": 159
+    },
+    {
+     "kills": 323818,
+     "percent": 160,
+     "damage": 160
+    },
+    {
+     "kills": 328901,
+     "percent": 161,
+     "damage": 161
+    },
+    {
+     "kills": 334032,
+     "percent": 162,
+     "damage": 162
+    },
+    {
+     "kills": 339211,
+     "percent": 163,
+     "damage": 163
+    },
+    {
+     "kills": 344437,
+     "percent": 164,
+     "damage": 164
+    },
+    {
+     "kills": 349712,
+     "percent": 165,
+     "damage": 165
+    },
+    {
+     "kills": 355035,
+     "percent": 166,
+     "damage": 166
+    },
+    {
+     "kills": 360406,
+     "percent": 167,
+     "damage": 167
+    },
+    {
+     "kills": 365825,
+     "percent": 168,
+     "damage": 168
+    },
+    {
+     "kills": 371293,
+     "percent": 169,
+     "damage": 169
+    },
+    {
+     "kills": 376810,
+     "percent": 170,
+     "damage": 170
+    },
+    {
+     "kills": 382376,
+     "percent": 171,
+     "damage": 171
+    },
+    {
+     "kills": 387991,
+     "percent": 172,
+     "damage": 172
+    },
+    {
+     "kills": 393655,
+     "percent": 173,
+     "damage": 173
+    },
+    {
+     "kills": 399368,
+     "percent": 174,
+     "damage": 174
+    },
+    {
+     "kills": 405131,
+     "percent": 175,
+     "damage": 175
+    },
+    {
+     "kills": 410944,
+     "percent": 176,
+     "damage": 176
+    },
+    {
+     "kills": 416806,
+     "percent": 177,
+     "damage": 177
+    },
+    {
+     "kills": 422718,
+     "percent": 178,
+     "damage": 178
+    },
+    {
+     "kills": 428680,
+     "percent": 179,
+     "damage": 179
+    },
+    {
+     "kills": 434692,
+     "percent": 180,
+     "damage": 180
+    },
+    {
+     "kills": 440755,
+     "percent": 181,
+     "damage": 181
+    },
+    {
+     "kills": 446868,
+     "percent": 182,
+     "damage": 182
+    },
+    {
+     "kills": 453031,
+     "percent": 183,
+     "damage": 183
+    },
+    {
+     "kills": 459246,
+     "percent": 184,
+     "damage": 184
+    },
+    {
+     "kills": 465511,
+     "percent": 185,
+     "damage": 185
+    },
+    {
+     "kills": 471827,
+     "percent": 186,
+     "damage": 186
+    },
+    {
+     "kills": 478194,
+     "percent": 187,
+     "damage": 187
+    },
+    {
+     "kills": 484613,
+     "percent": 188,
+     "damage": 188
+    },
+    {
+     "kills": 491083,
+     "percent": 189,
+     "damage": 189
+    },
+    {
+     "kills": 497605,
+     "percent": 190,
+     "damage": 190
+    },
+    {
+     "kills": 504178,
+     "percent": 191,
+     "damage": 191
+    },
+    {
+     "kills": 510803,
+     "percent": 192,
+     "damage": 192
+    },
+    {
+     "kills": 517480,
+     "percent": 193,
+     "damage": 193
+    },
+    {
+     "kills": 524209,
+     "percent": 194,
+     "damage": 194
+    },
+    {
+     "kills": 530991,
+     "percent": 195,
+     "damage": 195
+    },
+    {
+     "kills": 537824,
+     "percent": 196,
+     "damage": 196
+    },
+    {
+     "kills": 544711,
+     "percent": 197,
+     "damage": 197
+    },
+    {
+     "kills": 551650,
+     "percent": 198,
+     "damage": 198
+    },
+    {
+     "kills": 558641,
+     "percent": 199,
+     "damage": 199
+    },
+    {
+     "kills": 565686,
+     "percent": 200,
+     "damage": 200
+    },
+    {
+     "kills": 572784,
+     "percent": 201,
+     "damage": 200
+    },
+    {
+     "kills": 579934,
+     "percent": 202,
+     "damage": 200
+    },
+    {
+     "kills": 587138,
+     "percent": 203,
+     "damage": 200
+    },
+    {
+     "kills": 594396,
+     "percent": 204,
+     "damage": 200
+    },
+    {
+     "kills": 601707,
+     "percent": 205,
+     "damage": 200
+    },
+    {
+     "kills": 609072,
+     "percent": 206,
+     "damage": 200
+    },
+    {
+     "kills": 616490,
+     "percent": 207,
+     "damage": 200
+    },
+    {
+     "kills": 623963,
+     "percent": 208,
+     "damage": 200
+    },
+    {
+     "kills": 631489,
+     "percent": 209,
+     "damage": 200
+    },
+    {
+     "kills": 639070,
+     "percent": 210,
+     "damage": 200
+    },
+    {
+     "kills": 646705,
+     "percent": 211,
+     "damage": 200
+    },
+    {
+     "kills": 654395,
+     "percent": 212,
+     "damage": 200
+    },
+    {
+     "kills": 662139,
+     "percent": 213,
+     "damage": 200
+    },
+    {
+     "kills": 669938,
+     "percent": 214,
+     "damage": 200
+    },
+    {
+     "kills": 677792,
+     "percent": 215,
+     "damage": 200
+    },
+    {
+     "kills": 685701,
+     "percent": 216,
+     "damage": 200
+    },
+    {
+     "kills": 693665,
+     "percent": 217,
+     "damage": 200
+    },
+    {
+     "kills": 701684,
+     "percent": 218,
+     "damage": 200
+    },
+    {
+     "kills": 709758,
+     "percent": 219,
+     "damage": 200
+    },
+    {
+     "kills": 717889,
+     "percent": 220,
+     "damage": 200
+    },
+    {
+     "kills": 726074,
+     "percent": 221,
+     "damage": 200
+    },
+    {
+     "kills": 734316,
+     "percent": 222,
+     "damage": 200
+    },
+    {
+     "kills": 742613,
+     "percent": 223,
+     "damage": 200
+    },
+    {
+     "kills": 750966,
+     "percent": 224,
+     "damage": 200
+    },
+    {
+     "kills": 759375,
+     "percent": 225,
+     "damage": 200
+    },
+    {
+     "kills": 767841,
+     "percent": 226,
+     "damage": 200
+    },
+    {
+     "kills": 776363,
+     "percent": 227,
+     "damage": 200
+    },
+    {
+     "kills": 784942,
+     "percent": 228,
+     "damage": 200
+    },
+    {
+     "kills": 793577,
+     "percent": 229,
+     "damage": 200
+    },
+    {
+     "kills": 802269,
+     "percent": 230,
+     "damage": 200
+    },
+    {
+     "kills": 811017,
+     "percent": 231,
+     "damage": 200
+    },
+    {
+     "kills": 819823,
+     "percent": 232,
+     "damage": 200
+    },
+    {
+     "kills": 828686,
+     "percent": 233,
+     "damage": 200
+    },
+    {
+     "kills": 837606,
+     "percent": 234,
+     "damage": 200
+    },
+    {
+     "kills": 846584,
+     "percent": 235,
+     "damage": 200
+    },
+    {
+     "kills": 855619,
+     "percent": 236,
+     "damage": 200
+    },
+    {
+     "kills": 864711,
+     "percent": 237,
+     "damage": 200
+    },
+    {
+     "kills": 873862,
+     "percent": 238,
+     "damage": 200
+    },
+    {
+     "kills": 883070,
+     "percent": 239,
+     "damage": 200
+    },
+    {
+     "kills": 892336,
+     "percent": 240,
+     "damage": 200
+    },
+    {
+     "kills": 901660,
+     "percent": 241,
+     "damage": 200
+    },
+    {
+     "kills": 911043,
+     "percent": 242,
+     "damage": 200
+    },
+    {
+     "kills": 920483,
+     "percent": 243,
+     "damage": 200
+    },
+    {
+     "kills": 929983,
+     "percent": 244,
+     "damage": 200
+    },
+    {
+     "kills": 939540,
+     "percent": 245,
+     "damage": 200
+    },
+    {
+     "kills": 949157,
+     "percent": 246,
+     "damage": 200
+    },
+    {
+     "kills": 958832,
+     "percent": 247,
+     "damage": 200
+    },
+    {
+     "kills": 968566,
+     "percent": 248,
+     "damage": 200
+    },
+    {
+     "kills": 978360,
+     "percent": 249,
+     "damage": 200
+    },
+    {
+     "kills": 988212,
+     "percent": 250,
+     "damage": 200
+    },
+    {
+     "kills": 998124,
+     "percent": 251,
+     "damage": 200
+    }
+   ],
+   "fields": [
+    "damage",
+    "kills",
+    "percent"
+   ]
+  }
+ }
+}

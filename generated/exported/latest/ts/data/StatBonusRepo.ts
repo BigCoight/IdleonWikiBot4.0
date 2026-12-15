@@ -4220,13 +4220,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.Holes[0]",
                     "reason": "save read",
                     "stacks": [
@@ -4235,13 +4228,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "term": "save.MapBon",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -6785,6 +6771,50 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "0:7",
+                    "name": "0:7",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 0, 7)",
+                    "text": "+{% Mining AFK Gains Rate",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Mining@2139",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "DailyGiftSetRepo",
+                    "key": "0",
+                    "name": "0",
+                    "slot": 3,
+                    "term": "DailyGifts('BonusQtyTOTAL', 0, 3)",
+                    "text": "Mining AFK Rate",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Mining@2139",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "TalentRepo",
                     "key": "49",
                     "name": "Enhancement Eclipse",
@@ -6988,49 +7018,7 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "Stuff2('ResFund_BonTOT', 0, 7)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "EtcBonuses('111')",
-                    "reason": "no row",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DailyGifts('BonusQtyTOTAL', 0, 3)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "Stuff2('AFK_Hardmode', ·, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "floor"
-                    ]
-                },
-                {
                     "term": "save.MapBon",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -9815,13 +9803,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "term": "save.MapBon",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -12634,13 +12615,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[99]",
                     "reason": "save read",
                     "stacks": [
@@ -15425,13 +15399,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[99]",
                     "reason": "save read",
                     "stacks": [
@@ -18084,13 +18051,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[99]",
                     "reason": "save read",
                     "stacks": [
@@ -20693,13 +20653,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "term": "save.MapBon",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -23447,13 +23400,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "term": "save.MapBon",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -26238,13 +26184,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "unclassified"
                     ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
                 }
             ],
             "places": [],
@@ -26690,13 +26629,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
                     ]
                 },
                 {
@@ -31803,13 +31735,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[340]",
                     "reason": "save read",
                     "stacks": [
@@ -32987,6 +32912,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "NamedBonusRepo",
+                    "key": "CelestialSkulls:670",
+                    "name": "Celestial Skulls (Multikill Tier)",
+                    "slot": undefined,
+                    "term": "save.OptionsListAccount[670]",
+                    "text": "+1 max Multikill damage tier for each Celestial Skull",
+                    "percent": false,
+                    "via": "RunCodeOfTypeXforThingY.MaxOverkillTierz",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "StarSignRepo",
                     "key": "Cullingo",
                     "name": "Cullingo",
@@ -33537,13 +33484,6 @@ export const initStatBonusRepo = () => {
             ],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.GetPlayersUsernames",
                     "reason": "save read",
                     "stacks": [
@@ -33555,13 +33495,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -33583,20 +33516,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[670]",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -34552,15 +34471,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -36111,13 +36022,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "power"
                     ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "power"
-                    ]
                 }
             ],
             "places": [],
@@ -36529,13 +36433,6 @@ export const initStatBonusRepo = () => {
             "unresolved": [
                 {
                     "term": "save.MapBon",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -38406,6 +38303,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "1:4",
+                    "name": "Celestium Breakfast Buffet",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 1, 4)",
+                    "text": "Boosts currency gain for DB, WW, and AC Masterclasses by }x",
+                    "percent": true,
+                    "via": "Summoning.AllMasterclassDropz",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "CompanionRepo",
                     "key": "w7a5",
                     "name": "Balloonfish",
@@ -38662,13 +38581,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 1, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
                     ]
                 },
                 {
@@ -41262,6 +41174,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "4:2",
+                    "name": "Molt Melt with Grilled Onions",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 4, 2)",
+                    "text": "Boosts Orion, Poppy, and Bubba currency gains by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "VaultUpgradeRepo",
                     "key": "Go Go Bubba the Seal",
                     "name": "Go Go Bubba the Seal",
@@ -41357,13 +41291,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 4, 2)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
                     ]
                 },
                 {
@@ -44480,14 +44407,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.Cooking",
                     "reason": "save read",
                     "stacks": [
@@ -44630,13 +44549,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "term": "save.SkillLevels[640]",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "gate"
@@ -48845,13 +48757,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.dummyCritDmgMulti",
                     "reason": "save read",
                     "stacks": [
@@ -49964,13 +49869,6 @@ export const initStatBonusRepo = () => {
             ],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "DNSM.sneakCRVAL",
                     "reason": "no source",
                     "stacks": [
@@ -50757,13 +50655,6 @@ export const initStatBonusRepo = () => {
                 "SkillStats.FishingEfficiency"
             ],
             "unresolved": [
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
                 {
                     "term": "EtcBonuses('35')",
                     "reason": "no row",
@@ -51925,6 +51816,30 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "4:0",
+                    "name": "4:0",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 4, 0)",
+                    "text": "+{ Base Damage",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "gate",
+                        "multiplier group",
+                        "power"
+                    ],
+                    "group": "DamageDealed.Max@1727",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "VaultUpgradeRepo",
                     "key": "Stick Snapping",
                     "name": "Stick Snapping",
@@ -52832,6 +52747,28 @@ export const initStatBonusRepo = () => {
                     "name": "Nobisect",
                     "slot": undefined,
                     "term": "Divinity('Bonus_Minor', ·, 7)",
+                    "text": "+{% Total Damage",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "DamageDealed.Max@5912",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "4:1",
+                    "name": "4:1",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 4, 1)",
                     "text": "+{% Total Damage",
                     "percent": true,
                     "via": "",
@@ -59015,15 +58952,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "Stuff2('ResFund_BonTOT', 4, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "gate",
-                        "multiplier group",
-                        "power"
-                    ]
-                },
-                {
                     "term": "save.FoodSlotsOwned",
                     "reason": "save read",
                     "stacks": [
@@ -59092,13 +59020,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "Stuff2('ResFund_BonTOT', 4, 1)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent group"
                     ]
                 },
                 {
@@ -59204,13 +59125,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "multiplier group"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -60834,13 +60748,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "term": "save.SkillLevels[640]",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "gate"
@@ -64465,6 +64372,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "0:3",
+                    "name": "Smoked Flintil Rib Platter",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 0, 3)",
+                    "text": "Increases your Equinox Bar Fill Rate in World 3 by +{%",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "EquinoxChallengeRepo",
                     "key": "49",
                     "name": "49",
@@ -65117,13 +65046,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 0, 3)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
                     ]
                 }
             ],
@@ -68367,6 +68289,28 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [
@@ -68502,47 +68446,12 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
                         "added",
                         "gate",
                         "multiplier group"
-                    ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
                     ]
                 }
             ],
@@ -70050,6 +69959,28 @@ export const initStatBonusRepo = () => {
                     "target": "",
                     "stacks": [
                         "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "NamedBonusRepo",
+                    "key": "CelestialSkullBonus:0",
+                    "name": "Celestial Skulls (Class EXP)",
+                    "slot": undefined,
+                    "term": "Stuff2('CelestialSkullBonus', 0, 0)",
+                    "text": "+5% Class EXP multiplier for each Celestial Skull",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
                     ],
                     "group": "",
                     "divides": false,
@@ -75228,13 +75159,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "Stuff2('CelestialSkullBonus', 0, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
                     "term": "save.Divinity[25]",
                     "reason": "save read",
                     "stacks": [
@@ -75272,13 +75196,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "term": "save.MapBon",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -81471,6 +81388,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "0:4",
+                    "name": "0:4",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 0, 4)",
+                    "text": "+{% Forge Speed",
+                    "percent": false,
+                    "via": "ForgeStats.2",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "ForgeStats.2@20",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "MenagerieBoostRepo",
                     "key": "11",
                     "name": "11",
@@ -81500,13 +81439,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "Stuff2('ResFund_BonTOT', 0, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -81587,6 +81519,28 @@ export const initStatBonusRepo = () => {
                         "unclassified"
                     ],
                     "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "0:5",
+                    "name": "0:5",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 0, 5)",
+                    "text": "+{ Forge Capacity",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "ForgeStats.1@632",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81749,15 +81703,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "Stuff2('ResFund_BonTOT', 0, 5)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -81810,6 +81756,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "0:4",
+                    "name": "0:4",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 0, 4)",
+                    "text": "+{% Forge Speed",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "ForgeStats.2@20",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "MenagerieBoostRepo",
                     "key": "11",
                     "name": "11",
@@ -81833,15 +81801,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "Stuff2('ResFund_BonTOT', 0, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -84491,6 +84451,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "0:4",
+                    "name": "Flintil Brisket with Gravy",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 0, 4)",
+                    "text": "Multiplies your Bit Gain in Gaming by }x",
+                    "percent": true,
+                    "via": "GamingStatType.SproutValueNonPlantMulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "GamingShopUpgradeRepo",
                     "key": "Immortal Snail (Bits Multiplier)",
                     "name": "Immortal Snail (Bits Multiplier)",
@@ -84998,15 +84980,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "OreMunch('UpgBonus', 0, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -85235,6 +85209,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "0:4",
+                    "name": "Flintil Brisket with Gravy",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 0, 4)",
+                    "text": "Multiplies your Bit Gain in Gaming by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "GamingShopUpgradeRepo",
                     "key": "Immortal Snail (Bits Multiplier)",
                     "name": "Immortal Snail (Bits Multiplier)",
@@ -85742,15 +85738,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "OreMunch('UpgBonus', 0, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -97198,13 +97186,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.FoodSlotsOwned",
                     "reason": "save read",
                     "stacks": [
@@ -97806,6 +97787,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "4:3",
+                    "name": "Triple Layer Bauble Cake",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 4, 3)",
+                    "text": "Boosts Jelly Operator Bloodcell gain in Research by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "JellyObstructionRepo",
                     "key": "24",
                     "name": "Apol",
@@ -97940,13 +97943,6 @@ export const initStatBonusRepo = () => {
             ],
             "includes": [],
             "unresolved": [
-                {
-                    "term": "OreMunch('UpgBonus', 4, 3)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
                 {
                     "term": "save.Research[16]",
                     "reason": "save read",
@@ -99208,6 +99204,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "LabJewelRepo",
+                    "key": "Sapphire Rhombol",
+                    "name": "Sapphire Rhombol",
+                    "slot": undefined,
+                    "term": "save.Lab[14, 5]",
+                    "text": "Even if this jewel is off, all players within a 150px radius of this jewel, shown by the circle, have +25% Line Width. @ Also gives +}% Breeding EXP, but only when active.",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "gate"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "CookingMealRepo",
                     "key": "Pancakes",
                     "name": "Pancakes",
@@ -99428,13 +99446,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "gate",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Lab[14, 5]",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -102323,6 +102334,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "3:4",
+                    "name": "Evermere Pasta Buffet with Garlic Bread",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 3, 4)",
+                    "text": "Boosts Hour Lumi Gains in the Menagerie by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "NamedBonusRepo",
                     "key": "Have_ban_k",
                     "name": "Alpha Omega Pack",
@@ -102676,15 +102709,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "OreMunch('UpgBonus', 3, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -103287,6 +103312,71 @@ export const initStatBonusRepo = () => {
             "targets": []
         }),
         new StatBonusBase(357, <StatBonusModel>{
+            "id": "MenagerieStuff.SilverJellyCosts",
+            "name": undefined,
+            "grants": [
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group",
+                        "power"
+                    ],
+                    "group": "MenagerieStuff.SilverJellyCosts@27",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                }
+            ],
+            "includes": [],
+            "unresolved": [],
+            "places": [],
+            "targets": []
+        }),
+        new StatBonusBase(358, <StatBonusModel>{
+            "id": "MenagerieStuff.ObolMISCmulti",
+            "name": undefined,
+            "grants": [
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                }
+            ],
+            "includes": [],
+            "unresolved": [],
+            "places": [],
+            "targets": []
+        }),
+        new StatBonusBase(359, <StatBonusModel>{
             "id": "MenagerieStuff.OmniJadeLeft",
             "name": undefined,
             "grants": [
@@ -103348,7 +103438,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(358, <StatBonusModel>{
+        new StatBonusBase(360, <StatBonusModel>{
             "id": "MenagerieStuff.OmniJadeDailyLVs",
             "name": undefined,
             "grants": [
@@ -103380,7 +103470,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(359, <StatBonusModel>{
+        new StatBonusBase(361, <StatBonusModel>{
             "id": "Minehead.UpgCost",
             "name": undefined,
             "grants": [
@@ -103471,7 +103561,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(360, <StatBonusModel>{
+        new StatBonusBase(362, <StatBonusModel>{
             "id": "Minehead.DailyTries",
             "name": undefined,
             "grants": [
@@ -103503,7 +103593,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(361, <StatBonusModel>{
+        new StatBonusBase(363, <StatBonusModel>{
             "id": "Minehead.MaxHP_You",
             "name": undefined,
             "grants": [
@@ -103535,7 +103625,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(362, <StatBonusModel>{
+        new StatBonusBase(364, <StatBonusModel>{
             "id": "Minehead.Mines_Opp",
             "name": undefined,
             "grants": [
@@ -103619,7 +103709,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(363, <StatBonusModel>{
+        new StatBonusBase(365, <StatBonusModel>{
             "id": "Minehead.GoldTilesTotal",
             "name": undefined,
             "grants": [
@@ -103673,7 +103763,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(364, <StatBonusModel>{
+        new StatBonusBase(366, <StatBonusModel>{
             "id": "Minehead.BlocksTotal",
             "name": undefined,
             "grants": [
@@ -103705,7 +103795,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(365, <StatBonusModel>{
+        new StatBonusBase(367, <StatBonusModel>{
             "id": "Minehead.BaseDMG",
             "name": undefined,
             "grants": [
@@ -103943,7 +104033,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(366, <StatBonusModel>{
+        new StatBonusBase(368, <StatBonusModel>{
             "id": "Minehead.BonusDMGperTilePCT",
             "name": undefined,
             "grants": [
@@ -103997,7 +104087,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(367, <StatBonusModel>{
+        new StatBonusBase(369, <StatBonusModel>{
             "id": "Minehead.CurrentOutgoingDMG",
             "name": undefined,
             "grants": [
@@ -104334,7 +104424,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(368, <StatBonusModel>{
+        new StatBonusBase(370, <StatBonusModel>{
             "id": "Minehead.WepPowDmgPCT",
             "name": undefined,
             "grants": [
@@ -104381,7 +104471,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(369, <StatBonusModel>{
+        new StatBonusBase(371, <StatBonusModel>{
             "id": "Minehead.CurrencyGain",
             "name": "Minehead Currency",
             "grants": [
@@ -104458,6 +104548,28 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "SushiStuff('RoG_BonusQTY', 12, 0)",
                     "text": "}x multiplier to Minehead currency gain",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "2:4",
+                    "name": "Vampirium Prime Rib with Blood Sauce on the Side",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 2, 4)",
+                    "text": "Boosts Minehead Currency Gain in Research by }x",
                     "percent": true,
                     "via": "",
                     "viaArgument": "",
@@ -104851,13 +104963,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "OreMunch('UpgBonus', 2, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.Research[7, 6]",
                     "reason": "save read",
                     "stacks": [
@@ -104921,7 +105026,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(370, <StatBonusModel>{
+        new StatBonusBase(372, <StatBonusModel>{
             "id": "Minehead.BluecrownMulti",
             "name": undefined,
             "grants": [
@@ -104953,7 +105058,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(371, <StatBonusModel>{
+        new StatBonusBase(373, <StatBonusModel>{
             "id": "Minehead.BluecrownOdds",
             "name": undefined,
             "grants": [
@@ -105007,7 +105112,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(372, <StatBonusModel>{
+        new StatBonusBase(374, <StatBonusModel>{
             "id": "Minehead.FlagsTotal",
             "name": undefined,
             "grants": [
@@ -105039,7 +105144,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(373, <StatBonusModel>{
+        new StatBonusBase(375, <StatBonusModel>{
             "id": "Minehead.JackpotOdds",
             "name": undefined,
             "grants": [
@@ -105072,7 +105177,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(374, <StatBonusModel>{
+        new StatBonusBase(376, <StatBonusModel>{
             "id": "Minehead.JackpotTiles",
             "name": undefined,
             "grants": [
@@ -105104,7 +105209,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(375, <StatBonusModel>{
+        new StatBonusBase(377, <StatBonusModel>{
             "id": "Minehead.InstaRevealsTotal",
             "name": undefined,
             "grants": [
@@ -105136,7 +105241,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(376, <StatBonusModel>{
+        new StatBonusBase(378, <StatBonusModel>{
             "id": "Minehead.Glimbo_Cost",
             "name": "Glimbo Trade Cost",
             "grants": [
@@ -105206,7 +105311,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(377, <StatBonusModel>{
+        new StatBonusBase(379, <StatBonusModel>{
             "id": "Minehead.GlimboDRmulti",
             "name": "Glimbo Drop Rate",
             "grants": [
@@ -105260,7 +105365,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(378, <StatBonusModel>{
+        new StatBonusBase(380, <StatBonusModel>{
             "id": "Minehead.Button_BonusMULTI",
             "name": undefined,
             "grants": [
@@ -105314,7 +105419,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(379, <StatBonusModel>{
+        new StatBonusBase(381, <StatBonusModel>{
             "id": "MonsterDamage.MonsterDamage",
             "name": undefined,
             "grants": [
@@ -105392,7 +105497,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(380, <StatBonusModel>{
+        new StatBonusBase(382, <StatBonusModel>{
             "id": "Ninja.GemstoneBonus",
             "name": undefined,
             "grants": [
@@ -105465,7 +105570,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(381, <StatBonusModel>{
+        new StatBonusBase(383, <StatBonusModel>{
             "id": "Ninja.KOtime",
             "name": undefined,
             "grants": [
@@ -105651,7 +105756,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(382, <StatBonusModel>{
+        new StatBonusBase(384, <StatBonusModel>{
             "id": "Ninja.ActionSpd",
             "name": undefined,
             "grants": [
@@ -105866,7 +105971,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(383, <StatBonusModel>{
+        new StatBonusBase(385, <StatBonusModel>{
             "id": "Ninja.Stealth",
             "name": "Stealth",
             "grants": [
@@ -106333,6 +106438,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "2:2",
+                    "name": "Faberge Omelet with Hash Greys",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 2, 2)",
+                    "text": "Boosts Ninja Stealth in Sneaking by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "Sushi",
                     "key": "Jumbo Shrimp",
                     "name": "Jumbo Shrimp",
@@ -106542,13 +106669,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "OreMunch('UpgBonus', 2, 2)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.Ninja",
                     "reason": "save read",
                     "stacks": [
@@ -106622,7 +106742,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(384, <StatBonusModel>{
+        new StatBonusBase(386, <StatBonusModel>{
             "id": "Ninja.JadeUpgCost",
             "name": undefined,
             "grants": [
@@ -106999,7 +107119,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(385, <StatBonusModel>{
+        new StatBonusBase(387, <StatBonusModel>{
             "id": "Ninja.coin",
             "name": "Jade Coins",
             "grants": [
@@ -108114,7 +108234,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(386, <StatBonusModel>{
+        new StatBonusBase(388, <StatBonusModel>{
             "id": "Ninja.xp",
             "name": "Sneaking EXP",
             "grants": [
@@ -108872,7 +108992,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(387, <StatBonusModel>{
+        new StatBonusBase(389, <StatBonusModel>{
             "id": "Ninja.door",
             "name": undefined,
             "grants": [
@@ -109153,7 +109273,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(388, <StatBonusModel>{
+        new StatBonusBase(390, <StatBonusModel>{
             "id": "Ninja.untie",
             "name": undefined,
             "grants": [
@@ -109220,7 +109340,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(389, <StatBonusModel>{
+        new StatBonusBase(391, <StatBonusModel>{
             "id": "Ninja.ItemFindOdds",
             "name": undefined,
             "grants": [
@@ -109435,7 +109555,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(390, <StatBonusModel>{
+        new StatBonusBase(392, <StatBonusModel>{
             "id": "Ninja.NinjaBonus",
             "name": undefined,
             "grants": [
@@ -109577,7 +109697,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(391, <StatBonusModel>{
+        new StatBonusBase(393, <StatBonusModel>{
             "id": "Ninja.NLbonuses",
             "name": undefined,
             "grants": [
@@ -109866,7 +109986,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(392, <StatBonusModel>{
+        new StatBonusBase(394, <StatBonusModel>{
             "id": "Ninja.GenerateItem",
             "name": undefined,
             "grants": [
@@ -110152,7 +110272,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(393, <StatBonusModel>{
+        new StatBonusBase(395, <StatBonusModel>{
             "id": "PetStuff.PetBonusDMG",
             "name": "Pet Damage",
             "grants": [
@@ -110411,7 +110531,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(394, <StatBonusModel>{
+        new StatBonusBase(396, <StatBonusModel>{
             "id": "PetStuff.TotalTrekkingHR",
             "name": undefined,
             "grants": [
@@ -110482,7 +110602,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(395, <StatBonusModel>{
+        new StatBonusBase(397, <StatBonusModel>{
             "id": "PetStuff.TotalTrekkingFightPOW",
             "name": undefined,
             "grants": [
@@ -110583,7 +110703,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(396, <StatBonusModel>{
+        new StatBonusBase(398, <StatBonusModel>{
             "id": "PlayerAccTot.PlayerAccTot",
             "name": "Total Accuracy",
             "grants": [
@@ -112348,7 +112468,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(397, <StatBonusModel>{
+        new StatBonusBase(399, <StatBonusModel>{
             "id": "PlayerHPmax.PlayerHPmax",
             "name": "Max HP",
             "grants": [
@@ -113318,13 +113438,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.QuestComplete['Cactolyte3']",
                     "reason": "save read",
                     "stacks": [
@@ -113453,7 +113566,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(398, <StatBonusModel>{
+        new StatBonusBase(400, <StatBonusModel>{
             "id": "PlayerMPmax.PlayerMPmax",
             "name": "Max MP",
             "grants": [
@@ -113800,7 +113913,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(399, <StatBonusModel>{
+        new StatBonusBase(401, <StatBonusModel>{
             "id": "PlayerSpeedBonus.PlayerSpeedBonus",
             "name": "Movement Speed",
             "grants": [
@@ -114584,13 +114697,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "EtcBonuses('36')",
                     "reason": "no row",
                     "stacks": [
@@ -114652,7 +114758,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(400, <StatBonusModel>{
+        new StatBonusBase(402, <StatBonusModel>{
             "id": "Refinery.CostsMulti",
             "name": undefined,
             "grants": [
@@ -114692,7 +114798,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(401, <StatBonusModel>{
+        new StatBonusBase(403, <StatBonusModel>{
             "id": "Refinery.PowerPerCycle",
             "name": undefined,
             "grants": [
@@ -114724,7 +114830,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(402, <StatBonusModel>{
+        new StatBonusBase(404, <StatBonusModel>{
             "id": "Refinery.CycleInitialTime",
             "name": "Refinery Cycle Time",
             "grants": [
@@ -115086,7 +115192,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(403, <StatBonusModel>{
+        new StatBonusBase(405, <StatBonusModel>{
             "id": "ResearchStuff.MaxRoll",
             "name": undefined,
             "grants": [
@@ -115184,7 +115290,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(404, <StatBonusModel>{
+        new StatBonusBase(406, <StatBonusModel>{
             "id": "ResearchStuff.MinRoll",
             "name": undefined,
             "grants": [
@@ -115268,7 +115374,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(405, <StatBonusModel>{
+        new StatBonusBase(407, <StatBonusModel>{
             "id": "ResearchStuff.RollsPerDay",
             "name": undefined,
             "grants": [
@@ -115344,7 +115450,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(406, <StatBonusModel>{
+        new StatBonusBase(408, <StatBonusModel>{
             "id": "ResearchStuff.CanWeLevelUpObservations",
             "name": undefined,
             "grants": [
@@ -115376,7 +115482,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(407, <StatBonusModel>{
+        new StatBonusBase(409, <StatBonusModel>{
             "id": "ResearchStuff.OpticalMonocleOwned",
             "name": "Optical Monocles",
             "grants": [
@@ -115408,7 +115514,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(408, <StatBonusModel>{
+        new StatBonusBase(410, <StatBonusModel>{
             "id": "ResearchStuff.KaleidoscopeOwned",
             "name": "Kaleidoscopes",
             "grants": [
@@ -115462,7 +115568,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(409, <StatBonusModel>{
+        new StatBonusBase(411, <StatBonusModel>{
             "id": "ResearchStuff.MagnifiersOwned",
             "name": "Magnifiers",
             "grants": [
@@ -115607,7 +115713,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(410, <StatBonusModel>{
+        new StatBonusBase(412, <StatBonusModel>{
             "id": "ResearchStuff.ResearchEXPrateObj",
             "name": undefined,
             "grants": [
@@ -115752,7 +115858,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(411, <StatBonusModel>{
+        new StatBonusBase(413, <StatBonusModel>{
             "id": "ResearchStuff.ObservationInsightExpRate",
             "name": undefined,
             "grants": [
@@ -115956,7 +116062,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(412, <StatBonusModel>{
+        new StatBonusBase(414, <StatBonusModel>{
             "id": "ResearchStuff.ResearchEXPmulti",
             "name": "Research EXP",
             "grants": [
@@ -116489,6 +116595,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "1:3",
+                    "name": "Buttery Celestium Croissants",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 1, 3)",
+                    "text": "Boosts your Research EXP Gain by +{%",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "ResearchStuff.ResearchEXPmulti@23",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "ResearchGridBonusRepo",
                     "key": "70",
                     "name": "Takin' Notes",
@@ -116656,6 +116784,28 @@ export const initStatBonusRepo = () => {
                     "target": "",
                     "stacks": [
                         "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "NamedBonusRepo",
+                    "key": "CelestialSkullBonus:2",
+                    "name": "Celestial Skulls (Research EXP)",
+                    "slot": undefined,
+                    "term": "Stuff2('CelestialSkullBonus', 2, 0)",
+                    "text": "+3% Research EXP multiplier for each Celestial Skull past 39",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
                     ],
                     "group": "",
                     "divides": false,
@@ -117174,20 +117324,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "OreMunch('UpgBonus', 1, 3)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent group"
-                    ]
-                },
-                {
-                    "term": "Stuff2('CelestialSkullBonus', 2, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
                     "term": "save.Cards[1]",
                     "reason": "save read",
                     "stacks": [
@@ -117244,7 +117380,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(413, <StatBonusModel>{
+        new StatBonusBase(415, <StatBonusModel>{
             "id": "ResearchStuff.Kalei_MultiBase",
             "name": undefined,
             "grants": [
@@ -117342,7 +117478,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(414, <StatBonusModel>{
+        new StatBonusBase(416, <StatBonusModel>{
             "id": "ResearchStuff.ShapesOwned",
             "name": undefined,
             "grants": [
@@ -117440,7 +117576,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(415, <StatBonusModel>{
+        new StatBonusBase(417, <StatBonusModel>{
             "id": "ResearchStuff.Grid_PTSearned",
             "name": "Research Points",
             "grants": [
@@ -117722,7 +117858,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(416, <StatBonusModel>{
+        new StatBonusBase(418, <StatBonusModel>{
             "id": "ResearchStuff.Grid_Bonus_Allmulti",
             "name": undefined,
             "grants": [
@@ -117872,7 +118008,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(417, <StatBonusModel>{
+        new StatBonusBase(419, <StatBonusModel>{
             "id": "ResearchStuff.TranscendentArtifactsUnlocked",
             "name": undefined,
             "grants": [
@@ -117904,7 +118040,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(418, <StatBonusModel>{
+        new StatBonusBase(420, <StatBonusModel>{
             "id": "ResearchStuff.GreenSigilsUnlocked",
             "name": undefined,
             "grants": [
@@ -117958,7 +118094,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(419, <StatBonusModel>{
+        new StatBonusBase(421, <StatBonusModel>{
             "id": "ResearchStuff.GreenSigilTrueDMG",
             "name": undefined,
             "grants": [
@@ -118042,7 +118178,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(420, <StatBonusModel>{
+        new StatBonusBase(422, <StatBonusModel>{
             "id": "ResearchStuff.RefineryTab3Unlocked",
             "name": undefined,
             "grants": [
@@ -118074,7 +118210,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(421, <StatBonusModel>{
+        new StatBonusBase(423, <StatBonusModel>{
             "id": "ResearchStuff.TinyCogsUnlocked",
             "name": undefined,
             "grants": [
@@ -118106,7 +118242,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(422, <StatBonusModel>{
+        new StatBonusBase(424, <StatBonusModel>{
             "id": "ResearchStuff.TinyCogsPerDay",
             "name": undefined,
             "grants": [
@@ -118182,7 +118318,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(423, <StatBonusModel>{
+        new StatBonusBase(425, <StatBonusModel>{
             "id": "ResearchStuff.FarmingStickersUnlocked",
             "name": undefined,
             "grants": [
@@ -118214,7 +118350,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(424, <StatBonusModel>{
+        new StatBonusBase(426, <StatBonusModel>{
             "id": "ResearchStuff.FarmingStickerDMG_unlocked",
             "name": undefined,
             "grants": [
@@ -118246,7 +118382,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(425, <StatBonusModel>{
+        new StatBonusBase(427, <StatBonusModel>{
             "id": "ResearchStuff.KingRatUnlocked",
             "name": undefined,
             "grants": [
@@ -118278,7 +118414,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(426, <StatBonusModel>{
+        new StatBonusBase(428, <StatBonusModel>{
             "id": "ResearchStuff.ZuperBitsUnlocked",
             "name": undefined,
             "grants": [
@@ -118310,7 +118446,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(427, <StatBonusModel>{
+        new StatBonusBase(429, <StatBonusModel>{
             "id": "ResearchStuff.TheMawIslandUnlocked",
             "name": undefined,
             "grants": [
@@ -118342,7 +118478,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(428, <StatBonusModel>{
+        new StatBonusBase(430, <StatBonusModel>{
             "id": "ResearchStuff.MSA_BonusRewards",
             "name": undefined,
             "grants": [
@@ -118383,7 +118519,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(429, <StatBonusModel>{
+        new StatBonusBase(431, <StatBonusModel>{
             "id": "RoyalG.StatueBon",
             "name": undefined,
             "grants": [
@@ -118438,7 +118574,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(430, <StatBonusModel>{
+        new StatBonusBase(432, <StatBonusModel>{
             "id": "RoyalG.SF_unlocked",
             "name": undefined,
             "grants": [
@@ -118470,7 +118606,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(431, <StatBonusModel>{
+        new StatBonusBase(433, <StatBonusModel>{
             "id": "RoyalG.ArmoryUpgCost",
             "name": undefined,
             "grants": [
@@ -118620,7 +118756,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(432, <StatBonusModel>{
+        new StatBonusBase(434, <StatBonusModel>{
             "id": "RoyalG.RatResp",
             "name": undefined,
             "grants": [
@@ -118674,7 +118810,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(433, <StatBonusModel>{
+        new StatBonusBase(435, <StatBonusModel>{
             "id": "RoyalG.RatDMG",
             "name": undefined,
             "grants": [
@@ -118728,7 +118864,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(434, <StatBonusModel>{
+        new StatBonusBase(436, <StatBonusModel>{
             "id": "RoyalG.ParchmentDrop",
             "name": "Parchment Drop Rate",
             "grants": [
@@ -118848,7 +118984,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(435, <StatBonusModel>{
+        new StatBonusBase(437, <StatBonusModel>{
             "id": "RoyalG.ParchmentDouble",
             "name": undefined,
             "grants": [
@@ -118880,7 +119016,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(436, <StatBonusModel>{
+        new StatBonusBase(438, <StatBonusModel>{
             "id": "RoyalG.ParchmentRecycle",
             "name": undefined,
             "grants": [
@@ -118912,7 +119048,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(437, <StatBonusModel>{
+        new StatBonusBase(439, <StatBonusModel>{
             "id": "RoyalG.MarbleDrop",
             "name": "Marble Drop Rate",
             "grants": [
@@ -119098,7 +119234,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(438, <StatBonusModel>{
+        new StatBonusBase(440, <StatBonusModel>{
             "id": "RoyalG.RI_chance",
             "name": undefined,
             "grants": [
@@ -119174,7 +119310,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(439, <StatBonusModel>{
+        new StatBonusBase(441, <StatBonusModel>{
             "id": "RoyalG.RI_mobs",
             "name": undefined,
             "grants": [
@@ -119248,13 +119384,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.RoyalMaps",
                     "reason": "save read",
                     "stacks": [
@@ -119272,7 +119401,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(440, <StatBonusModel>{
+        new StatBonusBase(442, <StatBonusModel>{
             "id": "RoyalG.OrbletMultiDrop",
             "name": undefined,
             "grants": [
@@ -119326,7 +119455,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(441, <StatBonusModel>{
+        new StatBonusBase(443, <StatBonusModel>{
             "id": "RoyalG.OutpostTypesUnlocked",
             "name": undefined,
             "grants": [
@@ -119380,7 +119509,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(442, <StatBonusModel>{
+        new StatBonusBase(444, <StatBonusModel>{
             "id": "RoyalG.OutpostTypesAllowed",
             "name": undefined,
             "grants": [
@@ -119434,7 +119563,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(443, <StatBonusModel>{
+        new StatBonusBase(445, <StatBonusModel>{
             "id": "RoyalG.SavageCollection",
             "name": undefined,
             "grants": [
@@ -119466,7 +119595,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(444, <StatBonusModel>{
+        new StatBonusBase(446, <StatBonusModel>{
             "id": "RoyalG.XtraClearKillz",
             "name": undefined,
             "grants": [
@@ -119564,7 +119693,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(445, <StatBonusModel>{
+        new StatBonusBase(447, <StatBonusModel>{
             "id": "RoyalG.BarExpRate_Base",
             "name": undefined,
             "grants": [
@@ -119898,7 +120027,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(446, <StatBonusModel>{
+        new StatBonusBase(448, <StatBonusModel>{
             "id": "RoyalG.BarExpRate",
             "name": undefined,
             "grants": [
@@ -120314,7 +120443,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(447, <StatBonusModel>{
+        new StatBonusBase(449, <StatBonusModel>{
             "id": "RoyalG.OutpostPTSleft",
             "name": undefined,
             "grants": [
@@ -120378,7 +120507,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(448, <StatBonusModel>{
+        new StatBonusBase(450, <StatBonusModel>{
             "id": "RoyalG.UnitSpecEffect",
             "name": undefined,
             "grants": [
@@ -120652,7 +120781,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(449, <StatBonusModel>{
+        new StatBonusBase(451, <StatBonusModel>{
             "id": "RoyalG.OutpostResourceRate",
             "name": undefined,
             "grants": [
@@ -121377,7 +121506,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(450, <StatBonusModel>{
+        new StatBonusBase(452, <StatBonusModel>{
             "id": "RoyalG.OutpostRange",
             "name": undefined,
             "grants": [
@@ -121725,7 +121854,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(451, <StatBonusModel>{
+        new StatBonusBase(453, <StatBonusModel>{
             "id": "RoyalG.OutpostPurifyBonus",
             "name": undefined,
             "grants": [
@@ -121757,7 +121886,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(452, <StatBonusModel>{
+        new StatBonusBase(454, <StatBonusModel>{
             "id": "RoyalG.MapWorldsUnlocked",
             "name": undefined,
             "grants": [
@@ -121921,7 +122050,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(453, <StatBonusModel>{
+        new StatBonusBase(455, <StatBonusModel>{
             "id": "RoyalG.MapButtonsUnlock",
             "name": undefined,
             "grants": [
@@ -121997,7 +122126,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(454, <StatBonusModel>{
+        new StatBonusBase(456, <StatBonusModel>{
             "id": "RoyalG.UnitsUnlocked",
             "name": undefined,
             "grants": [
@@ -122073,7 +122202,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(455, <StatBonusModel>{
+        new StatBonusBase(457, <StatBonusModel>{
             "id": "RoyalG.GEDunlocked",
             "name": undefined,
             "grants": [
@@ -122105,7 +122234,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(456, <StatBonusModel>{
+        new StatBonusBase(458, <StatBonusModel>{
             "id": "RoyalG.ActiveKillClear",
             "name": undefined,
             "grants": [
@@ -122226,7 +122355,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(457, <StatBonusModel>{
+        new StatBonusBase(459, <StatBonusModel>{
             "id": "RoyalG.ResNodes_LVUP",
             "name": undefined,
             "grants": [
@@ -122258,7 +122387,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(458, <StatBonusModel>{
+        new StatBonusBase(460, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.BuyPrice",
             "name": undefined,
             "grants": [
@@ -122298,7 +122427,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(459, <StatBonusModel>{
+        new StatBonusBase(461, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.IsRGsuperAllowed",
             "name": undefined,
             "grants": [
@@ -122330,7 +122459,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(460, <StatBonusModel>{
+        new StatBonusBase(462, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.SellPrice",
             "name": undefined,
             "grants": [
@@ -122392,7 +122521,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(461, <StatBonusModel>{
+        new StatBonusBase(463, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.ShopQtyBonus",
             "name": undefined,
             "grants": [
@@ -122468,7 +122597,39 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(462, <StatBonusModel>{
+        new StatBonusBase(464, <StatBonusModel>{
+            "id": "RunCodeOfTypeXforThingY.MaxOverkillTierz",
+            "name": undefined,
+            "grants": [
+                {
+                    "repository": "NamedBonusRepo",
+                    "key": "CelestialSkulls:670",
+                    "name": "Celestial Skulls (Multikill Tier)",
+                    "slot": undefined,
+                    "term": "save.OptionsListAccount[670]",
+                    "text": "+1 max Multikill damage tier for each Celestial Skull",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                }
+            ],
+            "includes": [],
+            "unresolved": [],
+            "places": [],
+            "targets": []
+        }),
+        new StatBonusBase(465, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.OverkillStuffs",
             "name": undefined,
             "grants": [
@@ -122493,32 +122654,39 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "NamedBonusRepo",
+                    "key": "CelestialSkulls:670",
+                    "name": "Celestial Skulls (Multikill Tier)",
+                    "slot": undefined,
+                    "term": "save.OptionsListAccount[670]",
+                    "text": "+1 max Multikill damage tier for each Celestial Skull",
+                    "percent": false,
+                    "via": "RunCodeOfTypeXforThingY.MaxOverkillTierz",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [
                 "DamageDealed.Max",
                 "PlayerAccTot.PlayerAccTot"
             ],
-            "unresolved": [
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[670]",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(463, <StatBonusModel>{
+        new StatBonusBase(466, <StatBonusModel>{
             "id": "Sailing.BoatFrame",
             "name": undefined,
             "grants": [
@@ -122565,7 +122733,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(464, <StatBonusModel>{
+        new StatBonusBase(467, <StatBonusModel>{
             "id": "Sailing.MaxChests",
             "name": undefined,
             "grants": [
@@ -122685,7 +122853,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(465, <StatBonusModel>{
+        new StatBonusBase(468, <StatBonusModel>{
             "id": "Sailing.Minimumtraveltime",
             "name": "Minimum Sailing Time",
             "grants": [
@@ -122783,7 +122951,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(466, <StatBonusModel>{
+        new StatBonusBase(469, <StatBonusModel>{
             "id": "Sailing.BoatUpgCostQty",
             "name": undefined,
             "grants": [
@@ -122825,7 +122993,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(467, <StatBonusModel>{
+        new StatBonusBase(470, <StatBonusModel>{
             "id": "Sailing.LootMulti",
             "name": "Loot Value",
             "grants": [
@@ -123077,7 +123245,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(468, <StatBonusModel>{
+        new StatBonusBase(471, <StatBonusModel>{
             "id": "Sailing.BoatValue",
             "name": undefined,
             "grants": [
@@ -123194,7 +123362,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(469, <StatBonusModel>{
+        new StatBonusBase(472, <StatBonusModel>{
             "id": "Sailing.BoatSpeed",
             "name": "Sailing Speed",
             "grants": [
@@ -123693,7 +123861,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(470, <StatBonusModel>{
+        new StatBonusBase(473, <StatBonusModel>{
             "id": "Sailing.BoatArtiMulti",
             "name": "Artifact Chance",
             "grants": [
@@ -124402,6 +124570,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "0:2",
+                    "name": "Sparkie Roast with Gravy",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 0, 2)",
+                    "text": "Boosts your Artifact Find Chance in Sailing by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "GamingPalette",
                     "key": "Bright Cyan",
                     "name": "Bright Cyan",
@@ -124573,13 +124763,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "OreMunch('UpgBonus', 0, 2)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.Spelunk[6]",
                     "reason": "save read",
                     "stacks": [
@@ -124618,7 +124801,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(471, <StatBonusModel>{
+        new StatBonusBase(474, <StatBonusModel>{
             "id": "Sailing.CloudDiscoverBonus",
             "name": undefined,
             "grants": [
@@ -124658,7 +124841,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(472, <StatBonusModel>{
+        new StatBonusBase(475, <StatBonusModel>{
             "id": "Sailing.CaptainEXPmulti",
             "name": "Captain EXP",
             "grants": [
@@ -124932,7 +125115,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(473, <StatBonusModel>{
+        new StatBonusBase(476, <StatBonusModel>{
             "id": "Sailing.DaveyJonesBonus",
             "name": undefined,
             "grants": [
@@ -125016,7 +125199,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(474, <StatBonusModel>{
+        new StatBonusBase(477, <StatBonusModel>{
             "id": "Sailing.ArtifactChance",
             "name": undefined,
             "grants": [
@@ -125136,7 +125319,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(475, <StatBonusModel>{
+        new StatBonusBase(478, <StatBonusModel>{
             "id": "Sailing.CaptainPedastalTypeGen",
             "name": undefined,
             "grants": [
@@ -125168,7 +125351,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(476, <StatBonusModel>{
+        new StatBonusBase(479, <StatBonusModel>{
             "id": "Sailing.ArtifactBonus",
             "name": undefined,
             "grants": [
@@ -125422,7 +125605,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(477, <StatBonusModel>{
+        new StatBonusBase(480, <StatBonusModel>{
             "id": "Sailing.SailingExpMulti",
             "name": "Sailing EXP",
             "grants": [
@@ -125566,7 +125749,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(478, <StatBonusModel>{
+        new StatBonusBase(481, <StatBonusModel>{
             "id": "Sailing.SlabboBonus_AllMulti",
             "name": undefined,
             "grants": [
@@ -125642,7 +125825,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(479, <StatBonusModel>{
+        new StatBonusBase(482, <StatBonusModel>{
             "id": "Sailing.SlabboBonus",
             "name": undefined,
             "grants": [
@@ -125836,7 +126019,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(480, <StatBonusModel>{
+        new StatBonusBase(483, <StatBonusModel>{
             "id": "Shrine.Shrine",
             "name": undefined,
             "grants": [
@@ -125910,13 +126093,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.ShrineInfo",
                     "reason": "save read",
                     "stacks": [
@@ -125936,7 +126112,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(481, <StatBonusModel>{
+        new StatBonusBase(484, <StatBonusModel>{
             "id": "SkillStats.AllEfficiencies",
             "name": "All Skill Efficiency",
             "grants": [
@@ -127347,7 +127523,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(482, <StatBonusModel>{
+        new StatBonusBase(485, <StatBonusModel>{
             "id": "SkillStats.AllBaseSkillEff",
             "name": "Base Skill Efficiency",
             "grants": [
@@ -127577,7 +127753,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(483, <StatBonusModel>{
+        new StatBonusBase(486, <StatBonusModel>{
             "id": "SkillStats.AllSkillxpz",
             "name": "Skill EXP",
             "grants": [
@@ -129872,7 +130048,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(484, <StatBonusModel>{
+        new StatBonusBase(487, <StatBonusModel>{
             "id": "SkillStats.AllSkillxpMULTI",
             "name": "Skill EXP Multiplier",
             "grants": [
@@ -129970,7 +130146,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(485, <StatBonusModel>{
+        new StatBonusBase(488, <StatBonusModel>{
             "id": "SkillStats.TownProdSpeedPCT",
             "name": "Town Skill Production",
             "grants": [
@@ -130024,7 +130200,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(486, <StatBonusModel>{
+        new StatBonusBase(489, <StatBonusModel>{
             "id": "SkillStats.MiningEfficiency",
             "name": "Mining Efficiency",
             "grants": [
@@ -130123,6 +130299,28 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "StampBonusOfTypeX('BaseMinEff')",
                     "text": "+{ Base Mining Efficicency",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "SkillStats.MiningEfficiency@2260",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "0:0",
+                    "name": "0:0",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 0, 0)",
+                    "text": "+{ Base Mining Efficiency",
                     "percent": false,
                     "via": "",
                     "viaArgument": "",
@@ -130711,6 +130909,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "0:1",
+                    "name": "0:1",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 0, 1)",
+                    "text": "+{% Mining Efficiency",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "SkillStats.MiningEfficiency@2946",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "CardRepo",
                     "key": "C2",
                     "name": "Iron Ore Card",
@@ -130814,6 +131034,28 @@ export const initStatBonusRepo = () => {
                         "percent group"
                     ],
                     "group": "SkillStats.MiningEfficiency@3225",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "0:2",
+                    "name": "0:2",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 0, 2)",
+                    "text": "+}x Mining Efficiency",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -131063,6 +131305,116 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "1:0",
+                    "name": "Lunarite Cheese Chunks",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 1, 0)",
+                    "text": "Boosts your total Mining Efficiency by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "3:0",
+                    "name": "Glausse Cookie Clusters",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 3, 0)",
+                    "text": "Boosts your total Mining Efficiency by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "DailyGiftSetRepo",
+                    "key": "0",
+                    "name": "0",
+                    "slot": 0,
+                    "term": "DailyGifts('BonusQtyTOTAL', 0, 0)",
+                    "text": "Mining Efficiency",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "5:0",
+                    "name": "Gemerald Gummies",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 5, 0)",
+                    "text": "Boosts your total Mining Efficiency by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "6:0",
+                    "name": "Quartz Crackers",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 6, 0)",
+                    "text": "Boosts your total Mining Efficiency by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "AlchemyBubbleRepo",
                     "key": "Power Cauldron: HEARTY DIGGY",
                     "name": "HEARTY DIGGY",
@@ -131144,62 +131496,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "Stuff2('ResFund_BonTOT', 0, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "Stuff2('ResFund_BonTOT', 0, 1)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent group"
-                    ]
-                },
-                {
-                    "term": "Stuff2('ResFund_BonTOT', 0, 2)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 1, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 3, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "DailyGifts('BonusQtyTOTAL', 0, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 5, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 6, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "DNSM.ExtraMinEff",
                     "reason": "no source",
                     "stacks": [
@@ -131217,7 +131513,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(487, <StatBonusModel>{
+        new StatBonusBase(490, <StatBonusModel>{
             "id": "SkillStats.MiningMultiOre",
             "name": "Multi-Ore Chance",
             "grants": [
@@ -131457,19 +131753,12 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "unclassified"
                     ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(488, <StatBonusModel>{
+        new StatBonusBase(491, <StatBonusModel>{
             "id": "SkillStats.MiningSpeed",
             "name": "Mining Speed",
             "grants": [
@@ -131675,13 +131964,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.EquipmentOrder[1, 0]",
                     "reason": "save read",
                     "stacks": [
@@ -131692,7 +131974,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(489, <StatBonusModel>{
+        new StatBonusBase(492, <StatBonusModel>{
             "id": "SkillStats.MiningEXPmulti",
             "name": "Mining EXP",
             "grants": [
@@ -131747,6 +132029,28 @@ export const initStatBonusRepo = () => {
                     "slot": 0,
                     "term": "EtcBonuses('109')",
                     "text": "%_MINING_XP_MULTI",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ResourceFundBonusLineRepo",
+                    "key": "0:6",
+                    "name": "0:6",
+                    "slot": undefined,
+                    "term": "Stuff2('ResFund_BonTOT', 0, 6)",
+                    "text": "+{% Mining EXP Gain",
                     "percent": true,
                     "via": "",
                     "viaArgument": "",
@@ -131879,6 +132183,94 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "ArcadeBonus(74)",
                     "text": "}x Mining EXP Gain",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "0:0",
+                    "name": "Sparkie Bites",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 0, 0)",
+                    "text": "Multiplies your Mining EXP Gain by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "2:0",
+                    "name": "Faberge Eggwhites",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 2, 0)",
+                    "text": "Multiplies your Mining EXP Gain by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "4:0",
+                    "name": "Molt Nuggets",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 4, 0)",
+                    "text": "Multiplies your Mining EXP Gain by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "DailyGiftSetRepo",
+                    "key": "0",
+                    "name": "0",
+                    "slot": 1,
+                    "term": "DailyGifts('BonusQtyTOTAL', 0, 1)",
+                    "text": "Mining EXP Gain",
                     "percent": true,
                     "via": "",
                     "viaArgument": "",
@@ -132185,47 +132577,11 @@ export const initStatBonusRepo = () => {
                 "SkillStats.AllSkillxpMULTI",
                 "SkillStats.AllSkillxpz"
             ],
-            "unresolved": [
-                {
-                    "term": "Stuff2('ResFund_BonTOT', 0, 6)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 0, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 2, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "OreMunch('UpgBonus', 4, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
-                    "term": "DailyGifts('BonusQtyTOTAL', 0, 1)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(490, <StatBonusModel>{
+        new StatBonusBase(493, <StatBonusModel>{
             "id": "SkillStats.MiningMinigame",
             "name": "Mining Minigame",
             "grants": [
@@ -132279,7 +132635,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(491, <StatBonusModel>{
+        new StatBonusBase(494, <StatBonusModel>{
             "id": "SkillStats.SmithingSpecCraftPCT",
             "name": "Extra Crafted Stat Chance",
             "grants": [
@@ -132311,7 +132667,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(492, <StatBonusModel>{
+        new StatBonusBase(495, <StatBonusModel>{
             "id": "SkillStats.SmithingEXPmulti",
             "name": "Smithing EXP",
             "grants": [
@@ -132485,7 +132841,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(493, <StatBonusModel>{
+        new StatBonusBase(496, <StatBonusModel>{
             "id": "SkillStats.ChoppinEfficiency",
             "name": "Choppin Efficiency",
             "grants": [
@@ -133251,7 +133607,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(494, <StatBonusModel>{
+        new StatBonusBase(497, <StatBonusModel>{
             "id": "SkillStats.ChoppinMultiOre",
             "name": "Multi-Log Chance",
             "grants": [
@@ -133402,7 +133758,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(495, <StatBonusModel>{
+        new StatBonusBase(498, <StatBonusModel>{
             "id": "SkillStats.ChoppinSpeed",
             "name": "Choppin Speed",
             "grants": [
@@ -133618,7 +133974,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(496, <StatBonusModel>{
+        new StatBonusBase(499, <StatBonusModel>{
             "id": "SkillStats.ChoppinEXPmulti",
             "name": "Choppin EXP",
             "grants": [
@@ -133829,7 +134185,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(497, <StatBonusModel>{
+        new StatBonusBase(500, <StatBonusModel>{
             "id": "SkillStats.ChoppinOreValue",
             "name": undefined,
             "grants": [
@@ -133864,7 +134220,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(498, <StatBonusModel>{
+        new StatBonusBase(501, <StatBonusModel>{
             "id": "SkillStats.ChoppinMinigame",
             "name": undefined,
             "grants": [
@@ -133918,7 +134274,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(499, <StatBonusModel>{
+        new StatBonusBase(502, <StatBonusModel>{
             "id": "SkillStats.FishingEfficiency",
             "name": "Fishing Efficiency",
             "grants": [
@@ -134672,7 +135028,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(500, <StatBonusModel>{
+        new StatBonusBase(503, <StatBonusModel>{
             "id": "SkillStats.FishingMultiOre",
             "name": "Multi-Fish Chance",
             "grants": [
@@ -134851,7 +135207,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(501, <StatBonusModel>{
+        new StatBonusBase(504, <StatBonusModel>{
             "id": "SkillStats.FishingSpeed",
             "name": "Fishing Speed",
             "grants": [
@@ -135061,7 +135417,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(502, <StatBonusModel>{
+        new StatBonusBase(505, <StatBonusModel>{
             "id": "SkillStats.FishingEXPmulti",
             "name": "Fishing EXP",
             "grants": [
@@ -135522,7 +135878,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(503, <StatBonusModel>{
+        new StatBonusBase(506, <StatBonusModel>{
             "id": "SkillStats.FishingMinigame",
             "name": "Fishing Minigame",
             "grants": [
@@ -135598,7 +135954,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(504, <StatBonusModel>{
+        new StatBonusBase(507, <StatBonusModel>{
             "id": "SkillStats.CatchingEfficiency",
             "name": "Catching Efficiency",
             "grants": [
@@ -136408,7 +136764,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(505, <StatBonusModel>{
+        new StatBonusBase(508, <StatBonusModel>{
             "id": "SkillStats.CatchingMultiOre",
             "name": "Multi-Bug Chance",
             "grants": [
@@ -136548,7 +136904,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(506, <StatBonusModel>{
+        new StatBonusBase(509, <StatBonusModel>{
             "id": "SkillStats.CatchingSpeed",
             "name": "Catching Speed",
             "grants": [
@@ -136742,7 +137098,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(507, <StatBonusModel>{
+        new StatBonusBase(510, <StatBonusModel>{
             "id": "SkillStats.CatchingEXPmulti",
             "name": "Catching EXP",
             "grants": [
@@ -137019,7 +137375,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(508, <StatBonusModel>{
+        new StatBonusBase(511, <StatBonusModel>{
             "id": "SkillStats.CatchingMinigame",
             "name": undefined,
             "grants": [
@@ -137073,7 +137429,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(509, <StatBonusModel>{
+        new StatBonusBase(512, <StatBonusModel>{
             "id": "Spelunk.ElixirsUnlocked",
             "name": undefined,
             "grants": [
@@ -137105,7 +137461,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(510, <StatBonusModel>{
+        new StatBonusBase(513, <StatBonusModel>{
             "id": "Spelunk.CanWeOveruseStamina",
             "name": undefined,
             "grants": [
@@ -137137,7 +137493,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(511, <StatBonusModel>{
+        new StatBonusBase(514, <StatBonusModel>{
             "id": "Spelunk.CanWeUseAUTO",
             "name": undefined,
             "grants": [
@@ -137199,7 +137555,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(512, <StatBonusModel>{
+        new StatBonusBase(515, <StatBonusModel>{
             "id": "Spelunk.ToolkitUnlocked",
             "name": undefined,
             "grants": [
@@ -137231,7 +137587,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(513, <StatBonusModel>{
+        new StatBonusBase(516, <StatBonusModel>{
             "id": "Spelunk.ToolUnlocked",
             "name": undefined,
             "grants": [
@@ -137329,7 +137685,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(514, <StatBonusModel>{
+        new StatBonusBase(517, <StatBonusModel>{
             "id": "Spelunk.BiggestHaulUnlocked",
             "name": undefined,
             "grants": [
@@ -137361,7 +137717,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(515, <StatBonusModel>{
+        new StatBonusBase(518, <StatBonusModel>{
             "id": "Spelunk.POW_base",
             "name": undefined,
             "grants": [
@@ -137393,7 +137749,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(516, <StatBonusModel>{
+        new StatBonusBase(519, <StatBonusModel>{
             "id": "Spelunk.POW_multi",
             "name": "Spelunking POW",
             "grants": [
@@ -137514,6 +137870,28 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "MenagerieStuff('BoostQTY', 22, 0)",
                     "text": "}x Spelunking POW",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "1:2",
+                    "name": "Lunarite Pizza with Extra Zs",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 1, 2)",
+                    "text": "Boosts your total Spelunking POW by }x",
                     "percent": true,
                     "via": "",
                     "viaArgument": "",
@@ -138325,13 +138703,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "OreMunch('UpgBonus', 1, 2)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[26]",
                     "reason": "save read",
                     "stacks": [
@@ -138364,7 +138735,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(517, <StatBonusModel>{
+        new StatBonusBase(520, <StatBonusModel>{
             "id": "Spelunk.POW",
             "name": undefined,
             "grants": [
@@ -138436,7 +138807,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(518, <StatBonusModel>{
+        new StatBonusBase(521, <StatBonusModel>{
             "id": "Spelunk.BonusDMG",
             "name": undefined,
             "grants": [
@@ -138468,7 +138839,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(519, <StatBonusModel>{
+        new StatBonusBase(522, <StatBonusModel>{
             "id": "Spelunk.StaminaMax",
             "name": undefined,
             "grants": [
@@ -138715,7 +139086,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(520, <StatBonusModel>{
+        new StatBonusBase(523, <StatBonusModel>{
             "id": "Spelunk.StaminaRegenRate",
             "name": undefined,
             "grants": [
@@ -138963,7 +139334,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(521, <StatBonusModel>{
+        new StatBonusBase(524, <StatBonusModel>{
             "id": "Spelunk.OverstimFillRate",
             "name": undefined,
             "grants": [
@@ -138995,7 +139366,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(522, <StatBonusModel>{
+        new StatBonusBase(525, <StatBonusModel>{
             "id": "Spelunk.ShopUpgCost",
             "name": undefined,
             "grants": [
@@ -139163,7 +139534,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(523, <StatBonusModel>{
+        new StatBonusBase(526, <StatBonusModel>{
             "id": "Spelunk.ExaltDropChance",
             "name": undefined,
             "grants": [
@@ -139210,7 +139581,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(524, <StatBonusModel>{
+        new StatBonusBase(527, <StatBonusModel>{
             "id": "Spelunk.PrismaDropChance",
             "name": undefined,
             "grants": [
@@ -139257,7 +139628,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(525, <StatBonusModel>{
+        new StatBonusBase(528, <StatBonusModel>{
             "id": "Spelunk.MiscDropChance",
             "name": undefined,
             "grants": [
@@ -139289,7 +139660,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(526, <StatBonusModel>{
+        new StatBonusBase(529, <StatBonusModel>{
             "id": "Spelunk.GoldPieceDropChance",
             "name": undefined,
             "grants": [
@@ -139321,7 +139692,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(527, <StatBonusModel>{
+        new StatBonusBase(530, <StatBonusModel>{
             "id": "Spelunk.blingbagDropChance",
             "name": undefined,
             "grants": [
@@ -139354,7 +139725,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(528, <StatBonusModel>{
+        new StatBonusBase(531, <StatBonusModel>{
             "id": "Spelunk.ElixirsOwned",
             "name": undefined,
             "grants": [
@@ -139386,7 +139757,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(529, <StatBonusModel>{
+        new StatBonusBase(532, <StatBonusModel>{
             "id": "Spelunk.ElixirMaxDupes",
             "name": undefined,
             "grants": [
@@ -139418,7 +139789,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(530, <StatBonusModel>{
+        new StatBonusBase(533, <StatBonusModel>{
             "id": "Spelunk.ElixirSlotsOwned",
             "name": undefined,
             "grants": [
@@ -139450,7 +139821,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(531, <StatBonusModel>{
+        new StatBonusBase(534, <StatBonusModel>{
             "id": "Spelunk.ElixirMemorizeSlots",
             "name": undefined,
             "grants": [
@@ -139482,7 +139853,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(532, <StatBonusModel>{
+        new StatBonusBase(535, <StatBonusModel>{
             "id": "Spelunk.ElixirNotUsed",
             "name": undefined,
             "grants": [
@@ -139536,7 +139907,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(533, <StatBonusModel>{
+        new StatBonusBase(536, <StatBonusModel>{
             "id": "Spelunk.AmberDenominator",
             "name": undefined,
             "grants": [
@@ -139634,7 +140005,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(534, <StatBonusModel>{
+        new StatBonusBase(537, <StatBonusModel>{
             "id": "Spelunk.AmberGain",
             "name": "Amber Gain",
             "grants": [
@@ -140343,7 +140714,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(535, <StatBonusModel>{
+        new StatBonusBase(538, <StatBonusModel>{
             "id": "Spelunk.AmberDropChance",
             "name": undefined,
             "grants": [
@@ -140419,7 +140790,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(536, <StatBonusModel>{
+        new StatBonusBase(539, <StatBonusModel>{
             "id": "Spelunk.AmberDropChance2nd",
             "name": undefined,
             "grants": [
@@ -140503,7 +140874,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(537, <StatBonusModel>{
+        new StatBonusBase(540, <StatBonusModel>{
             "id": "Spelunk.AmberDailyHaul",
             "name": undefined,
             "grants": [
@@ -140557,7 +140928,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(538, <StatBonusModel>{
+        new StatBonusBase(541, <StatBonusModel>{
             "id": "Spelunk.HolesToNextFloor",
             "name": undefined,
             "grants": [
@@ -140611,7 +140982,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(539, <StatBonusModel>{
+        new StatBonusBase(542, <StatBonusModel>{
             "id": "Spelunk.TollExitTax",
             "name": undefined,
             "grants": [
@@ -140643,7 +141014,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(540, <StatBonusModel>{
+        new StatBonusBase(543, <StatBonusModel>{
             "id": "Spelunk.OverstimUnlocked",
             "name": undefined,
             "grants": [
@@ -140675,7 +141046,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(541, <StatBonusModel>{
+        new StatBonusBase(544, <StatBonusModel>{
             "id": "Spelunk.TrackometerUnlocked",
             "name": undefined,
             "grants": [
@@ -140707,7 +141078,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(542, <StatBonusModel>{
+        new StatBonusBase(545, <StatBonusModel>{
             "id": "Spelunk.ManicUnlocked",
             "name": undefined,
             "grants": [
@@ -140739,7 +141110,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(543, <StatBonusModel>{
+        new StatBonusBase(546, <StatBonusModel>{
             "id": "Spelunk.OverstimBonus_PerLV",
             "name": undefined,
             "grants": [
@@ -140771,7 +141142,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(544, <StatBonusModel>{
+        new StatBonusBase(547, <StatBonusModel>{
             "id": "Spelunk.OverstimBonus2",
             "name": undefined,
             "grants": [
@@ -140855,7 +141226,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(545, <StatBonusModel>{
+        new StatBonusBase(548, <StatBonusModel>{
             "id": "Spelunk.GrandDiscoveries_FindChance",
             "name": undefined,
             "grants": [
@@ -141100,7 +141471,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(546, <StatBonusModel>{
+        new StatBonusBase(549, <StatBonusModel>{
             "id": "Spelunk.ShadowStrikeChance",
             "name": undefined,
             "grants": [
@@ -141140,7 +141511,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(547, <StatBonusModel>{
+        new StatBonusBase(550, <StatBonusModel>{
             "id": "Spelunk.ShadowStrikeQTY",
             "name": undefined,
             "grants": [
@@ -141202,7 +141573,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(548, <StatBonusModel>{
+        new StatBonusBase(551, <StatBonusModel>{
             "id": "Spelunk.NovaBlastHitChance",
             "name": undefined,
             "grants": [
@@ -141234,7 +141605,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(549, <StatBonusModel>{
+        new StatBonusBase(552, <StatBonusModel>{
             "id": "Spelunk.SpelunkingEfficiency",
             "name": "Spelunking Efficiency",
             "grants": [
@@ -141488,7 +141859,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(550, <StatBonusModel>{
+        new StatBonusBase(553, <StatBonusModel>{
             "id": "Spelunk.SpelunkingSpeed",
             "name": "Spelunking Speed",
             "grants": [
@@ -141630,7 +142001,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(551, <StatBonusModel>{
+        new StatBonusBase(554, <StatBonusModel>{
             "id": "Spelunk.SpelunkingMultiOre",
             "name": undefined,
             "grants": [
@@ -141684,7 +142055,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(552, <StatBonusModel>{
+        new StatBonusBase(555, <StatBonusModel>{
             "id": "Spelunk.SpelunkingExpMulti",
             "name": "Spelunking EXP",
             "grants": [
@@ -142159,7 +142530,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(553, <StatBonusModel>{
+        new StatBonusBase(556, <StatBonusModel>{
             "id": "Spelunk.ChapterBonus",
             "name": undefined,
             "grants": [
@@ -142207,7 +142578,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(554, <StatBonusModel>{
+        new StatBonusBase(557, <StatBonusModel>{
             "id": "Spelunk.MaxDailyPageReads",
             "name": undefined,
             "grants": [
@@ -142239,7 +142610,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(555, <StatBonusModel>{
+        new StatBonusBase(558, <StatBonusModel>{
             "id": "Spelunk.PageReadingLVgains",
             "name": undefined,
             "grants": [
@@ -142271,7 +142642,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(556, <StatBonusModel>{
+        new StatBonusBase(559, <StatBonusModel>{
             "id": "StampBonusOfTypeX.StampBonusOfTypeX",
             "name": undefined,
             "grants": [
@@ -142639,7 +143010,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(557, <StatBonusModel>{
+        new StatBonusBase(560, <StatBonusModel>{
             "id": "StampCostss.StampCostss",
             "name": undefined,
             "grants": [
@@ -142814,7 +143185,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(558, <StatBonusModel>{
+        new StatBonusBase(561, <StatBonusModel>{
             "id": "Summoning.ArcadeGballsExtraPCT",
             "name": undefined,
             "grants": [
@@ -142964,7 +143335,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(559, <StatBonusModel>{
+        new StatBonusBase(562, <StatBonusModel>{
             "id": "Summoning.GrimoireWraith",
             "name": undefined,
             "grants": [
@@ -143011,7 +143382,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(560, <StatBonusModel>{
+        new StatBonusBase(563, <StatBonusModel>{
             "id": "Summoning.RibbonShelfUnlocked",
             "name": undefined,
             "grants": [
@@ -143073,7 +143444,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(561, <StatBonusModel>{
+        new StatBonusBase(564, <StatBonusModel>{
             "id": "Summoning.RibbonBonus",
             "name": undefined,
             "grants": [
@@ -143149,7 +143520,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(562, <StatBonusModel>{
+        new StatBonusBase(565, <StatBonusModel>{
             "id": "Summoning.AllMasterclassDropz",
             "name": undefined,
             "grants": [
@@ -143204,6 +143575,28 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "DNSM.AlchVials['7masta']",
                     "text": "+{% extra Masterclass drops, specifically DB's Bones, WW's Dust, and AC's Tachyons! We love our acronyms don't we!",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "1:4",
+                    "name": "Celestium Breakfast Buffet",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 1, 4)",
+                    "text": "Boosts currency gain for DB, WW, and AC Masterclasses by }x",
                     "percent": true,
                     "via": "",
                     "viaArgument": "",
@@ -143465,13 +143858,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "OreMunch('UpgBonus', 1, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[594]",
                     "reason": "save read",
                     "stacks": [
@@ -143482,7 +143868,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(563, <StatBonusModel>{
+        new StatBonusBase(566, <StatBonusModel>{
             "id": "Summoning.GrimoireBonesDropDEC",
             "name": undefined,
             "grants": [
@@ -143905,6 +144291,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "1:4",
+                    "name": "Celestium Breakfast Buffet",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 1, 4)",
+                    "text": "Boosts currency gain for DB, WW, and AC Masterclasses by }x",
+                    "percent": true,
+                    "via": "Summoning.AllMasterclassDropz",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "CompanionRepo",
                     "key": "w7a5",
                     "name": "Balloonfish",
@@ -144164,13 +144572,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "OreMunch('UpgBonus', 1, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[594]",
                     "reason": "save read",
                     "stacks": [
@@ -144181,7 +144582,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(564, <StatBonusModel>{
+        new StatBonusBase(567, <StatBonusModel>{
             "id": "Summoning.AllMasterclassCostReduxPrefix",
             "name": undefined,
             "grants": [
@@ -144228,7 +144629,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(565, <StatBonusModel>{
+        new StatBonusBase(568, <StatBonusModel>{
             "id": "Summoning.AllMasterclassCostRedux",
             "name": undefined,
             "grants": [
@@ -144297,7 +144698,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(566, <StatBonusModel>{
+        new StatBonusBase(569, <StatBonusModel>{
             "id": "Summoning.First3MC_CostRedux",
             "name": undefined,
             "grants": [
@@ -144344,7 +144745,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(567, <StatBonusModel>{
+        new StatBonusBase(570, <StatBonusModel>{
             "id": "Summoning.GrimoireUpgBonus",
             "name": undefined,
             "grants": [
@@ -144391,7 +144792,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(568, <StatBonusModel>{
+        new StatBonusBase(571, <StatBonusModel>{
             "id": "Summoning.Grimoire_HP",
             "name": undefined,
             "grants": [
@@ -144570,7 +144971,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(569, <StatBonusModel>{
+        new StatBonusBase(572, <StatBonusModel>{
             "id": "Summoning.Grimoire_DMG",
             "name": "Death Bringer Damage",
             "grants": [
@@ -144953,7 +145354,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(570, <StatBonusModel>{
+        new StatBonusBase(573, <StatBonusModel>{
             "id": "Summoning.Grimoire_ACC",
             "name": undefined,
             "grants": [
@@ -145183,7 +145584,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(571, <StatBonusModel>{
+        new StatBonusBase(574, <StatBonusModel>{
             "id": "Summoning.Grimoire_DEF",
             "name": undefined,
             "grants": [
@@ -145413,7 +145814,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(572, <StatBonusModel>{
+        new StatBonusBase(575, <StatBonusModel>{
             "id": "Summoning.Grimoire_CRITPCT",
             "name": undefined,
             "grants": [
@@ -145469,7 +145870,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(573, <StatBonusModel>{
+        new StatBonusBase(576, <StatBonusModel>{
             "id": "Summoning.Grimoire_CRITDMG",
             "name": undefined,
             "grants": [
@@ -145525,7 +145926,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(574, <StatBonusModel>{
+        new StatBonusBase(577, <StatBonusModel>{
             "id": "Summoning.VaultUpgCost",
             "name": undefined,
             "grants": [
@@ -145647,7 +146048,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(575, <StatBonusModel>{
+        new StatBonusBase(578, <StatBonusModel>{
             "id": "Summoning.VaultUpgMaxLV_most",
             "name": undefined,
             "grants": [
@@ -145687,7 +146088,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(576, <StatBonusModel>{
+        new StatBonusBase(579, <StatBonusModel>{
             "id": "Summoning.VaultUpgMaxLV",
             "name": undefined,
             "grants": [
@@ -145808,7 +146209,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(577, <StatBonusModel>{
+        new StatBonusBase(580, <StatBonusModel>{
             "id": "Summoning.VaultUpgBonus",
             "name": undefined,
             "grants": [
@@ -145915,7 +146316,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(578, <StatBonusModel>{
+        new StatBonusBase(581, <StatBonusModel>{
             "id": "Summoning.RooCost",
             "name": undefined,
             "grants": [
@@ -146063,7 +146464,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(579, <StatBonusModel>{
+        new StatBonusBase(582, <StatBonusModel>{
             "id": "Summoning.RooCatchFishQTY",
             "name": undefined,
             "grants": [
@@ -146118,6 +146519,28 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "Holes('GambitBonuses', 8, 0)",
                     "text": "} gains from clickers",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "4:2",
+                    "name": "Molt Melt with Grilled Onions",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 4, 2)",
+                    "text": "Boosts Orion, Poppy, and Bubba currency gains by }x",
                     "percent": true,
                     "via": "",
                     "viaArgument": "",
@@ -146233,13 +146656,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "OreMunch('UpgBonus', 4, 2)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[268]",
                     "reason": "save read",
                     "stacks": [
@@ -146342,7 +146758,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(580, <StatBonusModel>{
+        new StatBonusBase(583, <StatBonusModel>{
             "id": "Summoning.RooCatchREQ_T",
             "name": undefined,
             "grants": [
@@ -146432,7 +146848,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(581, <StatBonusModel>{
+        new StatBonusBase(584, <StatBonusModel>{
             "id": "Summoning.RooBonuses",
             "name": undefined,
             "grants": [
@@ -146502,7 +146918,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(582, <StatBonusModel>{
+        new StatBonusBase(585, <StatBonusModel>{
             "id": "Summoning.TomeBonus",
             "name": undefined,
             "grants": [
@@ -146690,7 +147106,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(583, <StatBonusModel>{
+        new StatBonusBase(586, <StatBonusModel>{
             "id": "Summoning.EndlessUnlocked",
             "name": undefined,
             "grants": [
@@ -146722,7 +147138,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(584, <StatBonusModel>{
+        new StatBonusBase(587, <StatBonusModel>{
             "id": "Summoning.ManaStart",
             "name": undefined,
             "grants": [
@@ -146754,7 +147170,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(585, <StatBonusModel>{
+        new StatBonusBase(588, <StatBonusModel>{
             "id": "Summoning.ManaRegen",
             "name": undefined,
             "grants": [
@@ -146838,7 +147254,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(586, <StatBonusModel>{
+        new StatBonusBase(589, <StatBonusModel>{
             "id": "Summoning.UnitHP",
             "name": undefined,
             "grants": [
@@ -147090,7 +147506,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(587, <StatBonusModel>{
+        new StatBonusBase(590, <StatBonusModel>{
             "id": "Summoning.UnitDMG",
             "name": undefined,
             "grants": [
@@ -147387,7 +147803,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(588, <StatBonusModel>{
+        new StatBonusBase(591, <StatBonusModel>{
             "id": "Summoning.UnitDODGE",
             "name": undefined,
             "grants": [
@@ -147463,7 +147879,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(589, <StatBonusModel>{
+        new StatBonusBase(592, <StatBonusModel>{
             "id": "Summoning.SummUpgBonus",
             "name": undefined,
             "grants": [
@@ -147548,7 +147964,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(590, <StatBonusModel>{
+        new StatBonusBase(593, <StatBonusModel>{
             "id": "Summoning.UpgCost",
             "name": undefined,
             "grants": [
@@ -147837,7 +148253,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(591, <StatBonusModel>{
+        new StatBonusBase(594, <StatBonusModel>{
             "id": "Summoning.RerollCost",
             "name": undefined,
             "grants": [
@@ -147877,7 +148293,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(592, <StatBonusModel>{
+        new StatBonusBase(595, <StatBonusModel>{
             "id": "Summoning.WinBonus",
             "name": "Winner Bonus Multi",
             "grants": [
@@ -148144,7 +148560,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(593, <StatBonusModel>{
+        new StatBonusBase(596, <StatBonusModel>{
             "id": "Summoning.SummEXPgain",
             "name": "Summoning EXP",
             "grants": [
@@ -148486,7 +148902,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(594, <StatBonusModel>{
+        new StatBonusBase(597, <StatBonusModel>{
             "id": "Summoning.SpikePlacementDMG",
             "name": undefined,
             "grants": [
@@ -148849,7 +149265,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(595, <StatBonusModel>{
+        new StatBonusBase(598, <StatBonusModel>{
             "id": "Summoning2.MeritocBonuszMulti",
             "name": "Meritocracy Multiplier",
             "grants": [
@@ -149050,7 +149466,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(596, <StatBonusModel>{
+        new StatBonusBase(599, <StatBonusModel>{
             "id": "Summoning2.isMasteryUnlocked",
             "name": undefined,
             "grants": [
@@ -149090,7 +149506,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(597, <StatBonusModel>{
+        new StatBonusBase(600, <StatBonusModel>{
             "id": "Summoning2.PtsLeftCook_P",
             "name": undefined,
             "grants": [
@@ -149182,7 +149598,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(598, <StatBonusModel>{
+        new StatBonusBase(601, <StatBonusModel>{
             "id": "Summoning2.PtsLeftCook_Y",
             "name": undefined,
             "grants": [
@@ -149296,7 +149712,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(599, <StatBonusModel>{
+        new StatBonusBase(602, <StatBonusModel>{
             "id": "Summoning2.ExpRateCook",
             "name": undefined,
             "grants": [
@@ -149521,6 +149937,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "2:3",
+                    "name": "Extra-Rare Vampirium Steak Platter",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 2, 3)",
+                    "text": "Boosts Cooking Mastery EXP Gain in Cooking by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "AlchemyBubbleRepo",
                     "key": "Vials: CANTEEN READ",
                     "name": "CANTEEN READ",
@@ -149588,19 +150026,11 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "OreMunch('UpgBonus', 2, 3)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(600, <StatBonusModel>{
+        new StatBonusBase(603, <StatBonusModel>{
             "id": "Summoning2.SummRockUnlocked",
             "name": undefined,
             "grants": [
@@ -149675,7 +150105,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(601, <StatBonusModel>{
+        new StatBonusBase(604, <StatBonusModel>{
             "id": "Summoning2.SummRockEssGen",
             "name": "Summoning Essence",
             "grants": [
@@ -149708,6 +150138,28 @@ export const initStatBonusRepo = () => {
                     "slot": 2,
                     "term": "Holes('LampBonuses', 2, 2)",
                     "text": "Yes yes majigers, how about things like: @ +{% Next Crop chance @ +}% Stealth for Ninja twins @ +~% All Essence gain",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "3:3",
+                    "name": "Garf-Style Evermere Lasagna",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 3, 3)",
+                    "text": "Boosts all Essence Gain in Summoning by }x",
                     "percent": true,
                     "via": "",
                     "viaArgument": "",
@@ -150982,13 +151434,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "OreMunch('UpgBonus', 3, 3)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[319]",
                     "reason": "save read",
                     "stacks": [
@@ -151020,7 +151465,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(602, <StatBonusModel>{
+        new StatBonusBase(605, <StatBonusModel>{
             "id": "Summoning2.UnitTypeDraw",
             "name": undefined,
             "grants": [
@@ -151102,7 +151547,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(603, <StatBonusModel>{
+        new StatBonusBase(606, <StatBonusModel>{
             "id": "Summoning2.OwlFeatherRate",
             "name": undefined,
             "grants": [
@@ -151113,6 +151558,28 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "Holes2('Fountain_BonTOT', 0, 18)",
                     "text": "Permanently boost Feather Generation rate at Orion the Horned Owl by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "4:2",
+                    "name": "Molt Melt with Grilled Onions",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 4, 2)",
+                    "text": "Boosts Orion, Poppy, and Bubba currency gains by }x",
                     "percent": true,
                     "via": "",
                     "viaArgument": "",
@@ -151227,13 +151694,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "OreMunch('UpgBonus', 4, 2)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[254]",
                     "reason": "save read",
                     "stacks": [
@@ -151307,7 +151767,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(604, <StatBonusModel>{
+        new StatBonusBase(607, <StatBonusModel>{
             "id": "Summoning2.OwlBonuses",
             "name": undefined,
             "grants": [
@@ -151405,7 +151865,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(605, <StatBonusModel>{
+        new StatBonusBase(608, <StatBonusModel>{
             "id": "Summoning2.VotingBonuszMulti",
             "name": "Bonus Ballot Multiplier",
             "grants": [
@@ -151679,7 +152139,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(606, <StatBonusModel>{
+        new StatBonusBase(609, <StatBonusModel>{
             "id": "Summoning2.VotingButtonColour",
             "name": undefined,
             "grants": [
@@ -151733,7 +152193,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(607, <StatBonusModel>{
+        new StatBonusBase(610, <StatBonusModel>{
             "id": "SushiStuff.UpgCost",
             "name": undefined,
             "grants": [
@@ -151897,7 +152357,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(608, <StatBonusModel>{
+        new StatBonusBase(611, <StatBonusModel>{
             "id": "SushiStuff.FuelGen",
             "name": undefined,
             "grants": [
@@ -152102,7 +152562,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(609, <StatBonusModel>{
+        new StatBonusBase(612, <StatBonusModel>{
             "id": "SushiStuff.FuelCap",
             "name": undefined,
             "grants": [
@@ -152322,7 +152782,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(610, <StatBonusModel>{
+        new StatBonusBase(613, <StatBonusModel>{
             "id": "SushiStuff.MaxCookTier",
             "name": undefined,
             "grants": [
@@ -152354,7 +152814,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(611, <StatBonusModel>{
+        new StatBonusBase(614, <StatBonusModel>{
             "id": "SushiStuff.BonusCookTierPCT",
             "name": undefined,
             "grants": [
@@ -152429,7 +152889,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(612, <StatBonusModel>{
+        new StatBonusBase(615, <StatBonusModel>{
             "id": "SushiStuff.CurrencyMulti",
             "name": undefined,
             "grants": [
@@ -152605,6 +153065,28 @@ export const initStatBonusRepo = () => {
                     "group": "SushiStuff.CurrencyMulti@306",
                     "divides": false,
                     "scale": 100,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "3:2",
+                    "name": "Glausse Pancakes with Maple Syrup",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 3, 2)",
+                    "text": "Boosts Sushi Bucks Gain in Research by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
                     "equipment": "",
                     "into": "",
                     "intoName": ""
@@ -152796,13 +153278,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "OreMunch('UpgBonus', 3, 2)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.Sailing[3, 39]",
                     "reason": "save read",
                     "stacks": [
@@ -152891,7 +153366,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(613, <StatBonusModel>{
+        new StatBonusBase(616, <StatBonusModel>{
             "id": "SushiStuff.KnowledgeXP_base",
             "name": undefined,
             "grants": [
@@ -152923,7 +153398,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(614, <StatBonusModel>{
+        new StatBonusBase(617, <StatBonusModel>{
             "id": "SushiStuff.KnowledgeXP_multi",
             "name": undefined,
             "grants": [
@@ -153012,7 +153487,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(615, <StatBonusModel>{
+        new StatBonusBase(618, <StatBonusModel>{
             "id": "SushiStuff.FreeShaker",
             "name": undefined,
             "grants": [
@@ -153109,7 +153584,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(616, <StatBonusModel>{
+        new StatBonusBase(619, <StatBonusModel>{
             "id": "SushiStuff.SaffronHRS",
             "name": undefined,
             "grants": [
@@ -153141,7 +153616,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(617, <StatBonusModel>{
+        new StatBonusBase(620, <StatBonusModel>{
             "id": "SushiStuff.NewSushiInstaMoney",
             "name": undefined,
             "grants": [
@@ -153173,7 +153648,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(618, <StatBonusModel>{
+        new StatBonusBase(621, <StatBonusModel>{
             "id": "SushiStuff.FireTypesUnlocked",
             "name": undefined,
             "grants": [
@@ -153271,7 +153746,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(619, <StatBonusModel>{
+        new StatBonusBase(622, <StatBonusModel>{
             "id": "SushiStuff.isButtonUnlocked",
             "name": undefined,
             "grants": [
@@ -153369,7 +153844,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(620, <StatBonusModel>{
+        new StatBonusBase(623, <StatBonusModel>{
             "id": "SushiStuff.MoneyHRdispUnlocked",
             "name": undefined,
             "grants": [
@@ -153401,7 +153876,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(621, <StatBonusModel>{
+        new StatBonusBase(624, <StatBonusModel>{
             "id": "SushiStuff.ComboSysUnlocked",
             "name": undefined,
             "grants": [
@@ -153433,7 +153908,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(622, <StatBonusModel>{
+        new StatBonusBase(625, <StatBonusModel>{
             "id": "SushiStuff.ViewTiersUnlocked",
             "name": undefined,
             "grants": [
@@ -153465,7 +153940,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(623, <StatBonusModel>{
+        new StatBonusBase(626, <StatBonusModel>{
             "id": "SushiStuff.KnowledgeLVunlocked",
             "name": undefined,
             "grants": [
@@ -153497,7 +153972,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(624, <StatBonusModel>{
+        new StatBonusBase(627, <StatBonusModel>{
             "id": "TalentCalc.TalentCalc",
             "name": undefined,
             "grants": [
@@ -155114,6 +155589,28 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "NamedBonusRepo",
+                    "key": "CelestialSkulls:670",
+                    "name": "Celestial Skulls (Multikill Tier)",
+                    "slot": undefined,
+                    "term": "save.OptionsListAccount[670]",
+                    "text": "+1 max Multikill damage tier for each Celestial Skull",
+                    "percent": false,
+                    "via": "RunCodeOfTypeXforThingY.MaxOverkillTierz",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [
@@ -155608,13 +156105,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.ItemDefinitionsGET",
                     "reason": "save read",
                     "stacks": [
@@ -155636,13 +156126,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.OptionsListAccount[670]",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.Cards[1]",
                     "reason": "save read",
                     "stacks": [
@@ -155660,7 +156143,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(625, <StatBonusModel>{
+        new StatBonusBase(628, <StatBonusModel>{
             "id": "TalentEnh.TalentEnh",
             "name": undefined,
             "grants": [
@@ -155761,7 +156244,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(626, <StatBonusModel>{
+        new StatBonusBase(629, <StatBonusModel>{
             "id": "Thingies.ExtraStorage",
             "name": undefined,
             "grants": [
@@ -155852,7 +156335,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(627, <StatBonusModel>{
+        new StatBonusBase(630, <StatBonusModel>{
             "id": "Thingies.ExtraInventory",
             "name": undefined,
             "grants": [
@@ -155928,7 +156411,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(628, <StatBonusModel>{
+        new StatBonusBase(631, <StatBonusModel>{
             "id": "Thingies.Filterslots",
             "name": undefined,
             "grants": [
@@ -155990,7 +156473,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(629, <StatBonusModel>{
+        new StatBonusBase(632, <StatBonusModel>{
             "id": "Thingies.FriendBonusSlots",
             "name": undefined,
             "grants": [
@@ -156088,7 +156571,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(630, <StatBonusModel>{
+        new StatBonusBase(633, <StatBonusModel>{
             "id": "Thingies.DailyPOboxes",
             "name": undefined,
             "grants": [
@@ -156120,7 +156603,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(631, <StatBonusModel>{
+        new StatBonusBase(634, <StatBonusModel>{
             "id": "Thingies.GuaranteedCrystalMobs",
             "name": "Guaranteed Crystal Spawns",
             "grants": [
@@ -156240,7 +156723,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(632, <StatBonusModel>{
+        new StatBonusBase(635, <StatBonusModel>{
             "id": "Thingies.ZenithAutoEXPchance",
             "name": undefined,
             "grants": [
@@ -156272,7 +156755,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(633, <StatBonusModel>{
+        new StatBonusBase(636, <StatBonusModel>{
             "id": "Thingies.FriendBonusXtraMulti",
             "name": undefined,
             "grants": [
@@ -156326,7 +156809,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(634, <StatBonusModel>{
+        new StatBonusBase(637, <StatBonusModel>{
             "id": "Thingies.KrukBubblesDaily",
             "name": undefined,
             "grants": [
@@ -156534,7 +157017,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(635, <StatBonusModel>{
+        new StatBonusBase(638, <StatBonusModel>{
             "id": "Thingies.LegendPTS_owned",
             "name": undefined,
             "grants": [
@@ -156699,7 +157182,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(636, <StatBonusModel>{
+        new StatBonusBase(639, <StatBonusModel>{
             "id": "Thingies.LegendTalent_MaxLV",
             "name": undefined,
             "grants": [
@@ -156812,7 +157295,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(637, <StatBonusModel>{
+        new StatBonusBase(640, <StatBonusModel>{
             "id": "Thingies.SuperTalentPTS_LVgiven",
             "name": undefined,
             "grants": [
@@ -156866,7 +157349,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(638, <StatBonusModel>{
+        new StatBonusBase(641, <StatBonusModel>{
             "id": "Thingies.SuperTalentPTS_totaltospend",
             "name": undefined,
             "grants": [
@@ -156898,7 +157381,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(639, <StatBonusModel>{
+        new StatBonusBase(642, <StatBonusModel>{
             "id": "Thingies.SuperTalentPTS_unlockedstatus",
             "name": undefined,
             "grants": [
@@ -156930,7 +157413,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(640, <StatBonusModel>{
+        new StatBonusBase(643, <StatBonusModel>{
             "id": "Thingies.ReefDayGains",
             "name": "Daily Coral",
             "grants": [
@@ -157248,7 +157731,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(641, <StatBonusModel>{
+        new StatBonusBase(644, <StatBonusModel>{
             "id": "Thingies.GrindTimeDaily",
             "name": undefined,
             "grants": [
@@ -157346,7 +157829,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(642, <StatBonusModel>{
+        new StatBonusBase(645, <StatBonusModel>{
             "id": "Thingies.LoreEpiBon",
             "name": undefined,
             "grants": [
@@ -157458,7 +157941,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(643, <StatBonusModel>{
+        new StatBonusBase(646, <StatBonusModel>{
             "id": "Thingies.SneakSymbolChanceBase",
             "name": undefined,
             "grants": [
@@ -157586,7 +158069,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(644, <StatBonusModel>{
+        new StatBonusBase(647, <StatBonusModel>{
             "id": "Thingies.FuneralStealthz",
             "name": undefined,
             "grants": [
@@ -157626,7 +158109,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(645, <StatBonusModel>{
+        new StatBonusBase(648, <StatBonusModel>{
             "id": "Thingies.MaxEmperorAttemptStack",
             "name": undefined,
             "grants": [
@@ -157666,7 +158149,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(646, <StatBonusModel>{
+        new StatBonusBase(649, <StatBonusModel>{
             "id": "Thingies.EmperorBon",
             "name": undefined,
             "grants": [
@@ -157764,7 +158247,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(647, <StatBonusModel>{
+        new StatBonusBase(650, <StatBonusModel>{
             "id": "TotalStats.STR",
             "name": "STR",
             "grants": [
@@ -168775,6 +169258,2674 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ItemRepo",
+                    "key": "Trophy1",
+                    "name": "King of Food",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy6",
+                    "name": "Blunder Hero",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy7",
+                    "name": "Original Gamer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy8",
+                    "name": "Trailblazer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy9",
+                    "name": "Ultra Unboxer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy11",
+                    "name": "YumYum Sheriff",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy12",
+                    "name": "Megalodon",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy14",
+                    "name": "Beach Bro",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy15",
+                    "name": "Frost Prince",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy16",
+                    "name": "Idle Skiller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy17",
+                    "name": "One of the Divine",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy18",
+                    "name": "Master of Nothing",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy19",
+                    "name": "Nebula Royal",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy21",
+                    "name": "Baller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy23",
+                    "name": "Heroic Spirit",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag1",
+                    "name": "Riftwalker Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag2",
+                    "name": "Lava's Awesome Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag3",
+                    "name": "Balling Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag5",
+                    "name": "Spring Flowers Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag6b",
+                    "name": "Trash Tuna Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag7",
+                    "name": "Island Adventurer Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag8",
+                    "name": "Summer Shovel Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag9",
+                    "name": "Falloween Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag10",
+                    "name": "3rd Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag12",
+                    "name": "Megafeather Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag13",
+                    "name": "Timeless Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag15",
+                    "name": "Frostyman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag16",
+                    "name": "Lovely Day Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag17",
+                    "name": "Spectacular 4th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag18",
+                    "name": "4th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag19",
+                    "name": "Aethermoon Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag35",
+                    "name": "5th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag36",
+                    "name": "Wonderful 5th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag37",
+                    "name": "Grand Egg Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats10",
+                    "name": "Pink Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats42",
+                    "name": "Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats111",
+                    "name": "Epic Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats51",
+                    "name": "Big Pretty Bow",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats55",
+                    "name": "Steam Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats67",
+                    "name": "Acorn Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats76",
+                    "name": "Funny Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats78",
+                    "name": "Meteorhead",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats79",
+                    "name": "Ice Guard Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats31",
+                    "name": "Smitty's Bubble Blowing Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats32",
+                    "name": "Bandit Bob Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats33",
+                    "name": "Paper Bag",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats34",
+                    "name": "Parasite",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats35",
+                    "name": "Diamond Horns",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats36",
+                    "name": "Halloween Pumpkin",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats40",
+                    "name": "Pardoned Turkey",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats37",
+                    "name": "Hotdog Hero",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats38",
+                    "name": "Invisible Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats46",
+                    "name": "Strawbiggy",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats47",
+                    "name": "Pop Cat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats48",
+                    "name": "Dairy Dunk",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats49",
+                    "name": "The Classic",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats50",
+                    "name": "Green Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats43",
+                    "name": "Snowman",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats45",
+                    "name": "Giftmas Tree",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats57",
+                    "name": "Big Bunny",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats62",
+                    "name": "Fluffy Ramsy",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats65",
+                    "name": "The Red Boaty",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats69",
+                    "name": "Giftmas Snoozy Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats80",
+                    "name": "Corgi Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats109",
+                    "name": "Husky Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats81",
+                    "name": "Siege Captain Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats82",
+                    "name": "Ele Sorcerer Pointed Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats85",
+                    "name": "Bedsheet with Holes",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats86",
+                    "name": "Carrotman Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats87",
+                    "name": "Glublin Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats88",
+                    "name": "Bloque Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats89",
+                    "name": "Borzoi Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats90",
+                    "name": "Straw Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats91",
+                    "name": "Wig Bandana",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats92",
+                    "name": "Funky Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats93",
+                    "name": "Reinforced Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats94",
+                    "name": "Shogun Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats95",
+                    "name": "Gilded Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats96",
+                    "name": "Bamboo Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats97",
+                    "name": "Festive Beast Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats98",
+                    "name": "Heiress Headdress",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats99",
+                    "name": "Spirited Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats100",
+                    "name": "Fiery Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats101",
+                    "name": "Guardian Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats102",
+                    "name": "Fanned Blossomage",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats103",
+                    "name": "Dainty Brim",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats104",
+                    "name": "Charcoal Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats110",
+                    "name": "Yellow Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats112",
+                    "name": "Deathbringer Hood of Death",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats113",
+                    "name": "Pink Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats114",
+                    "name": "True Crown",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats115",
+                    "name": "Celebration Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats116",
+                    "name": "Goldberry",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats117",
+                    "name": "Orange Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats118",
+                    "name": "Windwalker Hood",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats120",
+                    "name": "Umbrella Brim",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats121",
+                    "name": "Bloo Creamer",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats122",
+                    "name": "Arcanist Crown",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats124",
+                    "name": "Alpine Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats125",
+                    "name": "Rudolph Antlers",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats126",
+                    "name": "Helper Elf Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats127",
+                    "name": "Seal Team Skipper Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats140",
+                    "name": "Legion Commander Bicorne",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats146",
+                    "name": "Stiltmole Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats152",
+                    "name": "Diggy Diggy Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape2",
+                    "name": "Easter Egg Backpack",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape4",
+                    "name": "Gilded Efaunt Dislodged Tusks",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape6",
+                    "name": "Cascading Scaled Cape of Krieg",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape11",
+                    "name": "Riftwalker Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape12",
+                    "name": "Blooming Vine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape13",
+                    "name": "Eternal Flames of The Divine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape14",
+                    "name": "Phoenix Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape15",
+                    "name": "Giant Nightshade",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape16",
+                    "name": "Timeless Watch",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape17",
+                    "name": "Gilded Emperor Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape18",
+                    "name": "Chains of the Gilded Vaultguard",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[strength]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "SailingArtifactRepo",
                     "key": "The Shim Lantern",
                     "name": "The Shim Lantern",
@@ -168818,38 +171969,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
                     "term": "StampBonusOfTypeX('PctSTR')",
                     "reason": "no row",
                     "stacks": [
@@ -168887,7 +172006,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(648, <StatBonusModel>{
+        new StatBonusBase(651, <StatBonusModel>{
             "id": "TotalStats.AGI",
             "name": "AGI",
             "grants": [
@@ -179644,6 +182763,2674 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ItemRepo",
+                    "key": "Trophy1",
+                    "name": "King of Food",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy6",
+                    "name": "Blunder Hero",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy7",
+                    "name": "Original Gamer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy8",
+                    "name": "Trailblazer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy9",
+                    "name": "Ultra Unboxer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy10",
+                    "name": "Critter Baron",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy11",
+                    "name": "YumYum Sheriff",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy14",
+                    "name": "Beach Bro",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy15",
+                    "name": "Frost Prince",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy16",
+                    "name": "Idle Skiller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy17",
+                    "name": "One of the Divine",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy18",
+                    "name": "Master of Nothing",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy19",
+                    "name": "Nebula Royal",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy21",
+                    "name": "Baller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy23",
+                    "name": "Heroic Spirit",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag1",
+                    "name": "Riftwalker Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag2",
+                    "name": "Lava's Awesome Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag3",
+                    "name": "Balling Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag5",
+                    "name": "Spring Flowers Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag7",
+                    "name": "Island Adventurer Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag8",
+                    "name": "Summer Shovel Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag10",
+                    "name": "3rd Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag12",
+                    "name": "Megafeather Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag13",
+                    "name": "Timeless Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag15",
+                    "name": "Frostyman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag16",
+                    "name": "Lovely Day Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag17",
+                    "name": "Spectacular 4th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag18",
+                    "name": "4th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag19",
+                    "name": "Aethermoon Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag35",
+                    "name": "5th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag36",
+                    "name": "Wonderful 5th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag37",
+                    "name": "Grand Egg Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats10",
+                    "name": "Pink Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats42",
+                    "name": "Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats111",
+                    "name": "Epic Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats51",
+                    "name": "Big Pretty Bow",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats55",
+                    "name": "Steam Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats56",
+                    "name": "Bunny Ears",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats63",
+                    "name": "Summer Shell",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats67",
+                    "name": "Acorn Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats76",
+                    "name": "Funny Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats78",
+                    "name": "Meteorhead",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats79",
+                    "name": "Ice Guard Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats31",
+                    "name": "Smitty's Bubble Blowing Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats32",
+                    "name": "Bandit Bob Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats33",
+                    "name": "Paper Bag",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats34",
+                    "name": "Parasite",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats35",
+                    "name": "Diamond Horns",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats36",
+                    "name": "Halloween Pumpkin",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats40",
+                    "name": "Pardoned Turkey",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats37",
+                    "name": "Hotdog Hero",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats38",
+                    "name": "Invisible Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats46",
+                    "name": "Strawbiggy",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats47",
+                    "name": "Pop Cat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats48",
+                    "name": "Dairy Dunk",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats49",
+                    "name": "The Classic",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats50",
+                    "name": "Green Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats43",
+                    "name": "Snowman",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats45",
+                    "name": "Giftmas Tree",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats57",
+                    "name": "Big Bunny",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats62",
+                    "name": "Fluffy Ramsy",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats65",
+                    "name": "The Red Boaty",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats69",
+                    "name": "Giftmas Snoozy Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats80",
+                    "name": "Corgi Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats109",
+                    "name": "Husky Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats81",
+                    "name": "Siege Captain Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats82",
+                    "name": "Ele Sorcerer Pointed Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats85",
+                    "name": "Bedsheet with Holes",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats86",
+                    "name": "Carrotman Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats87",
+                    "name": "Glublin Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats88",
+                    "name": "Bloque Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats89",
+                    "name": "Borzoi Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats90",
+                    "name": "Straw Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats91",
+                    "name": "Wig Bandana",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats92",
+                    "name": "Funky Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats93",
+                    "name": "Reinforced Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats94",
+                    "name": "Shogun Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats95",
+                    "name": "Gilded Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats96",
+                    "name": "Bamboo Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats97",
+                    "name": "Festive Beast Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats98",
+                    "name": "Heiress Headdress",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats99",
+                    "name": "Spirited Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats100",
+                    "name": "Fiery Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats101",
+                    "name": "Guardian Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats102",
+                    "name": "Fanned Blossomage",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats103",
+                    "name": "Dainty Brim",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats104",
+                    "name": "Charcoal Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats110",
+                    "name": "Yellow Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats112",
+                    "name": "Deathbringer Hood of Death",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats113",
+                    "name": "Pink Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats114",
+                    "name": "True Crown",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats115",
+                    "name": "Celebration Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats116",
+                    "name": "Goldberry",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats117",
+                    "name": "Orange Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats118",
+                    "name": "Windwalker Hood",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats120",
+                    "name": "Umbrella Brim",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats121",
+                    "name": "Bloo Creamer",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats122",
+                    "name": "Arcanist Crown",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats124",
+                    "name": "Alpine Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats125",
+                    "name": "Rudolph Antlers",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats126",
+                    "name": "Helper Elf Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats127",
+                    "name": "Seal Team Skipper Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats129",
+                    "name": "Polkadot Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats140",
+                    "name": "Legion Commander Bicorne",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats146",
+                    "name": "Stiltmole Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape2",
+                    "name": "Easter Egg Backpack",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape4",
+                    "name": "Gilded Efaunt Dislodged Tusks",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape6",
+                    "name": "Cascading Scaled Cape of Krieg",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape11",
+                    "name": "Riftwalker Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape12",
+                    "name": "Blooming Vine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape13",
+                    "name": "Eternal Flames of The Divine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape14",
+                    "name": "Phoenix Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape15",
+                    "name": "Giant Nightshade",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape16",
+                    "name": "Timeless Watch",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape17",
+                    "name": "Gilded Emperor Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape18",
+                    "name": "Chains of the Gilded Vaultguard",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[agility]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "SailingArtifactRepo",
                     "key": "The Shim Lantern",
                     "name": "The Shim Lantern",
@@ -179687,38 +185474,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
                     "term": "StampBonusOfTypeX('PctAGI')",
                     "reason": "no row",
                     "stacks": [
@@ -179756,7 +185511,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(649, <StatBonusModel>{
+        new StatBonusBase(652, <StatBonusModel>{
             "id": "TotalStats.WIS",
             "name": "WIS",
             "grants": [
@@ -189366,6 +195121,2628 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ItemRepo",
+                    "key": "Trophy1",
+                    "name": "King of Food",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy6",
+                    "name": "Blunder Hero",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy7",
+                    "name": "Original Gamer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy8",
+                    "name": "Trailblazer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy9",
+                    "name": "Ultra Unboxer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy11",
+                    "name": "YumYum Sheriff",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy14",
+                    "name": "Beach Bro",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy15",
+                    "name": "Frost Prince",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy16",
+                    "name": "Idle Skiller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy17",
+                    "name": "One of the Divine",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy18",
+                    "name": "Master of Nothing",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy19",
+                    "name": "Nebula Royal",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy21",
+                    "name": "Baller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy23",
+                    "name": "Heroic Spirit",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag1",
+                    "name": "Riftwalker Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag2",
+                    "name": "Lava's Awesome Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag3",
+                    "name": "Balling Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag5",
+                    "name": "Spring Flowers Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag7",
+                    "name": "Island Adventurer Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag8",
+                    "name": "Summer Shovel Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag10",
+                    "name": "3rd Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag12",
+                    "name": "Megafeather Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag13",
+                    "name": "Timeless Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag15",
+                    "name": "Frostyman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag16",
+                    "name": "Lovely Day Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag17",
+                    "name": "Spectacular 4th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag18",
+                    "name": "4th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag19",
+                    "name": "Aethermoon Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag35",
+                    "name": "5th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag36",
+                    "name": "Wonderful 5th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag37",
+                    "name": "Grand Egg Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats10",
+                    "name": "Pink Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats42",
+                    "name": "Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats111",
+                    "name": "Epic Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats51",
+                    "name": "Big Pretty Bow",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats55",
+                    "name": "Steam Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats67",
+                    "name": "Acorn Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats76",
+                    "name": "Funny Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats78",
+                    "name": "Meteorhead",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats79",
+                    "name": "Ice Guard Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats31",
+                    "name": "Smitty's Bubble Blowing Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats32",
+                    "name": "Bandit Bob Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats33",
+                    "name": "Paper Bag",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats34",
+                    "name": "Parasite",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats35",
+                    "name": "Diamond Horns",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats36",
+                    "name": "Halloween Pumpkin",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats40",
+                    "name": "Pardoned Turkey",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats37",
+                    "name": "Hotdog Hero",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats38",
+                    "name": "Invisible Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats46",
+                    "name": "Strawbiggy",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats47",
+                    "name": "Pop Cat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats48",
+                    "name": "Dairy Dunk",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats49",
+                    "name": "The Classic",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats50",
+                    "name": "Green Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats43",
+                    "name": "Snowman",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats45",
+                    "name": "Giftmas Tree",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats57",
+                    "name": "Big Bunny",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats62",
+                    "name": "Fluffy Ramsy",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats65",
+                    "name": "The Red Boaty",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats69",
+                    "name": "Giftmas Snoozy Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats80",
+                    "name": "Corgi Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats109",
+                    "name": "Husky Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats81",
+                    "name": "Siege Captain Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats82",
+                    "name": "Ele Sorcerer Pointed Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats85",
+                    "name": "Bedsheet with Holes",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats86",
+                    "name": "Carrotman Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats87",
+                    "name": "Glublin Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats88",
+                    "name": "Bloque Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats89",
+                    "name": "Borzoi Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats90",
+                    "name": "Straw Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats91",
+                    "name": "Wig Bandana",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats92",
+                    "name": "Funky Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats93",
+                    "name": "Reinforced Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats94",
+                    "name": "Shogun Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats95",
+                    "name": "Gilded Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats96",
+                    "name": "Bamboo Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats97",
+                    "name": "Festive Beast Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats98",
+                    "name": "Heiress Headdress",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats99",
+                    "name": "Spirited Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats100",
+                    "name": "Fiery Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats101",
+                    "name": "Guardian Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats102",
+                    "name": "Fanned Blossomage",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats103",
+                    "name": "Dainty Brim",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats104",
+                    "name": "Charcoal Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats110",
+                    "name": "Yellow Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats112",
+                    "name": "Deathbringer Hood of Death",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats113",
+                    "name": "Pink Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats114",
+                    "name": "True Crown",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats115",
+                    "name": "Celebration Mane",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats116",
+                    "name": "Goldberry",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats117",
+                    "name": "Orange Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats118",
+                    "name": "Windwalker Hood",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats120",
+                    "name": "Umbrella Brim",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats121",
+                    "name": "Bloo Creamer",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats122",
+                    "name": "Arcanist Crown",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats124",
+                    "name": "Alpine Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats125",
+                    "name": "Rudolph Antlers",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats126",
+                    "name": "Helper Elf Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats127",
+                    "name": "Seal Team Skipper Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats140",
+                    "name": "Legion Commander Bicorne",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats145",
+                    "name": "Witch Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats146",
+                    "name": "Stiltmole Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats147",
+                    "name": "Warlock Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape2",
+                    "name": "Easter Egg Backpack",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape4",
+                    "name": "Gilded Efaunt Dislodged Tusks",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape6",
+                    "name": "Cascading Scaled Cape of Krieg",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape11",
+                    "name": "Riftwalker Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape12",
+                    "name": "Blooming Vine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape13",
+                    "name": "Eternal Flames of The Divine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape14",
+                    "name": "Phoenix Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape15",
+                    "name": "Giant Nightshade",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape16",
+                    "name": "Timeless Watch",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape17",
+                    "name": "Gilded Emperor Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape18",
+                    "name": "Chains of the Gilded Vaultguard",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[wisdom]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "SailingArtifactRepo",
                     "key": "The Shim Lantern",
                     "name": "The Shim Lantern",
@@ -189409,38 +197786,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
                     "term": "StampBonusOfTypeX('PctWIS')",
                     "reason": "no row",
                     "stacks": [
@@ -189478,7 +197823,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(650, <StatBonusModel>{
+        new StatBonusBase(653, <StatBonusModel>{
             "id": "TotalStats.LUK",
             "name": "LUK",
             "grants": [
@@ -197612,6 +205957,2053 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ItemRepo",
+                    "key": "Trophy1",
+                    "name": "King of Food",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy2",
+                    "name": "Lucky Lad",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy3",
+                    "name": "Club Member",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy5",
+                    "name": "Dice Dynamo",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy6",
+                    "name": "Blunder Hero",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy7",
+                    "name": "Original Gamer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy8",
+                    "name": "Trailblazer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy9",
+                    "name": "Ultra Unboxer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy11",
+                    "name": "YumYum Sheriff",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy13",
+                    "name": "Club Maestro",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy14",
+                    "name": "Beach Bro",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy15",
+                    "name": "Frost Prince",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy16",
+                    "name": "Idle Skiller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy17",
+                    "name": "One of the Divine",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy18",
+                    "name": "Master of Nothing",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy19",
+                    "name": "Nebula Royal",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy20",
+                    "name": "Luckier Lad",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy21",
+                    "name": "Baller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy23",
+                    "name": "Heroic Spirit",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag1",
+                    "name": "Riftwalker Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag2",
+                    "name": "Lava's Awesome Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag3",
+                    "name": "Balling Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag4",
+                    "name": "Vman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag5",
+                    "name": "Spring Flowers Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag7",
+                    "name": "Island Adventurer Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag8",
+                    "name": "Summer Shovel Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag10",
+                    "name": "3rd Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag12",
+                    "name": "Megafeather Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag13",
+                    "name": "Timeless Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag15",
+                    "name": "Frostyman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag17",
+                    "name": "Spectacular 4th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag18",
+                    "name": "4th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag20",
+                    "name": "Deadbones Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag21",
+                    "name": "Treasure Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag35",
+                    "name": "5th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag36",
+                    "name": "Wonderful 5th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag37",
+                    "name": "Grand Egg Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag41",
+                    "name": "All That Glitters Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHatsBeg1",
+                    "name": "Ice Cream Sundae",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats10",
+                    "name": "Pink Headband",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats21",
+                    "name": "Birthday Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats111",
+                    "name": "Epic Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats55",
+                    "name": "Steam Cap",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats64",
+                    "name": "Nuget Cake Fedora",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats76",
+                    "name": "Funny Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats78",
+                    "name": "Meteorhead",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats79",
+                    "name": "Ice Guard Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats31",
+                    "name": "Smitty's Bubble Blowing Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats32",
+                    "name": "Bandit Bob Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats33",
+                    "name": "Paper Bag",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats34",
+                    "name": "Parasite",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats35",
+                    "name": "Diamond Horns",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats36",
+                    "name": "Halloween Pumpkin",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats40",
+                    "name": "Pardoned Turkey",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats37",
+                    "name": "Hotdog Hero",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats38",
+                    "name": "Invisible Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats46",
+                    "name": "Strawbiggy",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats47",
+                    "name": "Pop Cat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats48",
+                    "name": "Dairy Dunk",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats49",
+                    "name": "The Classic",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats50",
+                    "name": "Green Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats43",
+                    "name": "Snowman",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats45",
+                    "name": "Giftmas Tree",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats57",
+                    "name": "Big Bunny",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats62",
+                    "name": "Fluffy Ramsy",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats65",
+                    "name": "The Red Boaty",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats85",
+                    "name": "Bedsheet with Holes",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats86",
+                    "name": "Carrotman Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats87",
+                    "name": "Glublin Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats88",
+                    "name": "Bloque Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats110",
+                    "name": "Yellow Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats128",
+                    "name": "Lovely Top Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats131",
+                    "name": "Lucky Ducky Brim",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats132",
+                    "name": "Time Traveler Top Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats133",
+                    "name": "Native Headdress",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats134",
+                    "name": "Starry Hairpins",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats135",
+                    "name": "Blonde Hairpiece",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats141",
+                    "name": "Fudd Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats146",
+                    "name": "Stiltmole Mask",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape0",
+                    "name": "Angel Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape6",
+                    "name": "Cascading Scaled Cape of Krieg",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape11",
+                    "name": "Riftwalker Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape12",
+                    "name": "Blooming Vine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape13",
+                    "name": "Eternal Flames of The Divine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape14",
+                    "name": "Phoenix Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape16",
+                    "name": "Timeless Watch",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape17",
+                    "name": "Gilded Emperor Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape18",
+                    "name": "Chains of the Gilded Vaultguard",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape19",
+                    "name": "Dragonroll Mantlepiece",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[luck]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "SailingArtifactRepo",
                     "key": "The Shim Lantern",
                     "name": "The Shim Lantern",
@@ -197652,38 +208044,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
                     ]
                 },
                 {
@@ -197739,7 +208099,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(651, <StatBonusModel>{
+        new StatBonusBase(654, <StatBonusModel>{
             "id": "TotalStats.Defence",
             "name": "Defence",
             "grants": [
@@ -205843,6 +216203,1224 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ItemRepo",
+                    "key": "Trophy1",
+                    "name": "King of Food",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy3",
+                    "name": "Club Member",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy6",
+                    "name": "Blunder Hero",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy9",
+                    "name": "Ultra Unboxer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy11",
+                    "name": "YumYum Sheriff",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy12",
+                    "name": "Megalodon",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy13",
+                    "name": "Club Maestro",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy15",
+                    "name": "Frost Prince",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy21",
+                    "name": "Baller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy23",
+                    "name": "Heroic Spirit",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy24",
+                    "name": "Nine Dart Finish",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy25",
+                    "name": "Luckiest Lad",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag2",
+                    "name": "Lava's Awesome Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag3",
+                    "name": "Balling Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag10",
+                    "name": "3rd Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag11",
+                    "name": "Nightshade Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag14",
+                    "name": "Snowflake Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag15",
+                    "name": "Frostyman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag16",
+                    "name": "Lovely Day Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag17",
+                    "name": "Spectacular 4th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag18",
+                    "name": "4th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag19",
+                    "name": "Aethermoon Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag20",
+                    "name": "Deadbones Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag21",
+                    "name": "Treasure Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag35",
+                    "name": "5th Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag36",
+                    "name": "Wonderful 5th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag37",
+                    "name": "Grand Egg Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHatsBeg1",
+                    "name": "Ice Cream Sundae",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats84",
+                    "name": "The Crow Perch",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats21",
+                    "name": "Birthday Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats107",
+                    "name": "Shiny Bored Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats111",
+                    "name": "Epic Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats108",
+                    "name": "3rd Anniversary Ice Cream Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats66",
+                    "name": "Honker Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats67",
+                    "name": "Acorn Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats75",
+                    "name": "Apple Launch Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats76",
+                    "name": "Funny Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats78",
+                    "name": "Meteorhead",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats79",
+                    "name": "Ice Guard Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape0",
+                    "name": "Angel Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape1",
+                    "name": "Lava Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape2",
+                    "name": "Easter Egg Backpack",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape3",
+                    "name": "Radiant Amarok Backstabber",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape7",
+                    "name": "Molten Cloak",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape8",
+                    "name": "Giant Rose",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape9",
+                    "name": "Giant Violet",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape10",
+                    "name": "Giant Starflower",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape11",
+                    "name": "Riftwalker Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape12",
+                    "name": "Blooming Vine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape13",
+                    "name": "Eternal Flames of The Divine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape18",
+                    "name": "Chains of the Gilded Vaultguard",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape19",
+                    "name": "Dragonroll Mantlepiece",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[defence]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "CardRepo",
                     "key": "X1",
                     "name": "Globohopper Card",
@@ -206719,38 +218297,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added",
-                        "multiplier group"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -206771,13 +218317,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
                     ]
                 },
                 {
@@ -206935,7 +218474,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(652, <StatBonusModel>{
+        new StatBonusBase(655, <StatBonusModel>{
             "id": "TotalStats.Accuracy",
             "name": "Accuracy",
             "grants": [
@@ -207180,6 +218719,28 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -207199,34 +218760,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -207234,19 +218767,12 @@ export const initStatBonusRepo = () => {
                         "gate",
                         "multiplier group"
                     ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(653, <StatBonusModel>{
+        new StatBonusBase(656, <StatBonusModel>{
             "id": "TotalStats.Weapon_Power",
             "name": "Weapon Power",
             "grants": [
@@ -216665,6 +228191,1766 @@ export const initStatBonusRepo = () => {
                     "equipment": "Weapon Power",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy1",
+                    "name": "King of Food",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy4",
+                    "name": "I Made This Game",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy5",
+                    "name": "Dice Dynamo",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy6",
+                    "name": "Blunder Hero",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy8",
+                    "name": "Trailblazer",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy11",
+                    "name": "YumYum Sheriff",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy12",
+                    "name": "Megalodon",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy13",
+                    "name": "Club Maestro",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy14",
+                    "name": "Beach Bro",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy15",
+                    "name": "Frost Prince",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy16",
+                    "name": "Idle Skiller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy17",
+                    "name": "One of the Divine",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy18",
+                    "name": "Master of Nothing",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy21",
+                    "name": "Baller",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy22",
+                    "name": "Gladiator",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy23",
+                    "name": "Heroic Spirit",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "Trophy24",
+                    "name": "Nine Dart Finish",
+                    "slot": undefined,
+                    "term": "GalleryTrophyBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag1",
+                    "name": "Riftwalker Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag2",
+                    "name": "Lava's Awesome Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag4",
+                    "name": "Vman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag7",
+                    "name": "Island Adventurer Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag8",
+                    "name": "Summer Shovel Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag10",
+                    "name": "3rd Anniversary IdleOn Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag11",
+                    "name": "Nightshade Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag12",
+                    "name": "Megafeather Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag13",
+                    "name": "Timeless Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag14",
+                    "name": "Snowflake Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag15",
+                    "name": "Frostyman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag16",
+                    "name": "Lovely Day Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag17",
+                    "name": "Spectacular 4th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag19",
+                    "name": "Aethermoon Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag20",
+                    "name": "Deadbones Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag21",
+                    "name": "Treasure Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag22",
+                    "name": "Tome Apprentice Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag23",
+                    "name": "Tome Journeyman Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag24",
+                    "name": "Tome Expert Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag25",
+                    "name": "Tome Elite Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag26",
+                    "name": "Tome Pro Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag27",
+                    "name": "Tome Master Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag28",
+                    "name": "Tome Legend Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag29",
+                    "name": "Reliquarium Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag30",
+                    "name": "Cropfall Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag36",
+                    "name": "Wonderful 5th Year Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag37",
+                    "name": "Grand Egg Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag42",
+                    "name": "Singed Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametag44",
+                    "name": "Spooky Scary Nametag",
+                    "slot": undefined,
+                    "term": "GalleryNametagBonTOT[specific.weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats84",
+                    "name": "The Crow Perch",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats107",
+                    "name": "Shiny Bored Beanie",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats111",
+                    "name": "Epic Santa Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats108",
+                    "name": "3rd Anniversary Ice Cream Topper",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats64",
+                    "name": "Nuget Cake Fedora",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats66",
+                    "name": "Honker Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats75",
+                    "name": "Apple Launch Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats76",
+                    "name": "Funny Hat",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats78",
+                    "name": "Meteorhead",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats79",
+                    "name": "Ice Guard Helmet",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats65",
+                    "name": "The Red Boaty",
+                    "slot": undefined,
+                    "term": "PremHatBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape0",
+                    "name": "Angel Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape1",
+                    "name": "Lava Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape5",
+                    "name": "Blighted Chizoar Shard Cape",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape6",
+                    "name": "Cascading Scaled Cape of Krieg",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape7",
+                    "name": "Molten Cloak",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape8",
+                    "name": "Giant Rose",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape9",
+                    "name": "Giant Violet",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape10",
+                    "name": "Giant Starflower",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape11",
+                    "name": "Riftwalker Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape12",
+                    "name": "Blooming Vine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape13",
+                    "name": "Eternal Flames of The Divine",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape14",
+                    "name": "Phoenix Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape15",
+                    "name": "Giant Nightshade",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape16",
+                    "name": "Timeless Watch",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape17",
+                    "name": "Gilded Emperor Wings",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape18",
+                    "name": "Chains of the Gilded Vaultguard",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape19",
+                    "name": "Dragonroll Mantlepiece",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape20",
+                    "name": "Beeg Egg",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape21",
+                    "name": "Crystal Crescent",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape22",
+                    "name": "Bladed Rucksack",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape23",
+                    "name": "Lovely Balloon",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CapeVineCapeRepo",
+                    "key": "EquipmentCape24",
+                    "name": "Haven Pickaxe",
+                    "slot": undefined,
+                    "term": "CapeVineBonTOT[weaponPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -216684,34 +229970,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier group"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -216725,19 +229983,12 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "unclassified"
                     ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(654, <StatBonusModel>{
+        new StatBonusBase(657, <StatBonusModel>{
             "id": "TotalStats.Mining_Power",
             "name": "Mining Power",
             "grants": [
@@ -216806,6 +230057,490 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools1",
+                    "name": "Junk Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools2",
+                    "name": "Copper Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools3",
+                    "name": "Iron Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools5",
+                    "name": "Gold Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools6",
+                    "name": "Platinum Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools7",
+                    "name": "Dementia Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools11",
+                    "name": "Void Imperium Pik",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools8",
+                    "name": "Lustre Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools12",
+                    "name": "Starfire Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools9",
+                    "name": "Dreadlo Pickolo",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools14",
+                    "name": "Marbiglass Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools15",
+                    "name": "Destroyer of the Mollo Gomme",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools16",
+                    "name": "Prehistoric Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools17",
+                    "name": "Brimstone Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools10",
+                    "name": "Poopy Pickaxe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentTools13",
+                    "name": "Skewered Snek",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolBronzeMining",
+                    "name": "Bronze Obol of Small Swings",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolSilverMining",
+                    "name": "Silver Obol of Moderate Mining",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolGoldMining",
+                    "name": "Golden Obol of Diligent Digging",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPlatinumMining",
+                    "name": "Platinum Obol of Dwarven Delving",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPinkMining",
+                    "name": "Dementia Obol of Magisterial Metals",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Mining Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -216825,34 +230560,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -216860,19 +230567,12 @@ export const initStatBonusRepo = () => {
                         "gate",
                         "multiplier group"
                     ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(655, <StatBonusModel>{
+        new StatBonusBase(658, <StatBonusModel>{
             "id": "TotalStats.Choppin_Power",
             "name": "Choppin Power",
             "grants": [
@@ -216941,6 +230641,512 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats4Choppin",
+                    "name": "Stump Prop",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet0",
+                    "name": "Old Hatchet",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet3",
+                    "name": "Copper Chopper",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet1",
+                    "name": "Iron Hatchet",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet2b",
+                    "name": "Stinky Axe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet2",
+                    "name": "Golden Axe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet4",
+                    "name": "Plat Hatchet",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet5",
+                    "name": "Dementia Dicer",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet7",
+                    "name": "Void Imperium Axe",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet6",
+                    "name": "Lustre Logger",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet8",
+                    "name": "Starfire Hatchet",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet9",
+                    "name": "Dreadlo Hatchet",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet12",
+                    "name": "Marbiglass Hatchet",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet10",
+                    "name": "Annihilator of the Yggdrasil",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet11",
+                    "name": "Grumbie the Hatchet Hammer",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet13",
+                    "name": "Prehistoric Choppah",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentToolsHatchet14",
+                    "name": "Brimstone Choppah",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolBronzeChoppin",
+                    "name": "Bronze Obol of Chippin Chops",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolSilverChoppin",
+                    "name": "Silver Obol of Big Bark",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolGoldChoppin",
+                    "name": "Golden Obol of Huge Hackin",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPlatinumChoppin",
+                    "name": "Platinum Obol of Lumby Loggo",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPinkChoppin",
+                    "name": "Dementia Obol of WOWOWOWWO",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Choppin Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -216960,34 +231166,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -216995,19 +231173,12 @@ export const initStatBonusRepo = () => {
                         "gate",
                         "multiplier group"
                     ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(656, <StatBonusModel>{
+        new StatBonusBase(659, <StatBonusModel>{
             "id": "TotalStats.Fishing_Power",
             "name": "Fishing Power",
             "grants": [
@@ -217076,6 +231247,512 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentRingsFishing1",
+                    "name": "Shallow Watering",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentRingsFishing2",
+                    "name": "Oceanic Ring",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentRingsFishing3",
+                    "name": "Deepwater Trench Ring",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod1",
+                    "name": "Wood Fishing Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod2",
+                    "name": "Copper Fish Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod3",
+                    "name": "Iron Fishing Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod4",
+                    "name": "Gold Fishing Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod5",
+                    "name": "Plat Fishing Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod6",
+                    "name": "Dementia Rod for Fishing",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod7",
+                    "name": "Void Imperium Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod8",
+                    "name": "Lustre Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod9",
+                    "name": "Starfire Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod10",
+                    "name": "Dreadlo Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod11",
+                    "name": "Marbiglass Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod12",
+                    "name": "Angler of the Iliunne",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod13",
+                    "name": "Prehistoric Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "FishingRod14",
+                    "name": "Brimstone Rod",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolBronzeFishing",
+                    "name": "Bronze Obol of Finite Fish",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolSilverFishing",
+                    "name": "Silver Obol of Puny Pikes",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolGoldFishing",
+                    "name": "Golden Obol of Crazy Carp",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPlatinumFishing",
+                    "name": "Platinum Obol of Tremendous Trout",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPinkFishing",
+                    "name": "Dementia Obol of Monument Marlins",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Fishing Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -217095,34 +231772,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -217130,19 +231779,12 @@ export const initStatBonusRepo = () => {
                         "gate",
                         "multiplier group"
                     ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(657, <StatBonusModel>{
+        new StatBonusBase(660, <StatBonusModel>{
             "id": "TotalStats.Catching_Power",
             "name": "Catching Power",
             "grants": [
@@ -217211,6 +231853,446 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet1",
+                    "name": "Bug Net",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet2",
+                    "name": "Copper Netted Net",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet3",
+                    "name": "Reinforced Net",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet4",
+                    "name": "Golden Net",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet5",
+                    "name": "Platinet",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet6",
+                    "name": "Dementia Net",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet7",
+                    "name": "Void Imperium Net",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet8",
+                    "name": "Lustre Netting",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet9",
+                    "name": "Starfire Trim Netting",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet10",
+                    "name": "Dreadlo Matted Netting",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet11",
+                    "name": "Marbiglass Netting",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet12",
+                    "name": "Wrangler of the Qoxzul",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet13",
+                    "name": "Prehistoric Netting",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "CatchingNet14",
+                    "name": "Brimstone Netting",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolBronzeCatching",
+                    "name": "Bronze Obol of Few Flies",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolSilverCatching",
+                    "name": "Silver Obol of Big Bugs",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolGoldCatching",
+                    "name": "Golden Obol of Insane Insects",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPlatinumCatching",
+                    "name": "Platinum Obol of Ample Anthropods",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPinkCatching",
+                    "name": "Dementia Obol of Colossal Crawlies",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Catching Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -217230,34 +232312,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -217265,19 +232319,12 @@ export const initStatBonusRepo = () => {
                         "gate",
                         "multiplier group"
                     ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(658, <StatBonusModel>{
+        new StatBonusBase(661, <StatBonusModel>{
             "id": "TotalStats.Trapping_Power",
             "name": "Trapping Power",
             "grants": [
@@ -217324,6 +232371,402 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet1",
+                    "name": "Cardboard Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet2",
+                    "name": "Silkskin Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet3",
+                    "name": "Wooden Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet4",
+                    "name": "Natural Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet5",
+                    "name": "Steel Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet6",
+                    "name": "Meaty Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet7",
+                    "name": "Royal Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet8",
+                    "name": "Egalitarian Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet9",
+                    "name": "Forbidden Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet10",
+                    "name": "Containment of the Zrgyios",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet11",
+                    "name": "Prehistoric Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "TrapBoxSet12",
+                    "name": "Brimstone Traps",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolBronzeTrapping",
+                    "name": "Bronze Obol of Trapping",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolSilverTrapping",
+                    "name": "Silver Obol of Trapping",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolGoldTrapping",
+                    "name": "Golden Obol of Trapping",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPlatinumTrapping",
+                    "name": "Platinum Obol of Trapping",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPinkTrapping",
+                    "name": "Dementia Obol of Trapping",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Trapping Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -217343,34 +232786,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -217378,19 +232793,12 @@ export const initStatBonusRepo = () => {
                         "gate",
                         "multiplier group"
                     ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(659, <StatBonusModel>{
+        new StatBonusBase(662, <StatBonusModel>{
             "id": "TotalStats.Worship_Power",
             "name": "Worship Power",
             "grants": [
@@ -217437,6 +232845,424 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull1",
+                    "name": "Wax Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull2",
+                    "name": "Ceramic Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull3",
+                    "name": "Horned Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull4",
+                    "name": "Prickle Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull5",
+                    "name": "Manifested Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull6",
+                    "name": "Glauss Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull7",
+                    "name": "Luciferian Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull8",
+                    "name": "Slush Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull9",
+                    "name": "Dreadnaught Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull10",
+                    "name": "Cultist Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull11",
+                    "name": "Crystal Skull of Esquire Vnoze",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull12",
+                    "name": "Prehistoric Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "WorshipSkull13",
+                    "name": "Brimstone Skull",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolBronzeWorship",
+                    "name": "Bronze Obol of Worship",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolSilverWorship",
+                    "name": "Silver Obol of Worship",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolGoldWorship",
+                    "name": "Golden Obol of Worship",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPlatinumWorship",
+                    "name": "Platinum Obol of Worship",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "ObolPinkWorship",
+                    "name": "Dementia Obol of Worship",
+                    "slot": undefined,
+                    "term": "TotalStatsDN2[specific.skillPower]",
+                    "text": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Worship Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "MenagerieJellyPanelRepo",
+                    "key": "Silver: Obol MISC",
+                    "name": "Obol MISC",
+                    "slot": undefined,
+                    "term": "save.Menagerie[0, 9]",
+                    "text": "Multiply the MISC bonuses of all obols by: }x",
+                    "percent": false,
+                    "via": "MenagerieStuff.ObolMISCmulti",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -217456,34 +233282,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "DNSM.GalleryTrophyBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.GalleryNametagBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.PremHatBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "DNSM.CapeVineBonTOT[·]",
-                    "reason": "no source",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.PixelHelperActor[0]",
                     "reason": "save read",
                     "stacks": [
@@ -217491,19 +233289,12 @@ export const initStatBonusRepo = () => {
                         "gate",
                         "multiplier group"
                     ]
-                },
-                {
-                    "term": "save.Menagerie[0, 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(660, <StatBonusModel>{
+        new StatBonusBase(663, <StatBonusModel>{
             "id": "TotalStats.Drop_Rarity",
             "name": "Drop Rate",
             "grants": [
@@ -221206,6 +236997,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "NamedBonusRepo",
+                    "key": "CelestialSkullBonus:1",
+                    "name": "Celestial Skulls (Drop Rarity)",
+                    "slot": undefined,
+                    "term": "Stuff2('CelestialSkullBonus', 1, 0)",
+                    "text": "+1% Drop Rarity multiplier for each Celestial Skull past 19",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "CardRepo",
                     "key": "J12",
                     "name": "Coralcave Guardian Card",
@@ -222582,24 +238395,10 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "Stuff2('CelestialSkullBonus', 1, 0)",
-                    "reason": "no source",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
                     "term": "Summoning('TomeBonus', 7, 0)",
                     "reason": "no row",
                     "stacks": [
                         "percent"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -222678,13 +238477,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "term": "save.MapBon",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -222829,7 +238621,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(661, <StatBonusModel>{
+        new StatBonusBase(664, <StatBonusModel>{
             "id": "TotalTalentPoints.TotalTalentPoints",
             "name": "Talent Points",
             "grants": [
@@ -224677,7 +240469,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(662, <StatBonusModel>{
+        new StatBonusBase(665, <StatBonusModel>{
             "id": "TowerStats.damage",
             "name": "Worship Tower Damage",
             "grants": [
@@ -224754,7 +240546,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(663, <StatBonusModel>{
+        new StatBonusBase(666, <StatBonusModel>{
             "id": "TrappingStuffs.BaseQTY",
             "name": undefined,
             "grants": [
@@ -225006,7 +240798,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(664, <StatBonusModel>{
+        new StatBonusBase(667, <StatBonusModel>{
             "id": "TrappingStuffs.CollectAllPCT",
             "name": "Remote Trap Collection",
             "grants": [
@@ -225186,7 +240978,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(665, <StatBonusModel>{
+        new StatBonusBase(668, <StatBonusModel>{
             "id": "TrappingStuffs.CollectAllPCTexp",
             "name": undefined,
             "grants": [
@@ -225248,7 +241040,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(666, <StatBonusModel>{
+        new StatBonusBase(669, <StatBonusModel>{
             "id": "TrappingStuffs.TotalQTY",
             "name": "Critter Quantity",
             "grants": [
@@ -225544,13 +241336,6 @@ export const initStatBonusRepo = () => {
             ],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.QuestComplete",
                     "reason": "save read",
                     "stacks": [
@@ -225571,13 +241356,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "gate",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
                     ]
                 },
                 {
@@ -225650,7 +241428,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(667, <StatBonusModel>{
+        new StatBonusBase(670, <StatBonusModel>{
             "id": "TrappingStuffs.TotalRareChance",
             "name": "Shiny Critter Chance",
             "grants": [
@@ -225819,13 +241597,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.CustomLists['TrappingInfo']",
                     "reason": "save read",
                     "stacks": [
@@ -225839,13 +241610,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "gate",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
                     ]
                 },
                 {
@@ -225875,7 +241639,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(668, <StatBonusModel>{
+        new StatBonusBase(671, <StatBonusModel>{
             "id": "TrappingStuffs.RareBonusOnOpen",
             "name": "Shiny Critter Chance When Collected",
             "grants": [
@@ -226054,7 +241818,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(669, <StatBonusModel>{
+        new StatBonusBase(672, <StatBonusModel>{
             "id": "TrappingStuffs.RareBonusOnOpenMULTI",
             "name": undefined,
             "grants": [
@@ -226108,7 +241872,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(670, <StatBonusModel>{
+        new StatBonusBase(673, <StatBonusModel>{
             "id": "Windwalker.ExtraDust",
             "name": "Compass Dust",
             "grants": [
@@ -226751,6 +242515,28 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "OreMunchFoodRepo",
+                    "key": "1:4",
+                    "name": "Celestium Breakfast Buffet",
+                    "slot": undefined,
+                    "term": "OreMunch('UpgBonus', 1, 4)",
+                    "text": "Boosts currency gain for DB, WW, and AC Masterclasses by }x",
+                    "percent": true,
+                    "via": "Summoning.AllMasterclassDropz",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "CompanionRepo",
                     "key": "w7a5",
                     "name": "Balloonfish",
@@ -227010,13 +242796,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "OreMunch('UpgBonus', 1, 4)",
-                    "reason": "no source",
-                    "stacks": [
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[594]",
                     "reason": "save read",
                     "stacks": [
@@ -227027,7 +242806,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(671, <StatBonusModel>{
+        new StatBonusBase(674, <StatBonusModel>{
             "id": "Windwalker.CompassTempest",
             "name": undefined,
             "grants": [
@@ -227081,7 +242860,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(672, <StatBonusModel>{
+        new StatBonusBase(675, <StatBonusModel>{
             "id": "Windwalker.CompassUpgCost",
             "name": undefined,
             "grants": [
@@ -227673,7 +243452,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(673, <StatBonusModel>{
+        new StatBonusBase(676, <StatBonusModel>{
             "id": "Windwalker.Compass_HP",
             "name": undefined,
             "grants": [
@@ -227793,7 +243572,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(674, <StatBonusModel>{
+        new StatBonusBase(677, <StatBonusModel>{
             "id": "Windwalker.Compass_DMG",
             "name": "Wind Walker Damage",
             "grants": [
@@ -228513,7 +244292,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(675, <StatBonusModel>{
+        new StatBonusBase(678, <StatBonusModel>{
             "id": "Windwalker.Compass_ACC",
             "name": undefined,
             "grants": [
@@ -229080,7 +244859,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(676, <StatBonusModel>{
+        new StatBonusBase(679, <StatBonusModel>{
             "id": "Windwalker.Compass_DEF",
             "name": undefined,
             "grants": [
@@ -229398,7 +245177,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(677, <StatBonusModel>{
+        new StatBonusBase(680, <StatBonusModel>{
             "id": "Windwalker.Compass_MASTERY",
             "name": undefined,
             "grants": [
@@ -229430,7 +245209,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(678, <StatBonusModel>{
+        new StatBonusBase(681, <StatBonusModel>{
             "id": "Windwalker.Compass_CRITPCT",
             "name": undefined,
             "grants": [
@@ -229529,7 +245308,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(679, <StatBonusModel>{
+        new StatBonusBase(682, <StatBonusModel>{
             "id": "Windwalker.Compass_CRITDMG",
             "name": undefined,
             "grants": [
@@ -229627,7 +245406,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(680, <StatBonusModel>{
+        new StatBonusBase(683, <StatBonusModel>{
             "id": "Windwalker.Compass_AttackSpdPCT",
             "name": undefined,
             "grants": [
@@ -229703,7 +245482,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(681, <StatBonusModel>{
+        new StatBonusBase(684, <StatBonusModel>{
             "id": "Windwalker.Compass_InvulnSec",
             "name": undefined,
             "grants": [
@@ -229757,7 +245536,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(682, <StatBonusModel>{
+        new StatBonusBase(685, <StatBonusModel>{
             "id": "Windwalker.Compass_Range",
             "name": undefined,
             "grants": [
@@ -229811,7 +245590,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(683, <StatBonusModel>{
+        new StatBonusBase(686, <StatBonusModel>{
             "id": "Windwalker.Compass_MoveSpeed",
             "name": undefined,
             "grants": [
@@ -229887,7 +245666,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(684, <StatBonusModel>{
+        new StatBonusBase(687, <StatBonusModel>{
             "id": "Windwalker.TempestMultishotPCT",
             "name": undefined,
             "grants": [
@@ -230000,7 +245779,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(685, <StatBonusModel>{
+        new StatBonusBase(688, <StatBonusModel>{
             "id": "Windwalker.TempestWepDrop",
             "name": undefined,
             "grants": [
@@ -230032,7 +245811,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(686, <StatBonusModel>{
+        new StatBonusBase(689, <StatBonusModel>{
             "id": "Windwalker.TempestRingDrop",
             "name": undefined,
             "grants": [
@@ -230064,7 +245843,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(687, <StatBonusModel>{
+        new StatBonusBase(690, <StatBonusModel>{
             "id": "Windwalker.TempestWepDropChance",
             "name": undefined,
             "grants": [
@@ -230197,7 +245976,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(688, <StatBonusModel>{
+        new StatBonusBase(691, <StatBonusModel>{
             "id": "Windwalker.TempestRingDropChance",
             "name": undefined,
             "grants": [
@@ -230352,7 +246131,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(689, <StatBonusModel>{
+        new StatBonusBase(692, <StatBonusModel>{
             "id": "Windwalker.TempestStoneDropChance",
             "name": undefined,
             "grants": [
@@ -230529,7 +246308,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(690, <StatBonusModel>{
+        new StatBonusBase(693, <StatBonusModel>{
             "id": "Windwalker.TempestMedallionDropChance",
             "name": undefined,
             "grants": [
@@ -230696,13 +246475,6 @@ export const initStatBonusRepo = () => {
             ],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[365]",
                     "reason": "save read",
                     "stacks": [
@@ -230713,7 +246485,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(691, <StatBonusModel>{
+        new StatBonusBase(694, <StatBonusModel>{
             "id": "Windwalker.TempestWeaponXtraPowerChance",
             "name": undefined,
             "grants": [
@@ -230811,7 +246583,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(692, <StatBonusModel>{
+        new StatBonusBase(695, <StatBonusModel>{
             "id": "Windwalker.TempestAllDropBonus",
             "name": undefined,
             "grants": [
@@ -230922,7 +246694,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(693, <StatBonusModel>{
+        new StatBonusBase(696, <StatBonusModel>{
             "id": "Windwalker.TempestNovadustChance",
             "name": undefined,
             "grants": [
@@ -230976,7 +246748,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(694, <StatBonusModel>{
+        new StatBonusBase(697, <StatBonusModel>{
             "id": "Windwalker.StoneChancePCT",
             "name": undefined,
             "grants": [
@@ -231030,7 +246802,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(695, <StatBonusModel>{
+        new StatBonusBase(698, <StatBonusModel>{
             "id": "Windwalker.CompassBonus",
             "name": undefined,
             "grants": [
@@ -231101,7 +246873,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(696, <StatBonusModel>{
+        new StatBonusBase(699, <StatBonusModel>{
             "id": "Windwalker.StampDoubler",
             "name": undefined,
             "grants": [
@@ -231339,7 +247111,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(697, <StatBonusModel>{
+        new StatBonusBase(700, <StatBonusModel>{
             "id": "Windwalker.StampDoublersLeft",
             "name": undefined,
             "grants": [
@@ -231408,7 +247180,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(698, <StatBonusModel>{
+        new StatBonusBase(701, <StatBonusModel>{
             "id": "Windwalker.EffectAmount",
             "name": undefined,
             "grants": [
@@ -231506,7 +247278,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(699, <StatBonusModel>{
+        new StatBonusBase(702, <StatBonusModel>{
             "id": "WorkbenchStuff.TotalGildedSlots",
             "name": "Trimmed Slots",
             "grants": [
@@ -231648,7 +247420,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(700, <StatBonusModel>{
+        new StatBonusBase(703, <StatBonusModel>{
             "id": "WorkbenchStuff.TotalGildedBoostio",
             "name": "Trimmed Slot Speed",
             "grants": [
@@ -231702,7 +247474,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(701, <StatBonusModel>{
+        new StatBonusBase(704, <StatBonusModel>{
             "id": "WorkbenchStuff.CogSlots",
             "name": "Cog Inventory Slots",
             "grants": [
@@ -231778,7 +247550,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(702, <StatBonusModel>{
+        new StatBonusBase(705, <StatBonusModel>{
             "id": "WorkbenchStuff.ExtraMaxLvAtom",
             "name": undefined,
             "grants": [
@@ -231900,7 +247672,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(703, <StatBonusModel>{
+        new StatBonusBase(706, <StatBonusModel>{
             "id": "WorkbenchStuff.MultiKill_perTier",
             "name": "Multikill",
             "grants": [
@@ -232734,14 +248506,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[158]",
                     "reason": "save read",
                     "stacks": [
@@ -232848,7 +248612,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(704, <StatBonusModel>{
+        new StatBonusBase(707, <StatBonusModel>{
             "id": "WorkbenchStuff.MultiKill_base",
             "name": undefined,
             "grants": [
@@ -233267,13 +249031,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.Holes[0]",
                     "reason": "save read",
                     "stacks": [
@@ -233324,7 +249081,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(705, <StatBonusModel>{
+        new StatBonusBase(708, <StatBonusModel>{
             "id": "WorkbenchStuff.CogBuildSpdBonus",
             "name": "Cog Build Speed",
             "grants": [
@@ -233415,7 +249172,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(706, <StatBonusModel>{
+        new StatBonusBase(709, <StatBonusModel>{
             "id": "WorkbenchStuff.ExtraBuildSPDmulti",
             "name": undefined,
             "grants": [
@@ -233508,7 +249265,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(707, <StatBonusModel>{
+        new StatBonusBase(710, <StatBonusModel>{
             "id": "WorkbenchStuff.ExtraFlaggyRatemulti",
             "name": undefined,
             "grants": [
@@ -233584,7 +249341,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(708, <StatBonusModel>{
+        new StatBonusBase(711, <StatBonusModel>{
             "id": "WorkbenchStuff.PlayerBuildSpd",
             "name": "Build Speed",
             "grants": [
@@ -234201,7 +249958,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(709, <StatBonusModel>{
+        new StatBonusBase(712, <StatBonusModel>{
             "id": "WorkbenchStuff.PlayerConExp",
             "name": "Construction EXP",
             "grants": [
@@ -234776,7 +250533,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(710, <StatBonusModel>{
+        new StatBonusBase(713, <StatBonusModel>{
             "id": "WorkbenchStuff.TowerSaltCost",
             "name": undefined,
             "grants": [
@@ -234831,7 +250588,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(711, <StatBonusModel>{
+        new StatBonusBase(714, <StatBonusModel>{
             "id": "WorkbenchStuff.TowerMatCost",
             "name": undefined,
             "grants": [
@@ -234890,7 +250647,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(712, <StatBonusModel>{
+        new StatBonusBase(715, <StatBonusModel>{
             "id": "WorkbenchStuff.TowerBuildSlots",
             "name": undefined,
             "grants": [
@@ -234944,7 +250701,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(713, <StatBonusModel>{
+        new StatBonusBase(716, <StatBonusModel>{
             "id": "WorkbenchStuff.SampleSizeBONUS",
             "name": "Printer Sample Size",
             "grants": [
@@ -235248,7 +251005,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(714, <StatBonusModel>{
+        new StatBonusBase(717, <StatBonusModel>{
             "id": "WorkbenchStuff.PrinterSampleSlots",
             "name": undefined,
             "grants": [
@@ -235280,7 +251037,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(715, <StatBonusModel>{
+        new StatBonusBase(718, <StatBonusModel>{
             "id": "WorkbenchStuff.PrinterBigSlots",
             "name": undefined,
             "grants": [
@@ -235312,7 +251069,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(716, <StatBonusModel>{
+        new StatBonusBase(719, <StatBonusModel>{
             "id": "WorkbenchStuff.AdditionExtraPrinting",
             "name": "Printer Output",
             "grants": [
@@ -235959,7 +251716,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(717, <StatBonusModel>{
+        new StatBonusBase(720, <StatBonusModel>{
             "id": "WorkbenchStuff.AdditionExtraEXPnDR",
             "name": undefined,
             "grants": [
@@ -235999,7 +251756,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(718, <StatBonusModel>{
+        new StatBonusBase(721, <StatBonusModel>{
             "id": "WorkbenchStuff.AdditionExtraDMG",
             "name": undefined,
             "grants": [
@@ -236068,7 +251825,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(719, <StatBonusModel>{
+        new StatBonusBase(722, <StatBonusModel>{
             "id": "WorkbenchStuff.ExtraPrinting",
             "name": "Printer Output Multi",
             "grants": [
@@ -236154,7 +251911,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(720, <StatBonusModel>{
+        new StatBonusBase(723, <StatBonusModel>{
             "id": "WorkbenchStuff.ShrineExpBonus",
             "name": "Shrine EXP",
             "grants": [
@@ -236370,7 +252127,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(721, <StatBonusModel>{
+        new StatBonusBase(724, <StatBonusModel>{
             "id": "WorkbenchStuff.BookReqTime",
             "name": "Library Checkout Speed",
             "grants": [
@@ -236564,7 +252321,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(722, <StatBonusModel>{
+        new StatBonusBase(725, <StatBonusModel>{
             "id": "WorkbenchStuff.minBookLv",
             "name": "Minimum Book Level",
             "grants": [
@@ -236640,7 +252397,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(723, <StatBonusModel>{
+        new StatBonusBase(726, <StatBonusModel>{
             "id": "WorkbenchStuff.maxBookLv",
             "name": "Max Book Level",
             "grants": [
@@ -236790,7 +252547,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(724, <StatBonusModel>{
+        new StatBonusBase(727, <StatBonusModel>{
             "id": "WorshipStuff.TotemHPtotal",
             "name": "Worship Totem HP",
             "grants": [
@@ -236844,7 +252601,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(725, <StatBonusModel>{
+        new StatBonusBase(728, <StatBonusModel>{
             "id": "WorshipStuff.SoulRewards",
             "name": undefined,
             "grants": [
@@ -236994,25 +252751,11 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.TotemInfo[0]",
                     "reason": "save read",
                     "stacks": [
                         "gate",
                         "power"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
                     ]
                 },
                 {
@@ -237027,13 +252770,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "multiplier group"
-                    ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -237063,7 +252799,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(726, <StatBonusModel>{
+        new StatBonusBase(729, <StatBonusModel>{
             "id": "WorshipStuff.SkullCurrency",
             "name": "Worship Tower Defence Points",
             "grants": [
@@ -237103,7 +252839,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(727, <StatBonusModel>{
+        new StatBonusBase(730, <StatBonusModel>{
             "id": "afkAttackBonses.afkAttackBonses",
             "name": undefined,
             "grants": [
@@ -237291,7 +253027,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(728, <StatBonusModel>{
+        new StatBonusBase(731, <StatBonusModel>{
             "id": "performETCaction.MonsterRespawnTimeReset",
             "name": undefined,
             "grants": [
@@ -238544,7 +254280,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(729, <StatBonusModel>{
+        new StatBonusBase(732, <StatBonusModel>{
             "id": "prayersReal.prayersReal",
             "name": undefined,
             "grants": [
@@ -238646,7 +254382,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(730, <StatBonusModel>{
+        new StatBonusBase(733, <StatBonusModel>{
             "id": "skillstats2.TrappingEfficiency",
             "name": "Trapping Efficiency",
             "grants": [
@@ -238998,7 +254734,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(731, <StatBonusModel>{
+        new StatBonusBase(734, <StatBonusModel>{
             "id": "skillstats2.TrappingEXPmulti",
             "name": "Trapping EXP",
             "grants": [
@@ -239268,7 +255004,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(732, <StatBonusModel>{
+        new StatBonusBase(735, <StatBonusModel>{
             "id": "skillstats2.TrappingMinigame",
             "name": undefined,
             "grants": [
@@ -239322,7 +255058,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(733, <StatBonusModel>{
+        new StatBonusBase(736, <StatBonusModel>{
             "id": "skillstats2.WorshipEfficiency",
             "name": "Worship Efficiency",
             "grants": [
@@ -239603,7 +255339,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(734, <StatBonusModel>{
+        new StatBonusBase(737, <StatBonusModel>{
             "id": "skillstats2.WorshipSpeed",
             "name": "Worship Charge Rate",
             "grants": [
@@ -239731,7 +255467,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(735, <StatBonusModel>{
+        new StatBonusBase(738, <StatBonusModel>{
             "id": "skillstats2.WorshipEXPmulti",
             "name": "Worship EXP",
             "grants": [
@@ -239898,7 +255634,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(736, <StatBonusModel>{
+        new StatBonusBase(739, <StatBonusModel>{
             "id": "skillstats2.WorshipChargeMax",
             "name": "Worship Charge Capacity",
             "grants": [
@@ -240070,7 +255806,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(737, <StatBonusModel>{
+        new StatBonusBase(740, <StatBonusModel>{
             "id": "skillstats2.WorshipMinigame",
             "name": undefined,
             "grants": [
@@ -240124,7 +255860,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(738, <StatBonusModel>{
+        new StatBonusBase(741, <StatBonusModel>{
             "id": "skillstats2.CookingEfficiency",
             "name": "Cooking Efficiency",
             "grants": [
@@ -240358,7 +256094,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(739, <StatBonusModel>{
+        new StatBonusBase(742, <StatBonusModel>{
             "id": "skillstats2.CookingEXPmulti",
             "name": "Cooking EXP",
             "grants": [
@@ -240620,7 +256356,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(740, <StatBonusModel>{
+        new StatBonusBase(743, <StatBonusModel>{
             "id": "skillstats2.BreedingEXPmulti",
             "name": "Breeding EXP",
             "grants": [
@@ -240874,7 +256610,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(741, <StatBonusModel>{
+        new StatBonusBase(744, <StatBonusModel>{
             "id": "skillstats2.LaboratoryEfficiency",
             "name": "Laboratory Efficiency",
             "grants": [
@@ -241108,7 +256844,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(742, <StatBonusModel>{
+        new StatBonusBase(745, <StatBonusModel>{
             "id": "skillstats2.LaboratoryEXPmulti",
             "name": "Laboratory EXP",
             "grants": [
@@ -241772,7 +257508,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(743, <StatBonusModel>{
+        new StatBonusBase(746, <StatBonusModel>{
             "id": "skillstats2.LaboratoryEXPmulti_DispA",
             "name": undefined,
             "grants": [
@@ -242391,7 +258127,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(744, <StatBonusModel>{
+        new StatBonusBase(747, <StatBonusModel>{
             "id": "Screen.BubbleSlots",
             "name": "Alchemy Bubble Slots",
             "grants": [
@@ -242445,7 +258181,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(745, <StatBonusModel>{
+        new StatBonusBase(748, <StatBonusModel>{
             "id": "Screen.ShrineAwayExp",
             "name": "Shrine EXP Away From Its Map",
             "grants": [
@@ -242502,19 +258238,12 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "gate"
                     ]
-                },
-                {
-                    "term": "save.CurrentMap",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
                 }
             ],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(746, <StatBonusModel>{
+        new StatBonusBase(749, <StatBonusModel>{
             "id": "Screen.ShrineMoveExp",
             "name": "Shrine EXP When Moved",
             "grants": [
@@ -242546,7 +258275,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(747, <StatBonusModel>{
+        new StatBonusBase(750, <StatBonusModel>{
             "id": "Screen.CraftedStatRoll",
             "name": "Crafted Item Stats",
             "grants": [
@@ -242578,7 +258307,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(748, <StatBonusModel>{
+        new StatBonusBase(751, <StatBonusModel>{
             "id": "Screen.WorshipStartPoints",
             "name": "Worship Tower Defence Starting Points",
             "grants": [
@@ -242786,7 +258515,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(749, <StatBonusModel>{
+        new StatBonusBase(752, <StatBonusModel>{
             "id": "Screen.BubbleBrewing",
             "name": "Bubble Cauldron Speed",
             "grants": [
@@ -242945,7 +258674,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(750, <StatBonusModel>{
+        new StatBonusBase(753, <StatBonusModel>{
             "id": "Screen.DailyRibbons",
             "name": "Daily Ribbons",
             "grants": [
@@ -243109,7 +258838,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(751, <StatBonusModel>{
+        new StatBonusBase(754, <StatBonusModel>{
             "id": "Screen.RibbonRankChance",
             "name": "Ribbon Rank Up Chance",
             "grants": [
@@ -243163,7 +258892,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(752, <StatBonusModel>{
+        new StatBonusBase(755, <StatBonusModel>{
             "id": "Screen.RibbonRankBonus",
             "name": "Ribbon Bonus Ranks",
             "grants": [
@@ -243314,7 +259043,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(753, <StatBonusModel>{
+        new StatBonusBase(756, <StatBonusModel>{
             "id": "Screen.NuggetRegen",
             "name": "Nugget Regen",
             "grants": [
@@ -243412,7 +259141,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(754, <StatBonusModel>{
+        new StatBonusBase(757, <StatBonusModel>{
             "id": "Screen.GoldBallGain",
             "name": "Gold Ball Gain",
             "grants": [
@@ -243574,13 +259303,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "save.OptionsListAccount[75]",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[427]",
                     "reason": "save read",
                     "stacks": [
@@ -243591,7 +259313,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(755, <StatBonusModel>{
+        new StatBonusBase(758, <StatBonusModel>{
             "id": "TotalTalentPoints.TotalTalentPoints#SkillLevelsMAX",
             "name": "Talent Max Level",
             "grants": [

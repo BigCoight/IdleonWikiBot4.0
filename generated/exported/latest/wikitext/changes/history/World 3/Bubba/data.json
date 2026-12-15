@@ -1,0 +1,1516 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 3",
+ "system": "Bubba",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Megaflesh",
+     "changed": [
+      {
+       "name": "GLAZED MEGAFLESH",
+       "key": "0",
+       "picture": "Bubba Megaflesh 1.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "GLAZED HAM",
+         "after": "GLAZED MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "MUTTON MEGAFLESH",
+       "key": "1",
+       "picture": "Bubba Megaflesh 2.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "MUTTON CHOP",
+         "after": "MUTTON MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "BACON MEGAFLESH",
+       "key": "2",
+       "picture": "Bubba Megaflesh 3.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "BACON SIZZLER",
+         "after": "BACON MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "PORK MEGAFLESH",
+       "key": "3",
+       "picture": "Bubba Megaflesh 4.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "PORK CUBE",
+         "after": "PORK MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "SOOSHI MEGAFLESH",
+       "key": "4",
+       "picture": "Bubba Megaflesh 5.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "SOOSHI",
+         "after": "SOOSHI MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "SALMON MEGAFLESH",
+       "key": "5",
+       "picture": "Bubba Megaflesh 6.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "GRAND SALMON",
+         "after": "SALMON MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "GOLDEN MEGAFLESH",
+       "key": "6",
+       "picture": "Bubba Megaflesh 7.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "GOLDEN HAM",
+         "after": "GOLDEN MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "BEEF MEGAFLESH",
+       "key": "7",
+       "picture": "Bubba Megaflesh 8.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "BEEF PIE",
+         "after": "BEEF MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "TENDERLOIN MEGAFLESH",
+       "key": "8",
+       "picture": "Bubba Megaflesh 9.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "BIG TENDERLOIN",
+         "after": "TENDERLOIN MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "SIRLOIN MEGAFLESH",
+       "key": "9",
+       "picture": "Bubba Megaflesh 10.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "SIRLOIN STEAK",
+         "after": "SIRLOIN MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "AMBIGUOUS MEGAFLESH",
+       "key": "10",
+       "picture": "Bubba Megaflesh 11.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "AMBIGUOUS MEAT",
+         "after": "AMBIGUOUS MEGAFLESH"
+        }
+       ]
+      },
+      {
+       "name": "CHROMATIC # MEGAFLESH",
+       "key": "11",
+       "picture": "Bubba Megaflesh 12.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "CHROMATIC MEAT",
+         "after": "CHROMATIC # MEGAFLESH"
+        }
+       ]
+      }
+     ],
+     "table": "Bubba Megaflesh",
+     "place": [
+      "World 3",
+      "Bubba"
+     ],
+     "repository": "BubbaMegafleshRepo"
+    }
+   ],
+   "size": 10550
+  },
+  {
+   "build": "1.03",
+   "old": "1.02",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "1st Slice",
+       "key": "1st Slice",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.09}}",
+         "after": "{{Numdisplay|1.07}}"
+        }
+       ]
+      },
+      {
+       "name": "Good Meat",
+       "key": "Good Meat",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.08}}",
+         "after": "{{Numdisplay|1.07}}"
+        }
+       ]
+      },
+      {
+       "name": "Bargain",
+       "key": "Bargain",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.14}}",
+         "after": "{{Numdisplay|1.12}}"
+        }
+       ]
+      },
+      {
+       "name": "Charisma",
+       "key": "Charisma",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.11}}",
+         "after": "{{Numdisplay|1.1}}"
+        }
+       ]
+      },
+      {
+       "name": "2nd Slice",
+       "key": "2nd Slice",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.15}}",
+         "after": "{{Numdisplay|1.1}}"
+        }
+       ]
+      },
+      {
+       "name": "Megaflesh",
+       "key": "Megaflesh",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "before": "{{Numdisplay|1.7}}",
+         "after": "{{Numdisplay|1.6}}"
+        },
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|250}}",
+         "after": "{{Numdisplay|125}}"
+        }
+       ]
+      },
+      {
+       "name": "Open Gift",
+       "key": "Open Gift",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Great Meat",
+       "key": "Great Meat",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.13}}",
+         "after": "{{Numdisplay|1.1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Bubba Upgrade",
+     "place": [
+      "World 3",
+      "Bubba"
+     ],
+     "repository": "BubbaUpgradeRepo"
+    }
+   ],
+   "size": 6935
+  },
+  {
+   "build": "1.02",
+   "old": "1.01a",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{10 per level}% Build Rate"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% Critter Gain"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% Soul Gain"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{15 per level}% Total DMG"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% All Kills"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{4 per level}% XP Multi"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "-{3 per level}% Atom Cost"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Bubba Bonus",
+     "place": [
+      "World 3",
+      "Bubba"
+     ],
+     "repository": "BubbaBonusRepo",
+     "arrived": true
+    },
+    {
+     "name": "Charisma",
+     "new": [
+      {
+       "name": "Hustle",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Rizz",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "-$% Costs"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Joy",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "xx Happiness"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Courage",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Dice luk"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Mindful",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% 2x LVs"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.1}}"
+        }
+       ]
+      },
+      {
+       "name": "Savvy",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Coins"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Bubba Charisma",
+     "place": [
+      "World 3",
+      "Bubba"
+     ],
+     "repository": "BubbaCharismaRepo",
+     "arrived": true
+    },
+    {
+     "name": "Gift",
+     "new": [
+      {
+       "name": "Beeg Slice",
+       "key": "Beeg Slice",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "xx extra Meat Slice production<br>貴貯<br>Generates 20 minutes of Meat Slices when triggered."
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Beach Ball",
+       "key": "Beach Ball",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% extra happiness for Bubba from all sources<br>貴貯<br>Gives +200 happiness instantly when triggered"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Numbahs",
+       "key": "Numbahs",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "xx faster Charisma attribute level up rate<br>貴貯<br>Instantly gives your selected attribute +1 LV when triggered"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "Red Die",
+       "key": "Red Die",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Dice Luck, making low rolls more rare and high rolls less rare<br>貴貯<br>Rolls the dice when triggered"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Slabcakes",
+       "key": "Slabcakes",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "x% chance for 10x smoked meat<br>貴貯<br>Smokes you up a new smoked meat when triggered"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Surprise Box",
+       "key": "Surprise Box",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% chance for +1 LV when upgrading which doesn't affect cost<br>貴貯<br>Gives a random upgrade +2 LV when triggered"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Bubba Gift",
+     "place": [
+      "World 3",
+      "Bubba"
+     ],
+     "repository": "BubbaGiftRepo",
+     "arrived": true
+    },
+    {
+     "name": "Megaflesh",
+     "new": [
+      {
+       "name": "GLAZED HAM",
+       "key": "0",
+       "picture": "Bubba Megaflesh 1.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+1% Meat Slices produced per total upgrade level.<br>Current Bonus:$x"
+        }
+       ]
+      },
+      {
+       "name": "MUTTON CHOP",
+       "key": "1",
+       "picture": "Bubba Megaflesh 2.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Bubba's IdleOn Bonuses are all 1.20x higher"
+        }
+       ]
+      },
+      {
+       "name": "BACON SIZZLER",
+       "key": "2",
+       "picture": "Bubba Megaflesh 3.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You can now select 2 Gifts at the start of each run"
+        }
+       ]
+      },
+      {
+       "name": "PORK CUBE",
+       "key": "3",
+       "picture": "Bubba Megaflesh 4.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Bubba's IdleOn Bonuses are now all 1.40x higher"
+        }
+       ]
+      },
+      {
+       "name": "SOOSHI",
+       "key": "4",
+       "picture": "Bubba Megaflesh 5.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+1 Dice rolled, +5 max sides per Dice, and worser rolls are ignored"
+        }
+       ]
+      },
+      {
+       "name": "GRAND SALMON",
+       "key": "5",
+       "picture": "Bubba Megaflesh 6.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Double tap a Charisma Attribute to emulsify it, making it give 3x bonus"
+        }
+       ]
+      },
+      {
+       "name": "GOLDEN HAM",
+       "key": "6",
+       "picture": "Bubba Megaflesh 7.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Bubba's IdleOn Bonuses are now 1.60x higher"
+        }
+       ]
+      },
+      {
+       "name": "BEEF PIE",
+       "key": "7",
+       "picture": "Bubba Megaflesh 8.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Start each new run with 50 Pats to make Bubba happy!"
+        }
+       ]
+      },
+      {
+       "name": "BIG TENDERLOIN",
+       "key": "8",
+       "picture": "Bubba Megaflesh 9.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You now have a 75% chance to get free meat when upgrading the Smoke Room"
+        }
+       ]
+      },
+      {
+       "name": "SIRLOIN STEAK",
+       "key": "9",
+       "picture": "Bubba Megaflesh 10.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Bubba's IdleOn Bonuses are all 1.80x higher"
+        }
+       ]
+      },
+      {
+       "name": "AMBIGUOUS MEAT",
+       "key": "10",
+       "picture": "Bubba Megaflesh 11.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Your chance to find Dollars, Quarters, and Nickels is now double"
+        }
+       ]
+      },
+      {
+       "name": "CHROMATIC MEAT",
+       "key": "11",
+       "picture": "Bubba Megaflesh 12.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Bubba's IdleOn Bonuses are all $x higher"
+        }
+       ]
+      }
+     ],
+     "table": "Bubba Megaflesh",
+     "place": [
+      "World 3",
+      "Bubba"
+     ],
+     "repository": "BubbaMegafleshRepo",
+     "arrived": true
+    },
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "1st Slice",
+       "key": "1st Slice",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.09}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Produce +x Meat Slices per second.<br>Click the upgrade again to upgrade it!<br>Or, Hold Down on an upgrade to upgrade fast!"
+        }
+       ]
+      },
+      {
+       "name": "Happi Boi",
+       "key": "Happi Boi",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlocks the Happiness Meter, multiplying Meat Slice production!<br>You can pat Bubba $ times per hour, giving +x Happiness each time.<br>Your next pats come in ~"
+        }
+       ]
+      },
+      {
+       "name": "Good Meat",
+       "key": "Good Meat",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|0.6}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boosts Meat Slice production by +x%"
+        }
+       ]
+      },
+      {
+       "name": "Bubba Boon",
+       "key": "Bubba Boon",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Gain a permanent bonus for the rest of IdleOn!<br>This upgrade never resets, so those bonuses at the bottom are permanent!"
+        }
+       ]
+      },
+      {
+       "name": "Bargain",
+       "key": "Bargain",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.14}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "All upgrades are $% cheaper"
+        },
+        {
+         "label": "Discount",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Buyer Grin",
+       "key": "Buyer Grin",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Bubba gains +$ Happiness for every upgrade you purchase!"
+        }
+       ]
+      },
+      {
+       "name": "Charisma",
+       "key": "Charisma",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.11}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlocks the Charisma Chart, boosting stats as you level up attributes!<br>Click the (?) Icon to get started!<br>This upgrade boosts attribute Lv Up speed by +x%"
+        }
+       ]
+      },
+      {
+       "name": "2nd Slice",
+       "key": "2nd Slice",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Produce an extra +x Meat Slices per second"
+        }
+       ]
+      },
+      {
+       "name": "Megaflesh",
+       "key": "Megaflesh",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1.7}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Reset it all. Get a permanent Megaflesh."
+        }
+       ]
+      },
+      {
+       "name": "Fun Gifts",
+       "key": "Fun Gifts",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|0.4}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Description",
+         "after": "Start each run with a new gift. You can choose from x different options!"
+        }
+       ]
+      },
+      {
+       "name": "Open Gift",
+       "key": "Open Gift",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Trigger the effect of your gifts! Remember, each one has a unique effect!"
+        }
+       ]
+      },
+      {
+       "name": "Great Meat",
+       "key": "Great Meat",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boosts Meat Slice production by +x%"
+        }
+       ]
+      },
+      {
+       "name": "Dice Roll",
+       "key": "Dice Roll",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlocks the Frozen Dice, which boost Meat Slice production by the sum of their rolls. Each upgrade here rerolls dice.<br>Price resets in ~"
+        }
+       ]
+      },
+      {
+       "name": "Super Chart",
+       "key": "Super Chart",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "All Attributes from Bubba's Charisma Chart give a xx higher bonus!"
+        }
+       ]
+      },
+      {
+       "name": "More Dice",
+       "key": "More Dice",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|75000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Description",
+         "after": "Increase the number of Dice you roll by +x"
+        }
+       ]
+      },
+      {
+       "name": "Smoker",
+       "key": "Smoker",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Smoker, making Smoked Meats that multiply Meat Slice production!<br>Each upgrade makes a Smoked Meat based on how long you wait!<br>Your smoker has been smoking for ~"
+        }
+       ]
+      },
+      {
+       "name": "More Sides",
+       "key": "More Sides",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Description",
+         "after": "Increase the number of sides of each Dice by +x, so your highest possible dice roll is now $!"
+        }
+       ]
+      },
+      {
+       "name": "Uber Gifts",
+       "key": "Uber Gifts",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "The passive bonus of your gifts is xx higher!"
+        }
+       ]
+      },
+      {
+       "name": "Cost Saver",
+       "key": "Cost Saver",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.23}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "All upgrades are $% cheaper"
+        },
+        {
+         "label": "Discount",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Best Meat",
+       "key": "Best Meat",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boosts Meat Slice production by +x%"
+        }
+       ]
+      },
+      {
+       "name": "Real Love",
+       "key": "Real Love",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "All happiness gained for Bubba from all sources is now xx higher!"
+        }
+       ]
+      },
+      {
+       "name": "Spare Coins",
+       "key": "Spare Coins",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "x% chance to find a random coin when upgrading, each one multiplying Meat Slice production. Better coins are rarer..."
+        }
+       ]
+      },
+      {
+       "name": "Loaded Dice",
+       "key": "Loaded Dice",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Your dice are all x% luckier. This will make low rolls rarer, and big rolls more common!"
+        }
+       ]
+      },
+      {
+       "name": "3rd Slice",
+       "key": "3rd Slice",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.22}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "Produce and extra +x Meat Slices per second"
+        }
+       ]
+      },
+      {
+       "name": "Crossover",
+       "key": "Crossover",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.75}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Meat Slice production per POW 10 fish you own over at Poppy's Fish Pond!"
+        }
+       ]
+      },
+      {
+       "name": "2X Smoke",
+       "key": "2X Smoke",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "You now get double Smoked Meat when curing! Not every time, but x% of the time!"
+        }
+       ]
+      },
+      {
+       "name": "Perma Sale",
+       "key": "Perma Sale",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "All upgrades are $% cheaper"
+        },
+        {
+         "label": "Discount",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Big Ol Coin",
+       "key": "Big Ol Coin",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "x% chance to find two coins instead of one when finding Spare Coins!"
+        }
+       ]
+      }
+     ],
+     "table": "Bubba Upgrade",
+     "place": [
+      "World 3",
+      "Bubba"
+     ],
+     "repository": "BubbaUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 92720,
+   "arrived": true
+  }
+ ]
+}

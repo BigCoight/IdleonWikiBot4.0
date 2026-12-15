@@ -1,0 +1,284 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 5",
+ "system": "The Slab",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "slab",
+       "key": "slab",
+       "fields": [
+        {
+         "label": "Ignored items",
+         "inside": [
+          {
+           "label": "145",
+           "after": "Ht"
+          },
+          {
+           "label": "146",
+           "after": "{{ItemDisplay|Blubbery Icecream}}"
+          },
+          {
+           "label": "147",
+           "after": "GfoodcouponS"
+          },
+          {
+           "label": "148",
+           "after": "ArcBallOmega"
+          },
+          {
+           "label": "149",
+           "after": "{{ItemDisplay|Tournament Ring}}"
+          },
+          {
+           "label": "150",
+           "after": "{{ItemDisplay|Bronze Div Ring}}"
+          },
+          {
+           "label": "151",
+           "after": "{{ItemDisplay|Silver Div Ring}}"
+          },
+          {
+           "label": "152",
+           "after": "{{ItemDisplay|Gold Div Ring}}"
+          },
+          {
+           "label": "153",
+           "after": "{{ItemDisplay|Bronze Tournament Spike Hat}}"
+          },
+          {
+           "label": "154",
+           "after": "{{ItemDisplay|Silver Tournament Spike Hat}}"
+          },
+          {
+           "label": "155",
+           "after": "{{ItemDisplay|Gold Tournament Spike Hat}}"
+          },
+          {
+           "label": "156",
+           "after": "{{ItemDisplay|Bronze Tournament Wrapped Hat}}"
+          },
+          {
+           "label": "157",
+           "after": "{{ItemDisplay|Silver Tournament Wrapped Hat}}"
+          },
+          {
+           "label": "158",
+           "after": "{{ItemDisplay|Gold Tournament Wrapped Hat}}"
+          },
+          {
+           "label": "159",
+           "after": "{{ItemDisplay|Bronze Tournament Conehead}}"
+          },
+          {
+           "label": "160",
+           "after": "{{ItemDisplay|Silver Tournament Conehead}}"
+          },
+          {
+           "label": "161",
+           "after": "{{ItemDisplay|Gold Tournament Conehead}}"
+          },
+          {
+           "label": "162",
+           "after": "StonePremAGI"
+          },
+          {
+           "label": "163",
+           "after": "StonePremSTR"
+          },
+          {
+           "label": "164",
+           "after": "StonePremWIS"
+          },
+          {
+           "label": "165",
+           "after": "StonePremLUK"
+          },
+          {
+           "label": "166",
+           "after": "StonePremStatswap"
+          },
+          {
+           "label": "167",
+           "after": "StonePremRestore"
+          }
+         ]
+        },
+        {
+         "label": "Removed items",
+         "inside": [
+          {
+           "label": "40",
+           "after": "Ht"
+          },
+          {
+           "label": "41",
+           "after": "{{ItemDisplay|Blubbery Icecream}}"
+          },
+          {
+           "label": "42",
+           "after": "GfoodcouponS"
+          },
+          {
+           "label": "43",
+           "after": "ArcBallOmega"
+          },
+          {
+           "label": "44",
+           "after": "{{ItemDisplay|Tournament Ring}}"
+          },
+          {
+           "label": "45",
+           "after": "{{ItemDisplay|Bronze Div Ring}}"
+          },
+          {
+           "label": "46",
+           "after": "{{ItemDisplay|Silver Div Ring}}"
+          },
+          {
+           "label": "47",
+           "after": "{{ItemDisplay|Gold Div Ring}}"
+          },
+          {
+           "label": "48",
+           "after": "{{ItemDisplay|Bronze Tournament Spike Hat}}"
+          },
+          {
+           "label": "49",
+           "after": "{{ItemDisplay|Silver Tournament Spike Hat}}"
+          },
+          {
+           "label": "50",
+           "after": "{{ItemDisplay|Gold Tournament Spike Hat}}"
+          },
+          {
+           "label": "51",
+           "after": "{{ItemDisplay|Bronze Tournament Wrapped Hat}}"
+          },
+          {
+           "label": "52",
+           "after": "{{ItemDisplay|Silver Tournament Wrapped Hat}}"
+          },
+          {
+           "label": "53",
+           "after": "{{ItemDisplay|Gold Tournament Wrapped Hat}}"
+          },
+          {
+           "label": "54",
+           "after": "{{ItemDisplay|Bronze Tournament Conehead}}"
+          },
+          {
+           "label": "55",
+           "after": "{{ItemDisplay|Silver Tournament Conehead}}"
+          },
+          {
+           "label": "56",
+           "after": "{{ItemDisplay|Gold Tournament Conehead}}"
+          },
+          {
+           "label": "57",
+           "after": "StonePremAGI"
+          },
+          {
+           "label": "58",
+           "after": "StonePremSTR"
+          },
+          {
+           "label": "59",
+           "after": "StonePremWIS"
+          },
+          {
+           "label": "60",
+           "after": "StonePremLUK"
+          },
+          {
+           "label": "61",
+           "after": "StonePremStatswap"
+          },
+          {
+           "label": "62",
+           "after": "StonePremRestore"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Slab Rules",
+     "place": [
+      "World 5",
+      "The Slab"
+     ],
+     "repository": "SlabRulesRepo"
+    }
+   ],
+   "size": 14700
+  },
+  {
+   "build": "1.03",
+   "old": "1.02",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "slab",
+       "key": "slab",
+       "fields": [
+        {
+         "label": "Removed items",
+         "inside": [
+          {
+           "label": "29",
+           "after": "Ht"
+          },
+          {
+           "label": "30",
+           "after": "StonePremRestore"
+          },
+          {
+           "label": "31",
+           "after": "StonePremStatswap"
+          },
+          {
+           "label": "32",
+           "after": "StonePremSTR"
+          },
+          {
+           "label": "33",
+           "after": "StonePremAGI"
+          },
+          {
+           "label": "34",
+           "after": "StonePremWIS"
+          },
+          {
+           "label": "35",
+           "after": "StonePremLUK"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Slab Rules",
+     "place": [
+      "World 5",
+      "The Slab"
+     ],
+     "repository": "SlabRulesRepo"
+    }
+   ],
+   "size": 2490
+  }
+ ]
+}

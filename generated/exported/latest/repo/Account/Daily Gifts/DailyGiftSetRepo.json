@@ -1,0 +1,42 @@
+{
+  "0": {
+    "set": 0,
+    "topPlushie": "Plushie4",
+    "nametag": "EquipmentNametag45",
+    "cape": "EquipmentCape24",
+    "hat": "EquipmentHats152",
+    "plushie3": "Plushie3",
+    "plushie2": "Plushie2",
+    "plushie1": "Plushie1",
+    "plushie0": "Plushie0",
+    "misc": "Misc",
+    "bonus0": {"stat": "Mining Efficiency", "kind": "pct"},
+    "bonus1": {"stat": "Mining EXP Gain", "kind": "multi"},
+    "bonus2": {"stat": "Ore Carry Cap", "kind": "base"},
+    "bonus3": {"stat": "Mining AFK Rate", "kind": "pct"},
+    "colourStep0": 1000,
+    "colourStep1": 500,
+    "colourStep2": 100,
+    "colourStep3": 25
+  },
+  "1": {
+    "set": 1,
+    "topPlushie": "Plushie4",
+    "nametag": "EquipmentNametag16",
+    "cape": "EquipmentCape14",
+    "hat": "EquipmentHats147",
+    "plushie3": "Plushie3",
+    "plushie2": "Plushie2",
+    "plushie1": "Plushie1",
+    "plushie0": "Plushie0",
+    "misc": "Misc",
+    "bonus0": {"stat": "Choppin Efficiency", "kind": "pct"},
+    "bonus1": {"stat": "Choppin EXP Gain", "kind": "multi"},
+    "bonus2": {"stat": "Log Carry Capacity", "kind": "base"},
+    "bonus3": {"stat": "AFK Gains Rate", "kind": "pct"},
+    "colourStep0": 1000,
+    "colourStep1": 500,
+    "colourStep2": 100,
+    "colourStep3": 10
+  }
+}

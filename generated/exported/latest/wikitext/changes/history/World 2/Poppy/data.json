@@ -1,0 +1,38 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 2",
+ "system": "Poppy",
+ "builds": [
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Bonuses from Poppy",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Gain a permanent bonus for outside this map!",
+         "after": "Gain a permanent bonus in the real game!"
+        }
+       ]
+      }
+     ],
+     "table": "Poppy Upgrade",
+     "place": [
+      "World 2",
+      "Poppy"
+     ],
+     "repository": "PoppyUpgradeRepo"
+    }
+   ],
+   "size": 1595
+  }
+ ]
+}

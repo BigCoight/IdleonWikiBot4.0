@@ -1,0 +1,977 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 6",
+ "system": "Summoning",
+ "builds": [
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Battle",
+     "new": [
+      {
+       "name": "Kai and his Bluesteel Koi",
+       "key": "Kai and his Bluesteel Koi",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|525}}"
+        }
+       ]
+      },
+      {
+       "name": "Minnie and her Merciless Mines",
+       "key": "Minnie and her Merciless Mines",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|550}}"
+        }
+       ]
+      },
+      {
+       "name": "Crusty and his Smol Crew",
+       "key": "Crusty and his Smol Crew",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|575}}"
+        }
+       ]
+      },
+      {
+       "name": "Ozeki and his Roll Tide",
+       "key": "Ozeki and his Roll Tide",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "Jeremiah and his Juiced Up Jellies",
+       "key": "Jeremiah and his Juiced Up Jellies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|49}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|625}}"
+        }
+       ]
+      },
+      {
+       "name": "Lazlo and his Killer Kelpos",
+       "key": "Lazlo and his Killer Kelpos",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|650}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Battle",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningBattleRepo"
+    }
+   ],
+   "size": 12155
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Battle",
+     "changed": [
+      {
+       "name": "Horsey's Gambit",
+       "key": "Horsey's Gambit",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Bishop's Gambit",
+       "key": "Bishop's Gambit",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Queen's Gambit",
+       "key": "Queen's Gambit",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Castle's Gambit",
+       "key": "Castle's Gambit",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Noob's Gambit",
+       "key": "Noob's Gambit",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "MovieFan84 and his Famous Nacho Batallion",
+       "key": "MovieFan84 and his Famous Nacho Batallion",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|13}}"
+        }
+       ]
+      },
+      {
+       "name": "The Hexermush",
+       "key": "The Hexermush",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "The Cinderdomeo",
+       "key": "The Cinderdomeo",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "The Zephyeror",
+       "key": "The Zephyeror",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "W7 boss",
+       "key": "W7 boss",
+       "fields": [
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "W8 boss",
+       "key": "W8 boss",
+       "fields": [
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Danny and his Shiny Fishies",
+       "key": "Danny and his Shiny Fishies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|95}}"
+        }
+       ]
+      },
+      {
+       "name": "Monty and his Dastardly Doodlefish",
+       "key": "Monty and his Dastardly Doodlefish",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|120}}"
+        }
+       ]
+      },
+      {
+       "name": "Rhea and her Eccentric Eels",
+       "key": "Rhea and her Eccentric Eels",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "Clarence and his Slug Entourage",
+       "key": "Clarence and his Slug Entourage",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|180}}"
+        }
+       ]
+      },
+      {
+       "name": "Nina and her Birthday Balloonfish",
+       "key": "Nina and her Birthday Balloonfish",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|47}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|350}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|220}}"
+        }
+       ]
+      },
+      {
+       "name": "Karl and his Downtrodden Clamrades",
+       "key": "Karl and his Downtrodden Clamrades",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|206}}"
+        }
+       ]
+      },
+      {
+       "name": "Jojo and his Bizarre Recyclables",
+       "key": "Jojo and his Bizarre Recyclables",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|300}}"
+        }
+       ]
+      },
+      {
+       "name": "Penny and her Lane of Puffers",
+       "key": "Penny and her Lane of Puffers",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|320}}"
+        }
+       ]
+      },
+      {
+       "name": "Bill and his Spiky Balls of Pain",
+       "key": "Bill and his Spiky Balls of Pain",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|350}}"
+        }
+       ]
+      },
+      {
+       "name": "Maple and her Nostalgic Spearfish",
+       "key": "Maple and her Nostalgic Spearfish",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|400}}"
+        }
+       ]
+      },
+      {
+       "name": "Mr. K and his Crusty Crabs",
+       "key": "Mr. K and his Crusty Crabs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|450}}"
+        }
+       ]
+      },
+      {
+       "name": "Frankton and his Crab Army of Doom",
+       "key": "Frankton and his Crab Army of Doom",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|500}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "MoveFan84 and his Famous Nacho Batallion",
+       "key": "MoveFan84 and his Famous Nacho Batallion",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "before": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Picture y offset",
+         "before": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Difficulty",
+         "before": "{{Numdisplay|13}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Battle",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningBattleRepo"
+    },
+    {
+     "name": "Endless Round",
+     "changed": [
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|30}}",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|35}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "32",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|40}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "34",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|45}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "35",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Endless Round",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningEndlessRoundRepo"
+    },
+    {
+     "name": "Stone",
+     "changed": [
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Opponents",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|115}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|116}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|117}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|118}}"
+          },
+          {
+           "label": "5",
+           "after": "{{Numdisplay|119}}"
+          },
+          {
+           "label": "6",
+           "after": "{{Numdisplay|120}}"
+          },
+          {
+           "label": "7",
+           "after": "{{Numdisplay|121}}"
+          },
+          {
+           "label": "8",
+           "after": "{{Numdisplay|122}}"
+          },
+          {
+           "label": "9",
+           "after": "{{Numdisplay|123}}"
+          },
+          {
+           "label": "10",
+           "after": "{{Numdisplay|124}}"
+          },
+          {
+           "label": "11",
+           "after": "{{Numdisplay|125}}"
+          },
+          {
+           "label": "12",
+           "after": "{{Numdisplay|126}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Stone",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningStoneRepo"
+    },
+    {
+     "name": "Unit",
+     "changed": [
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Base hp",
+         "before": "{{Numdisplay|12}}",
+         "after": "{{Numdisplay|14}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Height",
+         "after": "{{Numdisplay|68}}"
+        },
+        {
+         "label": "Speed",
+         "after": "{{Numdisplay|2.8}}"
+        },
+        {
+         "label": "Collision radius",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Quantity text",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Min quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max quantity",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Base hp",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Base damage",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Unit",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningUnitRepo"
+    },
+    {
+     "name": "Win Bonus",
+     "changed": [
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "+x% for World 7",
+         "after": "<x Spelunk POW"
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "+x% for World 7",
+         "after": "<x Amber Gain"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Win Bonus",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningWinBonusRepo"
+    }
+   ],
+   "size": 52745
+  }
+ ]
+}

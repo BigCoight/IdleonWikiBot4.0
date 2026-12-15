@@ -1,0 +1,2936 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "banned": {
+   "key": "id",
+   "rows": [
+    {
+     "id": 49,
+     "name": "Enhancement Eclipse",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 1,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 49,
+      "name": "Enhancement Eclipse",
+      "description": "Enhances a new Talent for another class every 25 points invested, up to 250.",
+      "bonus": "New Enhancement every 25 Pts",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 1,
+       "x2": 0
+      }
+     },
+     "enhancement": ">",
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Enhancement Eclipse.png",
+     "link": "Voidwalker#Enhancement Eclipse",
+     "description": "Enhances a new Talent for another class every 25 points invested, up to 250.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "id": 50,
+     "name": "Power Orb",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 25,
+       "x2": 200,
+       "round": "",
+       "formula": ""
+      },
+      "id": 50,
+      "name": "Power Orb",
+      "description": "+{% DMG for all characters, for every 50 Class LV they are over 200.",
+      "bonus": "+{% DMG per 50 Class LV",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 25,
+       "x2": 200
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Power Orb.png",
+     "link": "Voidwalker#Power Orb",
+     "description": "+{% DMG for all characters, for every 50 Class LV they are over 200.",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 200
+     }
+    },
+    {
+     "id": 51,
+     "name": "Eternal Str",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 51,
+      "name": "Eternal Str",
+      "description": "+{ base STR for all characters. Also +} max LV to 'Fist of Rage'",
+      "bonus": "+{ base STR and Max LV",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0
+      },
+      "second": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0
+      },
+      "secondCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Eternal Str.png",
+     "link": "Voidwalker#Eternal Str",
+     "description": "+{ base STR for all characters. Also +} max LV to 'Fist of Rage'",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "secondCurve": {
+      "kind": "add",
+      "per": 2
+     }
+    },
+    {
+     "id": 52,
+     "name": "Eternal Agi",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 52,
+      "name": "Eternal Agi",
+      "description": "+{ base AGI for all characters. Also +} max LV to 'Quickness Boots'",
+      "bonus": "+{ base AGI and Max LV",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0
+      },
+      "second": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0
+      },
+      "secondCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Eternal Agi.png",
+     "link": "Voidwalker#Eternal Agi",
+     "description": "+{ base AGI for all characters. Also +} max LV to 'Quickness Boots'",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "secondCurve": {
+      "kind": "add",
+      "per": 2
+     }
+    },
+    {
+     "id": 53,
+     "name": "Eternal Wis",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 53,
+      "name": "Eternal Wis",
+      "description": "+{ base WIS for all characters. Also +} max LV to 'Book of the Wise'",
+      "bonus": "+{ base WIS and Max LV",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0
+      },
+      "second": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0
+      },
+      "secondCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Eternal Wis.png",
+     "link": "Voidwalker#Eternal Wis",
+     "description": "+{ base WIS for all characters. Also +} max LV to 'Book of the Wise'",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "secondCurve": {
+      "kind": "add",
+      "per": 2
+     }
+    },
+    {
+     "id": 54,
+     "name": "Eternal Luk",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 54,
+      "name": "Eternal Luk",
+      "description": "+{ base LUK for all characters. Also +} max LV to 'Lucky Horseshoe'",
+      "bonus": "+{ base LUK and Max LV",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0
+      },
+      "second": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0
+      },
+      "secondCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Eternal Luk.png",
+     "link": "Voidwalker#Eternal Luk",
+     "description": "+{ base LUK for all characters. Also +} max LV to 'Lucky Horseshoe'",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "secondCurve": {
+      "kind": "add",
+      "per": 2
+     }
+    },
+    {
+     "id": 55,
+     "name": "Exp Cultivation",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 400,
+       "x2": 250,
+       "round": "",
+       "formula": ""
+      },
+      "id": 55,
+      "name": "Exp Cultivation",
+      "description": "+{% Class EXP for all characters.",
+      "bonus": "+{% Class EXP",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 400,
+       "x2": 250
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Exp Cultivation.png",
+     "link": "Voidwalker#Exp Cultivation",
+     "description": "+{% Class EXP for all characters.",
+     "curve": {
+      "kind": "decay",
+      "x1": 400,
+      "x2": 250
+     }
+    },
+    {
+     "id": 56,
+     "name": "Voodoo Statufication",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 200,
+       "x2": 200,
+       "round": "",
+       "formula": ""
+      },
+      "id": 56,
+      "name": "Voodoo Statufication",
+      "description": "All statues give {% higher Bonuses to all characters",
+      "bonus": "+{% higher bonuses",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 200,
+       "x2": 200
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Voodoo Statufication.png",
+     "link": "Voidwalker#Voodoo Statufication",
+     "description": "All statues give {% higher Bonuses to all characters",
+     "curve": {
+      "kind": "decay",
+      "x1": 200,
+      "x2": 200
+     }
+    },
+    {
+     "id": 57,
+     "name": "Species Epoch",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 10,
+       "x2": 200,
+       "round": "",
+       "formula": ""
+      },
+      "id": 57,
+      "name": "Species Epoch",
+      "description": "+{% Critters and Souls per combined Trapping and Worship LV above 100",
+      "bonus": "+{% Critters and Souls",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 10,
+       "x2": 200
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Species Epoch.png",
+     "link": "Voidwalker#Species Epoch",
+     "description": "+{% Critters and Souls per combined Trapping and Worship LV above 100",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 200
+     }
+    },
+    {
+     "id": 58,
+     "name": "Master Of The System",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 20,
+       "x2": 200,
+       "round": "",
+       "formula": ""
+      },
+      "id": 58,
+      "name": "Master Of The System",
+      "description": "+{% Multikill per tier per 5 maps of Speedrun highscore. Applies to all characters.",
+      "bonus": "+{% Multikill per Tier",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 20,
+       "x2": 200
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Master Of The System.png",
+     "link": "Voidwalker#Master Of The System",
+     "description": "+{% Multikill per tier per 5 maps of Speedrun highscore. Applies to all characters.",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 200
+     }
+    },
+    {
+     "id": 59,
+     "name": "Blood Marrow",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 2.1,
+       "x2": 220,
+       "round": "",
+       "formula": ""
+      },
+      "id": 59,
+      "name": "Blood Marrow",
+      "description": "+{% Multiplicative Meal Cooking Spd per total LV of all Meals upgraded on the Dinner Table Menu",
+      "bonus": "+{% Meal Spd per Upg LV",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 2.1,
+       "x2": 220
+      }
+     },
+     "tab": "Voidwalker",
+     "special": false,
+     "picture": "Blood Marrow.png",
+     "link": "Voidwalker#Blood Marrow",
+     "description": "+{% Multiplicative Meal Cooking Spd per total LV of all Meals upgraded on the Dinner Table Menu",
+     "curve": {
+      "kind": "decay",
+      "x1": 2.1,
+      "x2": 220
+     }
+    },
+    {
+     "id": 149,
+     "name": "Symbols Of Beyond ~r",
+     "detail": {
+      "bonusCurve": {
+       "kind": "intervalAdd",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 1,
+       "x2": 20,
+       "round": "",
+       "formula": ""
+      },
+      "id": 149,
+      "name": "Symbols Of Beyond ~r",
+      "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
+      "bonus": "+1 all LVs every 20 LVs",
+      "real": true,
+      "first": {
+       "func": "intervalAdd",
+       "x1": 1,
+       "x2": 20
+      }
+     },
+     "tab": "Blood Berserker",
+     "special": false,
+     "picture": "Symbols Of Beyond ~r.png",
+     "link": "Blood Berserker#Symbols Of Beyond ~r",
+     "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 20
+     }
+    },
+    {
+     "id": 374,
+     "name": "Symbols Of Beyond ~g",
+     "detail": {
+      "bonusCurve": {
+       "kind": "intervalAdd",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 1,
+       "x2": 20,
+       "round": "",
+       "formula": ""
+      },
+      "id": 374,
+      "name": "Symbols Of Beyond ~g",
+      "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
+      "bonus": "+1 all LVs every 20 LVs",
+      "real": true,
+      "first": {
+       "func": "intervalAdd",
+       "x1": 1,
+       "x2": 20
+      }
+     },
+     "tab": "Siege Breaker",
+     "special": false,
+     "picture": "Symbols Of Beyond ~g.png",
+     "link": "Siege Breaker#Symbols Of Beyond ~g",
+     "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 20
+     }
+    },
+    {
+     "id": 505,
+     "name": "Polytheism",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 70,
+       "x2": 200,
+       "round": "",
+       "formula": ""
+      },
+      "id": 505,
+      "name": "Polytheism",
+      "description": "Get power of a 2nd God! It's based on Talent LV. Stand under Omniphau God to De-Level.",
+      "bonus": "+{% Div Pts Passive Bonus",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 70,
+       "x2": 200
+      }
+     },
+     "tab": "Elemental Sorcerer",
+     "special": false,
+     "picture": "Polytheism.png",
+     "link": "Elemental Sorcerer#Polytheism",
+     "description": "Get power of a 2nd God! It's based on Talent LV. Stand under Omniphau God to De-Level.",
+     "curve": {
+      "kind": "decay",
+      "x1": 70,
+      "x2": 200
+     }
+    },
+    {
+     "id": 539,
+     "name": "Symbols Of Beyond ~p",
+     "detail": {
+      "bonusCurve": {
+       "kind": "intervalAdd",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 1,
+       "x2": 20,
+       "round": "",
+       "formula": ""
+      },
+      "id": 539,
+      "name": "Symbols Of Beyond ~p",
+      "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
+      "bonus": "+1 all LVs every 20 LVs",
+      "real": true,
+      "first": {
+       "func": "intervalAdd",
+       "x1": 1,
+       "x2": 20
+      }
+     },
+     "tab": "Elemental Sorcerer",
+     "special": false,
+     "picture": "Symbols Of Beyond ~p.png",
+     "link": "Elemental Sorcerer#Symbols Of Beyond ~p",
+     "description": "+{ Lv for all talents higher than Lv 1. This bonus goes up every 20 lvs",
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 20
+     }
+    },
+    {
+     "id": 615,
+     "name": "Bored To Death",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": -2,
+       "base": 600,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 615,
+      "name": "Bored To Death",
+      "description": "Reduces the Respawn Timer to { sec. This will boost AFK Survival Percent!",
+      "bonus": "{ sec Respawn",
+      "real": true,
+      "first": {
+       "func": "reduce",
+       "x1": 600,
+       "x2": 2
+      }
+     },
+     "tab": "Special Talent 4",
+     "special": true,
+     "picture": "Bored To Death.png",
+     "link": "Special Talents#Bored To Death",
+     "description": "Reduces the Respawn Timer to { sec. This will boost AFK Survival Percent!",
+     "curve": {
+      "kind": "add",
+      "per": -2,
+      "base": 600
+     }
+    },
+    {
+     "id": 616,
+     "name": "Beginner Best Class",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 1,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 616,
+      "name": "Beginner Best Class",
+      "description": "+1 Base Weapon Power every 10 Lvs of your best Beginner. Caps at +{.",
+      "bonus": "+{ Weapon Pow Cap",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 1,
+       "x2": 0
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Beginner Best Class.png",
+     "link": "Special Talents#Beginner Best Class",
+     "description": "+1 Base Weapon Power every 10 Lvs of your best Beginner. Caps at +{.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "id": 617,
+     "name": "Studious Quester",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 0.4,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 617,
+      "name": "Studious Quester",
+      "description": "Each Completed Quest on any character gives +0.10% All Skill efficiency. Total bonus caps at +{%",
+      "bonus": "+{% Skill Eff",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 0.4,
+       "x2": 0
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Studious Quester.png",
+     "link": "Special Talents#Studious Quester",
+     "description": "Each Completed Quest on any character gives +0.10% All Skill efficiency. Total bonus caps at +{%",
+     "curve": {
+      "kind": "add",
+      "per": 0.4
+     }
+    },
+    {
+     "id": 618,
+     "name": "Quest Chungus",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 4,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 618,
+      "name": "Quest Chungus",
+      "description": "Each Completed Quest on any character gives +1 LUK. Total bonus caps at +{ LUK",
+      "bonus": "+{ LUK Cap",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 4,
+       "x2": 0
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Quest Chungus.png",
+     "link": "Special Talents#Quest Chungus",
+     "description": "Each Completed Quest on any character gives +1 LUK. Total bonus caps at +{ LUK",
+     "curve": {
+      "kind": "add",
+      "per": 4
+     }
+    },
+    {
+     "id": 619,
+     "name": "Crystals 4 Dayys",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 174,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 619,
+      "name": "Crystals 4 Dayys",
+      "description": "Crystal Monsters have a +{% chance to spawn",
+      "bonus": "+{% Spawn Rate",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 174,
+       "x2": 50
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Crystals 4 Dayys.png",
+     "link": "Special Talents#Crystals 4 Dayys",
+     "description": "Crystal Monsters have a +{% chance to spawn",
+     "curve": {
+      "kind": "decay",
+      "x1": 174,
+      "x2": 50
+     }
+    },
+    {
+     "id": 620,
+     "name": "Will Of The Eldest",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 1,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 620,
+      "name": "Will Of The Eldest",
+      "description": "+1 All Stats for every 10 Levels of your highest leveled character. Caps at +{.",
+      "bonus": "+{ All Stat Cap",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 1,
+       "x2": 0
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Will Of The Eldest.png",
+     "link": "Special Talents#Will Of The Eldest",
+     "description": "+1 All Stats for every 10 Levels of your highest leveled character. Caps at +{.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "id": 621,
+     "name": "Tick Tock",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 8,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 621,
+      "name": "Tick Tock",
+      "description": "+{% AFK Gains Rate for both Fighting and Skills",
+      "bonus": "+{% Away Gain Rate",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 8,
+       "x2": 50
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Tick Tock.png",
+     "link": "Special Talents#Tick Tock",
+     "description": "+{% AFK Gains Rate for both Fighting and Skills",
+     "curve": {
+      "kind": "decay",
+      "x1": 8,
+      "x2": 50
+     }
+    },
+    {
+     "id": 622,
+     "name": "Stonks!",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 130,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 622,
+      "name": "Stonks!",
+      "description": "Gives { Special Talent Points.",
+      "bonus": "Even Stonkier!",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 130,
+       "x2": 50
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Stonks!.png",
+     "link": "Special Talents#Stonks!",
+     "description": "Gives { Special Talent Points.",
+     "curve": {
+      "kind": "decay",
+      "x1": 130,
+      "x2": 50
+     }
+    },
+    {
+     "id": 623,
+     "name": "Roll Da Dice",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": -25,
+       "base": 10000,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 623,
+      "name": "Roll Da Dice",
+      "description": "Rolls a { sided dice. If it lands on a 1, you win a special Trophy!",
+      "bonus": "Dice only has { sides",
+      "real": true,
+      "first": {
+       "func": "reduce",
+       "x1": 10000,
+       "x2": 25
+      }
+     },
+     "active": {
+      "name": "ROLL DA DICE",
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "inputReq": 0,
+      "cooldown": 200,
+      "castTime": 0.5,
+      "manaCost": 1,
+      "afkRange": 1,
+      "afkType": "buff",
+      "afkActivity": -1
+     },
+     "usableInDungeons": false,
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Roll Da Dice.png",
+     "link": "Special Talents#Roll Da Dice",
+     "description": "Rolls a { sided dice. If it lands on a 1, you win a special Trophy!",
+     "curve": {
+      "kind": "add",
+      "per": -25,
+      "base": 10000
+     }
+    },
+    {
+     "id": 624,
+     "name": "Attacks On Simmer",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 40,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 624,
+      "name": "Attacks On Simmer",
+      "description": "Attack moves boost your AFK gains +{% more than they normally do",
+      "bonus": "+{% attack AFK effect",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 40,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Attacks On Simmer.png",
+     "link": "Special Talents#Attacks On Simmer",
+     "description": "Attack moves boost your AFK gains +{% more than they normally do",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     }
+    },
+    {
+     "id": 625,
+     "name": "Toilet Paper Postage",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decayMulti",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 0.7,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 625,
+      "name": "Toilet Paper Postage",
+      "description": "Stamps giving Skill Efficiency will give {x higher bonuses.",
+      "bonus": "+{x higher bonus",
+      "real": true,
+      "first": {
+       "func": "decayMulti",
+       "x1": 0.7,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Toilet Paper Postage.png",
+     "link": "Special Talents#Toilet Paper Postage",
+     "description": "Stamps giving Skill Efficiency will give {x higher bonuses.",
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 0.7,
+      "x2": 100
+     }
+    },
+    {
+     "id": 626,
+     "name": "Exp Converter",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 150,
+       "x2": 200,
+       "round": "",
+       "formula": ""
+      },
+      "id": 626,
+      "name": "Exp Converter",
+      "description": "{% of EXP earned in chosen Skill is turned to Class EXP. Assign to Attack to choose.",
+      "bonus": "+{% Exp Converted",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 150,
+       "x2": 200
+      }
+     },
+     "active": {
+      "name": "EXP CONVERTER",
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "inputReq": 0,
+      "cooldown": 3,
+      "castTime": 0.1,
+      "manaCost": 1,
+      "afkRange": 1,
+      "afkType": "buff",
+      "afkActivity": -2
+     },
+     "usableInDungeons": false,
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Exp Converter.png",
+     "link": "Special Talents#Exp Converter",
+     "description": "{% of EXP earned in chosen Skill is turned to Class EXP. Assign to Attack to choose.",
+     "curve": {
+      "kind": "decay",
+      "x1": 150,
+      "x2": 200
+     }
+    },
+    {
+     "id": 627,
+     "name": "Goblet Of Hemoglobin",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 6,
+       "x2": 66,
+       "round": "",
+       "formula": ""
+      },
+      "id": 627,
+      "name": "Goblet Of Hemoglobin",
+      "description": "Killing a monster heals you by {%. This also counts for AFK, helping Survivability!",
+      "bonus": "+{% HP regen per kill",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 6,
+       "x2": 66
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Goblet Of Hemoglobin.png",
+     "link": "Special Talents#Goblet Of Hemoglobin",
+     "description": "Killing a monster heals you by {%. This also counts for AFK, helping Survivability!",
+     "curve": {
+      "kind": "decay",
+      "x1": 6,
+      "x2": 66
+     }
+    },
+    {
+     "id": 628,
+     "name": "Cardiovascular!",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 60,
+       "x2": 60,
+       "round": "",
+       "formula": ""
+      },
+      "id": 628,
+      "name": "Cardiovascular!",
+      "description": "+{% additional card drop chance. It's multiplicative, so it always helps!",
+      "bonus": "+{% card drop chance",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 60,
+       "x2": 60
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Cardiovascular!.png",
+     "link": "Special Talents#Cardiovascular!",
+     "description": "+{% additional card drop chance. It's multiplicative, so it always helps!",
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 60
+     }
+    },
+    {
+     "id": 629,
+     "name": "Pulsation",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 75,
+       "x2": 60,
+       "round": "",
+       "formula": ""
+      },
+      "id": 629,
+      "name": "Pulsation",
+      "description": "The rate at which you gain mana used to cast Attacks is boosted by +{%",
+      "bonus": "+{% Mana Regen rate",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 75,
+       "x2": 60
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Pulsation.png",
+     "link": "Special Talents#Pulsation",
+     "description": "The rate at which you gain mana used to cast Attacks is boosted by +{%",
+     "curve": {
+      "kind": "decay",
+      "x1": 75,
+      "x2": 60
+     }
+    },
+    {
+     "id": 630,
+     "name": "Convert Better, Darnit!",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decayMulti",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 1.7,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 630,
+      "name": "Convert Better, Darnit!",
+      "description": "EXP Converter Talent gives {x more Class EXP every 5 LV of chosen skill",
+      "bonus": "+{x more Class Exp",
+      "real": true,
+      "first": {
+       "func": "decayMulti",
+       "x1": 1.7,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Convert Better, Darnit!.png",
+     "link": "Special Talents#Convert Better, Darnit!",
+     "description": "EXP Converter Talent gives {x more Class EXP every 5 LV of chosen skill",
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 1.7,
+      "x2": 100
+     }
+    },
+    {
+     "id": 631,
+     "name": "Frothy Malk",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 50,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 631,
+      "name": "Frothy Malk",
+      "description": "Boost foods, like potions, give +{% higher bonuses than normal.",
+      "bonus": "+{% Boost Food Effect",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 50,
+       "x2": 50
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Frothy Malk.png",
+     "link": "Special Talents#Frothy Malk",
+     "description": "Boost foods, like potions, give +{% higher bonuses than normal.",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 50
+     }
+    },
+    {
+     "id": 632,
+     "name": "Just Exp",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 30,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 632,
+      "name": "Just Exp",
+      "description": "+{% Class EXP",
+      "bonus": "+{% Class Exp",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 30,
+       "x2": 50
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Just Exp.png",
+     "link": "Special Talents#Just Exp",
+     "description": "+{% Class EXP",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 50
+     }
+    },
+    {
+     "id": 633,
+     "name": "Milkyway Candies",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 200,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 633,
+      "name": "Milkyway Candies",
+      "description": "{% chance to get a Time Candy if AFK 30+ hrs. Longer AFK boosts candy quality",
+      "bonus": "+{% Candy drop",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 200,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Milkyway Candies.png",
+     "link": "Special Talents#Milkyway Candies",
+     "description": "{% chance to get a Time Candy if AFK 30+ hrs. Longer AFK boosts candy quality",
+     "curve": {
+      "kind": "decay",
+      "x1": 200,
+      "x2": 100
+     }
+    },
+    {
+     "id": 634,
+     "name": "Telekinetic Storage",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 30,
+       "x2": 60,
+       "round": "",
+       "formula": ""
+      },
+      "id": 634,
+      "name": "Telekinetic Storage",
+      "description": "Deposits your items to storage, and destroys items on ground. PASSIVE: +{% Carry Cap",
+      "bonus": "+{% Carry Cap",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 30,
+       "x2": 60
+      }
+     },
+     "active": {
+      "name": "TELEKINETIC STORAGE",
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "inputReq": 0,
+      "cooldown": 1800,
+      "castTime": 0.1,
+      "manaCost": 1,
+      "afkRange": 1,
+      "afkType": "buff",
+      "afkActivity": -2
+     },
+     "usableInDungeons": false,
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Telekinetic Storage.png",
+     "link": "Special Talents#Telekinetic Storage",
+     "description": "Deposits your items to storage, and destroys items on ground. PASSIVE: +{% Carry Cap",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 60
+     }
+    },
+    {
+     "id": 635,
+     "name": "Printer Sampling",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 0.075,
+       "base": 10,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 635,
+      "name": "Printer Sampling",
+      "description": "Use from the Attack Bar to sample {% of the resource you're AFKing, produced at the 3d Printer!",
+      "bonus": "+{% AFK gains sampled",
+      "real": true,
+      "first": {
+       "func": "bigBase",
+       "x1": 10,
+       "x2": 0.075
+      }
+     },
+     "active": {
+      "name": "PRINTER SAMPLING",
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "inputReq": 0,
+      "cooldown": 2,
+      "castTime": 0.1,
+      "manaCost": 1,
+      "afkRange": 1,
+      "afkType": "buff",
+      "afkActivity": -2
+     },
+     "usableInDungeons": false,
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Printer Sampling.png",
+     "link": "Special Talents#Printer Sampling",
+     "description": "Use from the Attack Bar to sample {% of the resource you're AFKing, produced at the 3d Printer!",
+     "curve": {
+      "kind": "add",
+      "per": 0.075,
+      "base": 10
+     }
+    },
+    {
+     "id": 636,
+     "name": "Supersource",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 250,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 636,
+      "name": "Supersource",
+      "description": "+{ Base Efficiency for Mining, Choppin, Fishing, and Catching!",
+      "bonus": "+{ Base Efficiency",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 250,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Supersource.png",
+     "link": "Special Talents#Supersource",
+     "description": "+{ Base Efficiency for Mining, Choppin, Fishing, and Catching!",
+     "curve": {
+      "kind": "decay",
+      "x1": 250,
+      "x2": 100
+     }
+    },
+    {
+     "id": 637,
+     "name": "Action Frenzy",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 60,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 637,
+      "name": "Action Frenzy",
+      "description": "+{% Speed for all Skills. Zoom zoom! Isn't that what you zoomers are all about?",
+      "bonus": "+{% Skilling Speed",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 60,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Action Frenzy.png",
+     "link": "Special Talents#Action Frenzy",
+     "description": "+{% Speed for all Skills. Zoom zoom! Isn't that what you zoomers are all about?",
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 100
+     }
+    },
+    {
+     "id": 638,
+     "name": "Dungeonic Damage",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 15,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 638,
+      "name": "Dungeonic Damage",
+      "description": "+{% damage for every power of 10 Dungeon Credits you've earned",
+      "bonus": "+{% dmg per POW 10 Creds",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 15,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Dungeonic Damage.png",
+     "link": "Special Talents#Dungeonic Damage",
+     "description": "+{% damage for every power of 10 Dungeon Credits you've earned",
+     "curve": {
+      "kind": "decay",
+      "x1": 15,
+      "x2": 100
+     }
+    },
+    {
+     "id": 639,
+     "name": "Shrine Architect",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 50,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 639,
+      "name": "Shrine Architect",
+      "description": "Cast this talent to place shrines. You also charge them +{% faster",
+      "bonus": "+{% Charge Rate",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 50,
+       "x2": 50
+      }
+     },
+     "active": {
+      "name": "SHRINE ARCHITECT",
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "inputReq": 0,
+      "cooldown": 6,
+      "castTime": 0.1,
+      "manaCost": 1,
+      "afkRange": 1,
+      "afkType": "buff",
+      "afkActivity": -2
+     },
+     "usableInDungeons": false,
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Shrine Architect.png",
+     "link": "Special Talents#Shrine Architect",
+     "description": "Cast this talent to place shrines. You also charge them +{% faster",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 50
+     }
+    },
+    {
+     "id": 640,
+     "name": "Mega Crit",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 20,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 640,
+      "name": "Mega Crit",
+      "description": "+{% Crit chance. If over 100% crit chance, can Mega Crit for +}% more dmg.",
+      "bonus": "+{% chance &+}% Dmg",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 20,
+       "x2": 100
+      },
+      "second": {
+       "func": "bigBase",
+       "x1": 200,
+       "x2": 2
+      },
+      "secondCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 200,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "tab": "Special Talent 2",
+     "special": true,
+     "picture": "Mega Crit.png",
+     "link": "Special Talents#Mega Crit",
+     "description": "+{% Crit chance. If over 100% crit chance, can Mega Crit for +}% more dmg.",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     },
+     "secondCurve": {
+      "kind": "add",
+      "per": 2,
+      "base": 200
+     }
+    },
+    {
+     "id": 641,
+     "name": "Tiptoe Quickness",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 25,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 641,
+      "name": "Tiptoe Quickness",
+      "description": "+{% Movement Speed, if you're under 200% Speed. Otherwise, +}% Accuracy.",
+      "bonus": "+{% Spd or +}% Acc",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 25,
+       "x2": 100
+      },
+      "second": {
+       "func": "decay",
+       "x1": 30,
+       "x2": 100
+      },
+      "secondCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 30,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Tiptoe Quickness.png",
+     "link": "Special Talents#Tiptoe Quickness",
+     "description": "+{% Movement Speed, if you're under 200% Speed. Otherwise, +}% Accuracy.",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 100
+     },
+     "secondCurve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "id": 642,
+     "name": "Ubercharged Health",
+     "detail": {
+      "bonusCurve": {
+       "kind": "addRising",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 2,
+       "x2": 0.2,
+       "round": "",
+       "formula": ""
+      },
+      "id": 642,
+      "name": "Ubercharged Health",
+      "description": "Increases base HP by +{. Cardiovascularly impressive!",
+      "bonus": "+{ Base HP",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 2,
+       "x2": 0.2
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Ubercharged Health.png",
+     "link": "Special Talents#Ubercharged Health",
+     "description": "Increases base HP by +{. Cardiovascularly impressive!",
+     "curve": {
+      "kind": "addRising",
+      "x1": 2,
+      "x2": 0.2
+     }
+    },
+    {
+     "id": 643,
+     "name": "Coins For Charon",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 25,
+       "x2": 75,
+       "round": "",
+       "formula": ""
+      },
+      "id": 643,
+      "name": "Coins For Charon",
+      "description": "+{% cash per Multikill Damage Tier, as shown by the purple multiplier in AFK Info",
+      "bonus": "+{% Cash per tier",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 25,
+       "x2": 75
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Coins For Charon.png",
+     "link": "Special Talents#Coins For Charon",
+     "description": "+{% cash per Multikill Damage Tier, as shown by the purple multiplier in AFK Info",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 75
+     }
+    },
+    {
+     "id": 644,
+     "name": "American Tipper",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 80,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 644,
+      "name": "American Tipper",
+      "description": "+{% Cash per 10 Levels of your Cooking Skill.",
+      "bonus": "+{% Cash",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 80,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "American Tipper.png",
+     "link": "Special Talents#American Tipper",
+     "description": "+{% Cash per 10 Levels of your Cooking Skill.",
+     "curve": {
+      "kind": "decay",
+      "x1": 80,
+      "x2": 100
+     }
+    },
+    {
+     "id": 645,
+     "name": "Overaccurate Crit",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 8,
+       "x2": 70,
+       "round": "",
+       "formula": ""
+      },
+      "id": 645,
+      "name": "Overaccurate Crit",
+      "description": "+{% Crit Chance for every Power of 10 accuracy above 100% Hit Chance.",
+      "bonus": "+{% Crit Chance",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 8,
+       "x2": 70
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Overaccurate Crit.png",
+     "link": "Special Talents#Overaccurate Crit",
+     "description": "+{% Crit Chance for every Power of 10 accuracy above 100% Hit Chance.",
+     "curve": {
+      "kind": "decay",
+      "x1": 8,
+      "x2": 70
+     }
+    },
+    {
+     "id": 646,
+     "name": "Ancient Multitool",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 50,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 646,
+      "name": "Ancient Multitool",
+      "description": "+{% Efficiency for all Skills",
+      "bonus": "+{% Efficiency",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 50,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Ancient Multitool.png",
+     "link": "Special Talents#Ancient Multitool",
+     "description": "+{% Efficiency for all Skills",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     }
+    },
+    {
+     "id": 647,
+     "name": "Statue Metallurgy",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 15,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 647,
+      "name": "Statue Metallurgy",
+      "description": "Monsters have a +{% chance of dropping twice as many Statues as normal",
+      "bonus": "+{% 2x Statue chance",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 15,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Statue Metallurgy.png",
+     "link": "Special Talents#Statue Metallurgy",
+     "description": "Monsters have a +{% chance of dropping twice as many Statues as normal",
+     "curve": {
+      "kind": "decay",
+      "x1": 15,
+      "x2": 100
+     }
+    },
+    {
+     "id": 649,
+     "name": "Filthy Damage",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 20,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 649,
+      "name": "Filthy Damage",
+      "description": "+{% damage for every power of 10 Garbage you have",
+      "bonus": "+{% dmg per POW 10 Garbo",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 20,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Filthy Damage.png",
+     "link": "Special Talents#Filthy Damage",
+     "description": "+{% damage for every power of 10 Garbage you have",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     }
+    },
+    {
+     "id": 650,
+     "name": "Rando Event Looty",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 0.75,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 650,
+      "name": "Rando Event Looty",
+      "description": "+{% AFK Gains Rate per Random Event Rare Item found",
+      "bonus": "+{% AFK per rare",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 0.75,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Rando Event Looty.png",
+     "link": "Special Talents#Rando Event Looty",
+     "description": "+{% AFK Gains Rate per Random Event Rare Item found",
+     "curve": {
+      "kind": "decay",
+      "x1": 0.75,
+      "x2": 100
+     }
+    },
+    {
+     "id": 651,
+     "name": "Spice Spillage",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 200,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 651,
+      "name": "Spice Spillage",
+      "description": "+{% chance to claim all Mob spices when claiming 1hr+ AFK gains.",
+      "bonus": "+{% Chance",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 200,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Spice Spillage.png",
+     "link": "Special Talents#Spice Spillage",
+     "description": "+{% chance to claim all Mob spices when claiming 1hr+ AFK gains.",
+     "curve": {
+      "kind": "decay",
+      "x1": 200,
+      "x2": 100
+     }
+    },
+    {
+     "id": 652,
+     "name": "Stat Overload",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 1,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 652,
+      "name": "Stat Overload",
+      "description": "+{ total STR, AGI, WIS, and LUK. Total means this bonus is not affected by +% ALL STAT.",
+      "bonus": "+{ All Stat",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 1,
+       "x2": 0
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Stat Overload.png",
+     "link": "Special Talents#Stat Overload",
+     "description": "+{ total STR, AGI, WIS, and LUK. Total means this bonus is not affected by +% ALL STAT.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     }
+    },
+    {
+     "id": 653,
+     "name": "Dummy Thicc Stats",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 0.35,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 653,
+      "name": "Dummy Thicc Stats",
+      "description": "+{% All Stat per POW 10 best DPS ever on the Target Dummy",
+      "bonus": "+{% All Stat",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 0.35,
+       "x2": 50
+      }
+     },
+     "tab": "Special Talent 3",
+     "special": true,
+     "picture": "Dummy Thicc Stats.png",
+     "link": "Special Talents#Dummy Thicc Stats",
+     "description": "+{% All Stat per POW 10 best DPS ever on the Target Dummy",
+     "curve": {
+      "kind": "decay",
+      "x1": 0.35,
+      "x2": 50
+     }
+    },
+    {
+     "id": 654,
+     "name": "Monolithialism",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 30,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 654,
+      "name": "Monolithialism",
+      "description": "+{% MultiKill per unique Onyx Statue you have",
+      "bonus": "+{% Multikill per Onyx",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 30,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 4",
+     "special": true,
+     "picture": "Monolithialism.png",
+     "link": "Special Talents#Monolithialism",
+     "description": "+{% MultiKill per unique Onyx Statue you have",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     }
+    },
+    {
+     "id": 655,
+     "name": "Boss Battle Spillover",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 25,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 655,
+      "name": "Boss Battle Spillover",
+      "description": "+{% Drop Rate for each difficulty of weekly boss battle defeated this week.",
+      "bonus": "+{% Drop Rate per diff",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 25,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 4",
+     "special": true,
+     "picture": "Boss Battle Spillover.png",
+     "link": "Special Talents#Boss Battle Spillover",
+     "description": "+{% Drop Rate for each difficulty of weekly boss battle defeated this week.",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 100
+     }
+    },
+    {
+     "id": 656,
+     "name": "Dreamer Damage",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 5,
+       "x2": 100,
+       "round": "",
+       "formula": ""
+      },
+      "id": 656,
+      "name": "Dreamer Damage",
+      "description": "+{% Damage per Equinox Dream cloud completed",
+      "bonus": "+{% DMG per dream complete",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 5,
+       "x2": 100
+      }
+     },
+     "tab": "Special Talent 4",
+     "special": true,
+     "picture": "Dreamer Damage.png",
+     "link": "Special Talents#Dreamer Damage",
+     "description": "+{% Damage per Equinox Dream cloud completed",
+     "curve": {
+      "kind": "decay",
+      "x1": 5,
+      "x2": 100
+     }
+    },
+    {
+     "id": 657,
+     "name": "Cash Money",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 70,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 657,
+      "name": "Cash Money",
+      "description": "All monsters drop +{% more coins. Use these coins to buy all sorts of things!",
+      "bonus": "+{% Coins",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 70,
+       "x2": 50
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Cash Money.png",
+     "link": "Special Talents#Cash Money",
+     "description": "All monsters drop +{% more coins. Use these coins to buy all sorts of things!",
+     "curve": {
+      "kind": "decay",
+      "x1": 70,
+      "x2": 50
+     }
+    },
+    {
+     "id": 658,
+     "name": "Quest KAPOW!",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 5,
+       "base": 0,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 658,
+      "name": "Quest KAPOW!",
+      "description": "Each Completed Quest on any character gives +1% Damage, up to a total of +{% Damage",
+      "bonus": "+{% Damage cap",
+      "real": true,
+      "first": {
+       "func": "add",
+       "x1": 5,
+       "x2": 0
+      }
+     },
+     "tab": "Special Talent 1",
+     "special": true,
+     "picture": "Quest KAPOW!.png",
+     "link": "Special Talents#Quest KAPOW!",
+     "description": "Each Completed Quest on any character gives +1% Damage, up to a total of +{% Damage",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     }
+    }
+   ],
+   "constant": {
+    "libraryBook": true,
+    "banned": true,
+    "needsUnlock": false
+   },
+   "fields": [
+    "active",
+    "banned",
+    "curve",
+    "description",
+    "detail",
+    "enhancement",
+    "id",
+    "libraryBook",
+    "link",
+    "name",
+    "needsUnlock",
+    "picture",
+    "secondCurve",
+    "special",
+    "tab",
+    "usableInDungeons"
+   ]
+  },
+  "needs_unlock": {
+   "key": "id",
+   "rows": [
+    {
+     "id": 225,
+     "name": "Castle Convene",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 120,
+       "x2": 50,
+       "round": "",
+       "formula": ""
+      },
+      "id": 225,
+      "name": "Castle Convene",
+      "description": "Teleports you to the Royal Castle. Also, +{% Resource Collection Rate for all outposts!",
+      "bonus": "+{% Resource Collection",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 120,
+       "x2": 50
+      }
+     },
+     "active": {
+      "name": "CASTLE CONVENE",
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "inputReq": 0,
+      "cooldown": 3,
+      "castTime": 1,
+      "manaCost": 1,
+      "afkRange": 230,
+      "afkType": "buff",
+      "afkActivity": -2
+     },
+     "usableInDungeons": false,
+     "picture": "Castle Convene.png",
+     "link": "Royal Guardian#Castle Convene",
+     "description": "Teleports you to the Royal Castle. Also, +{% Resource Collection Rate for all outposts!",
+     "curve": {
+      "kind": "decay",
+      "x1": 120,
+      "x2": 50
+     }
+    },
+    {
+     "id": 226,
+     "name": "Royal Armory",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 150,
+       "x2": 300,
+       "round": "",
+       "formula": ""
+      },
+      "id": 226,
+      "name": "Royal Armory",
+      "description": "Opens the Royal Armory, letting you spend Royal Resources to expand your Kingdom. Also, +{% Resource Collection!",
+      "bonus": "+{% Resource Collection",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 150,
+       "x2": 300
+      }
+     },
+     "active": {
+      "name": "ROYAL ARMORY",
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "inputReq": 0,
+      "cooldown": 3,
+      "castTime": 1,
+      "manaCost": 1,
+      "afkRange": 230,
+      "afkType": "buff",
+      "afkActivity": -2
+     },
+     "usableInDungeons": false,
+     "picture": "Royal Armory.png",
+     "link": "Royal Guardian#Royal Armory",
+     "description": "Opens the Royal Armory, letting you spend Royal Resources to expand your Kingdom. Also, +{% Resource Collection!",
+     "curve": {
+      "kind": "decay",
+      "x1": 150,
+      "x2": 300
+     }
+    },
+    {
+     "id": 227,
+     "name": "Guardian Disciple",
+     "detail": {
+      "bonusCurve": {
+       "kind": "add",
+       "per": 0.1,
+       "base": 15,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      },
+      "id": 227,
+      "name": "Guardian Disciple",
+      "description": "Spawn a Guardian Disciple for { sec, who throw daggerangs and make mobs who respawn nearby Regal Mobs.",
+      "bonus": "+0.1 sec duration",
+      "real": true,
+      "first": {
+       "func": "bigBase",
+       "x1": 15,
+       "x2": 0.1
+      }
+     },
+     "active": {
+      "name": "GUARDIAN DISCIPLE",
+      "k": 1.2,
+      "d": 1.4,
+      "s": 1.2,
+      "inputReq": 0,
+      "cooldown": 40,
+      "castTime": 1,
+      "manaCost": 60,
+      "afkRange": 230,
+      "afkType": "line",
+      "afkActivity": 0
+     },
+     "usableInDungeons": false,
+     "picture": "Guardian Disciple.png",
+     "link": "Royal Guardian#Guardian Disciple",
+     "description": "Spawn a Guardian Disciple for { sec, who throw daggerangs and make mobs who respawn nearby Regal Mobs.",
+     "curve": {
+      "kind": "add",
+      "per": 0.1,
+      "base": 15
+     }
+    },
+    {
+     "id": 228,
+     "name": "Orb Of Verisimilitude",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 60,
+       "x2": 200,
+       "round": "",
+       "formula": ""
+      },
+      "id": 228,
+      "name": "Orb Of Verisimilitude",
+      "description": "The Orb lasts +{ seconds longer, and now gets +2 kills from Regal Mobs.",
+      "bonus": "+{s Orb Duration",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 60,
+       "x2": 200
+      }
+     },
+     "picture": "Orb Of Verisimilitude.png",
+     "link": "Royal Guardian#Orb Of Verisimilitude",
+     "description": "The Orb lasts +{ seconds longer, and now gets +2 kills from Regal Mobs.",
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 200
+     }
+    },
+    {
+     "id": 229,
+     "name": "Regal Intervention",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 5,
+       "x2": 150,
+       "round": "",
+       "formula": ""
+      },
+      "id": 229,
+      "name": "Regal Intervention",
+      "description": "When D.I. respawns all monsters, there's a {% chance that } Regal mobs are spawned too!",
+      "bonus": "+{% chance & +} mobs",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 5,
+       "x2": 150
+      },
+      "second": {
+       "func": "intervalAdd",
+       "x1": 5,
+       "x2": 20
+      },
+      "secondCurve": {
+       "kind": "intervalAdd",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 5,
+       "x2": 20,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "picture": "Regal Intervention.png",
+     "link": "Royal Guardian#Regal Intervention",
+     "description": "When D.I. respawns all monsters, there's a {% chance that } Regal mobs are spawned too!",
+     "curve": {
+      "kind": "decay",
+      "x1": 5,
+      "x2": 150
+     },
+     "secondCurve": {
+      "kind": "intervalAdd",
+      "x1": 5,
+      "x2": 20
+     }
+    },
+    {
+     "id": 230,
+     "name": "Industrial Politics",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decayMulti",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 6,
+       "x2": 300,
+       "round": "",
+       "formula": ""
+      },
+      "id": 230,
+      "name": "Industrial Politics",
+      "description": "All outposts get a {x boost to their Resource Collection Rate",
+      "bonus": "+{x Resource Collection",
+      "real": true,
+      "first": {
+       "func": "decayMulti",
+       "x1": 6,
+       "x2": 300
+      }
+     },
+     "picture": "Industrial Politics.png",
+     "link": "Royal Guardian#Industrial Politics",
+     "description": "All outposts get a {x boost to their Resource Collection Rate",
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 6,
+      "x2": 300
+     }
+    },
+    {
+     "id": 231,
+     "name": "Warbound Politics",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decayMulti",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 5,
+       "x2": 400,
+       "round": "",
+       "formula": ""
+      },
+      "id": 231,
+      "name": "Warbound Politics",
+      "description": "All forms of clearing mobs to build outposts, via Militia or Yourself, is {x more effective",
+      "bonus": "+{x Mob Clearing",
+      "real": true,
+      "first": {
+       "func": "decayMulti",
+       "x1": 5,
+       "x2": 400
+      }
+     },
+     "picture": "Warbound Politics.png",
+     "link": "Royal Guardian#Warbound Politics",
+     "description": "All forms of clearing mobs to build outposts, via Militia or Yourself, is {x more effective",
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 5,
+      "x2": 400
+     }
+    },
+    {
+     "id": 232,
+     "name": "Aesthetic Politics",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decayMulti",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 1.6,
+       "x2": 400,
+       "round": "",
+       "formula": ""
+      },
+      "id": 232,
+      "name": "Aesthetic Politics",
+      "description": "Monsters in outposts drop Marble {x more often",
+      "bonus": "+{x Marble Drop Rate",
+      "real": true,
+      "first": {
+       "func": "decayMulti",
+       "x1": 1.6,
+       "x2": 400
+      }
+     },
+     "picture": "Aesthetic Politics.png",
+     "link": "Royal Guardian#Aesthetic Politics",
+     "description": "Monsters in outposts drop Marble {x more often",
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 1.6,
+      "x2": 400
+     }
+    },
+    {
+     "id": 234,
+     "name": "Lil' Orblets",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 110,
+       "x2": 300,
+       "round": "",
+       "formula": ""
+      },
+      "id": 234,
+      "name": "Lil' Orblets",
+      "description": "The Orb drops 1 orblet every 1000 kills, with a {% chance to drop two. Use this talent to open the Orblet shop!",
+      "bonus": "+{% chance for 2x Orblets",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 110,
+       "x2": 300
+      }
+     },
+     "active": {
+      "name": "LIL' ORBLETS",
+      "k": 1,
+      "d": 1,
+      "s": 1,
+      "inputReq": 0,
+      "cooldown": 5,
+      "castTime": 0.5,
+      "manaCost": 1,
+      "afkRange": 230,
+      "afkType": "buff",
+      "afkActivity": -2
+     },
+     "usableInDungeons": false,
+     "picture": "Lil' Orblets.png",
+     "link": "Royal Guardian#Lil' Orblets",
+     "description": "The Orb drops 1 orblet every 1000 kills, with a {% chance to drop two. Use this talent to open the Orblet shop!",
+     "curve": {
+      "kind": "decay",
+      "x1": 110,
+      "x2": 300
+     }
+    },
+    {
+     "id": 235,
+     "name": "Amber Hoard",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 50,
+       "x2": 200,
+       "round": "",
+       "formula": ""
+      },
+      "id": 235,
+      "name": "Amber Hoard",
+      "description": "All Spelunking Shop upgrades are {% cheaper for every total Royal Statue LV you have.",
+      "bonus": "{% Cheaper Upg",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 50,
+       "x2": 200
+      }
+     },
+     "picture": "Amber Hoard.png",
+     "link": "Royal Guardian#Amber Hoard",
+     "description": "All Spelunking Shop upgrades are {% cheaper for every total Royal Statue LV you have.",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 200
+     }
+    },
+    {
+     "id": 236,
+     "name": "Spelunking Specialty",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 200,
+       "x2": 250,
+       "round": "",
+       "formula": ""
+      },
+      "id": 236,
+      "name": "Spelunking Specialty",
+      "description": "+{% Max Stamina and }x Spelunking EXP gain. This works on all characters!",
+      "bonus": "+{% Max & }x EXP",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 200,
+       "x2": 250
+      },
+      "second": {
+       "func": "decayMulti",
+       "x1": 15,
+       "x2": 250
+      },
+      "secondCurve": {
+       "kind": "decayMulti",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 15,
+       "x2": 250,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "picture": "Spelunking Specialty.png",
+     "link": "Royal Guardian#Spelunking Specialty",
+     "description": "+{% Max Stamina and }x Spelunking EXP gain. This works on all characters!",
+     "curve": {
+      "kind": "decay",
+      "x1": 200,
+      "x2": 250
+     },
+     "secondCurve": {
+      "kind": "decayMulti",
+      "x1": 15,
+      "x2": 250
+     }
+    },
+    {
+     "id": 237,
+     "name": "Pit O' Pages",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decayMulti",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 5,
+       "x2": 300,
+       "round": "",
+       "formula": ""
+      },
+      "id": 237,
+      "name": "Pit O' Pages",
+      "description": "{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars.",
+      "bonus": "{x Eff & }% Speed",
+      "real": true,
+      "first": {
+       "func": "decayMulti",
+       "x1": 5,
+       "x2": 300
+      },
+      "second": {
+       "func": "bigBase",
+       "x1": 30,
+       "x2": 2
+      },
+      "secondCurve": {
+       "kind": "add",
+       "per": 2,
+       "base": 30,
+       "every": 0,
+       "x1": 0,
+       "x2": 0,
+       "round": "",
+       "formula": ""
+      }
+     },
+     "picture": "Pit O' Pages.png",
+     "link": "Royal Guardian#Pit O' Pages",
+     "description": "{x Spelunking Efficiency and +}% Spelunking Speed for finding Spelunky Pages! Works on all chars.",
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 5,
+      "x2": 300
+     },
+     "secondCurve": {
+      "kind": "add",
+      "per": 2,
+      "base": 30
+     }
+    },
+    {
+     "id": 238,
+     "name": "Grand Vein",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decayMulti",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 20,
+       "x2": 400,
+       "round": "",
+       "formula": ""
+      },
+      "id": 238,
+      "name": "Grand Vein",
+      "description": "{x higher Grand Discovery Chance in Spelunking. Works on all characters!",
+      "bonus": "{x G.D. chance",
+      "real": true,
+      "first": {
+       "func": "decayMulti",
+       "x1": 20,
+       "x2": 400
+      }
+     },
+     "picture": "Grand Vein.png",
+     "link": "Royal Guardian#Grand Vein",
+     "description": "{x higher Grand Discovery Chance in Spelunking. Works on all characters!",
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 20,
+      "x2": 400
+     }
+    },
+    {
+     "id": 239,
+     "name": "Graded Rate",
+     "detail": {
+      "bonusCurve": {
+       "kind": "decay",
+       "per": 0,
+       "base": 0,
+       "every": 0,
+       "x1": 3,
+       "x2": 500,
+       "round": "",
+       "formula": ""
+      },
+      "id": 239,
+      "name": "Graded Rate",
+      "description": "+{% Drop Rate per Resource Grade across all worlds.",
+      "bonus": "+{% DR per Grade",
+      "real": true,
+      "first": {
+       "func": "decay",
+       "x1": 3,
+       "x2": 500
+      }
+     },
+     "picture": "Graded Rate.png",
+     "link": "Royal Guardian#Graded Rate",
+     "description": "+{% Drop Rate per Resource Grade across all worlds.",
+     "curve": {
+      "kind": "decay",
+      "x1": 3,
+      "x2": 500
+     }
+    }
+   ],
+   "constant": {
+    "libraryBook": true,
+    "banned": false,
+    "needsUnlock": true,
+    "tab": "Royal Guardian",
+    "special": false
+   },
+   "fields": [
+    "active",
+    "banned",
+    "curve",
+    "description",
+    "detail",
+    "id",
+    "libraryBook",
+    "link",
+    "name",
+    "needsUnlock",
+    "picture",
+    "secondCurve",
+    "special",
+    "tab",
+    "usableInDungeons"
+   ]
+  },
+  "values": {
+   "key": "key",
+   "values": {
+    "unlock": [
+     {
+      "upgrade": 56,
+      "upgradeName": "Super Talent Unban",
+      "level": 1
+     }
+    ]
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

@@ -1,0 +1,1500 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 4",
+ "system": "Cape Vine",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Cape",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Haven Pickaxe}}",
+       "key": "EquipmentCape24",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Mining XP Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% MINING XP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|300}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Mining XP Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Cape Vine Cape",
+     "place": [
+      "World 4",
+      "Cape Vine"
+     ],
+     "repository": "CapeVineCapeRepo"
+    }
+   ],
+   "size": 3035
+  },
+  {
+   "build": "1.25",
+   "old": "1.24",
+   "tables": [
+    {
+     "name": "Cape",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Angel Wings}}",
+       "key": "EquipmentCape0",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Afk Gain"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL AFK GAIN"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|11}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Afk Gain"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lava Wings}}",
+       "key": "EquipmentCape1",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Awesome"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Epic"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% AWESOME"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|100}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Awesome"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% EPIC"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|100}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Epic"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Easter Egg Backpack}}",
+       "key": "EquipmentCape2",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Total Damage"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% TOTAL DAMAGE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Total Damage"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Radiant Amarok Backstabber}}",
+       "key": "EquipmentCape3",
+       "fields": [
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Defence"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DEFENCE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Defence"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Gilded Efaunt Dislodged Tusks}}",
+       "key": "EquipmentCape4",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Efficiency"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EFFICIENCY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Efficiency"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Blighted Chizoar Shard Cape}}",
+       "key": "EquipmentCape5",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Total Damage"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% TOTAL DAMAGE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|8}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Total Damage"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Cascading Scaled Cape of Krieg}}",
+       "key": "EquipmentCape6",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Stats"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL STATS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|6}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Stats"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Molten Cloak}}",
+       "key": "EquipmentCape7",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giant Rose}}",
+       "key": "EquipmentCape8",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Afk Gain"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL AFK GAIN"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|7}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Afk Gain"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giant Violet}}",
+       "key": "EquipmentCape9",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Stats"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL STATS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Stats"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giant Starflower}}",
+       "key": "EquipmentCape10",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Afk Gain"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL AFK GAIN"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|13}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Afk Gain"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Riftwalker Wings}}",
+       "key": "EquipmentCape11",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Total Damage"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% All Afk Gain"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% TOTAL DAMAGE"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Total Damage"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% ALL AFK GAIN"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Words",
+             "after": "% All Afk Gain"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Blooming Vine}}",
+       "key": "EquipmentCape12",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Skill Exp"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% XP FROM MONSTERS"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|50}}"
+            },
+            {
+             "label": "Words",
+             "after": "% XP From Monsters"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% SKILL EXP"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|50}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Skill Exp"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Eternal Flames of The Divine}}",
+       "key": "EquipmentCape13",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Exp"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% All Afk Gain"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% SKILL EXP"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|40}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Skill Exp"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% ALL AFK GAIN"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|3}}"
+            },
+            {
+             "label": "Words",
+             "after": "% All Afk Gain"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Phoenix Wings}}",
+       "key": "EquipmentCape14",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Money"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% DAMAGE MULTI"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|50}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Damage Multi"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% MONEY"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|60}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Money"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giant Nightshade}}",
+       "key": "EquipmentCape15",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Timeless Watch}}",
+       "key": "EquipmentCape16",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Afk Gain"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL AFK GAIN"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|40}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Afk Gain"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Gilded Emperor Wings}}",
+       "key": "EquipmentCape17",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% CLASS EXP MULTI"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|25}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Class Exp Multi"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% DROP RATE"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|10}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Drop Rate"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Chains of the Gilded Vaultguard}}",
+       "key": "EquipmentCape18",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Drop Rate Multi"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% CLASS EXP MULTI"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|100}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Class Exp Multi"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% DROP RATE MULTI"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|40}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Drop Rate Multi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dragonroll Mantlepiece}}",
+       "key": "EquipmentCape19",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% More Kills"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Bigger Damage"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% MORE KILLS"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|100}}"
+            },
+            {
+             "label": "Words",
+             "after": "% More Kills"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% BIGGER DAMAGE"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|100}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Bigger Damage"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Beeg Egg}}",
+       "key": "EquipmentCape20",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Bigger Damage"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Afk Gains Multi"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% BIGGER DAMAGE"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|300}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Bigger Damage"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% AFK GAINS MULTI"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|10}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Afk Gains Multi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Crystal Crescent}}",
+       "key": "EquipmentCape21",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|200}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bladed Rucksack}}",
+       "key": "EquipmentCape22",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Bigger Damage"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% BIGGER DAMAGE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|500}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Bigger Damage"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lovely Balloon}}",
+       "key": "EquipmentCape23",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|250}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Cape Vine Cape",
+     "place": [
+      "World 4",
+      "Cape Vine"
+     ],
+     "repository": "CapeVineCapeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 84910,
+   "arrived": true
+  }
+ ]
+}

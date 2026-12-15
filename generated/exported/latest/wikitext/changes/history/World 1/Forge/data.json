@@ -1,0 +1,360 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 1",
+ "system": "Forge",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Ore",
+     "new": [
+      {
+       "name": "Ore1",
+       "key": "Ore1",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Sparkie Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|25000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore2",
+       "key": "Ore2",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Flintil Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|50000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore3",
+       "key": "Ore3",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Lunarite Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore4",
+       "key": "Ore4",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Celestium Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|250000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore5",
+       "key": "Ore5",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Faberge Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore6",
+       "key": "Ore6",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Vampirium Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore7",
+       "key": "Ore7",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Glausse Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore8",
+       "key": "Ore8",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Evermere Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore9",
+       "key": "Ore9",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Molt Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|30000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore10",
+       "key": "Ore10",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Bauble Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|125000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore11",
+       "key": "Ore11",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Gemerald Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|250000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore12",
+       "key": "Ore12",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Topazium Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|800000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore13",
+       "key": "Ore13",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Quartz Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|1200000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ore14",
+       "key": "Ore14",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Behemoure Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|2000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Forge Ore",
+     "place": [
+      "World 1",
+      "Forge"
+     ],
+     "repository": "ForgeOreRepo"
+    }
+   ],
+   "size": 16340
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Ore",
+     "changed": [
+      {
+       "name": "Dreadlo",
+       "key": "Dreadlo",
+       "fields": [
+        {
+         "label": "Seconds per bar",
+         "before": "{{Numdisplay|3100}}",
+         "after": "{{Numdisplay|3000}}"
+        }
+       ]
+      },
+      {
+       "name": "Marble",
+       "key": "Marble",
+       "fields": [
+        {
+         "label": "Ores per bar",
+         "before": "{{Numdisplay|4000}}",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "before": "{{Numdisplay|6000}}",
+         "after": "{{Numdisplay|5000}}"
+        }
+       ]
+      },
+      {
+       "name": "Godshard",
+       "key": "Godshard",
+       "fields": [
+        {
+         "label": "Ores per bar",
+         "before": "{{Numdisplay|15000}}",
+         "after": "{{Numdisplay|6000}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "before": "{{Numdisplay|15000}}",
+         "after": "{{Numdisplay|10000}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Prehistrium",
+       "key": "Prehistrium",
+       "fields": [
+        {
+         "label": "Bar",
+         "after": "{{ItemDisplay|Prehistrium Bar}}"
+        },
+        {
+         "label": "Ores per bar",
+         "after": "{{Numdisplay|20000}}"
+        },
+        {
+         "label": "Seconds per bar",
+         "after": "{{Numdisplay|15000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Forge Ore",
+     "place": [
+      "World 1",
+      "Forge"
+     ],
+     "repository": "ForgeOreRepo"
+    }
+   ],
+   "size": 4955
+  }
+ ]
+}
