@@ -3,7 +3,7 @@
 # one below it until the limit is lowered. Print the numbers with `health`.
 # `any:<folder>` is the uses of `Any` under a folder of the package.
 [limit]
-long_functions = 77
+long_functions = 76
 pending_constants = 57
 one_module_folders = 144
 ported_formulas = 28
