@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from idleonwikibot.facts.world_4.rift.celestial_skull_rules import (
     CELESTIAL_SKULL_RULES,
+    CRYSTAL_SKULL_ROLL,
     SLOT,
 )
 from idleonwikibot.models._core.rule_price import RULE_NAMED, RuleFormula
@@ -92,5 +93,8 @@ class CelestialSkullCalculatorRepo(Repository[CelestialSkullFormulas]):
         def price(rule: str) -> RuleFormula:
             return RuleFormula(fact=CELESTIAL_SKULL_RULES.name, rule=rule, arguments=[0, 0])
 
-        self.add(ONLY, CelestialSkullFormulas(kills=price("Celestial_KillsREQ"), crystal_skulls=price("Celestial_SkullsReq"),
-                                              drop_odds=price("Celestial_SkullDR")))
+        odds = "Celestial_SkullDR"
+        roll = self.fact(CRYSTAL_SKULL_ROLL)
+        self.add(ONLY, CelestialSkullFormulas(
+            kills=price("Celestial_KillsREQ"), crystal_skulls=price("Celestial_SkullsReq"), drop_odds=price(odds),
+            rolled_by=roll.stat if roll is not None and roll.rule == odds else None))

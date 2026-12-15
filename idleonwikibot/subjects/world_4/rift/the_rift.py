@@ -18,7 +18,12 @@ import re
 from functools import partial
 from typing import Any, Self
 
-from idleonwikibot.core.wiki.calculator import CalculatorInput, RuleOutput
+from idleonwikibot.core.wiki.calculator import (
+    CalculatorInput,
+    CalculatorOutput,
+    RuleOutput,
+    one_in_at,
+)
 from idleonwikibot.core.wiki.fact_missing import needs
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.row import Shown
@@ -91,11 +96,11 @@ class SkullCalculator(Shown[CelestialSkullFormulas]):
     next skull's tasks ask, each the bot's formula of the game's rule."""
 
     inputs: list[CalculatorInput]
-    outputs: list[RuleOutput]
+    outputs: list[RuleOutput | CalculatorOutput]
 
     @classmethod
     def of(cls, one: CelestialSkullFormulas, source: Source) -> Self:
-        outputs = [
+        outputs: list[RuleOutput | CalculatorOutput] = [
             RuleOutput(id=name, label=label, formula=price)
             for name, label, price in (
                 ("skullKills", "Deathnote kills", one.kills),
@@ -103,7 +108,13 @@ class SkullCalculator(Shown[CelestialSkullFormulas]):
                 ("skullOdds", "Crystal Skull drop, 1 in (before Drop Rarity)", one.drop_odds),
             )
         ]
-        return cls(inputs=[CalculatorInput(name=CLAIMED, label="Celestial Skulls claimed")], outputs=outputs)
+        inputs = [CalculatorInput(name=CLAIMED, label="Celestial Skulls claimed")]
+        # The kill's roll multiplies the chance by the stat the fact names: a box for it, from 1.
+        if one.rolled_by is not None:
+            inputs.append(CalculatorInput(name="dropRarity", label="Drop Rarity", least=1))
+            outputs.append(CalculatorOutput(id="skullOddsAt", label="Crystal Skull drop, 1 in (at that Drop Rarity)",
+                                            formula=one_in_at("skullOdds", "dropRarity"), words=""))
+        return cls(inputs=inputs, outputs=outputs)
 
 
 class TheRift(Subject):

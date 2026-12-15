@@ -36,3 +36,5 @@ class CelestialSkullFormulas(Model):
     kills: RuleFormula
     crystal_skulls: RuleFormula
     drop_odds: RuleFormula
+    #: The stat a kill's Crystal Skull roll multiplies its chance by (``crystal_skull_roll``).
+    rolled_by: str | None = None

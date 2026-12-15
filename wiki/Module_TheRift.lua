@@ -70,7 +70,12 @@ local p = T.subject('TheRift', layout)
 -- ask, each formula the bot's from the game's rule (the data page's skullCalculator).
 function p.skullCalculator(frame)
     local one = T.values('TheRift', 'values').skullCalculator[1]
-    return T.calculator({ name = 'skulls', inputs = one.inputs, outputs = one.outputs, frame = frame })
+    -- Each box starts at its least (Drop Rarity at 1), which the data calls `least`.
+    local inputs = {}
+    for _, input in ipairs(one.inputs) do
+        inputs[#inputs + 1] = { name = input.name, label = input.label, min = input.least }
+    end
+    return T.calculator({ name = 'skulls', inputs = inputs, outputs = one.outputs, frame = frame })
 end
 
 return p

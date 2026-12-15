@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.core.wiki.calculator import one_in_at
 from idleonwikibot.core.wiki.rule_pricing import written_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.loader import Loader
@@ -36,6 +37,9 @@ def test_the_skull_calculator_writes_each_rule_in_the_skulls_claimed(cut_build: 
     source = Source.for_version(build)
     assert written_formula(formulas.kills, source) == "1000000000000 * pow(1.2, skullsClaimed)"
     assert "floor(skullsClaimed / 10)" in written_formula(formulas.crystal_skulls, source)
+    # A kill rolls a Crystal Skull below Drop Rarity * (1 / Celestial_SkullDR).
+    assert formulas.rolled_by == "Drop_Rarity"
+    assert one_in_at("skullOdds", "dropRarity") == "max(1, skullOdds / dropRarity)"
 
 
 def test_each_tome_tier_has_the_candles_chance(cut_build: Version) -> None:

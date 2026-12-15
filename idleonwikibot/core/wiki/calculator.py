@@ -37,3 +37,10 @@ class RuleOutput(Row):
     id: str
     label: str
     formula: RuleFormula
+
+
+def one_in_at(odds: str, rate: str) -> str:
+    """One in how many tries a roll passes whose chance is the output ``odds``'s one-in figure
+    multiplied by the box ``rate`` (the game's ``rand < rate * (1 / odds)``), never better than one
+    in one, as the gadget's formula reading both by name."""
+    return f"max(1, {odds} / {rate})"
