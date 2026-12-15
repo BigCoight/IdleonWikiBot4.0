@@ -9,13 +9,14 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import ConfigDict
 
+from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.override_row import Evidence, OverrideRow
 from idleonwikibot.models._core.types import ItemId
 
 
-class Currency(BaseModel):
+class Currency(Model):
     """A price's currency: an item, or a name the game writes where no item holds it."""
 
     model_config = ConfigDict(frozen=True)

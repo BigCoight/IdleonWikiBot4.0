@@ -6,20 +6,41 @@
 - **Bonuses** (`RiftBonusDetailRepo`): each bonus, in the game's order, the level
   it opens at and the Rift screen's description of it, none for a bonus whose
   screen shows only the player's progress.
+- **Celestial Skulls** (`CelestialSkullTaskRepo`): each skull's monster, the Deathnote kills and
+  Crystal Skulls its tasks ask, and one in how many a Crystal Skull drops before Drop Rarity.
+- **Skull calculator** (`CelestialSkullCalculatorRepo`): the same three, each the game's rule written
+  in the skulls claimed so far.
 """
 
 from __future__ import annotations
 
 import re
 from functools import partial
-from typing import Any
+from typing import Any, Self
 
+from idleonwikibot.core.wiki.calculator import (
+    CalculatorInput,
+    CalculatorOutput,
+    RuleOutput,
+    one_in_at,
+)
+from idleonwikibot.core.wiki.fact_missing import needs
 from idleonwikibot.core.wiki.part import shown_name
+from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, Values
+from idleonwikibot.facts.world_4.rift.celestial_skull_rules import CLAIMED
 from idleonwikibot.models._core.types import spaced
+from idleonwikibot.models.world_4.rift.celestial_skull import (
+    CelestialSkullFormulas,
+    CelestialSkullTasks,
+)
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
+from idleonwikibot.repos.world_4.rift.celestial_skull_repos import (
+    CelestialSkullCalculatorRepo,
+    CelestialSkullTaskRepo,
+)
 from idleonwikibot.repos.world_4.rift.rift_bonus import RiftBonus
 from idleonwikibot.repos.world_4.rift.rift_level_repo import (
     RiftBonusDetailRepo,
@@ -60,6 +81,42 @@ def task(text: str) -> str:
     return shown_name(re.sub(r"\d{5,}", lambda found: f"{int(found.group()):,}", said))
 
 
+class SkullRow(Shown[CelestialSkullTasks]):
+    """A skull with its Crystal Skull's drop chance: the game draws it as one in ``drop_odds``."""
+
+    drop_chance: float
+
+    @classmethod
+    def of(cls, one: CelestialSkullTasks, source: Source) -> Self:
+        return cls(drop_chance=1 / needs(one.drop_odds, "a Celestial Skull's Crystal Skull odds"))
+
+
+class SkullCalculator(Shown[CelestialSkullFormulas]):
+    """The skull calculator as ``T.calculator`` draws it: a box for the skulls claimed, and what the
+    next skull's tasks ask, each the bot's formula of the game's rule."""
+
+    inputs: list[CalculatorInput]
+    outputs: list[RuleOutput | CalculatorOutput]
+
+    @classmethod
+    def of(cls, one: CelestialSkullFormulas, source: Source) -> Self:
+        outputs: list[RuleOutput | CalculatorOutput] = [
+            RuleOutput(id=name, label=label, formula=price)
+            for name, label, price in (
+                ("skullKills", "Deathnote kills", one.kills),
+                ("skullFinds", "Crystal Skulls to find", one.crystal_skulls),
+                ("skullOdds", "Crystal Skull drop, 1 in (before Drop Rarity)", one.drop_odds),
+            )
+        ]
+        inputs = [CalculatorInput(name=CLAIMED, label="Celestial Skulls claimed")]
+        # The kill's roll multiplies the chance by the stat the fact names: a box for it, from 1.
+        if one.rolled_by is not None:
+            inputs.append(CalculatorInput(name="dropRarity", label="Drop Rarity", least=1))
+            outputs.append(CalculatorOutput(id="skullOddsAt", label="Crystal Skull drop, 1 in (at that Drop Rarity)",
+                                            formula=one_in_at("skullOdds", "dropRarity"), words=""))
+        return cls(inputs=inputs, outputs=outputs)
+
+
 class TheRift(Subject):
     """The Rift's challenges and bonuses."""
 
@@ -74,6 +131,12 @@ class TheRift(Subject):
         files={"icon_file": "Rift Bonus {bonus}.png"},
         optional_pictures=("icon_file",),
     )
+
+    skulls = Table(
+        CelestialSkullTaskRepo, key="number", row=SkullRow, order="number",
+        files={"picture_file": "{name} Idle.gif"}, optional_pictures=("picture_file",),
+    )
+    skull_calculator = Values(CelestialSkullCalculatorRepo, row=SkullCalculator)
 
     def challenge_rows(self) -> list[dict[str, Any]]:
         return [one | {"task_text": task(one["task"])} for one in _challenges(self.source)]

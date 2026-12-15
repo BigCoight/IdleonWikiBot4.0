@@ -7,8 +7,31 @@ they mean the extractor is broken rather than the game data being messy.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 
-class ExtractionError(Exception):
+
+class Carried(Exception):
+    """An error another process rebuilds from its message, whatever its constructor takes.
+
+    A process pool pickles a worker's error to hand it back, and unpickling calls the class with
+    the error's arguments; a constructor that takes other arguments than its message then fails,
+    and the pool reports only that a worker ended. An error whose ``__init__`` takes more than its
+    message derives from this: the parent gets the same class with the same message, never its
+    constructor called again.
+    """
+
+    def __reduce__(self) -> tuple[Callable[[type[Carried], str], Carried], tuple[type[Carried], str]]:
+        return (_rebuilt, (type(self), str(self)))
+
+
+def _rebuilt(kind: type[Carried], message: str) -> Carried:
+    """An error of ``kind`` saying ``message``, made without its constructor."""
+    error = kind.__new__(kind)
+    Exception.__init__(error, message)
+    return error
+
+
+class ExtractionError(Carried):
     """Base class for every extraction failure."""
 
 
@@ -95,5 +118,5 @@ class StaleSection(ExtractionError):
         )
 
 
-class FactNotFound(ValueError):
+class FactNotFound(Carried, ValueError):
     """A fact is not where it has always been."""

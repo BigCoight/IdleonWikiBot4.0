@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.logic import new_account
 from idleonwikibot.repos._core.reads import Reads, note_repository, recording
 from idleonwikibot.repos._core.version import Version
@@ -12,7 +13,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos._core.base import AnyRepository
 
 
-class DependencyCycle(Exception):
+class DependencyCycle(Carried):
     """Repositories depend on each other in a loop."""
 
     def __init__(self, chain: list[str]) -> None:
