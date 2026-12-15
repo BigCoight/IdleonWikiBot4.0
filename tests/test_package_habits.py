@@ -12,6 +12,7 @@ from collections import Counter
 import pytest
 
 from idleonwikibot.core.tools.checks import habits
+from idleonwikibot.paths import PACKAGE_ROOT
 
 pytestmark = pytest.mark.guard
 
@@ -203,3 +204,16 @@ def test_no_new_broad_except() -> None:
 def test_broad_except_rows_are_not_loose() -> None:
     stale = _stale(habits.broad_excepts(), BROAD_EXCEPTS)
     assert not stale, f"fewer than listed (listed, found): lower or remove the rows: {stale}"
+
+
+def test_every_folder_of_modules_is_a_package() -> None:
+    # Discovery walks packages: a folder without ``__init__.py`` is skipped
+    # whole, and its subjects build no page without a word of warning.
+    package = PACKAGE_ROOT
+    bare = sorted(
+        folder.relative_to(package).as_posix()
+        for folder in [package, *package.rglob("*")]
+        if folder.is_dir() and folder.name != "__pycache__"
+        and any(folder.glob("*.py")) and not (folder / "__init__.py").exists()
+    )
+    assert bare == []
