@@ -56,6 +56,10 @@ class StatItem(BaseItem):
     def second_bonus(self) -> tuple[str, bool]:
         return self.misc_2, False
 
+    def first_bonus_value(self) -> Numeric | None:
+        """``UQ1val`` where the item has a first bonus; an item whose ``UQ1txt`` is ``0`` has none."""
+        return self.misc_1_value if self.misc_1 else None
+
     def column(self, stat: WornStat) -> Count:
         """The item's value in the ``ItemDefinitions`` column ``TotalStats`` sums for ``stat``: a power stat's
         is ``Weapon_Power`` whole, skill power counted back in. No item has an ``Accuracy`` column:

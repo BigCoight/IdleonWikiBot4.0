@@ -17,6 +17,7 @@ from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.item import ROLLED_MISC_2
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import name_key
+from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.repos.items import index as items
 from idleonwikibot.views.picture_index import RowPictures
 
@@ -31,6 +32,8 @@ class ItemShown(d.Shown[items.ItemEntry]):
     name: str
     name_key: str
     picture: str = ""
+    #: The first bonus's number, left out where the item has no first bonus.
+    misc_1_value: Numeric | None = Field(default=None, alias="misc1Value")
     misc_2: str = Field(default="", alias="misc2")
     description: str = ""
 
@@ -47,6 +50,7 @@ class ItemShown(d.Shown[items.ItemEntry]):
         return super().of(one, source, item_type="" if hauled else one.specific.type, name=name,
                           name_key=name_key(name),
                           picture=file if alone and file.endswith(DRAWN) and file != name + DRAWN else "",
+                          misc_1_value=one.specific.first_bonus_value(),
                           misc_2=ROLLED_MISC_2 if rolled and not second else second,
                           description="" if hauled else one.description)
 

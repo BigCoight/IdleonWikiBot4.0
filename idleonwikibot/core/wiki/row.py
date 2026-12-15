@@ -214,6 +214,9 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
         return _plain(counted.published() | grows | ({"offset": value.offset} if value.offset else {}))
     if isinstance(value, PerLevel):
         return _plain(value.published())
+    if isinstance(value, Currency):
+        # Before the row models: a currency is a model, but a page names it.
+        return value.published_as(item_name)
     if isinstance(value, Model) and type(value).__module__.startswith(ROW_MODELS):
         # A repository's row nested in another is written as a row: through the writer, defaults left out.
         return published_model(value, item_name)
@@ -226,8 +229,6 @@ def _published(value: object, item_name: Callable[[str], str]) -> Json:
         return _writing.get().quest_key(value)
     if isinstance(value, MonsterId):
         return _writing.get().enemy_name(value)
-    if isinstance(value, Currency):
-        return value.published_as(item_name)
     if is_items(value):
         return [_published(one, item_name) for one in value]
     if is_map(value):
