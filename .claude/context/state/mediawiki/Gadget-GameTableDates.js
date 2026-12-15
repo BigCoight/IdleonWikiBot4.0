@@ -7,7 +7,8 @@
  * The row the clock falls in (from <= now < to) is ticked, and the rows before it and
  * after its N are hidden. With no such row every row stays shown and none is ticked,
  * so a page drawn long ago never ticks the wrong day. Without JavaScript nothing is
- * ticked and every row shows.
+ * ticked and every row shows. In the card look an unticked mark's cell is gt-empty, so a card shows
+ * no empty Today chip.
  * Loaded on Category:Pages with dated GameTable rows (MediaWiki:Gadgets-definition).
  */
 ( function () {
@@ -23,6 +24,14 @@
 		return row.querySelector( '.gt-today[data-gt-shown]' );
 	}
 
+	function tick( mark, on ) {
+		mark.textContent = on ? '\u2714' : '';
+		var cell = mark.closest( 'td' );
+		if ( cell ) {
+			cell.classList.toggle( 'gt-empty', !on );
+		}
+	}
+
 	function date( table, now ) {
 		var rows = dated( table );
 		var at = rows.findIndex( function ( row ) {
@@ -33,7 +42,7 @@
 			row.classList.remove( 'gt-dated-off' );
 			var mark = markOf( row );
 			if ( mark ) {
-				mark.textContent = '';
+				tick( mark, false );
 			}
 		} );
 		if ( at < 0 ) {
@@ -47,7 +56,7 @@
 			}
 		} );
 		if ( today ) {
-			today.textContent = '✔';
+			tick( today, true );
 		}
 	}
 
