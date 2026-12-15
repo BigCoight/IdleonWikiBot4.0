@@ -463,6 +463,8 @@ Editors write the same with {{tl|Tab Box}}, {{tl|Tab Box/Tab}} and {{tl|Tab Box/
 |-
 | <code>T.perLevel(value)</code> || A value per level, written for a level box.
 |-
+| <code>T.dated(from, to)</code>, <code>T.today(shown)</code> || A dated row: its <code>line</code> (the times its day starts and ends, in seconds, UTC) and the cell the reader's browser ticks today in, showing that row and the <code>shown - 1</code> after it (the GameTableDates gadget). Without JavaScript every row shows, unticked.
+|-
 | <code>T.costs(spec)</code> || Cost lines (the options of the <code>costs</code> kind, with <code>from</code> for its least level).
 |-
 | <code>T.atLevel(spec)</code> || A box computing each output at a typed N: <code>name</code>, <code>label</code>, <code>min</code>, <code>outputs</code> (<code>{ label, formula }</code>).

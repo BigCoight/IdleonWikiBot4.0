@@ -6,7 +6,7 @@
 -- to change a table, with worked examples; Module:GameTable/doc lists every
 -- option.
 --
--- {{#invoke:DailyGifts|calendar}}         today's gift and the next two weeks, from the date the page is read on.
+-- {{#invoke:DailyGifts|calendar}}         each day's gift for twelve weeks from the day the page was drawn; the reader's browser ticks today and shows it and the 13 days after.
 -- {{#invoke:DailyGifts|rewards}}          every open set's rewards with their chances in a gift box, a table each.
 -- {{#invoke:DailyGifts|rewards|set=<n>}}  one set's rewards.
 -- {{#invoke:DailyGifts|boxes}}            how many rewards each kind of box gives.
@@ -18,16 +18,21 @@
 -- The calendar runs the game's own day and draw on the numbers the data page
 -- holds: the day is floor((now - dayStart) / dayLength), the week starts on
 -- weekLength * floor((day + weekShift) / weekLength) - weekShift, and a day's
--- draw is the fraction of scale * sin(frequency * day). Reading the date through
--- formatDate keeps the page's parse at most an hour, so the calendar turns
--- with the game's day without a data send.
+-- draw is the fraction of scale * sin(frequency * day). Each row carries the
+-- times its day starts and ends (data-gt-from, data-gt-to, in seconds); the
+-- GameTableDates gadget ticks the row the reader's clock falls in and hides the
+-- days before it and after the days shown, so the calendar turns with the game's
+-- day without a purge. With no such row, or no JavaScript, every row shows and
+-- none is ticked.
 
 local T = require('Module:GameTable')
 
 local SUBJECT = 'DailyGifts'
 
--- The days the calendar shows: the game's own week, and the one after it.
-local WEEKS_SHOWN = 2
+-- The days the calendar draws, from the day the page is drawn on, and the days
+-- the reader sees of them, from today.
+local WEEKS_DRAWN = 12
+local DAYS_SHOWN = 14
 
 local p = T.subject(SUBJECT, {})
 
@@ -69,7 +74,7 @@ local function drawn(day)
     return math.min(math.floor(dayDraw(rounded(day)) * d.setsOpen), d.calendar.mostType)
 end
 
--- The game's day number now, read through formatDate so the parse expires within the hour.
+-- The game's day number on the day the page is drawn.
 local function today()
     local c = data().calendar
     local now = tonumber(mw.getContentLanguage():formatDate('U'))
@@ -82,22 +87,22 @@ local function setName(set)
     return row and row.bonus0.stat or tostring(set)
 end
 
--- The calendar: each day of the game's week and the next, its box and its set.
+-- The calendar: each day drawn, its box and its set, dated for the gadget.
 function p.calendar(frame)
     local d = data()
     local c = d.calendar
     local now = today()
-    local root = c.weekLength * math.floor((now + c.weekShift) / c.weekLength) - c.weekShift
     local lang = mw.getContentLanguage()
     local rows = {}
-    for day = root, root + c.weekLength * WEEKS_SHOWN - 1 do
+    for day = now, now + c.weekLength * WEEKS_DRAWN - 1 do
         local box = d.boxes[drawn(day) + 1]
         local starts = c.dayStart + day * c.dayLength
         rows[#rows + 1] = {
             key = tostring(day),
+            line = T.dated(starts, starts + c.dayLength),
             cells = {
                 date = lang:formatDate('D j M', '@' .. starts),
-                today = day == now and '✔' or '',
+                today = T.today(DAYS_SHOWN),
                 set = setName(drawn(day + c.skillShift)),
                 rewards = box and T.amount(box.quantity) or '&mdash;',
             },
