@@ -68,7 +68,8 @@ local function atRotation(row, rotation)
     if not rotation then return row end
     local best
     for _, entry in ipairs(row.history or {}) do
-        if entry.through >= rotation and (not best or entry.through < best.through) then best = entry end
+        -- An entry with no rotation (a build no rotation showed) matches none.
+        if entry.through and entry.through >= rotation and (not best or entry.through < best.through) then best = entry end
     end
     if not best then return row end
     -- A row's fields the data publishes once are found through its metatable, so it is
