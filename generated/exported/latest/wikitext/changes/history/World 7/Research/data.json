@@ -1,0 +1,8349 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 7",
+ "system": "Research",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "Stickery Crowns",
+       "key": "67",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Sticky Crowns",
+         "after": "Stickery Crowns"
+        }
+       ]
+      },
+      {
+       "name": "Menagerie Missionary",
+       "key": "164",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks + more Missions for the Luminous Menagerie, so you can claim more shells and rank up!<br>Also, +{8 per level}% hourly Lumi Gains"
+        },
+        {
+         "label": "At level 4",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|32}}"
+        }
+       ]
+      },
+      {
+       "name": "Lil' Baby Menagerie",
+       "key": "165",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Adds a baby menagerie jellyfish here in town for quick access to the Luminous Menagerie!<br>Also boosts hourly Lumi Gains by {1 + 0.05 per level}x"
+        },
+        {
+         "label": "At level 4",
+         "before": "{{Numdisplay|1.04}}",
+         "after": "{{Numdisplay|1.2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 6275
+  },
+  {
+   "build": "1.22",
+   "old": "1.21",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "Cellular Warfare",
+       "key": "185",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Multiplies all damage dealt by your cells during operations by {1 + 0.05 per level}x<br>A true operator must consider the indirect bloodcell gain..."
+        },
+        {
+         "label": "At level 4",
+         "before": "{{Numdisplay|1.04}}",
+         "after": "{{Numdisplay|1.2}}"
+        }
+       ]
+      },
+      {
+       "name": "Daily Operating Procedure",
+       "key": "186",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "before": "{1 per level}",
+         "after": "{2 per level}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Gives you + more operations to start every day at the Jelly Operator game!"
+        },
+        {
+         "label": "At level 4",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Jelly Operator Linguistics",
+       "key": "187",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "You can now speak to the Jelly found in the Jellofish map to play the Jelly Operator game!<br>Also, {1 + 0.1 per level}x more Bloodcells gained from operations!"
+        },
+        {
+         "label": "At level 4",
+         "before": "{{Numdisplay|1.04}}",
+         "after": "{{Numdisplay|1.4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 8340
+  },
+  {
+   "build": "1.21",
+   "old": "1.20d",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "Masterclass Research",
+       "key": "150",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "Reduces the cost of all Masterclass upgrades by {10 per level}% every day, FOREVER! Total Reduction:-&%",
+         "after": "Reduces the cost of all OG Masterclass upgrades (DB, WW, AC) by {10 per level}% every day, FOREVER! Total Reduction:-&%"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 2355
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "new": [
+      {
+       "name": "Royal Rewards",
+       "key": "191",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Regal Mobs now have a {10 per level}% chance to give +3 kills for your Royal Guardian's Orb of Virisimilitude instead of simply +2 kills"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Name",
+       "key": "old 239",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "before": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 1",
+         "before": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 4055
+  },
+  {
+   "build": "1.17",
+   "old": "1.16",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "new": [
+      {
+       "name": "Masterius Cookerius",
+       "key": "190",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Multiplies your EXP gain for Cooking Mastery, a feature unlocked at Rift 61, by a massive {1 + 0.75 per level}x<br>Also gives + Yellow PTS to spend on Meals!"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Name",
+       "key": "old 239",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "before": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 1",
+         "before": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 4185
+  },
+  {
+   "build": "1.12",
+   "old": "1.11a",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "Equinox Nightmares",
+       "key": "86",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks new dreams to complete at the Equinox Valley in World 3!<br>Also boosts Equinox Bar Fill Rate by {1 + 0.2 per level}x"
+        },
+        {
+         "label": "At level 3",
+         "before": "{{Numdisplay|1.03}}",
+         "after": "{{Numdisplay|1.6}}"
+        }
+       ]
+      },
+      {
+       "name": "Revival of the Undead Battalion",
+       "key": "105",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Your Sailing Boats turn into the Undead Battalion at LV 400+ These boats find 3x more Treasure, are 3x faster, and have 3x higher Artifact Find Chance!"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 4370
+  },
+  {
+   "build": "1.11",
+   "old": "1.10",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "Better Button",
+       "key": "125",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All button bonuses are +{5 per level}% bigger, which is ballin' since all button upgrades sans Class EXP are multiplicative!"
+        },
+        {
+         "label": "At level 3",
+         "before": "{{Numdisplay|3}}",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Insta Skips",
+       "key": "126",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Every week, you get + Insta uses for The Button on the Mantaray map, which let you skip the current demand.<br>Also, +{3 per level}% chance for +1 use every day"
+        },
+        {
+         "label": "At level 2",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 5545
+  },
+  {
+   "build": "1.10",
+   "old": "1.09a",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "The Maw",
+       "key": "106",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks a new island in Sailing, THE MAW!<br>Also, {1 + 0.25 per level}x Artifact Find Chance. You'll need it."
+        },
+        {
+         "label": "At level 4",
+         "before": "{{Numdisplay|1.04}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Shakin' It",
+       "key": "188",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Every day, you get another + extra uses for ALL your shakers at the Sushi Station!<br>And +{1 per level}% chance for free use when using Shakers!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Sushi Station Linguistics",
+       "key": "189",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "You can now speak to the knife found in the map past Glimbo to play the Sushi Station game!<br>Also, {1 + 0.25 per level}x more Bucks gained from your Sushi!"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Name",
+       "key": "old 238",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "before": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 1",
+         "before": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "old 239",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "before": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 1",
+         "before": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 9850
+  },
+  {
+   "build": "1.09",
+   "old": "1.08",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "Minehead Copium",
+       "key": "166",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "If your 1st click is on a depth charge, 50% chance it wiggles and doesn't count! Happens up to times per game.<br>Also, +{15 per level}% Minehead Currency gain!"
+        },
+        {
+         "label": "At level 4",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 3240
+  },
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "Risky Strategy",
+       "key": "146",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Your Minehead Damage is boosted by +{10 per level}% for every tile revealed in a single turn. This resets at the start of every turn."
+        },
+        {
+         "label": "At level 2",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 3100
+  },
+  {
+   "build": "1.06",
+   "old": "1.05a",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "changed": [
+      {
+       "name": "Smart Eye",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Raises the minimum possible Roll by +1 for each failed Roll, up to +$. This resets back to 0 upon a successful Roll. Also +{5 per level}% Research EXP Gain."
+        },
+        {
+         "label": "At level 3",
+         "before": "{{Numdisplay|3}}",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Sharp Eye",
+       "key": "51",
+       "picture": "Sharp Eye.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "Increase the max possible Roll while searching for new obstervations by + , and +{5 per level}% Research EXP gain!",
+         "after": "Increase the max possible Roll while searching for new observations by + , and +{5 per level}% Research EXP gain!"
+        }
+       ]
+      },
+      {
+       "name": "Game Design 102",
+       "key": "94",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Design problem, why would players level up old Observations? How about... +{1 per level}% Research EXP per TOTAL Observation LV!"
+        }
+       ]
+      },
+      {
+       "name": "Glimbo Insider Trading Secrets",
+       "key": "168",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "+{1 per level}% Drop Rate TRUE Multi per 25 Glimbo Trades!",
+         "after": "+{1 per level}% Drop Rate TRUE Multi per 100 Glimbo Trades!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Divine Design",
+       "key": "173",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "<. Also, +{25 per level}% Drop Rate."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Name",
+       "key": "old 239",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "before": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 1",
+         "before": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    },
+    {
+     "name": "Shape",
+     "changed": [
+      {
+       "name": "White Moon",
+       "key": "White Moon",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|12}}",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Screen text",
+         "before": "Multiplies Grid Bonuses by 1.12x",
+         "after": "Multiplies Grid Bonuses by 1.30x"
+        }
+       ]
+      },
+      {
+       "name": "Pink Heart",
+       "key": "Pink Heart",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|30}}",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Screen text",
+         "before": "Multiplies Grid Bonuses by 1.30x",
+         "after": "Multiplies Grid Bonuses by 1.35x"
+        }
+       ]
+      },
+      {
+       "name": "Bat Symbol",
+       "key": "Bat Symbol",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|75}}",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Screen text",
+         "before": "Multiplies Grid Bonuses by 1.75x",
+         "after": "Multiplies Grid Bonuses by 1.60x"
+        }
+       ]
+      }
+     ],
+     "table": "Research Shape",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchShapeRepo"
+    }
+   ],
+   "size": 14965
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Observation Colour",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|149}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|148}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|148}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|152}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|116}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|99}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|116}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|187}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|207}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|204}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|167}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|93}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|77}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|115}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|239}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|202}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|47}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|225}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|225}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|47}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|47}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|151}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|69}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|138}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|195}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|137}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|46}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|118}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|104}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|121}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|110}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|96}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|113}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|102}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|88}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|105}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|94}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|97}}"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|72}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|89}}"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|78}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|64}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|81}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|73}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|48}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|65}}"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|54}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|57}}"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|49}}"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|41}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|33}}"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Green",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|17}}"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Red",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Blue",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Settled",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Observation Colour",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ObservationColourRepo",
+     "arrived": true
+    },
+    {
+     "name": "Grid Bonus",
+     "new": [
+      {
+       "name": "Name",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "36",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "37",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "38",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "39",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "40",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "41",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "42",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "43",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "44",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "45",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "46",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Sticker-it To Em!",
+       "key": "47",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks a new TRUE Damage Multiplier as shown in the Sticker Depot, which goes up by +{1 per level}% for every Sticker you find!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Materials Science",
+       "key": "48",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Reduces the Cycle Time for the Polymerization tab in the Refinery by {25 per level}%"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Polymer Refinery",
+       "key": "49",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks a new tab in the Refinery, POLYMERIZATION! Also, +{5 per level}% faster refinery cycles for ALL tabs!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Pts Every Ten",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Get + extra Research PTS every 10 Research LVs! Also, +{5 per level}% Research EXP Gain!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Sharp Eye",
+       "key": "51",
+       "picture": "Sharp Eye.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Increase the max possible Roll while searching for new obstervations by + , and +{5 per level}% Research EXP gain!"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Holding Onto You",
+       "key": "52",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Twists the Kaleidoscope behind both of your eyes, increasing their effect by +{10 per level}%"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "53",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "54",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "55",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "56",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "57",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "58",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "59",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "60",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "61",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "62",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "63",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "64",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "65",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "66",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Sticky Crowns",
+       "key": "67",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "For every King Rat Crown you reclaim, your Megacrop growth chance goes up by {25 per level}%."
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Boony Crowns",
+       "key": "68",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "For every King Rat Crown you reclaim, all your stickers gives {1 per level}% higher bonuses."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Adequate Sized, Actually",
+       "key": "69",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All Tiny Cogs you get have a {50 per level}% chance be 1 Tier higher than they otherwise would've been! Huge, honestly!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Takin' Notes",
+       "key": "70",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Multiplies Research EXP gain by {1 + 0.12 per level}x, TRUE multiplier style! So this bonus will never be additive!"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|1.48}}"
+        }
+       ]
+      },
+      {
+       "name": "Powered Down Research",
+       "key": "71",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Further increases your Research AFK Gains rate by +{1 per level}%, in your unending quest for 100%"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Kaleidoscope",
+       "key": "72",
+       "picture": "Kaleidoscope.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Gives + Kaleidoscopes to use for Observations! Also, +{5 per level}% Kaleidoscope effect!"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "73",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "74",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "75",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "76",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "77",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "78",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "79",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "80",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "81",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "82",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "83",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "84",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "85",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "86",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Gaming Zuperbits",
+       "key": "87",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks the Zuperbits page of Superbits in Gaming! Yea, you ain't done with those just yet! Also gives {1 + 2 per level}x Gaming Bit Multi!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Sticker Depot",
+       "key": "88",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks the Sticker mechanic for Farming! Also, boosts Megacrop growth chance by {1 + 0.5 per level}x"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|2.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Tiny Cogs",
+       "key": "89",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks the Tiny Cog board, and generates a single Tiny Cog per day! Also boosts Flaggy Rate by {1 + 2 per level}x"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "Observationalistic",
+       "key": "90",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Gives you + more Daily Rolls for getting new Observations! Also, +{1 per level}% Research EXP gain!"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Optical Monocle",
+       "key": "91",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Gives + Optical Monocles to use for Observations! Also +{1 per level}% Insight EXP gain, to level up your Observations faster with!"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Oracular Spectacular",
+       "key": "92",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Taking only what you need from it, your Optical Monocles generate +{25 per level}% more Insight!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Game Design 101",
+       "key": "93",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Psst... you forgot to give Observation LV a purpose while helping Lava research new content! How about you do... Observations give {1 + 0.04 per level}x more EXP per LV!"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|1.12}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "94",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "95",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "96",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "97",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "98",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "99",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "101",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "102",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "103",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "104",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "105",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "106",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Palettable Crowns",
+       "key": "107",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% Palette Luck for every King Rat Crown you reclaim."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Rat King of Olde",
+       "key": "108",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "You can now buy the Rat King from the Import Shop in Gaming! Also, +{25 per level}% King Tokens per hour!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Transcendent Artifacts",
+       "key": "109",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks Transcendent Sailing Artifacts tier, and boosts Artifact Find Chance by a smol +{25 per level}%"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "All Night Studying",
+       "key": "110",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Boosts Research EXP gain by +{50 per level}%<br>You'll be filling out this Grid in no time at all!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Research AFK Gains",
+       "key": "111",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% Research AFK Gains. This affects OFFLINE gains for Research, Minehead, Insight... everything Research related!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "See 'Em All",
+       "key": "112",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% Research EXP gain per Observation found!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "113",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "114",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "115",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "116",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "117",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "118",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "119",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "120",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "121",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "122",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "123",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "124",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "125",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "126",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Eclectoplasmaticism",
+       "key": "127",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "What kind of word is Eclectopl... whatever, this gives you +{1 per level}% TRUE DMG Multi per Eclectic Sigil!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Eclectic Sigils",
+       "key": "128",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{10 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Sigils can be upgraded a 5th time to Eclectic!<br>NOTE:You must defeat Lore Boss 7 in Spelunking first!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Mr Minehead Linguistics",
+       "key": "129",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "You can now speak to Mr Minehead and play his Depth Charge game! Also, +{10 per level} base Minehead Currency/hr"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Legendary Yellow Fever",
+       "key": "130",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Raises the Max LV of certain Yellow Legend Talents by + . Also, {1 + 0.05 per level}x Class EXP gain!"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|1.15}}"
+        }
+       ]
+      },
+      {
+       "name": "Legendary Red Fever",
+       "key": "131",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Raises the Max LV of certain Red Legend Talents by + .<br>Also, {1 + 0.05 per level}x Class EXP gain!"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|1.15}}"
+        }
+       ]
+      },
+      {
+       "name": "Legendary Brown Fever",
+       "key": "132",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Raises the Max LV of certain Brown Legend Talents by + . Also, {1 + 0.05 per level}x Class EXP gain!"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|1.15}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "133",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "134",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "135",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "136",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "137",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "138",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "139",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "140",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "141",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "142",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "143",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "144",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "145",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "146",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Depth Charge Rematch!",
+       "key": "147",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Gives you + more tries every day at Mr Minehead's Depth Charge! Also, +{25 per level}% Minehead Currency/hr"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "More of that Minehead Money Pls",
+       "key": "148",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Multiplies Minehead Currency/hr by {1 + 0.25 per level}x"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Glimbo Linguistics",
+       "key": "149",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "You can now speak to Glimbo, and make trades with him! Also boosts coins dropped by monsters by {1 + 0.15 per level}x!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1.15}}"
+        }
+       ]
+      },
+      {
+       "name": "Masterclass Research",
+       "key": "150",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Reduces the cost of all Masterclass upgrades by {10 per level}% every day, FOREVER! Total Reduction:-&%"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Spelunking Research",
+       "key": "151",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Boosts Spelunking POW by +{25 per level}% every day, FOREVER!<br>Total Boost:^x POW"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Legendary Green Fever",
+       "key": "152",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Raises the Max LV of certain Green Legend Talents by + . Also, {1 + 0.05 per level}x Class EXP gain!"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|1.15}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "153",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "154",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "155",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "156",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "157",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "158",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "159",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "160",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "161",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "162",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "163",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "164",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "165",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "166",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Minehead Damagio",
+       "key": "167",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Multiplies all damage you deal in Mr Minehead's Depth Charge by {1 + 0.15 per level}x"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|1.45}}"
+        }
+       ]
+      },
+      {
+       "name": "Glimbo Insider Trading Secrets",
+       "key": "168",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% Drop Rate TRUE Multi per 25 Glimbo Trades!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Glimbo BOGO Offer",
+       "key": "169",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Some of Glimbo's trades give + additional LVs! This works retroactively. Also, {1 + 0.1 per level}x Coin gain"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|1.2}}"
+        }
+       ]
+      },
+      {
+       "name": "All Quick All Done",
+       "key": "170",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Every day, the first 'All Quick' use at the MSA in World 3 gives {1 + 0.5 per level}x more Souls and EXP!"
+        },
+        {
+         "label": "At level 3",
+         "after": "{{Numdisplay|2.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Day 'N' Nite",
+       "key": "171",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Increases the Max LV of all Day and Night Market upgrades by +{50 per level}"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Well Dressed",
+       "key": "172",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "The first MISC Bonus on your Attire Equipment (i.e. Clothing) gives {1 + 0.25 per level}x more bonus!"
+        },
+        {
+         "label": "At level 2",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "173",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "174",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "175",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "176",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "177",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "178",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "179",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "180",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "181",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "182",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "183",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "184",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "185",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "186",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "187",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "188",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "189",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "190",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "191",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "192",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "193",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "194",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "195",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "196",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "197",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "198",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "199",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "200",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "201",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "202",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "203",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "204",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "205",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "206",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "207",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "208",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "209",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "210",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "211",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "212",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "213",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "214",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "215",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "216",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "217",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "218",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "219",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "220",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "221",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "222",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "223",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "224",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "225",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "226",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "227",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "228",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "229",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "230",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "231",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "232",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "233",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "234",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "235",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "236",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "237",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "238",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Name",
+       "key": "239",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "desc"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo",
+     "arrived": true
+    },
+    {
+     "name": "Magnifier",
+     "new": [
+      {
+       "name": "Magnifying Glass",
+       "key": "0",
+       "picture": "Magnifying Glass.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "When placed on an observation, this lens will give you Research EXP!"
+        }
+       ]
+      },
+      {
+       "name": "Optical Monocle",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "When placed on an observation, this lens will give insight for that observation, which levels it up over time!"
+        }
+       ]
+      },
+      {
+       "name": "Kaleidoscope",
+       "key": "2",
+       "picture": "Kaleidoscope.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "When placed on an observation, all adjacent lenses will be x% more powerful!"
+        }
+       ]
+      }
+     ],
+     "table": "Research Magnifier",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchMagnifierRepo",
+     "arrived": true
+    },
+    {
+     "name": "Posty Note",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds a new Magnifier for you to use! Drag it around just like you do with your other magnifier!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|-140}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|-10}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds a new shape to your Research Grid, which boosts the bonuses of all squares it touches!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|-129}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|125}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|69}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds another shape to your Research Grid! Keep in mind, each grid upgrade can only be boosted by one shape at a time. No point in overlapping shapes!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|239}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|-127}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|244}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You can now place TWO magnifiers on the same Observation!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|-126}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|158}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds another shape to your Research Grid!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|-127}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|114}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|-2}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|181}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|180}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You now get an additional Grid Point every 10 Research Levels!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|289}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|-131}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|-5}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|362}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You can now place THREE magnifiers on the same Observation!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|265}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|-135}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|294}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|142}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds another shape to your Research Grid!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|-130}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|190}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|-3}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|267}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You can now rotate your shapes! You'll find the rotation buttons after selecting a shape."
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|396}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|-128}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|473}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds yet another Magnifier to your Clipboard! Those Observations wont observe themselves!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|438}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|-128}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|435}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|144}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds another shape to your Research Grid!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|-128}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|230}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|136}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|271}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|110}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You can now place TWENTY magnif.... wait, wait no, I meant four... FOUR magnifiers on the same Observation!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|-130}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|240}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|-3}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|273}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|267}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|120}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds an additional Magnifier to your Clipboard!"
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|272}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|-132}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|382}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|244}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+1 Magnifier! Bro why you even clicking on this one, you absolutely knew what this did from the picture..."
+        },
+        {
+         "label": "Start x",
+         "after": "{{Numdisplay|426}}"
+        },
+        {
+         "label": "Start y",
+         "after": "{{Numdisplay|-138}}"
+        },
+        {
+         "label": "Angle",
+         "after": "{{Numdisplay|-11}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|496}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|260}}"
+        },
+        {
+         "label": "Research level",
+         "after": "{{Numdisplay|140}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Posty Note",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchPostyNoteRepo",
+     "arrived": true
+    },
+    {
+     "name": "Shape",
+     "new": [
+      {
+       "name": "Purple Diamond",
+       "key": "Purple Diamond",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies highlighted bonuses by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.25x"
+        },
+        {
+         "label": "Vertices",
+         "after": "16,0;32,29;16,59;0,30"
+        },
+        {
+         "label": "Size",
+         "after": "33,60"
+        }
+       ]
+      },
+      {
+       "name": "Blue Circle",
+       "key": "Blue Circle",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies highlighted bonuses by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.15x"
+        },
+        {
+         "label": "Vertices",
+         "after": "29,0;45,5;55,16;58,28;54,44;47,52;31,58;15,54;4,44;0,30;3,16;14,4"
+        },
+        {
+         "label": "Size",
+         "after": "59,59"
+        }
+       ]
+      },
+      {
+       "name": "Green Microsquare",
+       "key": "Green Microsquare",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies highlighted bonuses by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.50x"
+        },
+        {
+         "label": "Vertices",
+         "after": "1,1;31,1;31,31;1,31"
+        },
+        {
+         "label": "Size",
+         "after": "33,33"
+        }
+       ]
+      },
+      {
+       "name": "Cyan Hexagon",
+       "key": "Cyan Hexagon",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Research EXP per highlighted bonus"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.20x"
+        },
+        {
+         "label": "Vertices",
+         "after": "17,0;58,0;75,33;58,67;17,67;0,34"
+        },
+        {
+         "label": "Size",
+         "after": "76,68"
+        }
+       ]
+      },
+      {
+       "name": "Golden Rectangle",
+       "key": "Golden Rectangle",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies highlighted bonuses by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.20x"
+        },
+        {
+         "label": "Vertices",
+         "after": "0,0;111,0;111,80;0,80"
+        },
+        {
+         "label": "Size",
+         "after": "111,83"
+        }
+       ]
+      },
+      {
+       "name": "Orange Star",
+       "key": "Orange Star",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies highlighted bonuses by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.35x"
+        },
+        {
+         "label": "Vertices",
+         "after": "42,0;53,26;83,29;63,50;71,80;42,67;12,80;20,50;0,29;30,26"
+        },
+        {
+         "label": "Size",
+         "after": "84,82"
+        }
+       ]
+      },
+      {
+       "name": "Maroon Triangle",
+       "key": "Maroon Triangle",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Research EXP per highlighted bonus"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.25x"
+        },
+        {
+         "label": "Vertices",
+         "after": "110,0;141,63;0,58"
+        },
+        {
+         "label": "Size",
+         "after": "142,64"
+        }
+       ]
+      },
+      {
+       "name": "White Moon",
+       "key": "White Moon",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies highlighted bonuses by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.12x"
+        },
+        {
+         "label": "Vertices",
+         "after": "62,0;92,8;103,21;67,18;46,30;35,52;37,82;48,99;71,109;102,105;100,113;86,122;65,127;40,123;20,110;5,90;0,70;2,45;15,22;36,6"
+        },
+        {
+         "label": "Size",
+         "after": "104,128"
+        }
+       ]
+      },
+      {
+       "name": "Pink Heart",
+       "key": "Pink Heart",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies highlighted bonuses by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.30x"
+        },
+        {
+         "label": "Vertices",
+         "after": "20,0;31,3;35,7;39,3;50,0;63,5;70,19;64,34;35,63;4,32;0,18;7,5"
+        },
+        {
+         "label": "Size",
+         "after": "71,64"
+        }
+       ]
+      },
+      {
+       "name": "Bat Symbol",
+       "key": "Bat Symbol",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies highlighted bonuses by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Screen text",
+         "after": "Multiplies Grid Bonuses by 1.75x"
+        },
+        {
+         "label": "Vertices",
+         "after": "14,0;33,10;40,0;47,11;55,11;62,0;69,10;88,0;102,25;99,30;102,34;89,60;57,45;51,54;45,45;13,60;0,34;3,30;0,25"
+        },
+        {
+         "label": "Size",
+         "after": "103,61"
+        }
+       ]
+      }
+     ],
+     "table": "Research Shape",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchShapeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 460660,
+   "arrived": true
+  }
+ ]
+}

@@ -1,0 +1,1205 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "stamps": {
+  "Combat Stamp": [
+   {
+    "name": "Sword Stamp",
+    "internal": "StampA1",
+    "text": "+{ Base Damage",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Heart Stamp",
+    "internal": "StampA2",
+    "text": "+{ Base HP",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Mana Stamp",
+    "internal": "StampA3",
+    "text": "+{ Base MP",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Tomahawk Stamp",
+    "internal": "StampA4",
+    "text": "+{% Total Damage",
+    "curve": {
+     "kind": "decay",
+     "x1": 6,
+     "x2": 40
+    }
+   },
+   {
+    "name": "Target Stamp",
+    "internal": "StampA5",
+    "text": "+{ Base Accuracy",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Shield Stamp",
+    "internal": "StampA6",
+    "text": "+{ Base Defence",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Longsword Stamp",
+    "internal": "StampA7",
+    "text": "+{ Base Damage",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Kapow Stamp",
+    "internal": "StampA8",
+    "text": "+{% Critical Damage",
+    "curve": {
+     "kind": "decay",
+     "x1": 8,
+     "x2": 40
+    }
+   },
+   {
+    "name": "Fist Stamp",
+    "internal": "StampA9",
+    "text": "+{ STR",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Battleaxe Stamp",
+    "internal": "StampA10",
+    "text": "+{% Total Damage",
+    "curve": {
+     "kind": "decay",
+     "x1": 10,
+     "x2": 40
+    }
+   },
+   {
+    "name": "Agile Stamp",
+    "internal": "StampA11",
+    "text": "+{ AGI",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Vitality Stamp",
+    "internal": "StampA12",
+    "text": "+{ Base HP",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Book Stamp",
+    "internal": "StampA13",
+    "text": "+{ WIS",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Manamoar Stamp",
+    "internal": "StampA14",
+    "text": "+{ Base MP",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Clover Stamp",
+    "internal": "StampA15",
+    "text": "+{ LUK",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Scimitar Stamp",
+    "internal": "StampA16",
+    "text": "+{ Base Damage",
+    "curve": {
+     "kind": "add",
+     "per": 3
+    }
+   },
+   {
+    "name": "Bullseye Stamp",
+    "internal": "StampA17",
+    "text": "+{ Base Accuracy.",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Feather Stamp",
+    "internal": "StampA18",
+    "text": "+{% Movement Speed",
+    "curve": {
+     "kind": "decay",
+     "x1": 5,
+     "x2": 50
+    }
+   },
+   {
+    "name": "Polearm Stamp",
+    "internal": "StampA19",
+    "text": "+{% Total Damage",
+    "curve": {
+     "kind": "decay",
+     "x1": 16,
+     "x2": 40
+    }
+   },
+   {
+    "name": "Violence Stamp",
+    "internal": "StampA20",
+    "text": "+{ STR",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Buckler Stamp",
+    "internal": "StampA21",
+    "text": "+{ Base Defence",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Hermes Stamp",
+    "internal": "StampA22",
+    "text": "+{ AGI",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Sukka Foo",
+    "internal": "StampA23",
+    "text": "+{% Damage Toward Bosses",
+    "curve": {
+     "kind": "decay",
+     "x1": 20,
+     "x2": 60
+    }
+   },
+   {
+    "name": "Arcane Stamp",
+    "internal": "StampA24",
+    "text": "+{ WIS",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Avast Yar Stamp",
+    "internal": "StampA25",
+    "text": "+{ Base Damage",
+    "curve": {
+     "kind": "add",
+     "per": 6
+    }
+   },
+   {
+    "name": "Steve Sword",
+    "internal": "StampA26",
+    "text": "+{% Total Damage. Also grats on 1 million followers!",
+    "curve": {
+     "kind": "decay",
+     "x1": 20,
+     "x2": 60
+    }
+   },
+   {
+    "name": "Blover Stamp",
+    "internal": "StampA27",
+    "text": "+{ LUK",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Stat Graph Stamp",
+    "internal": "StampA28",
+    "text": "+{ All Stats. ''All Stats'' means STR, AGI, WIS, and LUK",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Gilded Axe Stamp",
+    "internal": "StampA29",
+    "text": "+{ Base Damage",
+    "curve": {
+     "kind": "add",
+     "per": 8
+    }
+   },
+   {
+    "name": "Diamond Axe Stamp",
+    "internal": "StampA30",
+    "text": "+{% Total Damage",
+    "curve": {
+     "kind": "decay",
+     "x1": 20,
+     "x2": 60
+    }
+   },
+   {
+    "name": "Tripleshot Stamp",
+    "internal": "StampA31",
+    "text": "+{ Base Accuracy",
+    "curve": {
+     "kind": "add",
+     "per": 3
+    }
+   },
+   {
+    "name": "Blackheart Stamp",
+    "internal": "StampA32",
+    "text": "+{ Base HP",
+    "curve": {
+     "kind": "add",
+     "per": 10
+    }
+   },
+   {
+    "name": "Maxo Slappo Stamp",
+    "internal": "StampA33",
+    "text": "+{ STR",
+    "curve": {
+     "kind": "add",
+     "per": 4
+    }
+   },
+   {
+    "name": "Sashe Sidestamp",
+    "internal": "StampA34",
+    "text": "+{ AGI",
+    "curve": {
+     "kind": "add",
+     "per": 4
+    }
+   },
+   {
+    "name": "Intellectostampo",
+    "internal": "StampA35",
+    "text": "+{ WIS",
+    "curve": {
+     "kind": "add",
+     "per": 4
+    }
+   },
+   {
+    "name": "Conjocharmo Stamp",
+    "internal": "StampA36",
+    "text": "+{ LUK",
+    "curve": {
+     "kind": "add",
+     "per": 4
+    }
+   },
+   {
+    "name": "Dementia Sword Stamp",
+    "internal": "StampA37",
+    "text": "+{% Total Damage",
+    "curve": {
+     "kind": "decay",
+     "x1": 25,
+     "x2": 80
+    }
+   },
+   {
+    "name": "Golden Sixes Stamp",
+    "internal": "StampA38",
+    "text": "+{% Drop Rate",
+    "curve": {
+     "kind": "decay",
+     "x1": 20,
+     "x2": 80
+    }
+   },
+   {
+    "name": "Stat Wallstreet Stamp",
+    "internal": "StampA39",
+    "text": "+{ All Stats.",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Void Sword Stamp",
+    "internal": "StampA40",
+    "text": "+{ Base Damage",
+    "curve": {
+     "kind": "add",
+     "per": 12
+    }
+   },
+   {
+    "name": "Void Axe Stamp",
+    "internal": "StampA41",
+    "text": "+{% Total Damage",
+    "curve": {
+     "kind": "decay",
+     "x1": 35,
+     "x2": 200
+    }
+   },
+   {
+    "name": "Captalist Stats Stamp",
+    "internal": "StampA42",
+    "text": "+{% All Stats",
+    "curve": {
+     "kind": "decay",
+     "x1": 5,
+     "x2": 100
+    }
+   },
+   {
+    "name": "Splosion Stamp",
+    "internal": "StampA43",
+    "text": "+{% Total Damage",
+    "curve": {
+     "kind": "decay",
+     "x1": 50,
+     "x2": 200
+    }
+   },
+   {
+    "name": "Gud EXP Stamp",
+    "internal": "StampA44",
+    "text": "+{% Class EXP Multi",
+    "curve": {
+     "kind": "decay",
+     "x1": 4,
+     "x2": 200
+    }
+   }
+  ],
+  "Skills Stamp": [
+   {
+    "name": "Pickaxe Stamp",
+    "internal": "StampB1",
+    "text": "+{ Base Mining Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Hatchet Stamp",
+    "internal": "StampB2",
+    "text": "+{ Base Choppin' Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Anvil Zoomer Stamp",
+    "internal": "StampB3",
+    "text": "+{% Anvil Production Speed. This affects the 'Produce' tab within the anvil.",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Lil' Mining Baggy Stamp",
+    "internal": "StampB4",
+    "text": "+{% Carrying Capacity for Mining Items",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Twin Ores Stamp",
+    "internal": "StampB5",
+    "text": "+{% Multi-Ore Chance",
+    "curve": {
+     "kind": "decay",
+     "x1": 15,
+     "x2": 40
+    }
+   },
+   {
+    "name": "Choppin' Bag Stamp",
+    "internal": "StampB6",
+    "text": "+{% Carrying Capacity for Choppin' Items",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Duplogs Stamp",
+    "internal": "StampB7",
+    "text": "+{% Multi-Log Chance",
+    "curve": {
+     "kind": "decay",
+     "x1": 15,
+     "x2": 40
+    }
+   },
+   {
+    "name": "Matty Bag Stamp",
+    "internal": "StampB8",
+    "text": "+{% Carrying Capacity for Material Items",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Smart Dirt Stamp",
+    "internal": "StampB9",
+    "text": "+{% Mining Exp Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Cool Diggy Tool Stamp",
+    "internal": "StampB10",
+    "text": "+{ Base Mining Efficicency",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "High IQ Lumber Stamp",
+    "internal": "StampB11",
+    "text": "+{% Choppin Exp Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Swag Swingy Tool Stamp",
+    "internal": "StampB12",
+    "text": "+{ Base Choppin' Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Alch Go Brrr Stamp",
+    "internal": "StampB13",
+    "text": "+{% Alchemy Speed",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Brainstew Stamps",
+    "internal": "StampB14",
+    "text": "+{% Alchemy Exp Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Drippy Drop Stamp",
+    "internal": "StampB15",
+    "text": "+{% Liquid Regen Speed in Alchemy",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Droplots Stamp",
+    "internal": "StampB16",
+    "text": "+{ Cap for all Liquids in Alchemy",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Fishing Rod Stamp",
+    "internal": "StampB17",
+    "text": "+{ Base Fishing Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Fishhead Stamp",
+    "internal": "StampB18",
+    "text": "+{% Fishing Exp Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Catch Net Stamp",
+    "internal": "StampB19",
+    "text": "+{ Base Catching Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Fly Intel Stamp",
+    "internal": "StampB20",
+    "text": "+{% Catching Exp Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Bag o Heads Stamp",
+    "internal": "StampB21",
+    "text": "+{% Carry Capacity for Fishing Items",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Holy Mackerel Stamp",
+    "internal": "StampB22",
+    "text": "+{% Multi-Fish Chance",
+    "curve": {
+     "kind": "decay",
+     "x1": 20,
+     "x2": 40
+    }
+   },
+   {
+    "name": "Bugsack Stamp",
+    "internal": "StampB23",
+    "text": "+{% Carry Capacity for Catching Items",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Buzz Buzz Stamp",
+    "internal": "StampB24",
+    "text": "+{% Multi-Bug Chance",
+    "curve": {
+     "kind": "decay",
+     "x1": 20,
+     "x2": 40
+    }
+   },
+   {
+    "name": "Hidey Box Stamp",
+    "internal": "StampB25",
+    "text": "+{ Base Trapping Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Purp Froge Stamp",
+    "internal": "StampB26",
+    "text": "+{% Shiny Catch rate, multiplier",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Spikemouth Stamp",
+    "internal": "StampB27",
+    "text": "+{% Trapping Exp Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Shiny Crab Stamp",
+    "internal": "StampB28",
+    "text": "+{% Shiny Catch rate, multiplier",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Gear Stamp",
+    "internal": "StampB29",
+    "text": "+{% Building Speed",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Stample Stamp",
+    "internal": "StampB30",
+    "text": "+{% 3D Printer Sampling Size",
+    "curve": {
+     "kind": "decay",
+     "x1": 4,
+     "x2": 30
+    }
+   },
+   {
+    "name": "Saw Stamp",
+    "internal": "StampB31",
+    "text": "+{% Construction Exp Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Amplestample Stamp",
+    "internal": "StampB32",
+    "text": "+{% 3D Printer Sampling Size",
+    "curve": {
+     "kind": "decay",
+     "x1": 5,
+     "x2": 30
+    }
+   },
+   {
+    "name": "SpoOoky Stamp",
+    "internal": "StampB33",
+    "text": "+{ Base Worship Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Flowin Stamp",
+    "internal": "StampB34",
+    "text": "+{% Charge Rate per Hour, multiplier",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Prayday Stamp",
+    "internal": "StampB35",
+    "text": "+{% Max Charge",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Banked Pts Stamp",
+    "internal": "StampB36",
+    "text": "+{ Starting Points in Worship Tower Defense",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Cooked Meal Stamp",
+    "internal": "StampB37",
+    "text": "+{% Meal Cooking Speed",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Spice Stamp",
+    "internal": "StampB38",
+    "text": "+{% New Recipe Cooking Speed",
+    "curve": {
+     "kind": "add",
+     "per": 2
+    }
+   },
+   {
+    "name": "Ladle Stamp",
+    "internal": "StampB39",
+    "text": "+{ Cooking Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 25
+    }
+   },
+   {
+    "name": "Nest Eggs Stamp",
+    "internal": "StampB40",
+    "text": "+{% Breeding EXP Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Egg Stamp",
+    "internal": "StampB41",
+    "text": "+{% New Mob Chance",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Lab Tube Stamp",
+    "internal": "StampB42",
+    "text": "+{% Lab Exp Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Sailboat Stamp",
+    "internal": "StampB43",
+    "text": "+{% Sailing Speed",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Gamejoy Stamp",
+    "internal": "StampB44",
+    "text": "+{% Gaming EXP Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Divine Stamp",
+    "internal": "StampB45",
+    "text": "+{% Divinity EXP Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Multitool Stamp",
+    "internal": "StampB46",
+    "text": "+{ All Skill Efficiency",
+    "curve": {
+     "kind": "add",
+     "per": 10
+    }
+   },
+   {
+    "name": "Skelefish Stamp",
+    "internal": "StampB47",
+    "text": "+{% Fishing Efficiency per Fishing Lv",
+    "curve": {
+     "kind": "decay",
+     "x1": 0.2,
+     "x2": 20
+    }
+   },
+   {
+    "name": "Crop Evo Stamp",
+    "internal": "StampB48",
+    "text": "+{% Crop Evolution Chance",
+    "curve": {
+     "kind": "add",
+     "per": 5
+    }
+   },
+   {
+    "name": "Sneaky Peeky Stamp",
+    "internal": "StampB49",
+    "text": "+{% Sneaking EXP Gain",
+    "curve": {
+     "kind": "decay",
+     "x1": 50,
+     "x2": 150
+    }
+   },
+   {
+    "name": "Jade Mint Stamp",
+    "internal": "StampB50",
+    "text": "+{% Jade Coin Gain",
+    "curve": {
+     "kind": "add",
+     "per": 0.5
+    }
+   },
+   {
+    "name": "Summoner Stone Stamp",
+    "internal": "StampB51",
+    "text": "+{% Summoning EXP Gain",
+    "curve": {
+     "kind": "decay",
+     "x1": 50,
+     "x2": 150
+    }
+   },
+   {
+    "name": "White Essence Stamp",
+    "internal": "StampB52",
+    "text": "+{% White Essence Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Triad Essence Stamp",
+    "internal": "StampB53",
+    "text": "+{% G, Y, B Essence Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Dark Triad Essence Stamp",
+    "internal": "StampB54",
+    "text": "+{% P, R, C Essence Gain",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Amber Stamp",
+    "internal": "StampB55",
+    "text": "+{% Spelunking Amber gain",
+    "curve": {
+     "kind": "decay",
+     "x1": 30,
+     "x2": 150
+    }
+   },
+   {
+    "name": "Little Rock Stamp",
+    "internal": "StampB56",
+    "text": "+{% Spelunking Efficiency",
+    "curve": {
+     "kind": "decay",
+     "x1": 200,
+     "x2": 220
+    }
+   },
+   {
+    "name": "Hardhat Stamp",
+    "internal": "StampB57",
+    "text": "+{% Spelunking EXP Gain",
+    "curve": {
+     "kind": "decay",
+     "x1": 50,
+     "x2": 150
+    }
+   }
+  ],
+  "Misc Stamp": [
+   {
+    "name": "Questin Stamp",
+    "internal": "StampC1",
+    "text": "+{% Quest Exp",
+    "curve": {
+     "kind": "decay",
+     "x1": 70,
+     "x2": 50
+    }
+   },
+   {
+    "name": "Mason Jar Stamp",
+    "internal": "StampC2",
+    "text": "+{% Carry Capacity for ALL item types!",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Crystallin",
+    "internal": "StampC3",
+    "text": "+{% Crystal Monster Spawn Chance",
+    "curve": {
+     "kind": "decay",
+     "x1": 110,
+     "x2": 50
+    }
+   },
+   {
+    "name": "Arcade Ball Stamp",
+    "internal": "StampC4",
+    "text": "+{% Arcade Ball recharge rate",
+    "curve": {
+     "kind": "decay",
+     "x1": 50,
+     "x2": 100
+    }
+   },
+   {
+    "name": "Gold Ball Stamp",
+    "internal": "StampC5",
+    "text": "+{% reduced golden ball cost for upgrades",
+    "curve": {
+     "kind": "decay",
+     "x1": 40,
+     "x2": 100
+    }
+   },
+   {
+    "name": "Potion Stamp",
+    "internal": "StampC6",
+    "text": "+{% Effect from Boost Food, like Potions and stuff, like, such as!",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Golden Apple Stamp",
+    "internal": "StampC7",
+    "text": "+{% Effect from Golden Food. Sparkle sparkle!",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Ball Timer Stamp",
+    "internal": "StampC8",
+    "text": "+{hr Arcade Ball claim max time",
+    "curve": {
+     "kind": "decay",
+     "x1": 12,
+     "x2": 30
+    }
+   },
+   {
+    "name": "Card Stamp",
+    "internal": "StampC9",
+    "text": "+{% Card Drop Rate. Go get them cards boy-o!",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Forge Stamp",
+    "internal": "StampC10",
+    "text": "+{% Forge Max Capacity",
+    "curve": {
+     "kind": "decay",
+     "x1": 120,
+     "x2": 250
+    }
+   },
+   {
+    "name": "Vendor Stamp",
+    "internal": "StampC11",
+    "text": "+{% Shop Stock Quantity",
+    "curve": {
+     "kind": "decay",
+     "x1": 35,
+     "x2": 100
+    }
+   },
+   {
+    "name": "Sigil Stamp",
+    "internal": "StampC12",
+    "text": "+{% Sigil Charge rate",
+    "curve": {
+     "kind": "decay",
+     "x1": 40,
+     "x2": 150
+    }
+   },
+   {
+    "name": "Talent I Stamp",
+    "internal": "StampC13",
+    "text": "+{ Talent Points for Tab 1",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Talent II Stamp",
+    "internal": "StampC14",
+    "text": "+{ Talent Points for Tab 2",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Talent III Stamp",
+    "internal": "StampC15",
+    "text": "+{ Talent Points for Tab 3",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Talent IV Stamp",
+    "internal": "StampC16",
+    "text": "+{ Talent Points for Tab 4",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Talent V Stamp",
+    "internal": "StampC17",
+    "text": "+{ Talent Points for Tab 5",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Talent S Stamp",
+    "internal": "StampC18",
+    "text": "+{ Talent Points for Star Tab",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Multikill Stamp",
+    "internal": "StampC19",
+    "text": "+{% Base Multikill Rate, for all worlds.",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Biblio Stamp",
+    "internal": "StampC20",
+    "text": "+{% Talent Book Library Refresh Speed",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "DNA Stamp",
+    "internal": "StampC21",
+    "text": "+{% DNA gained from Splicing",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Refinery Stamp",
+    "internal": "StampC22",
+    "text": "+{% Faster refinery cycles",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Atomic Stamp",
+    "internal": "StampC23",
+    "text": "+{% Lower Atom Upgrade Costs",
+    "curve": {
+     "kind": "decay",
+     "x1": 20,
+     "x2": 80
+    }
+   },
+   {
+    "name": "Cavern Resource Stamp",
+    "internal": "StampC24",
+    "text": "+{% more Resources from all Caverns",
+    "curve": {
+     "kind": "decay",
+     "x1": 100,
+     "x2": 250
+    }
+   },
+   {
+    "name": "Study Hall Stamp",
+    "internal": "StampC25",
+    "text": "+{% Study rate for Bolaia",
+    "curve": {
+     "kind": "decay",
+     "x1": 30,
+     "x2": 160
+    }
+   },
+   {
+    "name": "Kruker Stamp",
+    "internal": "StampC26",
+    "text": "+{ daily Kattlekruk bubble LVs",
+    "curve": {
+     "kind": "add",
+     "per": 1
+    }
+   },
+   {
+    "name": "Corale Stamp",
+    "internal": "StampC27",
+    "text": "+{% Daily Coral gain for the Coral Reef",
+    "curve": {
+     "kind": "decay",
+     "x1": 10,
+     "x2": 150
+    }
+   }
+  ]
+ }
+}

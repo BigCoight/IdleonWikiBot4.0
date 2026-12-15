@@ -1,0 +1,204 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Account",
+ "system": "Character Slots",
+ "builds": [
+  {
+   "build": "1.15",
+   "old": "1.14a",
+   "tables": [
+    {
+     "name": "Slot",
+     "changed": [
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Family level required",
+         "after": "{{Numdisplay|5000}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Character Slot",
+     "place": [
+      "Account",
+      "Character Slots"
+     ],
+     "repository": "CharacterSlotRepo"
+    }
+   ],
+   "size": 1290
+  },
+  {
+   "build": "1.00f",
+   "old": "1.00e",
+   "tables": [
+    {
+     "name": "Slot",
+     "changed": [
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      }
+     ],
+     "table": "Character Slot",
+     "place": [
+      "Account",
+      "Character Slots"
+     ],
+     "repository": "CharacterSlotRepo"
+    }
+   ],
+   "size": 1220
+  },
+  {
+   "build": "1.00e",
+   "old": "1.00d",
+   "tables": [
+    {
+     "name": "Slot",
+     "changed": [
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Family level required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      }
+     ],
+     "table": "Character Slot",
+     "place": [
+      "Account",
+      "Character Slots"
+     ],
+     "repository": "CharacterSlotRepo"
+    }
+   ],
+   "size": 7270
+  }
+ ]
+}

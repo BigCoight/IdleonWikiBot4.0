@@ -77,6 +77,38 @@ export const initNamedBonusRepo = () => {
             "page": "Arcane Cultist",
             "family": "Account",
             "text": "The current map's Arcane Crystal multiplier, which grows with the kills on that map"
+        }),
+        new NamedBonusBase(9, <NamedBonusModel>{
+            "key": "CelestialSkullBonus:0",
+            "name": "Celestial Skulls (Class EXP)",
+            "system": "Deathnote",
+            "page": "Deathnote",
+            "family": "World 3",
+            "text": "+5% Class EXP multiplier for each Celestial Skull"
+        }),
+        new NamedBonusBase(10, <NamedBonusModel>{
+            "key": "CelestialSkullBonus:1",
+            "name": "Celestial Skulls (Drop Rarity)",
+            "system": "Deathnote",
+            "page": "Deathnote",
+            "family": "World 3",
+            "text": "+1% Drop Rarity multiplier for each Celestial Skull past 19"
+        }),
+        new NamedBonusBase(11, <NamedBonusModel>{
+            "key": "CelestialSkullBonus:2",
+            "name": "Celestial Skulls (Research EXP)",
+            "system": "Deathnote",
+            "page": "Deathnote",
+            "family": "World 3",
+            "text": "+3% Research EXP multiplier for each Celestial Skull past 39"
+        }),
+        new NamedBonusBase(12, <NamedBonusModel>{
+            "key": "CelestialSkulls:670",
+            "name": "Celestial Skulls (Multikill Tier)",
+            "system": "Deathnote",
+            "page": "Deathnote",
+            "family": "World 3",
+            "text": "+1 max Multikill damage tier for each Celestial Skull"
         })    
 ]
 }

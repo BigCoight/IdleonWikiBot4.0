@@ -1,0 +1,2319 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "family": {
+   "key": "class",
+   "notes": {
+    "page": "Data:Classes Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "class": "Warrior",
+     "text": "+{ TOTAL STR",
+     "form": "intervalAdd",
+     "x1": 1,
+     "x2": 5,
+     "from": 9,
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 5,
+      "offset": -9
+     }
+    },
+    {
+     "class": "Archer",
+     "text": "+{ TOTAL AGI",
+     "form": "intervalAdd",
+     "x1": 1,
+     "x2": 5,
+     "from": 9,
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 5,
+      "offset": -9
+     }
+    },
+    {
+     "class": "Mage",
+     "text": "+{ TOTAL WIS",
+     "form": "intervalAdd",
+     "x1": 1,
+     "x2": 5,
+     "from": 9,
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 5,
+      "offset": -9
+     }
+    },
+    {
+     "class": "Journeyman",
+     "text": "+{ TOTAL LUK",
+     "form": "intervalAdd",
+     "x1": 1,
+     "x2": 5,
+     "from": 9,
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 5,
+      "offset": -9
+     }
+    },
+    {
+     "class": "Barbarian",
+     "text": "+{ WEAPON POWER",
+     "form": "decay",
+     "x1": 25,
+     "x2": 100,
+     "from": 29,
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 100,
+      "offset": -29
+     }
+    },
+    {
+     "class": "Squire",
+     "text": "+{% TOTAL HP",
+     "form": "decay",
+     "x1": 40,
+     "x2": 100,
+     "from": 29,
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100,
+      "offset": -29
+     }
+    },
+    {
+     "class": "Bowman",
+     "text": "+{% EXP WHEN FIGHT MONSTERS ACTIVELY",
+     "form": "decay",
+     "x1": 38,
+     "x2": 100,
+     "from": 29,
+     "curve": {
+      "kind": "decay",
+      "x1": 38,
+      "x2": 100,
+      "offset": -29
+     }
+    },
+    {
+     "class": "Hunter",
+     "text": "+{% EFFICIENCY FOR ALL SKILLS",
+     "form": "decay",
+     "x1": 30,
+     "x2": 100,
+     "from": 29,
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100,
+      "offset": -29
+     }
+    },
+    {
+     "class": "Wizard",
+     "text": "+{ STAR TAB TALENT POINTS",
+     "form": "intervalAdd",
+     "x1": 1,
+     "x2": 6,
+     "from": 29,
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 6,
+      "offset": -29
+     }
+    },
+    {
+     "class": "Shaman",
+     "text": "{千@HIGHER BONUSES FROM GOLDEN FOODS",
+     "form": "decayMulti",
+     "x1": 0.4,
+     "x2": 100,
+     "from": 29,
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 0.4,
+      "x2": 100,
+      "offset": -29
+     }
+    },
+    {
+     "class": "Maestro",
+     "text": "+{% PRINTER SAMPLE SIZE",
+     "form": "decay",
+     "x1": 6,
+     "x2": 100,
+     "from": 29,
+     "curve": {
+      "kind": "decay",
+      "x1": 6,
+      "x2": 100,
+      "offset": -29
+     }
+    },
+    {
+     "class": "Blood Berserker",
+     "text": "+{% TOTAL DAMAGE",
+     "form": "decay",
+     "x1": 20,
+     "x2": 180,
+     "from": 69,
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 180,
+      "offset": -69
+     }
+    },
+    {
+     "class": "Divine Knight",
+     "text": "+{% Refinery Speed",
+     "form": "decay",
+     "x1": 50,
+     "x2": 150,
+     "from": 69,
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 150,
+      "offset": -69
+     }
+    },
+    {
+     "class": "Siege Breaker",
+     "text": "+{% FASTER MINIMUM BOAT TRAVEL TIME",
+     "form": "decay",
+     "x1": 20,
+     "x2": 170,
+     "from": 69,
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 170,
+      "offset": -69
+     }
+    },
+    {
+     "class": "Beast Master",
+     "text": "+{% ALL SKILL AFK GAINS",
+     "form": "decay",
+     "x1": 5,
+     "x2": 180,
+     "from": 69,
+     "curve": {
+      "kind": "decay",
+      "x1": 5,
+      "x2": 180,
+      "offset": -69
+     }
+    },
+    {
+     "class": "Elemental Sorcerer",
+     "text": "+{ LV FOR ALL TALENTS ABOVE LV 1",
+     "form": "decay",
+     "x1": 20,
+     "x2": 350,
+     "from": 69,
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 350,
+      "offset": -69
+     }
+    },
+    {
+     "class": "Bubonic Conjuror",
+     "text": "+{% ALL STAT. STR, AGI, WIS, LUK.",
+     "form": "decay",
+     "x1": 5,
+     "x2": 180,
+     "from": 69,
+     "curve": {
+      "kind": "decay",
+      "x1": 5,
+      "x2": 180,
+      "offset": -69
+     }
+    },
+    {
+     "class": "Voidwalker",
+     "text": "+{% FIGHTING AFK GAINS",
+     "form": "decay",
+     "x1": 5,
+     "x2": 250,
+     "from": 69,
+     "curve": {
+      "kind": "decay",
+      "x1": 5,
+      "x2": 250,
+      "offset": -69
+     }
+    },
+    {
+     "class": "Death Bringer",
+     "text": "+{% KILL PER KILL",
+     "form": "decay",
+     "x1": 60,
+     "x2": 800,
+     "from": 129,
+     "curve": {
+      "kind": "decay",
+      "x1": 60,
+      "x2": 800,
+      "offset": -129
+     }
+    },
+    {
+     "class": "Royal Guardian",
+     "text": "+{% DROP RATE MULTIPLIER",
+     "form": "decay",
+     "x1": 10,
+     "x2": 800,
+     "from": 129,
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 800,
+      "offset": -129
+     }
+    },
+    {
+     "class": "Wind Walker",
+     "text": "{千 COINS FROM MOBS",
+     "form": "decayMulti",
+     "x1": 1.4,
+     "x2": 800,
+     "from": 129,
+     "curve": {
+      "kind": "decayMulti",
+      "x1": 1.4,
+      "x2": 800,
+      "offset": -129
+     }
+    },
+    {
+     "class": "Arcane Cultist",
+     "text": "+{% TOTAL DMG MULTIPLIER",
+     "form": "decay",
+     "x1": 12,
+     "x2": 800,
+     "from": 129,
+     "curve": {
+      "kind": "decay",
+      "x1": 12,
+      "x2": 800,
+      "offset": -129
+     }
+    }
+   ],
+   "constant": {
+    "curve_kind": "curve",
+    "curve_text": null
+   },
+   "fields": [
+    "class",
+    "curve",
+    "curve_kind",
+    "curve_text",
+    "form",
+    "from",
+    "text",
+    "x1",
+    "x2"
+   ]
+  },
+  "breakpoints": {
+   "key": "points",
+   "filters": [
+    "class"
+   ],
+   "notes": {
+    "page": "Data:Classes Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "points": 1,
+     "class": "Maestro",
+     "level": 49
+    },
+    {
+     "points": 2,
+     "class": "Maestro",
+     "level": 79
+    },
+    {
+     "points": 3,
+     "class": "Maestro",
+     "level": 129
+    },
+    {
+     "points": 4,
+     "class": "Maestro",
+     "level": 229
+    },
+    {
+     "points": 5,
+     "class": "Maestro",
+     "level": 529
+    },
+    {
+     "points": 1,
+     "class": "Voidwalker",
+     "level": 132
+    },
+    {
+     "points": 2,
+     "class": "Voidwalker",
+     "level": 236
+    },
+    {
+     "points": 3,
+     "class": "Voidwalker",
+     "level": 444
+    },
+    {
+     "points": 4,
+     "class": "Voidwalker",
+     "level": 1069
+    },
+    {
+     "points": 1,
+     "class": "Barbarian",
+     "level": 34
+    },
+    {
+     "points": 2,
+     "class": "Barbarian",
+     "level": 38
+    },
+    {
+     "points": 3,
+     "class": "Barbarian",
+     "level": 43
+    },
+    {
+     "points": 4,
+     "class": "Barbarian",
+     "level": 49
+    },
+    {
+     "points": 5,
+     "class": "Barbarian",
+     "level": 54
+    },
+    {
+     "points": 6,
+     "class": "Barbarian",
+     "level": 61
+    },
+    {
+     "points": 7,
+     "class": "Barbarian",
+     "level": 68
+    },
+    {
+     "points": 8,
+     "class": "Barbarian",
+     "level": 77
+    },
+    {
+     "points": 9,
+     "class": "Barbarian",
+     "level": 86
+    },
+    {
+     "points": 10,
+     "class": "Barbarian",
+     "level": 96
+    },
+    {
+     "points": 11,
+     "class": "Barbarian",
+     "level": 108
+    },
+    {
+     "points": 12,
+     "class": "Barbarian",
+     "level": 122
+    },
+    {
+     "points": 13,
+     "class": "Barbarian",
+     "level": 138
+    },
+    {
+     "points": 14,
+     "class": "Barbarian",
+     "level": 157
+    },
+    {
+     "points": 15,
+     "class": "Barbarian",
+     "level": 179
+    },
+    {
+     "points": 16,
+     "class": "Barbarian",
+     "level": 207
+    },
+    {
+     "points": 17,
+     "class": "Barbarian",
+     "level": 242
+    },
+    {
+     "points": 18,
+     "class": "Barbarian",
+     "level": 287
+    },
+    {
+     "points": 19,
+     "class": "Barbarian",
+     "level": 346
+    },
+    {
+     "points": 20,
+     "class": "Barbarian",
+     "level": 429
+    },
+    {
+     "points": 21,
+     "class": "Barbarian",
+     "level": 554
+    },
+    {
+     "points": 22,
+     "class": "Barbarian",
+     "level": 763
+    },
+    {
+     "points": 23,
+     "class": "Barbarian",
+     "level": 1179
+    },
+    {
+     "points": 24,
+     "class": "Barbarian",
+     "level": 2429
+    },
+    {
+     "points": 1,
+     "class": "Squire",
+     "level": 32
+    },
+    {
+     "points": 2,
+     "class": "Squire",
+     "level": 35
+    },
+    {
+     "points": 3,
+     "class": "Squire",
+     "level": 38
+    },
+    {
+     "points": 4,
+     "class": "Squire",
+     "level": 41
+    },
+    {
+     "points": 5,
+     "class": "Squire",
+     "level": 44
+    },
+    {
+     "points": 6,
+     "class": "Squire",
+     "level": 47
+    },
+    {
+     "points": 7,
+     "class": "Squire",
+     "level": 51
+    },
+    {
+     "points": 8,
+     "class": "Squire",
+     "level": 54
+    },
+    {
+     "points": 9,
+     "class": "Squire",
+     "level": 59
+    },
+    {
+     "points": 10,
+     "class": "Squire",
+     "level": 63
+    },
+    {
+     "points": 11,
+     "class": "Squire",
+     "level": 67
+    },
+    {
+     "points": 12,
+     "class": "Squire",
+     "level": 72
+    },
+    {
+     "points": 13,
+     "class": "Squire",
+     "level": 78
+    },
+    {
+     "points": 14,
+     "class": "Squire",
+     "level": 83
+    },
+    {
+     "points": 15,
+     "class": "Squire",
+     "level": 89
+    },
+    {
+     "points": 16,
+     "class": "Squire",
+     "level": 96
+    },
+    {
+     "points": 17,
+     "class": "Squire",
+     "level": 103
+    },
+    {
+     "points": 18,
+     "class": "Squire",
+     "level": 111
+    },
+    {
+     "points": 19,
+     "class": "Squire",
+     "level": 120
+    },
+    {
+     "points": 20,
+     "class": "Squire",
+     "level": 129
+    },
+    {
+     "points": 21,
+     "class": "Squire",
+     "level": 140
+    },
+    {
+     "points": 22,
+     "class": "Squire",
+     "level": 152
+    },
+    {
+     "points": 23,
+     "class": "Squire",
+     "level": 165
+    },
+    {
+     "points": 24,
+     "class": "Squire",
+     "level": 179
+    },
+    {
+     "points": 25,
+     "class": "Squire",
+     "level": 196
+    },
+    {
+     "points": 26,
+     "class": "Squire",
+     "level": 215
+    },
+    {
+     "points": 27,
+     "class": "Squire",
+     "level": 237
+    },
+    {
+     "points": 28,
+     "class": "Squire",
+     "level": 263
+    },
+    {
+     "points": 29,
+     "class": "Squire",
+     "level": 293
+    },
+    {
+     "points": 30,
+     "class": "Squire",
+     "level": 329
+    },
+    {
+     "points": 31,
+     "class": "Squire",
+     "level": 374
+    },
+    {
+     "points": 32,
+     "class": "Squire",
+     "level": 429
+    },
+    {
+     "points": 33,
+     "class": "Squire",
+     "level": 501
+    },
+    {
+     "points": 34,
+     "class": "Squire",
+     "level": 596
+    },
+    {
+     "points": 35,
+     "class": "Squire",
+     "level": 729
+    },
+    {
+     "points": 36,
+     "class": "Squire",
+     "level": 929
+    },
+    {
+     "points": 37,
+     "class": "Squire",
+     "level": 1263
+    },
+    {
+     "points": 38,
+     "class": "Squire",
+     "level": 1929
+    },
+    {
+     "points": 39,
+     "class": "Squire",
+     "level": 3929
+    },
+    {
+     "points": 1,
+     "class": "Blood Berserker",
+     "level": 79
+    },
+    {
+     "points": 2,
+     "class": "Blood Berserker",
+     "level": 89
+    },
+    {
+     "points": 3,
+     "class": "Blood Berserker",
+     "level": 101
+    },
+    {
+     "points": 4,
+     "class": "Blood Berserker",
+     "level": 114
+    },
+    {
+     "points": 5,
+     "class": "Blood Berserker",
+     "level": 129
+    },
+    {
+     "points": 6,
+     "class": "Blood Berserker",
+     "level": 147
+    },
+    {
+     "points": 7,
+     "class": "Blood Berserker",
+     "level": 166
+    },
+    {
+     "points": 8,
+     "class": "Blood Berserker",
+     "level": 189
+    },
+    {
+     "points": 9,
+     "class": "Blood Berserker",
+     "level": 217
+    },
+    {
+     "points": 10,
+     "class": "Blood Berserker",
+     "level": 249
+    },
+    {
+     "points": 11,
+     "class": "Blood Berserker",
+     "level": 289
+    },
+    {
+     "points": 12,
+     "class": "Blood Berserker",
+     "level": 339
+    },
+    {
+     "points": 13,
+     "class": "Blood Berserker",
+     "level": 404
+    },
+    {
+     "points": 14,
+     "class": "Blood Berserker",
+     "level": 489
+    },
+    {
+     "points": 15,
+     "class": "Blood Berserker",
+     "level": 609
+    },
+    {
+     "points": 16,
+     "class": "Blood Berserker",
+     "level": 789
+    },
+    {
+     "points": 17,
+     "class": "Blood Berserker",
+     "level": 1089
+    },
+    {
+     "points": 18,
+     "class": "Blood Berserker",
+     "level": 1689
+    },
+    {
+     "points": 19,
+     "class": "Blood Berserker",
+     "level": 3489
+    },
+    {
+     "points": 1,
+     "class": "Divine Knight",
+     "level": 73
+    },
+    {
+     "points": 2,
+     "class": "Divine Knight",
+     "level": 76
+    },
+    {
+     "points": 3,
+     "class": "Divine Knight",
+     "level": 79
+    },
+    {
+     "points": 4,
+     "class": "Divine Knight",
+     "level": 83
+    },
+    {
+     "points": 5,
+     "class": "Divine Knight",
+     "level": 86
+    },
+    {
+     "points": 6,
+     "class": "Divine Knight",
+     "level": 90
+    },
+    {
+     "points": 7,
+     "class": "Divine Knight",
+     "level": 94
+    },
+    {
+     "points": 8,
+     "class": "Divine Knight",
+     "level": 98
+    },
+    {
+     "points": 9,
+     "class": "Divine Knight",
+     "level": 102
+    },
+    {
+     "points": 10,
+     "class": "Divine Knight",
+     "level": 107
+    },
+    {
+     "points": 11,
+     "class": "Divine Knight",
+     "level": 112
+    },
+    {
+     "points": 12,
+     "class": "Divine Knight",
+     "level": 117
+    },
+    {
+     "points": 13,
+     "class": "Divine Knight",
+     "level": 122
+    },
+    {
+     "points": 14,
+     "class": "Divine Knight",
+     "level": 128
+    },
+    {
+     "points": 15,
+     "class": "Divine Knight",
+     "level": 134
+    },
+    {
+     "points": 16,
+     "class": "Divine Knight",
+     "level": 140
+    },
+    {
+     "points": 17,
+     "class": "Divine Knight",
+     "level": 147
+    },
+    {
+     "points": 18,
+     "class": "Divine Knight",
+     "level": 154
+    },
+    {
+     "points": 19,
+     "class": "Divine Knight",
+     "level": 161
+    },
+    {
+     "points": 20,
+     "class": "Divine Knight",
+     "level": 169
+    },
+    {
+     "points": 21,
+     "class": "Divine Knight",
+     "level": 178
+    },
+    {
+     "points": 22,
+     "class": "Divine Knight",
+     "level": 187
+    },
+    {
+     "points": 23,
+     "class": "Divine Knight",
+     "level": 197
+    },
+    {
+     "points": 24,
+     "class": "Divine Knight",
+     "level": 208
+    },
+    {
+     "points": 25,
+     "class": "Divine Knight",
+     "level": 219
+    },
+    {
+     "points": 26,
+     "class": "Divine Knight",
+     "level": 232
+    },
+    {
+     "points": 27,
+     "class": "Divine Knight",
+     "level": 246
+    },
+    {
+     "points": 28,
+     "class": "Divine Knight",
+     "level": 260
+    },
+    {
+     "points": 29,
+     "class": "Divine Knight",
+     "level": 277
+    },
+    {
+     "points": 30,
+     "class": "Divine Knight",
+     "level": 294
+    },
+    {
+     "points": 31,
+     "class": "Divine Knight",
+     "level": 314
+    },
+    {
+     "points": 32,
+     "class": "Divine Knight",
+     "level": 336
+    },
+    {
+     "points": 33,
+     "class": "Divine Knight",
+     "level": 361
+    },
+    {
+     "points": 34,
+     "class": "Divine Knight",
+     "level": 388
+    },
+    {
+     "points": 35,
+     "class": "Divine Knight",
+     "level": 419
+    },
+    {
+     "points": 36,
+     "class": "Divine Knight",
+     "level": 455
+    },
+    {
+     "points": 37,
+     "class": "Divine Knight",
+     "level": 496
+    },
+    {
+     "points": 38,
+     "class": "Divine Knight",
+     "level": 544
+    },
+    {
+     "points": 39,
+     "class": "Divine Knight",
+     "level": 601
+    },
+    {
+     "points": 40,
+     "class": "Divine Knight",
+     "level": 669
+    },
+    {
+     "points": 41,
+     "class": "Divine Knight",
+     "level": 753
+    },
+    {
+     "points": 42,
+     "class": "Divine Knight",
+     "level": 857
+    },
+    {
+     "points": 43,
+     "class": "Divine Knight",
+     "level": 991
+    },
+    {
+     "points": 44,
+     "class": "Divine Knight",
+     "level": 1169
+    },
+    {
+     "points": 45,
+     "class": "Divine Knight",
+     "level": 1419
+    },
+    {
+     "points": 46,
+     "class": "Divine Knight",
+     "level": 1794
+    },
+    {
+     "points": 47,
+     "class": "Divine Knight",
+     "level": 2419
+    },
+    {
+     "points": 48,
+     "class": "Divine Knight",
+     "level": 3669
+    },
+    {
+     "points": 49,
+     "class": "Divine Knight",
+     "level": 7419
+    },
+    {
+     "points": 1,
+     "class": "Death Bringer",
+     "level": 143
+    },
+    {
+     "points": 2,
+     "class": "Death Bringer",
+     "level": 157
+    },
+    {
+     "points": 3,
+     "class": "Death Bringer",
+     "level": 172
+    },
+    {
+     "points": 4,
+     "class": "Death Bringer",
+     "level": 187
+    },
+    {
+     "points": 5,
+     "class": "Death Bringer",
+     "level": 202
+    },
+    {
+     "points": 6,
+     "class": "Death Bringer",
+     "level": 218
+    },
+    {
+     "points": 7,
+     "class": "Death Bringer",
+     "level": 235
+    },
+    {
+     "points": 8,
+     "class": "Death Bringer",
+     "level": 253
+    },
+    {
+     "points": 9,
+     "class": "Death Bringer",
+     "level": 271
+    },
+    {
+     "points": 10,
+     "class": "Death Bringer",
+     "level": 289
+    },
+    {
+     "points": 11,
+     "class": "Death Bringer",
+     "level": 309
+    },
+    {
+     "points": 12,
+     "class": "Death Bringer",
+     "level": 329
+    },
+    {
+     "points": 13,
+     "class": "Death Bringer",
+     "level": 351
+    },
+    {
+     "points": 14,
+     "class": "Death Bringer",
+     "level": 373
+    },
+    {
+     "points": 15,
+     "class": "Death Bringer",
+     "level": 396
+    },
+    {
+     "points": 16,
+     "class": "Death Bringer",
+     "level": 420
+    },
+    {
+     "points": 17,
+     "class": "Death Bringer",
+     "level": 446
+    },
+    {
+     "points": 18,
+     "class": "Death Bringer",
+     "level": 472
+    },
+    {
+     "points": 19,
+     "class": "Death Bringer",
+     "level": 500
+    },
+    {
+     "points": 20,
+     "class": "Death Bringer",
+     "level": 529
+    },
+    {
+     "points": 21,
+     "class": "Death Bringer",
+     "level": 560
+    },
+    {
+     "points": 22,
+     "class": "Death Bringer",
+     "level": 593
+    },
+    {
+     "points": 23,
+     "class": "Death Bringer",
+     "level": 627
+    },
+    {
+     "points": 24,
+     "class": "Death Bringer",
+     "level": 663
+    },
+    {
+     "points": 25,
+     "class": "Death Bringer",
+     "level": 701
+    },
+    {
+     "points": 26,
+     "class": "Death Bringer",
+     "level": 741
+    },
+    {
+     "points": 27,
+     "class": "Death Bringer",
+     "level": 784
+    },
+    {
+     "points": 28,
+     "class": "Death Bringer",
+     "level": 829
+    },
+    {
+     "points": 29,
+     "class": "Death Bringer",
+     "level": 878
+    },
+    {
+     "points": 30,
+     "class": "Death Bringer",
+     "level": 929
+    },
+    {
+     "points": 31,
+     "class": "Death Bringer",
+     "level": 985
+    },
+    {
+     "points": 32,
+     "class": "Death Bringer",
+     "level": 1044
+    },
+    {
+     "points": 33,
+     "class": "Death Bringer",
+     "level": 1107
+    },
+    {
+     "points": 34,
+     "class": "Death Bringer",
+     "level": 1176
+    },
+    {
+     "points": 35,
+     "class": "Death Bringer",
+     "level": 1249
+    },
+    {
+     "points": 36,
+     "class": "Death Bringer",
+     "level": 1329
+    },
+    {
+     "points": 37,
+     "class": "Death Bringer",
+     "level": 1416
+    },
+    {
+     "points": 38,
+     "class": "Death Bringer",
+     "level": 1511
+    },
+    {
+     "points": 39,
+     "class": "Death Bringer",
+     "level": 1615
+    },
+    {
+     "points": 40,
+     "class": "Death Bringer",
+     "level": 1729
+    },
+    {
+     "points": 41,
+     "class": "Death Bringer",
+     "level": 1856
+    },
+    {
+     "points": 42,
+     "class": "Death Bringer",
+     "level": 1996
+    },
+    {
+     "points": 43,
+     "class": "Death Bringer",
+     "level": 2153
+    },
+    {
+     "points": 44,
+     "class": "Death Bringer",
+     "level": 2329
+    },
+    {
+     "points": 45,
+     "class": "Death Bringer",
+     "level": 2529
+    },
+    {
+     "points": 46,
+     "class": "Death Bringer",
+     "level": 2758
+    },
+    {
+     "points": 47,
+     "class": "Death Bringer",
+     "level": 3022
+    },
+    {
+     "points": 48,
+     "class": "Death Bringer",
+     "level": 3329
+    },
+    {
+     "points": 49,
+     "class": "Death Bringer",
+     "level": 3693
+    },
+    {
+     "points": 50,
+     "class": "Death Bringer",
+     "level": 4129
+    },
+    {
+     "points": 51,
+     "class": "Death Bringer",
+     "level": 4663
+    },
+    {
+     "points": 52,
+     "class": "Death Bringer",
+     "level": 5329
+    },
+    {
+     "points": 53,
+     "class": "Death Bringer",
+     "level": 6187
+    },
+    {
+     "points": 54,
+     "class": "Death Bringer",
+     "level": 7329
+    },
+    {
+     "points": 55,
+     "class": "Death Bringer",
+     "level": 8929
+    },
+    {
+     "points": 56,
+     "class": "Death Bringer",
+     "level": 11329
+    },
+    {
+     "points": 57,
+     "class": "Death Bringer",
+     "level": 15329
+    },
+    {
+     "points": 58,
+     "class": "Death Bringer",
+     "level": 23329
+    },
+    {
+     "points": 59,
+     "class": "Death Bringer",
+     "level": 47329
+    },
+    {
+     "points": 1,
+     "class": "Royal Guardian",
+     "level": 218
+    },
+    {
+     "points": 2,
+     "class": "Royal Guardian",
+     "level": 329
+    },
+    {
+     "points": 3,
+     "class": "Royal Guardian",
+     "level": 472
+    },
+    {
+     "points": 4,
+     "class": "Royal Guardian",
+     "level": 663
+    },
+    {
+     "points": 5,
+     "class": "Royal Guardian",
+     "level": 929
+    },
+    {
+     "points": 6,
+     "class": "Royal Guardian",
+     "level": 1329
+    },
+    {
+     "points": 7,
+     "class": "Royal Guardian",
+     "level": 1996
+    },
+    {
+     "points": 8,
+     "class": "Royal Guardian",
+     "level": 3329
+    },
+    {
+     "points": 9,
+     "class": "Royal Guardian",
+     "level": 7329
+    },
+    {
+     "points": 1,
+     "class": "Bowman",
+     "level": 32
+    },
+    {
+     "points": 2,
+     "class": "Bowman",
+     "level": 35
+    },
+    {
+     "points": 3,
+     "class": "Bowman",
+     "level": 38
+    },
+    {
+     "points": 4,
+     "class": "Bowman",
+     "level": 41
+    },
+    {
+     "points": 5,
+     "class": "Bowman",
+     "level": 45
+    },
+    {
+     "points": 6,
+     "class": "Bowman",
+     "level": 48
+    },
+    {
+     "points": 7,
+     "class": "Bowman",
+     "level": 52
+    },
+    {
+     "points": 8,
+     "class": "Bowman",
+     "level": 56
+    },
+    {
+     "points": 9,
+     "class": "Bowman",
+     "level": 61
+    },
+    {
+     "points": 10,
+     "class": "Bowman",
+     "level": 65
+    },
+    {
+     "points": 11,
+     "class": "Bowman",
+     "level": 70
+    },
+    {
+     "points": 12,
+     "class": "Bowman",
+     "level": 76
+    },
+    {
+     "points": 13,
+     "class": "Bowman",
+     "level": 81
+    },
+    {
+     "points": 14,
+     "class": "Bowman",
+     "level": 88
+    },
+    {
+     "points": 15,
+     "class": "Bowman",
+     "level": 95
+    },
+    {
+     "points": 16,
+     "class": "Bowman",
+     "level": 102
+    },
+    {
+     "points": 17,
+     "class": "Bowman",
+     "level": 110
+    },
+    {
+     "points": 18,
+     "class": "Bowman",
+     "level": 119
+    },
+    {
+     "points": 19,
+     "class": "Bowman",
+     "level": 129
+    },
+    {
+     "points": 20,
+     "class": "Bowman",
+     "level": 141
+    },
+    {
+     "points": 21,
+     "class": "Bowman",
+     "level": 153
+    },
+    {
+     "points": 22,
+     "class": "Bowman",
+     "level": 167
+    },
+    {
+     "points": 23,
+     "class": "Bowman",
+     "level": 183
+    },
+    {
+     "points": 24,
+     "class": "Bowman",
+     "level": 201
+    },
+    {
+     "points": 25,
+     "class": "Bowman",
+     "level": 222
+    },
+    {
+     "points": 26,
+     "class": "Bowman",
+     "level": 246
+    },
+    {
+     "points": 27,
+     "class": "Bowman",
+     "level": 275
+    },
+    {
+     "points": 28,
+     "class": "Bowman",
+     "level": 309
+    },
+    {
+     "points": 29,
+     "class": "Bowman",
+     "level": 352
+    },
+    {
+     "points": 30,
+     "class": "Bowman",
+     "level": 404
+    },
+    {
+     "points": 31,
+     "class": "Bowman",
+     "level": 472
+    },
+    {
+     "points": 32,
+     "class": "Bowman",
+     "level": 563
+    },
+    {
+     "points": 33,
+     "class": "Bowman",
+     "level": 689
+    },
+    {
+     "points": 34,
+     "class": "Bowman",
+     "level": 879
+    },
+    {
+     "points": 35,
+     "class": "Bowman",
+     "level": 1196
+    },
+    {
+     "points": 36,
+     "class": "Bowman",
+     "level": 1829
+    },
+    {
+     "points": 37,
+     "class": "Bowman",
+     "level": 3729
+    },
+    {
+     "points": 1,
+     "class": "Hunter",
+     "level": 33
+    },
+    {
+     "points": 2,
+     "class": "Hunter",
+     "level": 37
+    },
+    {
+     "points": 3,
+     "class": "Hunter",
+     "level": 41
+    },
+    {
+     "points": 4,
+     "class": "Hunter",
+     "level": 45
+    },
+    {
+     "points": 5,
+     "class": "Hunter",
+     "level": 49
+    },
+    {
+     "points": 6,
+     "class": "Hunter",
+     "level": 54
+    },
+    {
+     "points": 7,
+     "class": "Hunter",
+     "level": 60
+    },
+    {
+     "points": 8,
+     "class": "Hunter",
+     "level": 66
+    },
+    {
+     "points": 9,
+     "class": "Hunter",
+     "level": 72
+    },
+    {
+     "points": 10,
+     "class": "Hunter",
+     "level": 79
+    },
+    {
+     "points": 11,
+     "class": "Hunter",
+     "level": 87
+    },
+    {
+     "points": 12,
+     "class": "Hunter",
+     "level": 96
+    },
+    {
+     "points": 13,
+     "class": "Hunter",
+     "level": 106
+    },
+    {
+     "points": 14,
+     "class": "Hunter",
+     "level": 117
+    },
+    {
+     "points": 15,
+     "class": "Hunter",
+     "level": 129
+    },
+    {
+     "points": 16,
+     "class": "Hunter",
+     "level": 144
+    },
+    {
+     "points": 17,
+     "class": "Hunter",
+     "level": 160
+    },
+    {
+     "points": 18,
+     "class": "Hunter",
+     "level": 179
+    },
+    {
+     "points": 19,
+     "class": "Hunter",
+     "level": 202
+    },
+    {
+     "points": 20,
+     "class": "Hunter",
+     "level": 229
+    },
+    {
+     "points": 21,
+     "class": "Hunter",
+     "level": 263
+    },
+    {
+     "points": 22,
+     "class": "Hunter",
+     "level": 304
+    },
+    {
+     "points": 23,
+     "class": "Hunter",
+     "level": 358
+    },
+    {
+     "points": 24,
+     "class": "Hunter",
+     "level": 429
+    },
+    {
+     "points": 25,
+     "class": "Hunter",
+     "level": 529
+    },
+    {
+     "points": 26,
+     "class": "Hunter",
+     "level": 679
+    },
+    {
+     "points": 27,
+     "class": "Hunter",
+     "level": 929
+    },
+    {
+     "points": 28,
+     "class": "Hunter",
+     "level": 1429
+    },
+    {
+     "points": 29,
+     "class": "Hunter",
+     "level": 2929
+    },
+    {
+     "points": 1,
+     "class": "Siege Breaker",
+     "level": 78
+    },
+    {
+     "points": 2,
+     "class": "Siege Breaker",
+     "level": 88
+    },
+    {
+     "points": 3,
+     "class": "Siege Breaker",
+     "level": 99
+    },
+    {
+     "points": 4,
+     "class": "Siege Breaker",
+     "level": 112
+    },
+    {
+     "points": 5,
+     "class": "Siege Breaker",
+     "level": 126
+    },
+    {
+     "points": 6,
+     "class": "Siege Breaker",
+     "level": 142
+    },
+    {
+     "points": 7,
+     "class": "Siege Breaker",
+     "level": 161
+    },
+    {
+     "points": 8,
+     "class": "Siege Breaker",
+     "level": 183
+    },
+    {
+     "points": 9,
+     "class": "Siege Breaker",
+     "level": 209
+    },
+    {
+     "points": 10,
+     "class": "Siege Breaker",
+     "level": 239
+    },
+    {
+     "points": 11,
+     "class": "Siege Breaker",
+     "level": 277
+    },
+    {
+     "points": 12,
+     "class": "Siege Breaker",
+     "level": 324
+    },
+    {
+     "points": 13,
+     "class": "Siege Breaker",
+     "level": 385
+    },
+    {
+     "points": 14,
+     "class": "Siege Breaker",
+     "level": 466
+    },
+    {
+     "points": 15,
+     "class": "Siege Breaker",
+     "level": 579
+    },
+    {
+     "points": 16,
+     "class": "Siege Breaker",
+     "level": 749
+    },
+    {
+     "points": 17,
+     "class": "Siege Breaker",
+     "level": 1033
+    },
+    {
+     "points": 18,
+     "class": "Siege Breaker",
+     "level": 1599
+    },
+    {
+     "points": 19,
+     "class": "Siege Breaker",
+     "level": 3299
+    },
+    {
+     "points": 1,
+     "class": "Beast Master",
+     "level": 114
+    },
+    {
+     "points": 2,
+     "class": "Beast Master",
+     "level": 189
+    },
+    {
+     "points": 3,
+     "class": "Beast Master",
+     "level": 339
+    },
+    {
+     "points": 4,
+     "class": "Beast Master",
+     "level": 789
+    },
+    {
+     "points": 1,
+     "class": "Elemental Sorcerer",
+     "level": 88
+    },
+    {
+     "points": 2,
+     "class": "Elemental Sorcerer",
+     "level": 108
+    },
+    {
+     "points": 3,
+     "class": "Elemental Sorcerer",
+     "level": 131
+    },
+    {
+     "points": 4,
+     "class": "Elemental Sorcerer",
+     "level": 157
+    },
+    {
+     "points": 5,
+     "class": "Elemental Sorcerer",
+     "level": 186
+    },
+    {
+     "points": 6,
+     "class": "Elemental Sorcerer",
+     "level": 219
+    },
+    {
+     "points": 7,
+     "class": "Elemental Sorcerer",
+     "level": 258
+    },
+    {
+     "points": 8,
+     "class": "Elemental Sorcerer",
+     "level": 303
+    },
+    {
+     "points": 9,
+     "class": "Elemental Sorcerer",
+     "level": 356
+    },
+    {
+     "points": 10,
+     "class": "Elemental Sorcerer",
+     "level": 419
+    },
+    {
+     "points": 11,
+     "class": "Elemental Sorcerer",
+     "level": 497
+    },
+    {
+     "points": 12,
+     "class": "Elemental Sorcerer",
+     "level": 594
+    },
+    {
+     "points": 13,
+     "class": "Elemental Sorcerer",
+     "level": 719
+    },
+    {
+     "points": 14,
+     "class": "Elemental Sorcerer",
+     "level": 886
+    },
+    {
+     "points": 15,
+     "class": "Elemental Sorcerer",
+     "level": 1119
+    },
+    {
+     "points": 16,
+     "class": "Elemental Sorcerer",
+     "level": 1469
+    },
+    {
+     "points": 17,
+     "class": "Elemental Sorcerer",
+     "level": 2053
+    },
+    {
+     "points": 18,
+     "class": "Elemental Sorcerer",
+     "level": 3219
+    },
+    {
+     "points": 19,
+     "class": "Elemental Sorcerer",
+     "level": 6719
+    },
+    {
+     "points": 1,
+     "class": "Bubonic Conjuror",
+     "level": 114
+    },
+    {
+     "points": 2,
+     "class": "Bubonic Conjuror",
+     "level": 189
+    },
+    {
+     "points": 3,
+     "class": "Bubonic Conjuror",
+     "level": 339
+    },
+    {
+     "points": 4,
+     "class": "Bubonic Conjuror",
+     "level": 789
+    },
+    {
+     "points": 1,
+     "class": "Arcane Cultist",
+     "level": 202
+    },
+    {
+     "points": 2,
+     "class": "Arcane Cultist",
+     "level": 289
+    },
+    {
+     "points": 3,
+     "class": "Arcane Cultist",
+     "level": 396
+    },
+    {
+     "points": 4,
+     "class": "Arcane Cultist",
+     "level": 529
+    },
+    {
+     "points": 5,
+     "class": "Arcane Cultist",
+     "level": 701
+    },
+    {
+     "points": 6,
+     "class": "Arcane Cultist",
+     "level": 929
+    },
+    {
+     "points": 7,
+     "class": "Arcane Cultist",
+     "level": 1249
+    },
+    {
+     "points": 8,
+     "class": "Arcane Cultist",
+     "level": 1729
+    },
+    {
+     "points": 9,
+     "class": "Arcane Cultist",
+     "level": 2529
+    },
+    {
+     "points": 10,
+     "class": "Arcane Cultist",
+     "level": 4129
+    },
+    {
+     "points": 11,
+     "class": "Arcane Cultist",
+     "level": 8929
+    }
+   ],
+   "fields": [
+    "class",
+    "level",
+    "points"
+   ]
+  },
+  "arcaneCrystal": {
+   "key": "kills",
+   "notes": {
+    "page": "Data:Classes Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "bonus": "1 + ifless(L, 1, 0, (2 * max(0, (log(max(L, 1)) / 2.30259) - 3.5) + max(0, (log(max(L, 1)) / log(2)) - 12)) * ((log(max(L, 1)) / 2.30259) / 2.5) + min(2, L / 1000) + max(5 * ((log(max(L, 1)) / 2.30259) - 5), 0)) / 100"
+   },
+   "rows": [
+    {
+     "kills": 100,
+     "multiplier": 1.001,
+     "diff": 100
+    },
+    {
+     "kills": 200,
+     "multiplier": 1.002,
+     "diff": 100
+    },
+    {
+     "kills": 300,
+     "multiplier": 1.003,
+     "diff": 100
+    },
+    {
+     "kills": 400,
+     "multiplier": 1.004,
+     "diff": 100
+    },
+    {
+     "kills": 500,
+     "multiplier": 1.005,
+     "diff": 100
+    },
+    {
+     "kills": 600,
+     "multiplier": 1.006,
+     "diff": 100
+    },
+    {
+     "kills": 700,
+     "multiplier": 1.007,
+     "diff": 100
+    },
+    {
+     "kills": 800,
+     "multiplier": 1.008,
+     "diff": 100
+    },
+    {
+     "kills": 900,
+     "multiplier": 1.009,
+     "diff": 100
+    },
+    {
+     "kills": 1000,
+     "multiplier": 1.01,
+     "diff": 100
+    },
+    {
+     "kills": 4313,
+     "multiplier": 1.025,
+     "diff": 3313
+    },
+    {
+     "kills": 8489,
+     "multiplier": 1.05,
+     "diff": 4176
+    },
+    {
+     "kills": 15388,
+     "multiplier": 1.075,
+     "diff": 6899
+    },
+    {
+     "kills": 26322,
+     "multiplier": 1.1,
+     "diff": 10934
+    },
+    {
+     "kills": 43097,
+     "multiplier": 1.125,
+     "diff": 16775
+    },
+    {
+     "kills": 68165,
+     "multiplier": 1.15,
+     "diff": 25068
+    },
+    {
+     "kills": 103515,
+     "multiplier": 1.175,
+     "diff": 35350
+    },
+    {
+     "kills": 140077,
+     "multiplier": 1.2,
+     "diff": 36562
+    },
+    {
+     "kills": 187945,
+     "multiplier": 1.225,
+     "diff": 47868
+    },
+    {
+     "kills": 250203,
+     "multiplier": 1.25,
+     "diff": 62258
+    },
+    {
+     "kills": 330681,
+     "multiplier": 1.275,
+     "diff": 80478
+    },
+    {
+     "kills": 434119,
+     "multiplier": 1.3,
+     "diff": 103438
+    },
+    {
+     "kills": 566360,
+     "multiplier": 1.325,
+     "diff": 132241
+    },
+    {
+     "kills": 734579,
+     "multiplier": 1.35,
+     "diff": 168219
+    },
+    {
+     "kills": 947563,
+     "multiplier": 1.375,
+     "diff": 212984
+    },
+    {
+     "kills": 1216031,
+     "multiplier": 1.4,
+     "diff": 268468
+    },
+    {
+     "kills": 1553025,
+     "multiplier": 1.425,
+     "diff": 336994
+    },
+    {
+     "kills": 1974365,
+     "multiplier": 1.45,
+     "diff": 421340
+    },
+    {
+     "kills": 2499187,
+     "multiplier": 1.475,
+     "diff": 524822
+    },
+    {
+     "kills": 3150579,
+     "multiplier": 1.5,
+     "diff": 651392
+    },
+    {
+     "kills": 3956325,
+     "multiplier": 1.525,
+     "diff": 805746
+    },
+    {
+     "kills": 4949782,
+     "multiplier": 1.55,
+     "diff": 993457
+    },
+    {
+     "kills": 6170900,
+     "multiplier": 1.575,
+     "diff": 1221118
+    },
+    {
+     "kills": 7667424,
+     "multiplier": 1.6,
+     "diff": 1496524
+    },
+    {
+     "kills": 9496288,
+     "multiplier": 1.625,
+     "diff": 1828864
+    },
+    {
+     "kills": 11725247,
+     "multiplier": 1.65,
+     "diff": 2228959
+    },
+    {
+     "kills": 14434770,
+     "multiplier": 1.675,
+     "diff": 2709523
+    },
+    {
+     "kills": 17720247,
+     "multiplier": 1.7,
+     "diff": 3285477
+    },
+    {
+     "kills": 21694541,
+     "multiplier": 1.725,
+     "diff": 3974294
+    },
+    {
+     "kills": 26490953,
+     "multiplier": 1.75,
+     "diff": 4796412
+    },
+    {
+     "kills": 32266651,
+     "multiplier": 1.775,
+     "diff": 5775698
+    },
+    {
+     "kills": 39206631,
+     "multiplier": 1.8,
+     "diff": 6939980
+    },
+    {
+     "kills": 47528296,
+     "multiplier": 1.825,
+     "diff": 8321665
+    },
+    {
+     "kills": 57486726,
+     "multiplier": 1.85,
+     "diff": 9958430
+    },
+    {
+     "kills": 69380754,
+     "multiplier": 1.875,
+     "diff": 11894028
+    },
+    {
+     "kills": 83559954,
+     "multiplier": 1.9,
+     "diff": 14179200
+    },
+    {
+     "kills": 100432672,
+     "multiplier": 1.925,
+     "diff": 16872718
+    },
+    {
+     "kills": 120475237,
+     "multiplier": 1.95,
+     "diff": 20042565
+    },
+    {
+     "kills": 144242532,
+     "multiplier": 1.975,
+     "diff": 23767295
+    },
+    {
+     "kills": 172380090,
+     "multiplier": 2,
+     "diff": 28137558
+    }
+   ],
+   "fields": [
+    "diff",
+    "kills",
+    "multiplier"
+   ]
+  },
+  "masters": {
+   "key": "master",
+   "notes": {
+    "page": "Data:Classes Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "master": "Death Bringer",
+     "class": "Blood Berserker",
+     "line": "BOUT TIME YOU LISTEN TO ME! WE MUST CRUSH OUR ENEMIES, AND DEFEAT 25 DIFFERENT MONSTER TYPES! LETS GET IT!!!",
+     "class_file": "Death Bringer.png"
+    },
+    {
+     "master": "Wind Walker",
+     "class": "Beast Master",
+     "line": "Ah, I finally caught your attention. We must hunt down the legendary spirit reindeer, without teleporting. To start, lets run back to Town...",
+     "class_file": "Wind Walker.png"
+    },
+    {
+     "master": "Arcane Cultist",
+     "class": "Bubonic Conjuror",
+     "line": "Greetings, I see my communications are finally seeping in. We must eradicate the infestation of Tremor Wurms in World 5. See you there.",
+     "class_file": "Arcane Cultist.png"
+    },
+    {
+     "master": "Royal Guardian",
+     "class": "Divine Knight",
+     "line": "Salutations. Thine king has deemed us worthy of promotion of the highest order, if we pass one final test! Go to the Valley of the Bean in World 1, post haste!",
+     "class_file": "Royal Guardian.png"
+    }
+   ],
+   "fields": [
+    "class",
+    "class_file",
+    "line",
+    "master"
+   ]
+  }
+ }
+}

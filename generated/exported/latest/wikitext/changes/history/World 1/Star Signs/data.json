@@ -1,0 +1,108 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 1",
+ "system": "Star Signs",
+ "builds": [
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Sign",
+     "changed": [
+      {
+       "name": "Druipi Major",
+       "key": "Druipi Major",
+       "fields": [
+        {
+         "label": "Bonuses 1",
+         "before": "+12% Drop Rarity",
+         "after": "+12% Drop Rate"
+        }
+       ]
+      }
+     ],
+     "table": "Star Sign",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarSignRepo"
+    }
+   ],
+   "size": 1305
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Sign",
+     "changed": [
+      {
+       "name": "Breedabilli",
+       "key": "Breedabilli",
+       "fields": [
+        {
+         "label": "Bonuses 2",
+         "before": "+15% Shiny Pet LV spd",
+         "after": "+15% Shiny Mob LV spd"
+        }
+       ]
+      },
+      {
+       "name": "Power Bowower",
+       "key": "Power Bowower",
+       "fields": [
+        {
+         "label": "Bonuses 1",
+         "before": "+30% Pet DMG for",
+         "after": "+30% Mob DMG for"
+        }
+       ]
+      }
+     ],
+     "table": "Star Sign",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarSignRepo"
+    }
+   ],
+   "size": 2085
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Chart Constellation",
+     "changed": [
+      {
+       "name": "A3",
+       "key": "A3",
+       "picture": "A-3.png",
+       "fields": [
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|1186}}",
+         "after": "{{Numdisplay|941}}"
+        }
+       ]
+      }
+     ],
+     "table": "Star Chart Constellation",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarChartConstellationRepo"
+    }
+   ],
+   "size": 1530
+  }
+ ]
+}

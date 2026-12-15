@@ -1,0 +1,1358 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 2",
+ "system": "Arcade",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Bonus 74",
+       "key": "Bonus 74",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "{1 + 0.5 × level ÷ (100 + level)}x Mining EXP Gain"
+        },
+        {
+         "label": "Scaling",
+         "after": "{50 × level ÷ (100 + level)}"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "{1 + 0.5 × level ÷ (100 + level)}x Mining EXP"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|284977}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|170991}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1.25}} · {{Numdisplay|1.454545455}} · {{Numdisplay|1.495049505}} · {{Numdisplay|1.4995005}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 75",
+       "key": "Bonus 75",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "{1 + 1 × level ÷ (100 + level)}x Mining Efficiency"
+        },
+        {
+         "label": "Scaling",
+         "after": "{100 × level ÷ (100 + level)}"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "{1 + 1 × level ÷ (100 + level)}x Mining Eff"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|284977}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|170991}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1.5}} · {{Numdisplay|1.909090909}} · {{Numdisplay|1.99009901}} · {{Numdisplay|1.999000999}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|90.90909091}} · {{Numdisplay|99.00990099}} · {{Numdisplay|99.9000999}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 76",
+       "key": "Bonus 76",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "{1 + 0.25 × level ÷ (100 + level)}x Ore Muncher EXP"
+        },
+        {
+         "label": "Scaling",
+         "after": "{25 × level ÷ (100 + level)}"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "{1 + 0.25 × level ÷ (100 + level)}x Muncher XP"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|284977}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|170991}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1.125}} · {{Numdisplay|1.227272727}} · {{Numdisplay|1.247524752}} · {{Numdisplay|1.24975025}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|12.5}} · {{Numdisplay|22.72727273}} · {{Numdisplay|24.75247525}} · {{Numdisplay|24.97502498}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 12660
+  },
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Bonus 23",
+       "key": "Bonus 23",
+       "picture": "Gold Ball Shop 24.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{30 × level ÷ (100 + level)}% Trapping Critters",
+         "after": "{1 + 0.3 × level ÷ (100 + level)}x Trapping Critters"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{30 × level ÷ (100 + level)}% Critters",
+         "after": "{1 + 0.3 × level ÷ (100 + level)}x Critters"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 24",
+       "key": "Bonus 24",
+       "picture": "Gold Ball Shop 25.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{30 × level ÷ (100 + level)}% Worship Souls",
+         "after": "{1 + 0.3 × level ÷ (100 + level)}x Worship Souls"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{30 × level ÷ (100 + level)}% Souls",
+         "after": "{1 + 0.3 × level ÷ (100 + level)}x Souls"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 28",
+       "key": "Bonus 28",
+       "picture": "Gold Ball Shop 29.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{40 × level ÷ (100 + level)}% Cook SPD multi",
+         "after": "{1 + 0.4 × level ÷ (100 + level)}x Cooking Speed"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{40 × level ÷ (100 + level)}% SPD",
+         "after": "{1 + 0.4 × level ÷ (100 + level)}x Cook SPD"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 38",
+       "key": "Bonus 38",
+       "picture": "Gold Ball Shop 39.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{40 × level ÷ (100 + level)}% Villager XP multi",
+         "after": "{1 + 0.4 × level ÷ (100 + level)}x Villager XP multi"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{40 × level ÷ (100 + level)}% XP multi",
+         "after": "{1 + 0.4 × level ÷ (100 + level)}x XP multi"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 43",
+       "key": "Bonus 43",
+       "picture": "Gold Ball Shop 44.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{1 per level}% Sigil Speed",
+         "after": "{1 + 0.01 per level}x Sigil EXP gains"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{1 per level}% Speed",
+         "after": "{1 + 0.01 per level}x Sigil EXP"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 48",
+       "key": "Bonus 48",
+       "picture": "Gold Ball Shop 49.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{0.5 per level}% Medallion Chance",
+         "after": "{1 + 0.005 per level}x Medallion Chance"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{0.5 per level}% Chance",
+         "after": "{1 + 0.005 per level}x Chance"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 49",
+       "key": "Bonus 49",
+       "picture": "Gold Ball Shop 50.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{100 × level ÷ (100 + level)}% Breedability Rate",
+         "after": "{1 + 1 × level ÷ (100 + level)}x Breedability Rate"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{100 × level ÷ (100 + level)}% Breed Rate",
+         "after": "{1 + 1 × level ÷ (100 + level)}x Breed Rate"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 53",
+       "key": "Bonus 53",
+       "picture": "Gold Ball Shop 54.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{100 × level ÷ (100 + level)}% Summon XP multi",
+         "after": "{1 + 1 × level ÷ (100 + level)}x Summon XP multi"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{100 × level ÷ (100 + level)}% XP multi",
+         "after": "{1 + 1 × level ÷ (100 + level)}x XP multi"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 55",
+       "key": "Bonus 55",
+       "picture": "Gold Ball Shop 56.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{50 × level ÷ (100 + level)}% Spelunking Amber",
+         "after": "{1 + 0.5 × level ÷ (100 + level)}x Spelunking Amber"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{50 × level ÷ (100 + level)}% Amber",
+         "after": "{1 + 0.5 × level ÷ (100 + level)}x Amber"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 62",
+       "key": "Bonus 62",
+       "picture": "Gold Ball Shop 63.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{25 × level ÷ (100 + level)}% Minehead Currency",
+         "after": "{1 + 0.25 × level ÷ (100 + level)}x Minehead Currency"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{25 × level ÷ (100 + level)}% Currency",
+         "after": "{1 + 0.25 × level ÷ (100 + level)}x Currency"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 63",
+       "key": "Bonus 63",
+       "picture": "Gold Ball Shop 64.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{20 × level ÷ (100 + level)}% Research XP",
+         "after": "{1 + 0.2 × level ÷ (100 + level)}x Research XP"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{20 × level ÷ (100 + level)}% XP",
+         "after": "{1 + 0.2 × level ÷ (100 + level)}x XP"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 67",
+       "key": "Bonus 67",
+       "picture": "Gold Ball Shop 68.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{25 × level ÷ (100 + level)}% Sushi Bucks",
+         "after": "{1 + 0.25 × level ÷ (100 + level)}x Sushi Bucks"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{25 × level ÷ (100 + level)}% Bucks",
+         "after": "{1 + 0.25 × level ÷ (100 + level)}x Bucks"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 68",
+       "key": "Bonus 68",
+       "picture": "Gold Ball Shop 69.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{30 × level ÷ (100 + level)}% Fountain Speed",
+         "after": "{1 + 0.3 × level ÷ (100 + level)}x Fountain Speed"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{30 × level ÷ (100 + level)}% Fill Spd",
+         "after": "{1 + 0.3 × level ÷ (100 + level)}x Fill Spd"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 72",
+       "key": "Bonus 72",
+       "picture": "Gold Ball Shop 73.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{5 × level ÷ (100 + level)}% Jelly Bloodcells",
+         "after": "{1 + 0.05 × level ÷ (100 + level)}x Jelly Bloodcells"
+        },
+        {
+         "label": "Lvl up text",
+         "before": "+{5 × level ÷ (100 + level)}% Bloodcells",
+         "after": "{1 + 0.05 × level ÷ (100 + level)}x Bloodcells"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Bonus 73",
+       "key": "Bonus 73",
+       "picture": "Gold Ball Shop 74.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "{1 + 0.4 × level ÷ (100 + level)}x hourly Lumi Gain"
+        },
+        {
+         "label": "Scaling",
+         "after": "{40 × level ÷ (100 + level)}"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "{1 + 0.4 × level ÷ (100 + level)}x Lumi Gains"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|284977}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|170991}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1.2}} · {{Numdisplay|1.363636364}} · {{Numdisplay|1.396039604}} · {{Numdisplay|1.3996004}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|36.36363636}} · {{Numdisplay|39.6039604}} · {{Numdisplay|39.96003996}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    },
+    {
+     "name": "Level Step",
+     "new": [
+      {
+       "name": "102",
+       "key": "102",
+       "fields": [
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Currency",
+         "after": "{{Numdisplay|625}}"
+        },
+        {
+         "label": "Multiplier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "With companions",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Level Step",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeLevelStepRepo"
+    }
+   ],
+   "size": 32305
+  },
+  {
+   "build": "1.22",
+   "old": "1.21",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Bonus 72",
+       "key": "Bonus 72",
+       "picture": "Gold Ball Shop 73.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{5 × level ÷ (100 + level)}% Jelly Bloodcells"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{5 × level ÷ (100 + level)}% Bloodcells"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|284977}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|170991}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2.5}} · {{Numdisplay|4.545454545}} · {{Numdisplay|4.95049505}} · {{Numdisplay|4.995004995}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2.5}} · {{Numdisplay|4.545454545}} · {{Numdisplay|4.95049505}} · {{Numdisplay|4.995004995}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 4405
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Bonus 70",
+       "key": "Bonus 70",
+       "picture": "Gold Ball Shop 71.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{6 × level ÷ (100 + level)}% Kingdom Resources"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{6 × level ÷ (100 + level)}% Resources"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|284977}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|170991}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3}} · {{Numdisplay|5.454545455}} · {{Numdisplay|5.940594059}} · {{Numdisplay|5.994005994}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3}} · {{Numdisplay|5.454545455}} · {{Numdisplay|5.940594059}} · {{Numdisplay|5.994005994}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 71",
+       "key": "Bonus 71",
+       "picture": "Gold Ball Shop 72.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{3 × level ÷ (100 + level)}% Marble Drop Rate"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{3 × level ÷ (100 + level)}% Marble DR"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|284977}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|170991}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1.5}} · {{Numdisplay|2.727272727}} · {{Numdisplay|2.97029703}} · {{Numdisplay|2.997002997}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1.5}} · {{Numdisplay|2.727272727}} · {{Numdisplay|2.97029703}} · {{Numdisplay|2.997002997}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 8225
+  },
+  {
+   "build": "1.17",
+   "old": "1.16",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Bonus 69",
+       "key": "Bonus 69",
+       "picture": "Gold Ball Shop 70.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{100 × level ÷ (100 + level)}% Cook Mastery EXP"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{100 × level ÷ (100 + level)}% EXP"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|139478}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|83683}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|90.90909091}} · {{Numdisplay|99.00990099}} · {{Numdisplay|99.9000999}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|90.90909091}} · {{Numdisplay|99.00990099}} · {{Numdisplay|99.9000999}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 4375
+  },
+  {
+   "build": "1.14",
+   "old": "1.13",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Bonus 68",
+       "key": "Bonus 68",
+       "picture": "Gold Ball Shop 69.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{30 × level ÷ (100 + level)}% Fountain Speed"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{30 × level ÷ (100 + level)}% Fill Spd"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|139478}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|83683}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|15}} · {{Numdisplay|27.27272727}} · {{Numdisplay|29.7029703}} · {{Numdisplay|29.97002997}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|15}} · {{Numdisplay|27.27272727}} · {{Numdisplay|29.7029703}} · {{Numdisplay|29.97002997}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 4380
+  },
+  {
+   "build": "1.10",
+   "old": "1.09a",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Bonus 67",
+       "key": "Bonus 67",
+       "picture": "Gold Ball Shop 68.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{25 × level ÷ (100 + level)}% Sushi Bucks"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{25 × level ÷ (100 + level)}% Bucks"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|139478}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|83683}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|12.5}} · {{Numdisplay|22.72727273}} · {{Numdisplay|24.75247525}} · {{Numdisplay|24.97502498}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|12.5}} · {{Numdisplay|22.72727273}} · {{Numdisplay|24.75247525}} · {{Numdisplay|24.97502498}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 4380
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Bonus 30",
+       "key": "Bonus 30",
+       "picture": "Gold Ball Shop 31.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{40 × level ÷ (100 + level)}% Breed Pet DMG",
+         "after": "+{40 × level ÷ (100 + level)}% Breed Mob DMG"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Bonus 62",
+       "key": "Bonus 62",
+       "picture": "Gold Ball Shop 63.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{25 × level ÷ (100 + level)}% Minehead Currency"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{25 × level ÷ (100 + level)}% Currency"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|139478}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|83683}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|12.5}} · {{Numdisplay|22.72727273}} · {{Numdisplay|24.75247525}} · {{Numdisplay|24.97502498}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|12.5}} · {{Numdisplay|22.72727273}} · {{Numdisplay|24.75247525}} · {{Numdisplay|24.97502498}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 63",
+       "key": "Bonus 63",
+       "picture": "Gold Ball Shop 64.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{20 × level ÷ (100 + level)}% Research XP"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{20 × level ÷ (100 + level)}% XP"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|139478}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|83683}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|18.18181818}} · {{Numdisplay|19.8019802}} · {{Numdisplay|19.98001998}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|18.18181818}} · {{Numdisplay|19.8019802}} · {{Numdisplay|19.98001998}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 64",
+       "key": "Bonus 64",
+       "picture": "Gold Ball Shop 65.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{50 × level ÷ (100 + level)}% Megacrop Chance"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{50 × level ÷ (100 + level)}% Chance"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|139478}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|83683}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 65",
+       "key": "Bonus 65",
+       "picture": "Gold Ball Shop 66.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{15 × level ÷ (100 + level)}% New Crown Chance"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{15 × level ÷ (100 + level)}% Chance"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|139478}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|83683}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|7.5}} · {{Numdisplay|13.63636364}} · {{Numdisplay|14.85148515}} · {{Numdisplay|14.98501499}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|7.5}} · {{Numdisplay|13.63636364}} · {{Numdisplay|14.85148515}} · {{Numdisplay|14.98501499}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 66",
+       "key": "Bonus 66",
+       "picture": "Gold Ball Shop 67.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{60 × level ÷ (100 + level)}% Artifact Find"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{60 × level ÷ (100 + level)}% Chance"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|139478}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|83683}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|30}} · {{Numdisplay|54.54545455}} · {{Numdisplay|59.40594059}} · {{Numdisplay|59.94005994}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|30}} · {{Numdisplay|54.54545455}} · {{Numdisplay|59.40594059}} · {{Numdisplay|59.94005994}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 20840
+  },
+  {
+   "build": "1.01",
+   "old": "1.00f",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Bonus 55",
+       "key": "Bonus 55",
+       "picture": "Gold Ball Shop 56.png",
+       "fields": [
+        {
+         "label": "Cost to max",
+         "before": "{{Numdisplay|32457}}",
+         "after": "{{Numdisplay|210735}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "before": "{{Numdisplay|19472}}",
+         "after": "{{Numdisplay|126443}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 56",
+       "key": "Bonus 56",
+       "picture": "Gold Ball Shop 57.png",
+       "fields": [
+        {
+         "label": "Cost to max",
+         "before": "{{Numdisplay|32457}}",
+         "after": "{{Numdisplay|210735}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "before": "{{Numdisplay|19472}}",
+         "after": "{{Numdisplay|126443}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 57",
+       "key": "Bonus 57",
+       "picture": "Gold Ball Shop 58.png",
+       "fields": [
+        {
+         "label": "Cost to max",
+         "before": "{{Numdisplay|32457}}",
+         "after": "{{Numdisplay|210735}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "before": "{{Numdisplay|19472}}",
+         "after": "{{Numdisplay|126443}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 58",
+       "key": "Bonus 58",
+       "picture": "Gold Ball Shop 59.png",
+       "fields": [
+        {
+         "label": "Cost to max",
+         "before": "{{Numdisplay|32457}}",
+         "after": "{{Numdisplay|210735}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "before": "{{Numdisplay|19472}}",
+         "after": "{{Numdisplay|126443}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 59",
+       "key": "Bonus 59",
+       "picture": "Gold Ball Shop 60.png",
+       "fields": [
+        {
+         "label": "Cost to max",
+         "before": "{{Numdisplay|32457}}",
+         "after": "{{Numdisplay|210735}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "before": "{{Numdisplay|19472}}",
+         "after": "{{Numdisplay|126443}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 7715
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Bonus 32",
+       "key": "Bonus 32",
+       "picture": "Gold Ball Shop 33.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "+{50 × level ÷ (100 + level)}% Arti Find",
+         "after": "+{50 × level ÷ (100 + level)}% Artifact Find"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Bonus 55",
+       "key": "Bonus 55",
+       "picture": "Gold Ball Shop 56.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{50 × level ÷ (100 + level)}% Spelunking Amber"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{50 × level ÷ (100 + level)}% Amber"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|32457}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|19472}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 56",
+       "key": "Bonus 56",
+       "picture": "Gold Ball Shop 57.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{30 × level ÷ (100 + level)}% Spelunk XP multi"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{30 × level ÷ (100 + level)}% XP multi"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|32457}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|19472}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|15}} · {{Numdisplay|27.27272727}} · {{Numdisplay|29.7029703}} · {{Numdisplay|29.97002997}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|15}} · {{Numdisplay|27.27272727}} · {{Numdisplay|29.7029703}} · {{Numdisplay|29.97002997}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 57",
+       "key": "Bonus 57",
+       "picture": "Gold Ball Shop 58.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{10 × level ÷ (100 + level)}% Daily Coral"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{10 × level ÷ (100 + level)}% Coral"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|32457}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|19472}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5}} · {{Numdisplay|9.090909091}} · {{Numdisplay|9.900990099}} · {{Numdisplay|9.99000999}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5}} · {{Numdisplay|9.090909091}} · {{Numdisplay|9.900990099}} · {{Numdisplay|9.99000999}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 58",
+       "key": "Bonus 58",
+       "picture": "Gold Ball Shop 59.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{50 × level ÷ (100 + level)}% Palette Luck"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{50 × level ÷ (100 + level)}% Luck"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|32457}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|19472}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 59",
+       "key": "Bonus 59",
+       "picture": "Gold Ball Shop 60.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{10 × level ÷ (100 + level)}% Meritocracy Bonus"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{10 × level ÷ (100 + level)}% Bonus"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|32457}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|19472}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5}} · {{Numdisplay|9.090909091}} · {{Numdisplay|9.900990099}} · {{Numdisplay|9.99000999}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5}} · {{Numdisplay|9.090909091}} · {{Numdisplay|9.900990099}} · {{Numdisplay|9.99000999}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 60",
+       "key": "Bonus 60",
+       "picture": "Gold Ball Shop 61.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{50 × level ÷ (100 + level)}% Class XP multi"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{50 × level ÷ (100 + level)}% XP multi"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|32457}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|19472}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus 61",
+       "key": "Bonus 61",
+       "picture": "Gold Ball Shop 62.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "+{40 × level ÷ (100 + level)}% Kruk Bubble LVs"
+        },
+        {
+         "label": "Type",
+         "after": "%"
+        },
+        {
+         "label": "Lvl up text",
+         "after": "+{40 × level ÷ (100 + level)}% Bubble LV"
+        },
+        {
+         "label": "Cost to max",
+         "after": "{{Numdisplay|32457}}"
+        },
+        {
+         "label": "Cost to max reduced",
+         "after": "{{Numdisplay|19472}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|36.36363636}} · {{Numdisplay|39.6039604}} · {{Numdisplay|39.96003996}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|36.36363636}} · {{Numdisplay|39.6039604}} · {{Numdisplay|39.96003996}}"
+        }
+       ]
+      }
+     ],
+     "table": "Arcade Bonus",
+     "place": [
+      "World 2",
+      "Arcade"
+     ],
+     "repository": "ArcadeBonus"
+    }
+   ],
+   "size": 28330
+  }
+ ]
+}

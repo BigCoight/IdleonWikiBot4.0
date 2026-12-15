@@ -1,0 +1,262 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "atoms": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Atom Collider Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "cost_head": "style='width: 230px;'|Atoms"
+   },
+   "rows": [
+    {
+     "name": "Hydrogen - Stamp Decreaser",
+     "per_level": 1,
+     "text": "Every day you log in, the resource cost to upgrade a stamp's max lv decreases by {% up to a max of 90%. This reduction resets back to 0% when upgrading any stamp max lv.",
+     "cost_formula": "ifless((2 + L) * pow(1.35, L), 1000000, floor((2 + L) * pow(1.35, L)), (2 + L) * pow(1.35, L))",
+     "first_cost": 2,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Hydrogen - Stamp Decreaser.png"
+    },
+    {
+     "name": "Helium - Talent Power Stacker",
+     "per_level": 1,
+     "text": "All talents that give more bonus per 'Power of 10 resources you own' will count +{ more powers of 10 than you actually own when giving the bonus.",
+     "cost_formula": "ifless(10 * pow(10, L), 1000000, floor(10 * pow(10, L)), 10 * pow(10, L))",
+     "first_cost": 10,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Helium - Talent Power Stacker.png"
+    },
+    {
+     "name": "Lithium - Bubble Insta Expander",
+     "per_level": 1,
+     "text": "No Bubble Left Behind bonus now has a 15% chance to level up the lowest bubble out of ALL bubbles, not just the first 15 of each colour. Also, +{% chance to give +1 additional Lv.",
+     "cost_formula": "ifless((25 + 10 * L) * pow(1.25, L), 1000000, floor((25 + 10 * L) * pow(1.25, L)), (25 + 10 * L) * pow(1.25, L))",
+     "first_cost": 25,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Lithium - Bubble Insta Expander.png"
+    },
+    {
+     "name": "Beryllium - Post Office Penner",
+     "per_level": 7,
+     "text": "Every day, 1 silver pen from your Post Office will instantly convert into 1 PO Box for all characters. This conversion happens { times per day.",
+     "cost_formula": "ifless((75 + 20 * L) * pow(1.26, L), 1000000, floor((75 + 20 * L) * pow(1.26, L)), (75 + 20 * L) * pow(1.26, L))",
+     "first_cost": 75,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Beryllium - Post Office Penner.png"
+    },
+    {
+     "name": "Boron - Particle Upgrader",
+     "per_level": 2,
+     "text": "When a bubble has a cost of 100M or more to upgrade, you can instead spend particles. However, you can only do this { times a day, after which the cost will return to resources.",
+     "cost_formula": "ifless((175 + 70 * L) * pow(1.37, L), 1000000, floor((175 + 70 * L) * pow(1.37, L)), (175 + 70 * L) * pow(1.37, L))",
+     "first_cost": 175,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Boron - Particle Upgrader.png"
+    },
+    {
+     "name": "Carbon - Wizard Maximizer",
+     "per_level": 2,
+     "text": "All wizard towers in construction get +{ max levels. Also, all wizards get a +2% damage bonus for each wizard tower level above 50 in construction.",
+     "cost_formula": "ifless((500 + 250 * L) * pow(1.27, L), 1000000, floor((500 + 250 * L) * pow(1.27, L)), (500 + 250 * L) * pow(1.27, L))",
+     "first_cost": 500,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Carbon - Wizard Maximizer.png"
+    },
+    {
+     "name": "Nitrogen - Construction Trimmer",
+     "per_level": 15,
+     "text": "Gold trimmed construction slots give +{% more build rate than before. Also, you now have 1 additional trimmed slot.",
+     "cost_formula": "ifless((1000 + 500 * L) * pow(1.25, L), 1000000, floor((1000 + 500 * L) * pow(1.25, L)), (1000 + 500 * L) * pow(1.25, L))",
+     "first_cost": 1000,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Nitrogen - Construction Trimmer.png"
+    },
+    {
+     "name": "Oxygen - Library Booker",
+     "per_level": 2,
+     "text": "Increases the Checkout Refresh Speed of the Talent Library by +{%. Also, the Minimum Talent LV is increased by +~, and the Maximum Talent LV is increased by +10.",
+     "cost_formula": "ifless((3250 + 1000 * L) * pow(1.24, L), 1000000, floor((3250 + 1000 * L) * pow(1.24, L)), (3250 + 1000 * L) * pow(1.24, L))",
+     "first_cost": 3250,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Oxygen - Library Booker.png"
+    },
+    {
+     "name": "Fluoride - Void Plate Chef",
+     "per_level": 1,
+     "text": "Multiplies your cooking speed by +{% for every meal at Lv 30+. In other words, every plate with a studded black void plate.",
+     "cost_formula": "ifless((2500 + 2500 * L) * pow(1.23, L), 1000000, floor((2500 + 2500 * L) * pow(1.23, L)), (2500 + 2500 * L) * pow(1.23, L))",
+     "first_cost": 2500,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Fluoride - Void Plate Chef.png"
+    },
+    {
+     "name": "Neon - Damage N' Cheapener",
+     "per_level": 1,
+     "text": "Increases your total damage by +{%. Also, reduces the cost of all atom upgrades by {% too.",
+     "cost_formula": "ifless((5000 + 5000 * L) * pow(1.22, L), 1000000, floor((5000 + 5000 * L) * pow(1.22, L)), (5000 + 5000 * L) * pow(1.22, L))",
+     "first_cost": 5000,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Neon - Damage N' Cheapener.png"
+    },
+    {
+     "name": "Sodium - Snail Kryptonite",
+     "per_level": 5,
+     "text": "When you fail a snail upgrade, it's LV gets reset to the nearest 5 (Up to Lv {) instead of back to 0, like failing at Lv 7 will reset to Lv 5.",
+     "cost_formula": "ifless((12000 + 12000 * L) * pow(2, L), 1000000, floor((12000 + 12000 * L) * pow(2, L)), (12000 + 12000 * L) * pow(2, L))",
+     "first_cost": 12000,
+     "opened": "first",
+     "opens_heading": "",
+     "image_file": "Sodium - Snail Kryptonite.png"
+    },
+    {
+     "name": "Magnesium - Trap Compounder",
+     "per_level": 1,
+     "text": "Every day, critters gained from traps increases by +{%. This bonus is capped at 60 days, and resets back to +0% when a new trap is placed.",
+     "cost_formula": "ifless((30000 + 30000 * L) * pow(1.6, L), 1000000, floor((30000 + 30000 * L) * pow(1.6, L)), (30000 + 30000 * L) * pow(1.6, L))",
+     "first_cost": 30000,
+     "opened": "later",
+     "opens_heading": "Each of the following unlock conditions, in any order, unlocks the next atom in the sequential order of: [[Wind Walker#Compass|Compass]] (Magnesium Atom), [[Wind Walker#Compass|Compass]] (Aluminium Atom), [[Minehead]], [[Sushi Station]], [[Jelly Operator]] and [[Luminous Menagerie]]",
+     "image_file": "Magnesium - Trap Compounder.png"
+    },
+    {
+     "name": "Aluminium - Stamp Supercharger",
+     "per_level": 1,
+     "text": "Stamp Doublers give an extra +{% MORE bonus than the normal +100% they give!",
+     "cost_formula": "ifless((200000 + 200000 * L) * pow(1.45, L), 1000000, floor((200000 + 200000 * L) * pow(1.45, L)), (200000 + 200000 * L) * pow(1.45, L))",
+     "first_cost": 200000,
+     "opened": "later",
+     "opens_heading": "Each of the following unlock conditions, in any order, unlocks the next atom in the sequential order of: [[Wind Walker#Compass|Compass]] (Magnesium Atom), [[Wind Walker#Compass|Compass]] (Aluminium Atom), [[Minehead]], [[Sushi Station]], [[Jelly Operator]] and [[Luminous Menagerie]]",
+     "image_file": "Aluminium - Stamp Supercharger.png"
+    },
+    {
+     "name": "Silicon - Minehead Currency Printer",
+     "per_level": 1,
+     "text": "Boosts your Minehead Currency gain by +{%! This is a new multiplier, so it's always relevant!",
+     "cost_formula": "ifless((250000 + 50000 * L) * pow(1.3, L), 1000000, floor((250000 + 50000 * L) * pow(1.3, L)), (250000 + 50000 * L) * pow(1.3, L))",
+     "first_cost": 250000,
+     "opened": "later",
+     "opens_heading": "Each of the following unlock conditions, in any order, unlocks the next atom in the sequential order of: [[Wind Walker#Compass|Compass]] (Magnesium Atom), [[Wind Walker#Compass|Compass]] (Aluminium Atom), [[Minehead]], [[Sushi Station]], [[Jelly Operator]] and [[Luminous Menagerie]]",
+     "image_file": "Silicon - Minehead Money Printer.png"
+    },
+    {
+     "name": "Phosphorus - Sushi Bucks Generator",
+     "per_level": 1,
+     "text": "Boosts your Sushi Station Bucks gain by +{%! This is a new multiplier, so it's always relevant!",
+     "cost_formula": "ifless((400000 + 100000 * L) * pow(1.45, L), 1000000, floor((400000 + 100000 * L) * pow(1.45, L)), (400000 + 100000 * L) * pow(1.45, L))",
+     "first_cost": 400000,
+     "opened": "later",
+     "opens_heading": "Each of the following unlock conditions, in any order, unlocks the next atom in the sequential order of: [[Wind Walker#Compass|Compass]] (Magnesium Atom), [[Wind Walker#Compass|Compass]] (Aluminium Atom), [[Minehead]], [[Sushi Station]], [[Jelly Operator]] and [[Luminous Menagerie]]",
+     "image_file": "Phosphorus - Sushi Bucks Generator.png"
+    },
+    {
+     "name": "Sulfur - Jelly Bloodcell Juicer",
+     "per_level": 1,
+     "text": "Boosts your Jelly Operator Bloodcell gain by +{%! Can you guess whether this is a new multiplier? I'll give you a hint, it's always relevant...",
+     "cost_formula": "ifless((1500000 + 500000 * L) * pow(1.5, L), 1000000, floor((1500000 + 500000 * L) * pow(1.5, L)), (1500000 + 500000 * L) * pow(1.5, L))",
+     "first_cost": 1500000,
+     "opened": "later",
+     "opens_heading": "Each of the following unlock conditions, in any order, unlocks the next atom in the sequential order of: [[Wind Walker#Compass|Compass]] (Magnesium Atom), [[Wind Walker#Compass|Compass]] (Aluminium Atom), [[Minehead]], [[Sushi Station]], [[Jelly Operator]] and [[Luminous Menagerie]]",
+     "image_file": "Sulfur - Jelly Bloodcell Juicer.png"
+    },
+    {
+     "name": "Chlorine - Lumi Gainer",
+     "per_level": 2,
+     "text": "Boosts your hourly Lumi Gain over at the Luminous Menagerie by +{%! This is NOT a new multiplier, you'll have to live with an additive atom bonus, womp womp.",
+     "cost_formula": "ifless((10000000 + 5000000 * L) * pow(1.65, L), 1000000, floor((10000000 + 5000000 * L) * pow(1.65, L)), (10000000 + 5000000 * L) * pow(1.65, L))",
+     "first_cost": 10000000,
+     "opened": "later",
+     "opens_heading": "Each of the following unlock conditions, in any order, unlocks the next atom in the sequential order of: [[Wind Walker#Compass|Compass]] (Magnesium Atom), [[Wind Walker#Compass|Compass]] (Aluminium Atom), [[Minehead]], [[Sushi Station]], [[Jelly Operator]] and [[Luminous Menagerie]]",
+     "image_file": "Chlorine - Lumi Gainer.png"
+    }
+   ],
+   "constant": {
+    "max_level": null,
+    "one_per_level": 1
+   },
+   "fields": [
+    "cost_formula",
+    "first_cost",
+    "image_file",
+    "max_level",
+    "name",
+    "one_per_level",
+    "opened",
+    "opens_heading",
+    "per_level",
+    "text"
+   ]
+  },
+  "max_levels": {
+   "key": "key",
+   "values": {
+    "atom": {
+     "base": 20,
+     "adds": null,
+     "most": null,
+     "sources": [
+      {
+       "name": "Isotope Discovery",
+       "system": "Gaming Superbits (Superbits)",
+       "page": "Gaming",
+       "text": "All atoms now have +10 Max LV",
+       "times": 10,
+       "fixed": 10,
+       "most": 10
+      },
+      {
+       "name": "Atomic Potential",
+       "system": "Compass",
+       "page": "Compass",
+       "text": "+{ Max LV for all atoms in the Atom Collider",
+       "picture": "Compass Atomic Potential.png",
+       "times": 1,
+       "perLevel": 1,
+       "mostLevels": 20,
+       "most": 20
+      },
+      {
+       "name": "Higgs Boson",
+       "system": "Event Shop",
+       "page": "Event Shop",
+       "text": "All atoms have a +20 higher Max LV",
+       "picture": "Higgs Boson.png",
+       "times": 20,
+       "fixed": 20,
+       "most": 20
+      },
+      {
+       "name": "Menagerie Boost 18",
+       "system": "Luminous Menagerie",
+       "page": "Luminous Menagerie",
+       "text": "+{ Max LVs for all Atoms",
+       "picture": "Menagerie Boost 18.png",
+       "times": 1,
+       "perLevel": 1,
+       "mostLevels": null,
+       "most": null
+      }
+     ]
+    }
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

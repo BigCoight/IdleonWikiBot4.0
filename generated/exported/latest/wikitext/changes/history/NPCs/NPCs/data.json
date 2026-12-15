@@ -1,0 +1,5548 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "NPCs",
+ "system": "NPCs",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_:1",
+       "key": "Lava_Flame2:ActorEvents_670._event_:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though...",
+         "after": "More Item space, nice. Re enter town for those to take effect."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:2",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox"
+        },
+        {
+         "label": "Text",
+         "after": "BOO! Happy Halloween! Open 500 more Treats, and you're guaranteed the new Purle Witch Hat!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:3",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:3",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox"
+        },
+        {
+         "label": "Text",
+         "after": "That's 500 treats opened! Here's your Witch Hat!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 6100
+  },
+  {
+   "build": "1.22",
+   "old": "1.21",
+   "tables": [
+    {
+     "name": "Npc",
+     "new": [
+      {
+       "name": "Jelly",
+       "key": "Jelly",
+       "picture": "Jelly.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|2.68}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Leo"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Reyes"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 2525
+  },
+  {
+   "build": "1.21",
+   "old": "1.20d",
+   "tables": [
+    {
+     "name": "Npc",
+     "new": [
+      {
+       "name": "Wavey Wayne",
+       "key": "Wavey Wayne",
+       "picture": "Wavey Wayne.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "World",
+           "after": "Shimmerfin Deep"
+          },
+          {
+           "label": "Location",
+           "after": "Shimmerfin Grove"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|1.01}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "??"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "??"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Aye, ye took a right plunge there me boy! Welcome to the salty shores I be callin' home the last thirty years!"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Now I trust you come to me on business, as you did to Garry, Davey, Irwin, Neddy... what am I saying, a'course you did!"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Come on now ya landlubber, clear your inventory!"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Welcome aboard! Good luck with me tasks ye salty dawg!"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Briny Tasks",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|5}}"
+            },
+            {
+             "label": "Text",
+             "after": "Go on then, gather me mob drops from yonder salty shores!<br>QUEST:Gather 100 Equinox Flesh, Earl Tails, and Scaled Fragments from World 7 monsters to unlock the World 7 tasks!"
+            },
+            {
+             "label": "Consume items",
+             "after": "True"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Item requirements",
+             "inside": [
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Equinox Flesh}}",
+               "after": "100x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Earl Tail}}",
+               "after": "100x"
+              },
+              {
+               "label": "3",
+               "subject": "{{ItemDisplay|Scaled Fragment}}",
+               "after": "100x"
+              }
+             ]
+            },
+            {
+             "label": "Rewards",
+             "inside": [
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Stamina Battery}}",
+               "after": "2x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Half Finished Research Papers}}",
+               "after": "4x"
+              }
+             ]
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 10155
+  },
+  {
+   "build": "1.20c",
+   "old": "1.20b",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:3",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:3",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Crop harvest time! If you open 400 of these baskets, I'll make sure the 400th basket has a SWEET NAMETAG! No, not the same nametag as the one at the Wheel, it's a different nametag!",
+         "after": "Crop harvest time! If you open 400 of these baskets, I'll make sure the 400th basket has a SWEET NAMETAG!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:4",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:4",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox2"
+        },
+        {
+         "label": "Text",
+         "after": "Yep, that's 400! Here's your nametag, thanks for playing my game, see you again next event yea?"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 5045
+  },
+  {
+   "build": "1.20b",
+   "old": "1.20a",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Inner_Voice:SceneEvents_14.init:0",
+       "key": "Inner_Voice:SceneEvents_14.init:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "The King's final test is simple.<br>We must achieve a score of 600 or more on thine Orb of Rememberance!",
+         "after": "The King's final test is simple.<br>We must achieve a score of 250 or more on thine Orb of Rememberance!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 2420
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:0",
+       "key": "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "BOUT TIME YOU LISTEN TO ME! WE MUST CRUSH OUR ENEMIES, AND DEFEAT 92 DIFFERENT MONSTER TYPES! LETS GET IT!!!",
+         "after": "BOUT TIME YOU LISTEN TO ME! WE MUST CRUSH OUR ENEMIES, AND DEFEAT 25 DIFFERENT MONSTER TYPES! LETS GET IT!!!"
+        }
+       ]
+      },
+      {
+       "name": "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:3",
+       "key": "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:3",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "... ... ...<br>Only Blood Berserkers, Beast Masters, and Bubonic Conjurors have a Master Class. Our class doesn't have one yet!",
+         "after": "Salutations. Thine king has deemed us worthy of promotion of the highest order, if we pass one final test! Go to the Valley of the Bean in World 1, post haste!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:4",
+       "key": "Inner_Voice:SceneEvents_119._customEvent_ClassAdvanceMasteryz:4",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Inner Voice"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 119. customEvent ClassAdvanceMasteryz"
+        },
+        {
+         "label": "Text",
+         "after": "... ... ...<br>Only Blood Berserkers, Beast Masters, Bubonic Conjurors, and Divine Knights have a Master Class. Our class doesn't have one yet!"
+        }
+       ]
+      },
+      {
+       "name": "Inner_Voice:SceneEvents_14.init:0",
+       "key": "Inner_Voice:SceneEvents_14.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Inner Voice"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 14.init"
+        },
+        {
+         "label": "Text",
+         "after": "The King's final test is simple.<br>We must achieve a score of 600 or more on thine Orb of Rememberance!"
+        }
+       ]
+      },
+      {
+       "name": "Inner_Voice:SceneEvents_14.init:1",
+       "key": "Inner_Voice:SceneEvents_14.init:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Inner Voice"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 14.init"
+        },
+        {
+         "label": "Text",
+         "after": "Doth thine eyes deceive us, we have exceeded the kings expectation! Our promotion, nay, MASTER CLASS, awaits us! We must return to World 6 at once!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 11195
+  },
+  {
+   "build": "1.19",
+   "old": "1.18c",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:2",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:2",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Summer is here! If you open 700 of these coolers, I'll make sure the 700th box has a TREASURE NAMETAG! And yes, it's a different nametag, not the one from the Buried Treasure Game.",
+         "after": "Summer is here! If you open 500 of these coolers, I'll make sure the 700th box has a TREASURE CHEST NAMETAG!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "key": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "FREE SUSHI STATION FUEL! Straight GAS! Bucks, dolla dolla bills yo, all FREE! Tap to check it out!",
+         "after": "New Limited Time gemshop items are HERE! Dont forget, one of them is freeeee!"
+        }
+       ]
+      },
+      {
+       "name": "Epic_Gamer:SceneEvents_21._event_Updating:1",
+       "key": "Epic_Gamer:SceneEvents_21._event_Updating:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Woah! You did all that without me telling you! You must be like, the smartest person in your server!",
+         "after": "Woah! You did all that without me... saying anything... thats strange."
+        }
+       ]
+      },
+      {
+       "name": "Epic_Gamer:SceneEvents_21._event_Updating:2",
+       "key": "Epic_Gamer:SceneEvents_21._event_Updating:2",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "I need some Ores and Logs for that epic new weapon. Tap on those rocks to the left!",
+         "after": "I need some Ores and Logs to craft that weapon. Tap on those glowing rocks!"
+        }
+       ]
+      },
+      {
+       "name": "Epic_Gamer:SceneEvents_21._event_Updating:3",
+       "key": "Epic_Gamer:SceneEvents_21._event_Updating:3",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Drag your finger or cursor over the ores to pick them up!",
+         "after": "Drag over the ores to pick them up!"
+        }
+       ]
+      },
+      {
+       "name": "Epic_Gamer:SceneEvents_21._event_Updating:4",
+       "key": "Epic_Gamer:SceneEvents_21._event_Updating:4",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Nice, we have the ores! We still need Alien Logs, tap on that purple tree to the Right!",
+         "after": "We still need Logs, tap on that glowing tree on the right!"
+        }
+       ]
+      },
+      {
+       "name": "Epic_Gamer:SceneEvents_21._event_Updating:8",
+       "key": "Epic_Gamer:SceneEvents_21._event_Updating:8",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "OH YEAAA BOIII, time to slay some demons \\",
+         "after": "LETS SLAY SOME DEMONS \\"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Skeleton_Key:ActorEvents_38._event_InvItem6custom:0",
+       "key": "Skeleton_Key:ActorEvents_38._event_InvItem6custom:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Skeleton Key"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. event InvItem6custom"
+        },
+        {
+         "label": "Text",
+         "after": "You got a Prisma Bubble fragment! Check it in Alchemy, remember you need 10 for a full Prisma!"
+        }
+       ]
+      },
+      {
+       "name": "Skeleton_Key:ActorEvents_38._event_InvItem6custom:1",
+       "key": "Skeleton_Key:ActorEvents_38._event_InvItem6custom:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Skeleton Key"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. event InvItem6custom"
+        },
+        {
+         "label": "Text",
+         "after": "You got a Cosmic Ball! Check it in Arcade Shop, use them to double the bonus of any LV. 100 upgrade!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 16020
+  },
+  {
+   "build": "1.14",
+   "old": "1.13",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "new": [
+      {
+       "name": "Cavernous_Echoes:ActorEvents_38._event_InvItem6custom:0",
+       "key": "Cavernous_Echoes:ActorEvents_38._event_InvItem6custom:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Cavernous Echoes"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. event InvItem6custom"
+        },
+        {
+         "label": "Text",
+         "after": "OooOOooo!<br>That's enoooOoough lanterns for you today!<br>You can use more tomorooOoow!"
+        }
+       ]
+      },
+      {
+       "name": "Trench:ActorEvents_670._event_caverns03:0",
+       "key": "Trench:ActorEvents_670._event_caverns03:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Trench"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event caverns03"
+        },
+        {
+         "label": "Text",
+         "after": "Keep casting deeper and I won't be so bottomless... give me some time! Please, come back tomorrow!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 4325
+  },
+  {
+   "build": "1.13",
+   "old": "1.12a",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:0",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Happy 4th Anniversary Idleoneer! If you open 500 of these, I'll make sure the 500th box has a 4TH ANNIVERSARY NAME TAG! Yea, it's a different nametag to the one from the Spectacular tickets.",
+         "after": "Happy 5th Anniversary Idleoneer! If you open 500 of these, I'll make sure the 500th box has a 5TH ANNIVERSARY NAME TAG!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:1",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Summer is here! If you open 700 of these coolers, I'll make sure the 700th box has a TREASURE NAMETAG! And yes, it's a different nametag, not the one from the Buried Treasure Game.",
+         "after": "That's 500 boxes opened! Here's your Nametag, happy 5th!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:2",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:2",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Crop harvest time! If you open 400 of these baskets, I'll make sure the 400th basket has a SWEET NAMETAG! No, not the same nametag as the one at the Wheel, it's a different nametag!",
+         "after": "Summer is here! If you open 700 of these coolers, I'll make sure the 700th box has a TREASURE NAMETAG! And yes, it's a different nametag, not the one from the Buried Treasure Game."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:3",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:3",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox2"
+        },
+        {
+         "label": "Text",
+         "after": "Crop harvest time! If you open 400 of these baskets, I'll make sure the 400th basket has a SWEET NAMETAG! No, not the same nametag as the one at the Wheel, it's a different nametag!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 10505
+  },
+  {
+   "build": "1.11",
+   "old": "1.10",
+   "tables": [
+    {
+     "name": "Npc",
+     "new": [
+      {
+       "name": "The Button",
+       "key": "The Button",
+       "picture": "The Button.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|5.22}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Pisces"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Weinstein"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 2635
+  },
+  {
+   "build": "1.10",
+   "old": "1.09a",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "key": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Hats, Nametags, Rose Capes, and FREE chocolate for all my favorite people!",
+         "after": "FREE SUSHI STATION FUEL! Straight GAS! Bucks, dolla dolla bills yo, all FREE! Tap to check it out!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    },
+    {
+     "name": "Npc",
+     "new": [
+      {
+       "name": "Sushi Station",
+       "key": "Sushi Station",
+       "picture": "Sushi Station.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|9.89}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Capricorn"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Illingsworth"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 5040
+  },
+  {
+   "build": "1.09a",
+   "old": "1.09",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:7",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:7",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "The treasure was extra plays at BITTERSWEET BITES! Go play them in town!",
+         "after": "The treasure was Prisma Bubbles for Alchemy! You'll see them on the Left Side of bubbles."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:8",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:8",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "The treasure was Prisma Bubbles for Alchemy! You'll see them on the Left Side of bubbles.",
+         "after": "Still digging? You already found today's treasure... try again tomorrow!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:9",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:9",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Still digging? You already found today's treasure... try again tomorrow!",
+         "after": "Why would you think that? Only a buffoon would use art like that as a crusade boss! Now if they were wearing 2 seatbelts..."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:10",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:10",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Why would you think that? Only a buffoon would use art like that as a crusade boss! Now if they were wearing 2 seatbelts...",
+         "after": "What the... again? Why does everyone keep saying that about the sand giants?? Is someone paying you gems or something?"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:11",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:11",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "What the... again? Why does everyone keep saying that about the sand giants?? Is someone paying you gems or something?",
+         "after": "Glad to see you here on Steam (Name)! Hope you're having a fun time, enjoy the hat!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:12",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:12",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Glad to see you here on Steam (Name)! Hope you're having a fun time, enjoy the hat!",
+         "after": "LOL you tell 'em (Name)! Now if only it would give me the dang grandma hat, been grinding for that for months..."
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "key": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 1. event KILL"
+        },
+        {
+         "label": "Text",
+         "before": "That's all 50 daily coins collected, you've earned a FREE PLAY at the POTS O' GOLD game back in World 1 town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event Every1sec"
+        },
+        {
+         "label": "Text",
+         "before": "Ding! That's time!<br>You just earned a free play at POT O' GOLD for keeping IdleOn open and running!<br>Go play in World 1 town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:13",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:13",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 91. event Updating2"
+        },
+        {
+         "label": "Text",
+         "before": "LOL you tell 'em (Name)! Now if only it would give me the dang grandma hat, been grinding for that for months..."
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 17455
+  },
+  {
+   "build": "1.09",
+   "old": "1.08",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "key": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "That's all 50 daily boxes collected, you've earned a FREE PLAY at the BITTERSWEET BITES game back in World 1 town!",
+         "after": "That's all 50 daily coins collected, you've earned a FREE PLAY at the POTS O' GOLD game back in World 1 town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Ding! That's time!<br>You just earned a free play at BITTERSWEET BITES for keeping IdleOn open and running!<br>Go play in World 1 town!",
+         "after": "Ding! That's time!<br>You just earned a free play at POT O' GOLD for keeping IdleOn open and running!<br>Go play in World 1 town!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:2",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox3"
+        },
+        {
+         "label": "Text",
+         "after": "It's Goldrush season! If you open 500 of these, I'll make sure that 500th coin has an EMERALD NAMETAG!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:3",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:3",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox3"
+        },
+        {
+         "label": "Text",
+         "after": "Yep, that's 500! Here's your nametag, thanks for playing my game, let's run this back again soon!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event"
+        },
+        {
+         "label": "Text",
+         "after": "You can never go wrong with more storage! You'll need to leave town and re enter for those slots to take affect though... go do that now why don't ya?"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_:1",
+       "key": "Lava_Flame2:ActorEvents_670._event_:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event"
+        },
+        {
+         "label": "Text",
+         "after": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though..."
+        }
+       ]
+      },
+      {
+       "name": "Meritocracy_Meiser:ActorEvents_670._event_2:0",
+       "key": "Meritocracy_Meiser:ActorEvents_670._event_2:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Meritocracy Meiser"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event 2"
+        },
+        {
+         "label": "Text",
+         "after": "Vote? You??<br>BAH! You have not EARNED the right to vote!<br>Only those who have climbed to Pinpoint Summit and returned with Demonflesh are considered worthy enough for this ballot!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_4:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_4:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event 4"
+        },
+        {
+         "label": "Text",
+         "after": "Scroll down, there's more!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_12:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_12:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event 12"
+        },
+        {
+         "label": "Text",
+         "after": "When the story ends in defeat, you don't keep ANY bonuses! You have to RUN to keep them... I'll give you another try!"
+        }
+       ]
+      },
+      {
+       "name": "Meritocracy_Meiser:ActorEvents_670._event_2:1",
+       "key": "Meritocracy_Meiser:ActorEvents_670._event_2:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Meritocracy Meiser"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event 2"
+        },
+        {
+         "label": "Text",
+         "after": "Let's take a look...<br>Yes sir, that's real Demonflesh!<br>Congratulations (Name), you're in! Let me register that there vote for ya.<br>Come back every Thursday for a new vote!"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_OwlEvent:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_OwlEvent:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event OwlEvent"
+        },
+        {
+         "label": "Text",
+         "before": "You can never go wrong with more storage! You'll need to leave town and re enter for those slots to take affect though... go do that now why don't ya?"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_OwlEvent:1",
+       "key": "Lava_Flame2:ActorEvents_670._event_OwlEvent:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event OwlEvent"
+        },
+        {
+         "label": "Text",
+         "before": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though..."
+        }
+       ]
+      },
+      {
+       "name": "Meritocracy_Meiser:ActorEvents_670._event_:0",
+       "key": "Meritocracy_Meiser:ActorEvents_670._event_:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Meritocracy Meiser"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event"
+        },
+        {
+         "label": "Text",
+         "before": "Vote? You??<br>BAH! You have not EARNED the right to vote!<br>Only those who have climbed to Pinpoint Summit and returned with Demonflesh are considered worthy enough for this ballot!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_3:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_3:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event 3"
+        },
+        {
+         "label": "Text",
+         "before": "Scroll down, there's more!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_10:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_10:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event 10"
+        },
+        {
+         "label": "Text",
+         "before": "When the story ends in defeat, you don't keep ANY bonuses! You have to RUN to keep them... I'll give you another try!"
+        }
+       ]
+      },
+      {
+       "name": "Meritocracy_Meiser:ActorEvents_670._event_:1",
+       "key": "Meritocracy_Meiser:ActorEvents_670._event_:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Meritocracy Meiser"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event"
+        },
+        {
+         "label": "Text",
+         "before": "Let's take a look...<br>Yes sir, that's real Demonflesh!<br>Congratulations (Name), you're in! Let me register that there vote for ya.<br>Come back every Thursday for a new vote!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    },
+    {
+     "name": "Npc",
+     "new": [
+      {
+       "name": "Luckulyte",
+       "key": "Luckulyte",
+       "picture": "Luckulyte.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|1.87}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Gemini"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Ziegler"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Feeling lucky?"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "You are???"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Well I'm happy for you. Go talk to the Pot O Gold, not me! I only operate on Event Points!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 35750
+  },
+  {
+   "build": "1.08",
+   "old": "1.07",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:0",
+       "key": "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 12. customBlock ArbitraryCode"
+        },
+        {
+         "label": "Text",
+         "after": "I just reset your Event progress! Go collect 50 gifts again, and get +1 Event Plays for doing so!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:1",
+       "key": "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 12. customBlock ArbitraryCode"
+        },
+        {
+         "label": "Text",
+         "after": "I just reset your daily Research Observation Attempts! Good luck!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:2",
+       "key": "Lava_Flame2:ActorEvents_12._customBlock_ArbitraryCode:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 12. customBlock ArbitraryCode"
+        },
+        {
+         "label": "Text",
+         "after": "You've already gotten enough rewards today!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:Design_23_23_EveryScene.init:3",
+       "key": "Lava_Flame2:Design_23_23_EveryScene.init:3",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "Design 23 23 EveryScene.init"
+        },
+        {
+         "label": "Text",
+         "after": "Yooo (Name) you made it to Steam! Here's your 2000 Gems, have fun dog"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 7770
+  },
+  {
+   "build": "1.06",
+   "old": "1.05a",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "key": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "That's all 50 daily gifts collected, you've earned a FREE TRY at the Starry Night Delight ticket back in World 1 town!",
+         "after": "That's all 50 daily boxes collected, you've earned a FREE PLAY at the BITTERSWEET BITES game back in World 1 town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:0",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Happy Valenslimes Day! If you open 500 of these, I'll make sure that 500th box has a ROSE CAPE!",
+         "after": "Happy Valenslimes Day! If you open 500 of these, I'll make sure that 500th box has a CHOCO NAMETAG"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Ding! That's time!<br>You just earned a Starry Night Delight try for keeping IdleOn open and running!<br>Go play in World 1 town!",
+         "after": "Ding! That's time!<br>You just earned a free play at BITTERSWEET BITES for keeping IdleOn open and running!<br>Go play in World 1 town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:7",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:7",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "The treasure was extra tries at the Starry Night Delight ticket! Go play them in town!",
+         "after": "The treasure was extra plays at BITTERSWEET BITES! Go play them in town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "key": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Get your FREE RESEARCH PAPERS here!!!",
+         "after": "Hats, Nametags, Rose Capes, and FREE chocolate for all my favorite people!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:1",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox"
+        },
+        {
+         "label": "Text",
+         "after": "Eyyy thats 500! Here's your nametag, thanks for playing my game, let's do this again next event yea?"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 11785
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "key": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "FREE TURKEY HAT?!?!",
+         "after": "Get your FREE RESEARCH PAPERS here!!!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_741._event_:0",
+       "key": "Lava_Flame2:ActorEvents_741._event_:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 741. event"
+        },
+        {
+         "label": "Text",
+         "after": "You're looking for a brand new Kaleidoscope? It's all yours, enjoy!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_111.init:0",
+       "key": "Lava_Flame2:SceneEvents_111.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 111.init"
+        },
+        {
+         "label": "Text",
+         "after": "Hit that FREE PET button!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_111.init:1",
+       "key": "Lava_Flame2:SceneEvents_111.init:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 111.init"
+        },
+        {
+         "label": "Text",
+         "after": "Wow, your first pet! You can register for that tournament now. Good luck!"
+        }
+       ]
+      },
+      {
+       "name": "Mr._Minehead:SceneEvents_151._event_Node:0",
+       "key": "Mr._Minehead:SceneEvents_151._event_Node:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Mr. Minehead"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 151. event Node"
+        },
+        {
+         "label": "Text",
+         "after": "Aoiewr aerohaw doifwaef weroigoer!??!! Kjag a eargaet owfohwafgaw eahogearga!!!!!!?!?!??!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_151._event_Node:0",
+       "key": "Lava_Flame2:SceneEvents_151._event_Node:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 151. event Node"
+        },
+        {
+         "label": "Text",
+         "after": "You don't speak Mineheadese..... you need to unlock it in Research!"
+        }
+       ]
+      },
+      {
+       "name": "Glimbo:SceneEvents_152._event_clicknotice2Copy:0",
+       "key": "Glimbo:SceneEvents_152._event_clicknotice2Copy:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Glimbo"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 152. event clicknotice2Copy"
+        },
+        {
+         "label": "Text",
+         "after": "Gabago gabago ga gaga bagagabo gabogababa gogobaba gabogabo!!!!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_152._event_clicknotice2Copy:0",
+       "key": "Lava_Flame2:SceneEvents_152._event_clicknotice2Copy:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 152. event clicknotice2Copy"
+        },
+        {
+         "label": "Text",
+         "after": "Dude you don't speak... I'm not actually sure what language that is, but you need to unlock it in Research!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_741._event_:1",
+       "key": "Lava_Flame2:ActorEvents_741._event_:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 741. event"
+        },
+        {
+         "label": "Text",
+         "after": "Hey (Name), you're after a new Optical Monocle? You've got it!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    },
+    {
+     "name": "Npc",
+     "changed": [
+      {
+       "name": "Gobo",
+       "key": "Gobo",
+       "picture": "Gobo.gif",
+       "fields": [
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Intense Pet Fighting",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "before": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Text",
+             "before": "Well, I guess you need to do a Pet Battle.<br>QUEST:Back at the Egg Nest station, win the first battle in the grasslands."
+            },
+            {
+             "label": "Inventory spaces needed",
+             "before": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "before": "Pet Battle Won: ≥ 1, counted from 0"
+            },
+            {
+             "label": "Rewards",
+             "inside": [
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Mob Egg}}",
+               "before": "3x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Mob Egg}}",
+               "before": "3x"
+              }
+             ]
+            },
+            {
+             "label": "Account wide",
+             "before": "True"
+            },
+            {
+             "label": "Main story",
+             "before": "True"
+            }
+           ]
+          },
+          {
+           "label": "Intense Mob Fighting",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Text",
+             "after": "Well, I guess you need to do a Pet Battle.<br>QUEST:Back at the Egg Nest station, win the first battle in the grasslands."
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "after": "Pet Battle Won: ≥ 1, counted from 0"
+            },
+            {
+             "label": "Rewards",
+             "inside": [
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Mob Egg}}",
+               "after": "3x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Mob Egg}}",
+               "after": "3x"
+              }
+             ]
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            },
+            {
+             "label": "Main story",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Toobus Goobus",
+       "key": "Toobus Goobus",
+       "picture": "Toobus Goobus.gif",
+       "fields": [
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "Text",
+           "before": "AIGHT THAT'S ALL I GOT FOR YA, I'LL SHOW YOU 'ROUND THE NEXT SKILL WHEN IT COMES OUT!",
+           "after": "WELL THATS IT UNTIL THE NEXT SKILL IS OUT!<br>AYO WAIT... IT IS OUT!!!!"
+          },
+          {
+           "label": "11",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "BRUHHH FULL INVENTORY, YOU'RE KILLIN' ME AHAH..."
+            }
+           ]
+          },
+          {
+           "label": "12",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "AIGHT THAT'S ALL I GOT FOR YA, I'LL SHOW YOU 'ROUND THE NEXT SKILL WHEN IT COMES OUT!"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "RESEARCH STUDIES",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Text",
+             "after": "LAVA AINT MAKIN' CONTENT LIKE HE USED TO BROH, HELP HIM!<br>Quest:Complete the 3 steps to learn Research! Full details are over at that desk near Spelunking caves, thats where lava designs his updates!"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements",
+             "inside": [
+              {
+               "label": "1",
+               "after": "Find Observation: ≥ 1, counted from 0"
+              },
+              {
+               "label": "2",
+               "after": "Study it for XP: ≥ 1, counted from 0"
+              },
+              {
+               "label": "3",
+               "after": "Spend Grid Point: ≥ 1, counted from 0"
+              }
+             ]
+            },
+            {
+             "label": "Rewards 1",
+             "after": "2x {{ItemDisplay|Half Finished Research Papers}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            },
+            {
+             "label": "Main story",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Coral Kid",
+       "key": "Coral Kid",
+       "picture": "Coral Kid.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Location",
+           "after": "Balloon Bay"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|5.4}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Pisces"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Momma Coral"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Musselini",
+       "key": "Musselini",
+       "picture": "Musselini.png",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|8.56}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Cancer"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Mills"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Forest Soul",
+       "key": "Forest Soul",
+       "picture": "Forest Soul.png",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|1.88}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Scorpio"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Bateman"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Dune Soul",
+       "key": "Dune Soul",
+       "picture": "Dune Soul.png",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|4.82}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Cancer"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Stahl"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Root Soul",
+       "key": "Root Soul",
+       "picture": "Root Soul.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|9.81}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Sagittarius"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Kalleg"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Frigid Soul",
+       "key": "Frigid Soul",
+       "picture": "Frigid Soul.png",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|1.05}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Leo"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Yates"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Squish Soul",
+       "key": "Squish Soul",
+       "picture": "Squish Soul.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|7.31}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Virgo"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Dinkins"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Oozie Soul",
+       "key": "Oozie Soul",
+       "picture": "Oozie Soul.png",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|5.05}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Gemini"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Hancock"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Brezy Soul",
+       "key": "Brezy Soul",
+       "picture": "Brezy Soul.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|3.05}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Libra"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Dugan"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Deeps Soul",
+       "key": "Deeps Soul",
+       "picture": "Deeps Soul.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|4.82}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Aquarius"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Hylan"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Keymaster",
+       "key": "Keymaster",
+       "picture": "Keymaster.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|2.4}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Scorpio"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Kassing"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Pet Dog",
+       "key": "Pet Dog",
+       "picture": "Pet Dog.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|2.31}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Gemini"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Nugent"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Minehead",
+       "key": "Minehead",
+       "picture": "Minehead.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|7.59}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Capricorn"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Yang"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "D. Coral",
+       "key": "D. Coral",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Location",
+           "after": "Barnacle Curb"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|6.63}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Capricorn"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Mccord"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Glimbo",
+       "key": "Glimbo",
+       "picture": "Glimbo.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Location",
+           "after": "Pirate Upper Deck"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|5.67}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Scorpio"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Soloman"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "Hows it flowin' 'n goin' my guy? This pipin' hot heat out here making you and I very dry."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 62440
+  },
+  {
+   "build": "1.04",
+   "old": "1.03c",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "key": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "That's all 50 daily baskets collected, you've earned a FREE SPIN at the wheel! Go spin it in World 1 Town!",
+         "after": "That's all 50 daily gifts collected, you've earned a FREE TRY at the Starry Night Delight ticket back in World 1 town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Ding! That's time!<br>You just earned a wheel spin for keeping IdleOn open and running!<br>Go spin it in World 1 town!",
+         "after": "Ding! That's time!<br>You just earned a Starry Night Delight try for keeping IdleOn open and running!<br>Go play in World 1 town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_91._event_Updating2:7",
+       "key": "Lava_Flame2:ActorEvents_91._event_Updating2:7",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "The treasure was extra tries at the Buried Treasure game! Go play them in town!",
+         "after": "The treasure was extra tries at the Starry Night Delight ticket! Go play them in town!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Wish:ActorEvents_38._event_InvItem6custom:0",
+       "key": "Wish:ActorEvents_38._event_InvItem6custom:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Wish"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. event InvItem6custom"
+        },
+        {
+         "label": "Text",
+         "after": "I already came true, what more could you wish for?"
+        }
+       ]
+      },
+      {
+       "name": "Wish:ActorEvents_38._event_InvItem6custom:1",
+       "key": "Wish:ActorEvents_38._event_InvItem6custom:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Wish"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. event InvItem6custom"
+        },
+        {
+         "label": "Text",
+         "after": "YOU DID IT! YOU REALLY DID IT, I CAME TRUEEEE!!! Go check your inventory, I'm a Top 0.1% Nametag now!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:0",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox3"
+        },
+        {
+         "label": "Text",
+         "after": "Giftmas is here! If you open 500 of these gifts, I'll make sure the 500th gift has a special Nametag! No, not the Gingerbread Nametag from Starry Night Delight, it's a different nametag!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:1",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox3"
+        },
+        {
+         "label": "Text",
+         "after": "That's 500 boxes opened! Enjoy the Frostyman Nametag!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 13975
+  },
+  {
+   "build": "1.03",
+   "old": "1.02",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "key": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "All the classic items are back! Ribbons, blubbery icecream, demon horns, and who could forget the good ol reliable FREEBIE! Come get it!",
+         "after": "FREE TURKEY HAT?!?!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Lava_Flame2:SceneEvents_33.init:0",
+       "key": "Lava_Flame2:SceneEvents_33.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 33.init"
+        },
+        {
+         "label": "Text",
+         "after": "Still a beginner? Go talk to Promotheus over in Bored Beans map in World 1, Speccius doesn't talk to Beginners..."
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 4020
+  },
+  {
+   "build": "1.02",
+   "old": "1.01a",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "key": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Come get your FREE World 7 batteries! Even if you aren't a World 7 citizen, they'll come in handy later!",
+         "after": "All the classic items are back! Ribbons, blubbery icecream, demon horns, and who could forget the good ol reliable FREEBIE! Come get it!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    }
+   ],
+   "size": 2670
+  },
+  {
+   "build": "1.01",
+   "old": "1.00f",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Statue_Man:ActorEvents_44.init:1",
+       "key": "Statue_Man:ActorEvents_44.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Ahh, my final form... as opulent and magnificent as one could possibly be.",
+         "after": "Ahh, my true form... as opulent and magnificent as one could possibly be."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Statue_Man:ActorEvents_44.init:2",
+       "key": "Statue_Man:ActorEvents_44.init:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Statue Man"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 44.init"
+        },
+        {
+         "label": "Text",
+         "after": "The legends were true... Zenith form, at long last!"
+        }
+       ]
+      },
+      {
+       "name": "Zenelith:ActorEvents_713._event_Reef:0",
+       "key": "Zenelith:ActorEvents_713._event_Reef:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Zenelith"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713. event Reef"
+        },
+        {
+         "label": "Text",
+         "after": "Click the grey button to turn on Zenith Cluster Farming..."
+        }
+       ]
+      },
+      {
+       "name": "Zenelith:ActorEvents_713._event_10:0",
+       "key": "Zenelith:ActorEvents_713._event_10:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Zenelith"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713. event 10"
+        },
+        {
+         "label": "Text",
+         "after": "Cluster Farming is now OFF..."
+        }
+       ]
+      },
+      {
+       "name": "Zenelith:ActorEvents_713._event_10:1",
+       "key": "Zenelith:ActorEvents_713._event_10:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Zenelith"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713. event 10"
+        },
+        {
+         "label": "Text",
+         "after": "Cluster Farming is now ON.<br>When fighting monsters, every 1 million Statues in your Inventory will be converted into 1 Zenith Cluster, dropped at your feet."
+        }
+       ]
+      },
+      {
+       "name": "Zenelith:ActorEvents_713.init:0",
+       "key": "Zenelith:ActorEvents_713.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Zenelith"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713.init"
+        },
+        {
+         "label": "Text",
+         "after": "Click on me, let's begin Cluster Farming..."
+        }
+       ]
+      },
+      {
+       "name": "Zenelith:ActorEvents_713.init:1",
+       "key": "Zenelith:ActorEvents_713.init:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Zenelith"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713.init"
+        },
+        {
+         "label": "Text",
+         "after": "Come visit me at the Doodlefish map.. I have more to show you..."
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    },
+    {
+     "name": "Npc",
+     "changed": [
+      {
+       "name": "Promotheus",
+       "key": "Promotheus",
+       "picture": "Promotheus.gif",
+       "fields": [
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "I'm Ready, Promotion!",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "Three Right Answers",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Speccius",
+       "key": "Speccius",
+       "picture": "Speccius.gif",
+       "fields": [
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "More like 'Sleepius' lmao",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "Specialization Station",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Eliteus",
+       "key": "Eliteus",
+       "picture": "Eliteus.gif",
+       "fields": [
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "The Greenie Gucci Gang",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "Elite Class for the Elites in Class",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Masterius",
+       "key": "Masterius",
+       "picture": "Masterius.gif",
+       "fields": [
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Mastering the Vibe Check",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "Mastering the Class",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Monolith",
+       "key": "Monolith",
+       "picture": "Monolith.gif",
+       "fields": [
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Surface Level Jealousy",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "Onyx Statue Crafting",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "A Lack of Modesty",
+           "inside": [
+            {
+             "label": "Main story",
+             "before": "False",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Zenelith",
+       "key": "Zenelith",
+       "picture": "Zenelith.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "World",
+           "after": "Shimmerfin Deep"
+          },
+          {
+           "label": "Location",
+           "after": "Doodle Reef"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|6.9}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Virgo"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Moore"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "After all these years...<br>Stone to Gold...<br>Gold to Onyx...<br>Onyx to..."
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Clear some inventory Space!!"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "I have turned your Power Statue into a Zenith Power Statue, its final form. You wont stop there though, I know you wont."
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Go on, drop the Chisel on the Statue Man in World 1.<br>But, that's not all... come talk to me after..."
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "We are never beating the Cantread Allegations...<br>I said go drop the chisel on the Statue Man, and don't talk to me until you do!"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "1 Million Statues",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|9}}"
+            },
+            {
+             "label": "Text",
+             "after": "...well, I suppose we haven't gotten there JUST yet.<br>QUEST:Bring 1,000,000 Power Statues, and youll get to make ZENITH STATUES!"
+            },
+            {
+             "label": "Consume items",
+             "after": "True"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Item requirements 1",
+             "after": "1000000x {{ItemDisplay|Power Statue}}"
+            },
+            {
+             "label": "Rewards 1",
+             "after": "1x {{ItemDisplay|Zenith Tools}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            },
+            {
+             "label": "Main story",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 29680
+  },
+  {
+   "build": "1.00e",
+   "old": "1.00d",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "new": [
+      {
+       "name": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "key": "Lava_Flame2:ActorEvents_1._event_KILL:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 1. event KILL"
+        },
+        {
+         "label": "Text",
+         "after": "That's all 50 daily baskets collected, you've earned a FREE SPIN at the wheel! Go spin it in World 1 Town!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:2",
+       "key": "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox2:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 38. customEvent OpenEventBox2"
+        },
+        {
+         "label": "Text",
+         "after": "Crop harvest time! If you open 400 of these baskets, I'll make sure the 400th basket has a SWEET NAMETAG! No, not the same nametag as the one at the Wheel, it's a different nametag!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_OwlEvent:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_OwlEvent:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event OwlEvent"
+        },
+        {
+         "label": "Text",
+         "after": "You can never go wrong with more storage! You'll need to leave town and re enter for those slots to take affect though... go do that now why don't ya?"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_OwlEvent:1",
+       "key": "Lava_Flame2:ActorEvents_670._event_OwlEvent:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event OwlEvent"
+        },
+        {
+         "label": "Text",
+         "after": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though..."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_Every1sec:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event Every1sec"
+        },
+        {
+         "label": "Text",
+         "after": "Ding! That's time!<br>You just earned a wheel spin for keeping IdleOn open and running!<br>Go spin it in World 1 town!"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_Owl:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_Owl:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event Owl"
+        },
+        {
+         "label": "Text",
+         "before": "You can never go wrong with more storage! You'll need to leave town and re enter for those slots to take affect though... go do that now why don't ya?"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_Owl:1",
+       "key": "Lava_Flame2:ActorEvents_670._event_Owl:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event Owl"
+        },
+        {
+         "label": "Text",
+         "before": "More Item space eh? I thought the cap was 80, when did that get raised? You'll need to re enter town for those to take effect though..."
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    },
+    {
+     "name": "Npc",
+     "new": [
+      {
+       "name": "Bort",
+       "key": "Bort",
+       "picture": "Bort.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|8.44}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Sagittarius"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Soulis"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "AAAAAH!!!<br>AAAAAAAAAH!!!<br>AAAAAAAAAAAAH!!!"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "WHY AM I ALIVE AAAAAAAAH I DONT WANT TO LIVE ANYM...<br>oh hey is that an IdleOn event point??"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Those are freakin' sweet!!! Give me some, and I'll give you some permanent bonuses!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 18880
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Dialogue Line",
+     "changed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_124._customBlock_MonsterKill:0",
+       "key": "Lava_Flame2:ActorEvents_124._customBlock_MonsterKill:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Whoa there gamer... you didn't REALLY think I'd make you kill so many did you?<br>...you did? Oh, well you don't!<br>I edited your progress so you can skip this one! I'd love to stay and chat, but I gotta go ban a hacker in world 7!",
+         "after": "Whatcha up to gamer?<br>A quest? Cool.<br>Wait, HOW many kills?? Dude He's obviously pranking you...<br>...there, I edited your Savefile. Go complete the quest, and I'll tell him to stop pranking."
+        }
+       ]
+      },
+      {
+       "name": "Portale_Peacock:ActorEvents_358._event_release:0",
+       "key": "Portale_Peacock:ActorEvents_358._event_release:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "eeWAAAH!! eeWAAAH!! 'The bird ruffles its feathers confidently after successfully restoring power to the town portal'",
+         "after": "eeWAAAH!! eeWAAAH!!<br>'The bird ruffles its feathers confidently after successfully restoring power to the town portal'"
+        }
+       ]
+      },
+      {
+       "name": "Portale_Peacock:ActorEvents_358._event_release:1",
+       "key": "Portale_Peacock:ActorEvents_358._event_release:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Cooououo coououo... 'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'",
+         "after": "Cooououo coououo...<br>'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'"
+        }
+       ]
+      },
+      {
+       "name": "Portale_Peacock:ActorEvents_358._event_release:2",
+       "key": "Portale_Peacock:ActorEvents_358._event_release:2",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "eeWAAAH!! eeWAAAH!! 'The bird ruffles its feathers confidently after successfully restoring power to the town portal'",
+         "after": "eeWAAAH!! eeWAAAH!!<br>'The bird ruffles its feathers confidently after successfully restoring power to the town portal'"
+        }
+       ]
+      },
+      {
+       "name": "Portale_Peacock:ActorEvents_358._event_release:3",
+       "key": "Portale_Peacock:ActorEvents_358._event_release:3",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "eEEee eEEeee... 'The bird patiently waits for the return of the town gem, to allow you travel to World 6'",
+         "after": "eEEee eEEeee...<br>'The bird patiently waits for the return of the town gem, to allow you travel to World 6'"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_38._event_InvItem4custom:0",
+       "key": "Lava_Flame2:ActorEvents_38._event_InvItem4custom:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "No resetting, it's part of the rules.",
+         "after": "No resetting until you reach World 6, that's the rules."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "key": "Lava_Flame2:Design_23_23_EveryScene.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Double the freebies, just like I promised! Click that to go fill up on some Cosmic balls, or buy Masterclass hats you might've missed!",
+         "after": "Come get your FREE World 7 batteries! Even if you aren't a World 7 citizen, they'll come in handy later!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_14.init:0",
+       "key": "Lava_Flame2:SceneEvents_14.init:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Ooo this is exciting! Go talk to my man Promotheus, he'll hook you up with your first new class!",
+         "after": "Woah, you're a Warrior now? That's pretty cool...<br>You should craft your class weapon!<br>Click Codex, then Anvil, then craft the Spear!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_16.init:0",
+       "key": "Lava_Flame2:SceneEvents_16.init:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "You umm... you're a... ok why are you still a beginner? Go talk to Promotheus, hes back the way you just came! And if you're looking for the secret beginner class... uh, it's out on lunch break! Yea, so you should go get a regular class!",
+         "after": "You umm... you're a... ok why are you still a beginner? Go talk to Promotheus, hes back the way you just came! And if you're looking for the secret beginner class... stop looking!!!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_16.init:1",
+       "key": "Lava_Flame2:SceneEvents_16.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Wait, a beginner? Why is there a beginner here? Go talk to Promotheus and get yourself a class! You can find him in the map you were just in... he's got a giant sack if u know 'm sayin' \\",
+         "after": "Wait, a beginner? Why is there a beginner here? Go talk to Promotheus and get yourself a class! He's in the map you just came from."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_3.init:0",
+       "key": "Lava_Flame2:SceneEvents_3.init:0",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Use this 2nd player to gather resources or money! You need to leave town to do this.",
+         "after": "Use this 2nd player to gather resources or money! You need to leave town to do this..."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_3.init:1",
+       "key": "Lava_Flame2:SceneEvents_3.init:1",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "You need to defeat the World 1 boss Amarok in normal mode and complete the Crow's Quest to unlock World 2, it was part of the rules.",
+         "after": "Go here to start mining ore, used to make weapons!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_0.init:3",
+       "key": "Lava_Flame2:SceneEvents_0.init:3",
+       "fields": [
+        {
+         "label": "Text",
+         "before": "Yo (Name), go talk to Scripticus back in town... he's the one with the yellow Quest Bubble!",
+         "after": "Wait (Name), go back to town and get your quest from Scripticus!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Friendly_Bonus:ActorEvents_116._event_Quests2:0",
+       "key": "Friendly_Bonus:ActorEvents_116._event_Quests2:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Friendly Bonus"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 116. event Quests2"
+        },
+        {
+         "label": "Text",
+         "after": "Omg hi!! I'm so flattered you want to choose me, but you already have this bonus type active! Delete that one first, then you can select me!"
+        }
+       ]
+      },
+      {
+       "name": "Friendly_Bonus:ActorEvents_116._event_Quests2:1",
+       "key": "Friendly_Bonus:ActorEvents_116._event_Quests2:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Friendly Bonus"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 116. event Quests2"
+        },
+        {
+         "label": "Text",
+         "after": "I'd love to join you, but you don't have any open slots for a new bonus!"
+        }
+       ]
+      },
+      {
+       "name": "Friendly_Button:ActorEvents_116._event_Quests2:0",
+       "key": "Friendly_Button:ActorEvents_116._event_Quests2:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Friendly Button"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 116. event Quests2"
+        },
+        {
+         "label": "Text",
+         "after": "Yooo!! That's dope you wanna send some bonuses, but you gotta click on their name instead! Then, click the envelope button next to the bonus you wanna send!"
+        }
+       ]
+      },
+      {
+       "name": "Mr._Musselini:ActorEvents_116._event_Menu34:0",
+       "key": "Mr._Musselini:ActorEvents_116._event_Menu34:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Mr. Musselini"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 116. event Menu34"
+        },
+        {
+         "label": "Text",
+         "after": "Your AFK Gains Rate here in the Clamworks is reduced to just 1/5th of normal rate... and Clam HP will only increase with your Worker Class.<br>NOW STOP WASTING TIME AND GET BACK TO WORK!"
+        }
+       ]
+      },
+      {
+       "name": "Producer_Pelican:ActorEvents_358._event_release:0",
+       "key": "Producer_Pelican:ActorEvents_358._event_release:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Producer Pelican"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 358. event release"
+        },
+        {
+         "label": "Text",
+         "after": "GRAWK!! GRAWK!!<br>'The bird wiggles its giant beak with glee after successfully restoring power to the town portal'"
+        }
+       ]
+      },
+      {
+       "name": "Producer_Pelican:ActorEvents_358._event_release:1",
+       "key": "Producer_Pelican:ActorEvents_358._event_release:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Producer Pelican"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 358. event release"
+        },
+        {
+         "label": "Text",
+         "after": "hrrnk hrrnk...<br>'The bird shakes its head, for unlike the other birds, it does not accept IOUs. Come back with the real thing.'"
+        }
+       ]
+      },
+      {
+       "name": "Producer_Pelican:ActorEvents_358._event_release:2",
+       "key": "Producer_Pelican:ActorEvents_358._event_release:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Producer Pelican"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 358. event release"
+        },
+        {
+         "label": "Text",
+         "after": "GRAWK!! GRAWK!!<br>'The bird wiggles its giant beak with glee after successfully restoring power to the town portal'"
+        }
+       ]
+      },
+      {
+       "name": "Producer_Pelican:ActorEvents_358._event_release:3",
+       "key": "Producer_Pelican:ActorEvents_358._event_release:3",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Producer Pelican"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 358. event release"
+        },
+        {
+         "label": "Text",
+         "after": "gruuhh gruuhh..<br>'The bird patiently waits for the return of the town gem, to allow travel to World 7'"
+        }
+       ]
+      },
+      {
+       "name": "Emporium_Grandulyte:ActorEvents_44._customEvent_ItemDroppie:0",
+       "key": "Emporium_Grandulyte:ActorEvents_44._customEvent_ItemDroppie:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Emporium Grandulyte"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 44. customEvent ItemDroppie"
+        },
+        {
+         "label": "Text",
+         "after": "Right on! Get them gfood bonuses!"
+        }
+       ]
+      },
+      {
+       "name": "Coral_Kid:ActorEvents_44._customEvent_ItemDroppie:0",
+       "key": "Coral_Kid:ActorEvents_44._customEvent_ItemDroppie:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Coral Kid"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 44. customEvent ItemDroppie"
+        },
+        {
+         "label": "Text",
+         "after": "No I dont want that right now!! Presents only!!!"
+        }
+       ]
+      },
+      {
+       "name": "Coral_Kid:ActorEvents_44._customEvent_ItemDroppie:1",
+       "key": "Coral_Kid:ActorEvents_44._customEvent_ItemDroppie:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Coral Kid"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 44. customEvent ItemDroppie"
+        },
+        {
+         "label": "Text",
+         "after": "Woah! My own mobile home! Now I can be with my fellow divinities in World 5 whenever I want!!"
+        }
+       ]
+      },
+      {
+       "name": "Unstable_Reliquarium:ActorEvents_44.init:0",
+       "key": "Unstable_Reliquarium:ActorEvents_44.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Unstable Reliquarium"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 44.init"
+        },
+        {
+         "label": "Text",
+         "after": "'Spontaneously evaporates'"
+        }
+       ]
+      },
+      {
+       "name": "Info:ActorEvents_623._customEvent_SummonUPGq:0",
+       "key": "Info:ActorEvents_623._customEvent_SummonUPGq:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Info"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 623. customEvent SummonUPGq"
+        },
+        {
+         "label": "Text",
+         "after": "FREE FAMILIAR!"
+        }
+       ]
+      },
+      {
+       "name": "Meritocracy_Meiser:ActorEvents_670._event_:0",
+       "key": "Meritocracy_Meiser:ActorEvents_670._event_:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Meritocracy Meiser"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event"
+        },
+        {
+         "label": "Text",
+         "after": "Vote? You??<br>BAH! You have not EARNED the right to vote!<br>Only those who have climbed to Pinpoint Summit and returned with Demonflesh are considered worthy enough for this ballot!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_3:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_3:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event 3"
+        },
+        {
+         "label": "Text",
+         "after": "Scroll down, there's more!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_10:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_10:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event 10"
+        },
+        {
+         "label": "Text",
+         "after": "When the story ends in defeat, you don't keep ANY bonuses! You have to RUN to keep them... I'll give you another try!"
+        }
+       ]
+      },
+      {
+       "name": "_Lil_Buildie_:ActorEvents_672._event_Click:0",
+       "key": "_Lil_Buildie_:ActorEvents_672._event_Click:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lil Buildie"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 672. event Click"
+        },
+        {
+         "label": "Text",
+         "after": "New content goes here soon!<br>I help Lava make faster, we build it good!"
+        }
+       ]
+      },
+      {
+       "name": "Mr._Musselini:ActorEvents_713._event_10:0",
+       "key": "Mr._Musselini:ActorEvents_713._event_10:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Mr. Musselini"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713. event 10"
+        },
+        {
+         "label": "Text",
+         "after": "Ok ok, fine... but I expect TEN TIMES the output from you!"
+        }
+       ]
+      },
+      {
+       "name": "Coral_Kid:ActorEvents_713._event_10:0",
+       "key": "Coral_Kid:ActorEvents_713._event_10:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Coral Kid"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713. event 10"
+        },
+        {
+         "label": "Text",
+         "after": "Finally! Someone treats me like the Divinity I really am!!!<br>I'M A GOD!!!!!!!"
+        }
+       ]
+      },
+      {
+       "name": "Coral_Kid:ActorEvents_713._event_10:1",
+       "key": "Coral_Kid:ActorEvents_713._event_10:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Coral Kid"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713. event 10"
+        },
+        {
+         "label": "Text",
+         "after": "*cough cough*<br>Ummmm, anyway can I have more Divinity PTS please?"
+        }
+       ]
+      },
+      {
+       "name": "Storage_Chest:ActorEvents_713.init:0",
+       "key": "Storage_Chest:ActorEvents_713.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Storage Chest"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 713.init"
+        },
+        {
+         "label": "Text",
+         "after": "The unstable reliquarium inside of me has shattered."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_13.init:0",
+       "key": "Lava_Flame2:SceneEvents_13.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 13.init"
+        },
+        {
+         "label": "Text",
+         "after": "Go spend your coins at the Upgrade Vault! It's like the BEST thing ever!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_13.init:1",
+       "key": "Lava_Flame2:SceneEvents_13.init:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 13.init"
+        },
+        {
+         "label": "Text",
+         "after": "It's this button right here!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_13.init:2",
+       "key": "Lava_Flame2:SceneEvents_13.init:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 13.init"
+        },
+        {
+         "label": "Text",
+         "after": "I see you've already bought some upgrades at the Vault! ... good! Keep doing that!"
+        }
+       ]
+      },
+      {
+       "name": "Public_Notice:SceneEvents_138._event_clicknotice:0",
+       "key": "Public_Notice:SceneEvents_138._event_clicknotice:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Public Notice"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 138. event clicknotice"
+        },
+        {
+         "label": "Text",
+         "after": "A recent court order have banned the following talents from giving any bonus here in Shimmerfin Deep:<br>'Charred Skulls', 'Stacked Skulls', and 'Memorial Skulls'"
+        }
+       ]
+      },
+      {
+       "name": "Public_Notice:SceneEvents_138._event_clicknotice2Copy:0",
+       "key": "Public_Notice:SceneEvents_138._event_clicknotice2Copy:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Public Notice"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 138. event clicknotice2Copy"
+        },
+        {
+         "label": "Text",
+         "after": "Moms for the Preservation of Natural Caves has restricted the impact of All Skill Efficiency Bonuses on Spelunking by 95%, and All Skill EXP additive bonuses on Spelunking by 90%"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_14.init:1",
+       "key": "Lava_Flame2:SceneEvents_14.init:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 14.init"
+        },
+        {
+         "label": "Text",
+         "after": "Woah, you're an Archer now? That's pretty cool...<br>You should craft your class weapon!<br>Click Codex, then Anvil, then craft the Wooden Bow!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_14.init:2",
+       "key": "Lava_Flame2:SceneEvents_14.init:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 14.init"
+        },
+        {
+         "label": "Text",
+         "after": "Woah, you're a Mage now? That's pretty cool...<br>You should craft your class weapon!<br>Click Codex, then Anvil, then craft the Gnarled Wand!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_14.init:3",
+       "key": "Lava_Flame2:SceneEvents_14.init:3",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 14.init"
+        },
+        {
+         "label": "Text",
+         "after": "Uh heyyy, Mr. Warrior, go make a better weapon!<br>Click Codex, then Anvil, then craft the Spear!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_14.init:4",
+       "key": "Lava_Flame2:SceneEvents_14.init:4",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 14.init"
+        },
+        {
+         "label": "Text",
+         "after": "Uhh heyy, Mr. Archer, go make a better weapon!<br>Click Codex, then Anvil, then craft the Wooden Bow!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_14.init:5",
+       "key": "Lava_Flame2:SceneEvents_14.init:5",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 14.init"
+        },
+        {
+         "label": "Text",
+         "after": "Uh heyyy, Mr. Mage, go make a better weapon!<br>Click Codex, then Anvil, then craft the Gnarled Wand!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_14.init:6",
+       "key": "Lava_Flame2:SceneEvents_14.init:6",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 14.init"
+        },
+        {
+         "label": "Text",
+         "after": "Ooo this is exciting! Talk to Promotheus, he'll give your a class advancement!"
+        }
+       ]
+      },
+      {
+       "name": "Coral_Kid:SceneEvents_142._event_Divchange:0",
+       "key": "Coral_Kid:SceneEvents_142._event_Divchange:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Coral Kid"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 142. event Divchange"
+        },
+        {
+         "label": "Text",
+         "after": "HEY! That's MY volcano!!<br>You gotta talk to ME first!!!"
+        }
+       ]
+      },
+      {
+       "name": "Coral_Kid:SceneEvents_142.init:0",
+       "key": "Coral_Kid:SceneEvents_142.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Coral Kid"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 142.init"
+        },
+        {
+         "label": "Text",
+         "after": "Hey ummm is that fish bowl for me? Can I uh have it please like give it to me??"
+        }
+       ]
+      },
+      {
+       "name": "Mr._Musselini:SceneEvents_143.init:0",
+       "key": "Mr._Musselini:SceneEvents_143.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Mr. Musselini"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 143.init"
+        },
+        {
+         "label": "Text",
+         "after": "GET BACK TO WORK!!!"
+        }
+       ]
+      },
+      {
+       "name": "_Billroy_:SceneEvents_144._event_clicknotice:0",
+       "key": "_Billroy_:SceneEvents_144._event_clicknotice:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Billroy"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 144. event clicknotice"
+        },
+        {
+         "label": "Text",
+         "after": "Killwho? Nah man, I don't know who you're talking about... I'm Billroy."
+        }
+       ]
+      },
+      {
+       "name": "_Billroy_:SceneEvents_144._event_clicknotice:1",
+       "key": "_Billroy_:SceneEvents_144._event_clicknotice:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Billroy"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 144. event clicknotice"
+        },
+        {
+         "label": "Text",
+         "after": "Autograph..? For who? Nah I don't do those anymore.<br>Instead, how 'bout you tell them to work harder, and make ME want THEIR autograph..."
+        }
+       ]
+      },
+      {
+       "name": "Coralcave_Prince:SceneEvents_149._event_clicknotice:0",
+       "key": "Coralcave_Prince:SceneEvents_149._event_clicknotice:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Coralcave Prince"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 149. event clicknotice"
+        },
+        {
+         "label": "Text",
+         "after": "MY PREEECIOUS!!! DEEELIVERY COMPLETE!<br>TAKEEE NAMEEETAG, YEEES!!!!<br>GIVE MEEE MORE SHINEEY!!!"
+        }
+       ]
+      },
+      {
+       "name": "Coralcave_Prince:SceneEvents_149.init:0",
+       "key": "Coralcave_Prince:SceneEvents_149.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Coralcave Prince"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 149.init"
+        },
+        {
+         "label": "Text",
+         "after": "IT'S HEREEE, I CAN SENSEEE IT!!?!"
+        }
+       ]
+      },
+      {
+       "name": "Orion:SceneEvents_25.init:0",
+       "key": "Orion:SceneEvents_25.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Orion"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 25.init"
+        },
+        {
+         "label": "Text",
+         "after": "Hoot... hoot..."
+        }
+       ]
+      },
+      {
+       "name": "Orion:SceneEvents_25.init:1",
+       "key": "Orion:SceneEvents_25.init:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Orion"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 25.init"
+        },
+        {
+         "label": "Text",
+         "after": "Hoot..."
+        }
+       ]
+      },
+      {
+       "name": "Orion:SceneEvents_25.init:2",
+       "key": "Orion:SceneEvents_25.init:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Orion"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 25.init"
+        },
+        {
+         "label": "Text",
+         "after": "Hoot..."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_25.init:0",
+       "key": "Lava_Flame2:SceneEvents_25.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 25.init"
+        },
+        {
+         "label": "Text",
+         "after": "Oh, that? You haven't talked to Orion the Owl yet??<br>Open your Codex and click on him!<br>He'll give you bonuses if you help grow his business, just make sure Auto Mode is on first!"
+        }
+       ]
+      },
+      {
+       "name": "_Killroy_:SceneEvents_29.init:0",
+       "key": "_Killroy_:SceneEvents_29.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Killroy"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 29.init"
+        },
+        {
+         "label": "Text",
+         "after": "Wait wait, you met THE Billroy?!? I'm like his biggest fan! I wanted to be like him so bad growing up... I copied his whole style haha!<br>Can you ask him for an autograph???"
+        }
+       ]
+      },
+      {
+       "name": "_Killroy_:SceneEvents_29.init:1",
+       "key": "_Killroy_:SceneEvents_29.init:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Killroy"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 29.init"
+        },
+        {
+         "label": "Text",
+         "after": "He... he said what?<br>... wow.<br>Ok. Fine. Get me more skulls, I've added 5 new purchases to my skull shop.<br>I'm gonna lock in and expand my business... I'll show him."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_3.init:2",
+       "key": "Lava_Flame2:SceneEvents_3.init:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 3.init"
+        },
+        {
+         "label": "Text",
+         "after": "... or go here to fight mushrooms to get coins for the Vault!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_3.init:3",
+       "key": "Lava_Flame2:SceneEvents_3.init:3",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 3.init"
+        },
+        {
+         "label": "Text",
+         "after": "But DONT go down the sewers right here..."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_3.init:4",
+       "key": "Lava_Flame2:SceneEvents_3.init:4",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 3.init"
+        },
+        {
+         "label": "Text",
+         "after": "You need to defeat the World 1 boss Amarok in normal mode and complete the Crow's Quest to unlock World 2, it was part of the rules."
+        }
+       ]
+      },
+      {
+       "name": "Meritocracy_Meiser:ActorEvents_670._event_:1",
+       "key": "Meritocracy_Meiser:ActorEvents_670._event_:1",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Meritocracy Meiser"
+        },
+        {
+         "label": "Group",
+         "after": "ActorEvents 670. event"
+        },
+        {
+         "label": "Text",
+         "after": "Let's take a look...<br>Yes sir, that's real Demonflesh!<br>Congratulations (Name), you're in! Let me register that there vote for ya.<br>Come back every Thursday for a new vote!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_0.init:4",
+       "key": "Lava_Flame2:SceneEvents_0.init:4",
+       "fields": [
+        {
+         "label": "Speaker",
+         "after": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "after": "SceneEvents 0.init"
+        },
+        {
+         "label": "Text",
+         "after": "Hey (Name) it's me again, equip those boxing gloves you just made! They'll boost your Damage, just remember to craft a better weapon later."
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Lava_Flame2:ActorEvents_481.init:0",
+       "key": "Lava_Flame2:ActorEvents_481.init:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 481.init"
+        },
+        {
+         "label": "Text",
+         "before": "WHAT WAS THAT??? Did you SEE those things? What did they want? Oh god oh god has someone HACKED my game? Oh nononononono not like this..."
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:ActorEvents_670._event_8:0",
+       "key": "Lava_Flame2:ActorEvents_670._event_8:0",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "ActorEvents 670. event 8"
+        },
+        {
+         "label": "Text",
+         "before": "When the story ends in defeat, you don't keep ANY bonuses! You have to RUN to keep them... I'll give you another try!"
+        }
+       ]
+      },
+      {
+       "name": "Lava_Flame2:SceneEvents_16.init:2",
+       "key": "Lava_Flame2:SceneEvents_16.init:2",
+       "fields": [
+        {
+         "label": "Speaker",
+         "before": "Lava Flame2"
+        },
+        {
+         "label": "Group",
+         "before": "SceneEvents 16.init"
+        },
+        {
+         "label": "Text",
+         "before": "Hold on, you need to complete Lord of the Hunt's quest to start trapping frogs. If you are having trouble completing his quest, you need to make sure you have a trap box in your inventory, NOT EQUIPPED!"
+        }
+       ]
+      }
+     ],
+     "table": "Dialogue Line",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "DialogueLineRepo"
+    },
+    {
+     "name": "Npc",
+     "changed": [
+      {
+       "name": "Promotheus",
+       "key": "Promotheus",
+       "picture": "Promotheus.gif",
+       "fields": [
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "Text",
+           "before": "Oh, one more thing...",
+           "after": "Don't stress out, you'll get to choose the other classes later!"
+          },
+          {
+           "label": "Text",
+           "before": "You will create LOTS of characters, so you'll get to play EVERY class! Just pick the class which you want to main first.",
+           "after": "Just pick the class which you want to main first."
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Three Right Answers",
+           "inside": [
+            {
+             "label": "Inventory spaces needed",
+             "before": "{{Numdisplay|3}}",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Rewards",
+             "inside": [
+              {
+               "label": "3",
+               "subject": "{{ItemDisplay|Weapon Upgrade Stone I}}",
+               "before": "1x"
+              },
+              {
+               "label": "3",
+               "subject": "{{ItemDisplay|Basketball}}",
+               "after": "1x"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Stiltzcho",
+       "key": "Stiltzcho",
+       "picture": "Stiltzcho.gif",
+       "fields": [
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Outta the Way Slimes",
+           "inside": [
+            {
+             "label": "Rewards",
+             "inside": [
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Speed Statue}}",
+               "before": "3x",
+               "after": "5x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Average Speed Potion}}",
+               "before": "25x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Gem}}",
+               "after": "10x"
+              },
+              {
+               "label": "3",
+               "before": "2000x Class Experience",
+               "after": "3000x Class Experience"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "No Stone Unturned",
+           "inside": [
+            {
+             "label": "Rewards",
+             "inside": [
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Speed Statue}}",
+               "before": "2x",
+               "after": "5x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Small Experience Balloon}}",
+               "before": "1x",
+               "after": "2x"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Funguy",
+       "key": "Funguy",
+       "picture": "Funguy.gif",
+       "fields": [
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "Text",
+           "before": "Ahhh you legend, you even brought driiiiinks! Hehehe you're quite the party starter, I like that! Here's that bag I was talking about earlier, all this food should fit riiiiight in hehe!",
+           "after": "Ahhh you legend! Hehehe you're quite the party starter, I like that!"
+          },
+          {
+           "label": "Text",
+           "before": "Soooo... you're kiiiiinda my plus one for this shindig my guy, so my reps ridin' on you being a toooootally chillin guy. You look heckin' skilled, so lets roll with that...",
+           "after": "Soooo... you're kiiiiinda my plus one for this party my guy, so my reputation be ridin' on you being a toooootally chill guy. You look heckin' skilled, so lets roll with that..."
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Mushroom Munchies",
+           "inside": [
+            {
+             "label": "Item requirements",
+             "inside": [
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Nomwich}}",
+               "before": "10x"
+              },
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Snake Skin}}",
+               "after": "15x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Cheezy Pizza}}",
+               "before": "5x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Slime Sludge}}",
+               "after": "5x"
+              },
+              {
+               "label": "3",
+               "subject": "{{ItemDisplay|Hot Dog}}",
+               "before": "1x"
+              },
+              {
+               "label": "3",
+               "subject": "{{ItemDisplay|Bean Slices}}",
+               "after": "5x"
+              }
+             ]
+            },
+            {
+             "label": "Rewards",
+             "inside": [
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Talent Point Reset Potion}}",
+               "before": "1x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Darts}}",
+               "after": "1x"
+              },
+              {
+               "label": "3",
+               "before": "800x Class Experience",
+               "after": "6000x Class Experience"
+              }
+             ]
+            },
+            {
+             "label": "Text",
+             "before": "Get some food, and I'll increase your food carry capacity!<br>QUEST:Get nomwiches, pizza, and that GLIZZY bro!",
+             "after": "Get the good stuff, and I'll increase your food carry capacity! QUEST:Get 15 Snake Skin, 5 Slime Sludge, and 5 Bean Slices!"
+            }
+           ]
+          },
+          {
+           "label": "Videogame Highscores are COOL!",
+           "inside": [
+            {
+             "label": "Rewards",
+             "inside": [
+              {
+               "label": "2",
+               "before": "3000x Class Experience",
+               "after": "10000x Class Experience"
+              },
+              {
+               "label": "3",
+               "before": "{{Coindisplay|1250}}",
+               "after": "{{Coindisplay|5000}}"
+              }
+             ]
+            },
+            {
+             "label": "Text",
+             "before": "You ever played that choppin' minigame? Everyone around here loooves that game, you'd get mad respect from having a siiiick score to brag about!<br>QUEST:Get a score of 20 in the Choppin Minigame.",
+             "after": "You ever played that choppin' minigame..?<br>QUEST:Get a score of 20 in the Choppin Minigame. Play it by going to any tree in the game, like the Oak Tree way back at the 1st map with the mushroom monsters!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Desert Davey",
+       "key": "Desert Davey",
+       "picture": "Desert Davey.gif",
+       "fields": [
+        {
+         "label": "Dialogue 3",
+         "inside": [
+          {
+           "label": "Level requirement",
+           "before": "{{Numdisplay|35}}",
+           "after": "{{Numdisplay|50}}"
+          },
+          {
+           "label": "Text",
+           "before": "Maybe a little too cool even for you, why don't yall stop by a bit later, when you're cool like me.<br>Return at Lv. 35",
+           "after": "I'm too cool for you, that's for sure... yall best come back later, when you're cool like me.<br>Return at Lv. 50"
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "U Cool?",
+           "inside": [
+            {
+             "label": "Level requirement",
+             "before": "{{Numdisplay|35}}",
+             "after": "{{Numdisplay|50}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Djonnut",
+       "key": "Djonnut",
+       "picture": "Djonnut.gif",
+       "fields": [
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Genie Dieting",
+           "inside": [
+            {
+             "label": "Item requirements",
+             "inside": [
+              {
+               "label": "1",
+               "subject": "{{ItemDisplay|Shrapshell}}",
+               "before": "100x",
+               "after": "10x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Singlecle}}",
+               "before": "5x"
+              },
+              {
+               "label": "2",
+               "subject": "{{ItemDisplay|Kebab Sticks}}",
+               "after": "1x"
+              },
+              {
+               "label": "3",
+               "subject": "{{ItemDisplay|Wakka Cherry}}",
+               "before": "5x"
+              },
+              {
+               "label": "3",
+               "subject": "{{ItemDisplay|Meat Pie}}",
+               "after": "1x"
+              }
+             ]
+            },
+            {
+             "label": "Text",
+             "before": "I will give you boss keys, just do this first!<br>QUEST:Collect 100 Snelbie shells, 5 Sand Giant Monocles, and 5 Cherries from Moonmoons!",
+             "after": "I give you boss keys, if you do this first!<br>QUEST:Gather 10 Shrapshell by defeating the Snelbies on this map!! Also bring some food from the Town Store!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Cowbo Jones",
+       "key": "Cowbo Jones",
+       "picture": "Cowbo Jones.gif",
+       "fields": [
+        {
+         "label": "Dialogue 13",
+         "inside": [
+          {
+           "label": "Text",
+           "before": "Listen up, and I'll tell ya how it works:<br>You assign characters to different cauldrons to power them. There are Bubble Cauldrons, on the 1st page, and Liquid Cauldrons, on the 2nd page.",
+           "after": "Listen up, and I'll tell ya how it works:<br>You assign characters to different cauldrons to power them. Then you use the power to unlock bubbles, then you upgrade the bubbles for bonuses."
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "No Country for One Character",
+           "inside": [
+            {
+             "label": "Custom requirements 1",
+             "before": "Characters Created: ≥ 4, counted from 0",
+             "after": "Characters Created: ≥ 3, counted from 0"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Humble Hugh",
+       "key": "Humble Hugh",
+       "picture": "Humble Hugh.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|1.49}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Scorpio"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Schlicht"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "My fishies done gon' a missing!! Please help, my Coral Reef aint nothin' without 'em!<br>(Find at least 1 of the 6 Lil' Fishies in order to access the Coral Reef)"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Thanks stranger! Click on any of the fishies to access the Coral Reef, where you can spend coral on permanent bonuses... and rescue more of me Lil' Fishies to expand the Coral Reef!"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Well that there's the whole gang, back together at last!!! Look at 'em go, I've never seen 'em happier!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Coralcave Prince",
+       "key": "Coralcave Prince",
+       "picture": "Coralcave Prince.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|7.91}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Pisces"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Lulloff"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "BRING MEEE THE PREEETY!?! GREEEN... BLUEEE... YEEELLOW... REEED!!?"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Sad Urie",
+       "key": "Sad Urie",
+       "picture": "Sad Urie.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "World",
+           "after": "Shimmerfin Deep"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|5.15}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Taurus"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Pak"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Don't look at me like that!! Everyone always looks at me funny..."
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "It's because of my colour, isn't it. People always say it's not, but I know it is, none of the other bags around here get weird looks."
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Yea well who even cares I don't even care...<br>My mom always tells me that I'm not gross, I'm GOLD! And gold is for winners!"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "You... you agree with me?<br>Really????"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Clear some inventory Space!"
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "WOAH! I... I have a million of<br>something... I really AM a winner!<br>Mom was right!"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Urie Wants to be a Millionaire",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Text",
+             "after": "Pfft, prove it.<br>Get me a MILLION golden food, and I'll give you something very special to me...<br>QUEST:Bring a stack of 1 million of any golden food, and you'll unlock a new Beanstalk mechanic!"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "after": "1M Gfood stack: ≥ 1, counted from 0"
+            },
+            {
+             "label": "Rewards 1",
+             "after": "1x {{ItemDisplay|Urie's Special Childhood Rock}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Snootie",
+       "key": "Snootie",
+       "picture": "Snootie.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "World",
+           "after": "Shimmerfin Deep"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|7.59}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Leo"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Vanderpoel"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "You found me!"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Lets play again, let me hide...<br>...<br>...<br>Ok come find me...<br>...<br>...<br>You found me AGAIN! You're good at this!"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Clear some inventory Space!"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Giant? The size of a crocodile??? No that couldn't have been her...<br>Oh well, she'll come back some day, right?"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Clear some inventory Space!"
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "NO WAY! That's it, that's the exact piece! I'm certain of it! Thanks so much!!"
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "Clear some inventory Space!"
+            }
+           ]
+          },
+          {
+           "label": "8",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "YOU FOUND HIM! He's just as big as I remember, I missed you Mr. Jazzie!!!<br>Thank you, you're the bestest seeker ever!"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "Lost Possum",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Text",
+             "after": "Do u think u could you find my pet possum? I named her Pommsie, she got lost in that tunnel back in Town. She's just little baby so don't hurt her!<br>QUEST:Find Pommsie in Pebble Cove, the 1st Spelunking Cave."
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "after": "Find Pommsie: ≥ 1, counted from 0"
+            },
+            {
+             "label": "Rewards 1",
+             "after": "1x {{ItemDisplay|Little Rock Stamp}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "Lost Amber",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Text",
+             "after": "Oh ohhh wait can u find my lucky amber piece? It was blue, I think there's like only one of them in the whole world!<br>QUEST:Find a blue amber, and pretend it's one of a kind and that you didn't find 100s of them"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "after": "Blue Amber Found: ≥ 1, counted from 0"
+            },
+            {
+             "label": "Rewards 1",
+             "after": "1x {{ItemDisplay|Amber Stamp}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "Lost Doll",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|9}}"
+            },
+            {
+             "label": "Text",
+             "after": "You're so good at seeking... so good... do you think you could find my long lost doll? It's the only thing my mom gave me growing up...<br>QUEST:Find Mister Jazzie in Bizarro, the 7th Spelunking Cave"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "after": "Find Mister Jazzie: ≥ 1, counted from 0"
+            },
+            {
+             "label": "Rewards 1",
+             "after": "1x {{ItemDisplay|Gud EXP Stamp}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Bloo Radley",
+       "key": "Bloo Radley",
+       "picture": "Bloo Radley.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "World",
+           "after": "Shimmerfin Deep"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|9.02}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Leo"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Knutson"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "...<br>'The pig gives you a half smile before immediately hiding again...'"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "...<br>'The pig glances at your full inventory, I think he wants to give you a stamp!'"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "...<br>'The pig gives you a 3 quarters smile before immediately hiding again... at least that's an improvement over a half smile!"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "...<br>'The pig glances at your full inventory, I think he wants to give you a stamp!'"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "You took me home..."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "To Guide a Shypig",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Text",
+             "after": "...<br>'The pig keeps glancing up, as if he wants to go higher but is too scared...'<br>QUEST:Set a good example and reach the map above this one, I'm sure our friend Bloo will follow us!"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "after": "Reach Pinpoint Summit: ≥ 1, counted from 0"
+            },
+            {
+             "label": "Rewards 1",
+             "after": "1x {{ItemDisplay|Hardhat Stamp}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "The Hero's Journey",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Text",
+             "after": "...<br>'The pig keeps glancing at the summit, but is still too scared...'<br>QUEST:Clear the path for Bloo by defeating all the Demonblubs before any respawn, I'm sure he will make his way to the top!"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "after": "Demonblub full clear: ≥ 1, counted from 0"
+            },
+            {
+             "label": "Rewards 1",
+             "after": "1x {{ItemDisplay|Corale Stamp}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Toobus Goobus",
+       "key": "Toobus Goobus",
+       "picture": "Toobus Goobus.gif",
+       "fields": [
+        {
+         "label": "Head",
+         "inside": [
+          {
+           "label": "World",
+           "after": "Shimmerfin Deep"
+          },
+          {
+           "label": "Birth weight",
+           "after": "{{Numdisplay|4.27}}"
+          },
+          {
+           "label": "Star sign",
+           "after": "Pisces"
+          },
+          {
+           "label": "Mothers maiden name",
+           "after": "Wagle"
+          }
+         ]
+        },
+        {
+         "label": "Dialogue",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "HOW'S IT GOING MY GUY?!??"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "THAT'S WHATS UPPP I'M VIBIN' TOO JUST VIBIN' YOU KNOW HOW WE DOOO..."
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "WORLD 7? I DON'T KNOW WHAT THAT IS BUT I CAN TELL YOU ABOUT MY TOWN, I'M LOCAL HERE!"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "WORLD 7? I DON'T KNOW WHAT THAT IS BUT I CAN TELL YOU ABOUT MY TOWN, I'M LOCAL HERE!"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "BRUHHH FULL INVENTORY, YOU'RE KILLIN' ME AHAH..."
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "GIANT RAT THING? WHOOOOA.... THAT'S CRAZY!!!"
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "BRUHHH FULL INVENTORY, YOU'RE KILLIN' ME AHAH..."
+            }
+           ]
+          },
+          {
+           "label": "8",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "RIGHT ONNN DUDE I WISH I COULD GET A SPELUNKER LEVEL OR WHATEVER! BUT ITS COOL I'M GOOD WHERE I'M AT..."
+            }
+           ]
+          },
+          {
+           "label": "9",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "BRUHHH FULL INVENTORY, YOU'RE KILLIN' ME AHAH..."
+            }
+           ]
+          },
+          {
+           "label": "10",
+           "inside": [
+            {
+             "label": "Text",
+             "after": "AIGHT THAT'S ALL I GOT FOR YA, I'LL SHOW YOU 'ROUND THE NEXT SKILL WHEN IT COMES OUT!"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Quests",
+         "inside": [
+          {
+           "label": "TUNNEL EXPLORING",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Text",
+             "after": "SO UHH FIRST OF ALL WE GOT THAT WACK AHH TUNNEL...<br>QUEST:Go visit the Spelunker Tunnel on the left side of town, and unlock the first lore bonus by defeating the boss on Depth 7"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements",
+             "inside": [
+              {
+               "label": "1",
+               "after": "Pommsie Defeated: ≥ 1, counted from 0"
+              },
+              {
+               "label": "2",
+               "after": "Lore Bonus Earned: ≥ 1, counted from 0"
+              }
+             ]
+            },
+            {
+             "label": "Rewards 1",
+             "after": "3x {{ItemDisplay|Stamina Battery}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            },
+            {
+             "label": "Main story",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "FEAR HOLE! FEAR HOLE!",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Text",
+             "after": "DUUUDE, YOU CHECK OUT THE FEAR HOLE YET?<br>QUEST:Go finish the Spelunker tutorial by AFKing in the Fearful Tunnel until you level up your Spelunking Skill!"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements 1",
+             "after": "Spelunking LV: ≥ 2, counted from 0"
+            },
+            {
+             "label": "Rewards 1",
+             "after": "4x {{ItemDisplay|Stamina Battery}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            },
+            {
+             "label": "Main story",
+             "after": "True"
+            }
+           ]
+          },
+          {
+           "label": "READING CHALLENGE",
+           "inside": [
+            {
+             "label": "Difficulty",
+             "after": "{{Numdisplay|3}}"
+            },
+            {
+             "label": "Text",
+             "after": "YOU READ THOSE PAGES?? LIKE IDK MAN I WISH I READ MORE BUT LIKE IT'S SO BORING RIGHT?<br>QUEST:Collect 100 Pages from Spelunking, and hold down on them in your inventory to Level Up your Lore Chapter bonuses!"
+            },
+            {
+             "label": "Inventory spaces needed",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Custom requirements",
+             "inside": [
+              {
+               "label": "1",
+               "after": "Read Spelunker Pages: ≥ 1, counted from 0"
+              },
+              {
+               "label": "2",
+               "after": "View bonuses in Lore: ≥ 1, counted from 0"
+              }
+             ]
+            },
+            {
+             "label": "Rewards 1",
+             "after": "4x {{ItemDisplay|Stamina Battery}}"
+            },
+            {
+             "label": "Account wide",
+             "after": "True"
+            },
+            {
+             "label": "Main story",
+             "after": "True"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Npc",
+     "place": [
+      "NPCs",
+      "NPCs"
+     ],
+     "repository": "NpcRepo"
+    }
+   ],
+   "size": 215460
+  }
+ ]
+}

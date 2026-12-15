@@ -7,8 +7,9 @@
 -- option.
 --
 -- {{#invoke:DailyGifts|calendar}}         today's gift and the next two weeks, from the date the page is read on.
--- {{#invoke:DailyGifts|rewards|set=<n>}}  a set's rewards with their chances in a gift box (set 0 by default),
---                                         and the chances once the set's hat, cape or pickaxe, or nametags are owned.
+-- {{#invoke:DailyGifts|rewards}}          every open set's rewards with their chances in a gift box, a table each.
+-- {{#invoke:DailyGifts|rewards|set=<n>}}  one set's rewards. Each table gives the chances once the set's hat, cape or
+--                                         pickaxe, or nametags are owned.
 -- {{#invoke:DailyGifts|boxes}}            how many rewards each kind of box gives.
 -- {{#invoke:DailyGifts|plushies}}         every plushie, with each level's bonus and the copies it needs.
 -- {{#invoke:DailyGifts|bonuses}}          each set's four bonuses and how each is applied.
@@ -133,11 +134,11 @@ local function owned(chance)
     return chance and T.chance(chance) or '&mdash;'
 end
 
--- A set's rewards with their chances in a gift box, and with the set's hat, its cape or
--- pickaxe, or its nametag's copies owned (each owned item's share goes to another reward).
-function p.rewards(frame)
+-- One set's rewards with their chances in a gift box, and with the set's hat, its cape or pickaxe, or
+-- its nametag's copies owned (each owned item's share goes to another reward); captioned with the
+-- set's name where asked.
+local function setRewards(frame, set, caption)
     local d = data()
-    local set = tonumber(frame.args.set) or 0
     local row = d.sets[set + 1]
     local rows = {}
     for _, one in ipairs(d.rewards[set + 1] or {}) do
@@ -153,7 +154,8 @@ function p.rewards(frame)
         }
     end
     return T.draw(frame, {
-        name = 'rewards',
+        name = 'rewards' .. set,
+        caption = caption and setName(set) or nil,
         columns = {
             { id = 'reward', head = 'Reward' },
             { id = 'chance', head = 'Chance', align = 'right' },
@@ -163,6 +165,16 @@ function p.rewards(frame)
         },
         rows = rows,
     })
+end
+
+-- A set's rewards with their chances in a gift box (set=); without set=, every set the calendar
+-- draws from, each its own table under its name.
+function p.rewards(frame)
+    local set = tonumber(frame.args.set)
+    if set then return setRewards(frame, set, false) end
+    local out = {}
+    for each = 0, data().setsOpen - 1 do out[#out + 1] = setRewards(frame, each, true) end
+    return table.concat(out, '\n')
 end
 
 -- How many rewards each kind of box gives.

@@ -1,0 +1,206 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "values": {
+   "key": "key",
+   "values": {
+    "cardDrop": [
+     {
+      "multi": "1.2 + (bribe + (starSign + cardBonus + vial + (cardStamp + (talent + (guildBonus + (etcBonus + bubble)))))) / 100 * (1 + talentMulti / 100)",
+      "unfound": "5 * baseChance",
+      "table": "baseChance * cardChanceMulti",
+      "kill": "tableChance * dropRate",
+      "hours": [
+       {
+        "skill": "Fighting",
+        "rule": {
+         "fact": "card_drop_sites",
+         "rule": "CardHours_Fighting",
+         "arguments": [],
+         "bound": {}
+        }
+       },
+       {
+        "skill": "Mining",
+        "rule": {
+         "fact": "card_drop_sites",
+         "rule": "CardHours_Mining",
+         "arguments": [],
+         "bound": {}
+        }
+       },
+       {
+        "skill": "Fishing",
+        "rule": {
+         "fact": "card_drop_sites",
+         "rule": "CardHours_Fishing",
+         "arguments": [],
+         "bound": {}
+        }
+       },
+       {
+        "skill": "Cooking",
+        "rule": {
+         "fact": "card_drop_sites",
+         "rule": "CardHours_Cooking",
+         "arguments": [],
+         "bound": {}
+        }
+       }
+      ],
+      "inputs": [
+       {
+        "name": "bribe",
+        "label": "Bribe %"
+       },
+       {
+        "name": "starSign",
+        "label": "Star signs %"
+       },
+       {
+        "name": "cardBonus",
+        "label": "Card bonuses %"
+       },
+       {
+        "name": "vial",
+        "label": "Vial %"
+       },
+       {
+        "name": "cardStamp",
+        "label": "Card Stamp %"
+       },
+       {
+        "name": "talent",
+        "label": "Talent card drop %"
+       },
+       {
+        "name": "guildBonus",
+        "label": "Guild bonus %"
+       },
+       {
+        "name": "etcBonus",
+        "label": "Equipment %"
+       },
+       {
+        "name": "bubble",
+        "label": "Bubble %"
+       },
+       {
+        "name": "talentMulti",
+        "label": "Talent card drop multiplier %"
+       },
+       {
+        "name": "baseChance",
+        "label": "Card's chance in the drop table"
+       },
+       {
+        "name": "dropRate",
+        "label": "Drop Rate (1 = 1x)"
+       },
+       {
+        "name": "fightingKills",
+        "label": "Fighting kills per hour"
+       },
+       {
+        "name": "fightingAfkRate",
+        "label": "Fighting AFK gains (1 = 100%)"
+       },
+       {
+        "name": "survivability",
+        "label": "Survivability %"
+       },
+       {
+        "name": "miningActions",
+        "label": "Mining actions per hour"
+       },
+       {
+        "name": "miningAfkRate",
+        "label": "Mining AFK gains (1 = 100%)"
+       },
+       {
+        "name": "fishingActions",
+        "label": "Fishing actions per hour"
+       },
+       {
+        "name": "fishingAfkRate",
+        "label": "Fishing AFK gains (1 = 100%)"
+       },
+       {
+        "name": "cookingAfkRate",
+        "label": "Cooking AFK gains (1 = 100%)"
+       }
+      ],
+      "outputs": [
+       {
+        "id": "cardChanceMulti",
+        "label": "Card drop multiplier",
+        "formula": "1.2 + (bribe + (starSign + cardBonus + vial + (cardStamp + (talent + (guildBonus + (etcBonus + bubble)))))) / 100 * (1 + talentMulti / 100)",
+        "words": "1.2 + (Bribe % + Star signs % + Card bonuses % + Vial % + Card Stamp % + Talent card drop % + Guild bonus % + Equipment % + Bubble %) / 100 * (1 + Talent card drop multiplier % / 100)"
+       },
+       {
+        "id": "unfoundChance",
+        "label": "Chance while the card is not found",
+        "formula": "5 * baseChance",
+        "words": "5 * Card's chance in the drop table"
+       },
+       {
+        "id": "tableChance",
+        "label": "Table chance, card found",
+        "formula": "baseChance * cardChanceMulti",
+        "words": "Card's chance in the drop table * Card drop multiplier"
+       },
+       {
+        "id": "tableChanceUnfound",
+        "label": "Table chance, card not found",
+        "formula": "unfoundChance * cardChanceMulti",
+        "words": "Chance while the card is not found * Card drop multiplier"
+       },
+       {
+        "id": "killChance",
+        "label": "Chance per kill, card found",
+        "formula": "tableChance * dropRate",
+        "words": "Table chance, card found * Drop Rate (1 = 1x)"
+       },
+       {
+        "id": "killChanceUnfound",
+        "label": "Chance per kill, card not found",
+        "formula": "tableChanceUnfound * dropRate",
+        "words": "Table chance, card not found * Drop Rate (1 = 1x)"
+       },
+       {
+        "id": "cardHoursFighting",
+        "label": "AFK Fighting: hours per card",
+        "formula": "max(1, 1 / (tableChance * fightingKills * fightingAfkRate * (survivability / 100)))",
+        "words": "max(1, 1 / (Table chance, card found * Fighting kills per hour * Fighting AFK gains (1 = 100%) * (Survivability % / 100)))"
+       },
+       {
+        "id": "cardHoursMining",
+        "label": "AFK Mining: hours per card",
+        "formula": "max(1, 1 / (tableChance * miningActions * miningAfkRate))",
+        "words": "max(1, 1 / (Table chance, card found * Mining actions per hour * Mining AFK gains (1 = 100%)))"
+       },
+       {
+        "id": "cardHoursFishing",
+        "label": "AFK Fishing: hours per card",
+        "formula": "max(1, 1 / (0.0015 * cardChanceMulti * fishingActions * fishingAfkRate))",
+        "words": "max(1, 1 / (0.0015 * Card drop multiplier * Fishing actions per hour * Fishing AFK gains (1 = 100%)))"
+       },
+       {
+        "id": "cardHoursCooking",
+        "label": "AFK Cooking: hours per card",
+        "formula": "max(1, 1 / (100 * tableChance * cookingAfkRate))",
+        "words": "max(1, 1 / (100 * Table chance, card found * Cooking AFK gains (1 = 100%)))"
+       }
+      ]
+     }
+    ]
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

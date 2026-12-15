@@ -38,6 +38,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.save.state import SaveState
 from idleonwikibot.core.tools.checks.value_eval import (
     Undecidable,
@@ -76,7 +77,7 @@ class Break(Exception):  # noqa: N818 -- control flow, not an error condition
     """A ``break`` reached the runner."""
 
 
-class Returned(Exception):  # noqa: N818 -- control flow, not an error condition
+class Returned(Carried):  # noqa: N818 -- control flow, not an error condition
     """A ``return`` reached the runner, carrying its value."""
 
     def __init__(self, value: Any) -> None:

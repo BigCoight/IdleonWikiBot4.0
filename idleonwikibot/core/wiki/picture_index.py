@@ -31,6 +31,7 @@ from functools import cache, cached_property
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki.files import scenery_animations
 from idleonwikibot.core.wiki.row_patterns import blanks, cased, filled
@@ -58,7 +59,7 @@ SPRITES = "assets/data/"
 
 
 
-class MissingIndex(FileNotFoundError):
+class MissingIndex(Carried, FileNotFoundError):
     """A build has no picture index yet."""
 
     def __init__(self, label: str, path: Path) -> None:

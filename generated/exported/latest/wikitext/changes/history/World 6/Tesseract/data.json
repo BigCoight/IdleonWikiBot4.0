@@ -1,0 +1,69 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 6",
+ "system": "Tesseract",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "tesseract",
+       "key": "tesseract",
+       "picture": "Tesseract.png",
+       "fields": [
+        {
+         "label": "Prisma mult cap",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Tesseract Rules",
+     "place": [
+      "World 6",
+      "Tesseract"
+     ],
+     "repository": "TesseractRulesRepo"
+    }
+   ],
+   "size": 1515
+  },
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "tesseract",
+       "key": "tesseract",
+       "picture": "Tesseract.png",
+       "fields": [
+        {
+         "label": "Prisma mult cap",
+         "before": "{{Numdisplay|3}}",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Tesseract Rules",
+     "place": [
+      "World 6",
+      "Tesseract"
+     ],
+     "repository": "TesseractRulesRepo"
+    }
+   ],
+   "size": 1515
+  }
+ ]
+}

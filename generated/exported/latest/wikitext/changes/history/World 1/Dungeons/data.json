@@ -1,0 +1,216 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 1",
+ "system": "Dungeons",
+ "builds": [
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "dungeon",
+       "key": "dungeon",
+       "fields": [
+        {
+         "label": "Credits per rank",
+         "inside": [
+          {
+           "label": "77",
+           "after": "{{Numdisplay|5000000000}}"
+          },
+          {
+           "label": "78",
+           "after": "{{Numdisplay|15000000000}}"
+          },
+          {
+           "label": "79",
+           "after": "{{Numdisplay|60000000000}}"
+          },
+          {
+           "label": "80",
+           "after": "{{Numdisplay|100000000000}}"
+          },
+          {
+           "label": "81",
+           "after": "{{Numdisplay|400000000000}}"
+          },
+          {
+           "label": "82",
+           "after": "{{Numdisplay|800000000000}}"
+          },
+          {
+           "label": "83",
+           "after": "{{Numdisplay|2000000000000}}"
+          },
+          {
+           "label": "84",
+           "after": "{{Numdisplay|5000000000000}}"
+          },
+          {
+           "label": "85",
+           "after": "{{Numdisplay|30000000000000}}"
+          },
+          {
+           "label": "86",
+           "after": "{{Numdisplay|500000000000000}}"
+          },
+          {
+           "label": "87",
+           "after": "{{Numdisplay|10000000000000000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Dungeon Rules",
+     "place": [
+      "World 1",
+      "Dungeons"
+     ],
+     "repository": "DungeonRulesRepo"
+    }
+   ],
+   "size": 4275
+  },
+  {
+   "build": "1.18",
+   "old": "1.17b",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "dungeon",
+       "key": "dungeon",
+       "fields": [
+        {
+         "label": "Credits per rank",
+         "inside": [
+          {
+           "label": "62",
+           "before": "{{Numdisplay|999999999}}",
+           "after": "{{Numdisplay|120000000}}"
+          },
+          {
+           "label": "63",
+           "before": "{{Numdisplay|999999999}}",
+           "after": "{{Numdisplay|150000000}}"
+          },
+          {
+           "label": "64",
+           "before": "{{Numdisplay|999999999}}",
+           "after": "{{Numdisplay|200000000}}"
+          },
+          {
+           "label": "65",
+           "before": "{{Numdisplay|999999999}}",
+           "after": "{{Numdisplay|250000000}}"
+          },
+          {
+           "label": "66",
+           "before": "{{Numdisplay|999999999}}",
+           "after": "{{Numdisplay|300000000}}"
+          },
+          {
+           "label": "67",
+           "before": "{{Numdisplay|1999999999}}",
+           "after": "{{Numdisplay|400000000}}"
+          },
+          {
+           "label": "68",
+           "before": "{{Numdisplay|1999999999}}",
+           "after": "{{Numdisplay|500000000}}"
+          },
+          {
+           "label": "69",
+           "before": "{{Numdisplay|1999999999}}",
+           "after": "{{Numdisplay|600000000}}"
+          },
+          {
+           "label": "70",
+           "before": "{{Numdisplay|1999999999}}",
+           "after": "{{Numdisplay|800000000}}"
+          },
+          {
+           "label": "71",
+           "before": "{{Numdisplay|1999999999}}",
+           "after": "{{Numdisplay|1000000000}}"
+          },
+          {
+           "label": "72",
+           "after": "{{Numdisplay|1200000000}}"
+          },
+          {
+           "label": "73",
+           "after": "{{Numdisplay|1400000000}}"
+          },
+          {
+           "label": "74",
+           "after": "{{Numdisplay|1600000000}}"
+          },
+          {
+           "label": "75",
+           "after": "{{Numdisplay|1800000000}}"
+          },
+          {
+           "label": "76",
+           "after": "{{Numdisplay|2000000000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Dungeon Rules",
+     "place": [
+      "World 1",
+      "Dungeons"
+     ],
+     "repository": "DungeonRulesRepo"
+    }
+   ],
+   "size": 7105
+  },
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Relic Chain}}",
+       "key": "EquipmentKeychain11",
+       "fields": [
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "before": "% Drop Chance",
+           "after": "% Drop Rate"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Dungeon Keychain Bonus",
+     "place": [
+      "World 1",
+      "Dungeons",
+      "Keychains"
+     ],
+     "repository": "DungeonKeychainBonusRepo"
+    }
+   ],
+   "size": 1730
+  }
+ ]
+}

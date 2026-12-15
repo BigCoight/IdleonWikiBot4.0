@@ -1,0 +1,2535 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 5",
+ "system": "Sailing",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Artifact",
+     "changed": [
+      {
+       "name": "Moai Head",
+       "key": "Moai Head",
+       "picture": "Moai Head.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "All shrines level up +750% faster!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Maneki Kat",
+       "key": "Maneki Kat",
+       "picture": "Maneki Kat.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Ruble Cuble",
+       "key": "Ruble Cuble",
+       "picture": "Ruble Cuble.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Fauxory Tusk",
+       "key": "Fauxory Tusk",
+       "picture": "Fauxory Tusk.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Gold Relic",
+       "key": "Gold Relic",
+       "picture": "Gold Relic.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "Samples grow by 10% for 160 days instead!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Genie Lamp",
+       "key": "Genie Lamp",
+       "picture": "Genie Lamp (Sailing).png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Silver Ankh",
+       "key": "Silver Ankh",
+       "picture": "Silver Ankh.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "99% chance for +1 box when completing post office orders!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Emerald Relic",
+       "key": "Emerald Relic",
+       "picture": "Emerald Relic.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "Get 5.00x more gold bars from converting!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Fun Hippoete",
+       "key": "Fun Hippoete",
+       "picture": "Fun Hippoete.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Arrowhead",
+       "key": "Arrowhead",
+       "picture": "Arrowhead.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "2.50x higher chance to get rare chests!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "10 AD Tablet",
+       "key": "10 AD Tablet",
+       "picture": "10 AD Tablet.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Ashen Urn",
+       "key": "Ashen Urn",
+       "picture": "Ashen Urn.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "Applies up to character level 1600 instead!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Amberite",
+       "key": "Amberite",
+       "picture": "Amberite.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "Affects +6 additional bubbles per day!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Triagulon",
+       "key": "Triagulon",
+       "picture": "Triagulon.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Billcye Tri",
+       "key": "Billcye Tri",
+       "picture": "Billcye Tri.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "99% chance for +1 box when completing post office orders!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Frost Relic",
+       "key": "Frost Relic",
+       "picture": "Frost Relic.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Chilled Yarn",
+       "key": "Chilled Yarn",
+       "picture": "Chilled Yarn.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Causticolumn",
+       "key": "Causticolumn",
+       "picture": "Causticolumn.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Jade Rock",
+       "key": "Jade Rock",
+       "picture": "Jade Rock.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Dreamcatcher",
+       "key": "Dreamcatcher",
+       "picture": "Dreamcatcher.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Gummy Orb",
+       "key": "Gummy Orb",
+       "picture": "Gummy Orb.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Fury Relic",
+       "key": "Fury Relic",
+       "picture": "Fury Relic.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Cloud Urn",
+       "key": "Cloud Urn",
+       "picture": "Cloud Urn.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "99% chance for +1 box when completing post office orders!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Weatherbook",
+       "key": "Weatherbook",
+       "picture": "Weatherbook.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Giants Eye",
+       "key": "Giants Eye",
+       "picture": "Giants Eye.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Crystal Steak",
+       "key": "Crystal Steak",
+       "picture": "Crystal Steak.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Trilobite Rock",
+       "key": "Trilobite Rock",
+       "picture": "Trilobite Rock.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Opera Mask",
+       "key": "Opera Mask",
+       "picture": "Opera Mask.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Socrates",
+       "key": "Socrates",
+       "picture": "Socrates.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "The True Lantern",
+       "key": "The True Lantern",
+       "picture": "The True Lantern.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "The Onyx Lantern",
+       "key": "The Onyx Lantern",
+       "picture": "The Onyx Lantern.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "The Shim Lantern",
+       "key": "The Shim Lantern",
+       "picture": "The Shim Lantern.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "The Winz Lantern",
+       "key": "The Winz Lantern",
+       "picture": "The Winz Lantern.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Deathskull",
+       "key": "Deathskull",
+       "picture": "Deathskull.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact also gives +3 Grades to a 2nd Gallery Slot!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Obsidian",
+       "key": "Obsidian",
+       "picture": "Obsidian.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Pointagon",
+       "key": "Pointagon",
+       "picture": "Pointagon.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Ender Pearl",
+       "key": "Ender Pearl",
+       "picture": "Ender Pearl.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Fang of the Gods",
+       "key": "Fang of the Gods",
+       "picture": "Fang of the Gods.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Nomenclature",
+       "key": "Nomenclature",
+       "picture": "Nomenclature.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Me First Dollar",
+       "key": "Me First Dollar",
+       "picture": "Me First Dollar.png",
+       "fields": [
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Bloodclot",
+       "key": "Bloodclot",
+       "picture": "Bloodclot.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "1500000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All damage dealt during Jelly Operations is 1.10x bigger"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        },
+        {
+         "label": "Verisimilitude bonus",
+         "after": "The artifact's main bonus is seventupled!"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Enigma Fragment",
+       "key": "Enigma Fragment",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "before": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "before": "1500000000"
+        },
+        {
+         "label": "Qty bonus",
+         "before": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "before": "The Maw has its secrets to keep... this is one of them..."
+        },
+        {
+         "label": "Ancient bonus",
+         "before": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "before": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "before": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "before": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "before": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      }
+     ],
+     "table": "Sailing Artifact",
+     "place": [
+      "World 5",
+      "Sailing",
+      "Artifacts"
+     ],
+     "repository": "SailingArtifactRepo"
+    }
+   ],
+   "size": 47780
+  },
+  {
+   "build": "1.10",
+   "old": "1.09a",
+   "tables": [
+    {
+     "name": "Island",
+     "new": [
+      {
+       "name": "The Maw",
+       "key": "The Maw",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|200000000000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|2000000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|853}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|190}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|828}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|212}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sailing Island",
+     "place": [
+      "World 5",
+      "Sailing"
+     ],
+     "repository": "SailingIslandRepo"
+    },
+    {
+     "name": "Artifact",
+     "new": [
+      {
+       "name": "Fang of the Gods",
+       "key": "Fang of the Gods",
+       "picture": "Fang of the Gods.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "200000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+1 Research PTS to spend on buying Research Grid upgrades in World 7!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Nomenclature",
+       "key": "Nomenclature",
+       "picture": "Nomenclature.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "400000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All damage dealt in Mr. Minehead's Depth Charge is 1.50x bigger!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Me First Dollar",
+       "key": "Me First Dollar",
+       "picture": "Me First Dollar.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "700000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "You earn 2.00x more Bucks from the Sushi Station!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Enigma Fragment",
+       "key": "Enigma Fragment",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "1500000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "The Maw has its secrets to keep... this is one of them..."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      }
+     ],
+     "table": "Sailing Artifact",
+     "place": [
+      "World 5",
+      "Sailing",
+      "Artifacts"
+     ],
+     "repository": "SailingArtifactRepo"
+    }
+   ],
+   "size": 19760
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Artifact",
+     "new": [
+      {
+       "name": "Moai Head",
+       "key": "Moai Head",
+       "picture": "Moai Head.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "5"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Get bonuses from all shrines from any map! You must be in same map/world to level them up though."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "All shrines level up +100% faster!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "All shrines level up +200% faster!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "All shrines level up +300% faster!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "All shrines level up +400% faster!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "All shrines level up +500% faster!"
+        }
+       ]
+      },
+      {
+       "name": "Maneki Kat",
+       "key": "Maneki Kat",
+       "picture": "Maneki Kat.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "10"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% coins from all monsters per class level of your highest leveled character."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Ruble Cuble",
+       "key": "Ruble Cuble",
+       "picture": "Ruble Cuble.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "25"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Total Dmg for every 10 items found after 500, as shown at The Slab."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Fauxory Tusk",
+       "key": "Fauxory Tusk",
+       "picture": "Fauxory Tusk.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "100"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% artifact find chance per sailing LV."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Gold Relic",
+       "key": "Gold Relic",
+       "picture": "Gold Relic.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "12"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All 3d printer samples grow by +2% per day for 40 days. Resets when taking a sample. Bonus shown in 3d Printer."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "Samples grow by 2.5% for 60 days instead!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "Samples grow by 3% for 80 days instead!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "Samples grow by 5% for 100 days instead!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "Samples grow by 6% for 120 days instead!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "Samples grow by 7% for 140 days instead!"
+        }
+       ]
+      },
+      {
+       "name": "Genie Lamp",
+       "key": "Genie Lamp",
+       "picture": "Genie Lamp (Sailing).png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "40"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% loot value from sailing chests per Sailing Lv."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Silver Ankh",
+       "key": "Silver Ankh",
+       "picture": "Silver Ankh.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "150"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks a new Post Office crate to spend P.O. boxes on!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "25% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "50% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "75% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "90% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "95% chance for +1 box when completing post office orders!"
+        }
+       ]
+      },
+      {
+       "name": "Emerald Relic",
+       "key": "Emerald Relic",
+       "picture": "Emerald Relic.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "25"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Convert treasures into gold bars! Go see Blobby G, the goldbar blobulyte, on the docks for info."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "Get 1.30x more gold bars from converting!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "Get 1.60x more gold bars from converting!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "Get 1.90x more gold bars from converting!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "Get 2.50x more gold bars from converting!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "Get 3.20x more gold bars from converting!"
+        }
+       ]
+      },
+      {
+       "name": "Fun Hippoete",
+       "key": "Fun Hippoete",
+       "picture": "Fun Hippoete.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "200"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% total dmg per power of 10 Construction Build Rate."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Arrowhead",
+       "key": "Arrowhead",
+       "picture": "Arrowhead.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "30"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Enables you to manage which chest rarities your captains deliver! Helps declutter your loot pile."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "1.25x higher chance to get rare chests!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "1.50x higher chance to get rare chests!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "1.70x higher chance to get rare chests!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "1.90x higher chance to get rare chests!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "2.10x higher chance to get rare chests!"
+        }
+       ]
+      },
+      {
+       "name": "10 AD Tablet",
+       "key": "10 AD Tablet",
+       "picture": "10 AD Tablet.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "80"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Sailing Speed for every 10 items found after 500, as shown at The Slab."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Ashen Urn",
+       "key": "Ashen Urn",
+       "picture": "Ashen Urn.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "250"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Divinity gain per class level of your highest leveled character, up to Lv 200."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "Applies up to character level 400 instead!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "Applies up to character level 600 instead!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "Applies up to character level 800 instead!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "Applies up to character level 1000 instead!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "Applies up to character level 1200 instead!"
+        }
+       ]
+      },
+      {
+       "name": "Amberite",
+       "key": "Amberite",
+       "picture": "Amberite.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "40"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "The lab bonus 'No Bubble Left Behind' affects +x more bubbles!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "Affects +1 additional bubbles per day!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "Affects +2 additional bubbles per day!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "Affects +3 additional bubbles per day!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "Affects +4 additional bubbles per day!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "Affects +5 additional bubbles per day!"
+        }
+       ]
+      },
+      {
+       "name": "Triagulon",
+       "key": "Triagulon",
+       "picture": "Triagulon.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "125"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% cooking speed per power of 10 Turkey owned."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Billcye Tri",
+       "key": "Billcye Tri",
+       "picture": "Billcye Tri.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "300"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks a new Post Office crate to spend P.O. boxes on!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "25% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "50% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "75% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "90% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "95% chance for +1 box when completing post office orders!"
+        }
+       ]
+      },
+      {
+       "name": "Frost Relic",
+       "key": "Frost Relic",
+       "picture": "Frost Relic.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "100"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Efficiency for all skills in World 1, World 2, and World 3!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Chilled Yarn",
+       "key": "Chilled Yarn",
+       "picture": "Chilled Yarn.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "400"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All the Sigils in alchemy give 2x their displayed bonus. Ancient will give 3x, not 4x, just FYI"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Causticolumn",
+       "key": "Causticolumn",
+       "picture": "Causticolumn.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "150"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x Max Level for all cooking meals. Jade plates here we come!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Jade Rock",
+       "key": "Jade Rock",
+       "picture": "Jade Rock.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "500"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Divinity for every 10 items found after 500, as shown at The Slab."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Dreamcatcher",
+       "key": "Dreamcatcher",
+       "picture": "Dreamcatcher.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "200"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Your loot pile can hold +x more sailing chests at once! What a dream situation!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        },
+        {
+         "label": "Main cap",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Gummy Orb",
+       "key": "Gummy Orb",
+       "picture": "Gummy Orb.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "600"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% bits for every 10 items found after 500, as shown at The Slab."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Fury Relic",
+       "key": "Fury Relic",
+       "picture": "Fury Relic.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "700"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x Max Talent Book LV at the library."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Cloud Urn",
+       "key": "Cloud Urn",
+       "picture": "Cloud Urn.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "300"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks a new Post Office crate to spend P.O. boxes on!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "25% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "50% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "80% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "95% chance for +1 box when completing post office orders!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "97% chance for +1 box when completing post office orders!"
+        }
+       ]
+      },
+      {
+       "name": "Weatherbook",
+       "key": "Weatherbook",
+       "picture": "Weatherbook.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "800"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% bits gained in the Gaming Garden per gaming lv."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Giants Eye",
+       "key": "Giants Eye",
+       "picture": "Giants Eye.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "900"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Shiny Mob breed chance per day. Stacks until successfully breeding a shiny!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Crystal Steak",
+       "key": "Crystal Steak",
+       "picture": "Crystal Steak.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "1000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% total damage per 100 main stat, STR AGI WIS or LUK based on your class."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Trilobite Rock",
+       "key": "Trilobite Rock",
+       "picture": "Trilobite Rock.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "1100"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% multikill per damage tier."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Opera Mask",
+       "key": "Opera Mask",
+       "picture": "Opera Mask.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "1200"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% total damage per power of 10 gold bars owned in sailing."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Socrates",
+       "key": "Socrates",
+       "picture": "Socrates.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "1300"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% all stats. STR, AGI, WIS and LUK."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "The True Lantern",
+       "key": "The True Lantern",
+       "picture": "The True Lantern.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "1400"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% total dmg per power of 10 Particles owned in atom collider."
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "The Onyx Lantern",
+       "key": "The Onyx Lantern",
+       "picture": "The Onyx Lantern.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "4000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Onyx Statues now give 2.30x their bonus, instead of just 2.0x!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "The Shim Lantern",
+       "key": "The Shim Lantern",
+       "picture": "The Shim Lantern.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "12000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Shimmer bonuses from World 2 Islands give 2x their bonus! Further boosts to this are 3x, 4x, etc"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "The Winz Lantern",
+       "key": "The Winz Lantern",
+       "picture": "The Winz Lantern.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "50000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All Winner Bonuses from Summoning are 1.25x Bigger!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Deathskull",
+       "key": "Deathskull",
+       "picture": "Deathskull.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "3000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "$"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact gives +2 Gallery Slots instead of just 1!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact also gives +1 Grade to a Gallery Slot!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact also gives +1 Grade to 1 more Gallery Slots!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact also gives +2 Grades to a Gallery Slot!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact also gives +3 Grades to a Gallery Slot!"
+        }
+       ]
+      },
+      {
+       "name": "Obsidian",
+       "key": "Obsidian",
+       "picture": "Obsidian.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "25000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+1 Legend Talent PTS to spend at Whallamus in World 7!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Pointagon",
+       "key": "Pointagon",
+       "picture": "Pointagon.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "5000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All Chapter Lore bonuses in Spelunking are 1.30x Bigger!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      },
+      {
+       "name": "Ender Pearl",
+       "key": "Ender Pearl",
+       "picture": "Ender Pearl.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base find chance",
+         "after": "100000000"
+        },
+        {
+         "label": "Qty bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+1% Research AFK gains rate!"
+        },
+        {
+         "label": "Ancient bonus",
+         "after": "The artifact's main bonus is doubled!"
+        },
+        {
+         "label": "Eldritch bonus",
+         "after": "The artifact's main bonus is tripled!"
+        },
+        {
+         "label": "Sovereign bonus",
+         "after": "The artifact's main bonus is quadrupled!"
+        },
+        {
+         "label": "Omnipotent bonus",
+         "after": "The artifact's main bonus is quintupled!"
+        },
+        {
+         "label": "Transcendent bonus",
+         "after": "The artifact's main bonus is sixtupled!"
+        }
+       ]
+      }
+     ],
+     "table": "Sailing Artifact",
+     "place": [
+      "World 5",
+      "Sailing",
+      "Artifacts"
+     ],
+     "repository": "SailingArtifactRepo",
+     "arrived": true
+    }
+   ],
+   "size": 141710
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Island",
+     "new": [
+      {
+       "name": "World's End",
+       "key": "World's End",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|5000000000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|2000000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|698}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|411}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|672}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|435}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sailing Island",
+     "place": [
+      "World 5",
+      "Sailing"
+     ],
+     "repository": "SailingIslandRepo"
+    }
+   ],
+   "size": 3975
+  }
+ ]
+}

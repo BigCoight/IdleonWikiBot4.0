@@ -1,0 +1,3250 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "values": {
+   "key": "key",
+   "values": {
+    "investments": [
+     {
+      "fund": 0,
+      "index": 0,
+      "name": "Starting Copper Investment",
+      "resource": "Copper Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 10,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 1,
+      "name": "Small Stash of Copper",
+      "resource": "Copper Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 15,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 2,
+      "name": "Two Fiddy Copper",
+      "resource": "Copper Ore",
+      "costTier": 2,
+      "bonusLine": 0,
+      "bonus": 20,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 3,
+      "name": "Starting Iron Investment",
+      "resource": "Iron Ore",
+      "costTier": 0,
+      "bonusLine": 1,
+      "bonus": 10,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 4,
+      "name": "Grand Copper Deposit",
+      "resource": "Copper Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 25,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 5,
+      "name": "Small Stash of Iron",
+      "resource": "Iron Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 50,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 6,
+      "name": "Starting Gold Investment",
+      "resource": "Gold Ore",
+      "costTier": 0,
+      "bonusLine": 1,
+      "bonus": 15,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 7,
+      "name": "Equitable Copper Stake",
+      "resource": "Copper Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 60,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 8,
+      "name": "Two Fiddy Iron",
+      "resource": "Iron Ore",
+      "costTier": 2,
+      "bonusLine": 2,
+      "bonus": 5,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 9,
+      "name": "Big Copper Business",
+      "resource": "Copper Ore",
+      "costTier": 5,
+      "bonusLine": 0,
+      "bonus": 75,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 10,
+      "name": "Small Stash of Gold",
+      "resource": "Gold Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 100,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 11,
+      "name": "Grand Iron Deposit",
+      "resource": "Iron Ore",
+      "costTier": 3,
+      "bonusLine": 6,
+      "bonus": 10,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 12,
+      "name": "Starting Plat Investment",
+      "resource": "Platinum Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 125,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 13,
+      "name": "Two Fiddy Gold",
+      "resource": "Gold Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 25,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 14,
+      "name": "True Copper Capitalism",
+      "resource": "Copper Ore",
+      "costTier": 6,
+      "bonusLine": 3,
+      "bonus": 20,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 15,
+      "name": "Equitable Iron Stake",
+      "resource": "Iron Ore",
+      "costTier": 4,
+      "bonusLine": 1,
+      "bonus": 35,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 16,
+      "name": "Mega Copper Magnate",
+      "resource": "Copper Ore",
+      "costTier": 7,
+      "bonusLine": 0,
+      "bonus": 150,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 17,
+      "name": "Big Iron Business",
+      "resource": "Iron Ore",
+      "costTier": 5,
+      "bonusLine": 1,
+      "bonus": 40,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 18,
+      "name": "Ultimate Copper Empire",
+      "resource": "Copper Ore",
+      "costTier": 8,
+      "bonusLine": 3,
+      "bonus": 40,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 19,
+      "name": "Grand Gold Deposit",
+      "resource": "Gold Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 250,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 20,
+      "name": "Small Stash of Plat",
+      "resource": "Platinum Ore",
+      "costTier": 1,
+      "bonusLine": 6,
+      "bonus": 20,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 21,
+      "name": "Equitable Gold Stake",
+      "resource": "Gold Ore",
+      "costTier": 4,
+      "bonusLine": 1,
+      "bonus": 50,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 22,
+      "name": "True Iron Capitalism",
+      "resource": "Iron Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 520,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 23,
+      "name": "Two Fiddy Plat",
+      "resource": "Platinum Ore",
+      "costTier": 2,
+      "bonusLine": 4,
+      "bonus": 30,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 24,
+      "name": "Mega Iron Magnate",
+      "resource": "Iron Ore",
+      "costTier": 7,
+      "bonusLine": 0,
+      "bonus": 700,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 25,
+      "name": "Starting Dementia Investment",
+      "resource": "Dementia Ore",
+      "costTier": 0,
+      "bonusLine": 1,
+      "bonus": 55,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 26,
+      "name": "Ultimate Iron Empire",
+      "resource": "Iron Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 920,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 27,
+      "name": "Big Gold Business",
+      "resource": "Gold Ore",
+      "costTier": 5,
+      "bonusLine": 2,
+      "bonus": 15,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 28,
+      "name": "Grand Plat Deposit",
+      "resource": "Platinum Ore",
+      "costTier": 3,
+      "bonusLine": 6,
+      "bonus": 30,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 29,
+      "name": "Unstoppable Copper Billionaire",
+      "resource": "Copper Ore",
+      "costTier": 9,
+      "bonusLine": 0,
+      "bonus": 380,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 30,
+      "name": "True Gold Capitalism",
+      "resource": "Gold Ore",
+      "costTier": 6,
+      "bonusLine": 5,
+      "bonus": 30,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 31,
+      "name": "Small Stash of Dementia",
+      "resource": "Dementia Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 1200,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 32,
+      "name": "Equitable Plat Stake",
+      "resource": "Platinum Ore",
+      "costTier": 4,
+      "bonusLine": 6,
+      "bonus": 40,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 33,
+      "name": "Two Fiddy Dementia",
+      "resource": "Dementia Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 60,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 34,
+      "name": "Big Plat Business",
+      "resource": "Platinum Ore",
+      "costTier": 5,
+      "bonusLine": 3,
+      "bonus": 50,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 35,
+      "name": "Mega Gold Magnate",
+      "resource": "Gold Ore",
+      "costTier": 7,
+      "bonusLine": 6,
+      "bonus": 55,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 36,
+      "name": "Starting Void Investment",
+      "resource": "Void Ore",
+      "costTier": 0,
+      "bonusLine": 7,
+      "bonus": 2,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 37,
+      "name": "Unstoppable Iron Billionaire",
+      "resource": "Iron Ore",
+      "costTier": 9,
+      "bonusLine": 0,
+      "bonus": 1600,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 38,
+      "name": "Ultimate Gold Empire",
+      "resource": "Gold Ore",
+      "costTier": 8,
+      "bonusLine": 2,
+      "bonus": 20,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 39,
+      "name": "True Plat Capitalism",
+      "resource": "Platinum Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 2000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 40,
+      "name": "Grand Dementia Deposit",
+      "resource": "Dementia Ore",
+      "costTier": 3,
+      "bonusLine": 4,
+      "bonus": 35,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 41,
+      "name": "Equitable Dementia Stake",
+      "resource": "Dementia Ore",
+      "costTier": 4,
+      "bonusLine": 3,
+      "bonus": 70,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 42,
+      "name": "Mega Plat Magnate",
+      "resource": "Platinum Ore",
+      "costTier": 7,
+      "bonusLine": 1,
+      "bonus": 70,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 43,
+      "name": "Small Stash of Void",
+      "resource": "Void Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 3300,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 44,
+      "name": "Starting Lustre Investment",
+      "resource": "Lustre Ore",
+      "costTier": 0,
+      "bonusLine": 1,
+      "bonus": 75,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 45,
+      "name": "Two Fiddy Void",
+      "resource": "Void Ore",
+      "costTier": 2,
+      "bonusLine": 0,
+      "bonus": 4200,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 46,
+      "name": "Big Dementia Business",
+      "resource": "Dementia Ore",
+      "costTier": 5,
+      "bonusLine": 1,
+      "bonus": 85,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 47,
+      "name": "Unstoppable Gold Billionaire",
+      "resource": "Gold Ore",
+      "costTier": 9,
+      "bonusLine": 0,
+      "bonus": 2600,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 48,
+      "name": "Small Stash of Lustre",
+      "resource": "Lustre Ore",
+      "costTier": 1,
+      "bonusLine": 5,
+      "bonus": 70,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 49,
+      "name": "Ultimate Plat Empire",
+      "resource": "Platinum Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 5300,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 50,
+      "name": "Grand Void Deposit",
+      "resource": "Void Ore",
+      "costTier": 3,
+      "bonusLine": 6,
+      "bonus": 70,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 51,
+      "name": "True Dementia Capitalism",
+      "resource": "Dementia Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 95,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 52,
+      "name": "Starting Starfire Investment",
+      "resource": "Starfire Ore",
+      "costTier": 0,
+      "bonusLine": 2,
+      "bonus": 25,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 53,
+      "name": "Two Fiddy Lustre",
+      "resource": "Lustre Ore",
+      "costTier": 2,
+      "bonusLine": 3,
+      "bonus": 90,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 54,
+      "name": "Equitable Void Stake",
+      "resource": "Void Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 8400,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 55,
+      "name": "Mega Dementia Magnate",
+      "resource": "Dementia Ore",
+      "costTier": 7,
+      "bonusLine": 1,
+      "bonus": 105,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 56,
+      "name": "Unstoppable Plat Billionaire",
+      "resource": "Platinum Ore",
+      "costTier": 9,
+      "bonusLine": 0,
+      "bonus": 6700,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 57,
+      "name": "Big Void Business",
+      "resource": "Void Ore",
+      "costTier": 5,
+      "bonusLine": 7,
+      "bonus": 3,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 58,
+      "name": "Ultimate Dementia Empire",
+      "resource": "Dementia Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 11000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 59,
+      "name": "Grand Lustre Deposit",
+      "resource": "Lustre Ore",
+      "costTier": 3,
+      "bonusLine": 6,
+      "bonus": 90,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 60,
+      "name": "True Void Capitalism",
+      "resource": "Void Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 13000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 61,
+      "name": "Small Stash of Starfire",
+      "resource": "Starfire Ore",
+      "costTier": 1,
+      "bonusLine": 4,
+      "bonus": 35,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 62,
+      "name": "Mega Void Magnate",
+      "resource": "Void Ore",
+      "costTier": 7,
+      "bonusLine": 0,
+      "bonus": 16000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 63,
+      "name": "Equitable Lustre Stake",
+      "resource": "Lustre Ore",
+      "costTier": 4,
+      "bonusLine": 3,
+      "bonus": 120,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 64,
+      "name": "Starting Dreadlo Investment",
+      "resource": "Dreadlo Ore",
+      "costTier": 0,
+      "bonusLine": 1,
+      "bonus": 125,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 65,
+      "name": "Two Fiddy Starfire",
+      "resource": "Starfire Ore",
+      "costTier": 2,
+      "bonusLine": 3,
+      "bonus": 140,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 66,
+      "name": "Unstoppable Dementia Billionaire",
+      "resource": "Dementia Ore",
+      "costTier": 9,
+      "bonusLine": 1,
+      "bonus": 115,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 67,
+      "name": "Big Lustre Business",
+      "resource": "Lustre Ore",
+      "costTier": 5,
+      "bonusLine": 6,
+      "bonus": 110,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 68,
+      "name": "Grand Starfire Deposit",
+      "resource": "Starfire Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 135,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 69,
+      "name": "Small Stash of Dreadlo",
+      "resource": "Dreadlo Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 20000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 70,
+      "name": "True Lustre Capitalism",
+      "resource": "Lustre Ore",
+      "costTier": 6,
+      "bonusLine": 4,
+      "bonus": 40,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 71,
+      "name": "Ultimate Void Empire",
+      "resource": "Void Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 25000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 72,
+      "name": "Equitable Starfire Stake",
+      "resource": "Starfire Ore",
+      "costTier": 4,
+      "bonusLine": 6,
+      "bonus": 130,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 73,
+      "name": "Two Fiddy Dreadlo",
+      "resource": "Dreadlo Ore",
+      "costTier": 2,
+      "bonusLine": 4,
+      "bonus": 45,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 74,
+      "name": "Big Starfire Business",
+      "resource": "Starfire Ore",
+      "costTier": 5,
+      "bonusLine": 6,
+      "bonus": 155,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 75,
+      "name": "Mega Lustre Magnate",
+      "resource": "Lustre Ore",
+      "costTier": 7,
+      "bonusLine": 1,
+      "bonus": 160,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 76,
+      "name": "True Starfire Capitalism",
+      "resource": "Starfire Ore",
+      "costTier": 6,
+      "bonusLine": 6,
+      "bonus": 180,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 77,
+      "name": "Unstoppable Void Billionaire",
+      "resource": "Void Ore",
+      "costTier": 9,
+      "bonusLine": 1,
+      "bonus": 150,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 78,
+      "name": "Starting Godshard Investment",
+      "resource": "Godshard Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 32000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 79,
+      "name": "Ultimate Lustre Empire",
+      "resource": "Lustre Ore",
+      "costTier": 8,
+      "bonusLine": 3,
+      "bonus": 170,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 80,
+      "name": "Starting Sparkie Investment",
+      "resource": "Sparkie Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 39000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 81,
+      "name": "Grand Dreadlo Deposit",
+      "resource": "Dreadlo Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 175,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 82,
+      "name": "Small Stash of Godshard",
+      "resource": "Godshard Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 48000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 83,
+      "name": "Two Fiddy Godshard",
+      "resource": "Godshard Ore",
+      "costTier": 2,
+      "bonusLine": 4,
+      "bonus": 50,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 84,
+      "name": "Equitable Dreadlo Stake",
+      "resource": "Dreadlo Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 60000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 85,
+      "name": "Unstoppable Lustre Billionaire",
+      "resource": "Lustre Ore",
+      "costTier": 9,
+      "bonusLine": 3,
+      "bonus": 210,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 86,
+      "name": "Mega Starfire Magnate",
+      "resource": "Starfire Ore",
+      "costTier": 7,
+      "bonusLine": 5,
+      "bonus": 140,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 87,
+      "name": "Grand Godshard Deposit",
+      "resource": "Godshard Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 190,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 88,
+      "name": "Big Dreadlo Business",
+      "resource": "Dreadlo Ore",
+      "costTier": 5,
+      "bonusLine": 0,
+      "bonus": 73000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 89,
+      "name": "Small Stash of Sparkie",
+      "resource": "Sparkie Ore",
+      "costTier": 1,
+      "bonusLine": 7,
+      "bonus": 4,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 90,
+      "name": "True Dreadlo Capitalism",
+      "resource": "Dreadlo Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 90000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 91,
+      "name": "Ultimate Starfire Empire",
+      "resource": "Starfire Ore",
+      "costTier": 8,
+      "bonusLine": 2,
+      "bonus": 30,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 92,
+      "name": "Two Fiddy Sparkie",
+      "resource": "Sparkie Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 205,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 93,
+      "name": "Equitable Godshard Stake",
+      "resource": "Godshard Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 110000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 94,
+      "name": "Unstoppable Starfire Billionaire",
+      "resource": "Starfire Ore",
+      "costTier": 9,
+      "bonusLine": 2,
+      "bonus": 40,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 95,
+      "name": "Big Godshard Business",
+      "resource": "Godshard Ore",
+      "costTier": 5,
+      "bonusLine": 0,
+      "bonus": 140000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 96,
+      "name": "Mega Dreadlo Magnate",
+      "resource": "Dreadlo Ore",
+      "costTier": 7,
+      "bonusLine": 6,
+      "bonus": 210,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 97,
+      "name": "Grand Sparkie Deposit",
+      "resource": "Sparkie Ore",
+      "costTier": 3,
+      "bonusLine": 5,
+      "bonus": 230,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 98,
+      "name": "Starting Flintil Investment",
+      "resource": "Flintil Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 170000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 99,
+      "name": "True Godshard Capitalism",
+      "resource": "Godshard Ore",
+      "costTier": 6,
+      "bonusLine": 3,
+      "bonus": 240,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 100,
+      "name": "Ultimate Dreadlo Empire",
+      "resource": "Dreadlo Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 200000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 101,
+      "name": "Mega Godshard Magnate",
+      "resource": "Godshard Ore",
+      "costTier": 7,
+      "bonusLine": 6,
+      "bonus": 240,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 102,
+      "name": "Small Stash of Flintil",
+      "resource": "Flintil Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 250000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 103,
+      "name": "Equitable Sparkie Stake",
+      "resource": "Sparkie Ore",
+      "costTier": 4,
+      "bonusLine": 1,
+      "bonus": 220,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 104,
+      "name": "Unstoppable Dreadlo Billionaire",
+      "resource": "Dreadlo Ore",
+      "costTier": 9,
+      "bonusLine": 0,
+      "bonus": 310000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 105,
+      "name": "Two Fiddy Flintil",
+      "resource": "Flintil Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 240,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 106,
+      "name": "Starting Lunarite Investment",
+      "resource": "Lunarite Ore",
+      "costTier": 0,
+      "bonusLine": 7,
+      "bonus": 5,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 107,
+      "name": "Big Sparkie Business",
+      "resource": "Sparkie Ore",
+      "costTier": 5,
+      "bonusLine": 3,
+      "bonus": 280,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 108,
+      "name": "Grand Flintil Deposit",
+      "resource": "Flintil Ore",
+      "costTier": 3,
+      "bonusLine": 4,
+      "bonus": 55,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 109,
+      "name": "Ultimate Godshard Empire",
+      "resource": "Godshard Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 255,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 110,
+      "name": "Small Stash of Lunarite",
+      "resource": "Lunarite Ore",
+      "costTier": 1,
+      "bonusLine": 6,
+      "bonus": 275,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 111,
+      "name": "True Sparkie Capitalism",
+      "resource": "Sparkie Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 370000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 112,
+      "name": "Equitable Flintil Stake",
+      "resource": "Flintil Ore",
+      "costTier": 4,
+      "bonusLine": 3,
+      "bonus": 320,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 113,
+      "name": "Unstoppable Godshard Billionaire",
+      "resource": "Godshard Ore",
+      "costTier": 9,
+      "bonusLine": 1,
+      "bonus": 275,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 114,
+      "name": "Starting Celestium Investment",
+      "resource": "Celestium Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 450000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 115,
+      "name": "Mega Sparkie Magnate",
+      "resource": "Sparkie Ore",
+      "costTier": 7,
+      "bonusLine": 4,
+      "bonus": 60,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 116,
+      "name": "Two Fiddy Lunarite",
+      "resource": "Lunarite Ore",
+      "costTier": 2,
+      "bonusLine": 0,
+      "bonus": 550000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 117,
+      "name": "Small Stash of Celestium",
+      "resource": "Celestium Ore",
+      "costTier": 1,
+      "bonusLine": 2,
+      "bonus": 45,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 118,
+      "name": "Big Flintil Business",
+      "resource": "Flintil Ore",
+      "costTier": 5,
+      "bonusLine": 0,
+      "bonus": 670000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 119,
+      "name": "Grand Lunarite Deposit",
+      "resource": "Lunarite Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 295,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 120,
+      "name": "Ultimate Sparkie Empire",
+      "resource": "Sparkie Ore",
+      "costTier": 8,
+      "bonusLine": 4,
+      "bonus": 60,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 121,
+      "name": "Equitable Lunarite Stake",
+      "resource": "Lunarite Ore",
+      "costTier": 4,
+      "bonusLine": 1,
+      "bonus": 315,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 122,
+      "name": "Unstoppable Sparkie Billionaire",
+      "resource": "Sparkie Ore",
+      "costTier": 9,
+      "bonusLine": 4,
+      "bonus": 65,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 123,
+      "name": "True Flintil Capitalism",
+      "resource": "Flintil Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 820000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 124,
+      "name": "Two Fiddy Celestium",
+      "resource": "Celestium Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 335,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 125,
+      "name": "Mega Flintil Magnate",
+      "resource": "Flintil Ore",
+      "costTier": 7,
+      "bonusLine": 2,
+      "bonus": 50,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 126,
+      "name": "Grand Celestium Deposit",
+      "resource": "Celestium Ore",
+      "costTier": 3,
+      "bonusLine": 7,
+      "bonus": 6,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 127,
+      "name": "Big Lunarite Business",
+      "resource": "Lunarite Ore",
+      "costTier": 5,
+      "bonusLine": 1,
+      "bonus": 355,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 128,
+      "name": "Ultimate Flintil Empire",
+      "resource": "Flintil Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 990000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 129,
+      "name": "Starting Faberge Investment",
+      "resource": "Faberge Ore",
+      "costTier": 0,
+      "bonusLine": 3,
+      "bonus": 360,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 130,
+      "name": "Unstoppable Flintil Billionaire",
+      "resource": "Flintil Ore",
+      "costTier": 9,
+      "bonusLine": 1,
+      "bonus": 375,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 131,
+      "name": "True Lunarite Capitalism",
+      "resource": "Lunarite Ore",
+      "costTier": 6,
+      "bonusLine": 2,
+      "bonus": 55,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 132,
+      "name": "Small Stash of Faberge",
+      "resource": "Faberge Ore",
+      "costTier": 1,
+      "bonusLine": 6,
+      "bonus": 305,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 133,
+      "name": "Starting Vampirium Investment",
+      "resource": "Vampirium Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 1200000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 134,
+      "name": "Equitable Celestium Stake",
+      "resource": "Celestium Ore",
+      "costTier": 4,
+      "bonusLine": 1,
+      "bonus": 400,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 135,
+      "name": "Two Fiddy Faberge",
+      "resource": "Faberge Ore",
+      "costTier": 2,
+      "bonusLine": 0,
+      "bonus": 1500000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 136,
+      "name": "Mega Lunarite Magnate",
+      "resource": "Lunarite Ore",
+      "costTier": 7,
+      "bonusLine": 3,
+      "bonus": 410,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 137,
+      "name": "Grand Faberge Deposit",
+      "resource": "Faberge Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 1800000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 138,
+      "name": "Big Celestium Business",
+      "resource": "Celestium Ore",
+      "costTier": 5,
+      "bonusLine": 6,
+      "bonus": 345,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 139,
+      "name": "Ultimate Lunarite Empire",
+      "resource": "Lunarite Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 2100000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 140,
+      "name": "Small Stash of Vampirium",
+      "resource": "Vampirium Ore",
+      "costTier": 1,
+      "bonusLine": 6,
+      "bonus": 380,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 141,
+      "name": "Equitable Faberge Stake",
+      "resource": "Faberge Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 2600000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 142,
+      "name": "True Celestium Capitalism",
+      "resource": "Celestium Ore",
+      "costTier": 6,
+      "bonusLine": 5,
+      "bonus": 340,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 143,
+      "name": "Two Fiddy Vampirium",
+      "resource": "Vampirium Ore",
+      "costTier": 2,
+      "bonusLine": 0,
+      "bonus": 3100000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 144,
+      "name": "Unstoppable Lunarite Billionaire",
+      "resource": "Lunarite Ore",
+      "costTier": 9,
+      "bonusLine": 1,
+      "bonus": 420,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 145,
+      "name": "Big Faberge Business",
+      "resource": "Faberge Ore",
+      "costTier": 5,
+      "bonusLine": 3,
+      "bonus": 450,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 146,
+      "name": "Mega Celestium Magnate",
+      "resource": "Celestium Ore",
+      "costTier": 7,
+      "bonusLine": 4,
+      "bonus": 70,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 147,
+      "name": "Grand Vampirium Deposit",
+      "resource": "Vampirium Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 3800000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 148,
+      "name": "Ultimate Celestium Empire",
+      "resource": "Celestium Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 445,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 149,
+      "name": "Starting Glausse Investment",
+      "resource": "Glausse Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 4600000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 150,
+      "name": "True Faberge Capitalism",
+      "resource": "Faberge Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 470,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 151,
+      "name": "Equitable Vampirium Stake",
+      "resource": "Vampirium Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 5500000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 152,
+      "name": "Mega Faberge Magnate",
+      "resource": "Faberge Ore",
+      "costTier": 7,
+      "bonusLine": 5,
+      "bonus": 470,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 153,
+      "name": "Big Vampirium Business",
+      "resource": "Vampirium Ore",
+      "costTier": 5,
+      "bonusLine": 1,
+      "bonus": 495,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 154,
+      "name": "Small Stash of Glausse",
+      "resource": "Glausse Ore",
+      "costTier": 1,
+      "bonusLine": 7,
+      "bonus": 7,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 155,
+      "name": "Unstoppable Celestium Billionaire",
+      "resource": "Celestium Ore",
+      "costTier": 9,
+      "bonusLine": 0,
+      "bonus": 6600000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 156,
+      "name": "Two Fiddy Glausse",
+      "resource": "Glausse Ore",
+      "costTier": 2,
+      "bonusLine": 4,
+      "bonus": 75,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 157,
+      "name": "Starting Evermere Investment",
+      "resource": "Evermere Ore",
+      "costTier": 0,
+      "bonusLine": 1,
+      "bonus": 520,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 158,
+      "name": "Grand Glausse Deposit",
+      "resource": "Glausse Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 8000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 159,
+      "name": "Small Stash of Evermere",
+      "resource": "Evermere Ore",
+      "costTier": 1,
+      "bonusLine": 6,
+      "bonus": 420,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 160,
+      "name": "Ultimate Faberge Empire",
+      "resource": "Faberge Ore",
+      "costTier": 8,
+      "bonusLine": 2,
+      "bonus": 65,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 161,
+      "name": "True Vampirium Capitalism",
+      "resource": "Vampirium Ore",
+      "costTier": 6,
+      "bonusLine": 6,
+      "bonus": 465,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 162,
+      "name": "Unstoppable Faberge Billionaire",
+      "resource": "Faberge Ore",
+      "costTier": 9,
+      "bonusLine": 3,
+      "bonus": 500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 163,
+      "name": "Equitable Glausse Stake",
+      "resource": "Glausse Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 9600000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 164,
+      "name": "Mega Vampirium Magnate",
+      "resource": "Vampirium Ore",
+      "costTier": 7,
+      "bonusLine": 3,
+      "bonus": 560,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 165,
+      "name": "Big Glausse Business",
+      "resource": "Glausse Ore",
+      "costTier": 5,
+      "bonusLine": 0,
+      "bonus": 12000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 166,
+      "name": "Starting Molt Investment",
+      "resource": "Molt Ore",
+      "costTier": 0,
+      "bonusLine": 6,
+      "bonus": 510,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 167,
+      "name": "Two Fiddy Evermere",
+      "resource": "Evermere Ore",
+      "costTier": 2,
+      "bonusLine": 0,
+      "bonus": 14000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 168,
+      "name": "Ultimate Vampirium Empire",
+      "resource": "Vampirium Ore",
+      "costTier": 8,
+      "bonusLine": 3,
+      "bonus": 610,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 169,
+      "name": "Grand Evermere Deposit",
+      "resource": "Evermere Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 17000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 170,
+      "name": "Small Stash of Molt",
+      "resource": "Molt Ore",
+      "costTier": 1,
+      "bonusLine": 1,
+      "bonus": 550,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 171,
+      "name": "Equitable Evermere Stake",
+      "resource": "Evermere Ore",
+      "costTier": 4,
+      "bonusLine": 6,
+      "bonus": 555,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 172,
+      "name": "True Glausse Capitalism",
+      "resource": "Glausse Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 20000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 173,
+      "name": "Unstoppable Vampirium Billionaire",
+      "resource": "Vampirium Ore",
+      "costTier": 9,
+      "bonusLine": 2,
+      "bonus": 70,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 174,
+      "name": "Big Evermere Business",
+      "resource": "Evermere Ore",
+      "costTier": 5,
+      "bonusLine": 5,
+      "bonus": 620,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 175,
+      "name": "Mega Glausse Magnate",
+      "resource": "Glausse Ore",
+      "costTier": 7,
+      "bonusLine": 0,
+      "bonus": 24000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 176,
+      "name": "Two Fiddy Molt",
+      "resource": "Molt Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 575,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 177,
+      "name": "Ultimate Glausse Empire",
+      "resource": "Glausse Ore",
+      "costTier": 8,
+      "bonusLine": 6,
+      "bonus": 605,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 178,
+      "name": "Starting Bauble Investment",
+      "resource": "Bauble Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 29000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 179,
+      "name": "True Evermere Capitalism",
+      "resource": "Evermere Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 605,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 180,
+      "name": "Grand Molt Deposit",
+      "resource": "Molt Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 35000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 181,
+      "name": "Small Stash of Bauble",
+      "resource": "Bauble Ore",
+      "costTier": 1,
+      "bonusLine": 1,
+      "bonus": 635,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 182,
+      "name": "Equitable Molt Stake",
+      "resource": "Molt Ore",
+      "costTier": 4,
+      "bonusLine": 4,
+      "bonus": 80,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 183,
+      "name": "Unstoppable Glausse Billionaire",
+      "resource": "Glausse Ore",
+      "costTier": 9,
+      "bonusLine": 6,
+      "bonus": 655,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 184,
+      "name": "Mega Evermere Magnate",
+      "resource": "Evermere Ore",
+      "costTier": 7,
+      "bonusLine": 0,
+      "bonus": 42000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 185,
+      "name": "Two Fiddy Bauble",
+      "resource": "Bauble Ore",
+      "costTier": 2,
+      "bonusLine": 4,
+      "bonus": 85,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 186,
+      "name": "Big Molt Business",
+      "resource": "Molt Ore",
+      "costTier": 5,
+      "bonusLine": 7,
+      "bonus": 8,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 187,
+      "name": "Ultimate Evermere Empire",
+      "resource": "Evermere Ore",
+      "costTier": 8,
+      "bonusLine": 3,
+      "bonus": 670,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 188,
+      "name": "Starting Gemerald Investment",
+      "resource": "Gemerald Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 50000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 189,
+      "name": "Unstoppable Evermere Billionaire",
+      "resource": "Evermere Ore",
+      "costTier": 9,
+      "bonusLine": 2,
+      "bonus": 75,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 190,
+      "name": "Small Stash of Gemerald",
+      "resource": "Gemerald Ore",
+      "costTier": 1,
+      "bonusLine": 1,
+      "bonus": 665,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 191,
+      "name": "Grand Bauble Deposit",
+      "resource": "Bauble Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 60000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 192,
+      "name": "True Molt Capitalism",
+      "resource": "Molt Ore",
+      "costTier": 6,
+      "bonusLine": 4,
+      "bonus": 85,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 193,
+      "name": "Starting Topazium Investment",
+      "resource": "Topazium Ore",
+      "costTier": 0,
+      "bonusLine": 0,
+      "bonus": 71000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 194,
+      "name": "Two Fiddy Gemerald",
+      "resource": "Gemerald Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 695,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 195,
+      "name": "Small Stash of Topazium",
+      "resource": "Topazium Ore",
+      "costTier": 1,
+      "bonusLine": 3,
+      "bonus": 730,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 196,
+      "name": "Equitable Bauble Stake",
+      "resource": "Bauble Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 85000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 197,
+      "name": "Starting Quartz Investment",
+      "resource": "Quartz Ore",
+      "costTier": 0,
+      "bonusLine": 6,
+      "bonus": 705,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 198,
+      "name": "Mega Molt Magnate",
+      "resource": "Molt Ore",
+      "costTier": 7,
+      "bonusLine": 0,
+      "bonus": 100000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 199,
+      "name": "Starting Behemoure Investment",
+      "resource": "Behemoure Ore",
+      "costTier": 0,
+      "bonusLine": 1,
+      "bonus": 725,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 200,
+      "name": "Big Bauble Business",
+      "resource": "Bauble Ore",
+      "costTier": 5,
+      "bonusLine": 2,
+      "bonus": 85,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 201,
+      "name": "Small Stash of Behemoure",
+      "resource": "Behemoure Ore",
+      "costTier": 1,
+      "bonusLine": 1,
+      "bonus": 755,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 202,
+      "name": "Small Stash of Quartz",
+      "resource": "Quartz Ore",
+      "costTier": 1,
+      "bonusLine": 0,
+      "bonus": 120000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 203,
+      "name": "Two Fiddy Topazium",
+      "resource": "Topazium Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 790,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 204,
+      "name": "Grand Gemerald Deposit",
+      "resource": "Gemerald Ore",
+      "costTier": 3,
+      "bonusLine": 7,
+      "bonus": 9,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 205,
+      "name": "True Bauble Capitalism",
+      "resource": "Bauble Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 150000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 206,
+      "name": "Two Fiddy Quartz",
+      "resource": "Quartz Ore",
+      "costTier": 2,
+      "bonusLine": 5,
+      "bonus": 800,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 207,
+      "name": "Ultimate Molt Empire",
+      "resource": "Molt Ore",
+      "costTier": 8,
+      "bonusLine": 4,
+      "bonus": 90,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 208,
+      "name": "Equitable Gemerald Stake",
+      "resource": "Gemerald Ore",
+      "costTier": 4,
+      "bonusLine": 3,
+      "bonus": 790,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 209,
+      "name": "Mega Bauble Magnate",
+      "resource": "Bauble Ore",
+      "costTier": 7,
+      "bonusLine": 0,
+      "bonus": 170000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 210,
+      "name": "Big Gemerald Business",
+      "resource": "Gemerald Ore",
+      "costTier": 5,
+      "bonusLine": 3,
+      "bonus": 860,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 211,
+      "name": "Grand Topazium Deposit",
+      "resource": "Topazium Ore",
+      "costTier": 3,
+      "bonusLine": 6,
+      "bonus": 760,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 212,
+      "name": "Grand Quartz Deposit",
+      "resource": "Quartz Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 210000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 213,
+      "name": "Two Fiddy Behemoure",
+      "resource": "Behemoure Ore",
+      "costTier": 2,
+      "bonusLine": 1,
+      "bonus": 825,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 214,
+      "name": "Equitable Topazium Stake",
+      "resource": "Topazium Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 250000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 215,
+      "name": "Unstoppable Molt Billionaire",
+      "resource": "Molt Ore",
+      "costTier": 9,
+      "bonusLine": 6,
+      "bonus": 820,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 216,
+      "name": "Grand Behemoure Deposit",
+      "resource": "Behemoure Ore",
+      "costTier": 3,
+      "bonusLine": 5,
+      "bonus": 1000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 217,
+      "name": "True Gemerald Capitalism",
+      "resource": "Gemerald Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 300000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 218,
+      "name": "Ultimate Bauble Empire",
+      "resource": "Bauble Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 855,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 219,
+      "name": "Equitable Quartz Stake",
+      "resource": "Quartz Ore",
+      "costTier": 4,
+      "bonusLine": 2,
+      "bonus": 90,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 220,
+      "name": "Unstoppable Bauble Billionaire",
+      "resource": "Bauble Ore",
+      "costTier": 9,
+      "bonusLine": 0,
+      "bonus": 350000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 221,
+      "name": "Big Quartz Business",
+      "resource": "Quartz Ore",
+      "costTier": 5,
+      "bonusLine": 4,
+      "bonus": 95,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 222,
+      "name": "Big Topazium Business",
+      "resource": "Topazium Ore",
+      "costTier": 5,
+      "bonusLine": 6,
+      "bonus": 875,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 223,
+      "name": "Equitable Behemoure Stake",
+      "resource": "Behemoure Ore",
+      "costTier": 4,
+      "bonusLine": 0,
+      "bonus": 420000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 224,
+      "name": "Mega Gemerald Magnate",
+      "resource": "Gemerald Ore",
+      "costTier": 7,
+      "bonusLine": 2,
+      "bonus": 100,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 225,
+      "name": "Big Behemoure Business",
+      "resource": "Behemoure Ore",
+      "costTier": 5,
+      "bonusLine": 0,
+      "bonus": 500000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 226,
+      "name": "True Topazium Capitalism",
+      "resource": "Topazium Ore",
+      "costTier": 6,
+      "bonusLine": 6,
+      "bonus": 935,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 227,
+      "name": "True Quartz Capitalism",
+      "resource": "Quartz Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 890,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 228,
+      "name": "True Behemoure Capitalism",
+      "resource": "Behemoure Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 590000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 229,
+      "name": "Mega Topazium Magnate",
+      "resource": "Topazium Ore",
+      "costTier": 7,
+      "bonusLine": 3,
+      "bonus": 930,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 230,
+      "name": "Ultimate Gemerald Empire",
+      "resource": "Gemerald Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 710000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 231,
+      "name": "Mega Quartz Magnate",
+      "resource": "Quartz Ore",
+      "costTier": 7,
+      "bonusLine": 4,
+      "bonus": 100,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 232,
+      "name": "Unstoppable Gemerald Billionaire",
+      "resource": "Gemerald Ore",
+      "costTier": 9,
+      "bonusLine": 1,
+      "bonus": 925,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 233,
+      "name": "Mega Behemoure Magnate",
+      "resource": "Behemoure Ore",
+      "costTier": 7,
+      "bonusLine": 0,
+      "bonus": 840000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 234,
+      "name": "Ultimate Topazium Empire",
+      "resource": "Topazium Ore",
+      "costTier": 8,
+      "bonusLine": 6,
+      "bonus": 1000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 235,
+      "name": "Ultimate Quartz Empire",
+      "resource": "Quartz Ore",
+      "costTier": 8,
+      "bonusLine": 3,
+      "bonus": 1000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 236,
+      "name": "Ultimate Behemoure Empire",
+      "resource": "Behemoure Ore",
+      "costTier": 8,
+      "bonusLine": 0,
+      "bonus": 1000000000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 237,
+      "name": "Unstoppable Topazium Billionaire",
+      "resource": "Topazium Ore",
+      "costTier": 9,
+      "bonusLine": 1,
+      "bonus": 965,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 238,
+      "name": "Unstoppable Quartz Billionaire",
+      "resource": "Quartz Ore",
+      "costTier": 9,
+      "bonusLine": 7,
+      "bonus": 10,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 0,
+      "index": 239,
+      "name": "Unstoppable Behemoure Billionaire",
+      "resource": "Behemoure Ore",
+      "costTier": 9,
+      "bonusLine": 1,
+      "bonus": 1000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 0,
+      "name": "Small Copper Class Grant",
+      "resource": "Copper Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 10,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 1,
+      "name": "Medium Copper Class Trust",
+      "resource": "Copper Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 25,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 2,
+      "name": "Large Copper Class Endowment",
+      "resource": "Copper Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 25,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 3,
+      "name": "Small Iron Class Grant",
+      "resource": "Iron Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 50,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 4,
+      "name": "Medium Iron Class Trust",
+      "resource": "Iron Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 100,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 5,
+      "name": "Large Iron Class Endowment",
+      "resource": "Iron Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 30,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 6,
+      "name": "Small Gold Class Grant",
+      "resource": "Gold Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 200,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 7,
+      "name": "Medium Gold Class Trust",
+      "resource": "Gold Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 350,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 8,
+      "name": "Large Gold Class Endowment",
+      "resource": "Gold Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 40,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 9,
+      "name": "Small Platinum Class Grant",
+      "resource": "Platinum Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 600,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 10,
+      "name": "Medium Platinum Class Trust",
+      "resource": "Platinum Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 1000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 11,
+      "name": "Large Platinum Class Endowment",
+      "resource": "Platinum Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 50,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 12,
+      "name": "Small Dementia Class Grant",
+      "resource": "Dementia Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 1500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 13,
+      "name": "Medium Dementia Class Trust",
+      "resource": "Dementia Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 2000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 14,
+      "name": "Large Dementia Class Endowment",
+      "resource": "Dementia Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 75,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 15,
+      "name": "Small Void Class Grant",
+      "resource": "Void Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 3000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 16,
+      "name": "Medium Void Class Trust",
+      "resource": "Void Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 4000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 17,
+      "name": "Large Void Class Endowment",
+      "resource": "Void Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 100,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 18,
+      "name": "Small Lustre Class Grant",
+      "resource": "Lustre Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 5000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 19,
+      "name": "Medium Lustre Class Trust",
+      "resource": "Lustre Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 7500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 20,
+      "name": "Large Lustre Class Endowment",
+      "resource": "Lustre Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 150,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 21,
+      "name": "Small Starfire Class Grant",
+      "resource": "Starfire Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 10000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 22,
+      "name": "Medium Starfire Class Trust",
+      "resource": "Starfire Ore",
+      "costTier": 6,
+      "bonusLine": 0,
+      "bonus": 15000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 23,
+      "name": "Large Starfire Class Endowment",
+      "resource": "Starfire Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 200,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 24,
+      "name": "Small Dreadlo Class Grant",
+      "resource": "Dreadlo Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 20000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 25,
+      "name": "Medium Dreadlo Class Trust",
+      "resource": "Dreadlo Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 300,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 26,
+      "name": "Large Dreadlo Class Endowment",
+      "resource": "Dreadlo Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 400,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 27,
+      "name": "Small Godshard Class Grant",
+      "resource": "Godshard Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 25000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 28,
+      "name": "Medium Godshard Class Trust",
+      "resource": "Godshard Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 29,
+      "name": "Large Godshard Class Endowment",
+      "resource": "Godshard Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 600,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 30,
+      "name": "Small Sparkie Class Grant",
+      "resource": "Sparkie Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 32500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 31,
+      "name": "Medium Sparkie Class Trust",
+      "resource": "Sparkie Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 730,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 32,
+      "name": "Large Sparkie Class Endowment",
+      "resource": "Sparkie Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 900,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 33,
+      "name": "Small Flintil Class Grant",
+      "resource": "Flintil Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 42500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 34,
+      "name": "Medium Flintil Class Trust",
+      "resource": "Flintil Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 1100,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 35,
+      "name": "Large Flintil Class Endowment",
+      "resource": "Flintil Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 1300,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 36,
+      "name": "Small Lunarite Class Grant",
+      "resource": "Lunarite Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 55000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 37,
+      "name": "Medium Lunarite Class Trust",
+      "resource": "Lunarite Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 1500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 38,
+      "name": "Large Lunarite Class Endowment",
+      "resource": "Lunarite Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 1750,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 39,
+      "name": "Small Celestium Class Grant",
+      "resource": "Celestium Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 70000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 40,
+      "name": "Medium Celestium Class Trust",
+      "resource": "Celestium Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 2000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 41,
+      "name": "Large Celestium Class Endowment",
+      "resource": "Celestium Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 2500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 42,
+      "name": "Small Faberge Class Grant",
+      "resource": "Faberge Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 87500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 43,
+      "name": "Medium Faberge Class Trust",
+      "resource": "Faberge Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 3000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 44,
+      "name": "Large Faberge Class Endowment",
+      "resource": "Faberge Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 3500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 45,
+      "name": "Small Vampirium Class Grant",
+      "resource": "Vampirium Ore",
+      "costTier": 3,
+      "bonusLine": 0,
+      "bonus": 115000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 46,
+      "name": "Medium Vampirium Class Trust",
+      "resource": "Vampirium Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 4250,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 47,
+      "name": "Large Vampirium Class Endowment",
+      "resource": "Vampirium Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 5000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 48,
+      "name": "Small Glausse Class Grant",
+      "resource": "Glausse Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 6000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 49,
+      "name": "Medium Glausse Class Trust",
+      "resource": "Glausse Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 7500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 50,
+      "name": "Large Glausse Class Endowment",
+      "resource": "Glausse Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 9000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 51,
+      "name": "Small Evermere Class Grant",
+      "resource": "Evermere Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 11000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 52,
+      "name": "Medium Evermere Class Trust",
+      "resource": "Evermere Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 13000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 53,
+      "name": "Large Evermere Class Endowment",
+      "resource": "Evermere Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 16000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 54,
+      "name": "Small Molt Class Grant",
+      "resource": "Molt Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 20000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 55,
+      "name": "Medium Molt Class Trust",
+      "resource": "Molt Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 25000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 56,
+      "name": "Large Molt Class Endowment",
+      "resource": "Molt Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 30000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 57,
+      "name": "Small Bauble Class Grant",
+      "resource": "Bauble Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 37500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 58,
+      "name": "Medium Bauble Class Trust",
+      "resource": "Bauble Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 45000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 59,
+      "name": "Large Bauble Class Endowment",
+      "resource": "Bauble Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 55000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 60,
+      "name": "Small Gemerald Class Grant",
+      "resource": "Gemerald Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 67500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 61,
+      "name": "Medium Gemerald Class Trust",
+      "resource": "Gemerald Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 82500,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 62,
+      "name": "Large Gemerald Class Endowment",
+      "resource": "Gemerald Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 100000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 63,
+      "name": "Small Topazium Class Grant",
+      "resource": "Topazium Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 125000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 64,
+      "name": "Medium Topazium Class Trust",
+      "resource": "Topazium Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 150000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 65,
+      "name": "Large Topazium Class Endowment",
+      "resource": "Topazium Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 180000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 66,
+      "name": "Small Quartz Class Grant",
+      "resource": "Quartz Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 210000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 67,
+      "name": "Medium Quartz Class Trust",
+      "resource": "Quartz Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 250000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 68,
+      "name": "Large Quartz Class Endowment",
+      "resource": "Quartz Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 300000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 69,
+      "name": "Small Behemoure Class Grant",
+      "resource": "Behemoure Ore",
+      "costTier": 3,
+      "bonusLine": 1,
+      "bonus": 350000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 70,
+      "name": "Medium Behemoure Class Trust",
+      "resource": "Behemoure Ore",
+      "costTier": 6,
+      "bonusLine": 1,
+      "bonus": 405000,
+      "unreadColumn5": ""
+     },
+     {
+      "fund": 4,
+      "index": 71,
+      "name": "Large Behemoure Class Endowment",
+      "resource": "Behemoure Ore",
+      "costTier": 8,
+      "bonusLine": 1,
+      "bonus": 475000,
+      "unreadColumn5": ""
+     }
+    ],
+    "costs": {
+     "0": {
+      "cost": 10
+     },
+     "1": {
+      "cost": 100
+     },
+     "2": {
+      "cost": 250
+     },
+     "3": {
+      "cost": 1000
+     },
+     "4": {
+      "cost": 5000
+     },
+     "5": {
+      "cost": 20000
+     },
+     "6": {
+      "cost": 100000
+     },
+     "7": {
+      "cost": 1000000
+     },
+     "8": {
+      "cost": 25000000
+     },
+     "9": {
+      "cost": 1000000000
+     }
+    },
+    "bonusLines": [
+     {
+      "fund": 0,
+      "line": 0,
+      "text": "+{ Base Mining Efficiency",
+      "skill": "Mining"
+     },
+     {
+      "fund": 0,
+      "line": 1,
+      "text": "+{% Mining Efficiency",
+      "skill": "Mining"
+     },
+     {
+      "fund": 0,
+      "line": 2,
+      "text": "+}x Mining Efficiency",
+      "skill": "Mining"
+     },
+     {
+      "fund": 0,
+      "line": 3,
+      "text": "+{ Carry Capacity for Ores",
+      "skill": "Mining"
+     },
+     {
+      "fund": 0,
+      "line": 4,
+      "text": "+{% Forge Speed",
+      "skill": "Mining"
+     },
+     {
+      "fund": 0,
+      "line": 5,
+      "text": "+{ Forge Capacity",
+      "skill": "Mining"
+     },
+     {
+      "fund": 0,
+      "line": 6,
+      "text": "+{% Mining EXP Gain",
+      "skill": "Mining"
+     },
+     {
+      "fund": 0,
+      "line": 7,
+      "text": "+{% Mining AFK Gains Rate",
+      "skill": "Mining"
+     },
+     {
+      "fund": 4,
+      "line": 0,
+      "text": "+{ Base Damage"
+     },
+     {
+      "fund": 4,
+      "line": 1,
+      "text": "+{% Total Damage"
+     },
+     {
+      "fund": 4,
+      "line": 2,
+      "text": "+{% Coins from Mobs"
+     },
+     {
+      "fund": 4,
+      "line": 3,
+      "text": "+{% Class EXP Gain"
+     },
+     {
+      "fund": 4,
+      "line": 4,
+      "text": "+{% Drop Rate"
+     },
+     {
+      "fund": 4,
+      "line": 5,
+      "text": "+{ Carry Cap for Mats"
+     }
+    ]
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

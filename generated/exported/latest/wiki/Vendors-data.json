@@ -1,0 +1,1364 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "shop": {
+   "key": "slot",
+   "rows": [
+    {
+     "slot": "Blunder Hills 1",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 1,
+     "item": "Nomwich",
+     "price": 8,
+     "stock": 750
+    },
+    {
+     "slot": "Blunder Hills 2",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 2,
+     "item": "Hot Dog",
+     "price": 28,
+     "stock": 750
+    },
+    {
+     "slot": "Blunder Hills 3",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 3,
+     "item": "Cheezy Pizza",
+     "price": 80,
+     "stock": 750
+    },
+    {
+     "slot": "Blunder Hills 4",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 4,
+     "item": "Cue Tape",
+     "price": 12,
+     "stock": 5000
+    },
+    {
+     "slot": "Blunder Hills 5",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 5,
+     "item": "Small Mana Potion",
+     "price": 20,
+     "stock": 500
+    },
+    {
+     "slot": "Blunder Hills 6",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 6,
+     "item": "Small Strength Potion",
+     "price": 20,
+     "stock": 400
+    },
+    {
+     "slot": "Blunder Hills 7",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 7,
+     "item": "Small Life Potion",
+     "price": 16,
+     "stock": 400
+    },
+    {
+     "slot": "Blunder Hills 8",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 8,
+     "item": "Small Speed Potion",
+     "price": 28,
+     "stock": 400
+    },
+    {
+     "slot": "Blunder Hills 9",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 9,
+     "item": "Crude Oil",
+     "price": 32,
+     "stock": 1000
+    },
+    {
+     "slot": "Blunder Hills 10",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 10,
+     "item": "Weapon Upgrade Stone I",
+     "price": 500,
+     "stock": 12
+    },
+    {
+     "slot": "Blunder Hills 11",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 11,
+     "item": "Armor Upgrade Stone I",
+     "price": 400,
+     "stock": 24
+    },
+    {
+     "slot": "Blunder Hills 12",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 12,
+     "item": "Tool Upgrade Stone I",
+     "price": 440,
+     "stock": 16
+    },
+    {
+     "slot": "Blunder Hills 13",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 13,
+     "item": "Pugilist Demise",
+     "price": 16000,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 14",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 14,
+     "item": "Power Statue",
+     "price": 40,
+     "stock": 3
+    },
+    {
+     "slot": "Blunder Hills 15",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 15,
+     "item": "Sculpting Tools",
+     "price": 1600,
+     "stock": 4
+    },
+    {
+     "slot": "Blunder Hills 16",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 16,
+     "item": "Target Stamp",
+     "price": 400,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 17",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 17,
+     "item": "Shield Stamp",
+     "price": 1600,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 18",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 18,
+     "item": "Mana Stamp",
+     "price": 6000,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 19",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 19,
+     "item": "Bummo Bag",
+     "price": 96,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 20",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 20,
+     "item": "Storage Chest 2",
+     "price": 800,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 21",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 21,
+     "item": "Storage Chest 6",
+     "price": 3200,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 22",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 22,
+     "item": "Storage Chest 7",
+     "price": 14000,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 23",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 23,
+     "item": "Basketball",
+     "price": 400,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 24",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 24,
+     "item": "Darts",
+     "price": 4000,
+     "stock": 1
+    },
+    {
+     "slot": "Blunder Hills 25",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 25,
+     "item": "Bottled Town Teleport",
+     "price": 200,
+     "stock": 50
+    },
+    {
+     "slot": "Blunder Hills 26",
+     "shop": "Blunder Hills",
+     "vendor_file": "Blunder Hills Vend.gif",
+     "number": 26,
+     "item": "Talent Point Reset Fragment",
+     "price": 800,
+     "stock": 1
+    },
+    {
+     "slot": "Encroaching Forest Villas 1",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 1,
+     "item": "Hot Dog",
+     "price": 28,
+     "stock": 1000
+    },
+    {
+     "slot": "Encroaching Forest Villas 2",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 2,
+     "item": "Cheezy Pizza",
+     "price": 80,
+     "stock": 1000
+    },
+    {
+     "slot": "Encroaching Forest Villas 3",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 3,
+     "item": "Cranberry Jam",
+     "price": 128,
+     "stock": 1000
+    },
+    {
+     "slot": "Encroaching Forest Villas 4",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 4,
+     "item": "Average Strength Potion",
+     "price": 100,
+     "stock": 500
+    },
+    {
+     "slot": "Encroaching Forest Villas 5",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 5,
+     "item": "Small EXP Potion",
+     "price": 100,
+     "stock": 500
+    },
+    {
+     "slot": "Encroaching Forest Villas 6",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 6,
+     "item": "Armor Upgrade Stone II",
+     "price": 3400,
+     "stock": 6
+    },
+    {
+     "slot": "Encroaching Forest Villas 7",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 7,
+     "item": "Vitality Stamp",
+     "price": 32000,
+     "stock": 1
+    },
+    {
+     "slot": "Encroaching Forest Villas 8",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 8,
+     "item": "Tarantulight",
+     "price": 26000,
+     "stock": 1
+    },
+    {
+     "slot": "Encroaching Forest Villas 9",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 9,
+     "item": "Silver Antique",
+     "price": 80000,
+     "stock": 1
+    },
+    {
+     "slot": "Encroaching Forest Villas 10",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 10,
+     "item": "Capitalist Case",
+     "price": 9996,
+     "stock": 2
+    },
+    {
+     "slot": "Encroaching Forest Villas 11",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 11,
+     "item": "Storage Chest 8",
+     "price": 22000,
+     "stock": 1
+    },
+    {
+     "slot": "Encroaching Forest Villas 12",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 12,
+     "item": "Storage Chest 12",
+     "price": 28000,
+     "stock": 1
+    },
+    {
+     "slot": "Encroaching Forest Villas 13",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 13,
+     "item": "Bottled Town Teleport",
+     "price": 200,
+     "stock": 30
+    },
+    {
+     "slot": "Encroaching Forest Villas 14",
+     "shop": "Encroaching Forest Villas",
+     "vendor_file": "Encroaching Forest Villas Vendor.gif",
+     "number": 14,
+     "item": "Talent Point Reset Fragment",
+     "price": 800,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 1",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 1,
+     "item": "Kebab Sticks",
+     "price": 192,
+     "stock": 25000
+    },
+    {
+     "slot": "YumYum Grotto 2",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 2,
+     "item": "Meat Pie",
+     "price": 320,
+     "stock": 25000
+    },
+    {
+     "slot": "YumYum Grotto 3",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 3,
+     "item": "Saucy Weiner",
+     "price": 480,
+     "stock": 25000
+    },
+    {
+     "slot": "YumYum Grotto 4",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 4,
+     "item": "Golden Dubloon",
+     "price": 14000,
+     "stock": 10000
+    },
+    {
+     "slot": "YumYum Grotto 5",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 5,
+     "item": "BobJoePickle",
+     "price": 40000,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 6",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 6,
+     "item": "Weapon Upgrade Stone II",
+     "price": 6000,
+     "stock": 12
+    },
+    {
+     "slot": "YumYum Grotto 7",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 7,
+     "item": "Armor Upgrade Stone II",
+     "price": 3400,
+     "stock": 24
+    },
+    {
+     "slot": "YumYum Grotto 8",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 8,
+     "item": "Tool Upgrade Stone II",
+     "price": 5000,
+     "stock": 16
+    },
+    {
+     "slot": "YumYum Grotto 9",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 9,
+     "item": "Average Strength Potion",
+     "price": 100,
+     "stock": 20000
+    },
+    {
+     "slot": "YumYum Grotto 10",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 10,
+     "item": "Average Speed Potion",
+     "price": 240,
+     "stock": 20000
+    },
+    {
+     "slot": "YumYum Grotto 11",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 11,
+     "item": "Average Life Potion",
+     "price": 120,
+     "stock": 20000
+    },
+    {
+     "slot": "YumYum Grotto 12",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 12,
+     "item": "Wealthy Wallet",
+     "price": 999996,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 13",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 13,
+     "item": "Storage Chest 9",
+     "price": 35600,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 14",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 14,
+     "item": "Storage Chest 10",
+     "price": 100000,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 15",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 15,
+     "item": "Storage Chest 13",
+     "price": 240000,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 16",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 16,
+     "item": "Storage Chest 15",
+     "price": 400000,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 17",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 17,
+     "item": "Guilding Tools",
+     "price": 50000,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 18",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 18,
+     "item": "Vendor Stamp",
+     "price": 400000,
+     "stock": 1
+    },
+    {
+     "slot": "YumYum Grotto 19",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 19,
+     "item": "Bottled Town Teleport",
+     "price": 200,
+     "stock": 40
+    },
+    {
+     "slot": "YumYum Grotto 20",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 20,
+     "item": "Talent Point Reset Fragment",
+     "price": 800,
+     "stock": 2
+    },
+    {
+     "slot": "YumYum Grotto 21",
+     "shop": "YumYum Grotto",
+     "vendor_file": "Yum Yum Grotto Vendor.gif",
+     "number": 21,
+     "item": "Secret Map",
+     "price": 40000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 1",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 1,
+     "item": "Copper Twine",
+     "price": 14000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 2",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 2,
+     "item": "Wormie Weight",
+     "price": 20000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 3",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 3,
+     "item": "Leafy Vines",
+     "price": 30000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 4",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 4,
+     "item": "One Pound of Steel",
+     "price": 40000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 5",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 5,
+     "item": "Dynamite",
+     "price": 70000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 6",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 6,
+     "item": "Needledrop",
+     "price": 60000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 7",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 7,
+     "item": "Not Dynamite",
+     "price": 220000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 8",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 8,
+     "item": "Tool Upgrade Stone I",
+     "price": 440,
+     "stock": 2
+    },
+    {
+     "slot": "Faraway Piers 9",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 9,
+     "item": "Tool Upgrade Stone II",
+     "price": 5000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 10",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 10,
+     "item": "Matty Bag Stamp",
+     "price": 26800,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 11",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 11,
+     "item": "Clover Stamp",
+     "price": 48000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 12",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 12,
+     "item": "Cattleprod Token",
+     "price": 620000,
+     "stock": 1
+    },
+    {
+     "slot": "Faraway Piers 13",
+     "shop": "Faraway Piers",
+     "vendor_file": "Faraway Piers Vendor.gif",
+     "number": 13,
+     "item": "Talent Point Reset Fragment",
+     "price": 800,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 1",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 1,
+     "item": "Mountain Bread",
+     "price": 560,
+     "stock": 25000
+    },
+    {
+     "slot": "Frostbite Towndra 2",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 2,
+     "item": "Yeti Ham",
+     "price": 760,
+     "stock": 25000
+    },
+    {
+     "slot": "Frostbite Towndra 3",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 3,
+     "item": "Sheepie Dairy",
+     "price": 1240,
+     "stock": 25000
+    },
+    {
+     "slot": "Frostbite Towndra 4",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 4,
+     "item": "Cardboard Traps",
+     "price": 20000,
+     "stock": 99
+    },
+    {
+     "slot": "Frostbite Towndra 5",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 5,
+     "item": "Wax Skull",
+     "price": 20000,
+     "stock": 99
+    },
+    {
+     "slot": "Frostbite Towndra 6",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 6,
+     "item": "Weapon Upgrade Stone III",
+     "price": 100000,
+     "stock": 12
+    },
+    {
+     "slot": "Frostbite Towndra 7",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 7,
+     "item": "Armor Upgrade Stone III",
+     "price": 60000,
+     "stock": 30
+    },
+    {
+     "slot": "Frostbite Towndra 8",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 8,
+     "item": "Tool Upgrade Stone III",
+     "price": 80000,
+     "stock": 21
+    },
+    {
+     "slot": "Frostbite Towndra 9",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 9,
+     "item": "Decent Strength Potion",
+     "price": 600,
+     "stock": 20000
+    },
+    {
+     "slot": "Frostbite Towndra 10",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 10,
+     "item": "Decent Speed Potion",
+     "price": 1600,
+     "stock": 20000
+    },
+    {
+     "slot": "Frostbite Towndra 11",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 11,
+     "item": "Decent Life Potion",
+     "price": 800,
+     "stock": 20000
+    },
+    {
+     "slot": "Frostbite Towndra 12",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 12,
+     "item": "Prosperous Pouch",
+     "price": 99999996,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 13",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 13,
+     "item": "Storage Chest 16",
+     "price": 600000,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 14",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 14,
+     "item": "Storage Chest 17",
+     "price": 800000,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 15",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 15,
+     "item": "Storage Chest 18",
+     "price": 1400000,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 16",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 16,
+     "item": "Storage Chest 19",
+     "price": 2000000,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 17",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 17,
+     "item": "Storage Chest 20",
+     "price": 3200000,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 18",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 18,
+     "item": "Storage Chest 21",
+     "price": 5000000,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 19",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 19,
+     "item": "Bottled Town Teleport",
+     "price": 200,
+     "stock": 60
+    },
+    {
+     "slot": "Frostbite Towndra 20",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 20,
+     "item": "Talent Point Reset Fragment",
+     "price": 800,
+     "stock": 3
+    },
+    {
+     "slot": "Frostbite Towndra 21",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 21,
+     "item": "Damaged Cog",
+     "price": 2000000000,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 22",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 22,
+     "item": "Bottled World Town Teleport",
+     "price": 4000000,
+     "stock": 1
+    },
+    {
+     "slot": "Frostbite Towndra 23",
+     "shop": "Frostbite Towndra",
+     "vendor_file": "Frostbite Towndra Vendor.gif",
+     "number": 23,
+     "item": "Anvil Reset Whetstone",
+     "price": 1200000,
+     "stock": 1
+    },
+    {
+     "slot": "Outer World Town 1",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 1,
+     "item": "Pile of Processor Chips",
+     "price": 2500000,
+     "stock": 1
+    },
+    {
+     "slot": "Outer World Town 2",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 2,
+     "item": "Strung Jewels",
+     "price": 10000000,
+     "stock": 1
+    },
+    {
+     "slot": "Outer World Town 3",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 3,
+     "item": "Cupcake",
+     "price": 6000,
+     "stock": 5000000
+    },
+    {
+     "slot": "Outer World Town 4",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 4,
+     "item": "Spicy Space Ribs",
+     "price": 16000,
+     "stock": 5000000
+    },
+    {
+     "slot": "Outer World Town 5",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 5,
+     "item": "Sappy DNA Splicer",
+     "price": 24000000,
+     "stock": 10
+    },
+    {
+     "slot": "Outer World Town 6",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 6,
+     "item": "Weapon Upgrade Stone IV",
+     "price": 2400000,
+     "stock": 12
+    },
+    {
+     "slot": "Outer World Town 7",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 7,
+     "item": "Armor Upgrade Stone IV",
+     "price": 1800000,
+     "stock": 30
+    },
+    {
+     "slot": "Outer World Town 8",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 8,
+     "item": "Tool Upgrade Stone IV",
+     "price": 2200000,
+     "stock": 21
+    },
+    {
+     "slot": "Outer World Town 9",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 9,
+     "item": "Potent Strength Potion",
+     "price": 10800,
+     "stock": 300000
+    },
+    {
+     "slot": "Outer World Town 10",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 10,
+     "item": "Potent Speed Potion",
+     "price": 32000,
+     "stock": 300000
+    },
+    {
+     "slot": "Outer World Town 11",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 11,
+     "item": "Potent Life Potion",
+     "price": 16000,
+     "stock": 300000
+    },
+    {
+     "slot": "Outer World Town 12",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 12,
+     "item": "Potent EXP Potion",
+     "price": 120000,
+     "stock": 300000
+    },
+    {
+     "slot": "Outer World Town 13",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 13,
+     "item": "Sack of Success",
+     "price": 9999999996,
+     "stock": 1
+    },
+    {
+     "slot": "Outer World Town 14",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 14,
+     "item": "Egg Stamp",
+     "price": 40000000,
+     "stock": 1
+    },
+    {
+     "slot": "Outer World Town 15",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 15,
+     "item": "Spice Stamp",
+     "price": 200000000,
+     "stock": 1
+    },
+    {
+     "slot": "Outer World Town 16",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 16,
+     "item": "Sigil Stamp",
+     "price": 2800000000,
+     "stock": 1
+    },
+    {
+     "slot": "Outer World Town 17",
+     "shop": "Outer World Town",
+     "vendor_file": "Outer World Town Vendor.gif",
+     "number": 17,
+     "item": "Blue Tome Pages",
+     "price": 400000000000,
+     "stock": 1
+    },
+    {
+     "slot": "Magma Rivertown 1",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 1,
+     "item": "Lemon Slice",
+     "price": 32000,
+     "stock": 7500000
+    },
+    {
+     "slot": "Magma Rivertown 2",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 2,
+     "item": "Grilled Cheese Nomwich",
+     "price": 64000,
+     "stock": 7500000
+    },
+    {
+     "slot": "Magma Rivertown 3",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 3,
+     "item": "Magma Barrel",
+     "price": 12000000,
+     "stock": 200000
+    },
+    {
+     "slot": "Magma Rivertown 4",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 4,
+     "item": "Weapon Upgrade Stone V",
+     "price": 24000000,
+     "stock": 12
+    },
+    {
+     "slot": "Magma Rivertown 5",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 5,
+     "item": "Armor Upgrade Stone V",
+     "price": 12000000,
+     "stock": 30
+    },
+    {
+     "slot": "Magma Rivertown 6",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 6,
+     "item": "Tool Upgrade Stone V",
+     "price": 16000000,
+     "stock": 21
+    },
+    {
+     "slot": "Magma Rivertown 7",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 7,
+     "item": "Refinery Stamp",
+     "price": 120000000,
+     "stock": 1
+    },
+    {
+     "slot": "Magma Rivertown 8",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 8,
+     "item": "Treasure Totebag",
+     "price": 1e+18,
+     "stock": 1
+    },
+    {
+     "slot": "Magma Rivertown 9",
+     "shop": "Magma Rivertown",
+     "vendor_file": "Magma Rivertown Vendor.gif",
+     "number": 9,
+     "item": "Red Tome Pages",
+     "price": 4000000000000000,
+     "stock": 1
+    },
+    {
+     "slot": "Spirit Village 1",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 1,
+     "item": "BoneJoePickle",
+     "price": 16000000000000,
+     "stock": 1
+    },
+    {
+     "slot": "Spirit Village 2",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 2,
+     "item": "Crop Transfer Ticket",
+     "price": 400000000000000,
+     "stock": 1
+    },
+    {
+     "slot": "Spirit Village 3",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 3,
+     "item": "Raw Nigiri",
+     "price": 280000,
+     "stock": 7500000
+    },
+    {
+     "slot": "Spirit Village 4",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 4,
+     "item": "Dumpling",
+     "price": 2000000,
+     "stock": 7500000
+    },
+    {
+     "slot": "Spirit Village 5",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 5,
+     "item": "Plasma Barrel",
+     "price": 8000000000,
+     "stock": 200000
+    },
+    {
+     "slot": "Spirit Village 6",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 6,
+     "item": "Weapon Upgrade Stone VI",
+     "price": 2400000000,
+     "stock": 12
+    },
+    {
+     "slot": "Spirit Village 7",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 7,
+     "item": "Armor Upgrade Stone VI",
+     "price": 180000000,
+     "stock": 30
+    },
+    {
+     "slot": "Spirit Village 8",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 8,
+     "item": "Tool Upgrade Stone VI",
+     "price": 120000000,
+     "stock": 21
+    },
+    {
+     "slot": "Spirit Village 9",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 9,
+     "item": "Forge Stamp",
+     "price": 4000000000000,
+     "stock": 1
+    },
+    {
+     "slot": "Spirit Village 10",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 10,
+     "item": "Rucksack of Riches",
+     "price": 1e+26,
+     "stock": 1
+    },
+    {
+     "slot": "Spirit Village 11",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 11,
+     "item": "Storage Chest 26",
+     "price": 4e+17,
+     "stock": 1
+    },
+    {
+     "slot": "Spirit Village 12",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 12,
+     "item": "Storage Chest 27",
+     "price": 1e+19,
+     "stock": 1
+    },
+    {
+     "slot": "Spirit Village 13",
+     "shop": "Spirit Village",
+     "vendor_file": "Spirit Village Vendor.gif",
+     "number": 13,
+     "item": "Storage Chest 28",
+     "price": 2.8e+22,
+     "stock": 1
+    },
+    {
+     "slot": "Shimmerfin Grove 1",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 1,
+     "item": "Replica Trophy",
+     "price": 40000000000,
+     "stock": 10
+    },
+    {
+     "slot": "Shimmerfin Grove 2",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 2,
+     "item": "Replica Nametag",
+     "price": 2000000000000,
+     "stock": 10
+    },
+    {
+     "slot": "Shimmerfin Grove 3",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 3,
+     "item": "Saltwater Taffy",
+     "price": 2.4e+26,
+     "stock": 9000000
+    },
+    {
+     "slot": "Shimmerfin Grove 4",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 4,
+     "item": "Sugar Cookie",
+     "price": 1.2e+29,
+     "stock": 9000000
+    },
+    {
+     "slot": "Shimmerfin Grove 5",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 5,
+     "item": "Fishbowl",
+     "price": 4e+30,
+     "stock": 1
+    },
+    {
+     "slot": "Shimmerfin Grove 6",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 6,
+     "item": "Weapon Upgrade Stone VII",
+     "price": 24000000000000,
+     "stock": 4
+    },
+    {
+     "slot": "Shimmerfin Grove 7",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 7,
+     "item": "Armor Upgrade Stone VII",
+     "price": 24000000000000,
+     "stock": 4
+    },
+    {
+     "slot": "Shimmerfin Grove 8",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 8,
+     "item": "Tool Upgrade Stone VII",
+     "price": 24000000000000,
+     "stock": 4
+    },
+    {
+     "slot": "Shimmerfin Grove 9",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 9,
+     "item": "Kruker Stamp",
+     "price": 4e+19,
+     "stock": 1
+    },
+    {
+     "slot": "Shimmerfin Grove 10",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 10,
+     "item": "Loot Luggage",
+     "price": 1e+36,
+     "stock": 1
+    },
+    {
+     "slot": "Shimmerfin Grove 11",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 11,
+     "item": "Storage Chest 29",
+     "price": 2.8e+30,
+     "stock": 1
+    },
+    {
+     "slot": "Shimmerfin Grove 12",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 12,
+     "item": "Storage Chest 30",
+     "price": 2.8e+34,
+     "stock": 1
+    },
+    {
+     "slot": "Shimmerfin Grove 13",
+     "shop": "Shimmerfin Grove",
+     "vendor_file": "Shimmerfin Grove Vendor.gif",
+     "number": 13,
+     "item": "Unstable Reliquarium",
+     "price": 4e+32,
+     "stock": 1
+    }
+   ],
+   "fields": [
+    "item",
+    "number",
+    "price",
+    "shop",
+    "slot",
+    "stock",
+    "vendor_file"
+   ]
+  }
+ }
+}

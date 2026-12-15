@@ -1,0 +1,3274 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "world": {
+   "key": "map",
+   "filters": [
+    "world"
+   ],
+   "notes": {
+    "page": "Data:Portal Requirements Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "map": 1,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Spore Meadows",
+     "targets": [
+      {
+       "target": "Green Mushroom"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "15",
+     "reqs": [
+      "21"
+     ],
+     "leads": [
+      "Froggy Fields"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 2,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Froggy Fields",
+     "targets": [
+      {
+       "target": "Frog"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "34",
+     "reqs": [
+      "25",
+      "0"
+     ],
+     "leads": [
+      "Valley Of The Beans",
+      "Grandfrog's Backyard"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 14,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Valley Of The Beans",
+     "targets": [
+      {
+       "target": "Bored Bean"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "22",
+     "reqs": [
+      "50",
+      "2000"
+     ],
+     "leads": [
+      "Jungle Perimeter",
+      "Birch Enclave"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 17,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Birch Enclave",
+     "targets": [
+      {
+       "target": "Red Mushroom"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "15",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 16,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Jungle Perimeter",
+     "targets": [
+      {
+       "target": "Slime"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "60",
+      "3000"
+     ],
+     "leads": [
+      "Winding Willows",
+      "The Base Of The Bark"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 13,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Base Of The Bark",
+     "targets": [
+      {
+       "target": "Walking Stick"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "2500",
+      "50000"
+     ],
+     "leads": [
+      "Hollowed Trunk",
+      "The Roots"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 30,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Roots",
+     "targets": [
+      {
+       "target": "Nutto"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "1",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 18,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Hollowed Trunk",
+     "targets": [
+      {
+       "target": "Nutto"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "5000"
+     ],
+     "leads": [
+      "Where the Branches End"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 31,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Where the Branches End",
+     "targets": [
+      {
+       "target": "Wood Mushroom"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "7",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 19,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Winding Willows",
+     "targets": [
+      {
+       "target": "Baby Boa"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "17",
+     "reqs": [
+      "90"
+     ],
+     "leads": [
+      "Vegetable Patch"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 24,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Vegetable Patch",
+     "targets": [
+      {
+       "target": "Carrotman"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "120",
+      "2000"
+     ],
+     "leads": [
+      "Forest Outskirts",
+      "Spike Surprise"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 26,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Forest Outskirts",
+     "targets": [
+      {
+       "target": "Glublin"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "21",
+     "reqs": [
+      "130"
+     ],
+     "leads": [
+      "Encroaching Forest Villas"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 27,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Encroaching Forest Villas",
+     "targets": [
+      {
+       "target": "Wode Board"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "17",
+     "reqs": [
+      "30",
+      "4200"
+     ],
+     "leads": [
+      "Spike Surprise",
+      "Tucked Away"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 28,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Tucked Away",
+     "targets": [
+      {
+       "target": "Gigafrog"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 39,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Grandfrog's Backyard",
+     "targets": [
+      {
+       "target": "Frog"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "5",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Froggy Fields"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 8,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Ploppy Sewers",
+     "targets": [
+      {
+       "target": "Poop"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "28",
+     "reqs": [
+      "20000"
+     ],
+     "leads": [
+      "Rats Nest"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 15,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Rats Nest",
+     "targets": [
+      {
+       "target": "Rat"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "35000"
+     ],
+     "leads": [
+      "The Office"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 9,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Office",
+     "targets": [
+      {
+       "target": "Poop"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "7",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Meel's Crypt"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 38,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Meel's Crypt",
+     "targets": [
+      {
+       "target": "Boop"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "30",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "The Office"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 29,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "End Of The Road",
+     "targets": [
+      {
+       "target": "Wode Board"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Encroaching Forest Villas"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 36,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Dewdrop Colosseum",
+     "targets": [
+      {
+       "target": "Frog"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Froggy Fields"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 40,
+     "world": "Blunder Hills",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Grandfrog's Gazebo",
+     "targets": [
+      {
+       "target": "Frog"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "1",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 51,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Jar Bridge",
+     "targets": [
+      {
+       "target": "Sandy Pot"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "17",
+     "reqs": [
+      "100"
+     ],
+     "leads": [
+      "The Mimic Hole"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 52,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Mimic Hole",
+     "targets": [
+      {
+       "target": "Mimic"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "21",
+     "reqs": [
+      "120",
+      "1000"
+     ],
+     "leads": [
+      "Dessert Dunes",
+      "Bandit Bob's Hideout"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 70,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Heaty Hole",
+     "targets": [
+      {
+       "target": "Mimic"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "1",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Bandit Bob's Hideout"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 53,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Dessert Dunes",
+     "targets": [
+      {
+       "target": "Crabcake"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "18",
+     "reqs": [
+      "150"
+     ],
+     "leads": [
+      "The Grandioso Canyon"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 57,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Grandioso Canyon",
+     "targets": [
+      {
+       "target": "Mafioso"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "15",
+     "reqs": [
+      "200"
+     ],
+     "leads": [
+      "Shifty Sandbox"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 58,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Shifty Sandbox",
+     "targets": [
+      {
+       "target": "Sand Castle"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "18",
+     "reqs": [
+      "250"
+     ],
+     "leads": [
+      "Pincer Plateau"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 59,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Pincer Plateau",
+     "targets": [
+      {
+       "target": "Pincermin"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "14",
+     "reqs": [
+      "300"
+     ],
+     "leads": [
+      "Slamabam Straightaway"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 60,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Slamabam Straightaway",
+     "targets": [
+      {
+       "target": "Mashed Potato"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "17",
+     "reqs": [
+      "500"
+     ],
+     "leads": [
+      "The Ring"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 62,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Ring",
+     "targets": [
+      {
+       "target": "Tyson"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "17",
+     "reqs": [
+      "1000"
+     ],
+     "leads": [
+      "Up Up Down Down"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 63,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Up Up Down Down",
+     "targets": [
+      {
+       "target": "Moonmoon"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "15",
+     "reqs": [
+      "2000"
+     ],
+     "leads": [
+      "Sands of Time"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 64,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Sands of Time",
+     "targets": [
+      {
+       "target": "Sand Giant"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "27",
+     "reqs": [
+      "3000",
+      "0"
+     ],
+     "leads": [
+      "Djonnuttown",
+      "Mummy Memorial"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 65,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Djonnuttown",
+     "targets": [
+      {
+       "target": "Snelbie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "13",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 69,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Mummy Memorial",
+     "targets": [
+      {
+       "target": "Sand Giant"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "1",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Sands of Time"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 66,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Efaunt's Tomb",
+     "targets": [
+      {
+       "target": "Snelbie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Djonnuttown"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 68,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Sandstone Colosseum",
+     "targets": [
+      {
+       "target": "Mimic"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "The Mimic Hole"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 71,
+     "world": "Yum-Yum Desert",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Gravel Tomb",
+     "targets": [
+      {
+       "target": "Mimic"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "1",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Bandit Bob's Hideout"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 101,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Steep Sheep Ledge",
+     "targets": [
+      {
+       "target": "Sheepie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "1000"
+     ],
+     "leads": [
+      "Snowfield Outskirts"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 103,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Snowfield Outskirts",
+     "targets": [
+      {
+       "target": "Frost Flake"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "14",
+     "reqs": [
+      "2000"
+     ],
+     "leads": [
+      "The Stache Split"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 104,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Stache Split",
+     "targets": [
+      {
+       "target": "Sir Stache"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "21",
+     "reqs": [
+      "3000",
+      "100000"
+     ],
+     "leads": [
+      "Refrigeration Station",
+      "Wam Wonderland"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 116,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Wam Wonderland",
+     "targets": [
+      {
+       "target": "Dedotated Ram"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "250000"
+     ],
+     "leads": [
+      "Hell Hath Frozen Over"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 117,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Hell Hath Frozen Over",
+     "targets": [
+      {
+       "target": "Bloodbone"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "17",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 105,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Refrigeration Station",
+     "targets": [
+      {
+       "target": "Bloque"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "4000"
+     ],
+     "leads": [
+      "Mamooooth Mountain"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 106,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Mamooooth Mountain",
+     "targets": [
+      {
+       "target": "Mamooth"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "21",
+     "reqs": [
+      "6000"
+     ],
+     "leads": [
+      "Rollin' Tundra"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 107,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Rollin' Tundra",
+     "targets": [
+      {
+       "target": "Snowman"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "8000"
+     ],
+     "leads": [
+      "Signature Slopes"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 108,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Signature Slopes",
+     "targets": [
+      {
+       "target": "Penguin"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "13",
+     "reqs": [
+      "11000"
+     ],
+     "leads": [
+      "Thermonuclear Climb"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 109,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Thermonuclear Climb",
+     "targets": [
+      {
+       "target": "Thermister"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "18",
+     "reqs": [
+      "15000"
+     ],
+     "leads": [
+      "Waterlogged Entrance"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 110,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Waterlogged Entrance",
+     "targets": [
+      {
+       "target": "Quenchie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "18000"
+     ],
+     "leads": [
+      "Cryo Catacombs"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 111,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Cryo Catacombs",
+     "targets": [
+      {
+       "target": "Cryosnake"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "22000"
+     ],
+     "leads": [
+      "Overpass of Sound"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 112,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Overpass of Sound",
+     "targets": [
+      {
+       "target": "Bop Box"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "18",
+     "reqs": [
+      "35000"
+     ],
+     "leads": [
+      "Crystal Basecamp"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 113,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Crystal Basecamp",
+     "targets": [
+      {
+       "target": "Neyeptune"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "22",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 114,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Chizoar's Cavern",
+     "targets": [
+      {
+       "target": "Neyeptune"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Crystal Basecamp"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 115,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Coldsnap Colosseum",
+     "targets": [
+      {
+       "target": "Frost Flake"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Snowfield Outskirts"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 118,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Inside the Igloo",
+     "targets": [
+      {
+       "target": "Sheepie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "5",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 119,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Igloo's Basement",
+     "targets": [
+      {
+       "target": "Sheepie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "3",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Inside the Igloo"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 120,
+     "world": "Frostbite Tundra",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Equinox Valley",
+     "targets": [
+      {
+       "target": "Dedotated Ram"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "1",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Hell Hath Frozen Over"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 151,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Spaceway Raceway",
+     "targets": [
+      {
+       "target": "Purp Mushroom"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "13",
+     "reqs": [
+      "5000"
+     ],
+     "leads": [
+      "TV Outpost"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 152,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "TV Outpost",
+     "targets": [
+      {
+       "target": "TV"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "12000"
+     ],
+     "leads": [
+      "Donut Drive-In"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 153,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Donut Drive-In",
+     "targets": [
+      {
+       "target": "Donut"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "17",
+     "reqs": [
+      "18000"
+     ],
+     "leads": [
+      "Outskirts of Fallstar Isle"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 154,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Outskirts of Fallstar Isle",
+     "targets": [
+      {
+       "target": "Demon Genie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "25000"
+     ],
+     "leads": [
+      "Mountainous Deugh"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 155,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Mountainous Deugh",
+     "targets": [
+      {
+       "target": "Soda Can"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "26",
+     "reqs": [
+      "40000"
+     ],
+     "leads": [
+      "Wurm Highway"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 156,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Wurm Highway",
+     "targets": [
+      {
+       "target": "Flying Worm"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "22",
+     "reqs": [
+      "60000"
+     ],
+     "leads": [
+      "Jelly Cube Bridge"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 157,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Jelly Cube Bridge",
+     "targets": [
+      {
+       "target": "Gelatinous Cuboid"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "90000"
+     ],
+     "leads": [
+      "Cocoa Tunnel"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 158,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Cocoa Tunnel",
+     "targets": [
+      {
+       "target": "Choccie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "18",
+     "reqs": [
+      "120000"
+     ],
+     "leads": [
+      "Standstill Plains"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 159,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Standstill Plains",
+     "targets": [
+      {
+       "target": "Biggole Wurm"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "150000"
+     ],
+     "leads": [
+      "Shelled Shores"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 160,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Shelled Shores",
+     "targets": [
+      {
+       "target": "Clammie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "22",
+     "reqs": [
+      "190000"
+     ],
+     "leads": [
+      "The Untraveled Octopath"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 161,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Untraveled Octopath",
+     "targets": [
+      {
+       "target": "Octodar"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "250000"
+     ],
+     "leads": [
+      "Flamboyant Bayou"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 162,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Flamboyant Bayou",
+     "targets": [
+      {
+       "target": "Flombeige"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "26",
+     "reqs": [
+      "300000"
+     ],
+     "leads": [
+      "Enclave of Eyes"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 163,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Enclave of Eyes",
+     "targets": [
+      {
+       "target": "Stilted Seeker"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "14",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 164,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Astro Colosseum",
+     "targets": [
+      {
+       "target": "Purp Mushroom"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "TV Outpost"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 165,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Enclave a la Troll",
+     "targets": [
+      {
+       "target": "Stilted Seeker"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Enclave of Eyes"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 166,
+     "world": "Hyperion Nebula",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Rift",
+     "targets": [
+      {
+       "target": "The Rift"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "40",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "The Untraveled Octopath"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 201,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Naut Sake Perimeter",
+     "targets": [
+      {
+       "target": "Suggma"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "15000"
+     ],
+     "leads": [
+      "Niagrilled Falls"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 202,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Niagrilled Falls",
+     "targets": [
+      {
+       "target": "Maccie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "25000"
+     ],
+     "leads": [
+      "The Killer Roundabout"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 203,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Killer Roundabout",
+     "targets": [
+      {
+       "target": "Mister Brightside"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "40000"
+     ],
+     "leads": [
+      "Cracker Jack Lake"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 204,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Cracker Jack Lake",
+     "targets": [
+      {
+       "target": "Cheese Nub"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "50000"
+     ],
+     "leads": [
+      "The Great Molehill"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 205,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Great Molehill",
+     "targets": [
+      {
+       "target": "Stiltmole"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "30",
+     "reqs": [
+      "75000"
+     ],
+     "leads": [
+      "Erruption River"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 206,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Erruption River",
+     "targets": [
+      {
+       "target": "Molti"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "21",
+     "reqs": [
+      "100000"
+     ],
+     "leads": [
+      "Mount Doomish"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 207,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Mount Doomish",
+     "targets": [
+      {
+       "target": "Purgatory Stalker"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "26",
+     "reqs": [
+      "200000"
+     ],
+     "leads": [
+      "OJ Bay"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 208,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "OJ Bay",
+     "targets": [
+      {
+       "target": "Citringe"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "27",
+     "reqs": [
+      "300000"
+     ],
+     "leads": [
+      "Lampar Lake"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 209,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Lampar Lake",
+     "targets": [
+      {
+       "target": "Lampar"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "450000"
+     ],
+     "leads": [
+      "Spitfire River"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 210,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Spitfire River",
+     "targets": [
+      {
+       "target": "Fire Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "23",
+     "reqs": [
+      "600000"
+     ],
+     "leads": [
+      "Miner Mole Outskirts"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 211,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Miner Mole Outskirts",
+     "targets": [
+      {
+       "target": "Biggole Mole"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "22",
+     "reqs": [
+      "1000000"
+     ],
+     "leads": [
+      "Crawly Catacombs"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 212,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Crawly Catacombs",
+     "targets": [
+      {
+       "target": "Crawler"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "27",
+     "reqs": [
+      "3000000"
+     ],
+     "leads": [
+      "The Worm Nest"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 213,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Worm Nest",
+     "targets": [
+      {
+       "target": "Tremor Wurm"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "35",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 214,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "KattleKruk's Volcano",
+     "targets": [
+      {
+       "target": "Biggole Mole"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Miner Mole Outskirts"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 215,
+     "world": "Smolderin' Plateau",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Molten Colosseum",
+     "targets": [
+      {
+       "target": "Maccie"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Niagrilled Falls"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 251,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Gooble Goop Creek",
+     "targets": [
+      {
+       "target": "Sprout Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "30000"
+     ],
+     "leads": [
+      "Picnic Bridgeways"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 252,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Picnic Bridgeways",
+     "targets": [
+      {
+       "target": "Ricecake"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "18",
+     "reqs": [
+      "50000"
+     ],
+     "leads": [
+      "Irrigation Station"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 253,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Irrigation Station",
+     "targets": [
+      {
+       "target": "River Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "100000"
+     ],
+     "leads": [
+      "Troll Playground"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 254,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Troll Playground",
+     "targets": [
+      {
+       "target": "Baby Troll"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "21",
+     "reqs": [
+      "250000"
+     ],
+     "leads": [
+      "Edge of the Valley"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 255,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Edge of the Valley",
+     "targets": [
+      {
+       "target": "Woodlin Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "22",
+     "reqs": [
+      "400000"
+     ],
+     "leads": [
+      "Bamboo Laboredge"
+     ],
+     "characters": 2,
+     "characters_to": null
+    },
+    {
+     "map": 256,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Bamboo Laboredge",
+     "targets": [
+      {
+       "target": "Bamboo Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "1100000"
+     ],
+     "leads": [
+      "Lightway Path"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 257,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Lightway Path",
+     "targets": [
+      {
+       "target": "Lantern Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "21",
+     "reqs": [
+      "3200000"
+     ],
+     "leads": [
+      "Troll Broodnest"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 258,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Troll Broodnest",
+     "targets": [
+      {
+       "target": "Mama Troll"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "8000000"
+     ],
+     "leads": [
+      "Above the Clouds"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 259,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Above the Clouds",
+     "targets": [
+      {
+       "target": "Leek Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "26",
+     "reqs": [
+      "12000000"
+     ],
+     "leads": [
+      "Sleepy Skyline"
+     ],
+     "characters": 3,
+     "characters_to": null
+    },
+    {
+     "map": 260,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Sleepy Skyline",
+     "targets": [
+      {
+       "target": "Ceramic Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "22",
+     "reqs": [
+      "25000000"
+     ],
+     "leads": [
+      "Dozey Dogpark"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 261,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Dozey Dogpark",
+     "targets": [
+      {
+       "target": "Skydoggie Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "24",
+     "reqs": [
+      "70000000"
+     ],
+     "leads": [
+      "Yolkrock Basin"
+     ],
+     "characters": 3,
+     "characters_to": null
+    },
+    {
+     "map": 262,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Yolkrock Basin",
+     "targets": [
+      {
+       "target": "Royal Egg"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "27",
+     "reqs": [
+      "100000000"
+     ],
+     "leads": [
+      "Chieftain Stairway"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 263,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Chieftain Stairway",
+     "targets": [
+      {
+       "target": "Minichief Spirit"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "31",
+     "reqs": [
+      "150000000"
+     ],
+     "leads": [
+      "Emperor's Castle Doorstep"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 264,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Emperor's Castle Doorstep",
+     "targets": [
+      {
+       "target": "Samurai Guardian"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "36",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 265,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Whimsical Colosseum",
+     "targets": [
+      {
+       "target": "Ricecake"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Picnic Bridgeways"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 266,
+     "world": "Spirited Valley",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Emperor's Castle",
+     "targets": [
+      {
+       "target": "Samurai Guardian"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "0",
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Emperor's Castle Doorstep"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 301,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Refraction Bend",
+     "targets": [
+      {
+       "target": "Equinox Broadbass"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "100000"
+     ],
+     "leads": [
+      "Doodle Reef"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 302,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Doodle Reef",
+     "targets": [
+      {
+       "target": "Doodlefish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "250000"
+     ],
+     "leads": [
+      "Seaweed Street"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 303,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Seaweed Street",
+     "targets": [
+      {
+       "target": "Eamsy Earl"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "10000000",
+      "1500000"
+     ],
+     "leads": [
+      "Plastic Basin",
+      "Barnacle Curb"
+     ],
+     "characters": 5,
+     "characters_to": "Plastic Basin"
+    },
+    {
+     "map": 307,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Plastic Basin",
+     "targets": [
+      {
+       "target": "Litterfish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "250000000",
+      "20000000"
+     ],
+     "leads": [
+      "Middle of Nowhere",
+      "Puffpuff Overpass"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 310,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Middle of Nowhere",
+     "targets": [
+      {
+       "target": "Spearfish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [
+      "500000000"
+     ],
+     "leads": [
+      "Coralcave Outskirts"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 311,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Coralcave Outskirts",
+     "targets": [
+      {
+       "target": "Coralcave Crab"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "1000000000"
+     ],
+     "leads": [
+      "Coralcave Perimeter"
+     ],
+     "characters": 6,
+     "characters_to": null
+    },
+    {
+     "map": 312,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Coralcave Perimeter",
+     "targets": [
+      {
+       "target": "Coralcave Guardian"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "40",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 308,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Puffpuff Overpass",
+     "targets": [
+      {
+       "target": "Pufferblob"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "60000000"
+     ],
+     "leads": [
+      "Pinpoint Summit"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 309,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Pinpoint Summit",
+     "targets": [
+      {
+       "target": "Demonblub"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 304,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Barnacle Curb",
+     "targets": [
+      {
+       "target": "Shellslug"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "15",
+     "reqs": [
+      "5000000"
+     ],
+     "leads": [
+      "Balloon Bay"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 305,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Balloon Bay",
+     "targets": [
+      {
+       "target": "Balloonfish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "29",
+     "reqs": [
+      "20000000",
+      "1000000"
+     ],
+     "leads": [
+      "Deep End of the Koipond",
+      "The Clamworks"
+     ],
+     "characters": 2,
+     "characters_to": "Deep End of the Koipond"
+    },
+    {
+     "map": 315,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Deep End of the Koipond",
+     "targets": [
+      {
+       "target": "Trench Fish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "17",
+     "reqs": [
+      "2000000"
+     ],
+     "leads": [
+      "Minefield"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 316,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Minefield",
+     "targets": [
+      {
+       "target": "Boomy Mine"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "18",
+     "reqs": [
+      "6000000"
+     ],
+     "leads": [
+      "Pirate Upper Deck"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 317,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Pirate Upper Deck",
+     "targets": [
+      {
+       "target": "Pirate Underling"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "23",
+     "reqs": [
+      "1000000000",
+      "40000000"
+     ],
+     "leads": [
+      "Pirate Mess Hall",
+      "Sushi Perimeter"
+     ],
+     "characters": 6,
+     "characters_to": "Pirate Mess Hall"
+    },
+    {
+     "map": 325,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Pirate Mess Hall",
+     "targets": [
+      {
+       "target": "Pirate Deckhand"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "33",
+     "reqs": [
+      "2000000000"
+     ],
+     "leads": [
+      "Dreadnaught Chamber"
+     ],
+     "characters": 11,
+     "characters_to": null
+    },
+    {
+     "map": 326,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Dreadnaught Chamber",
+     "targets": [
+      {
+       "target": "Dreadnaught Captain"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "37",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 318,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Sushi Perimeter",
+     "targets": [
+      {
+       "target": "Eggroll"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "60000000"
+     ],
+     "leads": [
+      "Jellofish Fields"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 319,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Jellofish Fields",
+     "targets": [
+      {
+       "target": "Jellofish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "21",
+     "reqs": [
+      "125000000"
+     ],
+     "leads": [
+      "Where the Kelp Meets Trench"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 320,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Where the Kelp Meets Trench",
+     "targets": [
+      {
+       "target": "Kelpfish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "18",
+     "reqs": [
+      "250000000"
+     ],
+     "leads": [
+      "Trench Precipice"
+     ],
+     "characters": 5,
+     "characters_to": null
+    },
+    {
+     "map": 321,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Trench Precipice",
+     "targets": [
+      {
+       "target": "Mantaray"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "19",
+     "reqs": [
+      "350000000"
+     ],
+     "leads": [
+      "The Glowing Underbelly"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 322,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Glowing Underbelly",
+     "targets": [
+      {
+       "target": "Glowfish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "20",
+     "reqs": [
+      "500000000"
+     ],
+     "leads": [
+      "Ancient Fissure"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 323,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Ancient Fissure",
+     "targets": [
+      {
+       "target": "Ancientfish"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "16",
+     "reqs": [
+      "750000000"
+     ],
+     "leads": [
+      "Molten Edge"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 324,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "Molten Edge",
+     "targets": [
+      {
+       "target": "Magni Pufferfin"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "22",
+     "reqs": [
+      "1000000000"
+     ],
+     "leads": [
+      "Molten Edge"
+     ],
+     "characters": 7,
+     "characters_to": null
+    },
+    {
+     "map": 306,
+     "world": "Shimmerfin Deep",
+     "kind": "FIGHTING",
+     "kind_title": "Monster areas",
+     "area": "The Clamworks",
+     "targets": [
+      {
+       "target": "Noble Clam"
+      }
+     ],
+     "skillname": null,
+     "mob_amount": "25",
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 3,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Firespark Gulch",
+     "targets": [
+      {
+       "target": "Sparkie"
+      },
+      {
+       "target": "Flintil"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "100"
+     ],
+     "leads": [
+      "Astronomer Passageway"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 25,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Astronomer Passageway",
+     "targets": [
+      {
+       "target": "Lunarite"
+      },
+      {
+       "target": "Celestium"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "200"
+     ],
+     "leads": [
+      "Dwarven Upper Village"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 33,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Dwarven Upper Village",
+     "targets": [
+      {
+       "target": "Faberge"
+      },
+      {
+       "target": "Vampirium"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "350"
+     ],
+     "leads": [
+      "Dwarven Lower Village"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 34,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Dwarven Lower Village",
+     "targets": [
+      {
+       "target": "Glausse"
+      },
+      {
+       "target": "Evermere"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "500"
+     ],
+     "leads": [
+      "Crimsondrop Cave"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 35,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Crimsondrop Cave",
+     "targets": [
+      {
+       "target": "Molt"
+      },
+      {
+       "target": "Bauble"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "750"
+     ],
+     "leads": [
+      "Glistening Gallows"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 44,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Glistening Gallows",
+     "targets": [
+      {
+       "target": "Gemerald"
+      },
+      {
+       "target": "Topazium"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "1000"
+     ],
+     "leads": [
+      "Blunder Mountain Core"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 45,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Blunder Mountain Core",
+     "targets": [
+      {
+       "target": "Quartz"
+      },
+      {
+       "target": "Behemoure"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 6,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Tunnels Entrance",
+     "targets": [
+      {
+       "target": "Copper"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "10"
+     ],
+     "leads": [
+      "Freefall Caverns"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 7,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Freefall Caverns",
+     "targets": [
+      {
+       "target": "Iron"
+      },
+      {
+       "target": "Gold"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "25",
+      "81"
+     ],
+     "leads": [
+      "The Ol' Straightaway",
+      "The Royal Castle"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 10,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "The Ol' Straightaway",
+     "targets": [
+      {
+       "target": "Plat"
+      },
+      {
+       "target": "Dementia"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "40"
+     ],
+     "leads": [
+      "Echoing Egress"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 11,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Echoing Egress",
+     "targets": [
+      {
+       "target": "Void"
+      },
+      {
+       "target": "Lustre"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "50",
+      "60"
+     ],
+     "leads": [
+      "NULL",
+      "Slip Slidy Ledges"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 12,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Slip Slidy Ledges",
+     "targets": [
+      {
+       "target": "Starfire"
+      },
+      {
+       "target": "Dreadlo"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "60"
+     ],
+     "leads": [
+      "Motherlode Pit"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 32,
+     "world": "Blunder Hills",
+     "kind": "MINING",
+     "kind_title": "Mining areas",
+     "area": "Motherlode Pit",
+     "targets": [
+      {
+       "target": "Godshard"
+      }
+     ],
+     "skillname": "Mining",
+     "mob_amount": null,
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Firespark Gulch"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 54,
+     "world": "Yum-Yum Desert",
+     "kind": "FISHING",
+     "kind_title": "Fishing areas",
+     "area": "Salty Shores",
+     "targets": [
+      {
+       "target": "Goldfish"
+      },
+      {
+       "target": "Hermit Can"
+      },
+      {
+       "target": "Jellyfish"
+      },
+      {
+       "target": "Bloach"
+      }
+     ],
+     "skillname": "Fishing",
+     "mob_amount": null,
+     "reqs": [
+      "15"
+     ],
+     "leads": [
+      "Faraway Piers"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 55,
+     "world": "Yum-Yum Desert",
+     "kind": "FISHING",
+     "kind_title": "Fishing areas",
+     "area": "Faraway Piers",
+     "targets": [
+      {
+       "target": "Goldfish"
+      },
+      {
+       "target": "Hermit Can"
+      },
+      {
+       "target": "Jellyfish"
+      },
+      {
+       "target": "Bloach"
+      }
+     ],
+     "skillname": "Fishing",
+     "mob_amount": null,
+     "reqs": [
+      "30"
+     ],
+     "leads": [
+      "Deepwater Docks"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 61,
+     "world": "Yum-Yum Desert",
+     "kind": "FISHING",
+     "kind_title": "Fishing areas",
+     "area": "Deepwater Docks",
+     "targets": [
+      {
+       "target": "Skelefish"
+      },
+      {
+       "target": "Sand Shark"
+      },
+      {
+       "target": "Manta Ray"
+      },
+      {
+       "target": "Kraken"
+      }
+     ],
+     "skillname": "Fishing",
+     "mob_amount": null,
+     "reqs": [],
+     "leads": [],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 72,
+     "world": "Yum-Yum Desert",
+     "kind": "FISHING",
+     "kind_title": "Fishing areas",
+     "area": "YumYum Islands",
+     "targets": [
+      {
+       "target": "Skelefish"
+      },
+      {
+       "target": "Sand Shark"
+      },
+      {
+       "target": "Manta Ray"
+      },
+      {
+       "target": "Kraken"
+      }
+     ],
+     "skillname": "Fishing",
+     "mob_amount": null,
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "YumYum Islands"
+     ],
+     "characters": null,
+     "characters_to": null
+    },
+    {
+     "map": 67,
+     "world": "Yum-Yum Desert",
+     "kind": "CATCHING",
+     "kind_title": "Catching areas",
+     "area": "Bandit Bob's Hideout",
+     "targets": [
+      {
+       "target": "Butterflies"
+      }
+     ],
+     "skillname": "Catching",
+     "mob_amount": null,
+     "reqs": [
+      "0"
+     ],
+     "leads": [
+      "Heaty Hole"
+     ],
+     "characters": null,
+     "characters_to": null
+    }
+   ],
+   "fields": [
+    "area",
+    "characters",
+    "characters_to",
+    "kind",
+    "kind_title",
+    "leads",
+    "map",
+    "mob_amount",
+    "reqs",
+    "skillname",
+    "targets",
+    "world"
+   ]
+  }
+ }
+}

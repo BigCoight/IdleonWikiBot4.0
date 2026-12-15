@@ -18,6 +18,7 @@ from typing import Annotated, Any, Self
 
 from pydantic import BeforeValidator, Field
 
+from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.extract.game_values import Json, mapped
 from idleonwikibot.models._core.bag_type import BagType
 from idleonwikibot.models._core.base import Model
@@ -26,7 +27,7 @@ from idleonwikibot.models._core.types import Count, Numeric, despace
 from idleonwikibot.models.items.item_detail import ItemDetail
 
 
-class MissingBlock(ValueError):
+class MissingBlock(Carried, ValueError):
     """An item is missing a block the type that reads it needs.
 
     A weapon with no ``equip`` block has no stats at all, and filling them with

@@ -1,0 +1,131 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "prizes": {
+   "key": "position",
+   "rows": [
+    {
+     "position": 1,
+     "prize": "Prisma Bubbles",
+     "icon": "Prisma Bubble",
+     "link": "Prisma Bubble",
+     "quantity": 1,
+     "chance": 0.22,
+     "icon_file": "Prisma Bubble.png"
+    },
+    {
+     "position": 2,
+     "prize": "Cosmic Balls",
+     "icon": "Cosmic Ball",
+     "link": "Arcade",
+     "quantity": 1,
+     "chance": 0.12480000000000001,
+     "icon_file": "Cosmic Ball.png"
+    },
+    {
+     "position": 3,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 125,
+     "chance": 0.4163594499144469,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 4,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 250,
+     "chance": 0.06191196528974866,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 5,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 500,
+     "chance": 0.04040043355552835,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 6,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 1000,
+     "chance": 0.030717739127439456,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 7,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 2000,
+     "chance": 0.025073894989474158,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 8,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 4000,
+     "chance": 0.021334016576928263,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 9,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 8000,
+     "chance": 0.01865460230644611,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 10,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 16000,
+     "chance": 0.01663081409847167,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 11,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 32000,
+     "chance": 0.015042653649084829,
+     "icon_file": "Arcade Gold Ball.png"
+    },
+    {
+     "position": 12,
+     "prize": "Gold Balls",
+     "icon": "Arcade Gold Ball",
+     "link": "Arcade",
+     "quantity": 64000,
+     "chance": 0.009074430492431602,
+     "icon_file": "Arcade Gold Ball.png"
+    }
+   ],
+   "fields": [
+    "chance",
+    "icon",
+    "icon_file",
+    "link",
+    "position",
+    "prize",
+    "quantity"
+   ]
+  }
+ }
+}

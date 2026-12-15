@@ -1,0 +1,2449 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "General",
+ "system": "Maps",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "changed": [
+      {
+       "name": "Poop",
+       "key": "8:enemy:poopSmall",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Poopy Sewers",
+         "after": "Ploppy Sewers"
+        }
+       ]
+      },
+      {
+       "name": "Toilet Tree",
+       "key": "8:node:ToiletTree",
+       "picture": "Toilet Tree.png",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Poopy Sewers",
+         "after": "Ploppy Sewers"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Firespark Gulch",
+       "key": "3:area:Firespark Gulch",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Sparkie",
+       "key": "3:node:Ore1",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Area",
+         "after": "Firespark Gulch"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Flintil",
+       "key": "3:node:Ore2",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Area",
+         "after": "Firespark Gulch"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Ploppy Sewers",
+       "key": "8:area:Ploppy Sewers",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Astronomer Passageway",
+       "key": "25:area:Astronomer Passageway",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Lunarite",
+       "key": "25:node:Ore3",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Area",
+         "after": "Astronomer Passageway"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Celestium",
+       "key": "25:node:Ore4",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Area",
+         "after": "Astronomer Passageway"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Dwarven Upper Village",
+       "key": "33:area:Dwarven Upper Village",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Faberge",
+       "key": "33:node:Ore5",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Area",
+         "after": "Dwarven Upper Village"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Vampirium",
+       "key": "33:node:Ore6",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Area",
+         "after": "Dwarven Upper Village"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Dwarven Lower Village",
+       "key": "34:area:Dwarven Lower Village",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Glausse",
+       "key": "34:node:Ore7",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Area",
+         "after": "Dwarven Lower Village"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Evermere",
+       "key": "34:node:Ore8",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Area",
+         "after": "Dwarven Lower Village"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Crimsondrop Cave",
+       "key": "35:area:Crimsondrop Cave",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Molt",
+       "key": "35:node:Ore9",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Area",
+         "after": "Crimsondrop Cave"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Bauble",
+       "key": "35:node:Ore10",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Area",
+         "after": "Crimsondrop Cave"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Glistening Gallows",
+       "key": "44:area:Glistening Gallows",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Gemerald",
+       "key": "44:node:Ore11",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Area",
+         "after": "Glistening Gallows"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Topazium",
+       "key": "44:node:Ore12",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Area",
+         "after": "Glistening Gallows"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Blunder Mountain Core",
+       "key": "45:area:Blunder Mountain Core",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Evermere",
+       "key": "45:node:Ore8",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Area",
+         "after": "Blunder Mountain Core"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Quartz",
+       "key": "45:node:Ore13",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Area",
+         "after": "Blunder Mountain Core"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Behemoure",
+       "key": "45:node:Ore14",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Area",
+         "after": "Blunder Mountain Core"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Poopy Sewers",
+       "key": "8:area:Poopy Sewers",
+       "fields": [
+        {
+         "label": "Map",
+         "before": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Area",
+         "before": "Poopy Sewers"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "area"
+        },
+        {
+         "label": "Name",
+         "before": "Poopy Sewers"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 37310
+  },
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "removed": [
+      {
+       "name": "Bort",
+       "key": "0:npc:Bort",
+       "picture": "Bort.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "npc"
+        },
+        {
+         "label": "Name",
+         "before": "Bort"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 1835
+  },
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Molten Edge",
+       "key": "324:area:Molten Edge",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|324}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Magni Pufferfin",
+       "key": "324:enemy:w7b10",
+       "picture": "Magni Pufferfin.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|324}}"
+        },
+        {
+         "label": "Area",
+         "after": "Molten Edge"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      },
+      {
+       "name": "Burned Tunnel",
+       "key": "324:node:Spelunking6",
+       "picture": "Burned Tunnel.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|324}}"
+        },
+        {
+         "label": "Area",
+         "after": "Molten Edge"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Chapter Seven 'Burning Crusade'}}"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 5010
+  },
+  {
+   "build": "1.22",
+   "old": "1.21",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Jelly",
+       "key": "319:npc:Jelly",
+       "picture": "Jelly.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|319}}"
+        },
+        {
+         "label": "Area",
+         "after": "Jellofish Fields"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 1910
+  },
+  {
+   "build": "1.21",
+   "old": "1.20d",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Wavey Wayne",
+       "key": "300:npc:Wavey_Wayne",
+       "picture": "Wavey Wayne.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Area",
+         "after": "Shimmerfin Grove"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 2000
+  },
+  {
+   "build": "1.20c",
+   "old": "1.20b",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Bort",
+       "key": "0:npc:Bort",
+       "picture": "Bort.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Ancient Fissure",
+       "key": "323:area:Ancient Fissure",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|323}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Ancientfish",
+       "key": "323:enemy:w7b9",
+       "picture": "Ancientfish.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|323}}"
+        },
+        {
+         "label": "Area",
+         "after": "Ancient Fissure"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Coastiolyte",
+       "key": "0:npc:Coastiolyte",
+       "picture": "Coastiolyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "npc"
+        },
+        {
+         "label": "Name",
+         "before": "Coastiolyte"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 5430
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "The Royal Castle",
+       "key": "7:portal:The Royal Castle",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Area",
+         "after": "Freefall Caverns"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "portal"
+        },
+        {
+         "label": "Exit",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Side room",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "The Royal Castle",
+       "key": "43:area:The Royal Castle",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Verminous",
+       "key": "43:enemy:fm_rat",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "Area",
+         "after": "The Royal Castle"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 4580
+  },
+  {
+   "build": "1.19",
+   "old": "1.18c",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Coastiolyte",
+       "key": "0:npc:Coastiolyte",
+       "picture": "Coastiolyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "The Glowing Underbelly",
+       "key": "322:area:The Glowing Underbelly",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|322}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Glowfish",
+       "key": "322:enemy:w7b8",
+       "picture": "Glowfish.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|322}}"
+        },
+        {
+         "label": "Area",
+         "after": "The Glowing Underbelly"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Luckulyte",
+       "key": "0:npc:Luckulyte",
+       "picture": "Luckulyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "npc"
+        },
+        {
+         "label": "Name",
+         "before": "Luckulyte"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 5570
+  },
+  {
+   "build": "1.18",
+   "old": "1.17b",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Crystal Glunko",
+       "key": "216:enemy:caveD",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|216}}"
+        },
+        {
+         "label": "Area",
+         "after": "The Hole"
+        },
+        {
+         "label": "World",
+         "after": "Smolderin' Plateau"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 1830
+  },
+  {
+   "build": "1.15",
+   "old": "1.14a",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Dreadnaught Chamber",
+       "key": "326:area:Dreadnaught Chamber",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|326}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Dreadnaught Captain",
+       "key": "326:enemy:w7b12",
+       "picture": "Dreadnaught Captain.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|326}}"
+        },
+        {
+         "label": "Area",
+         "after": "Dreadnaught Chamber"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 3170
+  },
+  {
+   "build": "1.11",
+   "old": "1.10",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Trench Precipice",
+       "key": "321:area:Trench Precipice",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|321}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Mantaray",
+       "key": "321:enemy:w7b7",
+       "picture": "Mantaray.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|321}}"
+        },
+        {
+         "label": "Area",
+         "after": "Trench Precipice"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      },
+      {
+       "name": "The Button",
+       "key": "321:npc:The_Button",
+       "picture": "The Button.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|321}}"
+        },
+        {
+         "label": "Area",
+         "after": "Trench Precipice"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 4380
+  },
+  {
+   "build": "1.10",
+   "old": "1.09a",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Sushi Station",
+       "key": "318:npc:Sushi_Station",
+       "picture": "Sushi Station.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|318}}"
+        },
+        {
+         "label": "Area",
+         "after": "Sushi Perimeter"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 2025
+  },
+  {
+   "build": "1.09",
+   "old": "1.08",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Luckulyte",
+       "key": "0:npc:Luckulyte",
+       "picture": "Luckulyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Loveulyte",
+       "key": "0:npc:Loveulyte",
+       "picture": "Loveulyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "npc"
+        },
+        {
+         "label": "Name",
+         "before": "Loveulyte"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 3055
+  },
+  {
+   "build": "1.06",
+   "old": "1.05a",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Loveulyte",
+       "key": "0:npc:Loveulyte",
+       "picture": "Loveulyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Giftmas Blobulyte",
+       "key": "0:npc:Giftmas_Blobulyte",
+       "picture": "Giftmas Blobulyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "npc"
+        },
+        {
+         "label": "Name",
+         "before": "Giftmas Blobulyte"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 3215
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Keymaster",
+       "key": "12:npc:Keymaster",
+       "picture": "Keymaster.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Area",
+         "after": "Slip Slidy Ledges"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Forest Soul",
+       "key": "26:npc:Forest_Soul",
+       "picture": "Forest Soul.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Area",
+         "after": "Forest Outskirts"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Root Soul",
+       "key": "30:npc:Root_Soul",
+       "picture": "Root Soul.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Area",
+         "after": "The Roots"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Pet Park",
+       "key": "41:area:Pet Park",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Pet Dog",
+       "key": "41:npc:Pet_Dog",
+       "picture": "Pet Dog.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Area",
+         "after": "Pet Park"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Dune Soul",
+       "key": "63:npc:Dune_Soul",
+       "picture": "Dune Soul.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Area",
+         "after": "Up Up Down Down"
+        },
+        {
+         "label": "World",
+         "after": "Yum-Yum Desert"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Frigid Soul",
+       "key": "107:npc:Frigid_Soul",
+       "picture": "Frigid Soul.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|107}}"
+        },
+        {
+         "label": "Area",
+         "after": "Rollin' Tundra"
+        },
+        {
+         "label": "World",
+         "after": "Frostbite Tundra"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Squish Soul",
+       "key": "155:npc:Squish_Soul",
+       "picture": "Squish Soul.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|155}}"
+        },
+        {
+         "label": "Area",
+         "after": "Mountainous Deugh"
+        },
+        {
+         "label": "World",
+         "after": "Hyperion Nebula"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Oozie Soul",
+       "key": "208:npc:Oozie_Soul",
+       "picture": "Oozie Soul.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|208}}"
+        },
+        {
+         "label": "Area",
+         "after": "OJ Bay"
+        },
+        {
+         "label": "World",
+         "after": "Smolderin' Plateau"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Brezy Soul",
+       "key": "259:npc:Brezy_Soul",
+       "picture": "Brezy Soul.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|259}}"
+        },
+        {
+         "label": "Area",
+         "after": "Above the Clouds"
+        },
+        {
+         "label": "World",
+         "after": "Spirited Valley"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "D. Coral",
+       "key": "304:npc:D._Coral",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|304}}"
+        },
+        {
+         "label": "Area",
+         "after": "Barnacle Curb"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Coral Kid",
+       "key": "305:npc:Coral_Kid",
+       "picture": "Coral Kid.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|305}}"
+        },
+        {
+         "label": "Area",
+         "after": "Balloon Bay"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Musselini",
+       "key": "306:npc:Musselini",
+       "picture": "Musselini.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|306}}"
+        },
+        {
+         "label": "Area",
+         "after": "The Clamworks"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Deeps Soul",
+       "key": "308:npc:Deeps_Soul",
+       "picture": "Deeps Soul.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|308}}"
+        },
+        {
+         "label": "Area",
+         "after": "Puffpuff Overpass"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Deep End of the Koipond",
+       "key": "315:area:Deep End of the Koipond",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|315}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Trench Fish",
+       "key": "315:enemy:w7b1",
+       "picture": "Trench Fish.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|315}}"
+        },
+        {
+         "label": "Area",
+         "after": "Deep End of the Koipond"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      },
+      {
+       "name": "Minefield",
+       "key": "316:area:Minefield",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|316}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Boomy Mine",
+       "key": "316:enemy:w7b2",
+       "picture": "Boomy Mine.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|316}}"
+        },
+        {
+         "label": "Area",
+         "after": "Minefield"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      },
+      {
+       "name": "Minehead",
+       "key": "316:npc:Minehead",
+       "picture": "Minehead.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|316}}"
+        },
+        {
+         "label": "Area",
+         "after": "Minefield"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Pirate Upper Deck",
+       "key": "317:area:Pirate Upper Deck",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|317}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Pirate Underling",
+       "key": "317:enemy:w7b3",
+       "picture": "Pirate Underling.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|317}}"
+        },
+        {
+         "label": "Area",
+         "after": "Pirate Upper Deck"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      },
+      {
+       "name": "Glimbo",
+       "key": "317:npc:Glimbo",
+       "picture": "Glimbo.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|317}}"
+        },
+        {
+         "label": "Area",
+         "after": "Pirate Upper Deck"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      },
+      {
+       "name": "Plunder Cranny",
+       "key": "317:node:Spelunking4",
+       "picture": "Plunder Cranny.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|317}}"
+        },
+        {
+         "label": "Area",
+         "after": "Pirate Upper Deck"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Chapter Five 'Sunken Plunder'}}"
+        }
+       ]
+      },
+      {
+       "name": "Sushi Perimeter",
+       "key": "318:area:Sushi Perimeter",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|318}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Eggroll",
+       "key": "318:enemy:w7b4",
+       "picture": "Eggroll.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|318}}"
+        },
+        {
+         "label": "Area",
+         "after": "Sushi Perimeter"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      },
+      {
+       "name": "Jellofish Fields",
+       "key": "319:area:Jellofish Fields",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|319}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Jellofish",
+       "key": "319:enemy:w7b5",
+       "picture": "Jellofish.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|319}}"
+        },
+        {
+         "label": "Area",
+         "after": "Jellofish Fields"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      },
+      {
+       "name": "Where the Kelp Meets Trench",
+       "key": "320:area:Where the Kelp Meets Trench",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|320}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Kelpfish",
+       "key": "320:enemy:w7b6",
+       "picture": "Kelpfish.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|320}}"
+        },
+        {
+         "label": "Area",
+         "after": "Where the Kelp Meets Trench"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      },
+      {
+       "name": "Kelp Forest",
+       "key": "320:node:Spelunking5",
+       "picture": "Kelp Forest.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|320}}"
+        },
+        {
+         "label": "Area",
+         "after": "Where the Kelp Meets Trench"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "node"
+        },
+        {
+         "label": "Skill",
+         "after": "SPELUNKING"
+        },
+        {
+         "label": "Drop",
+         "after": "{{ItemDisplay|Chapter Six 'Kelp Primeval'}}"
+        }
+       ]
+      },
+      {
+       "name": "Pirate Mess Hall",
+       "key": "325:area:Pirate Mess Hall",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|325}}"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "area"
+        }
+       ]
+      },
+      {
+       "name": "Pirate Deckhand",
+       "key": "325:enemy:w7b11",
+       "picture": "Pirate Deckhand.png",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|325}}"
+        },
+        {
+         "label": "Area",
+         "after": "Pirate Mess Hall"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "enemy"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Companion Park",
+       "key": "41:area:Companion Park",
+       "fields": [
+        {
+         "label": "Map",
+         "before": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Area",
+         "before": "Companion Park"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "area"
+        },
+        {
+         "label": "Name",
+         "before": "Companion Park"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 44275
+  },
+  {
+   "build": "1.04",
+   "old": "1.03c",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Giftmas Blobulyte",
+       "key": "0:npc:Giftmas_Blobulyte",
+       "picture": "Giftmas Blobulyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Bort",
+       "key": "0:npc:Bort",
+       "picture": "Bort.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "npc"
+        },
+        {
+         "label": "Name",
+         "before": "Bort"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 3075
+  },
+  {
+   "build": "1.01",
+   "old": "1.00f",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Zenelith",
+       "key": "302:npc:Zenelith",
+       "picture": "Zenelith.gif",
+       "fields": [
+        {
+         "label": "Map",
+         "after": "{{Numdisplay|302}}"
+        },
+        {
+         "label": "Area",
+         "after": "Doodle Reef"
+        },
+        {
+         "label": "World",
+         "after": "Shimmerfin Deep"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 1930
+  },
+  {
+   "build": "1.00e",
+   "old": "1.00d",
+   "tables": [
+    {
+     "name": "Area Feature",
+     "new": [
+      {
+       "name": "Bort",
+       "key": "0:npc:Bort",
+       "picture": "Bort.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "after": "npc"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Coastiolyte",
+       "key": "0:npc:Coastiolyte",
+       "picture": "Coastiolyte.gif",
+       "fields": [
+        {
+         "label": "Area",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "World",
+         "before": "Blunder Hills"
+        },
+        {
+         "label": "Kind",
+         "before": "npc"
+        },
+        {
+         "label": "Name",
+         "before": "Coastiolyte"
+        }
+       ]
+      }
+     ],
+     "table": "Area Feature",
+     "place": [
+      "General",
+      "Maps"
+     ],
+     "repository": "AreaFeatureRepo"
+    }
+   ],
+   "size": 3020
+  }
+ ]
+}

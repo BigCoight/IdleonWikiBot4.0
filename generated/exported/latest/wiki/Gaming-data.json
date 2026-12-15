@@ -1,0 +1,2916 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "superbits": {
+   "key": "index",
+   "filters": [
+    "page"
+   ],
+   "rows": [
+    {
+     "index": 0,
+     "page": 0,
+     "row": 0,
+     "column": 0,
+     "title": "Bits Per Achievement",
+     "text": "x1.03 Bits per Achievement you've unlocked .",
+     "cost": 1000000000
+    },
+    {
+     "index": 1,
+     "page": 0,
+     "row": 0,
+     "column": 1,
+     "title": "Plant Evo",
+     "text": "+1 Max Evolution for all plants. This is 20x rarer than normal evolutions",
+     "cost": 30000000000
+    },
+    {
+     "index": 2,
+     "page": 0,
+     "row": 0,
+     "column": 2,
+     "title": "Obol Stat Booster",
+     "text": "All obols give +40% more STR/AGI/WIS/LUK than what they say they do!",
+     "cost": 2000000000000
+    },
+    {
+     "index": 3,
+     "page": 0,
+     "row": 0,
+     "column": 3,
+     "title": "MSA Sailing",
+     "text": "MSA now gives +1% bonus Sailing Speed per 10 total Waves",
+     "cost": 5e+16
+    },
+    {
+     "index": 4,
+     "page": 0,
+     "row": 0,
+     "column": 4,
+     "title": "Moar Bubbles",
+     "text": "+20% chance for +1 more bubble boosted by No Bubble Left Behind",
+     "cost": 1e+22
+    },
+    {
+     "index": 5,
+     "page": 0,
+     "row": 0,
+     "column": 5,
+     "title": "Plant Evo",
+     "text": "+1 Max Evolution for all plants. This one is 5000x rarer than normal",
+     "cost": 3.0000000000000003e+44
+    },
+    {
+     "index": 6,
+     "page": 0,
+     "row": 1,
+     "column": 0,
+     "title": "Worship Totem HP",
+     "text": "+5 Max HP for Worship Totem during Tower Defence summon battle",
+     "cost": 200000000000
+    },
+    {
+     "index": 7,
+     "page": 0,
+     "row": 1,
+     "column": 1,
+     "title": "MSA Totalizer",
+     "text": "Unlock the Totalizer for the Miniature Soul Apparatus (MSA) in World 3",
+     "cost": 50000000000000
+    },
+    {
+     "index": 8,
+     "page": 0,
+     "row": 1,
+     "column": 2,
+     "title": "Shrine Speed",
+     "text": "All shrines level up +50% faster than normal",
+     "cost": 500000000000000
+    },
+    {
+     "index": 9,
+     "page": 0,
+     "row": 1,
+     "column": 3,
+     "title": "No More Praying",
+     "text": "If no Prayers equipped, get 1/5th bonus of all prayers, and no curses",
+     "cost": 3e+17
+    },
+    {
+     "index": 10,
+     "page": 0,
+     "row": 1,
+     "column": 4,
+     "title": "Double Exp",
+     "text": "+15% chance for Double Exp whenever claiming AFK gains",
+     "cost": 2e+23
+    },
+    {
+     "index": 11,
+     "page": 0,
+     "row": 1,
+     "column": 5,
+     "title": "MSA Class EXP",
+     "text": "MSA now gives +1% bonus Class EXP per 10 total Waves",
+     "cost": 4e+38
+    },
+    {
+     "index": 12,
+     "page": 0,
+     "row": 2,
+     "column": 0,
+     "title": "Library Checkouts",
+     "text": "+1% Library Checkout Speed per Gaming Lv.",
+     "cost": 4e+19
+    },
+    {
+     "index": 13,
+     "page": 0,
+     "row": 2,
+     "column": 1,
+     "title": "MSA Mealing",
+     "text": "MSA now gives +10% bonus Meal Cooking speed per 10 total Waves",
+     "cost": 2e+20
+    },
+    {
+     "index": 14,
+     "page": 0,
+     "row": 2,
+     "column": 2,
+     "title": "Spice Is Nice",
+     "text": "All spice claimed, either manually or automatically, is worth 1.5x more.",
+     "cost": 4e+25
+    },
+    {
+     "index": 15,
+     "page": 0,
+     "row": 2,
+     "column": 3,
+     "title": "Worship Totem HPr",
+     "text": "+10 Max HP for Worship Totem during Tower Defence summon battle",
+     "cost": 4e+31
+    },
+    {
+     "index": 16,
+     "page": 0,
+     "row": 2,
+     "column": 4,
+     "title": "MSA Skill EXP",
+     "text": "MSA now gives +1% bonus Skill Exp per 10 total Waves",
+     "cost": 4e+41
+    },
+    {
+     "index": 17,
+     "page": 0,
+     "row": 2,
+     "column": 5,
+     "title": "Spice Is Nicer",
+     "text": "All spice claimed, either manually or automatically, is worth 2x more.",
+     "cost": 5e+47
+    },
+    {
+     "index": 18,
+     "page": 0,
+     "row": 3,
+     "column": 0,
+     "title": "Plant Evo",
+     "text": "+1 Max Evolution for all plants. This one is 250x rarer than normal",
+     "cost": 2e+27
+    },
+    {
+     "index": 19,
+     "page": 0,
+     "row": 3,
+     "column": 1,
+     "title": "Noobie Gains",
+     "text": "Your lowest Leveled character gets 1.5x Class EXP",
+     "cost": 4e+29
+    },
+    {
+     "index": 20,
+     "page": 0,
+     "row": 3,
+     "column": 2,
+     "title": "MSA Big Bits",
+     "text": "MSA now gives +50% Bits for Gaming per 10 total Waves",
+     "cost": 5e+33
+    },
+    {
+     "index": 21,
+     "page": 0,
+     "row": 3,
+     "column": 3,
+     "title": "Atom Redux",
+     "text": "All atom upgrading is now 10% cheaper",
+     "cost": 2e+36
+    },
+    {
+     "index": 22,
+     "page": 0,
+     "row": 3,
+     "column": 4,
+     "title": "Even Moar Bubbles",
+     "text": "+30% chance for +1 more bubble boosted by No Bubble Left Behind",
+     "cost": 4e+45
+    },
+    {
+     "index": 23,
+     "page": 0,
+     "row": 3,
+     "column": 5,
+     "title": "Isotope Discovery",
+     "text": "All atoms now have +10 Max LV",
+     "cost": 2e+50
+    },
+    {
+     "index": 24,
+     "page": 1,
+     "row": 0,
+     "column": 0,
+     "title": "Classy Discoveries",
+     "text": "1.01x Class EXP per Spelunk Discovery.",
+     "cost": 5e+51
+    },
+    {
+     "index": 25,
+     "page": 1,
+     "row": 0,
+     "column": 1,
+     "title": "Slabby Spelunking",
+     "text": "Adds a new bonus to The Slab: +% Total Spelunking POW",
+     "cost": 2e+53
+    },
+    {
+     "index": 26,
+     "page": 1,
+     "row": 0,
+     "column": 2,
+     "title": "Artifacto Discoveries",
+     "text": "1.02x Artifact chance per Spelunk Discovery.",
+     "cost": 6e+55
+    },
+    {
+     "index": 27,
+     "page": 1,
+     "row": 0,
+     "column": 3,
+     "title": "MSA Spelunking",
+     "text": "MSA now gives +2.5% Spelunking POW per 10 Waves over 300",
+     "cost": 5.999999999999999e+58
+    },
+    {
+     "index": 28,
+     "page": 1,
+     "row": 0,
+     "column": 4,
+     "title": "Lucky Snail",
+     "text": "+20% Palette Luck per Snail LV over 25.",
+     "cost": 6e+65
+    },
+    {
+     "index": 29,
+     "page": 1,
+     "row": 0,
+     "column": 5,
+     "title": "Snail Genesis",
+     "text": "The Immortal Snail now has +10 Max LV",
+     "cost": 5.000000000000001e+71
+    },
+    {
+     "index": 30,
+     "page": 1,
+     "row": 1,
+     "column": 0,
+     "title": "Snail Omega",
+     "text": "The Immortal Snail now has +5 Max LV",
+     "cost": 3e+52
+    },
+    {
+     "index": 31,
+     "page": 1,
+     "row": 1,
+     "column": 1,
+     "title": "Monument Infimulti",
+     "text": "Monument reward multi increases normally for +10 more days",
+     "cost": 9.000000000000001e+54
+    },
+    {
+     "index": 32,
+     "page": 1,
+     "row": 1,
+     "column": 2,
+     "title": "Jar Jar Collectible",
+     "text": "1.05x Collectible chance per Spelunk Discovery.",
+     "cost": 8e+57
+    },
+    {
+     "index": 33,
+     "page": 1,
+     "row": 1,
+     "column": 3,
+     "title": "Jewel Cogs",
+     "text": "Collect Ultimate Cogs while there are 5+ left to get a Jewel Cog (1/day)",
+     "cost": 2e+59
+    },
+    {
+     "index": 34,
+     "page": 1,
+     "row": 1,
+     "column": 4,
+     "title": "Slabby Research",
+     "text": "Adds a new bonus to The Slab: +% Research EXP gain",
+     "cost": 3e+67
+    },
+    {
+     "index": 35,
+     "page": 1,
+     "row": 1,
+     "column": 5,
+     "title": "Equinox Unending",
+     "text": "+10 Max LV for Equinox upgrades",
+     "cost": 4e+73
+    },
+    {
+     "index": 36,
+     "page": 1,
+     "row": 2,
+     "column": 0,
+     "title": "Any Tool Any Time",
+     "text": "Can use Spelunking tools you don't have enough stamina for",
+     "cost": 5.999999999999999e+58
+    },
+    {
+     "index": 37,
+     "page": 1,
+     "row": 2,
+     "column": 1,
+     "title": "Squirrel Triad",
+     "text": "The Squirrel now has a new 3rd upgrade to spend acorns on",
+     "cost": 6.999999999999999e+61
+    },
+    {
+     "index": 38,
+     "page": 1,
+     "row": 2,
+     "column": 2,
+     "title": "Colourful Luck",
+     "text": "+1% Palette Luck per Total Colour LVs.",
+     "cost": 6e+64
+    },
+    {
+     "index": 39,
+     "page": 1,
+     "row": 2,
+     "column": 3,
+     "title": "Prayers Begone",
+     "text": "If no Prayers equipped, get 2/5th bonus of all prayers, and no curses",
+     "cost": 2e+69
+    },
+    {
+     "index": 40,
+     "page": 1,
+     "row": 2,
+     "column": 4,
+     "title": "Snail Zenith",
+     "text": "The Immortal Snail now has +10 Max LV",
+     "cost": 5e+70
+    },
+    {
+     "index": 41,
+     "page": 1,
+     "row": 2,
+     "column": 5,
+     "title": "Slabby Something",
+     "text": "Adds a new bonus to slab when W7 Skill 3 comes out",
+     "cost": 7e+76
+    },
+    {
+     "index": 42,
+     "page": 1,
+     "row": 3,
+     "column": 0,
+     "title": "Bigger Palette",
+     "text": "+1 Palette Colour Slot, and 2x total Palette Luck!",
+     "cost": 3e+60
+    },
+    {
+     "index": 43,
+     "page": 1,
+     "row": 3,
+     "column": 1,
+     "title": "Peripheral Vision",
+     "text": "Bolaia studies ALSO adjacent caverns, not just the selected one!",
+     "cost": 6.000000000000001e+63
+    },
+    {
+     "index": 44,
+     "page": 1,
+     "row": 3,
+     "column": 2,
+     "title": "MSA Research",
+     "text": "MSA now gives +0.3% Research EXP per 10 Waves over 300",
+     "cost": 1e+68
+    },
+    {
+     "index": 45,
+     "page": 1,
+     "row": 3,
+     "column": 3,
+     "title": "Gamer Luck",
+     "text": "+3% Palette Luck per Gaming LV over 200.",
+     "cost": 2.9999999999999996e+72
+    },
+    {
+     "index": 46,
+     "page": 1,
+     "row": 3,
+     "column": 4,
+     "title": "MSA Something",
+     "text": "MSA will give a bonus for W7 skill 3 when released...",
+     "cost": 6e+74
+    },
+    {
+     "index": 47,
+     "page": 1,
+     "row": 3,
+     "column": 5,
+     "title": "Timmy Talented",
+     "text": "+1 LV for all Talents per 100 Class LV over 500.",
+     "cost": 8e+78
+    },
+    {
+     "index": 48,
+     "page": 2,
+     "row": 0,
+     "column": 0,
+     "title": "Plant Evo",
+     "text": "+1 Max Evolution for all plants. This is 250Kx rarer than normal evolutions",
+     "cost": 1e+70
+    },
+    {
+     "index": 49,
+     "page": 2,
+     "row": 0,
+     "column": 1,
+     "title": "Peachier Peach",
+     "text": "The Palette bonus from 'Peachy Pink' is 2x bigger now",
+     "cost": 3e+73
+    },
+    {
+     "index": 50,
+     "page": 2,
+     "row": 0,
+     "column": 2,
+     "title": "A Kings Ransom",
+     "text": "Earn 1.50x more King Tokens to spend on King Rat's upgrades",
+     "cost": 5.0000000000000006e+76
+    },
+    {
+     "index": 51,
+     "page": 2,
+     "row": 0,
+     "column": 3,
+     "title": "Bluer Ocean",
+     "text": "The Palette bonus from 'Ocean Blue' is 2x bigger now",
+     "cost": 6e+79
+    },
+    {
+     "index": 52,
+     "page": 2,
+     "row": 0,
+     "column": 4,
+     "title": "Redder Orange",
+     "text": "The Palette bonus from 'Red Orange' is 2x bigger now",
+     "cost": 8e+83
+    },
+    {
+     "index": 53,
+     "page": 2,
+     "row": 0,
+     "column": 5,
+     "title": "Prayers Aint Meta",
+     "text": "If no Prayers equipped, get 3/5th bonus of all prayers, and no curses",
+     "cost": 4e+87
+    },
+    {
+     "index": 54,
+     "page": 2,
+     "row": 1,
+     "column": 0,
+     "title": "Further Offcolour",
+     "text": "The Palette bonus from 'Offwhite' is 2x bigger now",
+     "cost": 2e+72
+    },
+    {
+     "index": 55,
+     "page": 2,
+     "row": 1,
+     "column": 1,
+     "title": "Mo Stickers Mo Bonusers",
+     "text": "+2% Megacrop chance per Farming LV over 300",
+     "cost": 6e+77
+    },
+    {
+     "index": 56,
+     "page": 2,
+     "row": 1,
+     "column": 2,
+     "title": "Pro Log Flipper",
+     "text": "Adds a new Bits Gain multi based on best Log Minigame highscore",
+     "cost": 1e+84
+    },
+    {
+     "index": 57,
+     "page": 2,
+     "row": 1,
+     "column": 3,
+     "title": "Plant Evo",
+     "text": "+1 Max Evolution for all plants. This is 10Mx rarer than normal evolutions",
+     "cost": 8e+86
+    },
+    {
+     "index": 58,
+     "page": 2,
+     "row": 1,
+     "column": 4,
+     "title": "Everybody Talks",
+     "text": "The Palette bonus from 'Neon Tree' is 2x bigger now",
+     "cost": 4.9999999999999995e+90
+    },
+    {
+     "index": 59,
+     "page": 2,
+     "row": 1,
+     "column": 5,
+     "title": "Colourier Colours",
+     "text": "All the '2x Palette bonus from specific colours' upgrades now give 2.5x",
+     "cost": 4e+93
+    },
+    {
+     "index": 60,
+     "page": 2,
+     "row": 2,
+     "column": 0,
+     "title": "Royal Flora",
+     "text": "Boosts odds of finding one of King Rat's Crowns by 1.50x",
+     "cost": 8.999999999999999e+75
+    },
+    {
+     "index": 61,
+     "page": 2,
+     "row": 2,
+     "column": 1,
+     "title": "Babbiest Blue",
+     "text": "The Palette bonus from 'Babby Blue' is 2x bigger now",
+     "cost": 1e+86
+    },
+    {
+     "index": 62,
+     "page": 2,
+     "row": 2,
+     "column": 2,
+     "title": "Bettah Stickahs",
+     "text": "All Farming Stickers give 1.20x higher bonuses now and forever",
+     "cost": 1e+92
+    },
+    {
+     "index": 63,
+     "page": 2,
+     "row": 2,
+     "column": 3,
+     "title": "Experienced Gamer",
+     "text": "1.10x Class EXP for all players",
+     "cost": 3e+96
+    },
+    {
+     "index": 64,
+     "page": 2,
+     "row": 2,
+     "column": 4,
+     "title": "Destructive Gamer",
+     "text": "1.10x Damage Multi for all players, unaffected by DMG scaling",
+     "cost": 7e+98
+    },
+    {
+     "index": 65,
+     "page": 2,
+     "row": 2,
+     "column": 5,
+     "title": "Artistic Gamer",
+     "text": "1.30x Palette Luck, straight up multiplier for your colouring needs",
+     "cost": 1e+100
+    },
+    {
+     "index": 66,
+     "page": 2,
+     "row": 3,
+     "column": 0,
+     "title": "Less Charge",
+     "text": "Opponents in Mr. Minehead's Depth Charge always have 1 less mine.",
+     "cost": 1e+80
+    },
+    {
+     "index": 67,
+     "page": 2,
+     "row": 3,
+     "column": 1,
+     "title": "Small Gratuity",
+     "text": "Your sushi generate +100% more Bucks at the Sushi Station!",
+     "cost": 2e+89
+    },
+    {
+     "index": 68,
+     "page": 2,
+     "row": 3,
+     "column": 2,
+     "title": "Cooking Master",
+     "text": "Boosts your Cooking Mastery EXP gain rate by 1.40x",
+     "cost": 4e+100
+    },
+    {
+     "index": 69,
+     "page": 2,
+     "row": 3,
+     "column": 3,
+     "title": "Lumi Gainz",
+     "text": "1.25x hourly Lumi Gains for the Menagerie",
+     "cost": 5e+108
+    }
+   ],
+   "fields": [
+    "column",
+    "cost",
+    "index",
+    "page",
+    "row",
+    "text",
+    "title"
+   ]
+  },
+  "palette": {
+   "key": "index",
+   "rows": [
+    {
+     "index": 0,
+     "row": 0,
+     "column": 0,
+     "half": true,
+     "style": " background-color: rgba(128, 150, 0, 0.5);",
+     "box": "palette0",
+     "name": "Olive Green",
+     "effect": "Nothing yet...",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "level_up_formula": "5000 * pow(1.3, L)",
+     "unlock": 4.761904761904762e-07,
+     "level_up": 0.0002,
+     "level_up_scale": 1.3,
+     "note": "Nothing in the game's code reads this bonus: it has no effect.",
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 1,
+     "row": 0,
+     "column": 1,
+     "half": true,
+     "style": " background-color: rgba(147, 200, 0, 0.5);",
+     "box": "palette1",
+     "name": "Mossy Green",
+     "effect": "+{% all Cell DMG in Jelly Operator",
+     "curve": {
+      "kind": "decay",
+      "x1": 3,
+      "x2": 25
+     },
+     "level_up_formula": "2000 * pow(1.3, L)",
+     "unlock": 1.5384615384615385e-06,
+     "level_up": 0.0005,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 2,
+     "row": 0,
+     "column": 2,
+     "half": true,
+     "style": " background-color: rgba(145, 255, 65, 0.5);",
+     "box": "palette2",
+     "name": "Lime Green",
+     "effect": "}x New Collectible Chance from Jars in Cavern 11",
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "level_up_formula": "700 * pow(1.2, L)",
+     "unlock": 9.090909090909091e-06,
+     "level_up": 0.0014285714285714286,
+     "level_up_scale": 1.2,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 3,
+     "row": 0,
+     "column": 3,
+     "half": true,
+     "style": " background-color: rgba(46, 255, 85, 0.5);",
+     "box": "palette3",
+     "name": "Neon Tree",
+     "effect": "+{% Palette Luck",
+     "curve": {
+      "kind": "decay",
+      "x1": 80,
+      "x2": 25
+     },
+     "level_up_formula": "600 * pow(1.25, L)",
+     "unlock": 1.6666666666666667e-05,
+     "level_up": 0.0016666666666666668,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 4,
+     "row": 0,
+     "column": 4,
+     "half": true,
+     "style": " background-color: rgba(0, 227, 156, 0.5);",
+     "box": "palette4",
+     "name": "Bold Teal",
+     "effect": "+{% Extra Dust for Windwalkers",
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "level_up_formula": "2000 * pow(1.3, L)",
+     "unlock": 1.6666666666666667e-06,
+     "level_up": 0.0005,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 5,
+     "row": 0,
+     "column": 5,
+     "half": true,
+     "style": " background-color: rgba(0, 248, 255, 0.5);",
+     "box": "palette5",
+     "name": "Bright Cyan",
+     "effect": "}x Artifact Find chance",
+     "curve": {
+      "kind": "decay",
+      "x1": 300,
+      "x2": 25
+     },
+     "level_up_formula": "5000 * pow(1.25, L)",
+     "unlock": 1e-06,
+     "level_up": 0.0002,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 6,
+     "row": 0,
+     "column": 6,
+     "half": true,
+     "style": " background-color: rgba(29, 189, 255, 0.5);",
+     "box": "palette6",
+     "name": "Sky Blue",
+     "effect": "Nothing yet...",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "level_up_formula": "5000 * pow(1.3, L)",
+     "unlock": 4e-07,
+     "level_up": 0.0002,
+     "level_up_scale": 1.3,
+     "note": "Nothing in the game's code reads this bonus: it has no effect.",
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 7,
+     "row": 1,
+     "column": 0,
+     "half": false,
+     "style": " background-color: rgba(190, 190, 0, 0.5);",
+     "box": "palette7",
+     "name": "DJ Musto",
+     "effect": "}x extra Bits gained from all Sprouts",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "level_up_formula": "5000 * pow(1.2, L)",
+     "unlock": 9.09090909090909e-07,
+     "level_up": 0.0002,
+     "level_up_scale": 1.2,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 8,
+     "row": 1,
+     "column": 1,
+     "half": false,
+     "style": " background-color: rgba(213, 227, 0, 0.5);",
+     "box": "palette8",
+     "name": "Chartreuse",
+     "effect": "}x Sprout Growth speed",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "level_up_formula": "700 * pow(1.2, L)",
+     "unlock": 1e-05,
+     "level_up": 0.0014285714285714286,
+     "level_up_scale": 1.2,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 9,
+     "row": 1,
+     "column": 2,
+     "half": false,
+     "style": " background-color: rgba(203, 255, 72, 0.5);",
+     "box": "palette9",
+     "name": "Zesty Green",
+     "effect": "+{% higher chance for a Free Log Game",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 25
+     },
+     "level_up_formula": "250 * pow(1.25, L)",
+     "unlock": 0.00028571428571428574,
+     "level_up": 0.004,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": [
+      {
+       "cap": 75,
+       "others": 1
+      }
+     ],
+     "cap_note": "Shares a limit of {{Numdisplay|75}} with 1 other bonus."
+    },
+    {
+     "index": 10,
+     "row": 1,
+     "column": 3,
+     "half": false,
+     "style": " background-color: rgba(177, 255, 131, 0.5);",
+     "box": "palette10",
+     "name": "Pair Green",
+     "effect": "+{% All Skill Efficiency",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "level_up_formula": "50 * pow(1.2, L)",
+     "unlock": 0.005,
+     "level_up": 0.02,
+     "level_up_scale": 1.2,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 11,
+     "row": 1,
+     "column": 4,
+     "half": false,
+     "style": " background-color: rgba(153, 255, 196, 0.5);",
+     "box": "palette11",
+     "name": "Minty Blue",
+     "effect": "}x Sprout Growth speed",
+     "curve": {
+      "kind": "add",
+      "per": 8
+     },
+     "level_up_formula": "30 * pow(1.2, L)",
+     "unlock": 0.002,
+     "level_up": 0.03333333333333333,
+     "level_up_scale": 1.2,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 12,
+     "row": 1,
+     "column": 5,
+     "half": false,
+     "style": " background-color: rgba(127, 246, 255, 0.5);",
+     "box": "palette12",
+     "name": "Babby Blue",
+     "effect": "+{% Critters when collecting from Trapping Drone",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "level_up_formula": "120 * pow(1.3, L)",
+     "unlock": 0.00016666666666666666,
+     "level_up": 0.008333333333333333,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 13,
+     "row": 1,
+     "column": 6,
+     "half": false,
+     "style": " background-color: rgba(102, 203, 255, 0.5);",
+     "box": "palette13",
+     "name": "Ocean Blue",
+     "effect": "}x Total Spelunking POW",
+     "curve": {
+      "kind": "decay",
+      "x1": 200,
+      "x2": 25
+     },
+     "level_up_formula": "600 * pow(1.27, L)",
+     "unlock": 6.666666666666667e-06,
+     "level_up": 0.0016666666666666668,
+     "level_up_scale": 1.27,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 14,
+     "row": 1,
+     "column": 7,
+     "half": false,
+     "style": " background-color: rgba(65, 108, 255, 0.5);",
+     "box": "palette14",
+     "name": "Bleu Royale",
+     "effect": "Nothing yet...",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "level_up_formula": "5000 * pow(1.3, L)",
+     "unlock": 1.25e-06,
+     "level_up": 0.0002,
+     "level_up_scale": 1.3,
+     "note": "Nothing in the game's code reads this bonus: it has no effect.",
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 15,
+     "row": 2,
+     "column": 0,
+     "half": true,
+     "style": " background-color: rgba(255, 202, 24, 0.5);",
+     "box": "palette15",
+     "name": "Golden Yellow",
+     "effect": "+#% Gold Ball gain from Arcade",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 25
+     },
+     "level_up_formula": "900 * pow(1.3, L)",
+     "unlock": 2.5e-06,
+     "level_up": 0.0011111111111111111,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 16,
+     "row": 2,
+     "column": 1,
+     "half": true,
+     "style": " background-color: rgba(255, 232, 56, 0.5);",
+     "box": "palette16",
+     "name": "Lemon Yellow",
+     "effect": "Gold Sprinkler has +#% chance to not use up charge",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 25
+     },
+     "level_up_formula": "500 * pow(1.25, L)",
+     "unlock": 2.857142857142857e-05,
+     "level_up": 0.002,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": [
+      {
+       "cap": 82,
+       "others": 1
+      }
+     ],
+     "cap_note": "Shares a limit of {{Numdisplay|82}} with 1 other bonus."
+    },
+    {
+     "index": 17,
+     "row": 2,
+     "column": 2,
+     "half": true,
+     "style": " background-color: rgba(252, 255, 171, 0.5);",
+     "box": "palette17",
+     "name": "Pastel Yellow",
+     "effect": "+{% chance for Double Snail Mail",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 25
+     },
+     "level_up_formula": "40 * pow(1.2, L)",
+     "unlock": 1,
+     "level_up": 0.025,
+     "level_up_scale": 1.2,
+     "note": null,
+     "caps": [
+      {
+       "cap": 100,
+       "shared": [
+        "BUD COURIER"
+       ]
+      }
+     ],
+     "cap_note": "Shares a limit of {{Numdisplay|100}} with Bud Courier."
+    },
+    {
+     "index": 18,
+     "row": 2,
+     "column": 3,
+     "half": true,
+     "style": " background-color: rgba(234, 234, 234, 0.5);",
+     "box": "palette18",
+     "name": "Offwhite",
+     "effect": "}x extra Bits gained from all Sprouts",
+     "curve": {
+      "kind": "add",
+      "per": 6
+     },
+     "level_up_formula": "30 * pow(1.2, L)",
+     "unlock": 1,
+     "level_up": 0.03333333333333333,
+     "level_up_scale": 1.2,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 19,
+     "row": 2,
+     "column": 4,
+     "half": true,
+     "style": " background-color: rgba(212, 245, 255, 0.5);",
+     "box": "palette19",
+     "name": "Light Cyan",
+     "effect": "+#% chance for monsters to drop double Statues",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 25
+     },
+     "level_up_formula": "40 * pow(1.2, L)",
+     "unlock": 1,
+     "level_up": 0.025,
+     "level_up_scale": 1.2,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 20,
+     "row": 2,
+     "column": 5,
+     "half": true,
+     "style": " background-color: rgba(167, 184, 255, 0.5);",
+     "box": "palette20",
+     "name": "Periwinkle",
+     "effect": "}x Sigil EXP gain",
+     "curve": {
+      "kind": "decay",
+      "x1": 150,
+      "x2": 25
+     },
+     "level_up_formula": "200 * pow(1.3, L)",
+     "unlock": 5e-05,
+     "level_up": 0.005,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 21,
+     "row": 2,
+     "column": 6,
+     "half": true,
+     "style": " background-color: rgba(155, 132, 255, 0.5);",
+     "box": "palette21",
+     "name": "Lavendar",
+     "effect": "Nothing yet...",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "level_up_formula": "2000 * pow(1.3, L)",
+     "unlock": 2e-06,
+     "level_up": 0.0005,
+     "level_up_scale": 1.3,
+     "note": "Nothing in the game's code reads this bonus: it has no effect.",
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 22,
+     "row": 3,
+     "column": 0,
+     "half": false,
+     "style": " background-color: rgba(227, 140, 0, 0.5);",
+     "box": "palette22",
+     "name": "Toasty Orange",
+     "effect": "+{% extra Bones for Deathbringers",
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "level_up_formula": "900 * pow(1.3, L)",
+     "unlock": 3.3333333333333333e-06,
+     "level_up": 0.0011111111111111111,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 23,
+     "row": 3,
+     "column": 1,
+     "half": false,
+     "style": " background-color: rgba(255, 202, 77, 0.5);",
+     "box": "palette23",
+     "name": "Honey Yellow",
+     "effect": "+#% higher Exalted Stamp bonus",
+     "curve": {
+      "kind": "decay",
+      "x1": 8,
+      "x2": 25
+     },
+     "level_up_formula": "500 * pow(1.25, L)",
+     "unlock": 1.25e-05,
+     "level_up": 0.002,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 24,
+     "row": 3,
+     "column": 2,
+     "half": false,
+     "style": " background-color: rgba(255, 210, 146, 0.5);",
+     "box": "palette24",
+     "name": "Creamy Orange",
+     "effect": "+#% chance for monsters to drop double Gold Food",
+     "curve": {
+      "kind": "decay",
+      "x1": 25,
+      "x2": 25
+     },
+     "level_up_formula": "175 * pow(1.25, L)",
+     "unlock": 6.666666666666667e-05,
+     "level_up": 0.005714285714285714,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 25,
+     "row": 3,
+     "column": 3,
+     "half": false,
+     "style": " background-color: rgba(255, 219, 216, 0.5);",
+     "box": "palette25",
+     "name": "Peachy Pink",
+     "effect": "}x higher Construction Build Rate",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "level_up_formula": "80 * pow(1.3, L)",
+     "unlock": 0.001176470588235294,
+     "level_up": 0.0125,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 26,
+     "row": 3,
+     "column": 4,
+     "half": false,
+     "style": " background-color: rgba(236, 220, 255, 0.5);",
+     "box": "palette26",
+     "name": "Lilac Purple",
+     "effect": "}x Mob Damage in Breeding fights",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "level_up_formula": "100 * pow(1.3, L)",
+     "unlock": 0.0006666666666666666,
+     "level_up": 0.01,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 27,
+     "row": 3,
+     "column": 5,
+     "half": false,
+     "style": " background-color: rgba(217, 178, 255, 0.5);",
+     "box": "palette27",
+     "name": "Heather Purple",
+     "effect": "+{% Laboratory EXP gain",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "level_up_formula": "140 * pow(1.3, L)",
+     "unlock": 0.0001,
+     "level_up": 0.007142857142857143,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 28,
+     "row": 3,
+     "column": 6,
+     "half": false,
+     "style": " background-color: rgba(214, 122, 255, 0.5);",
+     "box": "palette28",
+     "name": "Violet",
+     "effect": "+#% higher Prisma Bubble bonus",
+     "curve": {
+      "kind": "decay",
+      "x1": 6,
+      "x2": 25
+     },
+     "level_up_formula": "2000 * pow(1.25, L)",
+     "unlock": 2.3805612887406595e-06,
+     "level_up": 0.0005,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 29,
+     "row": 3,
+     "column": 7,
+     "half": false,
+     "style": " background-color: rgba(210, 71, 255, 0.5);",
+     "box": "palette29",
+     "name": "Fuchsia",
+     "effect": "+{% extra Tachyons for Arcane Cultists",
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "level_up_formula": "5000 * pow(1.3, L)",
+     "unlock": 1e-06,
+     "level_up": 0.0002,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 30,
+     "row": 4,
+     "column": 0,
+     "half": true,
+     "style": " background-color: rgba(232, 93, 0, 0.5);",
+     "box": "palette30",
+     "name": "Burnt Sienna",
+     "effect": "+{ Max Charm LV in Sneaking",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "level_up_formula": "5000 * pow(1.3, L)",
+     "unlock": 6.666666666666667e-07,
+     "level_up": 0.0002,
+     "level_up_scale": 1.3,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 31,
+     "row": 4,
+     "column": 1,
+     "half": true,
+     "style": " background-color: rgba(255, 118, 50, 0.5);",
+     "box": "palette31",
+     "name": "Red Orange",
+     "effect": "+#% chance for a Mega Nut from Squirrel worth 50x",
+     "curve": {
+      "kind": "decay",
+      "x1": 15,
+      "x2": 25
+     },
+     "level_up_formula": "2000 * pow(1.25, L)",
+     "unlock": 1.3333333333333334e-06,
+     "level_up": 0.0005,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 32,
+     "row": 4,
+     "column": 2,
+     "half": true,
+     "style": " background-color: rgba(255, 156, 135, 0.5);",
+     "box": "palette32",
+     "name": "Orange Red",
+     "effect": "+#% Bonus Ballot multiplier",
+     "curve": {
+      "kind": "decay",
+      "x1": 10,
+      "x2": 25
+     },
+     "level_up_formula": "900 * pow(1.25, L)",
+     "unlock": 2.5e-06,
+     "level_up": 0.0011111111111111111,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 33,
+     "row": 4,
+     "column": 3,
+     "half": true,
+     "style": " background-color: rgba(255, 117, 104, 0.5);",
+     "box": "palette33",
+     "name": "Balmy Red",
+     "effect": "+{% chance to get an extra Ribbon each day",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 25
+     },
+     "level_up_formula": "5000 * pow(1.25, L)",
+     "unlock": 8.333333333333333e-07,
+     "level_up": 0.0002,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": [
+      {
+       "cap": 300
+      }
+     ],
+     "cap_note": "Stops at {{Numdisplay|300}}."
+    },
+    {
+     "index": 34,
+     "row": 4,
+     "column": 4,
+     "half": true,
+     "style": " background-color: rgba(255, 32, 63, 0.5);",
+     "box": "palette34",
+     "name": "Maroon Four",
+     "effect": "}x total Damage for all players",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 25
+     },
+     "level_up_formula": "900 * pow(1.25, L)",
+     "unlock": 3.3333333333333333e-06,
+     "level_up": 0.0011111111111111111,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 35,
+     "row": 4,
+     "column": 5,
+     "half": true,
+     "style": " background-color: rgba(255, 32, 173, 0.5);",
+     "box": "palette35",
+     "name": "Hot Pink",
+     "effect": "{% cheaper Atom costs at the Atom Collider",
+     "curve": {
+      "kind": "decay",
+      "x1": 80,
+      "x2": 25
+     },
+     "level_up_formula": "5000 * pow(1.25, L)",
+     "unlock": 1.111111111111111e-06,
+     "level_up": 0.0002,
+     "level_up_scale": 1.25,
+     "note": null,
+     "caps": null,
+     "cap_note": null
+    },
+    {
+     "index": 36,
+     "row": 4,
+     "column": 6,
+     "half": true,
+     "style": " background-color: rgba(203, 0, 192, 0.5);",
+     "box": "palette36",
+     "name": "Magenta",
+     "effect": "}x extra King Tokens per hour",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 25
+     },
+     "level_up_formula": "5000 * pow(1.3, L)",
+     "unlock": 2.857142857142857e-07,
+     "level_up": 0.0002,
+     "level_up_scale": 1.3,
+     "note": "Nothing in the game's code reads this bonus: it has no effect.",
+     "caps": null,
+     "cap_note": null
+    }
+   ],
+   "fields": [
+    "box",
+    "cap_note",
+    "caps",
+    "column",
+    "curve",
+    "effect",
+    "half",
+    "index",
+    "level_up",
+    "level_up_formula",
+    "level_up_scale",
+    "name",
+    "note",
+    "row",
+    "style",
+    "unlock"
+   ]
+  },
+  "mutations": {
+   "key": "plant",
+   "notes": {
+    "page": "Data:Gaming Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "plant": 1,
+     "text": "Gives 3x more Bits when picked, but gives no gaming exp. Usually, gaming exp is based on Bits gained",
+     "name_file": "Gaming Plant 1.gif"
+    },
+    {
+     "plant": 2,
+     "text": "Gives 4x Bits per evolution instead of the normal 3x Bits per evolution that other plants get",
+     "name_file": "Gaming Plant 2.gif"
+    },
+    {
+     "plant": 3,
+     "text": "Gives growth cycles to surrounding plants within 230 pixels. The more evolutions the cactus has, the more cycles it gives!",
+     "name_file": "Gaming Plant 3.gif"
+    },
+    {
+     "plant": 4,
+     "text": "Gives 2x more Bits when picked, and 5x more gaming exp too.",
+     "name_file": "Gaming Plant 4.gif"
+    },
+    {
+     "plant": 5,
+     "text": "Instantly grows plants, the amount based on Voraci's Evolution. These plants can be Sprouts, Fungi, Bonsai, Cactus, or Blossoms.",
+     "name_file": "Gaming Plant 5.gif"
+    },
+    {
+     "plant": 6,
+     "text": "Gives 7x more Bits when picked, and 3x more gaming exp too.",
+     "name_file": "Gaming Plant 6.gif"
+    },
+    {
+     "plant": 7,
+     "text": "Gives up to 100x more Bits when picked, but the exact multiplier is random. It could be as low as just 1x Bits.",
+     "name_file": "Gaming Plant 7.gif"
+    },
+    {
+     "plant": 8,
+     "text": "Moves everything in garden ahead in time when picked. This includes import item cooldowns and growing all plants.",
+     "name_file": "Gaming Plant 8.gif"
+    },
+    {
+     "plant": 9,
+     "text": "Has a chance of recovering one of King Rat's 100 missing crowns. You can't get duplicate crowns, just so you know...",
+     "name_file": "Gaming Plant 9.gif"
+    }
+   ],
+   "fields": [
+    "name_file",
+    "plant",
+    "text"
+   ]
+  },
+  "shellRanks": {
+   "key": "picture",
+   "rows": [
+    {
+     "picture": 0,
+     "tier": 1,
+     "label": "'''Rank 1'''",
+     "need": "'''Total:''' 0<br>'''To Rank Up:''' 0",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 1.png"
+    },
+    {
+     "picture": 1,
+     "tier": 2,
+     "label": "'''Rank 2'''",
+     "need": "'''Total:''' 11<br>'''To Rank Up:''' 11",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 2.png"
+    },
+    {
+     "picture": 2,
+     "tier": 3,
+     "label": "'''Rank 3'''",
+     "need": "'''Total:''' 55<br>'''To Rank Up:''' 44",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 3.png"
+    },
+    {
+     "picture": 3,
+     "tier": 4,
+     "label": "'''Rank 4'''",
+     "need": "'''Total:''' 122<br>'''To Rank Up:''' 67",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 4.png"
+    },
+    {
+     "picture": 4,
+     "tier": 5,
+     "label": "'''Rank 5'''",
+     "need": "'''Total:''' 219<br>'''To Rank Up:''' 97",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 5.png"
+    },
+    {
+     "picture": 5,
+     "tier": 6,
+     "label": "'''Rank 6'''",
+     "need": "'''Total:''' 358<br>'''To Rank Up:''' 139",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 6.png"
+    },
+    {
+     "picture": 6,
+     "tier": 7,
+     "label": "'''Rank 7'''",
+     "need": "'''Total:''' 553<br>'''To Rank Up:''' 195",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 7.png"
+    },
+    {
+     "picture": 7,
+     "tier": 8,
+     "label": "'''Rank 8'''",
+     "need": "'''Total:''' 824<br>'''To Rank Up:''' 271",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 8.png"
+    },
+    {
+     "picture": 8,
+     "tier": 9,
+     "label": "'''Rank 9'''",
+     "need": "'''Total:''' 1,197<br>'''To Rank Up:''' 373",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 9.png"
+    },
+    {
+     "picture": 9,
+     "tier": 10,
+     "label": "'''Ranks 10 ~ 14'''",
+     "need": "\n* '''Total For Rank 10:''' 1,707<br>'''To Rank Up:''' 510\n* '''Total For Rank 11:''' 2,399<br>'''To Rank Up:''' 692\n* '''Total For Rank 12:''' 3,331<br>'''To Rank Up:''' 932\n* '''Total For Rank 13:''' 4,583<br>'''To Rank Up:''' 1,252\n* '''Total For Rank 14:''' 6,255<br>'''To Rank Up:''' 1,672",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 10.png"
+    },
+    {
+     "picture": 10,
+     "tier": 11,
+     "label": "'''Ranks 15 ~ 19'''",
+     "need": "\n* '''Total For Rank 15:''' 8,481<br>'''To Rank Up:''' 2,226\n* '''Total For Rank 16:''' 11,433<br>'''To Rank Up:''' 2,952\n* '''Total For Rank 17:''' 15,338<br>'''To Rank Up:''' 3,905\n* '''Total For Rank 18:''' 20,486<br>'''To Rank Up:''' 5,148\n* '''Total For Rank 19:''' 27,259<br>'''To Rank Up:''' 6,773",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 11.png"
+    },
+    {
+     "picture": 11,
+     "tier": 12,
+     "label": "'''Ranks 20 ~ 24'''",
+     "need": "\n* '''Total For Rank 20:''' 36,149<br>'''To Rank Up:''' 8,890\n* '''Total For Rank 21:''' 47,791<br>'''To Rank Up:''' 11,642\n* '''Total For Rank 22:''' 63,012<br>'''To Rank Up:''' 15,221\n* '''Total For Rank 23:''' 82,874<br>'''To Rank Up:''' 19,862\n* '''Total For Rank 24:''' 108,752<br>'''To Rank Up:''' 25,878",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 12.png"
+    },
+    {
+     "picture": 12,
+     "tier": 13,
+     "label": "'''Ranks 25 ~ 29'''",
+     "need": "\n* '''Total For Rank 25:''' 142,416<br>'''To Rank Up:''' 33,664\n* '''Total For Rank 26:''' 186,150<br>'''To Rank Up:''' 43,734\n* '''Total For Rank 27:''' 242,889<br>'''To Rank Up:''' 56,739\n* '''Total For Rank 28:''' 316,414<br>'''To Rank Up:''' 73,525\n* '''Total For Rank 29:''' 411,580<br>'''To Rank Up:''' 95,166",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 13.png"
+    },
+    {
+     "picture": 13,
+     "tier": 14,
+     "label": "'''Ranks 30 ~ 34'''",
+     "need": "\n* '''Total For Rank 30:''' 534,627<br>'''To Rank Up:''' 123,047\n* '''Total For Rank 31:''' 693,564<br>'''To Rank Up:''' 158,937\n* '''Total For Rank 32:''' 898,663<br>'''To Rank Up:''' 205,099\n* '''Total For Rank 33:''' 1,163,097<br>'''To Rank Up:''' 264,434\n* '''Total For Rank 34:''' 1,503,744<br>'''To Rank Up:''' 340,647",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 14.png"
+    },
+    {
+     "picture": 14,
+     "tier": 15,
+     "label": "'''Ranks 35 ~ 39'''",
+     "need": "\n* '''Total For Rank 35:''' 1,942,219<br>'''To Rank Up:''' 438,475\n* '''Total For Rank 36:''' 2,506,190<br>'''To Rank Up:''' 563,971\n* '''Total For Rank 37:''' 3,231,054<br>'''To Rank Up:''' 724,864\n* '''Total For Rank 38:''' 4,162,074<br>'''To Rank Up:''' 931,020\n* '''Total For Rank 39:''' 5,357,105<br>'''To Rank Up:''' 1,195,031",
+     "box": null,
+     "rank_file": "Elegant Seashell Tier 15.png"
+    },
+    {
+     "picture": 15,
+     "tier": 16,
+     "label": "'''Ranks 40+'''",
+     "need": "\n* '''Total For Rank 40:''' 6,890,065<br>'''To Rank Up:''' 1,532,960\n* '''Total For Rank 41:''' 8,855,349<br>'''To Rank Up:''' 1,965,284\n* '''Total For Rank 42:''' 11,373,459<br>'''To Rank Up:''' 2,518,110\n* '''Total For Rank 43:''' 14,598,161<br>'''To Rank Up:''' 3,224,702\n* '''Total For Rank 44:''' 18,725,596<br>'''To Rank Up:''' 4,127,435\n* '''Total For Rank 45:''' 24,005,863<br>'''To Rank Up:''' 5,280,267",
+     "box": {
+      "name": "shellRank",
+      "label": "Rank",
+      "least": 46,
+      "outputs": [
+       [
+        "Total",
+        "ifless(L - 1, 1, 0, ceil((15 * (L - 1) + pow(5 * (L - 1), 1.2)) * pow(1.25, L - 1) - 17))",
+        "full"
+       ],
+       [
+        "To Rank Up",
+        "ifless(L - 1, 1, 0, ceil((15 * (L - 1) + pow(5 * (L - 1), 1.2)) * pow(1.25, L - 1) - 17)) - ifless((L - 1) - 1, 1, 0, ceil((15 * ((L - 1) - 1) + pow(5 * ((L - 1) - 1), 1.2)) * pow(1.25, (L - 1) - 1) - 17))",
+        "full"
+       ]
+      ]
+     },
+     "rank_file": "Elegant Seashell Tier 16.png"
+    }
+   ],
+   "fields": [
+    "box",
+    "label",
+    "need",
+    "picture",
+    "rank_file",
+    "tier"
+   ]
+  },
+  "fertilizer": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Gaming Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Sprout Value",
+     "number": 1,
+     "max_level": null,
+     "effect_text": "Sprouts give '''{(1 + 4 × level) × 1.065^level}''' bits when collected. This is known as their 'base value'.",
+     "effect_formula": "(1 + 4 * L) * pow(1.065, L)",
+     "effect_format": "bits",
+     "effect_unit": null,
+     "cost_formula": "(1 + (3 * L + pow(L, 2))) * pow(min(1.25, max(1.13, 1 + 132 / 1000)) + max(0, min(0.15, 0.18 * (L - 50) / (L + 100))), L)",
+     "first_cost": 1,
+     "server_note": "<br><small>Priced with the game server's GamingFertCostExpA of 132, read 14 December 2026; the developer can change it without a patch.</small>",
+     "picture_file": "Gaming Fertilizer 1.png"
+    },
+    {
+     "name": "Sprout Speed",
+     "number": 2,
+     "max_level": null,
+     "effect_text": "Sprouts grow back every '''{5,000 ÷ (1 + 0.02 × level)}''' seconds on average. This time is also 1 growth cycle.",
+     "effect_formula": "5000 / (1 + 2 * L / 100)",
+     "effect_format": "full",
+     "effect_unit": " seconds",
+     "cost_formula": "(2 + (5 * L + pow(L, 2))) * pow(1.22, L)",
+     "first_cost": 2,
+     "server_note": null,
+     "picture_file": "Gaming Fertilizer 2.png"
+    },
+    {
+     "name": "Sprout Capacity",
+     "number": 3,
+     "max_level": 21,
+     "effect_text": "Your garden can hold up to '''{3 + level, at most 24}''' sprouts. Current storage shown in top left.",
+     "effect_formula": "jsround(min(24, 3 + L))",
+     "effect_format": "full",
+     "effect_unit": " sprouts",
+     "cost_formula": "ifless(L, 11, (25 * (L + 1) + pow(L + 1, 3)) * pow(5 + 3.7 * L, L), 9999 * pow(10, 39 + 2 * L))",
+     "first_cost": 26,
+     "server_note": null,
+     "picture_file": "Gaming Fertilizer 3.png"
+    }
+   ],
+   "fields": [
+    "cost_formula",
+    "effect_format",
+    "effect_formula",
+    "effect_text",
+    "effect_unit",
+    "first_cost",
+    "max_level",
+    "name",
+    "number",
+    "picture_file",
+    "server_note"
+   ]
+  },
+  "mutate": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Gaming Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Mutation (Upgrade)",
+     "effect_formula": "floor(10000 * (0.13 + 0.11 * L / (150 + L))) / 100",
+     "effect_format": "full",
+     "effect_unit": "%",
+     "cost_formula": "(25 + (10 * (L + 1) + pow(L + 1, 2))) * pow(1.3, L)",
+     "first_cost": 36,
+     "first_effect": 13
+    }
+   ],
+   "fields": [
+    "cost_formula",
+    "effect_format",
+    "effect_formula",
+    "effect_unit",
+    "first_cost",
+    "first_effect",
+    "name"
+   ]
+  },
+  "bogLog": {
+   "key": "guess",
+   "rows": [
+    {
+     "guess": 1,
+     "hours": 1,
+     "hours_unit": " Hour",
+     "safe": 0.9,
+     "multi": 1
+    },
+    {
+     "guess": 2,
+     "hours": 1,
+     "hours_unit": " Hour",
+     "safe": 0.9,
+     "multi": 1.2
+    },
+    {
+     "guess": 3,
+     "hours": 2,
+     "hours_unit": " Hours",
+     "safe": 0.9,
+     "multi": 1.44
+    },
+    {
+     "guess": 4,
+     "hours": 3,
+     "hours_unit": " Hours",
+     "safe": 0.8,
+     "multi": 1.728
+    },
+    {
+     "guess": 5,
+     "hours": 5,
+     "hours_unit": " Hours",
+     "safe": 0.7,
+     "multi": 2.0736
+    },
+    {
+     "guess": 6,
+     "hours": 8,
+     "hours_unit": " Hours",
+     "safe": 0.6,
+     "multi": 2.48832
+    },
+    {
+     "guess": 7,
+     "hours": 12,
+     "hours_unit": " Hours",
+     "safe": 0.5,
+     "multi": 2.985984
+    },
+    {
+     "guess": 8,
+     "hours": 24,
+     "hours_unit": " Hours",
+     "safe": 0.30000000000000004,
+     "multi": 3.5831808
+    },
+    {
+     "guess": 9,
+     "hours": 36,
+     "hours_unit": " Hours",
+     "safe": 0.19999999999999996,
+     "multi": 4.29981696
+    },
+    {
+     "guess": 10,
+     "hours": 72,
+     "hours_unit": " Hours",
+     "safe": 0.09999999999999998,
+     "multi": 5.159780352
+    },
+    {
+     "guess": 11,
+     "hours": 96,
+     "hours_unit": " Hours",
+     "safe": 0.09999999999999998,
+     "multi": 6.191736422
+    },
+    {
+     "guess": 12,
+     "hours": 96,
+     "hours_unit": " Hours",
+     "safe": 0.09999999999999998,
+     "multi": 7.430083707
+    },
+    {
+     "guess": 13,
+     "hours": 120,
+     "hours_unit": " Hours",
+     "safe": 0.09999999999999998,
+     "multi": 8.916100448
+    }
+   ],
+   "fields": [
+    "guess",
+    "hours",
+    "hours_unit",
+    "multi",
+    "safe"
+   ]
+  },
+  "imports": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Gaming Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Little Sprinkler",
+     "flavour": "A small metal sprinkler, and a trusty ally to have in the garden. It's heart is in the right place, but it won't do much if your garden has no space.",
+     "effect": "Instantly grows sprouts when activated.<br>Recharges over time.",
+     "bonus": "Recharges +'''{1 per level}'''% faster",
+     "bonus_formula": "jsround(L)",
+     "bonus_unit": "%",
+     "unlock_cost": 200000,
+     "cost_formula": "2 * pow(10, 5) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports Little Splinker.png"
+    },
+    {
+     "name": "Dirty Shovel",
+     "flavour": "It may be rusty and old, but this reliable tool can find pure gold! With rumors of a million multiplier nugget, this is sure to come in handy!",
+     "effect": "Digs up gold nuggets when activated.<br>Only the biggest nugget found affects Bits multi",
+     "bonus": "+'''{floor(10 × (1 + pow(60 × level ÷ (250 + level), 1.7))) ÷ 10}'''% big nugget luck",
+     "bonus_formula": "floor(10 * (1 + pow(60 * L / (250 + L), 1.7))) / 10",
+     "bonus_unit": "%",
+     "unlock_cost": 3000000,
+     "cost_formula": "3 * pow(10, 6) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports Dirty Shovel.png"
+    },
+    {
+     "name": "Autumn Squirrel",
+     "flavour": "Everyones favorite garden rodent, other than the King Rat of Olde. This furry fella just cant help but gather all the nuts it can find!",
+     "effect": "Gives all acorns it has found since your last visit.<br>Acorns are spent in the Acorn Shop",
+     "bonus": "+'''{5 per level}'''% acorns found",
+     "bonus_formula": "jsround(5 * L)",
+     "bonus_unit": "%",
+     "unlock_cost": 500000000,
+     "cost_formula": "5 * pow(10, 8) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports Autumn Squirrel.png"
+    },
+    {
+     "name": "Elegant Seashell",
+     "flavour": "The seashell emits a soothing ocean noise. The good vibes stop once you realize that ninja tsunamis will use this as a distraction to sneak up on you.",
+     "effect": "Boosts Bits from plants based on Shell Rank.<br>Increase Shell Rank when enough plants evolve.",
+     "bonus": "+'''{1 per level}'''% Bits per Rank",
+     "bonus_formula": "jsround(L)",
+     "bonus_unit": "%",
+     "unlock_cost": 1000000000000,
+     "cost_formula": "1 * pow(10, 12) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports Elegant Seashell.png"
+    },
+    {
+     "name": "Kitsune Roxie",
+     "flavour": "Totally kawaii, totally enjoys sleeping! IMPORTANT: Kitsune Rock cannot be toggled while plants are unpicked.",
+     "effect": "Plants grow 4x faster but all give 3x less Bits<br>Tap rock to turn this effect ON or OFF",
+     "bonus": "+'''{1 per level}'''% faster active bonus",
+     "bonus_formula": "jsround(L)",
+     "bonus_unit": "%",
+     "unlock_cost": 1500000000000000,
+     "cost_formula": "15 * pow(10, 14) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports Kitsune Roxie.png"
+    },
+    {
+     "name": "Bog Log",
+     "flavour": "Underneath each log lies either a star, which will give you instant garden growth, or death, which will end your career as a log flipper.",
+     "effect": "Lets you play the Log Minigame, which<br>awards Instant Progress if you find stars!",
+     "bonus": "'''{floor(60 × level ÷ (100 + level) × 10) ÷ 10}'''% chance for free game",
+     "bonus_formula": "floor(60 * L / (100 + L) * 10) / 10",
+     "bonus_unit": "%",
+     "unlock_cost": 8e+18,
+     "cost_formula": "80 * pow(10, 17) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports Bog Log.png"
+    },
+    {
+     "name": "POiNG Controller",
+     "flavour": "Retro technology capable of moving a rectangle into the direct path of a circle, in the hopes that the opposing rectangle wont do it as well.",
+     "effect": "Lets you play POiNG, and adds a new<br>Bits Multi based on your Highscore",
+     "bonus": "No bonus. It's all skill.",
+     "bonus_formula": null,
+     "bonus_unit": null,
+     "unlock_cost": 3.75e+23,
+     "cost_formula": "375 * pow(10, 21) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports Pong Controller.png"
+    },
+    {
+     "name": "Immortal Snail",
+     "flavour": "This snail will slowly drive you crazy. With each Lv, the snail grows stronger, and thanks to the Snail Sprout Treaty of 1951, your garden does too.",
+     "effect": "Every day, the snail will collect mail.<br>Spend the mail to upgrade the snail.",
+     "bonus": "+'''{1 per level}'''% chance for 2x daily mail",
+     "bonus_formula": "jsround(L)",
+     "bonus_unit": "%",
+     "unlock_cost": 6.11e+29,
+     "cost_formula": "611 * pow(10, 27) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports Immortal Snail.png"
+    },
+    {
+     "name": "King Rat of Olde",
+     "flavour": "He used to rule the garden... IMPORTANT INFO: Higher evolved Royale Sprouts have higher chances of finding new Crowns!",
+     "effect": "Boosts Bits for every Crown found,<br>and generates King Tokens to spend on upgrades",
+     "bonus": "+'''{1 per level}'''% chance to find Crowns",
+     "bonus_formula": "jsround(L)",
+     "bonus_unit": "%",
+     "unlock_cost": 1e+50,
+     "cost_formula": "1 * pow(10, 50) / 4 * pow(1.4, L)",
+     "picture_file": "Gaming Imports King Rat of Olde.png"
+    }
+   ],
+   "fields": [
+    "bonus",
+    "bonus_formula",
+    "bonus_unit",
+    "cost_formula",
+    "effect",
+    "flavour",
+    "name",
+    "picture_file",
+    "unlock_cost"
+   ]
+  },
+  "acornShop": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Gaming Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Autumn Squirrel (Upgrade 1)",
+     "number": 1,
+     "bonus": "x'''{1 + 8 × level ÷ (250 + level)}''' Bits",
+     "bonus_formula": "1 + 8 * L / (250 + L)",
+     "bonus_unit": "x",
+     "cost_formula": "1 + L + 2 * max(0, L - 5)"
+    },
+    {
+     "name": "Autumn Squirrel (Upgrade 2)",
+     "number": 2,
+     "bonus": "+'''{(3 × level)^0.8}'''% faster",
+     "bonus_formula": "pow(3 * L, 0.8)",
+     "bonus_unit": "%",
+     "cost_formula": "1 + L + 2 * max(0, L - 5)"
+    },
+    {
+     "name": "Autumn Squirrel (Upgrade 3)",
+     "number": 3,
+     "bonus": "Luck by +'''{level^0.8}'''%",
+     "bonus_formula": "pow(L, 0.8)",
+     "bonus_unit": "%",
+     "cost_formula": "4 + L + 3 * max(0, L - 5)"
+    }
+   ],
+   "constant": {
+    "unit": " Acorns"
+   },
+   "fields": [
+    "bonus",
+    "bonus_formula",
+    "bonus_unit",
+    "cost_formula",
+    "name",
+    "number",
+    "unit"
+   ]
+  },
+  "kingRat": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Gaming Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "King Rat of Olde (Upgrade 1)",
+     "number": 1,
+     "bonus": "+'''{5 per level}'''% extra King Tokens/hr",
+     "bonus_formula": "5 * L",
+     "bonus_unit": "%"
+    },
+    {
+     "name": "King Rat of Olde (Upgrade 2)",
+     "number": 2,
+     "bonus": "'''{1 + 0.03 per level}'''x Palette Luck Multi",
+     "bonus_formula": "1 + (3 * L) / 100",
+     "bonus_unit": "x"
+    },
+    {
+     "name": "King Rat of Olde (Upgrade 3)",
+     "number": 3,
+     "bonus": "'''{1 + 0.02 per level}'''x chance to find Crowns",
+     "bonus_formula": "1 + (2 * L) / 100",
+     "bonus_unit": "x"
+    }
+   ],
+   "constant": {
+    "cost_formula": "2 * (pow(1.15, L) + L)",
+    "unit": " King Tokens"
+   },
+   "fields": [
+    "bonus",
+    "bonus_formula",
+    "bonus_unit",
+    "cost_formula",
+    "name",
+    "number",
+    "unit"
+   ]
+  },
+  "snails": {
+   "key": "rank",
+   "rows": [
+    {
+     "rank": 0,
+     "title": "Buckie Dumbo Snail",
+     "level": 0,
+     "success": 1,
+     "reset": 0,
+     "multi": 1
+    },
+    {
+     "rank": 1,
+     "title": "Newbie Snail",
+     "level": 1,
+     "success": 0.9,
+     "reset": 0.04971668362306736,
+     "multi": 2
+    },
+    {
+     "rank": 2,
+     "title": "Beginner Snail",
+     "level": 2,
+     "success": 0.8364195882884438,
+     "reset": 0.07993716642416615,
+     "multi": 4
+    },
+    {
+     "rank": 3,
+     "title": "30th Percentile Snail",
+     "level": 3,
+     "success": 0.7818495612185757,
+     "reset": 0.10190511587661066,
+     "multi": 8
+    },
+    {
+     "rank": 4,
+     "title": "Average Snail",
+     "level": 4,
+     "success": 0.7324144890427775,
+     "reset": 0.11925205464431032,
+     "multi": 16
+    },
+    {
+     "rank": 5,
+     "title": "Apprentice Snail",
+     "level": 5,
+     "success": 0.6864775075296295,
+     "reset": 0.13362806086006818,
+     "multi": 32
+    },
+    {
+     "rank": 6,
+     "title": "Sorta Decent Snail",
+     "level": 6,
+     "success": 0.6431486140907797,
+     "reset": 0.14592676393416237,
+     "multi": 64
+    },
+    {
+     "rank": 7,
+     "title": "Journeyman Snail",
+     "level": 7,
+     "success": 0.6018748544888946,
+     "reset": 0.15668818390528738,
+     "multi": 128
+    },
+    {
+     "rank": 8,
+     "title": "Stylish Snail",
+     "level": 8,
+     "success": 0.5622825194957042,
+     "reset": 0.16626428342425714,
+     "multi": 256
+    },
+    {
+     "rank": 9,
+     "title": "Mercenary Snail",
+     "level": 9,
+     "success": 0.5241038605947206,
+     "reset": 0.17489755493952952,
+     "multi": 512
+    },
+    {
+     "rank": 10,
+     "title": "Platoon Leader Snail",
+     "level": 10,
+     "success": 0.4871386160086352,
+     "reset": 0.1827623403654688,
+     "multi": 1024
+    },
+    {
+     "rank": 11,
+     "title": "Slime Master Snail",
+     "level": 11,
+     "success": 0.4512319648781895,
+     "reset": 0.18998828850807947,
+     "multi": 2048
+    },
+    {
+     "rank": 12,
+     "title": "Top Grill Chef Snail",
+     "level": 12,
+     "success": 0.4162610337313032,
+     "reset": 0.1966744943165759,
+     "multi": 4096
+    },
+    {
+     "rank": 13,
+     "title": "Prom King Snail",
+     "level": 13,
+     "success": 0.3821261998140536,
+     "reset": 0.20289844231188248,
+     "multi": 8192
+    },
+    {
+     "rank": 14,
+     "title": "Spiral Ruler Snail",
+     "level": 14,
+     "success": 0.3487452478457014,
+     "reset": 0.20872189240700245,
+     "multi": 16384
+    },
+    {
+     "rank": 15,
+     "title": "15 Star General Snail",
+     "level": 15,
+     "success": 0.31604930699742895,
+     "reset": 0.21419488439504697,
+     "multi": 32768
+    },
+    {
+     "rank": 16,
+     "title": "Presidential Snail",
+     "level": 16,
+     "success": 0.2839799432576221,
+     "reset": 0.21935854060774163,
+     "multi": 65536
+    },
+    {
+     "rank": 17,
+     "title": "Champion Snail",
+     "level": 17,
+     "success": 0.25248702702256276,
+     "reset": 0.22424707582414416,
+     "multi": 131072
+    },
+    {
+     "rank": 18,
+     "title": "Demigodly Snail",
+     "level": 18,
+     "success": 0.22152713584144246,
+     "reset": 0.22888926957867195,
+     "multi": 262144
+    },
+    {
+     "rank": 19,
+     "title": "Super Champion Snail",
+     "level": 19,
+     "success": 0.1910623357908423,
+     "reset": 0.2333095649679735,
+     "multi": 524288
+    },
+    {
+     "rank": 20,
+     "title": "Mr Worldwide Snail",
+     "level": 20,
+     "success": 0.1610592365573401,
+     "reset": 0.23752890237267366,
+     "multi": 1048576
+    },
+    {
+     "rank": 21,
+     "title": "God Snail",
+     "level": 21,
+     "success": 0.1314882481683396,
+     "reset": 0.24156536144269758,
+     "multi": 2097152
+    },
+    {
+     "rank": 22,
+     "title": "Universal Overlord Snail",
+     "level": 22,
+     "success": 0.10232298880632495,
+     "reset": 0.24543466203025055,
+     "multi": 4194304
+    },
+    {
+     "rank": 23,
+     "title": "Questionable Ruler Of All Snail",
+     "level": 23,
+     "success": 0.07353980753999634,
+     "reset": 0.24915055976299083,
+     "multi": 8388608
+    },
+    {
+     "rank": 24,
+     "title": "Final Destination Snail",
+     "level": 24,
+     "success": 0.04511739565688355,
+     "reset": 0.2527251618255104,
+     "multi": 16777216
+    },
+    {
+     "rank": 25,
+     "title": "The Singularity Snail",
+     "level": 25,
+     "success": 0.4,
+     "reset": 0.09999999999999998,
+     "multi": 33554432
+    },
+    {
+     "rank": 26,
+     "title": "Quantum Architect Snail",
+     "level": 26,
+     "success": 0.32962771715666805,
+     "reset": 0.2407637158684236,
+     "multi": 50331648
+    },
+    {
+     "rank": 27,
+     "title": "Galaxy Breaker Snail",
+     "level": 27,
+     "success": 0.28469600411652773,
+     "reset": 0.3321200885666803,
+     "multi": 75497472
+    },
+    {
+     "rank": 28,
+     "title": "Infinite Jester Snail",
+     "level": 28,
+     "success": 0.2510016706590329,
+     "reset": 0.40134185544193357,
+     "multi": 113246208
+    },
+    {
+     "rank": 29,
+     "title": "Time Lord Supreme Snail",
+     "level": 29,
+     "success": 0.22377709999960838,
+     "reset": 0.4577015094080382,
+     "multi": 169869312
+    },
+    {
+     "rank": 30,
+     "title": "Spicy Flavortown Snail",
+     "level": 30,
+     "success": 0.20080004558773223,
+     "reset": 0.5055578906294574,
+     "multi": 254803968
+    },
+    {
+     "rank": 31,
+     "title": "Legendary Bigshot Snail",
+     "level": 31,
+     "success": 0.18084339615095568,
+     "reset": 0.5473335439674146,
+     "multi": 382205952
+    },
+    {
+     "rank": 32,
+     "title": "Turbo Wizard Snail",
+     "level": 32,
+     "success": 0.16315380018975678,
+     "reset": 0.5845235706290491,
+     "multi": 573308928
+    },
+    {
+     "rank": 33,
+     "title": "Mythic Overdrive Snail",
+     "level": 33,
+     "success": 0.1472336557885624,
+     "reset": 0.6181199126495641,
+     "multi": 859963392
+    },
+    {
+     "rank": 34,
+     "title": "Dimension Bender Snail",
+     "level": 34,
+     "success": 0.1327361375524435,
+     "reset": 0.6488166189124814,
+     "multi": 1289945088
+    },
+    {
+     "rank": 35,
+     "title": "Cosmic Tyrant Snail",
+     "level": 35,
+     "success": 0.11940932943009008,
+     "reset": 0.6771195314325108,
+     "multi": 1934917632
+    },
+    {
+     "rank": 36,
+     "title": "The Grand Unifier Snail",
+     "level": 36,
+     "success": 0.10706417018726866,
+     "reset": 0.7034094421826432,
+     "multi": 2902376448
+    },
+    {
+     "rank": 37,
+     "title": "Oblivion Sovereign Snail",
+     "level": 37,
+     "success": 0.0955549488995795,
+     "reset": 0.727980643744265,
+     "multi": 4353564672
+    },
+    {
+     "rank": 38,
+     "title": "Reality Shaper Snail",
+     "level": 38,
+     "success": 0.08476686245254206,
+     "reset": 0.7510655917172825,
+     "multi": 6530347008
+    },
+    {
+     "rank": 39,
+     "title": "Eternal Monarch Snail",
+     "level": 39,
+     "success": 0.07460776322243823,
+     "reset": 0.7728513040189476,
+     "multi": 9795520512
+    },
+    {
+     "rank": 40,
+     "title": "Starlight Titan Snail",
+     "level": 40,
+     "success": 0.06500250440740019,
+     "reset": 0.7934906247250543,
+     "multi": 14693280770
+    },
+    {
+     "rank": 41,
+     "title": "Chaos Incarnate Snail",
+     "level": 41,
+     "success": 0.055888956300478965,
+     "reset": 0.8131101769001924,
+     "multi": 22039921150
+    },
+    {
+     "rank": 42,
+     "title": "Alpha And Omega Snail",
+     "level": 42,
+     "success": 0.047215131831693236,
+     "reset": 0.8318161126879636,
+     "multi": 33059881730
+    },
+    {
+     "rank": 43,
+     "title": "Prism Dominator Snail",
+     "level": 43,
+     "success": 0.038937068860667945,
+     "reset": 0.8496983576854354,
+     "multi": 49589822590
+    },
+    {
+     "rank": 44,
+     "title": "Hypernova Kingpin Snail",
+     "level": 44,
+     "success": 0.031017241172510146,
+     "reset": 0.8668338013893705,
+     "multi": 74384733890
+    },
+    {
+     "rank": 45,
+     "title": "Paradox Commander Snail",
+     "level": 45,
+     "success": 0.023423346687406865,
+     "reset": 0.8832887343786583,
+     "multi": 111577100800
+    },
+    {
+     "rank": 46,
+     "title": "Dream Eater Prime Snail",
+     "level": 46,
+     "success": 0.016127369865848395,
+     "reset": 0.8991207370456183,
+     "multi": 167365651200
+    },
+    {
+     "rank": 47,
+     "title": "Supreme Existential Snail",
+     "level": 47,
+     "success": 0.009104846777359343,
+     "reset": 0.9143801623211282,
+     "multi": 251048476900
+    },
+    {
+     "rank": 48,
+     "title": "Beyond Imagination Snail",
+     "level": 48,
+     "success": 0.0023342822263905383,
+     "reset": 0.9291113133227885,
+     "multi": 376572715300
+    },
+    {
+     "rank": 49,
+     "title": "Origin Of All Snail",
+     "level": 49,
+     "success": 0,
+     "reset": 0.9433533886488655,
+     "multi": 564859073000
+    },
+    {
+     "rank": 50,
+     "title": "The Absolute Unit Snail",
+     "level": 50,
+     "success": 0,
+     "reset": 0.9571412485195762,
+     "multi": 847288609400
+    },
+    {
+     "rank": 51,
+     "title": "Uhh Snail",
+     "level": 51,
+     "success": 0,
+     "reset": 0.970506041228622,
+     "multi": 847288609400
+    },
+    {
+     "rank": 52,
+     "title": "Huh Snail",
+     "level": 52,
+     "success": 0,
+     "reset": 0.9834757195499048,
+     "multi": 847288609400
+    },
+    {
+     "rank": 53,
+     "title": "Wow Snail",
+     "level": 53,
+     "success": 0,
+     "reset": 0.9960754696292632,
+     "multi": 847288609400
+    },
+    {
+     "rank": 54,
+     "title": "No Way Snail",
+     "level": 54,
+     "success": 0,
+     "reset": 1,
+     "multi": 847288609400
+    },
+    {
+     "rank": 55,
+     "title": "Beter Griffin Snail",
+     "level": 55,
+     "success": 0,
+     "reset": 1,
+     "multi": 847288609400
+    }
+   ],
+   "fields": [
+    "level",
+    "multi",
+    "rank",
+    "reset",
+    "success",
+    "title"
+   ]
+  },
+  "max_levels": {
+   "key": "key",
+   "values": {
+    "snail": {
+     "base": 25,
+     "adds": 25,
+     "most": 50,
+     "sources": [
+      {
+       "name": "Snail Genesis",
+       "system": "Gaming Superbits (Duperbits)",
+       "page": "Gaming",
+       "text": "The Immortal Snail now has +10 Max LV",
+       "times": 10,
+       "fixed": 10,
+       "most": 10
+      },
+      {
+       "name": "Snail Omega",
+       "system": "Gaming Superbits (Duperbits)",
+       "page": "Gaming",
+       "text": "The Immortal Snail now has +5 Max LV",
+       "times": 5,
+       "fixed": 5,
+       "most": 5
+      },
+      {
+       "name": "Snail Zenith",
+       "system": "Gaming Superbits (Duperbits)",
+       "page": "Gaming",
+       "text": "The Immortal Snail now has +10 Max LV",
+       "times": 10,
+       "fixed": 10,
+       "most": 10
+      }
+     ]
+    }
+   },
+   "rows": [],
+   "fields": []
+  },
+  "crownOdds": {
+   "key": "evolution",
+   "rows": [
+    {
+     "evolution": 0,
+     "stage": 1,
+     "chance": 0.05,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 0) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 1,
+     "stage": 2,
+     "chance": 0.07500000000000001,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 1) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 2,
+     "stage": 3,
+     "chance": 0.1125,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 2) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 3,
+     "stage": 4,
+     "chance": 0.16875,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 3) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 4,
+     "stage": 5,
+     "chance": 0.253125,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 4) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 5,
+     "stage": 6,
+     "chance": 0.3796875,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 5) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 6,
+     "stage": 7,
+     "chance": 0.56953125,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 6) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 7,
+     "stage": 8,
+     "chance": 0.8542968750000001,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 7) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 8,
+     "stage": 9,
+     "chance": 1,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 8) * crownmulti / 100) / pow(1.111, L)"
+    },
+    {
+     "evolution": 9,
+     "stage": 10,
+     "chance": 1,
+     "with_formula": "100 * min(1, 0.05 * pow(1.5, 9) * crownmulti / 100) / pow(1.111, L)"
+    }
+   ],
+   "fields": [
+    "chance",
+    "evolution",
+    "stage",
+    "with_formula"
+   ]
+  },
+  "crownGrid": {
+   "key": "plant",
+   "rows": [
+    {
+     "plant": 0,
+     "e0": 0.0652,
+     "e1": 0.05867999999999999,
+     "e2": 0.052812,
+     "e3": 0.0475308,
+     "e4": 0.04277771999999999,
+     "e5": 0.038499948,
+     "e6": 0.0346499532,
+     "e7": 0.031184957879999996,
+     "e8": 0.028066462092,
+     "e9": 0.2525981588280001,
+     "plant_file": "Gaming Plant 0.gif"
+    },
+    {
+     "plant": 1,
+     "e0": 0.022689599999999994,
+     "e1": 0.020420639999999993,
+     "e2": 0.018378575999999997,
+     "e3": 0.016540718399999998,
+     "e4": 0.014886646559999996,
+     "e5": 0.013397981903999998,
+     "e6": 0.012058183713599997,
+     "e7": 0.010852365342239998,
+     "e8": 0.009767128808016,
+     "e9": 0.08790415927214401,
+     "plant_file": "Gaming Plant 1.gif"
+    },
+    {
+     "plant": 2,
+     "e0": 0.007895980799999997,
+     "e1": 0.007106382719999998,
+     "e2": 0.006395744447999998,
+     "e3": 0.005756170003199999,
+     "e4": 0.005180553002879998,
+     "e5": 0.004662497702591999,
+     "e6": 0.004196247932332799,
+     "e7": 0.003776623139099519,
+     "e8": 0.003398960825189568,
+     "e9": 0.030590647426706117,
+     "plant_file": "Gaming Plant 2.gif"
+    },
+    {
+     "plant": 3,
+     "e0": 0.002747801318399999,
+     "e1": 0.002473021186559999,
+     "e2": 0.0022257190679039994,
+     "e3": 0.0020031471611135993,
+     "e4": 0.0018028324450022394,
+     "e5": 0.0016225492005020156,
+     "e6": 0.001460294280451814,
+     "e7": 0.0013142648524066326,
+     "e8": 0.0011828383671659696,
+     "e9": 0.010645545304493728,
+     "plant_file": "Gaming Plant 3.gif"
+    },
+    {
+     "plant": 4,
+     "e0": 0.0009562348588031994,
+     "e1": 0.0008606113729228795,
+     "e2": 0.0007745502356305916,
+     "e3": 0.0006970952120675325,
+     "e4": 0.0006273856908607791,
+     "e5": 0.0005646471217747014,
+     "e6": 0.0005081824095972312,
+     "e7": 0.000457364168637508,
+     "e8": 0.0004116277517737573,
+     "e9": 0.0037046497659638166,
+     "plant_file": "Gaming Plant 4.gif"
+    },
+    {
+     "plant": 5,
+     "e0": 0.00033276973086351344,
+     "e1": 0.0002994927577771621,
+     "e2": 0.0002695434819994459,
+     "e3": 0.00024258913379950132,
+     "e4": 0.00021833022041955116,
+     "e5": 0.00019649719837759607,
+     "e6": 0.00017684747853983644,
+     "e7": 0.0001591627306858528,
+     "e8": 0.00014324645761726754,
+     "e9": 0.0012892181185554083,
+     "plant_file": "Gaming Plant 5.gif"
+    },
+    {
+     "plant": 6,
+     "e0": 0.00011580386634050265,
+     "e1": 0.00010422347970645238,
+     "e2": 9.380113173580715e-05,
+     "e3": 8.442101856222645e-05,
+     "e4": 7.597891670600379e-05,
+     "e5": 6.838102503540342e-05,
+     "e6": 6.154292253186308e-05,
+     "e7": 5.538863027867677e-05,
+     "e8": 4.98497672508091e-05,
+     "e9": 0.000448647905257282,
+     "plant_file": "Gaming Plant 6.gif"
+    },
+    {
+     "plant": 7,
+     "e0": 4.029974548649492e-05,
+     "e1": 3.626977093784543e-05,
+     "e2": 3.264279384406089e-05,
+     "e3": 2.93785144596548e-05,
+     "e4": 2.6440663013689317e-05,
+     "e5": 2.379659671232039e-05,
+     "e6": 2.1416937041088348e-05,
+     "e7": 1.9275243336979514e-05,
+     "e8": 1.7347719003281567e-05,
+     "e9": 0.0001561294710295341,
+     "plant_file": "Gaming Plant 7.gif"
+    },
+    {
+     "plant": 8,
+     "e0": 1.4024311429300232e-05,
+     "e1": 1.262188028637021e-05,
+     "e2": 1.1359692257733188e-05,
+     "e3": 1.022372303195987e-05,
+     "e4": 9.201350728763883e-06,
+     "e5": 8.281215655887495e-06,
+     "e6": 7.453094090298745e-06,
+     "e7": 6.707784681268871e-06,
+     "e8": 6.037006213141985e-06,
+     "e9": 5.433305591827787e-05,
+     "plant_file": "Gaming Plant 8.gif"
+    },
+    {
+     "plant": 9,
+     "e0": 7.485368676988468e-06,
+     "e1": 6.736831809289621e-06,
+     "e2": 6.063148628360659e-06,
+     "e3": 5.456833765524593e-06,
+     "e4": 4.9111503889721335e-06,
+     "e5": 4.420035350074921e-06,
+     "e6": 3.978031815067429e-06,
+     "e7": 3.580228633560686e-06,
+     "e8": 3.2222057702046175e-06,
+     "e9": 2.8999851931841565e-05,
+     "plant_file": "Gaming Plant 9.gif"
+    }
+   ],
+   "fields": [
+    "e0",
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "plant",
+    "plant_file"
+   ]
+  },
+  "crownRules": {
+   "key": "rule",
+   "rows": [
+    {
+     "rule": 1,
+     "text": "Collecting a Royale plant rolls the crown chance for the plant's evolution (Crown Chance By Evolution, below)."
+    },
+    {
+     "rule": 2,
+     "text": "If it hits, the game picks the crown's plant: it rolls up to 9 times, stopping at the first miss, each roll hitting 34.8% of the time. The plant is one more than the hits: plant n is picked with chance 34.8%<sup>n − 1</sup> × 65.2%, and plant 10 with 34.8%<sup>9</sup>."
+    },
+    {
+     "rule": 3,
+     "text": "It picks the crown's evolution the same way, each roll hitting 90%: evolution n with chance 90%<sup>n − 1</sup> × 10%, and evolution 10 with 90%<sup>9</sup> (Where A Found Crown Lands)."
+    },
+    {
+     "rule": 4,
+     "text": "The crown is kept only if the Log Book shows that plant at that evolution and it is not reclaimed yet; otherwise it is lost, and nothing is rolled again."
+    },
+    {
+     "rule": 5,
+     "text": "The King Rat screen shows the chance as \"1 in N\": one over the evolution 1 chance, times 1.111 for every crown reclaimed. The calculator below gives the same estimate at every evolution."
+    }
+   ],
+   "fields": [
+    "rule",
+    "text"
+   ]
+  },
+  "paletteTips": {
+   "key": "number",
+   "notes": {
+    "page": "Data:Gaming Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "number": 1,
+     "tip": "YOU HAVE NO COLOURS ON YOUR PALETTE!!! Double click a colour to start growing colourful plants!"
+    },
+    {
+     "number": 2,
+     "tip": "Click the VIEW button in the top right to see Colour Levels, and click it again to see the chance to level them up!"
+    },
+    {
+     "number": 3,
+     "tip": "You level up colours by harvesting plants of that colour. Doing so permanently increases their bonus!"
+    },
+    {
+     "number": 4,
+     "tip": "All colour bonuses are permanent, and apply to all characters, always! Yes, even when the colour isn't equipped!"
+    },
+    {
+     "number": 5,
+     "tip": "Highly Evolved plants have more palette luck! More Specifically, starting with 0 Evo: 1x luck, 1.5x luck, 2x luck, 3x luck, 5x luck, 10x luck, 25x luck, 100x luck!"
+    },
+    {
+     "number": 6,
+     "tip": "Plants only unlock the colours next to its own colour on the Palette board."
+    },
+    {
+     "number": 7,
+     "tip": "Palette Luck is a multiplier boost to your chance of finding new colours and your chance of leveling up colours."
+    },
+    {
+     "number": 8,
+     "tip": "Toggling the Palette ON and OFF will auto harvest all of your plants, for obvious reasons..."
+    }
+   ],
+   "fields": [
+    "number",
+    "tip"
+   ]
+  }
+ }
+}

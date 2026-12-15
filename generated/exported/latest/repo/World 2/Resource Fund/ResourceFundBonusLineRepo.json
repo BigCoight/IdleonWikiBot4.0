@@ -1,0 +1,16 @@
+{
+  "0:0": {"fund": 0, "line": 0, "text": "+{ Base Mining Efficiency", "skill": "Mining"},
+  "0:1": {"fund": 0, "line": 1, "text": "+{% Mining Efficiency", "skill": "Mining"},
+  "0:2": {"fund": 0, "line": 2, "text": "+}x Mining Efficiency", "skill": "Mining"},
+  "0:3": {"fund": 0, "line": 3, "text": "+{ Carry Capacity for Ores", "skill": "Mining"},
+  "0:4": {"fund": 0, "line": 4, "text": "+{% Forge Speed", "skill": "Mining"},
+  "0:5": {"fund": 0, "line": 5, "text": "+{ Forge Capacity", "skill": "Mining"},
+  "0:6": {"fund": 0, "line": 6, "text": "+{% Mining EXP Gain", "skill": "Mining"},
+  "0:7": {"fund": 0, "line": 7, "text": "+{% Mining AFK Gains Rate", "skill": "Mining"},
+  "4:0": {"fund": 4, "line": 0, "text": "+{ Base Damage", "skill": null},
+  "4:1": {"fund": 4, "line": 1, "text": "+{% Total Damage", "skill": null},
+  "4:2": {"fund": 4, "line": 2, "text": "+{% Coins from Mobs", "skill": null},
+  "4:3": {"fund": 4, "line": 3, "text": "+{% Class EXP Gain", "skill": null},
+  "4:4": {"fund": 4, "line": 4, "text": "+{% Drop Rate", "skill": null},
+  "4:5": {"fund": 4, "line": 5, "text": "+{ Carry Cap for Mats", "skill": null}
+}

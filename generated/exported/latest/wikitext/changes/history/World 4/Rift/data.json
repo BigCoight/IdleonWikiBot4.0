@@ -1,0 +1,1560 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 4",
+ "system": "Rift",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Skill Mastery",
+       "key": "Skill Mastery",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|314}}",
+         "after": "{{Numdisplay|377}}"
+        }
+       ]
+      },
+      {
+       "name": "Eldritch Artifact",
+       "key": "Eldritch Artifact",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|192}}",
+         "after": "{{Numdisplay|279}}"
+        }
+       ]
+      },
+      {
+       "name": "Construct Mastery",
+       "key": "Construct Mastery",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|68}}",
+         "after": "{{Numdisplay|173}}"
+        }
+       ]
+      },
+      {
+       "name": "Ruby Cards",
+       "key": "Ruby Cards",
+       "fields": [
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|472}}",
+         "after": "{{Numdisplay|452}}"
+        }
+       ]
+      },
+      {
+       "name": "Rift Guy",
+       "key": "Rift Guy",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|560}}",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|574}}",
+         "after": "{{Numdisplay|259}}"
+        },
+        {
+         "label": "Opens at",
+         "before": "{{Numdisplay|66}}",
+         "after": "{{Numdisplay|71}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Celestial Skulls",
+       "key": "Celestial Skulls",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|560}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|574}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|66}}"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Bonus",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftBonus"
+    },
+    {
+     "name": "Level",
+     "new": [
+      {
+       "name": "66",
+       "key": "66",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6b4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|44477926683875430000}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "67",
+       "key": "67",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6c1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|278209431407640840000}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "68",
+       "key": "68",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6c2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|1740199993454793600000}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "69",
+       "key": "69",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6d3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|10884950959059735000000}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "70",
+       "key": "70",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift5"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|68085368248918650000000}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "71",
+       "key": "71",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "slimeG"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|425873978396986200000000}}"
+        },
+        {
+         "label": "Task",
+         "after": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE..."
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "old 66",
+       "key": "old 66",
+       "fields": [
+        {
+         "label": "Monster",
+         "before": "w6b4"
+        },
+        {
+         "label": "Health",
+         "before": "{{Numdisplay|9883983707527874}}"
+        },
+        {
+         "label": "Task",
+         "before": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE..."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Level",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftLevelRepo"
+    },
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Levels 7",
+         "after": "{{Numdisplay|65}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Levels 8",
+         "after": "{{Numdisplay|67}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Levels 6",
+         "after": "{{Numdisplay|66}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Levels 5",
+         "after": "{{Numdisplay|68}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|65}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|66}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|67}}"
+          },
+          {
+           "label": "4",
+           "before": "{{Numdisplay|68}}"
+          },
+          {
+           "label": "5",
+           "before": "{{Numdisplay|69}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Levels 3",
+         "after": "{{Numdisplay|69}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Rift Task",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftTaskRepo"
+    }
+   ],
+   "size": 20190
+  },
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Vial Mastery",
+       "key": "Vial Mastery",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Each Gold Crown Vial you have, which is the 13th and final vial you upgrade to for 1 Billion Resource, now gives you a 1.02x boost to ALL Vial Bonuses!",
+         "after": "Each Lv 13 'Gold Crown Vial' you have now gives you a 1.02x boost to ALL Vial Bonuses!"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Bonus",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftBonus"
+    }
+   ],
+   "size": 2315
+  },
+  {
+   "build": "1.17",
+   "old": "1.16",
+   "tables": [
+    {
+     "name": "Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Slime}}",
+       "key": "slimeG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "slimeG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Frog}}",
+       "key": "frogG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "frogG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mr Blueberry}}",
+       "key": "crabcakeB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "crabcakeB"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mashed Potato}}",
+       "key": "potato",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "potato"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|170}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Spooker}}",
+       "key": "rift1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift1"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Bloque}}",
+       "key": "bloque",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "bloque"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Quenchie}}",
+       "key": "glass",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "glass"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Baby Boa}}",
+       "key": "snakeG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snakeG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|270}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Soda Can}}",
+       "key": "w4b2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b2"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Slug}}",
+       "key": "rift2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift2"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mamooth}}",
+       "key": "mamoth",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "mamoth"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Suggma}}",
+       "key": "w5a1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a1"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|215}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sand Castle}}",
+       "key": "sandcastle",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sandcastle"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Gigafrog}}",
+       "key": "frogBIG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "frogBIG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|163}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sandy Pot}}",
+       "key": "jarSand",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "jarSand"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Frost Flake}}",
+       "key": "flake",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "flake"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|300}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Octodar}}",
+       "key": "w4c2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c2"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|220}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Neyeptune}}",
+       "key": "eye",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "eye"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|260}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Jocund}}",
+       "key": "rift3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift3"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Molti}}",
+       "key": "w5b1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b1"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|280}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Floofie}}",
+       "key": "sheepB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sheepB"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Moonmoon}}",
+       "key": "moonman",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "moonman"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Carrotman}}",
+       "key": "carrotO",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "carrotO"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|270}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Clammie}}",
+       "key": "w4c1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c1"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Bored Bean}}",
+       "key": "beanG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "beanG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|255}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Snowman}}",
+       "key": "snowball",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snowball"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|155}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sand Giant}}",
+       "key": "sandgiant",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sandgiant"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|295}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Hivemind}}",
+       "key": "rift4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift4"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Green Mushroom}}",
+       "key": "mushG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "mushG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|285}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Cryosnake}}",
+       "key": "snakeB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snakeB"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Dedotated Ram}}",
+       "key": "ram",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "ram"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|215}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Gelatinous Cuboid}}",
+       "key": "w4b3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b3"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|138}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mafioso}}",
+       "key": "coconut",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "coconut"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|140}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Cheese Nub}}",
+       "key": "w5a4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Flying Worm}}",
+       "key": "w4b1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b1"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Fire Spirit}}",
+       "key": "w5b5",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b5"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|136}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Ghost}}",
+       "key": "ghost",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "ghost"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Crescent Spud}}",
+       "key": "potatoB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "potatoB"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Penguin}}",
+       "key": "penguin",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "penguin"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Tremor Wurm}}",
+       "key": "w5c2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5c2"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Stalker}}",
+       "key": "rift5",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift5"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Lampar}}",
+       "key": "w5b4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|170}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Stiltmole}}",
+       "key": "w5a5",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a5"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|165}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Choccie}}",
+       "key": "w4b4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|260}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Stilted Seeker}}",
+       "key": "w4c4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sprout Spirit}}",
+       "key": "w6a1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6a1"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Maccie}}",
+       "key": "w5a2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a2"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|125}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rat}}",
+       "key": "ratB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "ratB"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Donut}}",
+       "key": "w4a3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4a3"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Baby Troll}}",
+       "key": "w6a4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6a4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Ricecake}}",
+       "key": "w6a2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6a2"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|320}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Flombeige}}",
+       "key": "w4c3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c3"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|175}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|River Spirit}}",
+       "key": "w6a3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6a3"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Purgatory Stalker}}",
+       "key": "w5b2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b2"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|260}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Lantern Spirit}}",
+       "key": "w6b2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6b2"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mama Troll}}",
+       "key": "w6b3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6b3"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Leek Spirit}}",
+       "key": "w6b4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6b4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Ceramic Spirit}}",
+       "key": "w6c1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6c1"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Skydoggie Spirit}}",
+       "key": "w6c2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6c2"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Samurai Guardian}}",
+       "key": "w6d3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6d3"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Monster",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftMonsterRepo",
+     "arrived": true
+    },
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Rift Guy",
+       "key": "Rift Guy",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|440}}",
+         "after": "{{Numdisplay|560}}"
+        },
+        {
+         "label": "Opens at",
+         "before": "{{Numdisplay|61}}",
+         "after": "{{Numdisplay|66}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Cooking Mastery",
+       "key": "Cooking Mastery",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|440}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|574}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Description",
+         "after": "The Meal Menu in W4 now has the MASTERY shelf! Gain Mastery EXP to rank up, each rank gives you Pink and Yellow PTS. Pink are spent boosting Cooking in various ways, Yellow are spent boosting Meals directly.<br>Your Max Ribbon Rank has been raised by +5"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Bonus",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftBonus"
+    },
+    {
+     "name": "Level",
+     "changed": [
+      {
+       "name": "60",
+       "key": "60",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE...",
+         "after": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "61",
+       "key": "61",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6a3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|1904837882759481.2}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "62",
+       "key": "62",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|2647724657035679}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "63",
+       "key": "63",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6b2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|3680337273279594}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "64",
+       "key": "64",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6b3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|5115668809858637}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "65",
+       "key": "65",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|7110779645703505}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "66",
+       "key": "66",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6b4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|9883983707527874}}"
+        },
+        {
+         "label": "Task",
+         "after": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE..."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Level",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftLevelRepo"
+    },
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "7",
+           "before": "{{Numdisplay|61}}"
+          },
+          {
+           "label": "8",
+           "before": "{{Numdisplay|62}}"
+          },
+          {
+           "label": "9",
+           "before": "{{Numdisplay|63}}"
+          },
+          {
+           "label": "10",
+           "before": "{{Numdisplay|64}}"
+          },
+          {
+           "label": "11",
+           "before": "{{Numdisplay|65}}"
+          },
+          {
+           "label": "12",
+           "before": "{{Numdisplay|66}}"
+          },
+          {
+           "label": "13",
+           "before": "{{Numdisplay|67}}"
+          },
+          {
+           "label": "14",
+           "before": "{{Numdisplay|68}}"
+          },
+          {
+           "label": "15",
+           "before": "{{Numdisplay|69}}"
+          },
+          {
+           "label": "16",
+           "before": "{{Numdisplay|70}}"
+          },
+          {
+           "label": "17",
+           "before": "{{Numdisplay|71}}"
+          },
+          {
+           "label": "18",
+           "before": "{{Numdisplay|72}}"
+          },
+          {
+           "label": "19",
+           "before": "{{Numdisplay|73}}"
+          },
+          {
+           "label": "20",
+           "before": "{{Numdisplay|74}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Levels 7",
+         "after": "{{Numdisplay|62}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Levels 4",
+         "after": "{{Numdisplay|64}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|59}}",
+           "after": "{{Numdisplay|65}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|66}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|67}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|68}}"
+          },
+          {
+           "label": "5",
+           "after": "{{Numdisplay|69}}"
+          },
+          {
+           "label": "6",
+           "after": "{{Numdisplay|70}}"
+          },
+          {
+           "label": "7",
+           "after": "{{Numdisplay|71}}"
+          },
+          {
+           "label": "8",
+           "after": "{{Numdisplay|72}}"
+          },
+          {
+           "label": "9",
+           "after": "{{Numdisplay|73}}"
+          },
+          {
+           "label": "10",
+           "after": "{{Numdisplay|74}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Levels 5",
+         "after": "{{Numdisplay|61}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 59 · 2) 63"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "DEFEAT ANY MONSTER HERE ON 12 CHARS. YOU'VE DONE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Task",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftTaskRepo"
+    }
+   ],
+   "size": 69295
+  }
+ ]
+}

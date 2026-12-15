@@ -1,0 +1,1193 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "nodes": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Laboratory Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Animal Farm",
+     "text": "+1% Total Damage for every different species you have bred within Mob Breeding. You just need to breed the Mob type one time for it to count! @ - @ Total Bonus: {%",
+     "anchor": "id=\"Animal Farm\"",
+     "image_file": "Animal Farm Lab Bonus.png"
+    },
+    {
+     "name": "Wired In",
+     "text": "All Uploaded Players print 2x more resources from their section of the 3D Printer. The displayed amount will NOT appear doubled, just to avoid confusion as to what your actual base Sampling Rate is, but it will be displayed in blue.",
+     "anchor": "id=\"Wired In\"",
+     "image_file": "Wired In Lab Bonus.png"
+    },
+    {
+     "name": "Gilded Cyclical Tubing",
+     "text": "All refinery cycles occur 3x faster. Faster cycles means more salts!",
+     "anchor": "id=\"Gilded Cyclical Tubing\"",
+     "image_file": "Gilded Cyclical Tubing Lab Bonus.png"
+    },
+    {
+     "name": "No Bubble Left Behind",
+     "text": "Every 24 hours, your 3 lowest level Alchemy Bubbles gets +1 Lv. This only applies to bubbles Lv 5 or higher, so it's more like 'your lowest level bubble that is at least level 5'. ALSO, it only works on the first 15 bubbles of each colour! @ Doesn't trigger on days that you don't login.",
+     "anchor": "id=\"No Bubble Left Behind\"",
+     "bubbles_least": 3,
+     "bubbles_most": 10,
+     "first_bubbles": 15,
+     "wide_bubbles": 30,
+     "wide_chance": 0.15,
+     "least_level": 2,
+     "below_level": 10000,
+     "image_file": "No Bubble Left Behind Lab Bonus.png"
+    },
+    {
+     "name": "Killer's Brightside",
+     "text": "All monster kills count for 2x more than normal for things like opening portals and Death Note. Doesn't increase resource drops or exp gain.",
+     "anchor": "id=\"Killer's Brightside\"",
+     "image_file": "Killer's Brightside Lab Bonus.png"
+    },
+    {
+     "name": "Shrine World Tour",
+     "text": "If a shrine is placed within town, instead of in a monster map, it will act as though it is placed in EVERY map in that entire world!",
+     "anchor": "id=\"Shrine World Tour\"",
+     "image_file": "Shrine World Tour Lab Bonus.png"
+    },
+    {
+     "name": "Viaduct of the Gods",
+     "text": "All alchemy liquids have x5 higher max capacity. However, you regenerate alchemy liquids -30% slower.",
+     "anchor": "id=\"Viaduct of the Gods\"",
+     "image_file": "Viaduct of the Gods Lab Bonus.png"
+    },
+    {
+     "name": "Certified Stamp Book",
+     "text": "All Stamps, except for MISC tab stamps, give DOUBLE the bonus.",
+     "anchor": "id=\"Certified Stamp Book\"",
+     "image_file": "Certified Stamp Book Lab Bonus.png"
+    },
+    {
+     "name": "Spelunker Obol",
+     "text": "1.50x higher effects from all active Jewels within the Mainframe, and gives you +50% rememberance of the game Idle Skilling. @ This bonus always has a 80px connection range no matter what!",
+     "anchor": "id=\"Spelunker Obol\"",
+     "image_file": "Spelunker Obol Lab Bonus.png"
+    },
+    {
+     "name": "Fungi Finger Pocketer",
+     "text": "+2% extra cash from monsters for every 1 million Green Mushroom kills your account has, which can be viewed at Death Note. @ - @ Total Bonus: {%",
+     "anchor": "id=\"Fungi Finger Pocketer\"",
+     "image_file": "Fungi Finger Pocketer Lab Bonus.png"
+    },
+    {
+     "name": "My 1st Chemistry Set",
+     "text": "All Vials in Alchemy give DOUBLE the bonus. The bonus description will reflect this doubling.",
+     "anchor": "id=\"My 1st Chemistry Set\"",
+     "image_file": "My 1st Chemistry Set Lab Bonus.png"
+    },
+    {
+     "name": "Unadulterated Banking Fury",
+     "text": "+2% Total Damage for each 'green stack' of resources in your bank. A 'green stack' is a stack in your Storage Chest with 10 million or more items, since the number turns Green after 10M! @ - @ Total Bonus: {%",
+     "anchor": "id=\"Unadulterated Banking Fury\"",
+     "image_file": "Unadulterated Banking Fury Lab Bonus.png"
+    },
+    {
+     "name": "Sigils of Olden Alchemy",
+     "text": "Allows you to level up Alchemy Sigils by assigning players in alchemy, at a base rate of 1 sigil xp per hour. @ Sigils can be leveled up just twice: Once to unlock their bonus, and once more to boost their bonus. Their bonuses are passive, and apply to all characters always.",
+     "anchor": "id=\"Sigils of Olden Alchemy\"",
+     "image_file": "Sigils of Olden Alchemy Lab Bonus.png"
+    },
+    {
+     "name": "Viral Connection",
+     "text": "All mainframe bonuses and jewels have a 50% larger connection range, unless it states otherwise. @ This bonus always has a 80px connection range no matter what!",
+     "anchor": "id=\"Viral Connection\"",
+     "image_file": "Viral Connection Lab Bonus.png"
+    },
+    {
+     "name": "Artifact Attraction",
+     "text": "Artifact find chance is 1.5x higher! If you've found all artifacts at max rarity, then this bonus changes to 1,000x artifact find chance!",
+     "anchor": "id=\"Artifact Attraction\"",
+     "image_file": "Artifact Attraction Lab Bonus.png"
+    },
+    {
+     "name": "Slab Sovereignty",
+     "text": "All bonuses given by the Slab are 1.25x higher!",
+     "anchor": "id=\"Slab Sovereignty\"",
+     "image_file": "Slab Sovereignty Lab Bonus.png"
+    },
+    {
+     "name": "Spiritual Growth",
+     "text": "Boosts EXP multi for all three World 6 skills by +50%!",
+     "anchor": "id=\"Spiritual Growth\"",
+     "image_file": "Spiritual Growth Lab Bonus.png"
+    },
+    {
+     "name": "Depot Studies PhD",
+     "text": "All bonuses given at the Crop Depot are 1.30x higher!",
+     "anchor": "id=\"Depot Studies PhD\"",
+     "image_file": "Depot Studies PhD Lab Bonus.png"
+    }
+   ],
+   "fields": [
+    "anchor",
+    "below_level",
+    "bubbles_least",
+    "bubbles_most",
+    "first_bubbles",
+    "image_file",
+    "least_level",
+    "name",
+    "text",
+    "wide_bubbles",
+    "wide_chance"
+   ]
+  },
+  "jewels": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Laboratory Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "effect_head": "Effect (Base/Spelunker Obol Node)"
+   },
+   "rows": [
+    {
+     "name": "Amethyst Rhinestone",
+     "anchor": "id=\"Amethyst Rhinestone\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Strung Jewels",
+     "item_amount": 5,
+     "meal": "Egg",
+     "meal_amount": 2000,
+     "spice_amount": 200,
+     "spice_territory": "The Grass Gang",
+     "spice_default": "Spice 1",
+     "effect_text": "Meal cooking is (1.5x/2.25x) faster. This bonus is applied TWICE if all 3 purple jewels are active."
+    },
+    {
+     "name": "Purple Navette",
+     "anchor": "id=\"Purple Navette\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Googley Eyes",
+     "item_amount": 5,
+     "meal": "Pie",
+     "meal_amount": 2000,
+     "spice_amount": 200,
+     "spice_territory": "The Carrot Crew",
+     "spice_default": "Spice 2",
+     "effect_text": "'Animal Farm' mainframe bonus gives an additional +(0.5%/0.75%) per species. If Animal Farm is not active, then this does nothing."
+    },
+    {
+     "name": "Purple Rhombol",
+     "anchor": "id=\"Purple Rhombol\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "1 HR Time Candy",
+     "item_amount": 10,
+     "meal": "Spaghetti",
+     "meal_amount": 2000,
+     "spice_amount": 200,
+     "spice_territory": "Big Boy Plank and the Gs",
+     "spice_default": "Spice 3",
+     "effect_text": "All players get +(40%/60%) Lab EXP gain."
+    },
+    {
+     "name": "Sapphire Rhinestone",
+     "anchor": "id=\"Sapphire Rhinestone\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Red Frisbee",
+     "item_amount": 10,
+     "meal": "Garlic Bread",
+     "meal_amount": 5000,
+     "spice_amount": 400,
+     "spice_territory": "Branchial Heirarchy",
+     "spice_default": "Spice 4",
+     "effect_text": "Construction slot 1 is now trimmed up, and has (3x/4.5x) building Speed. Also trims slot 2 if all 4 blue jewels are active."
+    },
+    {
+     "name": "Sapphire Navette",
+     "anchor": "id=\"Sapphire Navette\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Woodular Circle",
+     "item_amount": 25,
+     "meal": "Pizza",
+     "meal_amount": 5000,
+     "spice_amount": 400,
+     "spice_territory": "Dr. Def, phD MD",
+     "spice_default": "Spice 5",
+     "effect_text": "All players get +(3%/4.5%) All Stat. STR, AGI, WIS, and LUCK to boot."
+    },
+    {
+     "name": "Sapphire Rhombol",
+     "anchor": "id=\"Sapphire Rhombol\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Golden Plop",
+     "item_amount": 30,
+     "meal": "Pancakes",
+     "meal_amount": 5000,
+     "spice_amount": 400,
+     "spice_territory": "Confetti Cake Brigade",
+     "spice_default": "Spice 6",
+     "effect_text": "Even if this jewel is off, all players within a 150px radius of this jewel, shown by the circle, have +25% Line Width. @ Also gives +(25%/37.5%) Breeding EXP, but only when active."
+    },
+    {
+     "name": "Sapphire Pyramite",
+     "anchor": "id=\"Sapphire Pyramite\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Guild Giftbox",
+     "item_amount": 2,
+     "meal": "Cabbage",
+     "meal_amount": 5000,
+     "spice_amount": 400,
+     "spice_territory": "The Giant Grumblo",
+     "spice_default": "Spice 7",
+     "effect_text": "Every 24 hours, the (2/3) lowest level Kitchen Upgrades across all owned kitchens gain +1 Lv."
+    },
+    {
+     "name": "Pyrite Rhinestone",
+     "anchor": "id=\"Pyrite Rhinestone\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Glass Shard",
+     "item_amount": 50,
+     "meal": "Dango",
+     "meal_amount": 10000,
+     "spice_amount": 1500,
+     "spice_territory": "The Beach Boys",
+     "spice_default": "Spice 8",
+     "effect_text": "'No Bubble Left Behind' mainframe bonus gives +(2/3) levels instead of +1, and does so for the lowest 4 bubbles instead of 3."
+    },
+    {
+     "name": "Pyrite Navette",
+     "anchor": "id=\"Pyrite Navette\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Trimmed Rune Platelegs",
+     "item_amount": 2,
+     "meal": "Octoplop",
+     "meal_amount": 10000,
+     "spice_amount": 1500,
+     "spice_territory": "The Sands of Time",
+     "spice_default": "Spice 9",
+     "effect_text": "All players get (3x/4.5x) 'non-consume' chance, and raises the max chance from 90% to 98%, allowing for longer AFK with food."
+    },
+    {
+     "name": "Pyrite Rhombol",
+     "anchor": "id=\"Pyrite Rhombol\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Nuget Cake",
+     "item_amount": 50,
+     "meal": "Canopy",
+     "meal_amount": 10000,
+     "spice_amount": 1500,
+     "spice_territory": "The Dungeoneering Duo",
+     "spice_default": "Spice 10",
+     "effect_text": "All mainframe bonuses and jewels have a (30%/45%) larger connection range, except for this jewel. This jewel has an 80px connection range no matter what!"
+    },
+    {
+     "name": "Pyrite Pyramite",
+     "anchor": "id=\"Pyrite Pyramite\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Ghost",
+     "item_amount": 50,
+     "meal": "Cheese",
+     "meal_amount": 10000,
+     "spice_amount": 1500,
+     "spice_territory": "The Stray Flock",
+     "spice_default": "Spice 11",
+     "effect_text": "All players deal (1.10x/1.15x) more damage. This bonus is applied TWICE if all 4 Orange Jewels are active."
+    },
+    {
+     "name": "Emerald Rhinestone",
+     "anchor": "id=\"Emerald Rhinestone\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Baba Yaga Baby Eggs",
+     "item_amount": 1,
+     "meal": "Eggplant",
+     "meal_amount": 25000,
+     "spice_amount": 5000,
+     "spice_territory": "The Permafrost Brothers",
+     "spice_default": "Spice 12",
+     "effect_text": "(28%/42%) reduced incubation egg time. Mo eggs mo problems tho, fo sho."
+    },
+    {
+     "name": "Emerald Navette",
+     "anchor": "id=\"Emerald Navette\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Yellow Snowflake",
+     "item_amount": 80,
+     "meal": "Wild Boar",
+     "meal_amount": 25000,
+     "spice_amount": 5000,
+     "spice_territory": "The Coolest Beats",
+     "spice_default": "Spice 13",
+     "effect_text": "All players have (200/300) higher base efficiency in all skills, and +10% skill action speed. This bonus is applied TWICE if all 5 Green Jewels are active."
+    },
+    {
+     "name": "Emerald Rhombol",
+     "anchor": "id=\"Emerald Rhombol\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Ice Age 3",
+     "item_amount": 120,
+     "meal": "Riceball",
+     "meal_amount": 25000,
+     "spice_amount": 5000,
+     "spice_territory": "The Cursed Shepherd Boy",
+     "spice_default": "Spice 14",
+     "effect_text": "'Fungi Finger Pocketer' mainframe bonus gives an additional +(1%/1.5%) cash bonus per million mushroom kills"
+    },
+    {
+     "name": "Emerald Pyramite",
+     "anchor": "id=\"Emerald Pyramite\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Black Lense",
+     "item_amount": 150,
+     "meal": "Durian Fruit",
+     "meal_amount": 25000,
+     "spice_amount": 5000,
+     "spice_territory": "The Blue Jeans Group",
+     "spice_default": "Spice 15",
+     "effect_text": "Meal cooking is (1%/1.5%) faster for every 25 total upgrade levels across all kitchens. "
+    },
+    {
+     "name": "Emerald Ulthurite",
+     "anchor": "id=\"Emerald Ulthurite\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Lost Batteries",
+     "item_amount": 200,
+     "meal": "Bunt Cake",
+     "meal_amount": 25000,
+     "spice_amount": 5000,
+     "spice_territory": "The Big Fissure Wurm",
+     "spice_default": "Spice 16",
+     "effect_text": "Shiny Mobs in the Fenceyard level up their Passive Bonuses +(30%/45%) faster"
+    },
+    {
+     "name": "Black Diamond Rhinestone",
+     "anchor": "id=\"Black Diamond Rhinestone\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Pearler Shell",
+     "item_amount": 300,
+     "meal": "Leek",
+     "meal_amount": 100000,
+     "spice_amount": 10000,
+     "spice_territory": "The Big Fissure Wurm",
+     "spice_default": "Spice 16",
+     "effect_text": "All meals now give a (1.16x/1.24x) higher bonus! Go ahead and check it out at the Dinner Menu! @ Doesn't apply to the meal that gives Line Width bonus."
+    },
+    {
+     "name": "Black Diamond Ulthurite",
+     "anchor": "id=\"Black Diamond Ulthurite\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Voodofish",
+     "item_amount": 10000,
+     "meal": "Pretzel",
+     "meal_amount": 100000,
+     "spice_amount": 10000,
+     "spice_territory": "Calamity Clammies",
+     "spice_default": "Spice 17",
+     "effect_text": "'Unadulterated Banking Fury' gives an additional +(1%/1.5%) Total Damage per greened stack."
+    },
+    {
+     "name": "Pure Opal Rhinestone",
+     "anchor": "id=\"Pure Opal Rhinestone\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Leafy Droplet",
+     "item_amount": 3000000,
+     "meal": "Ratatouey",
+     "meal_amount": 1000000,
+     "spice_amount": 10000,
+     "spice_territory": "The Dihydrogen Monoxiders",
+     "spice_default": "Spice 21",
+     "effect_text": "'Slab Sovereignty' gives an additional (20%/30%) boost to all Slab Bonuses!"
+    },
+    {
+     "name": "Pure Opal Navette",
+     "anchor": "id=\"Pure Opal Navette\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Dark Lantern",
+     "item_amount": 1000,
+     "meal": "Sticky Bun",
+     "meal_amount": 10000000,
+     "spice_amount": 10000,
+     "spice_territory": "Mama Mia and the Babbies",
+     "spice_default": "Spice 22",
+     "effect_text": "+(10%/10%) higher effects from all active bonuses and jewels within the Mainframe, except for Spelunker Obol. @ This is a multiplier, so +10% would be 1.10x, ya feel me? @ This bonus always has a 80px connection range no matter what!"
+    },
+    {
+     "name": "Pure Opal Rhombol",
+     "anchor": "id=\"Pure Opal Rhombol\"",
+     "cost_kind": "cost",
+     "unlocked_by": null,
+     "item": "Tottoise",
+     "item_amount": 5000,
+     "meal": "Bill Jack Pep",
+     "meal_amount": 100000000,
+     "spice_amount": 10000,
+     "spice_territory": "Mr Johnson's Pottery Class",
+     "spice_default": "Spice 23",
+     "effect_text": "'Depot Studies PhD' gives an additional (10%/15%) boost to all Crop Depot bonuses!"
+    },
+    {
+     "name": "Deadly Wrath Jewel",
+     "anchor": "id=\"Deadly Wrath Jewel\"",
+     "cost_kind": "unlocked",
+     "unlocked_by": "Jewel of Deadly Wrath",
+     "item": "Dark Lantern",
+     "item_amount": 1000,
+     "meal": "Sticky Bun",
+     "meal_amount": 10000000,
+     "spice_amount": 10000,
+     "spice_territory": "Mama Mia and the Babbies",
+     "spice_default": "Spice 22",
+     "effect_text": "+(50%/75%) extra Deathbringer Bones. @ This bonus always has a 100px connection range no matter what!"
+    },
+    {
+     "name": "North Winds Jewel",
+     "anchor": "id=\"North Winds Jewel\"",
+     "cost_kind": "unlocked",
+     "unlocked_by": "Jewel of the North Winds",
+     "item": "Dark Lantern",
+     "item_amount": 1000,
+     "meal": "Sticky Bun",
+     "meal_amount": 10000000,
+     "spice_amount": 10000,
+     "spice_territory": "Mama Mia and the Babbies",
+     "spice_default": "Spice 22",
+     "effect_text": "+(50%/75%) extra Windwalker Dust. @ This bonus always has a 100px connection range no matter what!"
+    },
+    {
+     "name": "Eternal Energy Jewel",
+     "anchor": "id=\"Eternal Energy Jewel\"",
+     "cost_kind": "unlocked",
+     "unlocked_by": "Jewel of Eternal Energy",
+     "item": "Dark Lantern",
+     "item_amount": 1000,
+     "meal": "Sticky Bun",
+     "meal_amount": 10000000,
+     "spice_amount": 10000,
+     "spice_territory": "Mama Mia and the Babbies",
+     "spice_default": "Spice 22",
+     "effect_text": "+(50%/75%) extra Arcane Cultist Tachyons. @ This bonus always has a 100px connection range no matter what!"
+    }
+   ],
+   "constant": {
+    "no_date": "&mdash;",
+    "node_for_jewels": "Spelunker Obol"
+   },
+   "fields": [
+    "anchor",
+    "cost_kind",
+    "effect_text",
+    "item",
+    "item_amount",
+    "meal",
+    "meal_amount",
+    "name",
+    "no_date",
+    "node_for_jewels",
+    "spice_amount",
+    "spice_default",
+    "spice_territory",
+    "unlocked_by"
+   ]
+  },
+  "chips": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Laboratory Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Grounded Nanochip",
+     "anchor": "id=\"Grounded Nanochip\"",
+     "item": "Copper Ore",
+     "item_amount": 20000,
+     "meal": "Turkey of Thank",
+     "spice_territory": "The Grass Gang",
+     "spice_default": "Spice 1",
+     "text": "+{% Total Defence",
+     "value": 10
+    },
+    {
+     "name": "Grounded Motherboard",
+     "anchor": "id=\"Grounded Motherboard\"",
+     "item": "Oak Logs",
+     "item_amount": 30000,
+     "meal": "Egg",
+     "spice_territory": "The Grass Gang",
+     "spice_default": "Spice 1",
+     "text": "+{% Move Speed if total is less than 170%",
+     "value": 30
+    },
+    {
+     "name": "Grounded Software",
+     "anchor": "id=\"Grounded Software\"",
+     "item": "Goldfish",
+     "item_amount": 20000,
+     "meal": "Pie",
+     "spice_territory": "The Carrot Crew",
+     "spice_default": "Spice 2",
+     "text": "+{% Total Accuracy",
+     "value": 10
+    },
+    {
+     "name": "Grounded Processor",
+     "anchor": "id=\"Grounded Processor\"",
+     "item": "Pocket Sand",
+     "item_amount": 10000,
+     "meal": "Frenk Fries",
+     "spice_territory": "The Carrot Crew",
+     "spice_default": "Spice 2",
+     "text": "+{% Drop Rate if total is less than 5.00x",
+     "value": 60
+    },
+    {
+     "name": "Potato Chip",
+     "anchor": "id=\"Potato Chip\"",
+     "item": "Fly",
+     "item_amount": 20000,
+     "meal": "Corn",
+     "spice_territory": "Big Boy Plank and the Gs",
+     "spice_default": "Spice 3",
+     "text": "+{% Basic Attack spd. *Can Only Equip 1 per player*",
+     "value": 20
+    },
+    {
+     "name": "Conductive Nanochip",
+     "anchor": "id=\"Conductive Nanochip\"",
+     "item": "Veiny Logs",
+     "item_amount": 100000,
+     "meal": "Pizza",
+     "spice_territory": "Branchial Heirarchy",
+     "spice_default": "Spice 4",
+     "text": "+{% Lab EXP Gain",
+     "value": 30
+    },
+    {
+     "name": "Conductive Motherboard",
+     "anchor": "id=\"Conductive Motherboard\"",
+     "item": "Gold Ore",
+     "item_amount": 100000,
+     "meal": "Corndog",
+     "spice_territory": "Dr. Def, phD MD",
+     "spice_default": "Spice 5",
+     "text": "+{% Line Width within Mainframe",
+     "value": 12
+    },
+    {
+     "name": "Conductive Software",
+     "anchor": "id=\"Conductive Software\"",
+     "item": "Crabbo",
+     "item_amount": 10000,
+     "meal": "Dango",
+     "spice_territory": "Dr. Def, phD MD",
+     "spice_default": "Spice 5",
+     "text": "+{% Fighting AFK Gain Rate *Can Only Equip 1 per player*",
+     "value": 15
+    },
+    {
+     "name": "Conductive Processor",
+     "anchor": "id=\"Conductive Processor\"",
+     "item": "Mosquisnow",
+     "item_amount": 100000,
+     "meal": "Croissant",
+     "spice_territory": "Confetti Cake Brigade",
+     "spice_default": "Spice 6",
+     "text": "+{% Skilling AFK Gain Rate *Can Only Equip 1 per player*",
+     "value": 15
+    },
+    {
+     "name": "Chocolatey Chip",
+     "anchor": "id=\"Chocolatey Chip\"",
+     "item": "Pinion Spur",
+     "item_amount": 200000,
+     "meal": "Cheese",
+     "spice_territory": "The Giant Grumblo",
+     "spice_default": "Spice 7",
+     "text": "{% chance to spawn a crystal mob when one dies. *Can Only Equip 1 per player*",
+     "value": 75
+    },
+    {
+     "name": "Galvanic Nanochip",
+     "anchor": "id=\"Galvanic Nanochip\"",
+     "item": "Sippy Straw",
+     "item_amount": 100000,
+     "meal": "Cheesy Bread",
+     "spice_territory": "The Beach Boys",
+     "spice_default": "Spice 8",
+     "text": "+{% Monster Respawn Rate",
+     "value": 10
+    },
+    {
+     "name": "Galvanic Motherboard",
+     "anchor": "id=\"Galvanic Motherboard\"",
+     "item": "Skelefish",
+     "item_amount": 250000,
+     "meal": "Riceball",
+     "spice_territory": "The Sands of Time",
+     "spice_default": "Spice 9",
+     "text": "+{% Total Skilling Efficiency for all skills",
+     "value": 20
+    },
+    {
+     "name": "Galvanic Software",
+     "anchor": "id=\"Galvanic Software\"",
+     "item": "Dementia Ore",
+     "item_amount": 300000,
+     "meal": "Durian Fruit",
+     "spice_territory": "The Dungeoneering Duo",
+     "spice_default": "Spice 10",
+     "text": "+{% Total Damage",
+     "value": 10
+    },
+    {
+     "name": "Galvanic Processor",
+     "anchor": "id=\"Galvanic Processor\"",
+     "item": "Wurm Tail",
+     "item_amount": 100000,
+     "meal": "Bunt Cake",
+     "spice_territory": "The Stray Flock",
+     "spice_default": "Spice 11",
+     "text": "+{ Base Efficiency for all skills",
+     "value": 250
+    },
+    {
+     "name": "Wood Chip",
+     "anchor": "id=\"Wood Chip\"",
+     "item": "Cubed Logs",
+     "item_amount": 250000,
+     "meal": "Leek",
+     "spice_territory": "The Permafrost Brothers",
+     "spice_default": "Spice 12",
+     "text": "+{% Multikill per Damage Tier for all worlds",
+     "value": 15
+    },
+    {
+     "name": "Silkrode Nanochip",
+     "anchor": "id=\"Silkrode Nanochip\"",
+     "item": "Lugi Bracket",
+     "item_amount": 2000000,
+     "meal": "Pretzel",
+     "spice_territory": "The Coolest Beats",
+     "spice_default": "Spice 13",
+     "text": "Doubles the bonuses of all active Star Signs. *Can Only Equip 1 per player*",
+     "value": 1
+    },
+    {
+     "name": "Silkrode Motherboard",
+     "anchor": "id=\"Silkrode Motherboard\"",
+     "item": "Squishy Soul",
+     "item_amount": 2000000,
+     "meal": "Mashed Potato",
+     "spice_territory": "The Cursed Shepherd Boy",
+     "spice_default": "Spice 14",
+     "text": "Doubles MISC bonuses of currently equipped Trophy. *Can Only Equip 1 per player*",
+     "value": 1
+    },
+    {
+     "name": "Silkrode Software",
+     "anchor": "id=\"Silkrode Software\"",
+     "item": "Fairy",
+     "item_amount": 2000000,
+     "meal": "Wedding Cake",
+     "spice_territory": "The Cursed Shepherd Boy",
+     "spice_default": "Spice 14",
+     "text": "Doubles MISC bonuses of keychain equipped in the upper keychain slot. *Can Only Equip 1 per player*",
+     "value": 1
+    },
+    {
+     "name": "Silkrode Processor",
+     "anchor": "id=\"Silkrode Processor\"",
+     "item": "Blobfish",
+     "item_amount": 2000000,
+     "meal": "Whipped Cocoa",
+     "spice_territory": "The Blue Jeans Group",
+     "spice_default": "Spice 15",
+     "text": "Doubles MISC bonuses of currently equipped Pendant. *Can Only Equip 1 per player*",
+     "value": 1
+    },
+    {
+     "name": "Poker Chip",
+     "anchor": "id=\"Poker Chip\"",
+     "item": "PVC Pipe",
+     "item_amount": 2000000,
+     "meal": "Soda",
+     "spice_territory": "The Blue Jeans Group",
+     "spice_default": "Spice 15",
+     "text": "Your weapon gives 1.{x more Weapon Power. *Can Only Equip 1 per player*",
+     "value": 25
+    },
+    {
+     "name": "Omega Nanochip",
+     "anchor": "id=\"Omega Nanochip\"",
+     "item": "Fairy",
+     "item_amount": 10000000,
+     "meal": "Buncha Banana",
+     "spice_territory": "The Big Fissure Wurm",
+     "spice_default": "Spice 16",
+     "text": "Doubles bonus of card equipped in top left slot. *Can Only Equip 1 per player*",
+     "value": 1
+    },
+    {
+     "name": "Omega Motherboard",
+     "anchor": "id=\"Omega Motherboard\"",
+     "item": "Kraken",
+     "item_amount": 10000000,
+     "meal": "Cotton Candy",
+     "spice_territory": "Calamity Clammies",
+     "spice_default": "Spice 17",
+     "text": "Doubles bonus of card equipped in bottom right slot. *Can Only Equip 1 per player*",
+     "value": 1
+    }
+   ],
+   "constant": {
+    "cost_kind": "cost",
+    "unlocked_by": null,
+    "no_date": "&mdash;",
+    "meal_amount": 100,
+    "spice_amount": 100
+   },
+   "fields": [
+    "anchor",
+    "cost_kind",
+    "item",
+    "item_amount",
+    "meal",
+    "meal_amount",
+    "name",
+    "no_date",
+    "spice_amount",
+    "spice_default",
+    "spice_territory",
+    "text",
+    "unlocked_by",
+    "value"
+   ]
+  },
+  "board": {
+   "key": "key",
+   "values": {
+    "width": 2100,
+    "height": 416,
+    "background": "Laboratory Mainframe Background.png",
+    "nodeHalf": 38,
+    "jewelHalf": 34,
+    "prism": {
+     "file": "Laboratory Mainframe Prism.png",
+     "x": 0,
+     "y": 147
+    },
+    "ring": {
+     "jewel": "Sapphire Rhombol",
+     "radius": 150,
+     "width": 3,
+     "colour": "#0099cc"
+    },
+    "nodes": [
+     {
+      "number": 0,
+      "name": "Animal Farm",
+      "x": 91,
+      "y": 295,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Animal Farm.png"
+     },
+     {
+      "number": 1,
+      "name": "Wired In",
+      "x": 250,
+      "y": 252,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Wired In.png"
+     },
+     {
+      "number": 2,
+      "name": "Gilded Cyclical Tubing",
+      "x": 356,
+      "y": 89,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Gilded Cyclical Tubing.png"
+     },
+     {
+      "number": 3,
+      "name": "No Bubble Left Behind",
+      "x": 450,
+      "y": 162,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe No Bubble Left Behind.png"
+     },
+     {
+      "number": 4,
+      "name": "Killer's Brightside",
+      "x": 538,
+      "y": 304,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Killer's Brightside.png"
+     },
+     {
+      "number": 5,
+      "name": "Shrine World Tour",
+      "x": 651,
+      "y": 142,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Shrine World Tour.png"
+     },
+     {
+      "number": 6,
+      "name": "Viaduct of the Gods",
+      "x": 753,
+      "y": 55,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Viaduct of the Gods.png"
+     },
+     {
+      "number": 7,
+      "name": "Certified Stamp Book",
+      "x": 824,
+      "y": 319,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Certified Stamp Book.png"
+     },
+     {
+      "number": 8,
+      "name": "Spelunker Obol",
+      "x": 945,
+      "y": 268,
+      "range": 80,
+      "fixed": true,
+      "file": "Laboratory Mainframe Spelunker Obol.png"
+     },
+     {
+      "number": 9,
+      "name": "Fungi Finger Pocketer",
+      "x": 990,
+      "y": 90,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Fungi Finger Pocketer.png"
+     },
+     {
+      "number": 10,
+      "name": "My 1st Chemistry Set",
+      "x": 1177,
+      "y": 105,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe My 1st Chemistry Set.png"
+     },
+     {
+      "number": 11,
+      "name": "Unadulterated Banking Fury",
+      "x": 1300,
+      "y": 322,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Unadulterated Banking Fury.png"
+     },
+     {
+      "number": 12,
+      "name": "Sigils of Olden Alchemy",
+      "x": 400,
+      "y": 332,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Sigils of Olden Alchemy.png"
+     },
+     {
+      "number": 13,
+      "name": "Viral Connection",
+      "x": 1430,
+      "y": 207,
+      "range": 80,
+      "fixed": true,
+      "file": "Laboratory Mainframe Viral Connection.png"
+     },
+     {
+      "number": 14,
+      "name": "Artifact Attraction",
+      "x": 1530,
+      "y": 47,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Artifact Attraction.png"
+     },
+     {
+      "number": 15,
+      "name": "Slab Sovereignty",
+      "x": 1630,
+      "y": 307,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Slab Sovereignty.png"
+     },
+     {
+      "number": 16,
+      "name": "Spiritual Growth",
+      "x": 1790,
+      "y": 192,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Spiritual Growth.png"
+     },
+     {
+      "number": 17,
+      "name": "Depot Studies PhD",
+      "x": 1950,
+      "y": 137,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Depot Studies PhD.png"
+     }
+    ],
+    "jewels": [
+     {
+      "number": 0,
+      "name": "Amethyst Rhinestone",
+      "x": 76,
+      "y": 76,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Amethyst Rhinestone.png"
+     },
+     {
+      "number": 1,
+      "name": "Purple Navette",
+      "x": 164,
+      "y": 354,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Purple Navette.png"
+     },
+     {
+      "number": 2,
+      "name": "Purple Rhombol",
+      "x": 163,
+      "y": 160,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Purple Rhombol.png"
+     },
+     {
+      "number": 3,
+      "name": "Sapphire Rhinestone",
+      "x": 246,
+      "y": 52,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Sapphire Rhinestone.png"
+     },
+     {
+      "number": 4,
+      "name": "Sapphire Navette",
+      "x": 277,
+      "y": 336,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Sapphire Navette.png"
+     },
+     {
+      "number": 5,
+      "name": "Sapphire Rhombol",
+      "x": 470,
+      "y": 236,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Sapphire Rhombol.png"
+     },
+     {
+      "number": 6,
+      "name": "Sapphire Pyramite",
+      "x": 490,
+      "y": 54,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Sapphire Pyramite.png"
+     },
+     {
+      "number": 7,
+      "name": "Pyrite Rhinestone",
+      "x": 552,
+      "y": 105,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Pyrite Rhinestone.png"
+     },
+     {
+      "number": 8,
+      "name": "Pyrite Navette",
+      "x": 646,
+      "y": 349,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Pyrite Navette.png"
+     },
+     {
+      "number": 9,
+      "name": "Pyrite Rhombol",
+      "x": 680,
+      "y": 261,
+      "range": 80,
+      "fixed": true,
+      "file": "Laboratory Mainframe Pyrite Rhombol.png"
+     },
+     {
+      "number": 10,
+      "name": "Pyrite Pyramite",
+      "x": 847,
+      "y": 47,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Pyrite Pyramite.png"
+     },
+     {
+      "number": 11,
+      "name": "Emerald Rhinestone",
+      "x": 998,
+      "y": 346,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Emerald Rhinestone.png"
+     },
+     {
+      "number": 12,
+      "name": "Emerald Navette",
+      "x": 1079,
+      "y": 175,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Emerald Navette.png"
+     },
+     {
+      "number": 13,
+      "name": "Emerald Rhombol",
+      "x": 1085,
+      "y": 63,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Emerald Rhombol.png"
+     },
+     {
+      "number": 14,
+      "name": "Emerald Pyramite",
+      "x": 1167,
+      "y": 332,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Emerald Pyramite.png"
+     },
+     {
+      "number": 15,
+      "name": "Emerald Ulthurite",
+      "x": 1300,
+      "y": 150,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Emerald Ulthurite.png"
+     },
+     {
+      "number": 16,
+      "name": "Black Diamond Rhinestone",
+      "x": 1365,
+      "y": 42,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Black Diamond Rhinestone.png"
+     },
+     {
+      "number": 17,
+      "name": "Black Diamond Ulthurite",
+      "x": 1389,
+      "y": 350,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Black Diamond Ulthurite.png"
+     },
+     {
+      "number": 18,
+      "name": "Pure Opal Rhinestone",
+      "x": 1619,
+      "y": 145,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Pure Opal Rhinestone.png"
+     },
+     {
+      "number": 19,
+      "name": "Pure Opal Navette",
+      "x": 1846,
+      "y": 352,
+      "range": 80,
+      "fixed": true,
+      "file": "Laboratory Mainframe Pure Opal Navette.png"
+     },
+     {
+      "number": 20,
+      "name": "Pure Opal Rhombol",
+      "x": 2040,
+      "y": 38,
+      "range": 80,
+      "fixed": false,
+      "file": "Laboratory Mainframe Pure Opal Rhombol.png"
+     },
+     {
+      "number": 21,
+      "name": "Deadly Wrath Jewel",
+      "x": 1815,
+      "y": 38,
+      "range": 100,
+      "fixed": true,
+      "file": "Laboratory Mainframe Deadly Wrath Jewel.png"
+     },
+     {
+      "number": 22,
+      "name": "North Winds Jewel",
+      "x": 1728,
+      "y": 363,
+      "range": 100,
+      "fixed": true,
+      "file": "Laboratory Mainframe North Winds Jewel.png"
+     },
+     {
+      "number": 23,
+      "name": "Eternal Energy Jewel",
+      "x": 2042,
+      "y": 352,
+      "range": 100,
+      "fixed": true,
+      "file": "Laboratory Mainframe Eternal Energy Jewel.png"
+     }
+    ]
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

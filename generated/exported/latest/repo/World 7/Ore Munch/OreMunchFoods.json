@@ -1,0 +1,506 @@
+{
+  "0:0": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 0,
+    "food": 0,
+    "name": "Sparkie Bites",
+    "baseCost": 100,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 5,
+    "effect": "Multiplies your Mining EXP Gain by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [0, 0],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore1"
+  },
+  "0:1": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 0,
+    "food": 1,
+    "name": "Sizzling Sparkie Skewers",
+    "baseCost": 500,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 1,
+    "effect": "All Ore Munchers gain $ EXP per AFK Hour claimed!",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [0, 1],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore1"
+  },
+  "0:2": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 0,
+    "food": 2,
+    "name": "Sparkie Roast with Gravy",
+    "baseCost": 2500,
+    "costGrowth": 1.17,
+    "bonusPerLevel": 5,
+    "effect": "Boosts your Artifact Find Chance in Sailing by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [0, 2],
+      "input": "L"
+    },
+    "rank": 5,
+    "costItem": "Ore1"
+  },
+  "0:3": {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 0,
+    "food": 3,
+    "name": "Smoked Flintil Rib Platter",
+    "baseCost": 1000,
+    "costGrowth": 1.1,
+    "bonusPerLevel": 3,
+    "effect": "Increases your Equinox Bar Fill Rate in World 3 by +{%",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [0, 3],
+      "input": "L"
+    },
+    "rank": 15,
+    "costItem": "Ore2"
+  },
+  "0:4": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 0,
+    "food": 4,
+    "name": "Flintil Brisket with Gravy",
+    "baseCost": 5000,
+    "costGrowth": 1.12,
+    "bonusPerLevel": 10,
+    "effect": "Multiplies your Bit Gain in Gaming by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [0, 4],
+      "input": "L"
+    },
+    "rank": 25,
+    "costItem": "Ore2"
+  },
+  "1:0": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 1,
+    "food": 0,
+    "name": "Lunarite Cheese Chunks",
+    "baseCost": 100,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 10,
+    "effect": "Boosts your total Mining Efficiency by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [1, 0],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore3"
+  },
+  "1:1": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 1,
+    "food": 1,
+    "name": "Toasted Lunarite Dumplings",
+    "baseCost": 500,
+    "costGrowth": 41.2,
+    "bonusPerLevel": 1,
+    "effect": "Each Ore Muncher Rank reduces their Feed Cost by +$%",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [1, 1],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore3"
+  },
+  "1:2": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 1,
+    "food": 2,
+    "name": "Lunarite Pizza with Extra Zs",
+    "baseCost": 2500,
+    "costGrowth": 1.12,
+    "bonusPerLevel": 10,
+    "effect": "Boosts your total Spelunking POW by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [1, 2],
+      "input": "L"
+    },
+    "rank": 5,
+    "costItem": "Ore3"
+  },
+  "1:3": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 1,
+    "food": 3,
+    "name": "Buttery Celestium Croissants",
+    "baseCost": 1000,
+    "costGrowth": 1.18,
+    "bonusPerLevel": 5,
+    "effect": "Boosts your Research EXP Gain by +{%",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [1, 3],
+      "input": "L"
+    },
+    "rank": 15,
+    "costItem": "Ore4"
+  },
+  "1:4": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 1,
+    "food": 4,
+    "name": "Celestium Breakfast Buffet",
+    "baseCost": 5000,
+    "costGrowth": 1.14,
+    "bonusPerLevel": 20,
+    "effect": "Boosts currency gain for DB, WW, and AC Masterclasses by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [1, 4],
+      "input": "L"
+    },
+    "rank": 25,
+    "costItem": "Ore4"
+  },
+  "2:0": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 2,
+    "food": 0,
+    "name": "Faberge Eggwhites",
+    "baseCost": 100,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 10,
+    "effect": "Multiplies your Mining EXP Gain by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [2, 0],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore5"
+  },
+  "2:1": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 2,
+    "food": 1,
+    "name": "Deviled Faberge Eggs",
+    "baseCost": 500,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 2,
+    "effect": "Boosts the EXP Gain for all Ore Munchers by +{%",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [2, 1],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore5"
+  },
+  "2:2": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 2,
+    "food": 2,
+    "name": "Faberge Omelet with Hash Greys",
+    "baseCost": 2500,
+    "costGrowth": 1.13,
+    "bonusPerLevel": 25,
+    "effect": "Boosts Ninja Stealth in Sneaking by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [2, 2],
+      "input": "L"
+    },
+    "rank": 5,
+    "costItem": "Ore5"
+  },
+  "2:3": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 2,
+    "food": 3,
+    "name": "Extra-Rare Vampirium Steak Platter",
+    "baseCost": 1000,
+    "costGrowth": 1.18,
+    "bonusPerLevel": 10,
+    "effect": "Boosts Cooking Mastery EXP Gain in Cooking by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [2, 3],
+      "input": "L"
+    },
+    "rank": 15,
+    "costItem": "Ore6"
+  },
+  "2:4": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 2,
+    "food": 4,
+    "name": "Vampirium Prime Rib with Blood Sauce on the Side",
+    "baseCost": 5000,
+    "costGrowth": 1.16,
+    "bonusPerLevel": 5,
+    "effect": "Boosts Minehead Currency Gain in Research by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [2, 4],
+      "input": "L"
+    },
+    "rank": 25,
+    "costItem": "Ore6"
+  },
+  "3:0": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 3,
+    "food": 0,
+    "name": "Glausse Cookie Clusters",
+    "baseCost": 100,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 15,
+    "effect": "Boosts your total Mining Efficiency by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [3, 0],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore7"
+  },
+  "3:1": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 3,
+    "food": 1,
+    "name": "Glazed Glausse Donuts",
+    "baseCost": 500,
+    "costGrowth": 1.2,
+    "bonusPerLevel": 2,
+    "effect": "Reduces the Feed Cost of all Ore Munchers by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [3, 1],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore7"
+  },
+  "3:2": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 3,
+    "food": 2,
+    "name": "Glausse Pancakes with Maple Syrup",
+    "baseCost": 2500,
+    "costGrowth": 1.16,
+    "bonusPerLevel": 5,
+    "effect": "Boosts Sushi Bucks Gain in Research by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [3, 2],
+      "input": "L"
+    },
+    "rank": 5,
+    "costItem": "Ore7"
+  },
+  "3:3": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 3,
+    "food": 3,
+    "name": "Garf-Style Evermere Lasagna",
+    "baseCost": 1000,
+    "costGrowth": 1.13,
+    "bonusPerLevel": 10,
+    "effect": "Boosts all Essence Gain in Summoning by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [3, 3],
+      "input": "L"
+    },
+    "rank": 15,
+    "costItem": "Ore8"
+  },
+  "3:4": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 3,
+    "food": 4,
+    "name": "Evermere Pasta Buffet with Garlic Bread",
+    "baseCost": 5000,
+    "costGrowth": 1.5,
+    "bonusPerLevel": 1,
+    "effect": "Boosts Hour Lumi Gains in the Menagerie by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [3, 4],
+      "input": "L"
+    },
+    "rank": 25,
+    "costItem": "Ore8"
+  },
+  "4:0": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 4,
+    "food": 0,
+    "name": "Molt Nuggets",
+    "baseCost": 100,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 20,
+    "effect": "Multiplies your Mining EXP Gain by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [4, 0],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore9"
+  },
+  "4:1": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 4,
+    "food": 1,
+    "name": "Extra Spicy Molt Wings",
+    "baseCost": 500,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 5,
+    "effect": "Boosts the EXP Gain for all Ore Munchers by +{%",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [4, 1],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore9"
+  },
+  "4:2": {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 4,
+    "food": 2,
+    "name": "Molt Melt with Grilled Onions",
+    "baseCost": 2500,
+    "costGrowth": 1.08,
+    "bonusPerLevel": 15,
+    "effect": "Boosts Orion, Poppy, and Bubba currency gains by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [4, 2],
+      "input": "L"
+    },
+    "rank": 5,
+    "costItem": "Ore9"
+  },
+  "4:3": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 4,
+    "food": 3,
+    "name": "Triple Layer Bauble Cake",
+    "baseCost": 1000,
+    "costGrowth": 1.14,
+    "bonusPerLevel": 5,
+    "effect": "Boosts Jelly Operator Bloodcell gain in Research by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [4, 3],
+      "input": "L"
+    },
+    "rank": 15,
+    "costItem": "Ore10"
+  },
+  "5:0": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 5,
+    "food": 0,
+    "name": "Gemerald Gummies",
+    "baseCost": 100,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 25,
+    "effect": "Boosts your total Mining Efficiency by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [5, 0],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore11"
+  },
+  "5:1": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 5,
+    "food": 1,
+    "name": "Crispy Gemerald Spring Rolls",
+    "baseCost": 500,
+    "costGrowth": 1.2,
+    "bonusPerLevel": 5,
+    "effect": "Reduces the Feed Cost of all Ore Munchers by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [5, 1],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore11"
+  },
+  "6:0": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 6,
+    "food": 0,
+    "name": "Quartz Crackers",
+    "baseCost": 100,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 30,
+    "effect": "Boosts your total Mining Efficiency by }x",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [6, 0],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore13"
+  },
+  "6:1": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "muncher": 6,
+    "food": 1,
+    "name": "Sugar Coated Quartz Pretzels",
+    "baseCost": 500,
+    "costGrowth": 1.15,
+    "bonusPerLevel": 10,
+    "effect": "Boosts the EXP Gain for all Ore Munchers by +{%",
+    "cost": {
+      "fact": "ore_munch_rules",
+      "rule": "CostQTY",
+      "arguments": [6, 1],
+      "input": "L"
+    },
+    "rank": 0,
+    "costItem": "Ore13"
+  }
+}

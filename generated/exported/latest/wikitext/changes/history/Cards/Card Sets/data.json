@@ -1,0 +1,199 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Cards",
+ "system": "Card Sets",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Dungeons set bonus",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Skill Exp (Multi)"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set Bonus",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetBonusRepo"
+    },
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Dungeons",
+       "key": "Dungeons",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% more Dungeon Credits",
+         "after": "x% Skill Exp (Multi)"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Bosses",
+       "key": "Bosses",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Dmg, Drop, and EXP",
+         "after": "x% more Dungeon Credits"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|6}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Event",
+       "key": "Event",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Drop Rate",
+         "after": "x% Dmg, Drop, and EXP"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|7}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 4995
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Shimmerfin Deep set bonus",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Class Exp (Multi)"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set Bonus",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetBonusRepo"
+    },
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Shimmerfin Deep",
+       "key": "Shimmerfin Deep",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% more Dungeon Credits",
+         "after": "x% Class Exp (Multi)"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Dungeons",
+       "key": "Dungeons",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Dmg, Drop, and EXP",
+         "after": "x% more Dungeon Credits"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|6}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Bosses",
+       "key": "Bosses",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Drop Rate",
+         "after": "x% Dmg, Drop, and EXP"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|7}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Event",
+       "key": "Event",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Drop Rate"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 5890
+  }
+ ]
+}

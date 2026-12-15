@@ -17,6 +17,9 @@ The bonuses come in the Tome page's three groups:
 - **epilogue** (`TomeEpilogueBonusRepo`, `TomeRulesFacts`): each bonus, its most
   and the points it counts from, in the epilogue rule's shape.
 
+The **wishes** (`TomeTierWishes`): each Tome tier by the screen's number, its name, and the
+Glimmerwick Candle's chance to come true there; the tier below 0, an account in no tier, has no name.
+
 Each is a data-only table: ``Module:Tome`` draws them itself.
 """
 
@@ -32,6 +35,7 @@ from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.tome.tome_bonus_repo import TomeBonusRepo
 from idleonwikibot.repos.account.tome.tome_line_repo import TomeLineRepo
 from idleonwikibot.repos.account.tome.tome_rules_facts import TomeRulesFacts
+from idleonwikibot.repos.account.tome.tome_wish_repos import TomeTierWishes
 from idleonwikibot.repos.events.event_shop.event_shop_upgrade_repo import (
     EventShopUpgradeRepo,
 )
@@ -165,6 +169,7 @@ class Tome(Subject):
     # One row: the nametag claim interval's length; Module:Tome dates the
     # intervals around the day a page is drawn.
     nametagReset = Table("nametag_rows", key="seconds", notes=False)  # noqa: N815
+    wishes = Table(TomeTierWishes, key="tier", fields=("name", "chance"), notes=False)
 
     def line_rows(self) -> list[dict[str, Any]]:
         return tome_rows(self.source)

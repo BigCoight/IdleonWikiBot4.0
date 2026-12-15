@@ -1,0 +1,11 @@
+{
+  "Misc": {
+    "chance": 0.5,
+    "first": {"item": "PremiumGem", "name": null},
+    "firstLeast": 10,
+    "firstMost": 5000,
+    "second": {"item": null, "name": "Arcade Ball"},
+    "secondLeast": 1,
+    "secondMost": 1000
+  }
+}

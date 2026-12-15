@@ -1,0 +1,3868 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 2",
+ "system": "Alchemy",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Vials",
+     "new": [
+      {
+       "name": "SPIKED DRINK",
+       "key": "Vials: SPIKED DRINK",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{0.2 per level}% Hourly Lumi Gains at the Menagerie!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Magmaspike}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Vials",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Vials"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    },
+    {
+     "name": "Item",
+     "changed": [
+      {
+       "name": "A PAIR OF GEMS",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Price",
+         "before": "{{Liquid|3}} {round(5 × 8.5^purchase)}",
+         "after": "{{Liquid|3}} {round(5 × 10.5^purchase)}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "LUMINOUS SHELL",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Gives +1 Shell for the Luminous Menagerie. That cost isn't a glitch, this is some late game stuff... this item's cost will never reset!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Liquid|4}} {round(100000 × 3.7^purchase)}"
+        }
+       ]
+      }
+     ],
+     "table": "Alchemy Liquid Shop Item",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Liquid Shop"
+     ],
+     "repository": "AlchemyLiquidShopItemRepo"
+    }
+   ],
+   "size": 7305
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Bubble",
+     "new": [
+      {
+       "name": "ROYAL RICHES",
+       "key": "Power Cauldron: ROYAL RICHES",
+       "picture": "OrangeBubble34.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{20 × level ÷ (40 + level)}% Resource Collection Rate for all of your Royal Guardian's Outposts"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Bubble N Chains}}",
+           "after": "10000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "20x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|14.28571429}} · {{Numdisplay|19.23076923}} · {{Numdisplay|19.92031873}} · {{Numdisplay|19.9920032}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|14.28571429}} · {{Numdisplay|19.23076923}} · {{Numdisplay|19.92031873}} · {{Numdisplay|19.9920032}}"
+        }
+       ],
+       "group": "Power Cauldron"
+      }
+     ],
+     "table": "Alchemy Bubble",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Alchemy Bubbles"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    }
+   ],
+   "size": 4830
+  },
+  {
+   "build": "1.17",
+   "old": "1.16",
+   "tables": [
+    {
+     "name": "Vials",
+     "new": [
+      {
+       "name": "CANTEEN READ",
+       "key": "Vials: CANTEEN READ",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{0.2 per level}% extra Cooking Mastery EXP gain!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Chapter Six 'Kelp Primeval'}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Vials",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Vials"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    }
+   ],
+   "size": 4115
+  },
+  {
+   "build": "1.15",
+   "old": "1.14a",
+   "tables": [
+    {
+     "name": "Vials",
+     "new": [
+      {
+       "name": "SHIPINABOTTLE",
+       "key": "Vials: SHIPINABOTTLE",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{0.1 per level}% Drop Rate MULTIPLIER! It's golden and pirate themed, of course it gives DR!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Pirate Ship Figurine}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Vials",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Vials"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    }
+   ],
+   "size": 4310
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Bubble",
+     "changed": [
+      {
+       "name": "EGG INK",
+       "key": "Kazam Cauldron: EGG INK",
+       "picture": "YellowBubble17.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "+{40 × level ÷ (40 + level)}% faster Egg Incubation Time in the Pet Nest. This will be an absolutely VITAL upgrade once you unlock pet egg rarity!",
+         "after": "+{40 × level ÷ (40 + level)}% faster Egg Incubation Time in the Mob Nest. This will be an absolutely VITAL upgrade once you unlock mob egg rarity!"
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "PETTING THE RIFT",
+       "key": "Kazam Cauldron: PETTING THE RIFT",
+       "picture": "YellowBubble20.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "+{15 × level ÷ (50 + level)}% Shiny Pet Chance for every new Rift level you reach. Go find the Rift Ripper, above the Octodars in World 4.",
+         "after": "+{15 × level ÷ (50 + level)}% Shiny Mob Chance for every new Rift level you reach. Go find the Rift Ripper, above the Octodars in World 4."
+        }
+       ],
+       "group": "Kazam Cauldron"
+      }
+     ],
+     "table": "Alchemy Bubble",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Alchemy Bubbles"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    },
+    {
+     "name": "Vials",
+     "changed": [
+      {
+       "name": "ELECTROLYTE",
+       "key": "Vials: ELECTROLYTE",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "+{2 per level}% Pet Team Damage",
+         "after": "+{2 per level}% Mob Team Damage"
+        }
+       ]
+      },
+      {
+       "name": "OCTOSODA",
+       "key": "Vials: OCTOSODA",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{0.4 per level}",
+         "after": "{0.2 per level}"
+        },
+        {
+         "label": "Description",
+         "before": "+{0.4 per level}% AFK Gains rate for all World 7 skills",
+         "after": "+{0.2 per level}% AFK Gains rate for Spelunking"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|40}} · {{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}}",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|40}} · {{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}}",
+         "after": "{{Numdisplay|20}} · {{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Vials",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Vials"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    },
+    {
+     "name": "Sigil",
+     "new": [
+      {
+       "name": "BIG MUSCLE",
+       "key": "BIG MUSCLE",
+       "picture": "Big Muscle Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts base STR by +x"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|10000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "PUMPED KICKS",
+       "key": "PUMPED KICKS",
+       "picture": "Pumped Kicks Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts base AGI by +x"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|60000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "ODD LITEARTURE",
+       "key": "ODD LITEARTURE",
+       "picture": "Odd Litearture Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts base WIS by +x"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|70000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|400000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|30000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "GOOD FORTUNE",
+       "key": "GOOD FORTUNE",
+       "picture": "Good Fortune Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts base LUK by +x"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|90000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "PLUNGING SWORD",
+       "key": "PLUNGING SWORD",
+       "picture": "Plunging Sword Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|225}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts base damage by +x"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|600000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|60000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|10000}}"
+        }
+       ]
+      },
+      {
+       "name": "WIZARDLY HAT",
+       "key": "WIZARDLY HAT",
+       "picture": "Wizardly Hat Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|1250}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts Mana Regeneration by +x% both inside and outside of dungeon"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|130000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|700000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "ENVELOPE PILE",
+       "key": "ENVELOPE PILE",
+       "picture": "Envelope Pile Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Decreases the cost of upgrading stamp MAX LEVELS by -x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|160000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|250000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "SHINY BEACON",
+       "key": "SHINY BEACON",
+       "picture": "Shiny Beacon Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|4000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Desc",
+         "after": "The first x monster kills every day will spawn a Crystal Mob"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|1400000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|70000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      },
+      {
+       "name": "METAL EXTERIOR",
+       "key": "METAL EXTERIOR",
+       "picture": "Metal Exterior Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|7000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts defence by nothing. Also gives +x% Class EXP"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|240000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|1700000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|200000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "TWO STARZ",
+       "key": "TWO STARZ",
+       "picture": "Two Starz Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Gives +x Star Talent points to spend as you wish"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|280000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|2200000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|300000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|125}}"
+        }
+       ]
+      },
+      {
+       "name": "PIPE GAUGE",
+       "key": "PIPE GAUGE",
+       "picture": "Pipe Gauge Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|12000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Increases the speed of refinery cycles by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|320000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|2600000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|600000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "TROVE",
+       "key": "TROVE",
+       "picture": "Trove Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|1300}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|14000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts drop rate by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|400000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|3000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|1250000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "PEA POD",
+       "key": "PEA POD",
+       "picture": "Pea Pod Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|2100}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Desc",
+         "after": "All sigils charge x% faster than normal"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|420000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|3500000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|450}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|2500000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "TUFT OF HAIR",
+       "key": "TUFT OF HAIR",
+       "picture": "Tuft Of Hair Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts movement speed by +x% if under 175%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|450000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|4300000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|6000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "EMOJI VEGGIE",
+       "key": "EMOJI VEGGIE",
+       "picture": "Emoji Veggie Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|4500}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|33000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts the bonus of all golden food by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|480000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|5500000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|12000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "VIP PARCHMENT",
+       "key": "VIP PARCHMENT",
+       "picture": "Vip Parchment Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|6300}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|42000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts VIP Membership in the library by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|520000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|6700000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|25000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "DREAM CATCHER",
+       "key": "DREAM CATCHER",
+       "picture": "Dream Catcher Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|7000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts all Skill AFK gain rates by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|560000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|8200000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|40000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "DUSTER STUDS",
+       "key": "DUSTER STUDS",
+       "picture": "Duster Studs Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|8000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|60000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts weapon power by +x"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|600000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|10000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|60000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "GARLIC GLOVE",
+       "key": "GARLIC GLOVE",
+       "picture": "Garlic Glove Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|9000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|70000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Decreases the cost of all kitchen upgrades by -x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|650000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|12000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|100000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|95}}"
+        }
+       ]
+      },
+      {
+       "name": "LAB TESSTUBE",
+       "key": "LAB TESSTUBE",
+       "picture": "Lab Tesstube Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|12000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|80000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts Lab EXP gain by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|700000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|14000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|200000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "PECULIAR VIAL",
+       "key": "PECULIAR VIAL",
+       "picture": "Peculiar Vial Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|17000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|120000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts the regeneration rate of all alchemy liquids by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|750000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|15000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|350000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|65}}"
+        }
+       ]
+      },
+      {
+       "name": "LOOT PILE",
+       "key": "LOOT PILE",
+       "picture": "Loot Pile Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|23000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|160000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Desc",
+         "after": "All sailing treasure chests give +x% more treasure!"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|900000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|16000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|500000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "DIV SPIRAL",
+       "key": "DIV SPIRAL",
+       "picture": "Div Spiral Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|26000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts Divinity EXP gain by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|1200000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|17000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|700000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "COOL COIN",
+       "key": "COOL COIN",
+       "picture": "Cool Coin Alchemy Sigil.png",
+       "fields": [
+        {
+         "label": "Unlock cost",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Boost cost",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Boost bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Desc",
+         "after": "Boosts Jade Coin gain in Sneaking by +x%"
+        },
+        {
+         "label": "Level2 cost",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "Level2 bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Level3 cost",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Level3 bonus",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Level4 cost",
+         "after": "{{Numdisplay|1000000000000}}"
+        },
+        {
+         "label": "Level4 bonus",
+         "after": "{{Numdisplay|400}}"
+        }
+       ]
+      }
+     ],
+     "table": "Alchemy Sigil",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Sigils"
+     ],
+     "repository": "AlchemySigilRepo",
+     "arrived": true
+    }
+   ],
+   "size": 102980
+  },
+  {
+   "build": "1.04",
+   "old": "1.03c",
+   "tables": [
+    {
+     "name": "Bubble",
+     "changed": [
+      {
+       "name": "ROID RAGIN",
+       "key": "Power Cauldron: ROID RAGIN",
+       "picture": "OrangeBubble1.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{1 per level}",
+         "after": "{min(level, 50000) + 50000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "BIG MEATY CLAWS",
+       "key": "Power Cauldron: BIG MEATY CLAWS",
+       "picture": "OrangeBubble6.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{4 per level}",
+         "after": "{4 × min(level, 50000) + 200000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|400000}}",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|250000}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|400000}}",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|250000}}"
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "FMJ",
+       "key": "Power Cauldron: FMJ",
+       "picture": "OrangeBubble9.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{0.5 per level}",
+         "after": "{0.5 × min(level, 50000) + 25000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|50}} · {{Numdisplay|50000}}",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|31250}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|50}} · {{Numdisplay|50000}}",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|31250}}"
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "SWIFT STEPPIN",
+       "key": "Quicc Cauldron: SWIFT STEPPIN",
+       "picture": "GreenBubble1.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{1 per level}",
+         "after": "{min(level, 50000) + 50000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "QUICK SLAP",
+       "key": "Quicc Cauldron: QUICK SLAP",
+       "picture": "GreenBubble6.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{4 per level}",
+         "after": "{4 × min(level, 50000) + 200000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|400000}}",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|250000}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|400000}}",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|250000}}"
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "SHAQURACY",
+       "key": "Quicc Cauldron: SHAQURACY",
+       "picture": "GreenBubble9.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{1 per level}",
+         "after": "{min(level, 50000) + 50000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "STABLE JENIUS",
+       "key": "High-IQ Cauldron: STABLE JENIUS",
+       "picture": "PurpleBubble1.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{1 per level}",
+         "after": "{min(level, 50000) + 50000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "NAME I GUESS",
+       "key": "High-IQ Cauldron: NAME I GUESS",
+       "picture": "PurpleBubble6.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{4 per level}",
+         "after": "{4 × min(level, 50000) + 200000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|400000}}",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|250000}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|400000}}",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|250000}}"
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "LOTTO SKILLS",
+       "key": "Kazam Cauldron: LOTTO SKILLS",
+       "picture": "YellowBubble1.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{1 per level}",
+         "after": "{min(level, 50000) + 50000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "STAMP TRAMP",
+       "key": "Kazam Cauldron: STAMP TRAMP",
+       "picture": "YellowBubble6.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{1 per level}",
+         "after": "{min(level, 50000) + 50000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|100000}}",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|62500}}"
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "COGS FOR HANDS",
+       "key": "Kazam Cauldron: COGS FOR HANDS",
+       "picture": "YellowBubble11.png",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{4 per level}",
+         "after": "{4 × min(level, 50000) + 200000 × max(level − 50000, 0) ÷ (level + 100000)}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|400000}}",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|250000}}"
+        },
+        {
+         "label": "At level 100 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|400000}}",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|250000}}"
+        }
+       ],
+       "group": "Kazam Cauldron"
+      }
+     ],
+     "table": "Alchemy Bubble",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Alchemy Bubbles"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    }
+   ],
+   "size": 32300
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Bubble",
+     "changed": [
+      {
+       "name": "ROID RAGIN",
+       "key": "Power Cauldron: ROID RAGIN",
+       "picture": "OrangeBubble1.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Oak Logs}}",
+           "before": "5x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "after": "1x"
+          }
+         ]
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "WARRIORS RULE",
+       "key": "Power Cauldron: WARRIORS RULE",
+       "picture": "OrangeBubble2.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "7x",
+           "after": "3x"
+          }
+         ]
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "HEARTY DIGGY",
+       "key": "Power Cauldron: HEARTY DIGGY",
+       "picture": "OrangeBubble3.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Jungle Logs}}",
+           "before": "10x",
+           "after": "5x"
+          }
+         ]
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "WYOMING BLOOD",
+       "key": "Power Cauldron: WYOMING BLOOD",
+       "picture": "OrangeBubble4.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Fly}}",
+           "before": "15x",
+           "after": "10x"
+          }
+         ]
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "REELY SMART",
+       "key": "Power Cauldron: REELY SMART",
+       "picture": "OrangeBubble5.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Boring Brick}}",
+           "before": "25x",
+           "after": "20x"
+          }
+         ]
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "SWIFT STEPPIN",
+       "key": "Quicc Cauldron: SWIFT STEPPIN",
+       "picture": "GreenBubble1.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "before": "5x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Pocket Sand}}",
+           "after": "1x"
+          }
+         ]
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "ARCHER OR BUST",
+       "key": "Quicc Cauldron: ARCHER OR BUST",
+       "picture": "GreenBubble2.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "7x",
+           "after": "3x"
+          }
+         ]
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "HAMMER HAMMER",
+       "key": "Quicc Cauldron: HAMMER HAMMER",
+       "picture": "GreenBubble3.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Iron Ore}}",
+           "before": "10x",
+           "after": "5x"
+          }
+         ]
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "LIL BIG DAMAGE",
+       "key": "Quicc Cauldron: LIL BIG DAMAGE",
+       "picture": "GreenBubble4.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Goldfish}}",
+           "before": "20x",
+           "after": "10x"
+          }
+         ]
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "ANVILNOMICS",
+       "key": "Quicc Cauldron: ANVILNOMICS",
+       "picture": "GreenBubble5.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Forest Fibres}}",
+           "before": "50x",
+           "after": "20x"
+          }
+         ]
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "STABLE JENIUS",
+       "key": "High-IQ Cauldron: STABLE JENIUS",
+       "picture": "PurpleBubble1.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Bleach Logs}}",
+           "before": "5x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Oak Logs}}",
+           "after": "1x"
+          }
+         ]
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "MAGE IS BEST",
+       "key": "High-IQ Cauldron: MAGE IS BEST",
+       "picture": "PurpleBubble2.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "7x",
+           "after": "3x"
+          }
+         ]
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "HOCUS CHOPPUS",
+       "key": "High-IQ Cauldron: HOCUS CHOPPUS",
+       "picture": "PurpleBubble3.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Trusty Nails}}",
+           "before": "10x",
+           "after": "5x"
+          }
+         ]
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "MOLTO LOGGO",
+       "key": "High-IQ Cauldron: MOLTO LOGGO",
+       "picture": "PurpleBubble4.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "before": "15x",
+           "after": "10x"
+          }
+         ]
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "LOTTO SKILLS",
+       "key": "Kazam Cauldron: LOTTO SKILLS",
+       "picture": "YellowBubble1.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Thread}}",
+           "before": "5x",
+           "after": "1x"
+          }
+         ]
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "DROPPIN LOADS",
+       "key": "Kazam Cauldron: DROPPIN LOADS",
+       "picture": "YellowBubble2.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Goldfish}}",
+           "before": "7x",
+           "after": "3x"
+          }
+         ]
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "STARTUE EXP",
+       "key": "Kazam Cauldron: STARTUE EXP",
+       "picture": "YellowBubble3.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Pocket Sand}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Bleach Logs}}",
+           "after": "5x"
+          }
+         ]
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "LEVEL UP GIFT",
+       "key": "Kazam Cauldron: LEVEL UP GIFT",
+       "picture": "YellowBubble4.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Crabby Cakey}}",
+           "before": "15x",
+           "after": "10x"
+          }
+         ]
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "PROWESESSARY",
+       "key": "Kazam Cauldron: PROWESESSARY",
+       "picture": "YellowBubble5.png",
+       "fields": [
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Potty Rolls}}",
+           "before": "30x",
+           "after": "20x"
+          }
+         ]
+        }
+       ],
+       "group": "Kazam Cauldron"
+      }
+     ],
+     "new": [
+      {
+       "name": "DOUBLE PAGEY",
+       "key": "Power Cauldron: DOUBLE PAGEY",
+       "picture": "OrangeBubble31.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{30 × level ÷ (130 + level)}% Multi Page chance for active Spelunking! Now you can not read things TWICE as much!! Who am I even talking to!!!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Equinox Flesh}}",
+           "after": "4000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "7x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|13.04347826}} · {{Numdisplay|26.54867257}} · {{Numdisplay|29.61500494}} · {{Numdisplay|29.96105063}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|13.04347826}} · {{Numdisplay|26.54867257}} · {{Numdisplay|29.61500494}} · {{Numdisplay|29.96105063}}"
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "DMG OF THE SUN",
+       "key": "Power Cauldron: DMG OF THE SUN",
+       "picture": "OrangeBubble32.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{4000 × level ÷ (300 + level)}% Total Damage. This is additive, so the better you are the less you'll even notice this bonus."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Strung Jewels}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "8x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|3076.923077}} · {{Numdisplay|3883.495146}} · {{Numdisplay|3988.035892}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|3076.923077}} · {{Numdisplay|3883.495146}} · {{Numdisplay|3988.035892}}"
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "BONE BUBBLE",
+       "key": "Power Cauldron: BONE BUBBLE",
+       "picture": "OrangeBubble33.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{200 × level ÷ (500 + level)}% Extra Dust for Deathbringers. Wait I meant Bones, since Dust is for Arcane Cultists. Wait I meant Windwalkers."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Litterbug}}",
+           "after": "1000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "9x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|33.33333333}} · {{Numdisplay|133.3333333}} · {{Numdisplay|190.4761905}} · {{Numdisplay|199.0049751}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|33.33333333}} · {{Numdisplay|133.3333333}} · {{Numdisplay|190.4761905}} · {{Numdisplay|199.0049751}}"
+        }
+       ],
+       "group": "Power Cauldron"
+      },
+      {
+       "name": "SPAPUNKIE",
+       "key": "Quicc Cauldron: SPAPUNKIE",
+       "picture": "GreenBubble31.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{400 × level ÷ (150 + level)}% Spelunking Efficiency. You yearn that much more for the tiny gaps in caverns that man was not meant to venture..."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Doodlefins}}",
+           "after": "4000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "7x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|160}} · {{Numdisplay|347.826087}} · {{Numdisplay|394.08867}} · {{Numdisplay|399.4008987}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|160}} · {{Numdisplay|347.826087}} · {{Numdisplay|394.08867}} · {{Numdisplay|399.4008987}}"
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "DMG OF THE MOON",
+       "key": "Quicc Cauldron: DMG OF THE MOON",
+       "picture": "GreenBubble32.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{4000 × level ÷ (300 + level)}% Total Damage. This is additive, so the better you are the less you'll even notice this bonus."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Chapter Two 'Decay Surrounds'}}",
+           "after": "100x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "8x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|3076.923077}} · {{Numdisplay|3883.495146}} · {{Numdisplay|3988.035892}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|3076.923077}} · {{Numdisplay|3883.495146}} · {{Numdisplay|3988.035892}}"
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "DUST BUBBLE",
+       "key": "Quicc Cauldron: DUST BUBBLE",
+       "picture": "GreenBubble33.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{200 × level ÷ (500 + level)}% Extra Dust for Windwalkers."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Deepsea Soul}}",
+           "after": "300x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "9x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|33.33333333}} · {{Numdisplay|133.3333333}} · {{Numdisplay|190.4761905}} · {{Numdisplay|199.0049751}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|33.33333333}} · {{Numdisplay|133.3333333}} · {{Numdisplay|190.4761905}} · {{Numdisplay|199.0049751}}"
+        }
+       ],
+       "group": "Quicc Cauldron"
+      },
+      {
+       "name": "DEEP DEPTH",
+       "key": "High-IQ Cauldron: DEEP DEPTH",
+       "picture": "PurpleBubble31.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{8 × level ÷ (200 + level)}% chance to find the rope 'n hole to the next Depth in Speluking Delves."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Prehistrium Ore}}",
+           "after": "1000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "7x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2.666666667}} · {{Numdisplay|6.666666667}} · {{Numdisplay|7.843137255}} · {{Numdisplay|7.984031936}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2.666666667}} · {{Numdisplay|6.666666667}} · {{Numdisplay|7.843137255}} · {{Numdisplay|7.984031936}}"
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "DMG OF THE SOUL",
+       "key": "High-IQ Cauldron: DMG OF THE SOUL",
+       "picture": "PurpleBubble32.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{4000 × level ÷ (300 + level)}% Total Damage. This is additive, so the better you are the less you'll even notice this bonus."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Cracked Shell}}",
+           "after": "4000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "8x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|3076.923077}} · {{Numdisplay|3883.495146}} · {{Numdisplay|3988.035892}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|3076.923077}} · {{Numdisplay|3883.495146}} · {{Numdisplay|3988.035892}}"
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "TACHYON BUBBLE",
+       "key": "High-IQ Cauldron: TACHYON BUBBLE",
+       "picture": "PurpleBubble33.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{250 × level ÷ (500 + level)}% Extra Tachyons for Arcane Cultist."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Pufferflesh}}",
+           "after": "4000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "9x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|41.66666667}} · {{Numdisplay|166.6666667}} · {{Numdisplay|238.0952381}} · {{Numdisplay|248.7562189}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|41.66666667}} · {{Numdisplay|166.6666667}} · {{Numdisplay|238.0952381}} · {{Numdisplay|248.7562189}}"
+        }
+       ],
+       "group": "High-IQ Cauldron"
+      },
+      {
+       "name": "FASTER NRG",
+       "key": "Kazam Cauldron: FASTER NRG",
+       "picture": "YellowBubble31.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{20 × level ÷ (100 + level)}% faster Stamina Regeneration for Spelunking. Delve fast, delve often."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Seaweed Logs}}",
+           "after": "1000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "7x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|18.18181818}} · {{Numdisplay|19.8019802}} · {{Numdisplay|19.98001998}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|18.18181818}} · {{Numdisplay|19.8019802}} · {{Numdisplay|19.98001998}}"
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "KATTLE DA GOAT",
+       "key": "Kazam Cauldron: KATTLE DA GOAT",
+       "picture": "YellowBubble32.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Kattlekruk, who took literally 2.5yrs after being released to let you have his bonus, now gives +{40 × level ÷ (300 + level)}% more Bubble LVs per day."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Strung Jewels}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "8x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|30.76923077}} · {{Numdisplay|38.83495146}} · {{Numdisplay|39.88035892}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|30.76923077}} · {{Numdisplay|38.83495146}} · {{Numdisplay|39.88035892}}"
+        }
+       ],
+       "group": "Kazam Cauldron"
+      },
+      {
+       "name": "CODFREY RULZ OK",
+       "key": "Kazam Cauldron: CODFREY RULZ OK",
+       "picture": "YellowBubble33.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{5 × level ÷ (500 + level)}% higher Gallery Bonus Multi. This boosts the bonuses from both Trophies and Nametags, incase you didn't know."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Strung Jewels}}",
+           "after": "20x"
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": "9x"
+          }
+         ]
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|0.8333333333}} · {{Numdisplay|3.333333333}} · {{Numdisplay|4.761904762}} · {{Numdisplay|4.975124378}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|0.8333333333}} · {{Numdisplay|3.333333333}} · {{Numdisplay|4.761904762}} · {{Numdisplay|4.975124378}}"
+        }
+       ],
+       "group": "Kazam Cauldron"
+      }
+     ],
+     "table": "Alchemy Bubble",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Alchemy Bubbles"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    },
+    {
+     "name": "Vials",
+     "changed": [
+      {
+       "name": "COPPER CORONA",
+       "key": "Vials: COPPER CORONA",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|99}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SIPPY SPLINTERS",
+       "key": "Vials: SIPPY SPLINTERS",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|90}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "MUSHROOM SOUP",
+       "key": "Vials: MUSHROOM SOUP",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|80}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SPOOL SPRITE",
+       "key": "Vials: SPOOL SPRITE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|70}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "BARIUM MIXTURE",
+       "key": "Vials: BARIUM MIXTURE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|60}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "DIETER DRINK",
+       "key": "Vials: DIETER DRINK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|60}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SKINNY 0 CAL",
+       "key": "Vials: SKINNY 0 CAL",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|40}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "THUMB POW",
+       "key": "Vials: THUMB POW",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|50}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "JUNGLE JUICE",
+       "key": "Vials: JUNGLE JUICE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|40}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "BARLEY BREW",
+       "key": "Vials: BARLEY BREW",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|35}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "ANEARFUL",
+       "key": "Vials: ANEARFUL",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|30}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "TEA WITH PEA",
+       "key": "Vials: TEA WITH PEA",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|25}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "GOLD GUZZLE",
+       "key": "Vials: GOLD GUZZLE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|17}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "RAMIFICOCTION",
+       "key": "Vials: RAMIFICOCTION",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|16}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SEAWATER",
+       "key": "Vials: SEAWATER",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|13}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "TAIL TIME",
+       "key": "Vials: TAIL TIME",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|9}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "FLY IN MY DRINK",
+       "key": "Vials: FLY IN MY DRINK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|13}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "MIMICRAUGHT",
+       "key": "Vials: MIMICRAUGHT",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|10}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "BLUE FLAV",
+       "key": "Vials: BLUE FLAV",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|7}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SLUG SLURP",
+       "key": "Vials: SLUG SLURP",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|11}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "PICKLE JAR",
+       "key": "Vials: PICKLE JAR",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "FUR REFRESHER",
+       "key": "Vials: FUR REFRESHER",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|25}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SIPPY SOUL",
+       "key": "Vials: SIPPY SOUL",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|25}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "CRAB JUICE",
+       "key": "Vials: CRAB JUICE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|20}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "VOID VIAL",
+       "key": "Vials: VOID VIAL",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|20}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "RED MALT",
+       "key": "Vials: RED MALT",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|15}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "EW GROSS GROSS",
+       "key": "Vials: EW GROSS GROSS",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|14}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "THE SPANISH SAHARA",
+       "key": "Vials: THE SPANISH SAHARA",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|13}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "POISON TINCTURE",
+       "key": "Vials: POISON TINCTURE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|5}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "ETRUSCAN LAGER",
+       "key": "Vials: ETRUSCAN LAGER",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|12}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "CHONKER CHUG",
+       "key": "Vials: CHONKER CHUG",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|10}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "BUBONIC BURP",
+       "key": "Vials: BUBONIC BURP",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|9}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "VISIBLE INK",
+       "key": "Vials: VISIBLE INK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|7}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "ORANGE MALT",
+       "key": "Vials: ORANGE MALT",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|5}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SNOW SLURRY",
+       "key": "Vials: SNOW SLURRY",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|4}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SLOWERGY DRINK",
+       "key": "Vials: SLOWERGY DRINK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|3}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SIPPY CUP",
+       "key": "Vials: SIPPY CUP",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|3}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "BUNNY BREW",
+       "key": "Vials: BUNNY BREW",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|2}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "40-40 PURITY",
+       "key": "Vials: 40-40 PURITY",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|2}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SHAVED ICE",
+       "key": "Vials: SHAVED ICE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "GOOSEY GLUG",
+       "key": "Vials: GOOSEY GLUG",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "BALL PICKLE JAR",
+       "key": "Vials: BALL PICKLE JAR",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "CAPACHINO",
+       "key": "Vials: CAPACHINO",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "DONUT DRINK",
+       "key": "Vials: DONUT DRINK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "LONG ISLAND TEA",
+       "key": "Vials: LONG ISLAND TEA",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SPOOK PINT",
+       "key": "Vials: SPOOK PINT",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "CALCIUM CARBONATE",
+       "key": "Vials: CALCIUM CARBONATE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "BLOAT DRAFT",
+       "key": "Vials: BLOAT DRAFT",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "CHOCO MILKSHAKE",
+       "key": "Vials: CHOCO MILKSHAKE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "PEARL SELTZER",
+       "key": "Vials: PEARL SELTZER",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "KRAKENADE",
+       "key": "Vials: KRAKENADE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "ELECTROLYTE",
+       "key": "Vials: ELECTROLYTE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "ASH AGUA",
+       "key": "Vials: ASH AGUA",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "MAPLE SYRUP",
+       "key": "Vials: MAPLE SYRUP",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "HAMPTER DRIPPY",
+       "key": "Vials: HAMPTER DRIPPY",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "DREADNOG",
+       "key": "Vials: DREADNOG",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "DUSTED DRINK",
+       "key": "Vials: DUSTED DRINK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "OJ JOOCE",
+       "key": "Vials: OJ JOOCE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "OOZIE OOBLEK",
+       "key": "Vials: OOZIE OOBLEK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "VENISON MALT",
+       "key": "Vials: VENISON MALT",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "MARBLE MOCHA",
+       "key": "Vials: MARBLE MOCHA",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "WILLOW SIPPY",
+       "key": "Vials: WILLOW SIPPY",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "SHINYFIN STEW",
+       "key": "Vials: SHINYFIN STEW",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "DREAMY DRINK",
+       "key": "Vials: DREAMY DRINK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "RICECAKORADE",
+       "key": "Vials: RICECAKORADE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "LADYBUG SERUM",
+       "key": "Vials: LADYBUG SERUM",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "FLAVORGIL",
+       "key": "Vials: FLAVORGIL",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "GREENLEAF TEA",
+       "key": "Vials: GREENLEAF TEA",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "FIREFLY GROG",
+       "key": "Vials: FIREFLY GROG",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "DABAR SPECIAL",
+       "key": "Vials: DABAR SPECIAL",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "REFRESHMENT",
+       "key": "Vials: REFRESHMENT",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "GIBBED DRINK",
+       "key": "Vials: GIBBED DRINK",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "DED SAP",
+       "key": "Vials: DED SAP",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "ROYALE COLA",
+       "key": "Vials: ROYALE COLA",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "+{3.5 per level}% Jade Gain in Sneaking. Congratulations btw on trekking through World 6 like that what a journey!",
+         "after": "+{3.5 per level}% Jade Gain in Sneaking. Congratulations btw on trekking through World 6 like that, what a journey!"
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "TURTLE TISANE",
+       "key": "Vials: TURTLE TISANE",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "CHAPTER CHUG",
+       "key": "Vials: CHAPTER CHUG",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Total Damage MULTIPLIER! Yesss multi yeeeesss I know how it is I'm chill with it"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Chapter One 'The Fear Within'}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "SIPPY SEAWEED",
+       "key": "Vials: SIPPY SEAWEED",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{0.5 per level}% faster Spelunking Speed... like, for finding chapter pages and leveling up!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Seaweed Logs}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}}"
+        }
+       ]
+      },
+      {
+       "name": "WRIGGLE WATER",
+       "key": "Vials: WRIGGLE WATER",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Spelunking Amber gain"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Earl Tail}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "ROCKY BOBA",
+       "key": "Vials: ROCKY BOBA",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{10 per level}% Gaming Bits multiplier! Wait, bits? Gaming?? That's not very World 7 of you mister Prehistrium, not very W7 of you at all..."
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Prehistrium Ore}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "OCTOSODA",
+       "key": "Vials: OCTOSODA",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{0.4 per level}% AFK Gains rate for all World 7 skills"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Deepsea Soul}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|40}} · {{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|40}} · {{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}}"
+        }
+       ]
+      },
+      {
+       "name": "PAPER PINT",
+       "key": "Vials: PAPER PINT",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{1 per level}% extra Masterclass drops, specifically DB's Bones, WW's Dust, and AC's Tachyons! We love our acronyms don't we!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Chapter Three 'This is Gospel'}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "SCALE ON ICE",
+       "key": "Vials: SCALE ON ICE",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{0.1 per level}% daily Coral for the Coral Reef! I'm a bit of a miserly vial, so you'll be lucky to get even a few percent from me!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Scaled Fragment}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}}"
+        }
+       ]
+      },
+      {
+       "name": "TRASH DRANK",
+       "key": "Vials: TRASH DRANK",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{2 per level}% Spelunking Efficiency, so you can find more chapter pages and help solve the illiteracy problem that plagues our community!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Litterbug}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "CRABOMAYSE",
+       "key": "Vials: CRABOMAYSE",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+{0.5 per level}% Class EXP gain MULTIPLIER! What? No, don't thank Lava, thank ME!!! I'm the one giving you my bonus!"
+        },
+        {
+         "label": "Requirements",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Guardian Mace}}",
+           "after": ""
+          },
+          {
+           "label": "2",
+           "subject": "{{Liquid|4}}",
+           "after": ""
+          }
+         ]
+        },
+        {
+         "label": "Chance",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Vials",
+     "place": [
+      "World 2",
+      "Alchemy",
+      "Vials"
+     ],
+     "repository": "AlchemyBubbleRepo"
+    }
+   ],
+   "size": 162680
+  }
+ ]
+}

@@ -1,0 +1,1620 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "tasks": {
+   "key": "position",
+   "notes": {
+    "page": "Data:Weekly Battles Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "position": 1,
+     "text": "You notice a weakspot that could be further exposed with a swing of your pickaxe...",
+     "requirement": "Mining LV of {",
+     "level": 60,
+     "least": null
+    },
+    {
+     "position": 2,
+     "text": "A small hole on the speaker glistens in the light, just large enough to fit a fishing hook in...",
+     "requirement": "Fishing LV of {",
+     "level": 50,
+     "least": null
+    },
+    {
+     "position": 3,
+     "text": "It looks like the boss is literally made of wood... fortunately your hatchet is on hand.",
+     "requirement": "Choppin LV of {",
+     "level": 60,
+     "least": null
+    },
+    {
+     "position": 4,
+     "text": "The air feels electric, as though there are spirits abound. Maybe they could be of assistance...",
+     "requirement": "Worship LV of {",
+     "level": 50,
+     "least": null
+    },
+    {
+     "position": 5,
+     "text": "Knowing which toxins will be most effective will aid in your next move...",
+     "requirement": "Alchemy LV of {",
+     "level": 50,
+     "least": null
+    },
+    {
+     "position": 6,
+     "text": "Perhaps a bone could be dislodged by entangling it with the end of your net...",
+     "requirement": "Catching LV of {",
+     "level": 50,
+     "least": null
+    },
+    {
+     "position": 7,
+     "text": "Trapping critters has given you a keen sense of where best to strike...",
+     "requirement": "Trapping LV of {",
+     "level": 40,
+     "least": null
+    },
+    {
+     "position": 8,
+     "text": "You don't quite know why, but your ability to cook various meals fills you with confidence!",
+     "requirement": "Cooking LV of {",
+     "level": 35,
+     "least": null
+    },
+    {
+     "position": 9,
+     "text": "All that time spent in the tube has got to be useful for something, right? Maybe this situation?",
+     "requirement": "Laboratory LV of {",
+     "level": 60,
+     "least": null
+    },
+    {
+     "position": 10,
+     "text": "You notice the divine signaling to you from their volcanos with what is likely helpful advice...",
+     "requirement": "Divinity LV of {",
+     "level": 50,
+     "least": null
+    },
+    {
+     "position": 11,
+     "text": "A good bill of health can help turn any fight around, regardless of the opponent.",
+     "requirement": "Max HP of {",
+     "level": 50000,
+     "least": null
+    },
+    {
+     "position": 12,
+     "text": "The wisdom that comes with large mana reserves will make your moves that more effective...",
+     "requirement": "Max MP of {",
+     "level": 50000,
+     "least": null
+    },
+    {
+     "position": 13,
+     "text": "You take a moment to pinpoint the small areas of weakness to aim for...",
+     "requirement": "Accuracy of {",
+     "level": 200000,
+     "least": null
+    },
+    {
+     "position": 14,
+     "text": "You've heard that great defence is the best offence, and are hoping it holds true here...",
+     "requirement": "Defence of {",
+     "level": 100000,
+     "least": null
+    },
+    {
+     "position": 15,
+     "text": "With a spring in your step, you consider how best to use your agile frame to your advantage...",
+     "requirement": "Movement Speed of {",
+     "level": 220,
+     "least": null
+    },
+    {
+     "position": 16,
+     "text": "There's got to be something useful in that massive inventory of yours...",
+     "requirement": "Material Carry Cap of {",
+     "level": 10000,
+     "least": null
+    },
+    {
+     "position": 17,
+     "text": "You've learned a thing or two from all your past endeavors, making your next move all the better...",
+     "requirement": "{ Completed Quests",
+     "level": 100,
+     "least": null
+    },
+    {
+     "position": 18,
+     "text": "Cake by cake has fallen before you, and how different could a massive boss really be from a cake?",
+     "requirement": "{ Digits of Crabcake Kills",
+     "level": 5,
+     "least": 10001
+    },
+    {
+     "position": 19,
+     "text": "You lean on the vast amount of experience you've accumulated to drive your decision...",
+     "requirement": "Class LV of {",
+     "level": 175,
+     "least": null
+    },
+    {
+     "position": 20,
+     "text": "Even something as trivial as defeating the weakest opponent can be helpful if done endlessly...",
+     "requirement": "{ Digits of Green Mushroom Kills",
+     "level": 5,
+     "least": 10001
+    },
+    {
+     "position": 21,
+     "text": "Standing firm against charging mobs has given you determination in situations like this...",
+     "requirement": "{ Digits of Ram Kills",
+     "level": 5,
+     "least": 10001
+    },
+    {
+     "position": 22,
+     "text": "The hours you've spent learning to fight with a height disadvantage are sure to pay off here...",
+     "requirement": "{ Digits of Stiltmole Kills",
+     "level": 5,
+     "least": 10001
+    },
+    {
+     "position": 23,
+     "text": "Knowledge and skills can only get you so far, but THIS is something you can always rely on...",
+     "requirement": "{ Digits of Max Damage",
+     "level": 7,
+     "least": 1000030
+    },
+    {
+     "position": 24,
+     "text": "Dissecting the choccie monsters gives a deep understanding of... wait how does this help?",
+     "requirement": "{ Digits of Choccie Kills",
+     "level": 5,
+     "least": 10001
+    },
+    {
+     "position": 25,
+     "text": "Construction is a lot more than just building, it's also about breaking stuff...",
+     "requirement": "Construction LV of {",
+     "level": 50,
+     "least": null
+    }
+   ],
+   "fields": [
+    "least",
+    "level",
+    "position",
+    "requirement",
+    "text"
+   ]
+  },
+  "actions": {
+   "key": "position",
+   "filters": [
+    "type"
+   ],
+   "notes": {
+    "page": "Data:Weekly Battles Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "position": 1,
+     "type": "ATTACK",
+     "text": " You steady your nerves and strike the boss directly, dealing { damage",
+     "amount": "{1000 × POW}"
+    },
+    {
+     "position": 2,
+     "type": "BUFF",
+     "text": " You drop your weapon, drawing attention and allowing the next ATTACK to deal {% more damage",
+     "amount": "{150 × POW}"
+    },
+    {
+     "position": 3,
+     "type": "BUFF",
+     "text": " You tell the others of a new technique, so every ATTACK in the future deals {% more damage",
+     "amount": "{60 × POW^0.5}"
+    },
+    {
+     "position": 4,
+     "type": "MISC",
+     "text": " Tired and slightly agitated, you take a tea drinking break, giving +{% Class EXP for all characters.",
+     "amount": "{30 × POW}"
+    },
+    {
+     "position": 5,
+     "type": "ATTACK",
+     "text": " You burn their skin, dealing { damage. This exact damage re-triggers each time an ATTACK is chosen.",
+     "amount": "{400 × POW}"
+    },
+    {
+     "position": 6,
+     "type": "BUFF",
+     "text": " You conjure a friendly spirit, which boosts all damage dealt to boss by {%",
+     "amount": "{40 × POW}"
+    },
+    {
+     "position": 7,
+     "type": "ATTACK",
+     "text": " You clamp a cursed ring to their toe, dealing { damage now and each time a BUFF is cast in the future.",
+     "amount": "{250 × POW}"
+    },
+    {
+     "position": 8,
+     "type": "ATTACK",
+     "text": " Dual wielding the next characters weapon, you deal { damage, but the next char can't choose ATTACK.",
+     "amount": "{1500 × POW^1.5}"
+    },
+    {
+     "position": 9,
+     "type": "MISC",
+     "text": " You add extra chilly cheese to everyone's hotdogs outside the fight, giving +{% DMG to all characters",
+     "amount": "{10 × POW}"
+    },
+    {
+     "position": 10,
+     "type": "ATTACK",
+     "text": " You just start randomly grabbing weapons, dealing { damage, but the next 2 chars can't choose ATTACK.",
+     "amount": "{2500 × POW^1.5}"
+    },
+    {
+     "position": 11,
+     "type": "BUFF",
+     "text": " You cast a gross but effective fog, increasing all damage by {%, but the next char can't choose BUFF.",
+     "amount": "{120 × POW^1.5}"
+    },
+    {
+     "position": 12,
+     "type": "ATTACK",
+     "text": " You trip and fall dealing { damage lmao, but the boss's HP gets set to 30% from laughing so hard.",
+     "amount": "{0 × POW}"
+    },
+    {
+     "position": 13,
+     "type": "BUFF",
+     "text": " You align the energy in the air, so that the next BUFF is 2x more powerful, except for this one. No 4x for you.",
+     "amount": "{1 × POW^0}"
+    },
+    {
+     "position": 14,
+     "type": "BUFF",
+     "text": " You create a portal to the 'oof owie' dimension, so that whatever damage hits the boss next is doubled.",
+     "amount": "{1 × POW^0}"
+    },
+    {
+     "position": 15,
+     "type": "MISC",
+     "text": " You notice a trophy on the ground, and run to pick it up instead of attacking.",
+     "amount": "{1 × POW^0}"
+    },
+    {
+     "position": 16,
+     "type": "ATTACK",
+     "text": " Deal { damage for each previous ATTACK cast. If 3 or more, rewind a character and reset number of casts",
+     "amount": "{650 × POW}"
+    },
+    {
+     "position": 17,
+     "type": "BUFF",
+     "text": " Boost all damage by {% for each previous BUFF cast. If 3 or more, rewind a character and reset number of casts",
+     "amount": "{25 × POW}"
+    },
+    {
+     "position": 18,
+     "type": "MISC",
+     "text": " You reminisce on all the times MISC was cast. If 2 or more, rewind back to 1st character. This only works once.",
+     "amount": "{1 × POW^0}"
+    },
+    {
+     "position": 19,
+     "type": "MISC",
+     "text": " You tell a really freakin' funny joke to your final character, who gets to select an extra turn!",
+     "amount": "{1 × POW^0}"
+    },
+    {
+     "position": 20,
+     "type": "ATTACK",
+     "text": " You sense weakness and deal a crushing blow of { damage. If boss is under half HP, damage is dealt twice.",
+     "amount": "{700 × POW}"
+    },
+    {
+     "position": 21,
+     "type": "ATTACK",
+     "text": " Punch them into yesteryear, dealing { damage. If 9+ ATTACK casted, rewind to 1st character. Only works once.",
+     "amount": "{500 × POW}"
+    },
+    {
+     "position": 22,
+     "type": "BUFF",
+     "text": " Summon a blackhole, boosting all damage by {%. If 9+ BUFF casted, rewind to 1st character. Only works once.",
+     "amount": "{30 × POW}"
+    }
+   ],
+   "shared": {
+    "by": [
+     "type"
+    ],
+    "values": {
+     "=ATTACK": {
+      "type_caption": "Attack"
+     },
+     "=BUFF": {
+      "type_caption": "Buff"
+     },
+     "=MISC": {
+      "type_caption": "Misc"
+     }
+    }
+   },
+   "fields": [
+    "amount",
+    "position",
+    "text",
+    "type",
+    "type_caption"
+   ]
+  },
+  "trophies": {
+   "key": "key",
+   "values": {
+    "d_heads": [
+     "1st",
+     "2nd",
+     "3rd",
+     "4th",
+     "5th"
+    ],
+    "footer": "Each of these Equinox clouds adds +1 trophy per weekly battle boss kill forever: ''Get 400 kills in a single Killroy run. Why do they keep respawning anyway, are they stupid?''; ''Greenstack 75 different items in your Storage Chest''."
+   },
+   "rows": [
+    {
+     "key": 1,
+     "pays": [
+      6,
+      7,
+      7,
+      7,
+      8
+     ]
+    }
+   ],
+   "fields": [
+    "key",
+    "pays"
+   ]
+  },
+  "items": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Weekly Battles Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Pink Headband",
+     "item_kind": "item",
+     "item": "Pink Headband",
+     "talent": null,
+     "talent_link": null,
+     "book_file": null,
+     "cost": 999,
+     "text": "The legendary Pink Headband",
+     "picks": null
+    },
+    {
+     "name": "Killroy Skulls",
+     "item_kind": "name",
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null,
+     "cost": 14,
+     "text": "25 Skulls for Killroy's Shop, deposited instantly for use",
+     "picks": null
+    },
+    {
+     "name": "Trophy Starbook",
+     "item_kind": "talent",
+     "item": null,
+     "talent": "Boss Battle Spillover",
+     "talent_link": "Special Talents#Boss Battle Spillover",
+     "book_file": "Special Talent Book.png",
+     "cost": 25,
+     "text": "Trophy Star Talent book with random Max LV up to Lv 100",
+     "picks": null
+    },
+    {
+     "name": "Death Starbook",
+     "item_kind": "talent",
+     "item": null,
+     "talent": "Bored To Death",
+     "talent_link": "Special Talents#Bored To Death",
+     "book_file": "Special Talent Book.png",
+     "cost": 25,
+     "text": "Death Star Talent book with random Max LV up to Lv 100",
+     "picks": null
+    },
+    {
+     "name": "The Crow Perch",
+     "item_kind": "item",
+     "item": "The Crow Perch",
+     "talent": null,
+     "talent_link": null,
+     "book_file": null,
+     "cost": 125,
+     "text": "A little crow on a hat, perfect for premiumify-ing",
+     "picks": null
+    },
+    {
+     "name": "Gold Food",
+     "item_kind": "name",
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null,
+     "cost": 12,
+     "text": "100 Gold Food of the type shown to the left",
+     "picks": [
+      {
+       "when": "Before ",
+       "map": "Blunder Hills",
+       "icons": [
+        {
+         "icon_file": "Golden Jam.png",
+         "item": "Golden Jam",
+         "caption": "Golden Jam (40%)"
+        },
+        {
+         "icon_file": "Golden Kebabs.png",
+         "item": "Golden Kebabs",
+         "caption": "Golden Kebabs (20%)"
+        },
+        {
+         "icon_file": "Golden Meat Pie.png",
+         "item": "Golden Meat Pie",
+         "caption": "Golden Meat Pie (20%)"
+        },
+        {
+         "icon_file": "Golden Nomwich.png",
+         "item": "Golden Nomwich",
+         "caption": "Golden Nomwich (20%)"
+        }
+       ]
+      },
+      {
+       "when": "From ",
+       "map": "Blunder Hills",
+       "icons": [
+        {
+         "icon_file": "Golden Jam.png",
+         "item": "Golden Jam",
+         "caption": "Golden Jam (28.6%)"
+        },
+        {
+         "icon_file": "Golden Kebabs.png",
+         "item": "Golden Kebabs",
+         "caption": "Golden Kebabs (14.3%)"
+        },
+        {
+         "icon_file": "Golden Meat Pie.png",
+         "item": "Golden Meat Pie",
+         "caption": "Golden Meat Pie (14.3%)"
+        },
+        {
+         "icon_file": "Golden Nomwich.png",
+         "item": "Golden Nomwich",
+         "caption": "Golden Nomwich (14.3%)"
+        },
+        {
+         "icon_file": "Golden Ham.png",
+         "item": "Golden Ham",
+         "caption": "Golden Ham (14.3%)"
+        },
+        {
+         "icon_file": "Golden Bread.png",
+         "item": "Golden Bread",
+         "caption": "Golden Bread (14.2%)"
+        }
+       ]
+      },
+      {
+       "when": "From ",
+       "map": "YumYum Grotto",
+       "icons": [
+        {
+         "icon_file": "Golden Jam.png",
+         "item": "Golden Jam",
+         "caption": "Golden Jam (22.3%)"
+        },
+        {
+         "icon_file": "Golden Kebabs.png",
+         "item": "Golden Kebabs",
+         "caption": "Golden Kebabs (11.1%)"
+        },
+        {
+         "icon_file": "Golden Meat Pie.png",
+         "item": "Golden Meat Pie",
+         "caption": "Golden Meat Pie (11.1%)"
+        },
+        {
+         "icon_file": "Golden Nomwich.png",
+         "item": "Golden Nomwich",
+         "caption": "Golden Nomwich (11.1%)"
+        },
+        {
+         "icon_file": "Golden Ham.png",
+         "item": "Golden Ham",
+         "caption": "Golden Ham (11.1%)"
+        },
+        {
+         "icon_file": "Golden Bread.png",
+         "item": "Golden Bread",
+         "caption": "Golden Bread (11.1%)"
+        },
+        {
+         "icon_file": "Golden Ribs.png",
+         "item": "Golden Ribs",
+         "caption": "Golden Ribs (11.1%)"
+        },
+        {
+         "icon_file": "Golden Cheese.png",
+         "item": "Golden Cheese",
+         "caption": "Golden Cheese (11.1%)"
+        }
+       ]
+      },
+      {
+       "when": "From ",
+       "map": "Frostbite Towndra",
+       "icons": [
+        {
+         "icon_file": "Golden Jam.png",
+         "item": "Golden Jam",
+         "caption": "Golden Jam (18.2%)"
+        },
+        {
+         "icon_file": "Golden Kebabs.png",
+         "item": "Golden Kebabs",
+         "caption": "Golden Kebabs (9.1%)"
+        },
+        {
+         "icon_file": "Golden Meat Pie.png",
+         "item": "Golden Meat Pie",
+         "caption": "Golden Meat Pie (9.1%)"
+        },
+        {
+         "icon_file": "Golden Nomwich.png",
+         "item": "Golden Nomwich",
+         "caption": "Golden Nomwich (9.1%)"
+        },
+        {
+         "icon_file": "Golden Ham.png",
+         "item": "Golden Ham",
+         "caption": "Golden Ham (9.1%)"
+        },
+        {
+         "icon_file": "Golden Bread.png",
+         "item": "Golden Bread",
+         "caption": "Golden Bread (9.1%)"
+        },
+        {
+         "icon_file": "Golden Ribs.png",
+         "item": "Golden Ribs",
+         "caption": "Golden Ribs (9.1%)"
+        },
+        {
+         "icon_file": "Golden Cheese.png",
+         "item": "Golden Cheese",
+         "caption": "Golden Cheese (9.1%)"
+        },
+        {
+         "icon_file": "Golden Grilled Cheese Nomwich.png",
+         "item": "Golden Grilled Cheese Nomwich",
+         "caption": "Golden Grilled Cheese Nomwich (9.1%)"
+        },
+        {
+         "icon_file": "Golden Hampter Gummy Candy.png",
+         "item": "Golden Hampter Gummy Candy",
+         "caption": "Golden Hampter Gummy Candy (9%)"
+        }
+       ]
+      },
+      {
+       "when": "From ",
+       "map": "Outer World Town",
+       "icons": [
+        {
+         "icon_file": "Golden Jam.png",
+         "item": "Golden Jam",
+         "caption": "Golden Jam (15.4%)"
+        },
+        {
+         "icon_file": "Golden Kebabs.png",
+         "item": "Golden Kebabs",
+         "caption": "Golden Kebabs (7.7%)"
+        },
+        {
+         "icon_file": "Golden Meat Pie.png",
+         "item": "Golden Meat Pie",
+         "caption": "Golden Meat Pie (7.7%)"
+        },
+        {
+         "icon_file": "Golden Nomwich.png",
+         "item": "Golden Nomwich",
+         "caption": "Golden Nomwich (7.7%)"
+        },
+        {
+         "icon_file": "Golden Ham.png",
+         "item": "Golden Ham",
+         "caption": "Golden Ham (7.7%)"
+        },
+        {
+         "icon_file": "Golden Bread.png",
+         "item": "Golden Bread",
+         "caption": "Golden Bread (7.7%)"
+        },
+        {
+         "icon_file": "Golden Ribs.png",
+         "item": "Golden Ribs",
+         "caption": "Golden Ribs (7.7%)"
+        },
+        {
+         "icon_file": "Golden Cheese.png",
+         "item": "Golden Cheese",
+         "caption": "Golden Cheese (7.7%)"
+        },
+        {
+         "icon_file": "Golden Grilled Cheese Nomwich.png",
+         "item": "Golden Grilled Cheese Nomwich",
+         "caption": "Golden Grilled Cheese Nomwich (7.7%)"
+        },
+        {
+         "icon_file": "Golden Hampter Gummy Candy.png",
+         "item": "Golden Hampter Gummy Candy",
+         "caption": "Golden Hampter Gummy Candy (23%)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Statues",
+     "item_kind": "name",
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null,
+     "cost": 12,
+     "text": "1000 Statues of the type shown to the left",
+     "picks": [
+      {
+       "when": "Before ",
+       "map": "Blunder Hills",
+       "icons": [
+        {
+         "icon_file": "Power Statue.png",
+         "item": "Power Statue",
+         "caption": "Power Statue (14.3%)"
+        },
+        {
+         "icon_file": "Speed Statue.png",
+         "item": "Speed Statue",
+         "caption": "Speed Statue (7.2%)"
+        },
+        {
+         "icon_file": "Mining Statue.png",
+         "item": "Mining Statue",
+         "caption": "Mining Statue (7.1%)"
+        },
+        {
+         "icon_file": "Feasty Statue.png",
+         "item": "Feasty Statue",
+         "caption": "Feasty Statue (7.2%)"
+        },
+        {
+         "icon_file": "Health Statue.png",
+         "item": "Health Statue",
+         "caption": "Health Statue (7.1%)"
+        },
+        {
+         "icon_file": "Kachow Statue.png",
+         "item": "Kachow Statue",
+         "caption": "Kachow Statue (7.1%)"
+        },
+        {
+         "icon_file": "Lumberbob Statue.png",
+         "item": "Lumberbob Statue",
+         "caption": "Lumberbob Statue (7.2%)"
+        },
+        {
+         "icon_file": "Thicc Skin Statue.png",
+         "item": "Thicc Skin Statue",
+         "caption": "Thicc Skin Statue (7.1%)"
+        },
+        {
+         "icon_file": "Oceanman Statue.png",
+         "item": "Oceanman Statue",
+         "caption": "Oceanman Statue (7.2%)"
+        },
+        {
+         "icon_file": "Ol Reliable Statue.png",
+         "item": "Ol Reliable Statue",
+         "caption": "Ol Reliable Statue (7.1%)"
+        },
+        {
+         "icon_file": "Exp Book Statue.png",
+         "item": "Exp Book Statue",
+         "caption": "Exp Book Statue (7.2%)"
+        },
+        {
+         "icon_file": "Anvil Statue.png",
+         "item": "Anvil Statue",
+         "caption": "Anvil Statue (7.1%)"
+        },
+        {
+         "icon_file": "Cauldron Statue.png",
+         "item": "Cauldron Statue",
+         "caption": "Cauldron Statue (7.1%)"
+        }
+       ]
+      },
+      {
+       "when": "From ",
+       "map": "Blunder Hills",
+       "icons": [
+        {
+         "icon_file": "Power Statue.png",
+         "item": "Power Statue",
+         "caption": "Power Statue (11.2%)"
+        },
+        {
+         "icon_file": "Speed Statue.png",
+         "item": "Speed Statue",
+         "caption": "Speed Statue (5.5%)"
+        },
+        {
+         "icon_file": "Mining Statue.png",
+         "item": "Mining Statue",
+         "caption": "Mining Statue (5.6%)"
+        },
+        {
+         "icon_file": "Feasty Statue.png",
+         "item": "Feasty Statue",
+         "caption": "Feasty Statue (5.5%)"
+        },
+        {
+         "icon_file": "Health Statue.png",
+         "item": "Health Statue",
+         "caption": "Health Statue (5.6%)"
+        },
+        {
+         "icon_file": "Kachow Statue.png",
+         "item": "Kachow Statue",
+         "caption": "Kachow Statue (5.5%)"
+        },
+        {
+         "icon_file": "Lumberbob Statue.png",
+         "item": "Lumberbob Statue",
+         "caption": "Lumberbob Statue (5.6%)"
+        },
+        {
+         "icon_file": "Thicc Skin Statue.png",
+         "item": "Thicc Skin Statue",
+         "caption": "Thicc Skin Statue (5.5%)"
+        },
+        {
+         "icon_file": "Oceanman Statue.png",
+         "item": "Oceanman Statue",
+         "caption": "Oceanman Statue (5.6%)"
+        },
+        {
+         "icon_file": "Ol Reliable Statue.png",
+         "item": "Ol Reliable Statue",
+         "caption": "Ol Reliable Statue (5.6%)"
+        },
+        {
+         "icon_file": "Exp Book Statue.png",
+         "item": "Exp Book Statue",
+         "caption": "Exp Book Statue (5.5%)"
+        },
+        {
+         "icon_file": "Anvil Statue.png",
+         "item": "Anvil Statue",
+         "caption": "Anvil Statue (5.6%)"
+        },
+        {
+         "icon_file": "Cauldron Statue.png",
+         "item": "Cauldron Statue",
+         "caption": "Cauldron Statue (5.5%)"
+        },
+        {
+         "icon_file": "Beholder Statue.png",
+         "item": "Beholder Statue",
+         "caption": "Beholder Statue (5.6%)"
+        },
+        {
+         "icon_file": "Bullseye Statue.png",
+         "item": "Bullseye Statue",
+         "caption": "Bullseye Statue (5.5%)"
+        },
+        {
+         "icon_file": "Box Statue.png",
+         "item": "Box Statue",
+         "caption": "Box Statue (5.6%)"
+        },
+        {
+         "icon_file": "Twosoul Statue.png",
+         "item": "Twosoul Statue",
+         "caption": "Twosoul Statue (5.5%)"
+        }
+       ]
+      },
+      {
+       "when": "From ",
+       "map": "YumYum Grotto",
+       "icons": [
+        {
+         "icon_file": "Power Statue.png",
+         "item": "Power Statue",
+         "caption": "Power Statue (9.1%)"
+        },
+        {
+         "icon_file": "Speed Statue.png",
+         "item": "Speed Statue",
+         "caption": "Speed Statue (4.6%)"
+        },
+        {
+         "icon_file": "Mining Statue.png",
+         "item": "Mining Statue",
+         "caption": "Mining Statue (4.5%)"
+        },
+        {
+         "icon_file": "Feasty Statue.png",
+         "item": "Feasty Statue",
+         "caption": "Feasty Statue (4.6%)"
+        },
+        {
+         "icon_file": "Health Statue.png",
+         "item": "Health Statue",
+         "caption": "Health Statue (4.5%)"
+        },
+        {
+         "icon_file": "Kachow Statue.png",
+         "item": "Kachow Statue",
+         "caption": "Kachow Statue (4.6%)"
+        },
+        {
+         "icon_file": "Lumberbob Statue.png",
+         "item": "Lumberbob Statue",
+         "caption": "Lumberbob Statue (4.5%)"
+        },
+        {
+         "icon_file": "Thicc Skin Statue.png",
+         "item": "Thicc Skin Statue",
+         "caption": "Thicc Skin Statue (4.6%)"
+        },
+        {
+         "icon_file": "Oceanman Statue.png",
+         "item": "Oceanman Statue",
+         "caption": "Oceanman Statue (4.5%)"
+        },
+        {
+         "icon_file": "Ol Reliable Statue.png",
+         "item": "Ol Reliable Statue",
+         "caption": "Ol Reliable Statue (4.5%)"
+        },
+        {
+         "icon_file": "Exp Book Statue.png",
+         "item": "Exp Book Statue",
+         "caption": "Exp Book Statue (4.6%)"
+        },
+        {
+         "icon_file": "Anvil Statue.png",
+         "item": "Anvil Statue",
+         "caption": "Anvil Statue (4.5%)"
+        },
+        {
+         "icon_file": "Cauldron Statue.png",
+         "item": "Cauldron Statue",
+         "caption": "Cauldron Statue (4.6%)"
+        },
+        {
+         "icon_file": "Beholder Statue.png",
+         "item": "Beholder Statue",
+         "caption": "Beholder Statue (4.5%)"
+        },
+        {
+         "icon_file": "Bullseye Statue.png",
+         "item": "Bullseye Statue",
+         "caption": "Bullseye Statue (4.6%)"
+        },
+        {
+         "icon_file": "Box Statue.png",
+         "item": "Box Statue",
+         "caption": "Box Statue (4.5%)"
+        },
+        {
+         "icon_file": "Twosoul Statue.png",
+         "item": "Twosoul Statue",
+         "caption": "Twosoul Statue (4.6%)"
+        },
+        {
+         "icon_file": "EhExPee Statue.png",
+         "item": "EhExPee Statue",
+         "caption": "EhExPee Statue (4.5%)"
+        },
+        {
+         "icon_file": "Seesaw Statue.png",
+         "item": "Seesaw Statue",
+         "caption": "Seesaw Statue (4.6%)"
+        },
+        {
+         "icon_file": "Pecunia Statue.png",
+         "item": "Pecunia Statue",
+         "caption": "Pecunia Statue (4.5%)"
+        },
+        {
+         "icon_file": "Mutton Statue.png",
+         "item": "Mutton Statue",
+         "caption": "Mutton Statue (4.5%)"
+        }
+       ]
+      },
+      {
+       "when": "From ",
+       "map": "Frostbite Towndra",
+       "icons": [
+        {
+         "icon_file": "Power Statue.png",
+         "item": "Power Statue",
+         "caption": "Power Statue (7.7%)"
+        },
+        {
+         "icon_file": "Speed Statue.png",
+         "item": "Speed Statue",
+         "caption": "Speed Statue (3.9%)"
+        },
+        {
+         "icon_file": "Mining Statue.png",
+         "item": "Mining Statue",
+         "caption": "Mining Statue (3.8%)"
+        },
+        {
+         "icon_file": "Feasty Statue.png",
+         "item": "Feasty Statue",
+         "caption": "Feasty Statue (3.9%)"
+        },
+        {
+         "icon_file": "Health Statue.png",
+         "item": "Health Statue",
+         "caption": "Health Statue (3.8%)"
+        },
+        {
+         "icon_file": "Kachow Statue.png",
+         "item": "Kachow Statue",
+         "caption": "Kachow Statue (3.9%)"
+        },
+        {
+         "icon_file": "Lumberbob Statue.png",
+         "item": "Lumberbob Statue",
+         "caption": "Lumberbob Statue (3.8%)"
+        },
+        {
+         "icon_file": "Thicc Skin Statue.png",
+         "item": "Thicc Skin Statue",
+         "caption": "Thicc Skin Statue (3.9%)"
+        },
+        {
+         "icon_file": "Oceanman Statue.png",
+         "item": "Oceanman Statue",
+         "caption": "Oceanman Statue (3.8%)"
+        },
+        {
+         "icon_file": "Ol Reliable Statue.png",
+         "item": "Ol Reliable Statue",
+         "caption": "Ol Reliable Statue (3.9%)"
+        },
+        {
+         "icon_file": "Exp Book Statue.png",
+         "item": "Exp Book Statue",
+         "caption": "Exp Book Statue (3.8%)"
+        },
+        {
+         "icon_file": "Anvil Statue.png",
+         "item": "Anvil Statue",
+         "caption": "Anvil Statue (3.8%)"
+        },
+        {
+         "icon_file": "Cauldron Statue.png",
+         "item": "Cauldron Statue",
+         "caption": "Cauldron Statue (3.9%)"
+        },
+        {
+         "icon_file": "Beholder Statue.png",
+         "item": "Beholder Statue",
+         "caption": "Beholder Statue (3.8%)"
+        },
+        {
+         "icon_file": "Bullseye Statue.png",
+         "item": "Bullseye Statue",
+         "caption": "Bullseye Statue (3.9%)"
+        },
+        {
+         "icon_file": "Box Statue.png",
+         "item": "Box Statue",
+         "caption": "Box Statue (3.8%)"
+        },
+        {
+         "icon_file": "Twosoul Statue.png",
+         "item": "Twosoul Statue",
+         "caption": "Twosoul Statue (3.9%)"
+        },
+        {
+         "icon_file": "EhExPee Statue.png",
+         "item": "EhExPee Statue",
+         "caption": "EhExPee Statue (3.8%)"
+        },
+        {
+         "icon_file": "Seesaw Statue.png",
+         "item": "Seesaw Statue",
+         "caption": "Seesaw Statue (3.9%)"
+        },
+        {
+         "icon_file": "Pecunia Statue.png",
+         "item": "Pecunia Statue",
+         "caption": "Pecunia Statue (3.8%)"
+        },
+        {
+         "icon_file": "Mutton Statue.png",
+         "item": "Mutton Statue",
+         "caption": "Mutton Statue (3.9%)"
+        },
+        {
+         "icon_file": "Egg Statue.png",
+         "item": "Egg Statue",
+         "caption": "Egg Statue (3.8%)"
+        },
+        {
+         "icon_file": "Battleaxe Statue.png",
+         "item": "Battleaxe Statue",
+         "caption": "Battleaxe Statue (3.9%)"
+        },
+        {
+         "icon_file": "Spiral Statue.png",
+         "item": "Spiral Statue",
+         "caption": "Spiral Statue (3.8%)"
+        },
+        {
+         "icon_file": "Boat Statue.png",
+         "item": "Boat Statue",
+         "caption": "Boat Statue (3.8%)"
+        }
+       ]
+      },
+      {
+       "when": "From ",
+       "map": "Outer World Town",
+       "icons": [
+        {
+         "icon_file": "Power Statue.png",
+         "item": "Power Statue",
+         "caption": "Power Statue (6.7%)"
+        },
+        {
+         "icon_file": "Speed Statue.png",
+         "item": "Speed Statue",
+         "caption": "Speed Statue (3.3%)"
+        },
+        {
+         "icon_file": "Mining Statue.png",
+         "item": "Mining Statue",
+         "caption": "Mining Statue (3.4%)"
+        },
+        {
+         "icon_file": "Feasty Statue.png",
+         "item": "Feasty Statue",
+         "caption": "Feasty Statue (3.3%)"
+        },
+        {
+         "icon_file": "Health Statue.png",
+         "item": "Health Statue",
+         "caption": "Health Statue (3.3%)"
+        },
+        {
+         "icon_file": "Kachow Statue.png",
+         "item": "Kachow Statue",
+         "caption": "Kachow Statue (3.4%)"
+        },
+        {
+         "icon_file": "Lumberbob Statue.png",
+         "item": "Lumberbob Statue",
+         "caption": "Lumberbob Statue (3.3%)"
+        },
+        {
+         "icon_file": "Thicc Skin Statue.png",
+         "item": "Thicc Skin Statue",
+         "caption": "Thicc Skin Statue (3.3%)"
+        },
+        {
+         "icon_file": "Oceanman Statue.png",
+         "item": "Oceanman Statue",
+         "caption": "Oceanman Statue (3.4%)"
+        },
+        {
+         "icon_file": "Ol Reliable Statue.png",
+         "item": "Ol Reliable Statue",
+         "caption": "Ol Reliable Statue (3.3%)"
+        },
+        {
+         "icon_file": "Exp Book Statue.png",
+         "item": "Exp Book Statue",
+         "caption": "Exp Book Statue (3.3%)"
+        },
+        {
+         "icon_file": "Anvil Statue.png",
+         "item": "Anvil Statue",
+         "caption": "Anvil Statue (3.4%)"
+        },
+        {
+         "icon_file": "Cauldron Statue.png",
+         "item": "Cauldron Statue",
+         "caption": "Cauldron Statue (3.3%)"
+        },
+        {
+         "icon_file": "Beholder Statue.png",
+         "item": "Beholder Statue",
+         "caption": "Beholder Statue (3.3%)"
+        },
+        {
+         "icon_file": "Bullseye Statue.png",
+         "item": "Bullseye Statue",
+         "caption": "Bullseye Statue (3.4%)"
+        },
+        {
+         "icon_file": "Box Statue.png",
+         "item": "Box Statue",
+         "caption": "Box Statue (3.3%)"
+        },
+        {
+         "icon_file": "Twosoul Statue.png",
+         "item": "Twosoul Statue",
+         "caption": "Twosoul Statue (3.3%)"
+        },
+        {
+         "icon_file": "EhExPee Statue.png",
+         "item": "EhExPee Statue",
+         "caption": "EhExPee Statue (3.4%)"
+        },
+        {
+         "icon_file": "Seesaw Statue.png",
+         "item": "Seesaw Statue",
+         "caption": "Seesaw Statue (3.3%)"
+        },
+        {
+         "icon_file": "Pecunia Statue.png",
+         "item": "Pecunia Statue",
+         "caption": "Pecunia Statue (3.3%)"
+        },
+        {
+         "icon_file": "Mutton Statue.png",
+         "item": "Mutton Statue",
+         "caption": "Mutton Statue (3.4%)"
+        },
+        {
+         "icon_file": "Egg Statue.png",
+         "item": "Egg Statue",
+         "caption": "Egg Statue (3.3%)"
+        },
+        {
+         "icon_file": "Battleaxe Statue.png",
+         "item": "Battleaxe Statue",
+         "caption": "Battleaxe Statue (3.3%)"
+        },
+        {
+         "icon_file": "Spiral Statue.png",
+         "item": "Spiral Statue",
+         "caption": "Spiral Statue (3.4%)"
+        },
+        {
+         "icon_file": "Boat Statue.png",
+         "item": "Boat Statue",
+         "caption": "Boat Statue (16.6%)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Silver Pocketwatch",
+     "item_kind": "item",
+     "item": "Silver Pocketwatch",
+     "talent": null,
+     "talent_link": null,
+     "book_file": null,
+     "cost": 2,
+     "text": "Alter your daily reset time forward or backward by 15 mins",
+     "picks": null
+    },
+    {
+     "name": "Gold Pocketwatch",
+     "item_kind": "item",
+     "item": "Gold Pocketwatch",
+     "talent": null,
+     "talent_link": null,
+     "book_file": null,
+     "cost": 60,
+     "text": "Shift time forward by 24 hours, triggering daily bonuses and resets",
+     "picks": null
+    }
+   ],
+   "fields": [
+    "book_file",
+    "cost",
+    "item",
+    "item_kind",
+    "name",
+    "picks",
+    "talent",
+    "talent_link",
+    "text"
+   ]
+  },
+  "bosses": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Eclectic Lazlo",
+     "health": 200,
+     "healthMulti": 2.6,
+     "requires": [
+      2,
+      3,
+      18
+     ]
+    },
+    {
+     "name": "Decibop Box",
+     "health": 250,
+     "healthMulti": 2.8,
+     "requires": [
+      1,
+      21,
+      2
+     ]
+    },
+    {
+     "name": "Mutalius Cuboid",
+     "health": 300,
+     "healthMulti": 2.7,
+     "requires": [
+      5,
+      19,
+      4
+     ]
+    },
+    {
+     "name": "Jupiteye Major",
+     "health": 400,
+     "healthMulti": 2.5,
+     "requires": [
+      6,
+      24,
+      18
+     ]
+    },
+    {
+     "name": "The Nugenator",
+     "health": 100,
+     "healthMulti": 3.7,
+     "requires": [
+      17,
+      7,
+      0
+     ]
+    },
+    {
+     "name": "Fat Eggplonk",
+     "health": 600,
+     "healthMulti": 2.3,
+     "requires": [
+      4,
+      18,
+      19
+     ]
+    },
+    {
+     "name": "Mollo Gomm",
+     "health": 1000,
+     "healthMulti": 1.9,
+     "requires": [
+      0,
+      15,
+      18
+     ]
+    },
+    {
+     "name": "Unit T-31",
+     "health": 200,
+     "healthMulti": 3,
+     "requires": [
+      8,
+      9,
+      20
+     ]
+    },
+    {
+     "name": "SWR Containment",
+     "health": 350,
+     "healthMulti": 2.6,
+     "requires": [
+      7,
+      23,
+      24
+     ]
+    }
+   ],
+   "fields": [
+    "health",
+    "healthMulti",
+    "name",
+    "requires"
+   ]
+  },
+  "shop": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Galaxy UI",
+     "section": "UI",
+     "cost": 50,
+     "internal": "UImain_a",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Hardwood UI",
+     "section": "UI",
+     "cost": 15,
+     "internal": "UImain_b",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Deadwood UI",
+     "section": "UI",
+     "cost": 15,
+     "internal": "UImain_c",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Corkboard UI",
+     "section": "UI",
+     "cost": 25,
+     "internal": "UImain_d",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Catacomb UI",
+     "section": "UI",
+     "cost": 40,
+     "internal": "UImain_e",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Rift UI",
+     "section": "UI",
+     "cost": 35,
+     "internal": "UImain_f",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Magma UI",
+     "section": "UI",
+     "cost": 40,
+     "internal": "UImain_g",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Grassy UI",
+     "section": "UI",
+     "cost": 30,
+     "internal": "UImain_h",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Sandburn UI",
+     "section": "UI",
+     "cost": 25,
+     "internal": "UImain_i",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Graveyard UI",
+     "section": "UI",
+     "cost": 20,
+     "internal": "UImain_j",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Goldwood UI",
+     "section": "UI",
+     "cost": 60,
+     "internal": "UImain_k",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Peachwood UI",
+     "section": "UI",
+     "cost": 20,
+     "internal": "UImain_l",
+     "text": null,
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Pink Headband",
+     "section": "Items",
+     "cost": 999,
+     "internal": "EquipmentHats10",
+     "text": "The legendary Pink Headband",
+     "item": "Pink Headband",
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Killroy Skulls",
+     "section": "Items",
+     "cost": 14,
+     "internal": "Quest69",
+     "text": "25 Skulls for Killroy's Shop, deposited instantly for use",
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Trophy Starbook",
+     "section": "Items",
+     "cost": 25,
+     "internal": "TalentBook1",
+     "text": "Trophy Star Talent book with random Max LV up to Lv 100",
+     "item": null,
+     "talent": "Boss Battle Spillover",
+     "talent_link": "Special Talents#Boss Battle Spillover",
+     "book_file": "Special Talent Book.png"
+    },
+    {
+     "name": "Death Starbook",
+     "section": "Items",
+     "cost": 25,
+     "internal": "TalentBook1",
+     "text": "Death Star Talent book with random Max LV up to Lv 100",
+     "item": null,
+     "talent": "Bored To Death",
+     "talent_link": "Special Talents#Bored To Death",
+     "book_file": "Special Talent Book.png"
+    },
+    {
+     "name": "The Crow Perch",
+     "section": "Items",
+     "cost": 125,
+     "internal": "EquipmentHats84",
+     "text": "A little crow on a hat, perfect for premiumify-ing",
+     "item": "The Crow Perch",
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Gold Food",
+     "section": "Items",
+     "cost": 12,
+     "internal": "FoodG",
+     "text": "100 Gold Food of the type shown to the left",
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Statues",
+     "section": "Items",
+     "cost": 12,
+     "internal": "EquipmentStatues",
+     "text": "1000 Statues of the type shown to the left",
+     "item": null,
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Silver Pocketwatch",
+     "section": "Items",
+     "cost": 2,
+     "internal": "Quest76",
+     "text": "Alter your daily reset time forward or backward by 15 mins",
+     "item": "Silver Pocketwatch",
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    },
+    {
+     "name": "Gold Pocketwatch",
+     "section": "Items",
+     "cost": 60,
+     "internal": "Quest77",
+     "text": "Shift time forward by 24 hours, triggering daily bonuses and resets",
+     "item": "Gold Pocketwatch",
+     "talent": null,
+     "talent_link": null,
+     "book_file": null
+    }
+   ],
+   "fields": [
+    "book_file",
+    "cost",
+    "internal",
+    "item",
+    "name",
+    "section",
+    "talent",
+    "talent_link",
+    "text"
+   ]
+  }
+ }
+}

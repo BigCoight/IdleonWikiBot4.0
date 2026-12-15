@@ -1,0 +1,243 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 4",
+ "system": "Tome Epilogue",
+ "builds": [
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "+x% W7 Skill 2",
+         "after": "+x% Research XP"
+        },
+        {
+         "label": "Bonus max",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      }
+     ],
+     "table": "Tome Epilogue Bonus",
+     "place": [
+      "World 4",
+      "Tome Epilogue"
+     ],
+     "repository": "TomeEpilogueBonusRepo"
+    }
+   ],
+   "size": 1715
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Bones"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|420}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|7000}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Villager EXP"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Dust"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|750}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|6000}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Artifact Find"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|3000}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Amber"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|15000}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Palette Luck"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|12000}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Tachyon"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|600}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|5000}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% W7 Skill 2"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|16000}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Equinox"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|220}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|5000}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% W7 Skill 3"
+        },
+        {
+         "label": "Bonus max",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Tome score threshold",
+         "after": "{{Numdisplay|17000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Tome Epilogue Bonus",
+     "place": [
+      "World 4",
+      "Tome Epilogue"
+     ],
+     "repository": "TomeEpilogueBonusRepo",
+     "arrived": true
+    }
+   ],
+   "size": 11085,
+   "arrived": true
+  }
+ ]
+}

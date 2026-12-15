@@ -1,0 +1,4596 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 7",
+ "system": "Sushi Station",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Superior Sushi Skillz",
+       "key": "Superior Sushi Skillz",
+       "picture": "SushiUpg6.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|35}}",
+         "after": "{{Numdisplay|45}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi Station Upgrade",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "SushiStationUpgradeRepo"
+    }
+   ],
+   "size": 1700
+  },
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Quickpay Fee",
+       "key": "Quickpay Fee",
+       "picture": "SushiUpg35.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "When a sushi is created, it instantly generates {1 per level} minute's worth of Bucks!",
+         "after": "When a sushi is created, it instantly generates {1 per level} minutes worth of Bucks based on its tier!"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi Station Upgrade",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "SushiStationUpgradeRepo"
+    }
+   ],
+   "size": 2400
+  },
+  {
+   "build": "1.22",
+   "old": "1.21",
+   "tables": [
+    {
+     "name": "Sushi",
+     "changed": [
+      {
+       "name": "Bubba Grand Salmon",
+       "key": "Bubba Grand Salmon",
+       "picture": "Sushi Station Sushi 40.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "Bubba now produced 2x more Meat Slice. Business is BOOMING!",
+         "after": "Bubba now produces 2x more Meat Slices. Business is BOOMING!"
+        }
+       ]
+      },
+      {
+       "name": "Golthulu Roll",
+       "key": "Golthulu Roll",
+       "picture": "Sushi Station Sushi 59.png",
+       "fields": [
+        {
+         "label": "Knowledge category",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Knowledge label",
+         "before": "+{58.67 per level}% more Bucks generated",
+         "after": "+{0.1467 per level}% chance for free shaker usage"
+        },
+        {
+         "label": "Knowledge base",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|0.05}}"
+        },
+        {
+         "label": "Per level",
+         "before": "{{Numdisplay|58.66666666666667}}",
+         "after": "{{Numdisplay|0.1466666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "before": "{{Numdisplay|117.33333333333334}}",
+         "after": "{{Numdisplay|0.2933333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|5866.666667}} · {{Numdisplay|58666.66667}} · {{Numdisplay|586666.6667}} · {{Numdisplay|5866666.667}}",
+         "after": "{{Numdisplay|14.66666667}} · {{Numdisplay|146.6666667}} · {{Numdisplay|1466.666667}} · {{Numdisplay|14666.66667}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Chromatic Nigiri",
+       "key": "Chromatic Nigiri",
+       "picture": "Sushi Station Sushi 64.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Organelle cell in Jelly Operator boosts adjacent cell SPD by +0.10x more than before"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{62 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|124}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6200}} · {{Numdisplay|62000}} · {{Numdisplay|620000}} · {{Numdisplay|6200000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "Sushi"
+    }
+   ],
+   "size": 10630
+  },
+  {
+   "build": "1.21",
+   "old": "1.20d",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Combo Meter",
+       "key": "Combo Meter",
+       "picture": "SushiUpg39.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Combining sushi adds score to the Combo Meter equal to the Tier created, but cooking new sushi OR taking too long ends the combo. Get a perma Bucks Multi based on your best combo!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi Station Upgrade",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "SushiStationUpgradeRepo"
+    }
+   ],
+   "size": 3635
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Sushi",
+     "changed": [
+      {
+       "name": "Dulce Vitiri",
+       "key": "Dulce Vitiri",
+       "picture": "Sushi Station Sushi 55.png",
+       "fields": [
+        {
+         "label": "Knowledge category",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge label",
+         "before": "+{56 per level}% more Bucks generated",
+         "after": "{1 + 0.28 per level}x higher Fuel Capacity"
+        },
+        {
+         "label": "Knowledge base",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Per level",
+         "before": "{{Numdisplay|56}}",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Perfected per level",
+         "before": "{{Numdisplay|112}}",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|5600}} · {{Numdisplay|56000}} · {{Numdisplay|560000}} · {{Numdisplay|5600000}}",
+         "after": "{{Numdisplay|2800}} · {{Numdisplay|28000}} · {{Numdisplay|280000}} · {{Numdisplay|2800000}}"
+        }
+       ]
+      },
+      {
+       "name": "Wasabaisamarama",
+       "key": "Wasabaisamarama",
+       "picture": "Sushi Station Sushi 56.png",
+       "fields": [
+        {
+         "label": "Knowledge category",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Knowledge label",
+         "before": "+{56.67 per level}% more Bucks generated",
+         "after": "+{0.1417 per level}% chance for free shaker usage"
+        },
+        {
+         "label": "Knowledge base",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|0.05}}"
+        },
+        {
+         "label": "Per level",
+         "before": "{{Numdisplay|56.66666666666666}}",
+         "after": "{{Numdisplay|0.14166666666666666}}"
+        },
+        {
+         "label": "Perfected per level",
+         "before": "{{Numdisplay|113.33333333333331}}",
+         "after": "{{Numdisplay|0.2833333333333333}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|5666.666667}} · {{Numdisplay|56666.66667}} · {{Numdisplay|566666.6667}} · {{Numdisplay|5666666.667}}",
+         "after": "{{Numdisplay|14.16666667}} · {{Numdisplay|141.6666667}} · {{Numdisplay|1416.666667}} · {{Numdisplay|14166.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Kraken Roll",
+       "key": "Kraken Roll",
+       "picture": "Sushi Station Sushi 57.png",
+       "fields": [
+        {
+         "label": "Knowledge category",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Knowledge label",
+         "before": "+{57.33 per level}% more Bucks generated",
+         "after": "+{0.5733 per level}% bigger effects from Slots"
+        },
+        {
+         "label": "Knowledge base",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Per level",
+         "before": "{{Numdisplay|57.333333333333336}}",
+         "after": "{{Numdisplay|0.5733333333333334}}"
+        },
+        {
+         "label": "Perfected per level",
+         "before": "{{Numdisplay|114.66666666666667}}",
+         "after": "{{Numdisplay|1.1466666666666667}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|5733.333333}} · {{Numdisplay|57333.33333}} · {{Numdisplay|573333.3333}} · {{Numdisplay|5733333.333}}",
+         "after": "{{Numdisplay|57.33333333}} · {{Numdisplay|573.3333333}} · {{Numdisplay|5733.333333}} · {{Numdisplay|57333.33333}}"
+        }
+       ]
+      },
+      {
+       "name": "Leviathan Roll",
+       "key": "Leviathan Roll",
+       "picture": "Sushi Station Sushi 58.png",
+       "fields": [
+        {
+         "label": "Knowledge category",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Knowledge label",
+         "before": "+{58 per level}% more Bucks generated",
+         "after": "{1 + 0.058 per level}x faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "before": "{{Numdisplay|58}}",
+         "after": "{{Numdisplay|5.8}}"
+        },
+        {
+         "label": "Perfected per level",
+         "before": "{{Numdisplay|116}}",
+         "after": "{{Numdisplay|11.6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|5800}} · {{Numdisplay|58000}} · {{Numdisplay|580000}} · {{Numdisplay|5800000}}",
+         "after": "{{Numdisplay|580}} · {{Numdisplay|5800}} · {{Numdisplay|58000}} · {{Numdisplay|580000}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Wasomber Nigiri",
+       "key": "Wasomber Nigiri",
+       "picture": "Sushi Station Sushi 60.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+10% chance for an additional Orblet stack to drop on Royal Guardians!"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{59.33 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|59.333333333333336}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|118.66666666666667}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5933.333333}} · {{Numdisplay|59333.33333}} · {{Numdisplay|593333.3333}} · {{Numdisplay|5933333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Leek Nigiri",
+       "key": "Leek Nigiri",
+       "picture": "Sushi Station Sushi 61.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+30% Resource Collection Rate for all your Royal Guardian outposts!"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{60 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}} · {{Numdisplay|6000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Atomiroll",
+       "key": "Atomiroll",
+       "picture": "Sushi Station Sushi 62.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Regal Intervention spawns +2 more Regal Mobs than normal when triggered"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{60.67 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|60.666666666666664}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|121.33333333333333}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6066.666667}} · {{Numdisplay|60666.66667}} · {{Numdisplay|606666.6667}} · {{Numdisplay|6066666.667}}"
+        }
+       ]
+      },
+      {
+       "name": "Octolingo",
+       "key": "Octolingo",
+       "picture": "Sushi Station Sushi 63.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+10% drop chance for Marble for your Royal Guardian"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{61.33 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|61.333333333333336}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|122.66666666666667}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6133.333333}} · {{Numdisplay|61333.33333}} · {{Numdisplay|613333.3333}} · {{Numdisplay|6133333.333}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "Sushi"
+    }
+   ],
+   "size": 33910
+  },
+  {
+   "build": "1.13",
+   "old": "1.12a",
+   "tables": [
+    {
+     "name": "Sushi",
+     "changed": [
+      {
+       "name": "Unagi Nigiri",
+       "key": "Unagi Nigiri",
+       "picture": "Sushi Station Sushi 49.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "1.1x DR",
+         "after": "1.1x Drop Rate"
+        }
+       ]
+      },
+      {
+       "name": "Masago",
+       "key": "Masago",
+       "picture": "Sushi Station Sushi 51.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "nothin' yet",
+         "after": "+10% Bonus Ballot Multiplier"
+        },
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Masago Temaki",
+       "key": "Masago Temaki",
+       "picture": "Sushi Station Sushi 52.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "nothin' yet",
+         "after": "+10% Meritocracy Bonus Multi"
+        },
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Masagoroll",
+       "key": "Masagoroll",
+       "picture": "Sushi Station Sushi 53.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "nothin' yet",
+         "after": "1.5x chance for 'Blue Chest' Monument Rewards"
+        },
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Caviar Supreme",
+       "key": "Caviar Supreme",
+       "picture": "Sushi Station Sushi 54.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "nothin' yet",
+         "after": "1.01x bonuses from ALL Research upgrades"
+        },
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Dulce Vitiri",
+       "key": "Dulce Vitiri",
+       "picture": "Sushi Station Sushi 55.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+1% Gallery Bonus Multi"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{56 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|112}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5600}} · {{Numdisplay|56000}} · {{Numdisplay|560000}} · {{Numdisplay|5600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Wasabaisamarama",
+       "key": "Wasabaisamarama",
+       "picture": "Sushi Station Sushi 56.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.25x Megacrop Growth Chance for getting more Farming Stickers"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{56.67 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|56.66666666666666}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|113.33333333333331}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5666.666667}} · {{Numdisplay|56666.66667}} · {{Numdisplay|566666.6667}} · {{Numdisplay|5666666.667}}"
+        }
+       ]
+      },
+      {
+       "name": "Kraken Roll",
+       "key": "Kraken Roll",
+       "picture": "Sushi Station Sushi 57.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+2 Opals for your Villagers"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{57.33 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|57.333333333333336}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|114.66666666666667}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5733.333333}} · {{Numdisplay|57333.33333}} · {{Numdisplay|573333.3333}} · {{Numdisplay|5733333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Leviathan Roll",
+       "key": "Leviathan Roll",
+       "picture": "Sushi Station Sushi 58.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.3x extra Treasure found from opening Sailing Chests"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{58 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|116}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5800}} · {{Numdisplay|58000}} · {{Numdisplay|580000}} · {{Numdisplay|5800000}}"
+        }
+       ]
+      },
+      {
+       "name": "Golthulu Roll",
+       "key": "Golthulu Roll",
+       "picture": "Sushi Station Sushi 59.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+10 Max Build LVs for all Shrines in Construction"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{58.67 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|58.66666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|117.33333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5866.666667}} · {{Numdisplay|58666.66667}} · {{Numdisplay|586666.6667}} · {{Numdisplay|5866666.667}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "Sushi"
+    }
+   ],
+   "size": 24985
+  },
+  {
+   "build": "1.11a",
+   "old": "1.11",
+   "tables": [
+    {
+     "name": "Sushi",
+     "changed": [
+      {
+       "name": "Fish Eggs",
+       "key": "Fish Eggs",
+       "picture": "Sushi Station Sushi 1.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "Sushi"
+    }
+   ],
+   "size": 1480
+  },
+  {
+   "build": "1.11",
+   "old": "1.10",
+   "tables": [
+    {
+     "name": "Sushi",
+     "changed": [
+      {
+       "name": "Fish Eggs",
+       "key": "Fish Eggs",
+       "picture": "Sushi Station Sushi 1.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "2x multiplier to Research EXP gain! A full double!",
+         "after": "1.5x multiplier to Research EXP gain"
+        },
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Cucumber Uramaki",
+       "key": "Cucumber Uramaki",
+       "picture": "Sushi Station Sushi 8.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobiko Maki",
+       "key": "Tobiko Maki",
+       "picture": "Sushi Station Sushi 15.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobiko Temaki",
+       "key": "Tobiko Temaki",
+       "picture": "Sushi Station Sushi 16.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|30}}",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobiko Cluster",
+       "key": "Tobiko Cluster",
+       "picture": "Sushi Station Sushi 17.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "All Minehead upgrades are now 60% cheaper instead of just 30%",
+         "after": "All Minehead upgrades are now 50% cheaper instead of just 25%"
+        },
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|60}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "King Beef Sashimi",
+       "key": "King Beef Sashimi",
+       "picture": "Sushi Station Sushi 28.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "All Spelunk Shop upgrades are now 50% cheaper instead of just 30%",
+         "after": "All Spelunk Shop upgrades are now 50% cheaper instead of just 25%"
+        }
+       ]
+      },
+      {
+       "name": "Salmon Sashimi",
+       "key": "Salmon Sashimi",
+       "picture": "Sushi Station Sushi 29.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|150}}",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Aged Shrimp Nigiri",
+       "key": "Aged Shrimp Nigiri",
+       "picture": "Sushi Station Sushi 34.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Ika Sashimi",
+       "key": "Ika Sashimi",
+       "picture": "Sushi Station Sushi 36.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|300}}",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Bubba Grand Salmon",
+       "key": "Bubba Grand Salmon",
+       "picture": "Sushi Station Sushi 40.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|200}}",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Salmon Uramajor",
+       "key": "Salmon Uramajor",
+       "picture": "Sushi Station Sushi 43.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Imaginei Dragonroll",
+       "key": "Imaginei Dragonroll",
+       "picture": "Sushi Station Sushi 46.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Unagi Nigiri",
+       "key": "Unagi Nigiri",
+       "picture": "Sushi Station Sushi 49.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "before": "1.1x Drop Rate",
+         "after": "1.1x DR"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "Sushi"
+    }
+   ],
+   "size": 15350
+  },
+  {
+   "build": "1.10",
+   "old": "1.09a",
+   "tables": [
+    {
+     "name": "Sushi",
+     "new": [
+      {
+       "name": "Fish Eggs",
+       "key": "Fish Eggs",
+       "picture": "Sushi Station Sushi 1.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "2x multiplier to Research EXP gain! A full double!"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{20 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Eggroll",
+       "key": "Eggroll",
+       "picture": "Sushi Station Sushi 2.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Minehead upgrades are 30% cheaper"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{2.067 per level}% bonus Knowledge XP"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|2.066666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|4.133333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|206.6666667}} · {{Numdisplay|2066.666667}} · {{Numdisplay|20666.66667}} · {{Numdisplay|206666.6667}}"
+        }
+       ]
+      },
+      {
+       "name": "Egg Maki",
+       "key": "Egg Maki",
+       "picture": "Sushi Station Sushi 3.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+2 daily rolls for getting new Observations in Research"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.1067 per level}% chance for +1 Tier for cooked sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.10666666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.21333333333333335}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10.66666667}} · {{Numdisplay|106.6666667}} · {{Numdisplay|1066.666667}} · {{Numdisplay|10666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Sashimi",
+       "key": "Sashimi",
+       "picture": "Sushi Station Sushi 4.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+2 Research Points to buy upgrades with"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{22 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2200}} · {{Numdisplay|22000}} · {{Numdisplay|220000}} · {{Numdisplay|2200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Tuna Maki",
+       "key": "Tuna Maki",
+       "picture": "Sushi Station Sushi 5.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+2% Research AFK gains... if you're at 100%, I have good news and bad news..."
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.1133 per level}% chance for +1 Tier for cooked sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.11333333333333334}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.22666666666666668}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|11.33333333}} · {{Numdisplay|113.3333333}} · {{Numdisplay|1133.333333}} · {{Numdisplay|11333.33333}}"
+        }
+       ]
+      },
+      {
+       "name": "Salmon Uramaki",
+       "key": "Salmon Uramaki",
+       "picture": "Sushi Station Sushi 6.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Every new event, you get +1 play at the event game, FOREVER!"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.1167 per level}x higher Fuel Capacity"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|11.666666666666668}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|23.333333333333336}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1166.666667}} · {{Numdisplay|11666.66667}} · {{Numdisplay|116666.6667}} · {{Numdisplay|1166666.667}}"
+        }
+       ]
+      },
+      {
+       "name": "Salmon Maki",
+       "key": "Salmon Maki",
+       "picture": "Sushi Station Sushi 7.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Spelunk Shop upgrades are 30% cheaper"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{2.4 per level}% bonus Knowledge XP"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|2.4}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|4.8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|240}} · {{Numdisplay|2400}} · {{Numdisplay|24000}} · {{Numdisplay|240000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cucumber Uramaki",
+       "key": "Cucumber Uramaki",
+       "picture": "Sushi Station Sushi 8.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.5x artifact find chance"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{24.67 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|24.666666666666668}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|49.333333333333336}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2466.666667}} · {{Numdisplay|24666.66667}} · {{Numdisplay|246666.6667}} · {{Numdisplay|2466666.667}}"
+        }
+       ]
+      },
+      {
+       "name": "Cucumber Maki",
+       "key": "Cucumber Maki",
+       "picture": "Sushi Station Sushi 9.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+1 new magnifier to study your observations with"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.1267 per level}% chance for +1 Tier for cooked sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.12666666666666668}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.25333333333333335}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|12.66666667}} · {{Numdisplay|126.6666667}} · {{Numdisplay|1266.666667}} · {{Numdisplay|12666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Onigiri",
+       "key": "Onigiri",
+       "picture": "Sushi Station Sushi 10.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Summoning upgrades are 30% cheaper"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{3.9 per level}% faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|3.9000000000000004}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|7.800000000000001}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|390}} · {{Numdisplay|3900}} · {{Numdisplay|39000}} · {{Numdisplay|390000}}"
+        }
+       ]
+      },
+      {
+       "name": "Toro Slice",
+       "key": "Toro Slice",
+       "picture": "Sushi Station Sushi 11.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All your breeding Mobs deal 2x damage when fighting"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.1333 per level}x higher Fuel Capacity"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|13.333333333333332}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|26.666666666666664}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1333.333333}} · {{Numdisplay|13333.33333}} · {{Numdisplay|133333.3333}} · {{Numdisplay|1333333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Toro Nigiri",
+       "key": "Toro Nigiri",
+       "picture": "Sushi Station Sushi 12.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.25x Stamina Regen Multi so you can get back to delving asap"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{27.33 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|27.333333333333336}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|54.66666666666667}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2733.333333}} · {{Numdisplay|27333.33333}} · {{Numdisplay|273333.3333}} · {{Numdisplay|2733333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Beef Nigiri",
+       "key": "Beef Nigiri",
+       "picture": "Sushi Station Sushi 13.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.5x multiplier to Minehead currency gain"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{2.8 per level}% bonus Knowledge XP"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|2.8}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|5.6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|280}} · {{Numdisplay|2800}} · {{Numdisplay|28000}} · {{Numdisplay|280000}}"
+        }
+       ]
+      },
+      {
+       "name": "Beef Tobo Nigiri",
+       "key": "Beef Tobo Nigiri",
+       "picture": "Sushi Station Sushi 14.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+1 Research Point to buy upgrades"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.07167 per level}% chance for free shaker usage"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.05}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.07166666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.14333333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|7.166666667}} · {{Numdisplay|71.66666667}} · {{Numdisplay|716.6666667}} · {{Numdisplay|7166.666667}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobiko Maki",
+       "key": "Tobiko Maki",
+       "picture": "Sushi Station Sushi 15.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Whenever you get a new ribbon, theres a 25% chance it's 1 tier higher"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.1467 per level}% chance for +1 Tier for cooked sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.1466666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.2933333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|14.66666667}} · {{Numdisplay|146.6666667}} · {{Numdisplay|1466.666667}} · {{Numdisplay|14666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobiko Temaki",
+       "key": "Tobiko Temaki",
+       "picture": "Sushi Station Sushi 16.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.3x Class EXP gain"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{4.5 per level}% faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|4.5}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|450}} · {{Numdisplay|4500}} · {{Numdisplay|45000}} · {{Numdisplay|450000}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobiko Cluster",
+       "key": "Tobiko Cluster",
+       "picture": "Sushi Station Sushi 17.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Minehead upgrades are now 60% cheaper instead of just 30%"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.1533 per level}x higher Fuel Capacity"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|15.333333333333332}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|30.666666666666664}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1533.333333}} · {{Numdisplay|15333.33333}} · {{Numdisplay|153333.3333}} · {{Numdisplay|1533333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobo Sardine",
+       "key": "Tobo Sardine",
+       "picture": "Sushi Station Sushi 18.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All your Exalted Stamps give a 0.01x higher bonus than before"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{31.33 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|31.333333333333332}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|62.666666666666664}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3133.333333}} · {{Numdisplay|31333.33333}} · {{Numdisplay|313333.3333}} · {{Numdisplay|3133333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobo Twins",
+       "key": "Tobo Twins",
+       "picture": "Sushi Station Sushi 19.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.2x extra coins dropped by monsters"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{1.6 per level}% cheaper upgrades"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|1.6}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|3.2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|160}} · {{Numdisplay|1600}} · {{Numdisplay|16000}} · {{Numdisplay|160000}}"
+        }
+       ]
+      },
+      {
+       "name": "Live Squid",
+       "key": "Live Squid",
+       "picture": "Sushi Station Sushi 20.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+1 Legend Talent Point. Sponsored by Whallamus."
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.1633 per level}x higher Fuel Capacity"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|16.333333333333332}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|32.666666666666664}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1633.333333}} · {{Numdisplay|16333.33333}} · {{Numdisplay|163333.3333}} · {{Numdisplay|1633333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Live Octopus",
+       "key": "Live Octopus",
+       "picture": "Sushi Station Sushi 21.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "3x Spelunking POW"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.1667 per level}% chance for +1 Tier for cooked sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.16666666666666666}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.3333333333333333}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|16.66666667}} · {{Numdisplay|166.6666667}} · {{Numdisplay|1666.666667}} · {{Numdisplay|16666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Calamari Ring",
+       "key": "Calamari Ring",
+       "picture": "Sushi Station Sushi 22.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+3% grand discovery chance per Spelunking LV"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.085 per level}% chance for free shaker usage"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.05}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.085}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.17}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|8.5}} · {{Numdisplay|85}} · {{Numdisplay|850}} · {{Numdisplay|8500}}"
+        }
+       ]
+      },
+      {
+       "name": "Bluefin Ring",
+       "key": "Bluefin Ring",
+       "picture": "Sushi Station Sushi 23.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Unlocks a new Atom, which boosts Bucks gained"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{3.467 per level}% bonus Knowledge XP"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|3.466666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|6.933333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|346.6666667}} · {{Numdisplay|3466.666667}} · {{Numdisplay|34666.66667}} · {{Numdisplay|346666.6667}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobo Tamago",
+       "key": "Tobo Tamago",
+       "picture": "Sushi Station Sushi 24.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All your Prisma Bubbles give a 0.01x higher bonus than before"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{5.3 per level}% faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|5.3}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|10.6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|530}} · {{Numdisplay|5300}} · {{Numdisplay|53000}} · {{Numdisplay|530000}}"
+        }
+       ]
+      },
+      {
+       "name": "Tako Sashimi",
+       "key": "Tako Sashimi",
+       "picture": "Sushi Station Sushi 25.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+2% Research AFK gains"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{36 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|72}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3600}} · {{Numdisplay|36000}} · {{Numdisplay|360000}} · {{Numdisplay|3600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Hamachi Sashimi",
+       "key": "Hamachi Sashimi",
+       "picture": "Sushi Station Sushi 26.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.3x Burger."
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{1.833 per level}% cheaper upgrades"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|1.8333333333333335}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|3.666666666666667}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|183.3333333}} · {{Numdisplay|1833.333333}} · {{Numdisplay|18333.33333}} · {{Numdisplay|183333.3333}}"
+        }
+       ]
+      },
+      {
+       "name": "Fat Tuna Sashimi",
+       "key": "Fat Tuna Sashimi",
+       "picture": "Sushi Station Sushi 27.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Sushi Station upgrades are 25% cheaper"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.1867 per level}% chance for +1 Tier for cooked sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.18666666666666668}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.37333333333333335}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|18.66666667}} · {{Numdisplay|186.6666667}} · {{Numdisplay|1866.666667}} · {{Numdisplay|18666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "King Beef Sashimi",
+       "key": "King Beef Sashimi",
+       "picture": "Sushi Station Sushi 28.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Spelunk Shop upgrades are now 50% cheaper instead of just 30%"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.038 per level}x faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|3.8}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|7.6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|380}} · {{Numdisplay|3800}} · {{Numdisplay|38000}} · {{Numdisplay|380000}}"
+        }
+       ]
+      },
+      {
+       "name": "Salmon Sashimi",
+       "key": "Salmon Sashimi",
+       "picture": "Sushi Station Sushi 29.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "2.5x more Amber gained from Spelunking, time for new Biggest Hauls!"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.1933 per level}x higher Fuel Capacity"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|19.333333333333332}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|38.666666666666664}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1933.333333}} · {{Numdisplay|19333.33333}} · {{Numdisplay|193333.3333}} · {{Numdisplay|1933333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Salmon Nigiri",
+       "key": "Salmon Nigiri",
+       "picture": "Sushi Station Sushi 30.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "2x bits gained from Gaming"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.09833 per level}% chance for free shaker usage"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.05}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.09833333333333334}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.19666666666666668}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|9.833333333}} · {{Numdisplay|98.33333333}} · {{Numdisplay|983.3333333}} · {{Numdisplay|9833.333333}}"
+        }
+       ]
+      },
+      {
+       "name": "Fried Bass Nigiri",
+       "key": "Fried Bass Nigiri",
+       "picture": "Sushi Station Sushi 31.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+1 maximum possible roll when rolling for new Observations"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{4 per level}% bonus Knowledge XP"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Seasoned Bass Nigiri",
+       "key": "Seasoned Bass Nigiri",
+       "picture": "Sushi Station Sushi 32.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.5x higher odds of getting new crowns for the Rat King in Gaming"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{2.033 per level}% cheaper upgrades"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|2.033333333333333}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|4.066666666666666}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|203.3333333}} · {{Numdisplay|2033.333333}} · {{Numdisplay|20333.33333}} · {{Numdisplay|203333.3333}}"
+        }
+       ]
+      },
+      {
+       "name": "Jumbo Shrimp",
+       "key": "Jumbo Shrimp",
+       "picture": "Sushi Station Sushi 33.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "2x more Stealth for all your Ninja Twins in Sneaking"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{41.33 per level}% more Bucks generated"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|41.33333333333333}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|82.66666666666666}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|4133.333333}} · {{Numdisplay|41333.33333}} · {{Numdisplay|413333.3333}} · {{Numdisplay|4133333.333}}"
+        }
+       ]
+      },
+      {
+       "name": "Aged Shrimp Nigiri",
+       "key": "Aged Shrimp Nigiri",
+       "picture": "Sushi Station Sushi 34.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Get +4 more Exotic Market purchases at the start of each week"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{6.3 per level}% faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|6.300000000000001}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|12.600000000000001}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|630}} · {{Numdisplay|6300}} · {{Numdisplay|63000}} · {{Numdisplay|630000}}"
+        }
+       ]
+      },
+      {
+       "name": "Tempura Shrimp",
+       "key": "Tempura Shrimp",
+       "picture": "Sushi Station Sushi 35.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Summoning upgrades are now 50% cheaper instead of just 25%"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.4267 per level}% bigger effects from Slots"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.4266666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.8533333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|42.66666667}} · {{Numdisplay|426.6666667}} · {{Numdisplay|4266.666667}} · {{Numdisplay|42666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Ika Sashimi",
+       "key": "Ika Sashimi",
+       "picture": "Sushi Station Sushi 36.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "4x higher farming Evo chance, to get new crop types with"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.2167 per level}% chance for +1 Tier for cooked sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.2166666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.4333333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|21.66666667}} · {{Numdisplay|216.6666667}} · {{Numdisplay|2166.666667}} · {{Numdisplay|21666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Abalone Sashimi",
+       "key": "Abalone Sashimi",
+       "picture": "Sushi Station Sushi 37.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "+1% Hat Rack multi"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.044 per level}x faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|4.4}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|8.8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|440}} · {{Numdisplay|4400}} · {{Numdisplay|44000}} · {{Numdisplay|440000}}"
+        }
+       ]
+      },
+      {
+       "name": "Aji Sashimi",
+       "key": "Aji Sashimi",
+       "picture": "Sushi Station Sushi 38.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.4x extra coins dropped by monsters"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.1117 per level}% chance for free shaker usage"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.05}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.11166666666666668}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.22333333333333336}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|11.16666667}} · {{Numdisplay|111.6666667}} · {{Numdisplay|1116.666667}} · {{Numdisplay|11166.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Aji Aji Sashimi",
+       "key": "Aji Aji Sashimi",
+       "picture": "Sushi Station Sushi 39.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Upgrade Vault upgrades are 25% cheaper"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{2.267 per level}% cheaper upgrades"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|2.2666666666666666}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|4.533333333333333}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|226.6666667}} · {{Numdisplay|2266.666667}} · {{Numdisplay|22666.66667}} · {{Numdisplay|226666.6667}}"
+        }
+       ]
+      },
+      {
+       "name": "Bubba Grand Salmon",
+       "key": "Bubba Grand Salmon",
+       "picture": "Sushi Station Sushi 40.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Bubba now produced 3x more Meat Slice. Business is BOOMING!"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.23 per level}x higher Fuel Capacity"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2300}} · {{Numdisplay|23000}} · {{Numdisplay|230000}} · {{Numdisplay|2300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Tobiko Roll",
+       "key": "Tobiko Roll",
+       "picture": "Sushi Station Sushi 41.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Get +1 more Tiny Cogs every day. You do have them unlocked by now right?"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{4.667 per level}% bonus Knowledge XP"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|4.666666666666666}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|9.333333333333332}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|466.6666667}} · {{Numdisplay|4666.666667}} · {{Numdisplay|46666.66667}} · {{Numdisplay|466666.6667}}"
+        }
+       ]
+      },
+      {
+       "name": "Spicy Tuna Roll",
+       "key": "Spicy Tuna Roll",
+       "picture": "Sushi Station Sushi 42.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "2x multiplier to all Sigil EXP gains"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.4733 per level}% bigger effects from Slots"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.4733333333333334}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.9466666666666668}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|47.33333333}} · {{Numdisplay|473.3333333}} · {{Numdisplay|4733.333333}} · {{Numdisplay|47333.33333}}"
+        }
+       ]
+      },
+      {
+       "name": "Salmon Uramajor",
+       "key": "Salmon Uramajor",
+       "picture": "Sushi Station Sushi 43.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.25x higher Palette Luck in Gaming"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{7.2 per level}% faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|7.199999999999999}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|14.399999999999999}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|720}} · {{Numdisplay|7200}} · {{Numdisplay|72000}} · {{Numdisplay|720000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sesame Salmon Muramajor",
+       "key": "Sesame Salmon Muramajor",
+       "picture": "Sushi Station Sushi 44.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.5x Lab EXP gain"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.4867 per level}% bigger effects from Fireplaces"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.48666666666666675}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.9733333333333335}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|48.66666667}} · {{Numdisplay|486.6666667}} · {{Numdisplay|4866.666667}} · {{Numdisplay|48666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Dragon Roll",
+       "key": "Dragon Roll",
+       "picture": "Sushi Station Sushi 45.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Sushi Station upgrades are now 50% cheaper instead of just 25%"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.2467 per level}% chance for +1 Tier for cooked sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.2466666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.4933333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|24.66666667}} · {{Numdisplay|246.6666667}} · {{Numdisplay|2466.666667}} · {{Numdisplay|24666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Imaginei Dragonroll",
+       "key": "Imaginei Dragonroll",
+       "picture": "Sushi Station Sushi 46.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All your Sailing Captains earn 1.5x more personal EXP than before"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.05 per level}x faster Fuel generation"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dragon Nigiri",
+       "key": "Dragon Nigiri",
+       "picture": "Sushi Station Sushi 47.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "Generate 1.3x more Divinity PTS for Divinity"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.1267 per level}% chance for free shaker usage"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.05}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.12666666666666668}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|0.25333333333333335}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|12.66666667}} · {{Numdisplay|126.6666667}} · {{Numdisplay|1266.666667}} · {{Numdisplay|12666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Tamago Nigiri",
+       "key": "Tamago Nigiri",
+       "picture": "Sushi Station Sushi 48.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "All Upgrade Vault upgrades are now 50% cheaper instead of just 25%"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.5133 per level}% bigger effects from Slots"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.5133333333333333}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|1.0266666666666666}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|51.33333333}} · {{Numdisplay|513.3333333}} · {{Numdisplay|5133.333333}} · {{Numdisplay|51333.33333}}"
+        }
+       ]
+      },
+      {
+       "name": "Unagi Nigiri",
+       "key": "Unagi Nigiri",
+       "picture": "Sushi Station Sushi 49.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.1x Drop Rate"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 0.26 per level}x higher Fuel Capacity"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|52}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2600}} · {{Numdisplay|26000}} · {{Numdisplay|260000}} · {{Numdisplay|2600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Soylent Nigiri",
+       "key": "Soylent Nigiri",
+       "picture": "Sushi Station Sushi 50.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "1.1x Total DMG"
+        },
+        {
+         "label": "Unlock bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 2.633 per level}x higher chance to Perfecto all sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|263.3333333333333}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|526.6666666666666}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|26333.33333}} · {{Numdisplay|263333.3333}} · {{Numdisplay|2633333.333}} · {{Numdisplay|26333333.33}}"
+        }
+       ]
+      },
+      {
+       "name": "Masago",
+       "key": "Masago",
+       "picture": "Sushi Station Sushi 51.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "nothin' yet"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{2.667 per level}% cheaper upgrades"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|2.666666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|5.333333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|266.6666667}} · {{Numdisplay|2666.666667}} · {{Numdisplay|26666.66667}} · {{Numdisplay|266666.6667}}"
+        }
+       ]
+      },
+      {
+       "name": "Masago Temaki",
+       "key": "Masago Temaki",
+       "picture": "Sushi Station Sushi 52.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "nothin' yet"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.54 per level}% bigger effects from Fireplaces"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.54}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|54}} · {{Numdisplay|540}} · {{Numdisplay|5400}} · {{Numdisplay|54000}}"
+        }
+       ]
+      },
+      {
+       "name": "Masagoroll",
+       "key": "Masagoroll",
+       "picture": "Sushi Station Sushi 53.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "nothin' yet"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "+{0.5467 per level}% bigger effects from Slots"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|0.5466666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|1.0933333333333335}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|54.66666667}} · {{Numdisplay|546.6666667}} · {{Numdisplay|5466.666667}} · {{Numdisplay|54666.66667}}"
+        }
+       ]
+      },
+      {
+       "name": "Caviar Supreme",
+       "key": "Caviar Supreme",
+       "picture": "Sushi Station Sushi 54.png",
+       "fields": [
+        {
+         "label": "Unlock description",
+         "after": "nothin' yet"
+        },
+        {
+         "label": "Knowledge category",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Knowledge label",
+         "after": "{1 + 2.767 per level}x higher chance to Perfecto all sushi"
+        },
+        {
+         "label": "Knowledge base",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Per level",
+         "after": "{{Numdisplay|276.6666666666667}}"
+        },
+        {
+         "label": "Perfected per level",
+         "after": "{{Numdisplay|553.3333333333334}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|27666.66667}} · {{Numdisplay|276666.6667}} · {{Numdisplay|2766666.667}} · {{Numdisplay|27666666.67}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "Sushi",
+     "arrived": true
+    },
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Sushi Slot",
+       "key": "Sushi Slot",
+       "picture": "SushiUpg0.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|3.5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds a new slot for your Sushi Station!"
+        },
+        {
+         "label": "At level 50",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Fuel Capacity I",
+       "key": "Fuel Capacity I",
+       "picture": "SushiUpg1.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{50 per level} max Fuel Capacity!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|499950}}"
+        }
+       ]
+      },
+      {
+       "name": "Fuel Capacity II",
+       "key": "Fuel Capacity II",
+       "picture": "SushiUpg2.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{200 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x max Fuel Capacity, and a unique<br>$x Fuel Cap bonus!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.01 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999800}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|100.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Fuel Capacity III",
+       "key": "Fuel Capacity III",
+       "picture": "SushiUpg3.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1500 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x max Fuel Capacity, and a unique<br>$x Fuel Cap bonus!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.01 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|150000}} · {{Numdisplay|1500000}} · {{Numdisplay|14998500}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|100.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Fuel Capacity IV",
+       "key": "Fuel Capacity IV",
+       "picture": "SushiUpg4.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{10000 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x max Fuel Capacity, and a unique<br>$x Fuel Cap bonus!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.01 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|1000000}} · {{Numdisplay|10000000}} · {{Numdisplay|99990000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|100.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Fuel Capacity V",
+       "key": "Fuel Capacity V",
+       "picture": "SushiUpg5.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{50000 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x max Fuel Capacity, and a unique<br>$x Fuel Cap bonus!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.01 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|5000000}} · {{Numdisplay|50000000}} · {{Numdisplay|499950000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|100.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Superior Sushi Skillz",
+       "key": "Superior Sushi Skillz",
+       "picture": "SushiUpg6.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|3.8}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Description",
+         "after": "You can now click the Sushi on your fuel bar to change which sushi you cook, up to Tier $. This also increases fuel cost."
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 1 per level}"
+        },
+        {
+         "label": "At level 35",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "At level 35",
+         "after": "{{Numdisplay|36}}"
+        }
+       ]
+      },
+      {
+       "name": "Quality Freshness",
+       "key": "Quality Freshness",
+       "picture": "SushiUpg7.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|6.5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 per level}% chance for freshly cooked Sushi to be +1 higher Tier! Cook T1, get T2!"
+        },
+        {
+         "label": "At level 25",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Fastburn Fuel I",
+       "key": "Fastburn Fuel I",
+       "picture": "SushiUpg8.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{15 per level}% faster Fuel generation!<br>Your current rate is $"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|149985}}"
+        }
+       ]
+      },
+      {
+       "name": "Fastburn Fuel II",
+       "key": "Fastburn Fuel II",
+       "picture": "SushiUpg9.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{100 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% faster Fuel generation, and a unique<br>$x Fuel Generation multi bonus!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.01 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999900}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|100.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Fastburn Fuel III",
+       "key": "Fastburn Fuel III",
+       "picture": "SushiUpg10.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{750 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.14}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|750}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% faster Fuel generation, and a unique<br>$x Fuel Generation multi bonus!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.01 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|75000}} · {{Numdisplay|750000}} · {{Numdisplay|7499250}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|100.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Fastburn Fuel IV",
+       "key": "Fastburn Fuel IV",
+       "picture": "SushiUpg11.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{5000 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% faster Fuel generation, and a unique<br>$x Fuel Generation multi bonus!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.01 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|500000}} · {{Numdisplay|5000000}} · {{Numdisplay|49995000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|100.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Fastburn Fuel V",
+       "key": "Fastburn Fuel V",
+       "picture": "SushiUpg12.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{25000 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.17}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% faster Fuel generation, and a unique<br>$x Fuel Generation multi bonus!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.01 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2500000}} · {{Numdisplay|25000000}} · {{Numdisplay|249975000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|100.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Seared Knowledge",
+       "key": "Seared Knowledge",
+       "picture": "SushiUpg13.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Description",
+         "after": "Whenever a sushi is created in any way, that sushi type gains +1 EXP. Level up sushi for unique knowledge bonuses!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Hot Slot",
+       "key": "Hot Slot",
+       "picture": "SushiUpg14.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds a new SPECIAL slot for your Sushi Station... the Hot Plate! Sushi on these slots generate $x more Bucks!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "At level 20",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Cold Slot",
+       "key": "Cold Slot",
+       "picture": "SushiUpg15.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds a new SPECIAL slot for your Sushi Station... the Cold Plate! Sushi on these slots generate +$ EXP/day for ALL sushi lower tiered than this one!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "At level 8",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Milktoast Slot",
+       "key": "Milktoast Slot",
+       "picture": "SushiUpg16.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds a new SPECIAL slot for your Sushi Station... the Milktoast Plate! Sushi on these slots generate +$ EXP/day"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 12",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      },
+      {
+       "name": "Salt Shaker",
+       "key": "Salt Shaker",
+       "picture": "SushiUpg17.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Click to use once per day. When used, all sushi have a chance of getting a Tier Up! By default, you get +1 shaker use every day, just sayin'."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Pepper Shaker",
+       "key": "Pepper Shaker",
+       "picture": "SushiUpg18.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Description",
+         "after": "Click to use once per day. When used, all sushi have a chance to be Perfecto'd, which means its Knowledge Bonus is 2x bigger!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Saffron Shaker",
+       "key": "Saffron Shaker",
+       "picture": "SushiUpg19.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Description",
+         "after": "Click to use once per day. When used, all sushi generate 1 hour's worth of Bucks!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Shake N' Bake",
+       "key": "Shake N' Bake",
+       "picture": "SushiUpg20.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Whenever you use any Shaker, you instantly generate 1 hour's worth of Fuel! Also, {1 per level}% chance to get 10 hour's worth instead!"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Bottomless Shakers",
+       "key": "Bottomless Shakers",
+       "picture": "SushiUpg21.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Whenever you use any Shaker, there's a {1 per level}% chance to get another usage! Free use, basically..."
+        },
+        {
+         "label": "At level 20",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Sasaphrax Saffron",
+       "key": "Sasaphrax Saffron",
+       "picture": "SushiUpg22.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Saffron Shaker now generates $ hour's worth of Bucks, not just 1 hour!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 1 per level}"
+        },
+        {
+         "label": "At level 23",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "At level 23",
+         "after": "{{Numdisplay|24}}"
+        }
+       ]
+      },
+      {
+       "name": "Charcoal Fireplace",
+       "key": "Charcoal Fireplace",
+       "picture": "SushiUpg23.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock a new Fireplace! This default red charcoal fire increases Fuel generation by +1% per Tier of Sushi in the column above it."
+        },
+        {
+         "label": "At level 15",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Copper Firelighter",
+       "key": "Copper Firelighter",
+       "picture": "SushiUpg24.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Description",
+         "after": "Fireplaces can be changed to blue. Sushi above blue fires have a {1 per level}% chance of getting +2 tiers instead of +1, so long as it's not your highest tier."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Potassium Firelighter",
+       "key": "Potassium Firelighter",
+       "picture": "SushiUpg25.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "Fireplaces can be changed to purple, which each give +1蒲/sec<br>$"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Lithium Firelighter",
+       "key": "Lithium Firelighter",
+       "picture": "SushiUpg26.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Description",
+         "after": "Fireplaces can be changed to pink. Sushi above pink fires generate $x more Knowledge EXP by all methods and means of doing so! Think about it."
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Barium Firelighter",
+       "key": "Barium Firelighter",
+       "picture": "SushiUpg27.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Fireplaces can be changed to green. Sushi above green fires generate $x more Bucks."
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{{Numdisplay|2.5}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Overtuned Fuel",
+       "key": "Overtuned Fuel",
+       "picture": "SushiUpg28.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "When you generate fuel while at max capacity, you get +1 识<br>$"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Heat of the East Wind",
+       "key": "Heat of the East Wind",
+       "picture": "SushiUpg29.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "When a sushi is combined, it tiers-up the sushi to its right, but only if that sushi is lower tiered.<br>This only works on sushi Tier $ and lower."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Customer Surcharge I",
+       "key": "Customer Surcharge I",
+       "picture": "SushiUpg30.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.14}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Description",
+         "after": "All your sushi generate Bucks based on their tier. Higher tier sushi generate way more!<br>This upgrade boosts all Bucks generated by +{2 per level}%"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|19998}}"
+        }
+       ]
+      },
+      {
+       "name": "Customer Surcharge II",
+       "key": "Customer Surcharge II",
+       "picture": "SushiUpg31.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Description",
+         "after": "All your sushi generate +{3 per level}% more Bucks! Also, each unique sushi you create gives a 1.10x multiplicative bonus to Bucks generated, did you know that?"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|29997}}"
+        }
+       ]
+      },
+      {
+       "name": "Customer Surcharge III",
+       "key": "Customer Surcharge III",
+       "picture": "SushiUpg32.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.17}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "All your sushi generate +{5 per level}% more Bucks!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|49995}}"
+        }
+       ]
+      },
+      {
+       "name": "Customer Surcharge IV",
+       "key": "Customer Surcharge IV",
+       "picture": "SushiUpg33.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.19}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "All your sushi generate +{10 per level}% more Bucks!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|99990}}"
+        }
+       ]
+      },
+      {
+       "name": "Customer Surcharge V",
+       "key": "Customer Surcharge V",
+       "picture": "SushiUpg34.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "after": "All your sushi generate +{20 per level}% more Bucks!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|199980}}"
+        }
+       ]
+      },
+      {
+       "name": "Quickpay Fee",
+       "key": "Quickpay Fee",
+       "picture": "SushiUpg35.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "When a sushi is created, it instantly generates {1 per level} minute's worth of Bucks!"
+        },
+        {
+         "label": "At level 100 · 120",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|120}}"
+        }
+       ]
+      },
+      {
+       "name": "Wholesale Pricing",
+       "key": "Wholesale Pricing",
+       "picture": "SushiUpg36.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "All upgrades are $% cheaper, now and forever!"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{100 × (1 − 1 ÷ (1 + 1 × level ÷ 100))}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|9999}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|90.90909091}} · {{Numdisplay|99.00980295}}"
+        }
+       ]
+      },
+      {
+       "name": "2nd Degree Searing",
+       "key": "2nd Degree Searing",
+       "picture": "SushiUpg37.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Newly created Sushi generate +$ exp, instead of just +1 EXP. This is of course multiplied by all knowledge EXP multi's"
+        },
+        {
+         "label": "Dollar curve",
+         "after": "{1 + 0.1 per level}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|9999}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1000.9}}"
+        }
+       ]
+      },
+      {
+       "name": "3rd Degree Searing",
+       "key": "3rd Degree Searing",
+       "picture": "SushiUpg38.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boosts all Sushi EXP gained from all sources by +{1 per level}%. That includes newly created Sushi and EXP from Cold and Milktoast plates."
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "Rift Guy's Upgrade",
+       "key": "Rift Guy's Upgrade",
+       "picture": "SushiUpg45.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "I've got my hands in everything! Minehead, farming, the rift... so yea, of course I'm in the Sushi biz too, don't be so shocked."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "No Tax on Tips",
+       "key": "No Tax on Tips",
+       "picture": "SushiUpg40.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Multiplies all Bucks earned by {1 + 0.02 per level}x"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|3}} · {{Numdisplay|21}} · {{Numdisplay|200.98}}"
+        }
+       ]
+      },
+      {
+       "name": "Hourly Wage Meter",
+       "key": "Hourly Wage Meter",
+       "picture": "SushiUpg41.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds a display to the Top Right of the Sushi Station which shows total Hourly Bucks generated by all your sushi.<br>Also, +{1 per level}% total Bucks generated by all sushi!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "Movement Mittens",
+       "key": "Movement Mittens",
+       "picture": "SushiUpg42.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds the MOVE button. Enabling this option lets you drag the SLOTS themselves around your Sushi Station, instead of the sushi."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Sushi Tier Vision",
+       "key": "Sushi Tier Vision",
+       "picture": "SushiUpg43.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds a toggle button to the Top Left of the Sushi Station. Click it to show Sushi Tiers numerically, can be turned off any time.<br>Also, +{2 per level}% total Bucks generated by all sushi!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|19998}}"
+        }
+       ]
+      },
+      {
+       "name": "Sushi Service Bonuses",
+       "key": "Sushi Service Bonuses",
+       "picture": "SushiUpg44.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Creating a new sushi type gives a new IdleOn bonus for the REST of the game! Check them out in the BONUS tap, top right corner."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi Station Upgrade",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "SushiStationUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 342585,
+   "arrived": true
+  }
+ ]
+}

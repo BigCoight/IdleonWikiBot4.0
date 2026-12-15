@@ -1,0 +1,1403 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Talents",
+ "system": "Talents",
+ "builds": [
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Super Talent Unlock",
+     "new": [
+      {
+       "name": "Super Talent Unban",
+       "key": "Super Talent Unban",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Level",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Super Talent Unlock",
+     "place": [
+      "Talents",
+      "Talents"
+     ],
+     "repository": "SuperTalentUnlockRepo",
+     "arrived": true
+    },
+    {
+     "name": "Tree",
+     "changed": [
+      {
+       "name": "DEATH BRINGER",
+       "key": "DEATH BRINGER",
+       "picture": "Death Bringer.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Detonation",
+           "picture": "Detonation.png",
+           "inside": [
+            {
+             "label": "Bonus",
+             "before": "+{200 × level ÷ (300 + level)}% chance % +{200 × level ÷ (200 + level)}% range",
+             "after": "+{200 × level ÷ (300 + level)}% chance & +{200 × level ÷ (200 + level)}% range"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ARCANE CULTIST",
+       "key": "ARCANE CULTIST",
+       "picture": "Arcane Cultist.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Backup Energy",
+           "picture": "Backup Energy.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Backup needed? How about {1 + 0.5 × level ÷ (250 + level)}x Tachyon Gain and -{1 per 50 levels} kills needed to charge Arcane Crystals",
+             "after": "Backup needed? How about {1 + 0.5 × level ÷ (250 + level)}x Tachyon Gain and {1 per 50 levels} less kills needed to charge Arcane Crystals"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "ROYAL GUARDIAN",
+       "key": "ROYAL GUARDIAN",
+       "picture": "Royal Guardian.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Castle Convene",
+           "picture": "Castle Convene.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "Teleports you to the Royal Castle. Also, +{120 × level ÷ (50 + level)}% Resource Collection Rate for all outposts!"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{120 × level ÷ (50 + level)}% Resource Collection"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Active",
+             "inside": [
+              {
+               "label": "K",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "D",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "S",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Cooldown",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Cast time",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Mana cost",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Afk range",
+               "after": "{{Numdisplay|230}}"
+              },
+              {
+               "label": "Afk type",
+               "after": "buff"
+              },
+              {
+               "label": "Afk activity",
+               "after": "{{Numdisplay|-2}}"
+              }
+             ]
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|80}} · {{Numdisplay|114.2857143}} · {{Numdisplay|119.4029851}} · {{Numdisplay|119.94003}}"
+            }
+           ]
+          },
+          {
+           "label": "Royal Armory",
+           "picture": "Royal Armory.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "Opens the Royal Armory, letting you spend Royal Resources to expand your Kingdom. Also, +{150 × level ÷ (300 + level)}% Resource Collection!"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{150 × level ÷ (300 + level)}% Resource Collection"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Active",
+             "inside": [
+              {
+               "label": "K",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "D",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "S",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Cooldown",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Cast time",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Mana cost",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Afk range",
+               "after": "{{Numdisplay|230}}"
+              },
+              {
+               "label": "Afk type",
+               "after": "buff"
+              },
+              {
+               "label": "Afk activity",
+               "after": "{{Numdisplay|-2}}"
+              }
+             ]
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|37.5}} · {{Numdisplay|115.3846154}} · {{Numdisplay|145.631068}} · {{Numdisplay|149.551346}}"
+            }
+           ]
+          },
+          {
+           "label": "Guardian Disciple",
+           "picture": "Guardian Disciple.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "Spawn a Guardian Disciple for {15 + 0.1 per level} sec, who throw daggerangs and make mobs who respawn nearby Regal Mobs."
+            },
+            {
+             "label": "Bonus",
+             "after": "+0.1 sec duration"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Active",
+             "inside": [
+              {
+               "label": "K",
+               "after": "{{Numdisplay|1.2}}"
+              },
+              {
+               "label": "D",
+               "after": "{{Numdisplay|1.4}}"
+              },
+              {
+               "label": "S",
+               "after": "{{Numdisplay|1.2}}"
+              },
+              {
+               "label": "Cooldown",
+               "after": "{{Numdisplay|40}}"
+              },
+              {
+               "label": "Cast time",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Mana cost",
+               "after": "{{Numdisplay|60}}"
+              },
+              {
+               "label": "Afk range",
+               "after": "{{Numdisplay|230}}"
+              },
+              {
+               "label": "Afk type",
+               "after": "line"
+              }
+             ]
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|25}} · {{Numdisplay|115}} · {{Numdisplay|1015}} · {{Numdisplay|10015}}"
+            }
+           ]
+          },
+          {
+           "label": "Regal Intervention",
+           "picture": "Regal Intervention.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "When D.I. respawns all monsters, there's a {5 × level ÷ (150 + level)}% chance that {5 + 1 per 20 levels} Regal mobs are spawned too!"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{5 × level ÷ (150 + level)}% chance & +{5 + 1 per 20 levels} mobs"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000 ({5 × level ÷ (150 + level)})",
+             "after": "{{Numdisplay|2}} · {{Numdisplay|4.347826087}} · {{Numdisplay|4.926108374}} · {{Numdisplay|4.992511233}}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000 ({5 + 1 per 20 levels})",
+             "after": "{{Numdisplay|10}} · {{Numdisplay|55}} · {{Numdisplay|505}} · {{Numdisplay|5005}}"
+            }
+           ]
+          },
+          {
+           "label": "Orb Of Verisimilitude",
+           "picture": "Orb Of Verisimilitude.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "The Orb lasts +{60 × level ÷ (200 + level)} seconds longer, and now gets +2 kills from Regal Mobs."
+            },
+            {
+             "label": "Bonus",
+             "after": "+{60 × level ÷ (200 + level)}s Orb Duration"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|20}} · {{Numdisplay|50}} · {{Numdisplay|58.82352941}} · {{Numdisplay|59.88023952}}"
+            }
+           ]
+          },
+          {
+           "label": "Industrial Politics",
+           "picture": "Industrial Politics.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "All outposts get a {1 + 6 × level ÷ (300 + level)}x boost to their Resource Collection Rate"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{1 + 6 × level ÷ (300 + level)}x Resource Collection"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|2.5}} · {{Numdisplay|5.615384615}} · {{Numdisplay|6.825242718}} · {{Numdisplay|6.982053838}}"
+            }
+           ]
+          },
+          {
+           "label": "Warbound Politics",
+           "picture": "Warbound Politics.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "All forms of clearing mobs to build outposts, via Militia or Yourself, is {1 + 5 × level ÷ (400 + level)}x more effective"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{1 + 5 × level ÷ (400 + level)}x Mob Clearing"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|2}} · {{Numdisplay|4.571428571}} · {{Numdisplay|5.807692308}} · {{Numdisplay|5.980079681}}"
+            }
+           ]
+          },
+          {
+           "label": "Aesthetic Politics",
+           "picture": "Aesthetic Politics.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "Monsters in outposts drop Marble {1 + 1.6 × level ÷ (400 + level)}x more often"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{1 + 1.6 × level ÷ (400 + level)}x Marble Drop Rate"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|1.32}} · {{Numdisplay|2.142857143}} · {{Numdisplay|2.538461538}} · {{Numdisplay|2.593625498}}"
+            }
+           ]
+          },
+          {
+           "label": "Built Different",
+           "picture": "Built Different.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "+{5 per level} base STR"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{5 per level} STR"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+            }
+           ]
+          },
+          {
+           "label": "Lil' Orblets",
+           "picture": "Lil' Orblets.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "The Orb drops 1 orblet every 1000 kills, with a {110 × level ÷ (300 + level)}% chance to drop two. Use this talent to open the Orblet shop!"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{110 × level ÷ (300 + level)}% chance for 2x Orblets"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Active",
+             "inside": [
+              {
+               "label": "K",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "D",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "S",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Cooldown",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Cast time",
+               "after": "{{Numdisplay|0.5}}"
+              },
+              {
+               "label": "Mana cost",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Afk range",
+               "after": "{{Numdisplay|230}}"
+              },
+              {
+               "label": "Afk type",
+               "after": "buff"
+              },
+              {
+               "label": "Afk activity",
+               "after": "{{Numdisplay|-2}}"
+              }
+             ]
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|27.5}} · {{Numdisplay|84.61538462}} · {{Numdisplay|106.7961165}} · {{Numdisplay|109.670987}}"
+            }
+           ]
+          },
+          {
+           "label": "Amber Hoard",
+           "picture": "Amber Hoard.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "All Spelunking Shop upgrades are {50 × level ÷ (200 + level)}% cheaper for every total Royal Statue LV you have."
+            },
+            {
+             "label": "Bonus",
+             "after": "{50 × level ÷ (200 + level)}% Cheaper Upg"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|16.66666667}} · {{Numdisplay|41.66666667}} · {{Numdisplay|49.01960784}} · {{Numdisplay|49.9001996}}"
+            }
+           ]
+          },
+          {
+           "label": "Spelunking Specialty",
+           "picture": "Spelunking Specialty.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "+{200 × level ÷ (250 + level)}% Max Stamina and {1 + 15 × level ÷ (250 + level)}x Spelunking EXP gain. This works on all characters!"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{200 × level ÷ (250 + level)}% Max & {1 + 15 × level ÷ (250 + level)}x EXP"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000 ({200 × level ÷ (250 + level)})",
+             "after": "{{Numdisplay|57.14285714}} · {{Numdisplay|160}} · {{Numdisplay|195.1219512}} · {{Numdisplay|199.5012469}}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000 ({1 + 15 × level ÷ (250 + level)})",
+             "after": "{{Numdisplay|5.285714286}} · {{Numdisplay|13}} · {{Numdisplay|15.63414634}} · {{Numdisplay|15.96259352}}"
+            }
+           ]
+          },
+          {
+           "label": "Pit O' Pages",
+           "picture": "Pit O' Pages.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "{1 + 5 × level ÷ (300 + level)}x Spelunking Efficiency and +{30 + 2 per level}% Spelunking Speed for finding Spelunky Pages! Works on all chars."
+            },
+            {
+             "label": "Bonus",
+             "after": "{1 + 5 × level ÷ (300 + level)}x Eff & {30 + 2 per level}% Speed"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000 ({1 + 5 × level ÷ (300 + level)})",
+             "after": "{{Numdisplay|2.25}} · {{Numdisplay|4.846153846}} · {{Numdisplay|5.854368932}} · {{Numdisplay|5.985044865}}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000 ({30 + 2 per level})",
+             "after": "{{Numdisplay|230}} · {{Numdisplay|2030}} · {{Numdisplay|20030}} · {{Numdisplay|200030}}"
+            }
+           ]
+          },
+          {
+           "label": "Grand Vein",
+           "picture": "Grand Vein.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "{1 + 20 × level ÷ (400 + level)}x higher Grand Discovery Chance in Spelunking. Works on all characters!"
+            },
+            {
+             "label": "Bonus",
+             "after": "{1 + 20 × level ÷ (400 + level)}x G.D. chance"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|5}} · {{Numdisplay|15.28571429}} · {{Numdisplay|20.23076923}} · {{Numdisplay|20.92031873}}"
+            }
+           ]
+          },
+          {
+           "label": "Graded Rate",
+           "picture": "Graded Rate.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "+{3 × level ÷ (500 + level)}% Drop Rate per Resource Grade across all worlds."
+            },
+            {
+             "label": "Bonus",
+             "after": "+{3 × level ÷ (500 + level)}% DR per Grade"
+            },
+            {
+             "label": "Real",
+             "after": "True"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|0.5}} · {{Numdisplay|2}} · {{Numdisplay|2.857142857}} · {{Numdisplay|2.985074627}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Talent Tree",
+     "place": [
+      "Talents",
+      "Talents"
+     ],
+     "repository": "TalentTreeRepo"
+    }
+   ],
+   "size": 62535
+  },
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Tree",
+     "changed": [
+      {
+       "name": "ARCHER",
+       "key": "ARCHER",
+       "picture": "Archer.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Robbinghood",
+           "picture": "Robbinghood.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Monster drop rarity increased by {40 × level ÷ (65 + level)}%",
+             "after": "Monster drop rate increased by {40 × level ÷ (65 + level)}%"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Talent Tree",
+     "place": [
+      "Talents",
+      "Talents"
+     ],
+     "repository": "TalentTreeRepo"
+    }
+   ],
+   "size": 2365
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Tree",
+     "changed": [
+      {
+       "name": "BEAST MASTER",
+       "key": "BEAST MASTER",
+       "picture": "Beast Master.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Animalistic Ferocity",
+           "picture": "Animalistic Ferocity.png",
+           "inside": [
+            {
+             "label": "Bonus",
+             "before": "+{8 × level ÷ (100 + level)} Wep Pow Based on Pet Pow",
+             "after": "+{8 × level ÷ (100 + level)} Wep Pow Based on Mob Pow"
+            },
+            {
+             "label": "Description",
+             "before": "+{8 × level ÷ (100 + level)} Weapon Power per power of 10 Pet Power of pet in 1st slot of Stored Pets.",
+             "after": "+{8 × level ÷ (100 + level)} Weapon Power per power of 10 Mob Power of mob in 1st slot of Stored Mobs."
+            }
+           ]
+          },
+          {
+           "label": "Arena Spirit",
+           "picture": "Arena Spirit.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Get unlimited entries to the Pet Arena for {5 + 1 per 17 levels} mins. PASSIVE: +{30 × level ÷ (100 + level)}% Pet DMG",
+             "after": "Get unlimited entries to the Mob Arena for {5 + 1 per 17 levels} mins. PASSIVE: +{30 × level ÷ (100 + level)}% Mob DMG"
+            }
+           ]
+          },
+          {
+           "label": "Curviture Of The Paw",
+           "picture": "Curviture Of The Paw.png",
+           "inside": [
+            {
+             "label": "Bonus",
+             "before": "+{1 + 1.2 × level ÷ (100 + level)}x Pet Power when hatched",
+             "after": "+{1 + 1.2 × level ÷ (100 + level)}x Mob Power when hatched"
+            },
+            {
+             "label": "Description",
+             "before": "{1 + 1.2 × level ÷ (100 + level)}x Higher Pet Power, no matter which player you hatch eggs on!",
+             "after": "{1 + 1.2 × level ÷ (100 + level)}x Higher Mob Power, no matter which player you hatch eggs on!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "WIND WALKER",
+       "key": "WIND WALKER",
+       "picture": "Wind Walker.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Pumpin' Power",
+           "picture": "Pumpin' Power.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "+{2 × level ÷ (200 + level)}% Tempest Critical Hit chance per 25 Breedability LVs across all Breeding Pets",
+             "after": "+{2 × level ÷ (200 + level)}% Tempest Critical Hit chance per 25 Breedability LVs across all Breeding Mobs"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "WIZARD",
+       "key": "WIZARD",
+       "picture": "Wizard.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Charge Syphon",
+           "picture": "Charge Syphon.png",
+           "inside": [
+            {
+             "label": "Second",
+             "before": "{100 + 10 per level}",
+             "after": "{4000 + 1000 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|1100}} · {{Numdisplay|10100}} · {{Numdisplay|100100}} · {{Numdisplay|1000100}}",
+             "after": "{{Numdisplay|104000}} · {{Numdisplay|1004000}} · {{Numdisplay|10004000}} · {{Numdisplay|100004000}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Special Talent 3",
+       "key": "Special Talent 3",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Spice Spillage",
+           "picture": "Spice Spillage.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "+{200 × level ÷ (100 + level)}% chance to claim all pet spices when claiming 1hr+ AFK gains.",
+             "after": "+{200 × level ÷ (100 + level)}% chance to claim all Mob spices when claiming 1hr+ AFK gains."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Talent Tree",
+     "place": [
+      "Talents",
+      "Talents"
+     ],
+     "repository": "TalentTreeRepo"
+    }
+   ],
+   "size": 15220
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Tree",
+     "changed": [
+      {
+       "name": "BEGINNER",
+       "key": "BEGINNER",
+       "picture": "Beginner.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Sharpened Axe",
+           "picture": "Sharpened Axe.png",
+           "inside": [
+            {
+             "label": "First",
+             "before": "{0.25 per level}",
+             "after": "{0.4 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|25}} · {{Numdisplay|250}} · {{Numdisplay|2500}} · {{Numdisplay|25000}}",
+             "after": "{{Numdisplay|40}} · {{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}}"
+            }
+           ]
+          },
+          {
+           "label": "Fist of Rage",
+           "picture": "Fist of Rage.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base STR by {1 per level} (STR boosts Max HP and Crit Damage)",
+             "after": "Increases your Base STR by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Quickness Boots",
+           "picture": "Quickness Boots.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base AGI by {1 per level} (AGI boosts Movement Speed and Crit Chance)",
+             "after": "Increases your Base AGI by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Book of the Wise",
+           "picture": "Book of the Wise.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base WIS by {1 per level} (WIS boosts Mana and Boss Damage)",
+             "after": "Increases your Base WIS by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Lucky Clover",
+           "picture": "Lucky Clover.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base LUK by {1 per level} (LUK boosts drop rate, EXP Gain, and other RNG)",
+             "after": "Increases your Base LUK by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Gilded Sword",
+           "picture": "Gilded Sword.png",
+           "inside": [
+            {
+             "label": "First",
+             "before": "{1 per level}",
+             "after": "{1.5 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+             "after": "{{Numdisplay|150}} · {{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "RAGE BASICS",
+       "key": "RAGE BASICS",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Sharpened Axe",
+           "picture": "Sharpened Axe.png",
+           "inside": [
+            {
+             "label": "First",
+             "before": "{0.25 per level}",
+             "after": "{0.4 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|25}} · {{Numdisplay|250}} · {{Numdisplay|2500}} · {{Numdisplay|25000}}",
+             "after": "{{Numdisplay|40}} · {{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}}"
+            }
+           ]
+          },
+          {
+           "label": "Fist of Rage",
+           "picture": "Fist of Rage.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base STR by {1 per level} (STR boosts Max HP and Crit Damage)",
+             "after": "Increases your Base STR by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Quickness Boots",
+           "picture": "Quickness Boots.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base AGI by {1 per level} (AGI boosts Movement Speed and Crit Chance)",
+             "after": "Increases your Base AGI by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Book of the Wise",
+           "picture": "Book of the Wise.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base WIS by {1 per level} (WIS boosts Mana and Boss Damage)",
+             "after": "Increases your Base WIS by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Lucky Clover",
+           "picture": "Lucky Clover.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base LUK by {1 per level} (LUK boosts drop rate, EXP Gain, and other RNG)",
+             "after": "Increases your Base LUK by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Gilded Sword",
+           "picture": "Gilded Sword.png",
+           "inside": [
+            {
+             "label": "First",
+             "before": "{1 per level}",
+             "after": "{1.5 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+             "after": "{{Numdisplay|150}} · {{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "DIVINE KNIGHT",
+       "key": "DIVINE KNIGHT",
+       "picture": "Divine Knight.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Orb Of Remembrance",
+           "picture": "Orb Of Remembrance.png",
+           "inside": [
+            {
+             "label": "Cooldown",
+             "before": "{{Numdisplay|150}}",
+             "after": "{{Numdisplay|160}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "CALM BASICS",
+       "key": "CALM BASICS",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Sharpened Axe",
+           "picture": "Sharpened Axe.png",
+           "inside": [
+            {
+             "label": "First",
+             "before": "{0.25 per level}",
+             "after": "{0.4 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|25}} · {{Numdisplay|250}} · {{Numdisplay|2500}} · {{Numdisplay|25000}}",
+             "after": "{{Numdisplay|40}} · {{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}}"
+            }
+           ]
+          },
+          {
+           "label": "Fist of Rage",
+           "picture": "Fist of Rage.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base STR by {1 per level} (STR boosts Max HP and Crit Damage)",
+             "after": "Increases your Base STR by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Quickness Boots",
+           "picture": "Quickness Boots.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base AGI by {1 per level} (AGI boosts Movement Speed and Crit Chance)",
+             "after": "Increases your Base AGI by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Book of the Wise",
+           "picture": "Book of the Wise.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base WIS by {1 per level} (WIS boosts Mana and Boss Damage)",
+             "after": "Increases your Base WIS by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Lucky Clover",
+           "picture": "Lucky Clover.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base LUK by {1 per level} (LUK boosts drop rate, EXP Gain, and other RNG)",
+             "after": "Increases your Base LUK by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Gilded Sword",
+           "picture": "Gilded Sword.png",
+           "inside": [
+            {
+             "label": "First",
+             "before": "{1 per level}",
+             "after": "{1.5 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+             "after": "{{Numdisplay|150}} · {{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "ARCHER",
+       "key": "ARCHER",
+       "picture": "Archer.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Veins Of The Infernal",
+           "picture": "Veins Of The Infernal.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases Damage Dealt by {50 × level ÷ (60 + level)}% every 10 Smithing Levels",
+             "after": "Increases Damage Dealt by {35 × level ÷ (50 + level)}% every 10 Smithing Levels (Capped at Smithing Lv 100)"
+            },
+            {
+             "label": "First",
+             "before": "{50 × level ÷ (60 + level)}",
+             "after": "{35 × level ÷ (50 + level)}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|31.25}} · {{Numdisplay|47.16981132}} · {{Numdisplay|49.70178926}} · {{Numdisplay|49.97001799}}",
+             "after": "{{Numdisplay|23.33333333}} · {{Numdisplay|33.33333333}} · {{Numdisplay|34.82587065}} · {{Numdisplay|34.98250875}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "BOWMAN",
+       "key": "BOWMAN",
+       "picture": "Bowman.png",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Speedna",
+           "picture": "Speedna.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "+{60 × level ÷ (77 + level)}% Damage for every 15% movement spd you have above 100%",
+             "after": "+{45 × level ÷ (60 + level)}% Damage for every 15% movement spd you have above 100% (Capped at 1000% Spd)"
+            },
+            {
+             "label": "First",
+             "before": "{60 × level ÷ (77 + level)}",
+             "after": "{45 × level ÷ (60 + level)}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|33.89830508}} · {{Numdisplay|55.71030641}} · {{Numdisplay|59.54153022}} · {{Numdisplay|59.95383555}}",
+             "after": "{{Numdisplay|28.125}} · {{Numdisplay|42.45283019}} · {{Numdisplay|44.73161034}} · {{Numdisplay|44.97301619}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "SAVVY BASICS",
+       "key": "SAVVY BASICS",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Sharpened Axe",
+           "picture": "Sharpened Axe.png",
+           "inside": [
+            {
+             "label": "First",
+             "before": "{0.25 per level}",
+             "after": "{0.4 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|25}} · {{Numdisplay|250}} · {{Numdisplay|2500}} · {{Numdisplay|25000}}",
+             "after": "{{Numdisplay|40}} · {{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}}"
+            }
+           ]
+          },
+          {
+           "label": "Fist of Rage",
+           "picture": "Fist of Rage.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base STR by {1 per level} (STR boosts Max HP and Crit Damage)",
+             "after": "Increases your Base STR by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Quickness Boots",
+           "picture": "Quickness Boots.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base AGI by {1 per level} (AGI boosts Movement Speed and Crit Chance)",
+             "after": "Increases your Base AGI by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Book of the Wise",
+           "picture": "Book of the Wise.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base WIS by {1 per level} (WIS boosts Mana and Boss Damage)",
+             "after": "Increases your Base WIS by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Lucky Clover",
+           "picture": "Lucky Clover.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "Increases your Base LUK by {1 per level} (LUK boosts drop rate, EXP Gain, and other RNG)",
+             "after": "Increases your Base LUK by {1 per level}"
+            }
+           ]
+          },
+          {
+           "label": "Gilded Sword",
+           "picture": "Gilded Sword.png",
+           "inside": [
+            {
+             "label": "First",
+             "before": "{1 per level}",
+             "after": "{1.5 per level}"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}",
+             "after": "{{Numdisplay|150}} · {{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Special Talent 2",
+       "key": "Special Talent 2",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Supersource",
+           "picture": "Supersource.png",
+           "inside": [
+            {
+             "label": "Description",
+             "before": "+{250 × level ÷ (100 + level)} Base Efficiency for all Skills. Mining, Choppin, Fishing, everything!",
+             "after": "+{250 × level ÷ (100 + level)} Base Efficiency for Mining, Choppin, Fishing, and Catching!"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Special Talent 3",
+       "key": "Special Talent 3",
+       "fields": [
+        {
+         "label": "Talents",
+         "inside": [
+          {
+           "label": "Ancient Multitool",
+           "picture": "Ancient Multitool.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "+{50 × level ÷ (100 + level)}% Efficiency for all Skills"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{50 × level ÷ (100 + level)}% Efficiency"
+            },
+            {
+             "label": "First",
+             "after": "{50 × level ÷ (100 + level)}"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|25}} · {{Numdisplay|45.45454545}} · {{Numdisplay|49.5049505}} · {{Numdisplay|49.95004995}}"
+            }
+           ]
+          },
+          {
+           "label": "Statue Metallurgy",
+           "picture": "Statue Metallurgy.png",
+           "inside": [
+            {
+             "label": "Description",
+             "after": "Monsters have a +{15 × level ÷ (100 + level)}% chance of dropping twice as many Statues as normal"
+            },
+            {
+             "label": "Bonus",
+             "after": "+{15 × level ÷ (100 + level)}% 2x Statue chance"
+            },
+            {
+             "label": "First",
+             "after": "{15 × level ÷ (100 + level)}"
+            },
+            {
+             "label": "Library book",
+             "after": "True"
+            },
+            {
+             "label": "At level 100 · 1,000 · 10,000 · 100,000",
+             "after": "{{Numdisplay|7.5}} · {{Numdisplay|13.63636364}} · {{Numdisplay|14.85148515}} · {{Numdisplay|14.98501499}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Talent Tree",
+     "place": [
+      "Talents",
+      "Talents"
+     ],
+     "repository": "TalentTreeRepo"
+    }
+   ],
+   "size": 56745
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Talents",
+ "system": "Talent Book Library",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Book",
+     "changed": [
+      {
+       "name": "Tiptoe Quickness",
+       "key": "641",
+       "picture": "Tiptoe Quickness.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|230}}",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "Ubercharged Health",
+       "key": "642",
+       "picture": "Ubercharged Health.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|230}}",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "Coins For Charon",
+       "key": "643",
+       "picture": "Coins For Charon.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|230}}",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "American Tipper",
+       "key": "644",
+       "picture": "American Tipper.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|230}}",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "Overaccurate Crit",
+       "key": "645",
+       "picture": "Overaccurate Crit.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|230}}",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "Ancient Multitool",
+       "key": "646",
+       "picture": "Ancient Multitool.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|230}}",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "Statue Metallurgy",
+       "key": "647",
+       "picture": "Statue Metallurgy.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|230}}",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      }
+     ],
+     "table": "Talent Book",
+     "place": [
+      "Talents",
+      "Talent Book Library"
+     ],
+     "repository": "TalentBookRepo"
+    }
+   ],
+   "size": 6930
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Book",
+     "changed": [
+      {
+       "name": "Tiptoe Quickness",
+       "key": "641",
+       "picture": "Tiptoe Quickness.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|170}}",
+         "after": "{{Numdisplay|230}}"
+        }
+       ]
+      },
+      {
+       "name": "Ubercharged Health",
+       "key": "642",
+       "picture": "Ubercharged Health.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|170}}",
+         "after": "{{Numdisplay|230}}"
+        }
+       ]
+      },
+      {
+       "name": "Coins For Charon",
+       "key": "643",
+       "picture": "Coins For Charon.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|170}}",
+         "after": "{{Numdisplay|230}}"
+        }
+       ]
+      },
+      {
+       "name": "American Tipper",
+       "key": "644",
+       "picture": "American Tipper.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|170}}",
+         "after": "{{Numdisplay|230}}"
+        }
+       ]
+      },
+      {
+       "name": "Overaccurate Crit",
+       "key": "645",
+       "picture": "Overaccurate Crit.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|170}}",
+         "after": "{{Numdisplay|230}}"
+        }
+       ]
+      },
+      {
+       "name": "Ancient Multitool",
+       "key": "646",
+       "picture": "Ancient Multitool.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|170}}",
+         "after": "{{Numdisplay|230}}"
+        }
+       ]
+      },
+      {
+       "name": "Statue Metallurgy",
+       "key": "647",
+       "picture": "Statue Metallurgy.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|170}}",
+         "after": "{{Numdisplay|230}}"
+        }
+       ]
+      }
+     ],
+     "table": "Talent Book",
+     "place": [
+      "Talents",
+      "Talent Book Library"
+     ],
+     "repository": "TalentBookRepo"
+    }
+   ],
+   "size": 6930
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Vip",
+     "new": [
+      {
+       "name": "ANCIENT MULTITOOL",
+       "key": "ANCIENT MULTITOOL",
+       "picture": "Ancient Multitool.png",
+       "fields": [
+        {
+         "label": "Membership required",
+         "after": "{{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "STATUE METALLURGY",
+       "key": "STATUE METALLURGY",
+       "picture": "Statue Metallurgy.png",
+       "fields": [
+        {
+         "label": "Membership required",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "",
+       "key": "",
+       "fields": [
+        {
+         "label": "Membership required",
+         "before": "{{Numdisplay|9999}}"
+        }
+       ]
+      }
+     ],
+     "table": "Talent Library Vip",
+     "place": [
+      "Talents",
+      "Talent Book Library"
+     ],
+     "repository": "TalentLibraryVipRepo"
+    }
+   ],
+   "size": 3010
+  }
+ ]
+}

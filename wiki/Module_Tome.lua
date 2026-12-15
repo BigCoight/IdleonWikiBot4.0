@@ -13,6 +13,8 @@
 --           effect is the game's rule written out in Tome points. The
 --           bonuses' names and how to get them are the wiki's, on
 --           Data:Tome Bonus Notes (see Template:TableNote).
+-- p.wishes  the Glimmerwick Candle's chance to come true at each Tome tier,
+--           the best chance first.
 
 local T = require('Module:GameTable')
 local p = T.subject('Tome', {})
@@ -153,6 +155,26 @@ function p.nametagResets(frame)
     return T.draw(frame, { name = 'nametagReset', form = 'table', rows = rows,
         caption = frame.args.caption or 'Tome Nametag Claim Resets',
         columns = { { id = 'interval', head = 'Interval' }, { id = 'starts', head = 'Starts (UTC)' } } })
+end
+
+-- The Glimmerwick Candle's chance to come true at each Tome tier, the best chance first, then the
+-- higher tier; an account in no tier last.
+function p.wishes(frame)
+    local tiers = {}
+    for _, one in ipairs(T.rows('Tome', 'wishes')) do tiers[#tiers + 1] = one end
+    local function share(one) return one.name and tonumber((one.name:gsub('%%', ''))) or math.huge end
+    table.sort(tiers, function(a, b)
+        if a.chance ~= b.chance then return a.chance > b.chance end
+        return share(a) < share(b)
+    end)
+    local rows = {}
+    for _, one in ipairs(tiers) do
+        rows[#rows + 1] = { key = tostring(one.tier), cells = {
+            tier = one.name and ('Top ' .. one.name) or 'No tier', chance = T.chance(one.chance) } }
+    end
+    return T.draw(frame, { name = 'wishes', form = 'table', rows = rows,
+        caption = frame.args.caption or 'Wish Chance by Tome Tier',
+        columns = { { id = 'tier', head = 'Tome Tier' }, { id = 'chance', head = 'Chance', align = 'right' } } })
 end
 
 return p
