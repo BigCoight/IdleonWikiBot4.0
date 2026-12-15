@@ -439,8 +439,8 @@ class TestEnemyNav:
 
     def test_a_crystal_has_no_crystal_of_its_own(self, build: BuildVersion) -> None:
         version = build(
-            CardStuff=[[["Crystal0", "A11", "3", "+{%_EXP", "2"]]],
-            **{"scripts__MonsterDefinitions": {"Crystal0": monster("Crystal_Carrot")}},
+            CardStuff=[[["mushG", "A0", "5", "+{_HP", "12"], ["Crystal0", "A11", "3", "+{%_EXP", "2"]]],
+            **{"scripts__MonsterDefinitions": {"mushG": monster("Green_Mushroom"), "Crystal0": monster("Crystal_Carrot")}},
         )
         nav = EnemyNavRepo.load(version).require("Crystal0")
         assert nav.has_crystal is False

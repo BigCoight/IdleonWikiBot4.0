@@ -22,6 +22,7 @@ PET = (
     f"{STARS}>=c.asNumber(this._GenINFO[263])&&(this._GenINFO[266]={STARS},u.buyCompanionBox(601),y=1);"
     f'this._DT1="1_in_"+Math.round(10*(100-Math.min(99,Math.max(0,{GUARANTEE})/2)))/10;'
     f"this._DN1=Math.round(60-Math.max(0,{GUARANTEE}));"
+    "this._UIinventory15On=[];"
     "this._GenINFO.push(null),this._GenINFO.push(0),this._GenINFO.push(160),this._GenINFO.push(290)}"
 )
 

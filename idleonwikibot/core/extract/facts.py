@@ -231,10 +231,10 @@ def _body_length(definition: Definition) -> int:
     return definition.body.end_byte - definition.body.start_byte
 
 
-def read_facts(
+def read_facts[M: BaseModel](
     tree: Tree,
     source: bytes,
-    facts: tuple[Fact[BaseModel], ...],
+    facts: tuple[Fact[M], ...],
     seconds: dict[str, float] | None = None,
 ) -> tuple[dict[str, Record], dict[str, str]]:
     """Read every fact, keeping what failed apart from what did not.
@@ -275,7 +275,7 @@ def read_facts(
 RETIRED = "retired in "
 
 
-def retired(fact: Fact[BaseModel], why: str) -> str:
+def retired[M: BaseModel](fact: Fact[M], why: str) -> str:
     """``why`` as recorded: a retired fact's refusal says so first."""
     return why if fact.retired_in is None else f"{RETIRED}{fact.retired_in}: the game removed this rule ({why})"
 
