@@ -381,7 +381,9 @@ sends nothing.
 | `Module:Breeding/data.json` | none: drawn from the JSON |
 | `Module:Bubba/data.json` | none: drawn from the JSON |
 | `Module:Button/data.json` | none: drawn from the JSON |
+| `Module:CapeVine/data.json` | none: drawn from the JSON |
 | `Module:CardPack/data.json` | none: drawn from the JSON |
+| `Module:Cards/data.json` | none: drawn from the JSON |
 | `Module:Caverns/data.json` | none: drawn from the JSON |
 | `Module:Clamworks/data.json` | none: drawn from the JSON |
 | `Module:Classes/data.json` | none: drawn from the JSON |
@@ -390,6 +392,7 @@ sends nothing.
 | `Module:Construction/data.json` | none: drawn from the JSON |
 | `Module:Cooking/data.json` | none: drawn from the JSON |
 | `Module:CoralReef/data.json` | none: drawn from the JSON |
+| `Module:DailyGifts/data.json` | none: drawn from the JSON |
 | `Module:Divinity/data.json` | none: drawn from the JSON |
 | `Module:Dungeon/data.json` | none: drawn from the JSON |
 | `Module:DungeonItems/data.json` | none: drawn from the JSON |
@@ -408,6 +411,7 @@ sends nothing.
 | `Module:Glyphs/data.json` | none: read by Module:GameTable to draw the game's glyphs |
 | `Module:Grimoire/data.json` | none: drawn from the JSON |
 | `Module:Guilds/data.json` | none: drawn from the JSON |
+| `Module:HatRack/data.json` | none: drawn from the JSON |
 | `Module:Islands/data.json` | none: drawn from the JSON |
 | `Module:Item/data.json` | `ItemData` |
 | `Module:ItemExtras/data.json` | `CardData`, `FishingToolkits`, `GoldenFoods`, `ItemSets`, `StampData`, `StatueData`, `TrapBoxTiers` |
@@ -415,6 +419,7 @@ sends nothing.
 | `Module:ItemSource/data.json` | `ItemSourceData` |
 | `Module:ItemUses/data.json` | `ItemUses` |
 | `Module:JellyOperator/data.json` | none: drawn from the JSON |
+| `Module:JellySlots/data.json` | none: drawn from the JSON |
 | `Module:Killroy/data.json` | none: drawn from the JSON |
 | `Module:Lab Rotation/data.json` | none: drawn from the JSON |
 | `Module:Laboratory/data.json` | none: drawn from the JSON |
@@ -430,6 +435,7 @@ sends nothing.
 | `Module:NPC/data.json` | `NPCData` |
 | `Module:NPCDialogue/data.json` | `NPCDialogue` |
 | `Module:Obols/data.json` | none: drawn from the JSON |
+| `Module:OreMunch/data.json` | none: drawn from the JSON |
 | `Module:Orion/data.json` | none: drawn from the JSON |
 | `Module:PackMule/data.json` | none: drawn from the JSON |
 | `Module:PetMart/data.json` | none: drawn from the JSON |
@@ -439,6 +445,7 @@ sends nothing.
 | `Module:Quest/data.json` | `QuestData` |
 | `Module:RandomEvents/data.json` | none: drawn from the JSON |
 | `Module:Research/data.json` | none: drawn from the JSON |
+| `Module:ResourceFund/data.json` | none: drawn from the JSON |
 | `Module:RoyalArmory/data.json` | `RoyalArmory` |
 | `Module:RoyalGuardian/data.json` | none: drawn from the JSON |
 | `Module:SailingShips/data.json` | none: drawn from the JSON |
@@ -452,6 +459,7 @@ sends nothing.
 | `Module:Stamps/data.json` | none: drawn from the JSON |
 | `Module:StarSigns/data.json` | none: drawn from the JSON |
 | `Module:Summoning/data.json` | none: drawn from the JSON |
+| `Module:SuperTalents/data.json` | none: drawn from the JSON |
 | `Module:SushiStation/data.json` | `Sushi`, `SushiUpgrades` |
 | `Module:Talent/data.json` | `Talents` |
 | `Module:TalentBookLibrary/data.json` | none: drawn from the JSON |
@@ -469,7 +477,6 @@ sends nothing.
 | `Module:Worlds/data.json` | none: drawn from the JSON |
 | `Module:Worship/data.json` | none: drawn from the JSON |
 | `Module:ZenithMarket/data.json` | none: drawn from the JSON |
-| `Module:CapeVine/data.json` | none: drawn from the JSON |
 
 **A data page can fill more than one table.** Spelunking fills seven, because a
 rock, a tunnel, a shop upgrade, an elixir, a drop, an amber tier and a chapter
