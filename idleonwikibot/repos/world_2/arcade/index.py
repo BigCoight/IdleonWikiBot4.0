@@ -19,6 +19,9 @@ from idleonwikibot.models.world_2.arcade.arcade_reward import ArcadeReward as Ar
 from idleonwikibot.models.world_2.arcade.arcade_shop_bonus import (
     ArcadeShopBonus as ArcadeShopBonus,
 )
+from idleonwikibot.models.world_2.arcade.arcade_shop_bonus import (
+    ArcadeShopStep as ArcadeShopStep,
+)
 from idleonwikibot.models.world_2.arcade.omega_ball_drop import (
     OmegaBallDrop as OmegaBallDrop,
 )
@@ -62,6 +65,15 @@ from idleonwikibot.repos.world_2.arcade.arcade_shop import (
 from idleonwikibot.repos.world_2.arcade.arcade_shop import ArcadeShop as ArcadeShop
 from idleonwikibot.repos.world_2.arcade.arcade_shop import (
     ArcadeShopBonusRepo as ArcadeShopBonusRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_shop import (
+    ArcadeShopStepLevelRepo as ArcadeShopStepLevelRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_shop import (
+    ArcadeShopStepRepo as ArcadeShopStepRepo,
+)
+from idleonwikibot.repos.world_2.arcade.arcade_shop import (
+    ArcadeShopStepsRepo as ArcadeShopStepsRepo,
 )
 from idleonwikibot.repos.world_2.arcade.omega_ball_drop_facts import (
     OmegaBallDropFacts as OmegaBallDropFacts,

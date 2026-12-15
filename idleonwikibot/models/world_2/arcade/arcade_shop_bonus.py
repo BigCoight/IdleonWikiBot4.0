@@ -59,3 +59,17 @@ class ArcadeShopBonus(Model):
         return f"{self.order}: {self.bonus} ({self.unit}) to {self.max_level}"
 
 
+
+
+class ArcadeShopStep(Model):
+    """A bonus at one level past its gold balls (a level `ArcadeLevelStepRepo` holds)."""
+
+    #: The bonus's row in ``ArcadeShopInfo``.
+    index: Count
+    level: Count
+
+    class Meta:
+        hide = ("index",)
+
+    def render(self) -> str:
+        return f"bonus {self.index} at {self.level}"

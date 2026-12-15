@@ -83,11 +83,25 @@ end
 -- its unit: an amount, a percentage, or a multiplier (the game's `}x`, one plus
 -- the value in hundredths). Data from before it was published gives the bonus
 -- at the last gold ball level.
-local function mostBonus(row)
-    local value = tonumber(row.topBonus or row.maxBonus) or 0
+local function inUnit(row, value)
+    value = tonumber(value) or 0
     if row.unit == 'multiplier' then return T.amount(1 + value / 100) .. 'x' end
     if row.unit == 'percent' then return T.amount(value) .. '%' end
     return T.amount(value)
+end
+
+local function mostBonus(row)
+    return inUnit(row, row.topBonus or row.maxBonus)
+end
+
+-- The companion the game doubles every bonus for (`Companions(27)` in its ArcadeBonus code).
+local COMPANION = '[[Spirit Reindeer]]'
+
+-- A level past the gold balls as a heading: the level and the currency it is bought with.
+local function stepHead(step)
+    local currency = step.currency or {}
+    local name = currency.name or currency.item
+    return ' Lv ' .. T.amount(step.level) .. (name and ('<br><small>' .. name .. '</small>') or '') .. ' '
 end
 
 -- How many cards a row holds. Nine bonuses are on offer at once, so a rotation
@@ -201,7 +215,6 @@ function p.all(frame)
         -- Nor is a row the data no longer holds (a bonus the game dropped, or one it has not named).
         if row.Ordering ~= nil and tostring(row.Ordering) ~= '' and byOrder[tonumber(row.Ordering)] then
             local one = byOrder[tonumber(row.Ordering)]
-            local most = mostBonus(one)
             -- The game's sentence with its mark filled by the curve: +{1 per level} Base Damage,
             -- and for a multiplier ({1 + 0.15 per level}x Trapping Critters).
             local effect = ''
@@ -216,22 +229,39 @@ function p.all(frame)
                 effect = effect .. T.costs({ formula = one.cost, max = one.maxLevel, format = 'full',
                     note = 'Before the Gold Ball Stamp.' })
             end
+            local cells = {}
+            for _, step in ipairs(one.steps or {}) do
+                cells['step' .. step.level] = inUnit(one, step.value)
+                cells['step' .. step.level .. 'Owned'] = inUnit(one, step.withCompanion)
+            end
             drawn[#drawn + 1] = { key = tostring(row.Ordering), maxLevel = one.maxLevel, cells = {
                 bonus = '{{Icons|Gold Ball Shop ' .. tostring(row.Ordering) .. '|text=' .. tostring(one.bonus or row.Bonus or '') .. '}}',
                 effect = effect,
-                most = most, cost = commas(row.CostToMax),
+                cost = commas(row.CostToMax),
+                gold = inUnit(one, one.maxBonus), goldOwned = inUnit(one, one.maxBonusOwned),
                 buying = buying[tonumber(row.Ordering)] and 'Purchasable' or '',
             } }
+            for id, cell in pairs(cells) do drawn[#drawn].cells[id] = cell end
         end
     end
+    -- The bonus at the last gold ball level and at each level past it, each without and with the
+    -- companion; the last is the most a bonus reaches.
+    local owned = ' w/ ' .. COMPANION .. ' '
+    local first = byOrder[1] or {}
+    local columns = { { id = 'bonus', head = ' Bonus ' }, { id = 'effect', head = ' Effect ' },
+        { id = 'gold', head = ' Lv ' .. T.amount(first.maxLevel or 0) .. ' ' }, { id = 'goldOwned', head = owned } }
+    for _, step in ipairs(T.rows('Arcade', 'beyond') or {}) do
+        columns[#columns + 1] = { id = 'step' .. step.level, head = stepHead(step) }
+        columns[#columns + 1] = { id = 'step' .. step.level .. 'Owned', head = owned }
+    end
+    columns[#columns + 1] = { id = 'cost', head = ' Cost to Max ' }
+    columns[#columns + 1] = { id = 'buying', head = ' ' }
     -- The sortable gadget filters this table on its last column: it stays a
     -- table. The last heading is left empty, as the hand-written table left
     -- it: the word itself is in the cells, which is what the filter matches on.
     return T.draw(frame, { name = 'all', form = 'table', class = 'wikitable wikitable-sortable',
         attrs = 'data-sortable-options="Purchasable" data-sortable-default="Purchasable"',
-        caption = frame.args.caption, rows = drawn, columns = {
-            { id = 'bonus', head = ' Bonus ' }, { id = 'effect', head = ' Effect ' }, { id = 'most', head = ' Max Bonus ' },
-            { id = 'cost', head = ' Cost to Max ' }, { id = 'buying', head = ' ' } } })
+        caption = frame.args.caption, rows = drawn, columns = columns })
 end
 
 -- The levels past the gold balls: the price of reaching each, in its own
