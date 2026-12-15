@@ -42,6 +42,10 @@ class BossDifficulty(Model):
     #: The monster's row, which holds the fight's health, defence, EXP and accuracy (`EnemyEntryRepo`).
     entry: EnemyEntry = Field(exclude=True)
 
+    class Meta:
+        hide = ("id",)
+        show = ("keys",)
+
     def derived(self) -> dict[str, object]:
         """The fight's health, defence, accuracy and EXP, from the monster's row."""
         one = self.entry
@@ -61,6 +65,9 @@ class BossHit(Model):
     heal: list[Numeric] | Numeric | None = None
     share: Numeric | None = None
     cap: Numeric | None = None
+
+    class Meta:
+        hide = ("id",)
 
 
 class KeyItem(Model):
@@ -82,6 +89,9 @@ class BossEntry(Model):
     hit: BossHit | None
     difficulties: list[BossDifficulty]
 
+    class Meta:
+        show = ("key_item",)
+
 
 class SpawnStep(Model):
     """The first day a world boss reaches a number of spawns."""
@@ -96,6 +106,9 @@ class WorldBossEntry(Model):
     id: str
     cap: Count
     schedule: list[SpawnStep]
+
+    class Meta:
+        hide = ("id",)
 
 
 class ShowdownReward(Model):

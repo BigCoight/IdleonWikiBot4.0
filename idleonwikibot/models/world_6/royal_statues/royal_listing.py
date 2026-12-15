@@ -23,6 +23,9 @@ class RoyalStatueListing(Model):
     enchant_rule: str
     per_try: Count
 
+    class Meta:
+        hide = ("index",)
+
     def render(self) -> str:
         return self.name or self.text
 
@@ -43,6 +46,9 @@ class StatueFlairListing(Model):
     costs: list[FlairCost]
     multis: list[Numeric]
     unlocked_by: str
+
+    class Meta:
+        hide = ("position",)
 
     def render(self) -> str:
         return f"{self.statue}: {self.marble}"
@@ -65,6 +71,9 @@ class OutpostListing(Model):
     map: str
     world: str | None
     kills: Numeric
+
+    class Meta:
+        hide = ("position",)
 
     def render(self) -> str:
         return self.map

@@ -28,3 +28,6 @@ class LimitedSpecialsListing(Model):
     limit: Count | None
     final: Count | None
     total: Count | None
+
+    class Meta:
+        hide = ("item_id",)

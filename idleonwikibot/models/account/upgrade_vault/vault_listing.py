@@ -37,6 +37,9 @@ class VaultListing(VaultTraded):
     bundled: bool = False
     listed: bool = False
 
+    class Meta(VaultTraded.Meta):
+        hide = ("index",)
+
 
 
 class VaultRaise(Model):

@@ -29,3 +29,6 @@ class GemShopListing(Model):
     limit: Count | None
     #: The card pack it sells, in sum, where it is a pack the inventory opens.
     pack: CardPackSummary | None = None
+
+    class Meta:
+        hide = ("item_id", "order", "purchase_index", "slot")

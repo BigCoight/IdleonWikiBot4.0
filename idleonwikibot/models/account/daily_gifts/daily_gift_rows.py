@@ -15,6 +15,9 @@ class DailyGiftReward(Model):
     set: Count
     slot: Count
 
+    class Meta:
+        hide = ("slot",)
+
     def render(self) -> str:
         return f"set {self.set} slot {self.slot}"
 

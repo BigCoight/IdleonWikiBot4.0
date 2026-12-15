@@ -50,6 +50,7 @@ class Task(Model):
     targets: list[str] | None = None
 
     class Meta:
+        hide = ("position",)
         match_on = "name"
 
     @property

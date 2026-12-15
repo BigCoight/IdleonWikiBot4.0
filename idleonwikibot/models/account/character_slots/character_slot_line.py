@@ -31,6 +31,7 @@ class CharacterSlotLine(Model):
     levels: list[SlotLevel]
 
     class Meta:
+        show = ("key",)
         match_on = "key"
 
     def render(self) -> str:

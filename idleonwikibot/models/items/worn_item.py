@@ -28,6 +28,9 @@ class WornItem(Model):
     gate: str | None = None
     in_dungeon: bool = False
 
+    class Meta:
+        hide = ("key",)
+
     @property
     def row(self) -> str:
         """The row it is, as `WornItemRepo` keys it: ``{repository}|{key}``."""

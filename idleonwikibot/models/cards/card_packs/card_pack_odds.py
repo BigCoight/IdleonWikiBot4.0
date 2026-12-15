@@ -32,6 +32,9 @@ class CardPull(Model):
     #: The amount's code, where the pull computes it rather than stating a literal.
     code: str | None = None
 
+    class Meta:
+        hide = ("code",)
+
 
 class PlayerStateChance(Model):
     """A card's chance on a roll while the player's state its outcome tests holds: each account slot and

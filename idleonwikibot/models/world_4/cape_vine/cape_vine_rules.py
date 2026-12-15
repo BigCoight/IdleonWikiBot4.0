@@ -46,6 +46,9 @@ class CapeVineRules(Model):
     #: The craft level that marks an item the vine never takes.
     uncraftable: int
 
+    class Meta:
+        hide = ("bought_slot",)
+
     @property
     def stats_add_up(self) -> bool:
         """Whether every deposited cape's stats count, not only the last one's."""

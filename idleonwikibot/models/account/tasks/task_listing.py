@@ -27,6 +27,9 @@ class TaskTier(Model):
     #: A world's achievement task, on its first tier: the achievements it can count.
     achievements: Count | None = None
 
+    class Meta:
+        hide = ("position",)
+
     def render(self) -> str:
         return f"{self.name} tier {self.tier}"
 

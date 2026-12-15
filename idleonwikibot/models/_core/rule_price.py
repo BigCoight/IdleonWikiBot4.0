@@ -60,6 +60,9 @@ class RulePick(Model):
     row: str
     picked: str
 
+    class Meta:
+        hide = ("row",)
+
     def render(self) -> str:
         return f"{self.fact}.{self.rule} on {self.row}: {self.picked}"
 
@@ -134,6 +137,9 @@ class RuleTest(Model):
     row: str
     holds: bool
 
+    class Meta:
+        hide = ("row",)
+
     def render(self) -> str:
         return f"{self.fact}.{self.rule} on {self.row}: {'yes' if self.holds else 'no'}"
 
@@ -148,6 +154,9 @@ class RuleValue(Model):
     rule: str
     row: str
     value: float
+
+    class Meta:
+        hide = ("row",)
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule} on {self.row}: {self.value:g}"

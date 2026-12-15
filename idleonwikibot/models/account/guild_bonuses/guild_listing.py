@@ -46,3 +46,6 @@ class GuildGiftboxListing(Model):
     high: Numeric | None
     chance: Numeric | None
     quantity_kind: str
+
+    class Meta:
+        hide = ("position",)

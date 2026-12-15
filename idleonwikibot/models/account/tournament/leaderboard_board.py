@@ -31,6 +31,9 @@ class LeaderboardPlace(LeaderboardBoard):
     pet_power: float | None
     pets: list[LeaderboardPet]
 
+    class Meta:
+        hide = ("slot",)
+
 
 class LeaderboardPlayer(LeaderboardBoard):
     """One player of a board (``slot``: ``board:name``): the days placed, the best place, the days first and the
@@ -42,6 +45,9 @@ class LeaderboardPlayer(LeaderboardBoard):
     best: int
     firsts: int
     top_score: float
+
+    class Meta:
+        hide = ("slot",)
 
 
 class LeaderboardStanding(Model):
@@ -60,6 +66,9 @@ class LeaderboardDay(LeaderboardBoard):
     second: LeaderboardStanding | None
     third: LeaderboardStanding | None
 
+    class Meta:
+        hide = ("slot",)
+
 
 class LeaderboardFirstScore(LeaderboardBoard):
     """The first place's score on one recorded day of a board (``slot``: ``board:day``)."""
@@ -67,6 +76,9 @@ class LeaderboardFirstScore(LeaderboardBoard):
     slot: str
     day: Count
     first_score: float
+
+    class Meta:
+        hide = ("slot",)
 
 
 class LeaderboardRecord(Model):

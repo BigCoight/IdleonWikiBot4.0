@@ -15,6 +15,9 @@ class CappedCall(Model):
     key: str
     number: int | None
 
+    class Meta:
+        hide = ("block", "key")
+
 
 class CapRule(Model):
     """The capped expression, as the bundle writes it, to be run."""
@@ -43,6 +46,9 @@ class OwnCap(Model):
     key: str
     number: int
     cap: float
+
+    class Meta:
+        hide = ("block", "key")
 
 
 class Doubler(Model):

@@ -30,7 +30,7 @@ class ItemEntry(Model):
     class Meta:
         match_on = "internal_name"
         #: A position in a menu, which renumbers every later item when one is inserted.
-        hide = ("slab_order",)
+        hide = ("slab_order", "internal_name")
 
     def derived(self) -> dict[str, object]:
         """The block's plain fields by their keys, those empty or held elsewhere left out."""

@@ -23,6 +23,9 @@ class PetMartOffer(Model):
     date: str | None
     latest: bool
 
+    class Meta:
+        hide = ("slot",)
+
 
 class PetMartPoolEntry(Model):
     """One companion a counter has offered: its newest full price, the day it was first offered (US Pacific)

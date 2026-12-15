@@ -26,4 +26,5 @@ class EquipSlot(Model):
     power_suffix: str | None = None
 
     class Meta:
+        hide = ("row", "slot")
         match_on = "type_gen"

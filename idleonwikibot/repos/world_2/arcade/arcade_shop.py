@@ -114,6 +114,9 @@ class ArcadeShopSteps(Model):
     index: int
     steps: list[ArcadeShopStepRow]
 
+    class Meta:
+        hide = ("index",)
+
 
 class ArcadeShopStepsRepo(GroupedRepo[ArcadeShopSteps]):
     """`ArcadeShopStepRepo`'s rows grouped by bonus, keyed by its row in ``ArcadeShopInfo``."""

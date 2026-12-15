@@ -14,6 +14,9 @@ class Schematic(Model):
     name: DisplayText
     bonus: Numeric
 
+    class Meta:
+        hide = ("index",)
+
 
 class BraverySword(Model):
     """The sword's most and least damage, each in the terms the player sets (`most`, `least`), Bolaia

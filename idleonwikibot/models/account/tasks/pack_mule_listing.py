@@ -35,6 +35,9 @@ class PackMuleCraft(Model):
     materials: builtins.list[PackMulePart]
     reaches: Count | None = None
 
+    class Meta:
+        hide = ("order",)
+
 
 class PackMuleLevel(Model):
     """A task level: the items it counts, and the Smithing level each list needs to reach it (none for a list the

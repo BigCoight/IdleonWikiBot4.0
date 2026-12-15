@@ -31,3 +31,6 @@ class FriendBonusOffer(Model):
     last_listed: str | None
     unlisted_since: str | None
     formula: str
+
+    class Meta:
+        hide = ("index",)

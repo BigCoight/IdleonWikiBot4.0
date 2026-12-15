@@ -48,6 +48,9 @@ class BonusTerm(Model):
     #: game's code shows the term reads that repository's rows.
     read_from_code: bool = False
 
+    class Meta:
+        hide = ("key", "key_divisor", "key_max", "key_min", "key_offset", "key_prefix", "key_times", "read_from_code", "slot", "slot_from")
+
     @classmethod
     def entered(cls, kind: str, entry: BonusTermsSource, lists: frozenset[str] = frozenset(),
                 read_from_code: bool = False, code_key: int | list[int] | None = None) -> BonusTerm:

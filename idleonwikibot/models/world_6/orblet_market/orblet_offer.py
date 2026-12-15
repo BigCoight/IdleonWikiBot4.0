@@ -27,6 +27,9 @@ class OrbletOffer(Model):
     glorified: str | None = None
     no_outpost: str | None = None
 
+    class Meta:
+        hide = ("index", "position")
+
     def render(self) -> str:
         return str(self.name)
 
