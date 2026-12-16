@@ -1,6 +1,6 @@
 {
  "format": 1,
- "framework": "e3abf088dd567cb0",
+ "framework": "00989e2b9df0947c",
  "overrides": "5827498cf5a9b387",
  "modules": {
   "Module:Alchemy/data.json": "idleonwikibot.subjects.world_2",
@@ -213,7 +213,7 @@
   "idleonwikibot.repos.general.random_events.random_event_reward_repo": "ee1b7bcff23850e8",
   "idleonwikibot.repos.general.skills.skill_icons_facts": "2b160a44fdddad53",
   "idleonwikibot.repos.general.skills.skill_repo": "f764e735ec95de41",
-  "idleonwikibot.repos.general.skills.skilling_node_repo": "48d2807ff0298152",
+  "idleonwikibot.repos.general.skills.skilling_node_repo": "e37094e06b986f7b",
   "idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo": "cbce0d9f0aa012a1",
   "idleonwikibot.repos.items.equipment_sets.equipment_set_repo": "286e9fd6d31963ce",
   "idleonwikibot.repos.items.etc_bonus_repo": "dc297175b0c063c9",
@@ -1292,7 +1292,7 @@
   "Module:SetBonuses/data.json": "0e67ce326faf264b",
   "Module:SkeletonKey/data.json": "accba86ee941aa40",
   "Module:SkillMastery/data.json": "6b0f42d01600b4fc",
-  "Module:Skilling/data.json": "cb090a5ad8898f34",
+  "Module:Skilling/data.json": "43ca153ac1183b4c",
   "Module:Sneaking/data.json": "aea48796635c00ae",
   "Module:Spelunking/data.json": "bc82a4abe56979b3",
   "Module:Stamps/data.json": "619684bfd9037322",
@@ -6033,7 +6033,8 @@
     "MapSceneRepo"
    ],
    "sections": [
-    "MapAFKtarget"
+    "MapAFKtarget",
+    "_customblocks"
    ],
    "facts": {
     "enemy_rules": true

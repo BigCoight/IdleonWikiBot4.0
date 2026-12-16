@@ -233,8 +233,8 @@ export const initSkillingNodeRepo = () => {
             "everyHit": 19981896875000,
             "moreItems": [
                 320000000000000,
-                undefined,
-                undefined
+                1620000000000000,
+                5119999999999999
             ],
             "areas": [
                 "Firespark Gulch"
@@ -248,11 +248,11 @@ export const initSkillingNodeRepo = () => {
             "defence": 600000000000000,
             "exp": 100000000,
             "firstChance": 150000000000000,
-            "everyHit": undefined,
+            "everyHit": 5994569062499999,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                95999999999999977,
+                485999999999999905,
+                1535999999999999617
             ],
             "areas": [
                 "Astronomer Passageway"
@@ -265,12 +265,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Celestium",
             "defence": 1e+16,
             "exp": 500000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 2500000000000000,
+            "everyHit": 99909484374999977,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                1599999999999999617,
+                8099999999999997440,
+                25599999999999993857
             ],
             "areas": [
                 "Astronomer Passageway"
@@ -283,12 +283,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Faberge",
             "defence": 3e+18,
             "exp": 4000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 749999999999999936,
+            "everyHit": 29972845312499992577,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                479999999999999836160,
+                2429999999999999213568,
+                7679999999999997378560
             ],
             "areas": [
                 "Dwarven Upper Village"
@@ -301,12 +301,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Vampirium",
             "defence": 5e+23,
             "exp": 30000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 124999999999999989514240,
+            "everyHit": 4995474218749998261075969,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                79999999999999964298084353,
+                404999999999999829459599361,
+                1279999999999999428769349633
             ],
             "areas": [
                 "Dwarven Upper Village"
@@ -319,12 +319,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Glausse",
             "defence": 2.5e+28,
             "exp": 250000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 6249999999999998914816114689,
+            "everyHit": 249773710937499900538263699456,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                3999999999999998672163615801344,
+                20249999999999992169520584196097,
+                63999999999999978754617852821504
             ],
             "areas": [
                 "Dwarven Lower Village"
@@ -337,12 +337,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Evermere",
             "defence": 7.5e+31,
             "exp": 1000000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 18749999999999998754355599638528,
+            "everyHit": 749321132812499799990295458742272,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                11999999999999995888138258023972864,
+                60749999999999982138061286801408000,
+                191999999999999934210212128383565824
             ],
             "areas": [
                 "Dwarven Lower Village",
@@ -356,12 +356,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Molt",
             "defence": 1e+38,
             "exp": 5000000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 24999999999999997076019214429185900545,
+            "everyHit": 999094843749999654349882565439105531904,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                15999999999999995408569203101763333259264,
+                80999999999999973809124905392018261278721,
+                255999999999999926537107249628213332148224
             ],
             "areas": [
                 "Crimsondrop Cave"
@@ -374,12 +374,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Bauble",
             "defence": 9e+44,
             "exp": 60000000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 224999999999999980233981904807282144807223297,
+            "everyHit": 8991853593749997920415859956293679495191199744,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                143999999999999964532037614968531345735965212673,
+                728999999999999748821181512883228753224592785409,
+                2303999999999999432512601839496501531775443402753
             ],
             "areas": [
                 "Crimsondrop Cave"
@@ -392,12 +392,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Gemerald",
             "defence": 2e+48,
             "exp": 500000000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 499999999999999981358102315234757829422521253889,
+            "everyHit": 19981896874999995128552192568948685871742122459137,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                319999999999999920569326320797485839933961322627072,
+                1619999999999999583603398138066496086206814290444288,
+                5119999999999998729109221132759773438943381162033152
             ],
             "areas": [
                 "Glistening Gallows"
@@ -410,12 +410,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Topazium",
             "defence": 4e+54,
             "exp": 1250000000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 999999999999999993220948674361627976461708441944064000,
+            "everyHit": 39963793749999995175081816042612987003457392073011888128,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                639999999999999875882013995421102765827631586861790527488,
+                3239999999999999592155669616587457076269130524273615568897,
+                10239999999999998014112223926737644253242105389788648439808
             ],
             "areas": [
                 "Glistening Gallows"
@@ -428,12 +428,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Quartz",
             "defence": 5e+63,
             "exp": 7500000000000000,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 1249999999999999935306671428636563702646270294317267454972133377,
+            "everyHit": 49954742187499991096761945128849537020064705970753040296936734721,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                799999999999999759832047037324603893992475738948560497975339515904,
+                4049999999999998740304689006528719667226363446938596931322180009985,
+                12799999999999996157312752597193662303879611823176967967605432254464
             ],
             "areas": [
                 "Blunder Mountain Core"
@@ -446,12 +446,12 @@ export const initSkillingNodeRepo = () => {
             "name": "Behemoure",
             "defence": 1e+69,
             "exp": 5e+16,
-            "firstChance": undefined,
-            "everyHit": undefined,
+            "firstChance": 249999999999999994187616269352795369690421303188049494836753754750976,
+            "everyHit": 9990948437499998103928835715924518535958727845549440299040418429927424,
             "moreItems": [
-                undefined,
-                undefined,
-                undefined
+                159999999999999974825136840263345019585011253936023106033174692470194176,
+                809999999999999891708449514656794891128457312429981769527185907925385216,
+                2559999999999999597202189444213520313360180062976369696530795079523106816
             ],
             "areas": [
                 "Blunder Mountain Core"
