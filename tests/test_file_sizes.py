@@ -96,7 +96,7 @@ EXCEPTIONS: dict[str, int] = {
     "tests/test_scene_code.py": 467,
     "tests/test_simplify.py": 965,
     "tests/test_sprites.py": 854,
-    "tests/test_wiki_changed_only.py": 410,
+    "tests/test_wiki_changed_only.py": 409,
     "tests/test_wiki_upload.py": 1281,
 }
 

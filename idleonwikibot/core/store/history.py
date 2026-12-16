@@ -54,6 +54,7 @@ from idleonwikibot.core.store import event_prizes, event_shop, limited_specials
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import published
+from idleonwikibot.facts._core.registry import fact_named
 from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES
 from idleonwikibot.facts.events.event_boxes import EVENT_BOXES
 from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
@@ -189,11 +190,8 @@ def values_of_bundle(data: bytes) -> dict[str, Any]:
     """Each subject's value for a build, read from its ``N.js`` parsed once."""
     tree = parse(data)
     code = normalise(data)
-    facts, _refused = read_facts(
-        tree if code is data else parse(code),
-        code,
-        (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES, EVENT_BOXES, *WHOLE_FACTS.values()),
-    )
+    wanted = tuple(fact_named(one.name) for one in (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES, EVENT_BOXES, *WHOLE_FACTS.values()))
+    facts, _refused = read_facts(tree if code is data else parse(code), code, wanted)
     extractor = Extractor(tree)
     sections = {
         extractor.section_name(one): one
@@ -275,7 +273,7 @@ def fill(
 
     ``archives`` are given oldest first; their captures are taken in that order,
     each archive in its own build order, and every history is rewritten in it.
-    A record already held is kept as it is. A bundle takes fifteen seconds or
+    A record already held keeps its value and takes its capture's current label. A bundle takes fifteen seconds or
     more to read, so ``workers`` reads that many at once and ``each`` is told of
     every capture as it is done.
 
@@ -311,8 +309,10 @@ def fill(
             if each is not None:
                 each(done[entry.sha256])
     for name, _key in SUBJECTS:
+        # A record held takes its capture's label as the archive gives it now: a relabelled
+        # capture is found by its new name.
         ranked = [
-            held[name][entry.sha256] for _a, entry in order if entry.sha256 in held[name]
+            {**held[name][entry.sha256], "build": entry.label} for _a, entry in order if entry.sha256 in held[name]
         ]
         known = {entry.sha256 for _a, entry in order}
         # A record of a capture neither archive lists stays, after the rest.

@@ -233,7 +233,7 @@ def test_the_history_holds_every_period_of_both_series(cut_build: Version) -> No
     specials = LimitedSpecialsHistoryRepo.load(cut_build)
     firsts = [one.first for one in specials.as_list]
     assert len(firsts) == 44
-    assert firsts[:2] == ["2022-07-12", "2022-09-15"]
+    assert firsts[:2] == ["0.1.60", "0.1.61a"]
     assert firsts[-12:] == [
         "1.00",
         "1.02",
