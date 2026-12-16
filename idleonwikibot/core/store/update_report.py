@@ -29,6 +29,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.coverage.changed_unread import unread, write_part
 from idleonwikibot.core.coverage.not_yet_read import NotYetRead
 from idleonwikibot.core.diff.assets import AssetDiff
 from idleonwikibot.core.diff.data import ExportDiff
@@ -85,6 +86,9 @@ class UpdateReport:
     changed_repositories: list[str] = field(default_factory=list)
     #: Facts read on both builds whose values differ, by name.
     changed_facts: list[str] = field(default_factory=list)
+    #: Section entries whose raw value changed while no repository reading them changed its export.
+    #: Each by its spelling (``Research[52] MenagerieMissionTexts``), to the repositories reading it.
+    changed_unread: dict[str, list[str]] = field(default_factory=dict)
     #: Why there is no changelog, when there is none.
     no_changelog: str | None = None
     #: True for a report written after the capture, which never learned which
@@ -133,11 +137,7 @@ def build_report(
     current = _problems(exported_root / label)
     held = _problems(exported_root / lists.previous) if lists.previous else None
     report.problems_compared = held is not None
-    for name, messages in (current or {}).items():
-        before = set((held or {}).get(name, []))
-        fresh = [one for one in messages if one not in before]
-        if fresh:
-            report.new_problems[name] = fresh
+    report.new_problems = new_problems(current or {}, held or {})
     report.new_sections = [one.name for one in lists.sections if one.new]
     report.new_columns = [one.spelling for one in lists.columns if one.new]
     report.new_unnamed = [f"{one.repository}.{one.field}" for one in lists.unnamed if one.new]
@@ -166,7 +166,36 @@ def build_report(
             if one.made and isinstance(one.result, ExportDiff)
             for repo in one.result.touched
         )
+        report.changed_unread = unread(lists.changed, report.changed_repositories)
     return report
+
+
+def new_problems(current: dict[str, list[str]], held: dict[str, list[str]]) -> dict[str, list[str]]:
+    """Each repository's problems that ``held`` (the previous build's) does not record, word for word."""
+    found: dict[str, list[str]] = {}
+    for name, messages in current.items():
+        before = set(held.get(name, []))
+        fresh = [one for one in messages if one not in before]
+        if fresh:
+            found[name] = fresh
+    return found
+
+
+def fresh_problems(label: str, exported_root: Path) -> dict[str, list[str]]:
+    """The problems ``label``'s export records that the previous build's did not.
+
+    Every problem counts as new where the previous build kept no ``problems.json``.
+
+    Raises:
+        FileNotFoundError: If the build has no update report (which names the previous build)
+            or no ``problems.json``.
+    """
+    report = load_report(label, exported_root)
+    current = _problems(exported_root / label)
+    if current is None:
+        raise FileNotFoundError(f"No {PROBLEMS} for {label}: `export --version {label}` writes it.")
+    held = _problems(exported_root / report.previous) if report.previous else None
+    return new_problems(current, held or {})
 
 
 def refused_facts(version: Version) -> dict[str, str]:
@@ -221,6 +250,8 @@ def write_report(report: UpdateReport, exported_root: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report.to_json(), indent=1, ensure_ascii=False)
     path.write_text(f"{text}\n", encoding="utf-8")
+    if report.previous is not None:
+        write_part(report.label, report.previous, report.changed_unread, exported_root)
     return path
 
 

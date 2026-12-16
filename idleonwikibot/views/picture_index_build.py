@@ -36,8 +36,9 @@ class Built:
     #: The files the wiki held when the index was built, for a name a page shows.
     files: frozenset[str] = frozenset()
 
-    def payload(self, label: str) -> dict[str, object]:
-        return {"_generated": {"from": label}, "rows": self.rows, "problems": self.problems,
+    def payload(self, label: str, stamp: Mapping[str, str] | None = None) -> dict[str, object]:
+        """The index as written; ``stamp`` joins ``_generated``: what else it was built from."""
+        return {"_generated": {"from": label, **(stamp or {})}, "rows": self.rows, "problems": self.problems,
                 "files": sorted(self.files)}
 
 
@@ -150,10 +151,10 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Json]]], game: Mapping[st
     return Built(out, problems, wiki.names)
 
 
-def write(built: Built, label: str, exported_root: Path = EXPORTED_ROOT) -> Path:
-    """Write a build's index beside its export."""
+def write(built: Built, label: str, exported_root: Path = EXPORTED_ROOT, stamp: Mapping[str, str] | None = None) -> Path:
+    """Write a build's index beside its export, ``stamp`` saying what else it was built from."""
     path = exported_root / label / INDEX
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(built.payload(label), ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    path.write_text(json.dumps(built.payload(label, stamp), ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     forget_loaded()
     return path

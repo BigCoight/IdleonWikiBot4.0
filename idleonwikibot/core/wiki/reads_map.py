@@ -48,7 +48,7 @@ NOT_PAGE_CODE = frozenset(
 )
 
 
-def _digest(files: Iterable[Path]) -> str:
+def files_digest(files: Iterable[Path]) -> str:
     """One hash of these files' text, line endings ignored, in path order."""
     whole = hashlib.sha1()
     for path in sorted(files):
@@ -65,12 +65,12 @@ def framework_hash() -> str:
     """The shared page-writing code: ``core/wiki`` outside the sending side, the models and the shared subject helpers (``subjects/_core``)."""
     wiki = [one for one in (paths.PACKAGE_ROOT / "core" / "wiki").glob("*.py") if one.stem not in NOT_PAGE_CODE]
     others = _py_under(paths.PACKAGE_ROOT / "models") + _py_under(paths.PACKAGE_ROOT / "subjects" / "_core")
-    return _digest(wiki + others)
+    return files_digest(wiki + others)
 
 
 def overrides_hash() -> str:
     """Everything under ``overrides/``, which decides names, notes and rules for any page."""
-    return _digest([one for one in paths.OVERRIDES_DIR.rglob("*") if one.is_file()])
+    return files_digest([one for one in paths.OVERRIDES_DIR.rglob("*") if one.is_file()])
 
 
 def _module_file(module_name: str) -> Path | None:
@@ -88,7 +88,7 @@ def module_hash(module_name: str) -> str:
     path = _module_file(module_name)
     if path is None:
         return ""
-    return _digest(_py_under(path.parent) if path.name == "__init__.py" else [path])
+    return files_digest(_py_under(path.parent) if path.name == "__init__.py" else [path])
 
 
 def subject_hash(module_name: str) -> str:
@@ -97,7 +97,7 @@ def subject_hash(module_name: str) -> str:
     path = _module_file(module_name)
     if path is None or path.name == "__init__.py":
         return module_hash(module_name) if path else ""
-    return _digest(sorted(path.parent.glob("*.py")))
+    return files_digest(sorted(path.parent.glob("*.py")))
 
 
 @dataclass

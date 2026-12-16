@@ -40,6 +40,10 @@
   "1.22",
   "1.23"
  ],
+ "test_changed_unread": [
+  "1.25",
+  "1.26"
+ ],
  "test_clamworks_class_exp": [
   "1.22"
  ],

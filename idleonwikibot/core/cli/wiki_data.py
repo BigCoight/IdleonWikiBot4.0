@@ -93,7 +93,7 @@ class Run:
         return self.built.pages
 
 
-def _exported(args: argparse.Namespace) -> Path:
+def exported_of(args: argparse.Namespace) -> Path:
     sections: Path = args.sections_root
     return sections.parent / "exported"
 
@@ -113,7 +113,7 @@ def changed_between(args: argparse.Namespace, label: str, direct_sections: set[s
     """
     from idleonwikibot.core.store.update_report import load_report
 
-    report = load_report(label, _exported(args))
+    report = load_report(label, exported_of(args))
     moved = frozenset(
         name for name in direct_sections
         if report.previous and _section_moved(args.sections_root, label, report.previous, name)
@@ -127,7 +127,7 @@ def changed_between(args: argparse.Namespace, label: str, direct_sections: set[s
 
 def recorded_reads(args: argparse.Namespace, label: str) -> reads_map.ReadsMap | None:
     """The reads recorded beside this build's pages, else beside the newest build that has them."""
-    root = _exported(args)
+    root = exported_of(args)
     folders = [generated_files.place(root / label / FOLDER)] + [one / FOLDER for one in reversed(paths.listing(root)) if one.name != label]
     for folder in folders:
         found = reads_map.load(folder)

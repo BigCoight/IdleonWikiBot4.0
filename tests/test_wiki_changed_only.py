@@ -9,11 +9,11 @@ from typing import Any
 
 import pytest
 
-from idleonwikibot.core.cli import wiki_update
 from idleonwikibot.core.wiki import (
     data_pages,
     handover,
     reads_map,
+    send_holds,
     shared_names,
     update_checks,
     update_plan,
@@ -341,16 +341,15 @@ def _entry(title: str) -> update_plan.Entry:
 
 
 def test_a_page_that_read_a_missing_fact_is_held_and_names_it() -> None:
-    run = SimpleNamespace(built=SimpleNamespace(broken={"Module:A/data.json": ["coral_rules"]}))
-    held = wiki_update._hold_missing_facts(run, [_entry("Module:A/data.json"), _entry("Module:B/data.json")], ())  # type: ignore[arg-type]
+    broken = {"Module:A/data.json": ["coral_rules"]}
+    held = send_holds.held([_entry("Module:A/data.json"), _entry("Module:B/data.json")], broken, (), {})
     assert [one.state for one in held] == [update_plan.State.FACT_MISSING, update_plan.State.CHANGED]
     assert "coral_rules" in held[0].note
     assert update_plan.State.FACT_MISSING not in update_plan.SENDS
 
 
 def test_a_page_accepted_without_its_fact_is_sent() -> None:
-    run = SimpleNamespace(built=SimpleNamespace(broken={"Module:A/data.json": ["coral_rules"]}))
-    held = wiki_update._hold_missing_facts(run, [_entry("Module:A/data.json")], ("Module:A/data.json",))  # type: ignore[arg-type]
+    held = send_holds.held([_entry("Module:A/data.json")], {"Module:A/data.json": ["coral_rules"]}, ("Module:A/data.json",), {})
     assert held[0].state is update_plan.State.CHANGED
 
 
