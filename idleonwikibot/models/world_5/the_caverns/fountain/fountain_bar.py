@@ -16,6 +16,10 @@ class FountainBar(Model):
     upgrade: str
     sources: list[StatBonusGrant] = []
 
+    class Meta:
+        #: The bonuses that raise the bar's fill, as the page lists them.
+        show = ("sources",)
+
     def render(self) -> str:
         return f"bar {self.bar}: upgrade {self.upgrade}, {len(self.sources)} source(s)"
 

@@ -10,6 +10,7 @@ from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.flat_row import filled
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.cards.card import Card
+from idleonwikibot.models.cards.card_chance import CardChance
 from idleonwikibot.models.items.card_item import CardItem
 from idleonwikibot.models.items.equipment_sets.item_set import ItemSet
 from idleonwikibot.models.items.golden_food_item import GoldenFoodData
@@ -33,17 +34,19 @@ class ItemSetEntry(Model):
 
 
 class CardEntry(Model):
-    """A card's own row and its drop chance."""
+    """A card's own row and its chance as a card list shows it (`CardChanceRepo`): its drop chance, else its
+    other sources'."""
 
     item: str
     block: CardItem = Field(exclude=True)
     card: Card = Field(exclude=True)
+    chance: CardChance | None = Field(default=None, exclude=True)
 
     def derived(self) -> dict[str, object]:
         one = self.card
         return filled({"card_id": one.id, "monster": one.monster, "tier_requirement": one.tier_requirement,
                        "effect": one.effect, "bonus": one.bonus, "category": one.category, "order": one.order,
-                       "drop_chance": self.block.drop_chance})
+                       "drop_chance": None if self.chance is None else self.chance.chance})
 
 
 class StampEntry(Model):

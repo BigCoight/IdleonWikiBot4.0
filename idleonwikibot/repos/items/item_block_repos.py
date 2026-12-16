@@ -20,6 +20,7 @@ from idleonwikibot.models.items.statue_item import StatueItem
 from idleonwikibot.models.items.trap_box_item import TrapBoxItem
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.cards.card_chance_repo import CardChanceRepo
 from idleonwikibot.repos.items.equipment_sets.equipment_set_member_repo import (
     EquipmentSetMemberRepo,
 )
@@ -42,16 +43,17 @@ class ItemSetEntryRepo(Repository[ItemSetEntry]):
 
 
 class CardEntryRepo(Repository[CardEntry]):
-    """Every card item holding its card's row."""
+    """Every card item holding its card's row and its chance."""
 
     place = Place("Items")
 
     every: ItemRepo
+    chances: CardChanceRepo
 
     def build(self) -> None:
         for item, block in of_kind(self.every.items(), CardItem):
             if block.card_data is not None:
-                self.add(item, CardEntry(item=item, block=block, card=block.card_data))
+                self.add(item, CardEntry(item=item, block=block, card=block.card_data, chance=self.chances.get(item)))
 
 
 class StampEntryRepo(Repository[StampEntry]):

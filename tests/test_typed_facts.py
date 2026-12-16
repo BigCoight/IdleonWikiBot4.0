@@ -144,8 +144,8 @@ def test_a_rule_is_asked_for_by_declaration_and_key(tmp_path: Path) -> None:
     version = _version(tmp_path, {"held_rules": {"block": "Costs", "rules": {"Double": rule}}})
     found = HeldRepo(version).rule(HELD_RULES, "Double")
     assert found is not None and found.name == "Costs.Double" and found.run(3) == 6.0
-    with pytest.raises(KeyError):
-        HeldRepo(version).rule(HELD_RULES, "Triple")
+    assert HeldRepo(version).rule(HELD_RULES, "Triple") is None
+    assert any("holds no branch Triple" in one for found in version.problems_by_repository().values() for one in found)
 
 
 class Published(Model):
@@ -176,8 +176,6 @@ def test_a_one_row_repository_holds_its_fact_s_record(tmp_path: Path) -> None:
 
 
 def test_every_fact_s_one_row_repository_is_in_the_registry() -> None:
-    from idleonwikibot.repos._core.published import OneRowFacts as Base
-
-    made = [one for one in all_repositories() if issubclass(one, Base)]
+    made: list[type[OneRowFacts[Model]]] = [one for one in all_repositories() if issubclass(one, OneRowFacts)]
     assert len(made) >= 43
     assert all(one.source_fact in all_facts() for one in made)

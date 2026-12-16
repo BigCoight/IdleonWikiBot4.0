@@ -26,12 +26,12 @@ class CardShown(d.Shown[items.CardEntry]):
 
     @classmethod
     def of(cls, one: items.CardEntry, source: Source, **given: object) -> CardShown:
-        block = one.block
-        found = source.repo(items.ItemSourceRepo).get(one.item) if block.drop_source else None
-        held = found.sources if found is not None else []
+        chance = one.chance
+        found = source.repo(items.ItemSourceRepo).get(one.item) if chance is not None and chance.kind else None
+        held = found.sources if found is not None and chance is not None else []
         named = [presented(source, one.item, source_row)[0] for source_row in held
-                 if block.drop_source_kind == SourceKind.Dungeon.value and source_row.kind == SourceKind.Dungeon
-                 or source_row.kind == SourceKind.Drop and source_row.reference == block.drop_source]
+                 if chance is not None and source_row.kind.value == chance.kind
+                 and (source_row.kind == SourceKind.Dungeon or source_row.reference == chance.source)]
         return super().of(one, source, drop_source=next(iter(named), ""),
                           drop_formula=rolls_in_words(card_rolls(source.loader, one.item)))
 
