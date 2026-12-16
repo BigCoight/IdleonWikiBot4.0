@@ -88,7 +88,7 @@ export const initEventPetHistoryRepo = () => {
         new EventPetEraBase(4, <EventPetEraModel>{
             "kind": "pet",
             "first": "1.20c",
-            "last": "1.23a",
+            "last": "1.23b",
             "published": undefined,
             "event": "CropFun",
             "wish": undefined,

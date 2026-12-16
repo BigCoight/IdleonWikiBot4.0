@@ -13,7 +13,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Golden_Tome"),
             "editions": [
                 {
-                    "build": "O2.12b",
+                    "build": "0.2.12b",
                     "event": "SumOn",
                     "eventName": undefined,
                     "edition": "Summer Break 2024",
@@ -22,7 +22,7 @@ export const initEventShopHistoryRepo = () => {
                     "position": 0
                 },
                 {
-                    "build": "O2.34b",
+                    "build": "0.2.34b",
                     "event": "BabaBooeyOn",
                     "eventName": undefined,
                     "edition": "Anniversary 2025",
@@ -55,7 +55,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Stamp_Stack"),
             "editions": [
                 {
-                    "build": "O2.12b",
+                    "build": "0.2.12b",
                     "event": "SumOn",
                     "eventName": undefined,
                     "edition": "Summer Break 2024",
@@ -64,7 +64,7 @@ export const initEventShopHistoryRepo = () => {
                     "position": 1
                 },
                 {
-                    "build": "O2.28",
+                    "build": "0.2.28",
                     "event": "ValOn",
                     "eventName": undefined,
                     "edition": "Valenslimes Day 2025",
@@ -73,7 +73,7 @@ export const initEventShopHistoryRepo = () => {
                     "position": 3
                 },
                 {
-                    "build": "O2.38",
+                    "build": "0.2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
                     "edition": "Summer Break 2025",
@@ -97,7 +97,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Bubble_Broth"),
             "editions": [
                 {
-                    "build": "O2.12b",
+                    "build": "0.2.12b",
                     "event": "SumOn",
                     "eventName": undefined,
                     "edition": "Summer Break 2024",
@@ -106,7 +106,7 @@ export const initEventShopHistoryRepo = () => {
                     "position": 2
                 },
                 {
-                    "build": "O2.38",
+                    "build": "0.2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
                     "edition": "Summer Break 2025",
@@ -130,7 +130,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Equinox_Enhancement"),
             "editions": [
                 {
-                    "build": "O2.12b",
+                    "build": "0.2.12b",
                     "event": "SumOn",
                     "eventName": undefined,
                     "edition": "Summer Break 2024",
@@ -154,7 +154,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Supreme_Wiring"),
             "editions": [
                 {
-                    "build": "O2.24",
+                    "build": "0.2.24",
                     "event": "WintoOn",
                     "eventName": undefined,
                     "edition": "Giftmas 2024",
@@ -187,7 +187,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Sleepy_Joe_Armstrong"),
             "editions": [
                 {
-                    "build": "O2.24",
+                    "build": "0.2.24",
                     "event": "WintoOn",
                     "eventName": undefined,
                     "edition": "Giftmas 2024",
@@ -211,7 +211,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Village_Encouragement"),
             "editions": [
                 {
-                    "build": "O2.24",
+                    "build": "0.2.24",
                     "event": "WintoOn",
                     "eventName": undefined,
                     "edition": "Giftmas 2024",
@@ -235,7 +235,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Gilded_Vote_Button"),
             "editions": [
                 {
-                    "build": "O2.24",
+                    "build": "0.2.24",
                     "event": "WintoOn",
                     "eventName": undefined,
                     "edition": "Giftmas 2024",
@@ -244,7 +244,7 @@ export const initEventShopHistoryRepo = () => {
                     "position": 3
                 },
                 {
-                    "build": "O2.34b",
+                    "build": "0.2.34b",
                     "event": "BabaBooeyOn",
                     "eventName": undefined,
                     "edition": "Anniversary 2025",
@@ -277,7 +277,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Extra_Page"),
             "editions": [
                 {
-                    "build": "O2.28",
+                    "build": "0.2.28",
                     "event": "ValOn",
                     "eventName": undefined,
                     "edition": "Valenslimes Day 2025",
@@ -301,7 +301,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Coin_Stacking"),
             "editions": [
                 {
-                    "build": "O2.28",
+                    "build": "0.2.28",
                     "event": "ValOn",
                     "eventName": undefined,
                     "edition": "Valenslimes Day 2025",
@@ -334,7 +334,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Storage_Chest"),
             "editions": [
                 {
-                    "build": "O2.28",
+                    "build": "0.2.28",
                     "event": "ValOn",
                     "eventName": undefined,
                     "edition": "Valenslimes Day 2025",
@@ -343,7 +343,7 @@ export const initEventShopHistoryRepo = () => {
                     "position": 2
                 },
                 {
-                    "build": "O2.38",
+                    "build": "0.2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
                     "edition": "Summer Break 2025",
@@ -376,7 +376,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Storage_Vault"),
             "editions": [
                 {
-                    "build": "O2.34b",
+                    "build": "0.2.34b",
                     "event": "BabaBooeyOn",
                     "eventName": undefined,
                     "edition": "Anniversary 2025",
@@ -400,7 +400,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Secret_Pouch"),
             "editions": [
                 {
-                    "build": "O2.34b",
+                    "build": "0.2.34b",
                     "event": "BabaBooeyOn",
                     "eventName": undefined,
                     "edition": "Anniversary 2025",
@@ -433,7 +433,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Ribbon_Connoisseur"),
             "editions": [
                 {
-                    "build": "O2.34b",
+                    "build": "0.2.34b",
                     "event": "BabaBooeyOn",
                     "eventName": undefined,
                     "edition": "Anniversary 2025",
@@ -466,7 +466,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Golden_Square"),
             "editions": [
                 {
-                    "build": "O2.34b",
+                    "build": "0.2.34b",
                     "event": "BabaBooeyOn",
                     "eventName": undefined,
                     "edition": "Anniversary 2025",
@@ -490,7 +490,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Summoning_Star"),
             "editions": [
                 {
-                    "build": "O2.34b",
+                    "build": "0.2.34b",
                     "event": "BabaBooeyOn",
                     "eventName": undefined,
                     "edition": "Anniversary 2025",
@@ -523,7 +523,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Royal_Vote_Button"),
             "editions": [
                 {
-                    "build": "O2.34b",
+                    "build": "0.2.34b",
                     "event": "BabaBooeyOn",
                     "eventName": undefined,
                     "edition": "Anniversary 2025",
@@ -547,7 +547,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Another_Page"),
             "editions": [
                 {
-                    "build": "O2.38",
+                    "build": "0.2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
                     "edition": "Summer Break 2025",
@@ -571,7 +571,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Extra_Exaltedness"),
             "editions": [
                 {
-                    "build": "O2.38",
+                    "build": "0.2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
                     "edition": "Summer Break 2025",
@@ -595,7 +595,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Smiley_Statue"),
             "editions": [
                 {
-                    "build": "O2.38",
+                    "build": "0.2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
                     "edition": "Summer Break 2025",
@@ -628,7 +628,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Government_Subsidy"),
             "editions": [
                 {
-                    "build": "O2.38",
+                    "build": "0.2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
                     "edition": "Summer Break 2025",
@@ -652,7 +652,7 @@ export const initEventShopHistoryRepo = () => {
             "name": new GameText("Automated_Mail"),
             "editions": [
                 {
-                    "build": "O2.38",
+                    "build": "0.2.38",
                     "event": "SummerFRlessgo",
                     "eventName": undefined,
                     "edition": "Summer Break 2025",

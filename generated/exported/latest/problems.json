@@ -40,9 +40,10 @@
   "AlchemyBubbleRepo: duplicate key 'Liquid Shop: TALENT POINT'; keeping the first in the keyed view, both in the ordered one"
  ],
  "AnvilRecipeRepo": [
-  "Anvil tab 7 has 48 name(s), 48 cost(s) and 24 level(s); reading the shortest",
+  "Anvil tab 7 has 48 recipe(s) and 24 level(s); recipes 25..48 have no level or EXP",
   "AnvilRecipeRepo: duplicate key 'EquipmentRings36'; keeping the first in the keyed view, both in the ordered one",
-  "AnvilRecipeRepo: duplicate key 'EquipmentPendant35'; keeping the first in the keyed view, both in the ordered one"
+  "AnvilRecipeRepo: duplicate key 'EquipmentPendant35'; keeping the first in the keyed view, both in the ordered one",
+  "AnvilRecipeRepo: duplicate key 'EquipmentRings36'; keeping the first in the keyed view, both in the ordered one"
  ],
  "ArcadeLevelStepRepo": [
   "ArcadeLevelStepRepo: arcade_currencies: currency row 74 names no row of this build"
@@ -262,7 +263,6 @@
  ],
  "StatBonusRepo": [
   "bonus_terms source 118 (FarmingStuffs.BasketUpgQTY,0): no key in the file, and the code shows none",
-  "bonus_terms source 159 (OreMunch.UpgBonus): the code shows its key [1, 2]; leave it out of the file",
   "stat_formulas: AFKfoodsTimeRedux.Fighting was not read: inside a loop, which may not reach it",
   "stat_formulas: AddBuffType.AddBuffType was not read: the function does not end in a return of a value",
   "stat_formulas: AddPetEffect.AddPetEffect was not read: the function does not end in a return of a value",
@@ -272,12 +272,6 @@
   "stat_formulas: DropSomething.DropSomething was not read: the function does not end in a return of a value",
   "stat_formulas: FriendsListREALz.FriendsListREALz was not read: the function does not end in a return of a value",
   "stat_formulas: IncreaseExpREQ.IncreaseExpREQ was not read: the function does not end in a return of a value",
-  "stat_formulas: NotateNumber.Bigish was not read: not guarded by 100>e",
-  "stat_formulas: NotateNumber.LargeE was not read: not guarded by 100>e",
-  "stat_formulas: NotateNumber.Small was not read: guarded by 100>e",
-  "stat_formulas: NotateNumber.Smaller was not read: guarded by 100>e",
-  "stat_formulas: NotateNumber.Smallish was not read: guarded by 100>e",
-  "stat_formulas: NotateNumber.TinyE was not read: not guarded by 100>e",
   "stat_formulas: ProgressStarsign.ProgressStarsign was not read: the function does not end in a return of a value",
   "stat_formulas: Reg_ach_add_status.Reg_ach_add_status was not read: the function does not end in a return of a value",
   "stat_formulas: RunCodeOfTypeXforThingY.AllTalentLVz was not read: guarded by .5<c.asNumber(a.engine.getGameAttribute(\"SkillLevels\")[0|c.asNumber(t.split(\"...",
@@ -337,21 +331,5 @@
   "readouts.toml says Spelunky[25] carries '$' 3 time(s) and it is now 5; the reading may not reach the new ones",
   "readouts.toml says Spelunky[27] carries '}' 4 time(s) and it is now 10; the reading may not reach the new ones",
   "readouts.toml says Spelunky[27] carries '$' 5 time(s) and it is now 10; the reading may not reach the new ones"
- ],
- "TimelySourceRepo": [
-  "timely sources: Summer Break 2021's build 0.1.22e is not in the history",
-  "timely sources: Giftmas 2021's build 0.1.40c is not in the history",
-  "timely sources: Easter 2021's build 0.1.14 is not in the history",
-  "timely sources: Easter 2022's build 0.1.55 is not in the history",
-  "timely sources: Spring Splendor 2023's build 0.1.83 is not in the history",
-  "timely sources: iOS Release 2022's build 0.1.61b is not in the history",
-  "timely sources: Summer Break 2023's build 0.1.89 is not in the history",
-  "timely sources: Falloween 2023's build 0.1.91a is not in the history",
-  "timely sources: Anniversary 2024's build 0.2.05a is not in the history",
-  "timely sources: Summer Break 2024's build 0.2.12b is not in the history",
-  "timely sources: Giftmas 2024's build 0.2.25 is not in the history",
-  "timely sources: Valenslimes Day 2025's build 0.2.30 is not in the history",
-  "timely sources: Anniversary 2025's build 0.2.34d is not in the history",
-  "timely sources: Summer Break 2025's build 0.2.40a is not in the history"
  ]
 }

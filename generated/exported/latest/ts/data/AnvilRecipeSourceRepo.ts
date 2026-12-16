@@ -6125,6 +6125,126 @@ export const initAnvilRecipeSourceRepo = () => {
             "tab": 6,
             "recipe": 23,
             "sources": []
+        }),
+        new AnvilRecipeSourcesBase(412, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 24,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(413, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 25,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(414, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 26,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(415, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 27,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(416, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 28,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(417, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 29,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(418, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 30,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(419, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 31,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(420, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 32,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(421, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 33,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(422, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 34,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(423, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 35,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(424, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 36,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(425, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 37,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(426, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 38,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(427, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 39,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(428, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 40,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(429, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 41,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(430, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 42,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(431, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 43,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(432, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 44,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(433, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 45,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(434, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 46,
+            "sources": []
+        }),
+        new AnvilRecipeSourcesBase(435, <AnvilRecipeSourcesModel>{
+            "tab": 6,
+            "recipe": 47,
+            "sources": []
         })    
 ]
 }

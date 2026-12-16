@@ -4,7 +4,7 @@
     "name": "Golden Tome",
     "editions": [
       {
-        "build": "O2.12b",
+        "build": "0.2.12b",
         "event": "SumOn",
         "eventName": null,
         "edition": "Summer Break 2024",
@@ -13,7 +13,7 @@
         "position": 0
       },
       {
-        "build": "O2.34b",
+        "build": "0.2.34b",
         "event": "BabaBooeyOn",
         "eventName": null,
         "edition": "Anniversary 2025",
@@ -46,7 +46,7 @@
     "name": "Stamp Stack",
     "editions": [
       {
-        "build": "O2.12b",
+        "build": "0.2.12b",
         "event": "SumOn",
         "eventName": null,
         "edition": "Summer Break 2024",
@@ -55,7 +55,7 @@
         "position": 1
       },
       {
-        "build": "O2.28",
+        "build": "0.2.28",
         "event": "ValOn",
         "eventName": null,
         "edition": "Valenslimes Day 2025",
@@ -64,7 +64,7 @@
         "position": 3
       },
       {
-        "build": "O2.38",
+        "build": "0.2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
         "edition": "Summer Break 2025",
@@ -88,7 +88,7 @@
     "name": "Bubble Broth",
     "editions": [
       {
-        "build": "O2.12b",
+        "build": "0.2.12b",
         "event": "SumOn",
         "eventName": null,
         "edition": "Summer Break 2024",
@@ -97,7 +97,7 @@
         "position": 2
       },
       {
-        "build": "O2.38",
+        "build": "0.2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
         "edition": "Summer Break 2025",
@@ -121,7 +121,7 @@
     "name": "Equinox Enhancement",
     "editions": [
       {
-        "build": "O2.12b",
+        "build": "0.2.12b",
         "event": "SumOn",
         "eventName": null,
         "edition": "Summer Break 2024",
@@ -145,7 +145,7 @@
     "name": "Supreme Wiring",
     "editions": [
       {
-        "build": "O2.24",
+        "build": "0.2.24",
         "event": "WintoOn",
         "eventName": null,
         "edition": "Giftmas 2024",
@@ -178,7 +178,7 @@
     "name": "Sleepy Joe Armstrong",
     "editions": [
       {
-        "build": "O2.24",
+        "build": "0.2.24",
         "event": "WintoOn",
         "eventName": null,
         "edition": "Giftmas 2024",
@@ -202,7 +202,7 @@
     "name": "Village Encouragement",
     "editions": [
       {
-        "build": "O2.24",
+        "build": "0.2.24",
         "event": "WintoOn",
         "eventName": null,
         "edition": "Giftmas 2024",
@@ -226,7 +226,7 @@
     "name": "Gilded Vote Button",
     "editions": [
       {
-        "build": "O2.24",
+        "build": "0.2.24",
         "event": "WintoOn",
         "eventName": null,
         "edition": "Giftmas 2024",
@@ -235,7 +235,7 @@
         "position": 3
       },
       {
-        "build": "O2.34b",
+        "build": "0.2.34b",
         "event": "BabaBooeyOn",
         "eventName": null,
         "edition": "Anniversary 2025",
@@ -268,7 +268,7 @@
     "name": "Extra Page",
     "editions": [
       {
-        "build": "O2.28",
+        "build": "0.2.28",
         "event": "ValOn",
         "eventName": null,
         "edition": "Valenslimes Day 2025",
@@ -292,7 +292,7 @@
     "name": "Coin Stacking",
     "editions": [
       {
-        "build": "O2.28",
+        "build": "0.2.28",
         "event": "ValOn",
         "eventName": null,
         "edition": "Valenslimes Day 2025",
@@ -325,7 +325,7 @@
     "name": "Storage Chest",
     "editions": [
       {
-        "build": "O2.28",
+        "build": "0.2.28",
         "event": "ValOn",
         "eventName": null,
         "edition": "Valenslimes Day 2025",
@@ -334,7 +334,7 @@
         "position": 2
       },
       {
-        "build": "O2.38",
+        "build": "0.2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
         "edition": "Summer Break 2025",
@@ -367,7 +367,7 @@
     "name": "Storage Vault",
     "editions": [
       {
-        "build": "O2.34b",
+        "build": "0.2.34b",
         "event": "BabaBooeyOn",
         "eventName": null,
         "edition": "Anniversary 2025",
@@ -391,7 +391,7 @@
     "name": "Secret Pouch",
     "editions": [
       {
-        "build": "O2.34b",
+        "build": "0.2.34b",
         "event": "BabaBooeyOn",
         "eventName": null,
         "edition": "Anniversary 2025",
@@ -424,7 +424,7 @@
     "name": "Ribbon Connoisseur",
     "editions": [
       {
-        "build": "O2.34b",
+        "build": "0.2.34b",
         "event": "BabaBooeyOn",
         "eventName": null,
         "edition": "Anniversary 2025",
@@ -457,7 +457,7 @@
     "name": "Golden Square",
     "editions": [
       {
-        "build": "O2.34b",
+        "build": "0.2.34b",
         "event": "BabaBooeyOn",
         "eventName": null,
         "edition": "Anniversary 2025",
@@ -481,7 +481,7 @@
     "name": "Summoning Star",
     "editions": [
       {
-        "build": "O2.34b",
+        "build": "0.2.34b",
         "event": "BabaBooeyOn",
         "eventName": null,
         "edition": "Anniversary 2025",
@@ -514,7 +514,7 @@
     "name": "Royal Vote Button",
     "editions": [
       {
-        "build": "O2.34b",
+        "build": "0.2.34b",
         "event": "BabaBooeyOn",
         "eventName": null,
         "edition": "Anniversary 2025",
@@ -538,7 +538,7 @@
     "name": "Another Page",
     "editions": [
       {
-        "build": "O2.38",
+        "build": "0.2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
         "edition": "Summer Break 2025",
@@ -562,7 +562,7 @@
     "name": "Extra Exaltedness",
     "editions": [
       {
-        "build": "O2.38",
+        "build": "0.2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
         "edition": "Summer Break 2025",
@@ -586,7 +586,7 @@
     "name": "Smiley Statue",
     "editions": [
       {
-        "build": "O2.38",
+        "build": "0.2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
         "edition": "Summer Break 2025",
@@ -619,7 +619,7 @@
     "name": "Government Subsidy",
     "editions": [
       {
-        "build": "O2.38",
+        "build": "0.2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
         "edition": "Summer Break 2025",
@@ -643,7 +643,7 @@
     "name": "Automated Mail",
     "editions": [
       {
-        "build": "O2.38",
+        "build": "0.2.38",
         "event": "SummerFRlessgo",
         "eventName": null,
         "edition": "Summer Break 2025",

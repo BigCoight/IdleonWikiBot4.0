@@ -378,6 +378,19 @@
       },
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagB12", "quantity": 50000000},
       {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentShirts42",
+        "quantity": 2000000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "CatchingNet14",
+        "quantity": 20000000
+      },
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagB13", "quantity": 50000000},
+      {
         "kind": "Bubble",
         "repository": "AlchemyBubbleRepo",
         "key": "Power Cauldron: BONE BUBBLE",
@@ -634,7 +647,8 @@
     "item": "CatchingNet12",
     "displayName": "Wrangler of the Qoxzul",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "CatchingNet13", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "CatchingNet13", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "CatchingNet14", "quantity": 1}
     ]
   },
   {
@@ -1071,6 +1085,7 @@
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentBows10", "quantity": 10},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "TrapBoxSet8", "quantity": 100},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "TrapBoxSet11", "quantity": 1000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "TrapBoxSet12", "quantity": 1000},
       {
         "kind": "Jewel",
         "repository": "LabJewelRepo",
@@ -1085,6 +1100,7 @@
     "displayName": "Tuttle",
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagTr11", "quantity": 1500000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagTr12", "quantity": 1500000},
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "TURTLE TISANE", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery7", "quantity": 1},
       {"kind": "Glimbo", "repository": "MineheadGlimboTradeRepo", "key": "18", "quantity": null}
@@ -1916,7 +1932,8 @@
     "item": "EquipmentBows14",
     "displayName": "Doublestring Godshooter",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentBows15", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentBows15", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentBows16", "quantity": 1}
     ]
   },
   {
@@ -2024,7 +2041,8 @@
     "item": "EquipmentHats119",
     "displayName": "Emperor Kabuto",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentHats123", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentHats123", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentHats151", "quantity": 1}
     ]
   },
   {
@@ -2240,7 +2258,13 @@
     "displayName": "Spiritlord Horn Chain",
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPendant35", "quantity": 1},
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPendant35", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPendant35", "quantity": 1},
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentSmithingTabs8",
+        "quantity": 1
+      }
     ]
   },
   {
@@ -2347,7 +2371,8 @@
     "item": "EquipmentPants31",
     "displayName": "Emperor Zubon",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPants32", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPants32", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPants33", "quantity": 1}
     ]
   },
   {
@@ -2416,7 +2441,13 @@
     "displayName": "Persephones Bouquet",
     "uses": [
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPendant35", "quantity": 1},
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPendant35", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPendant35", "quantity": 1},
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentSmithingTabs8",
+        "quantity": 1
+      }
     ]
   },
   {
@@ -2451,7 +2482,8 @@
     "item": "EquipmentPunching11",
     "displayName": "Mittens of the Gods",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPunching12", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPunching12", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPunching13", "quantity": 1}
     ]
   },
   {
@@ -2536,6 +2568,7 @@
     "item": "EquipmentRings18",
     "displayName": "The Emperor's Opal",
     "uses": [
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentRings36", "quantity": 1},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentRings36", "quantity": 1},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentRings36", "quantity": 1}
     ]
@@ -2786,7 +2819,8 @@
     "item": "EquipmentShirts39",
     "displayName": "Emperor Sokutai Ho",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentShirts41", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentShirts41", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentShirts42", "quantity": 1}
     ]
   },
   {
@@ -2970,7 +3004,8 @@
     "item": "EquipmentShoes40",
     "displayName": "Emperor Geta",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentShoes41", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentShoes41", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentShoes42", "quantity": 1}
     ]
   },
   {
@@ -3101,7 +3136,8 @@
     "item": "EquipmentSword9",
     "displayName": "Massive Godbreaker",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentSword10", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentSword10", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentSword11", "quantity": 1}
     ]
   },
   {
@@ -3129,7 +3165,8 @@
     "item": "EquipmentTools15",
     "displayName": "Destroyer of the Mollo Gomme",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentTools16", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentTools16", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentTools17", "quantity": 1}
     ]
   },
   {
@@ -3212,6 +3249,12 @@
         "kind": "Recipe",
         "repository": "AnvilRecipeRepo",
         "key": "EquipmentToolsHatchet13",
+        "quantity": 1
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentToolsHatchet14",
         "quantity": 1
       }
     ]
@@ -3362,7 +3405,8 @@
     "item": "EquipmentWands13",
     "displayName": "Magnifique Godcaster",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentWands14", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentWands14", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentWands15", "quantity": 1}
     ]
   },
   {
@@ -3554,6 +3598,12 @@
         "repository": "AnvilRecipeRepo",
         "key": "MaxCapBagFi12",
         "quantity": 50000000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "MaxCapBagFi13",
+        "quantity": 50000000
       }
     ]
   },
@@ -3572,6 +3622,12 @@
         "kind": "Recipe",
         "repository": "AnvilRecipeRepo",
         "key": "FishingRod13",
+        "quantity": 100000000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "FishingRod14",
         "quantity": 100000000
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "FLAVORGIL", "quantity": null},
@@ -3777,7 +3833,8 @@
     "item": "FishingRod12",
     "displayName": "Angler of the Iliunne",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "FishingRod13", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "FishingRod13", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "FishingRod14", "quantity": 1}
     ]
   },
   {
@@ -3894,7 +3951,8 @@
     "item": "FoodG14",
     "displayName": "Golden Saltwater Taffy",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagF12", "quantity": 5000}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagF12", "quantity": 5000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagF13", "quantity": 5000}
     ]
   },
   {
@@ -3971,7 +4029,8 @@
     "item": "FoodHealth19",
     "displayName": "Sugar Cookie",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagF12", "quantity": 2000000}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagF12", "quantity": 2000000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagF13", "quantity": 2000000}
     ]
   },
   {
@@ -5784,6 +5843,12 @@
         "quantity": 50000000
       },
       {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "MaxCapBagMi13",
+        "quantity": 50000000
+      },
+      {
         "kind": "Bubble",
         "repository": "AlchemyBubbleRepo",
         "key": "High-IQ Cauldron: DEEP DEPTH",
@@ -5824,6 +5889,36 @@
         "kind": "Recipe",
         "repository": "AnvilRecipeRepo",
         "key": "EquipmentTools16",
+        "quantity": 50000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentHats151",
+        "quantity": 150000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentShirts42",
+        "quantity": 100000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentPants33",
+        "quantity": 100000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentShoes42",
+        "quantity": 100000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentTools17",
         "quantity": 50000
       },
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery8", "quantity": 5}
@@ -6627,6 +6722,8 @@
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagT8", "quantity": 300},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "TrapBoxSet11", "quantity": 10000},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagTr11", "quantity": 10000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "TrapBoxSet12", "quantity": 10000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagTr12", "quantity": 10000},
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "SHAVED ICE", "quantity": null},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery6", "quantity": 2},
       {
@@ -6699,6 +6796,8 @@
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "WorshipSkull9", "quantity": 10000},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "WorshipSkull12", "quantity": 5000},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagS11", "quantity": 5000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "WorshipSkull13", "quantity": 5000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagS12", "quantity": 5000},
       {"kind": "Refinery", "repository": "RefineryCostRepo", "key": "Refinery7", "quantity": 1},
       {
         "kind": "SaltLick",
@@ -7485,6 +7584,11 @@
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentWands14", "quantity": 2000},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "WorshipSkull12", "quantity": 50000},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagS11", "quantity": 100000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentSword11", "quantity": 2000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentBows16", "quantity": 2000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentWands15", "quantity": 2000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "WorshipSkull13", "quantity": 50000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagS12", "quantity": 100000},
       {
         "kind": "Bubble",
         "repository": "AlchemyBubbleRepo",
@@ -7504,6 +7608,12 @@
         "kind": "Recipe",
         "repository": "AnvilRecipeRepo",
         "key": "EquipmentShoes41",
+        "quantity": 100000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentShoes42",
         "quantity": 100000
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "CHAPTER CHUG", "quantity": null}
@@ -7675,6 +7785,12 @@
       },
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM12", "quantity": 5000},
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "EquipmentPendant35", "quantity": 50},
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentSmithingTabs8",
+        "quantity": 50
+      },
       {"kind": "Jewel", "repository": "LabJewelRepo", "key": "Pure Opal Navette", "quantity": 1000},
       {"kind": "Jewel", "repository": "LabJewelRepo", "key": "Deadly Wrath Jewel", "quantity": 1000},
       {"kind": "Jewel", "repository": "LabJewelRepo", "key": "North Winds Jewel", "quantity": 1000},
@@ -7771,6 +7887,12 @@
         "repository": "AnvilRecipeRepo",
         "key": "EquipmentPendant35",
         "quantity": 10000000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentSmithingTabs8",
+        "quantity": 10000000
       }
     ]
   },
@@ -7778,6 +7900,12 @@
     "item": "SpiD3",
     "displayName": "Royal Headpiece",
     "uses": [
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentRings36",
+        "quantity": 10000000
+      },
       {
         "kind": "Recipe",
         "repository": "AnvilRecipeRepo",
@@ -8073,7 +8201,8 @@
     "item": "TrapBoxSet10",
     "displayName": "Containment of the Zrgyios",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "TrapBoxSet11", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "TrapBoxSet11", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "TrapBoxSet12", "quantity": 1}
     ]
   },
   {
@@ -8267,6 +8396,19 @@
         "quantity": 3000000
       },
       {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagT12", "quantity": 50000000},
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentPants33",
+        "quantity": 5000000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentToolsHatchet14",
+        "quantity": 3000000
+      },
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagT13", "quantity": 50000000},
       {
         "kind": "Bubble",
         "repository": "AlchemyBubbleRepo",
@@ -8513,7 +8655,8 @@
     "item": "WorshipSkull11",
     "displayName": "Crystal Skull of Esquire Vnoze",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "WorshipSkull12", "quantity": 1}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "WorshipSkull12", "quantity": 1},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "WorshipSkull13", "quantity": 1}
     ]
   },
   {
@@ -8583,7 +8726,8 @@
     "item": "w7A11",
     "displayName": "Crabclaw",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM13", "quantity": 1000000}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM13", "quantity": 1000000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM14", "quantity": 1000000}
     ]
   },
   {
@@ -8594,6 +8738,12 @@
         "kind": "Recipe",
         "repository": "AnvilRecipeRepo",
         "key": "EquipmentPunching12",
+        "quantity": 500000000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentPunching13",
         "quantity": 500000000
       },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "CRABOMAYSE", "quantity": null}
@@ -8621,6 +8771,12 @@
         "key": "EquipmentSword10",
         "quantity": 100000
       },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentSword11",
+        "quantity": 100000
+      },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "WRIGGLE WATER", "quantity": null},
       {"kind": "Quest", "repository": "NpcRepo", "key": "Wavey Wayne: Briny Tasks", "quantity": 100}
     ]
@@ -8633,6 +8789,12 @@
         "kind": "Recipe",
         "repository": "AnvilRecipeRepo",
         "key": "EquipmentBows15",
+        "quantity": 100000
+      },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentBows16",
         "quantity": 100000
       },
       {
@@ -8653,6 +8815,12 @@
         "key": "EquipmentWands14",
         "quantity": 100000
       },
+      {
+        "kind": "Recipe",
+        "repository": "AnvilRecipeRepo",
+        "key": "EquipmentWands15",
+        "quantity": 100000
+      },
       {"kind": "Vial", "repository": "AlchemyVialRepo", "key": "SCALE ON ICE", "quantity": null},
       {"kind": "Quest", "repository": "NpcRepo", "key": "Wavey Wayne: Briny Tasks", "quantity": 100}
     ]
@@ -8661,7 +8829,8 @@
     "item": "w7A6",
     "displayName": "Clammy Chunk",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM13", "quantity": 1000}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM13", "quantity": 1000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM14", "quantity": 1000}
     ]
   },
   {
@@ -8680,7 +8849,8 @@
     "item": "w7A9",
     "displayName": "Demonflesh",
     "uses": [
-      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM13", "quantity": 200000}
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM13", "quantity": 200000},
+      {"kind": "Recipe", "repository": "AnvilRecipeRepo", "key": "MaxCapBagM14", "quantity": 200000}
     ]
   },
   {

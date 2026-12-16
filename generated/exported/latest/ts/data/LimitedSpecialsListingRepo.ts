@@ -94,7 +94,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(4, <LimitedSpecialsListingModel>{
             "first": "1.23",
-            "last": "1.23a",
+            "last": "1.23b",
             "started": "2026-10-16",
             "ended": "2026-10-21",
             "current": false,
@@ -115,7 +115,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(5, <LimitedSpecialsListingModel>{
             "first": "1.23",
-            "last": "1.23a",
+            "last": "1.23b",
             "started": "2026-10-16",
             "ended": "2026-10-21",
             "current": false,
@@ -136,7 +136,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(6, <LimitedSpecialsListingModel>{
             "first": "1.23",
-            "last": "1.23a",
+            "last": "1.23b",
             "started": "2026-10-16",
             "ended": "2026-10-21",
             "current": false,
@@ -157,7 +157,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(7, <LimitedSpecialsListingModel>{
             "first": "1.23",
-            "last": "1.23a",
+            "last": "1.23b",
             "started": "2026-10-16",
             "ended": "2026-10-21",
             "current": false,
@@ -178,7 +178,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(8, <LimitedSpecialsListingModel>{
             "first": "1.23",
-            "last": "1.23a",
+            "last": "1.23b",
             "started": "2026-10-16",
             "ended": "2026-10-21",
             "current": false,
@@ -199,7 +199,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(9, <LimitedSpecialsListingModel>{
             "first": "1.23",
-            "last": "1.23a",
+            "last": "1.23b",
             "started": "2026-10-16",
             "ended": "2026-10-21",
             "current": false,
@@ -220,7 +220,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(10, <LimitedSpecialsListingModel>{
             "first": "1.23",
-            "last": "1.23a",
+            "last": "1.23b",
             "started": "2026-10-16",
             "ended": "2026-10-21",
             "current": false,
@@ -241,7 +241,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(11, <LimitedSpecialsListingModel>{
             "first": "1.23",
-            "last": "1.23a",
+            "last": "1.23b",
             "started": "2026-10-16",
             "ended": "2026-10-21",
             "current": false,
@@ -1962,8 +1962,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(93, <LimitedSpecialsListingModel>{
-            "first": "O2.41",
-            "last": "O2.41",
+            "first": "0.2.41",
+            "last": "0.2.41",
             "started": "2025-07-06",
             "ended": "2025-11-06",
             "current": false,
@@ -1983,8 +1983,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3160
         }),
         new LimitedSpecialsListingBase(94, <LimitedSpecialsListingModel>{
-            "first": "O2.41",
-            "last": "O2.41",
+            "first": "0.2.41",
+            "last": "0.2.41",
             "started": "2025-07-06",
             "ended": "2025-11-06",
             "current": false,
@@ -2004,8 +2004,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2300
         }),
         new LimitedSpecialsListingBase(95, <LimitedSpecialsListingModel>{
-            "first": "O2.41",
-            "last": "O2.41",
+            "first": "0.2.41",
+            "last": "0.2.41",
             "started": "2025-07-06",
             "ended": "2025-11-06",
             "current": false,
@@ -2025,8 +2025,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(96, <LimitedSpecialsListingModel>{
-            "first": "O2.41",
-            "last": "O2.41",
+            "first": "0.2.41",
+            "last": "0.2.41",
             "started": "2025-07-06",
             "ended": "2025-11-06",
             "current": false,
@@ -2046,8 +2046,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(97, <LimitedSpecialsListingModel>{
-            "first": "O2.41",
-            "last": "O2.41",
+            "first": "0.2.41",
+            "last": "0.2.41",
             "started": "2025-07-06",
             "ended": "2025-11-06",
             "current": false,
@@ -2067,8 +2067,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(98, <LimitedSpecialsListingModel>{
-            "first": "O2.41",
-            "last": "O2.41",
+            "first": "0.2.41",
+            "last": "0.2.41",
             "started": "2025-07-06",
             "ended": "2025-11-06",
             "current": false,
@@ -2088,8 +2088,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(99, <LimitedSpecialsListingModel>{
-            "first": "O2.41",
-            "last": "O2.41",
+            "first": "0.2.41",
+            "last": "0.2.41",
             "started": "2025-07-06",
             "ended": "2025-11-06",
             "current": false,
@@ -2109,8 +2109,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(100, <LimitedSpecialsListingModel>{
-            "first": "O2.41",
-            "last": "O2.41",
+            "first": "0.2.41",
+            "last": "0.2.41",
             "started": "2025-07-06",
             "ended": "2025-11-06",
             "current": false,
@@ -2130,8 +2130,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(101, <LimitedSpecialsListingModel>{
-            "first": "O2.40",
-            "last": "O2.40a",
+            "first": "0.2.40",
+            "last": "0.2.40a",
             "started": "2025-06-23",
             "ended": "2025-07-06",
             "current": false,
@@ -2151,8 +2151,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(102, <LimitedSpecialsListingModel>{
-            "first": "O2.40",
-            "last": "O2.40a",
+            "first": "0.2.40",
+            "last": "0.2.40a",
             "started": "2025-06-23",
             "ended": "2025-07-06",
             "current": false,
@@ -2172,8 +2172,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 975
         }),
         new LimitedSpecialsListingBase(103, <LimitedSpecialsListingModel>{
-            "first": "O2.40",
-            "last": "O2.40a",
+            "first": "0.2.40",
+            "last": "0.2.40a",
             "started": "2025-06-23",
             "ended": "2025-07-06",
             "current": false,
@@ -2193,8 +2193,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 9900
         }),
         new LimitedSpecialsListingBase(104, <LimitedSpecialsListingModel>{
-            "first": "O2.40",
-            "last": "O2.40a",
+            "first": "0.2.40",
+            "last": "0.2.40a",
             "started": "2025-06-23",
             "ended": "2025-07-06",
             "current": false,
@@ -2214,8 +2214,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 7110
         }),
         new LimitedSpecialsListingBase(105, <LimitedSpecialsListingModel>{
-            "first": "O2.40",
-            "last": "O2.40a",
+            "first": "0.2.40",
+            "last": "0.2.40a",
             "started": "2025-06-23",
             "ended": "2025-07-06",
             "current": false,
@@ -2235,8 +2235,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(106, <LimitedSpecialsListingModel>{
-            "first": "O2.40",
-            "last": "O2.40a",
+            "first": "0.2.40",
+            "last": "0.2.40a",
             "started": "2025-06-23",
             "ended": "2025-07-06",
             "current": false,
@@ -2256,8 +2256,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4860
         }),
         new LimitedSpecialsListingBase(107, <LimitedSpecialsListingModel>{
-            "first": "O2.40",
-            "last": "O2.40a",
+            "first": "0.2.40",
+            "last": "0.2.40a",
             "started": "2025-06-23",
             "ended": "2025-07-06",
             "current": false,
@@ -2277,8 +2277,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3450
         }),
         new LimitedSpecialsListingBase(108, <LimitedSpecialsListingModel>{
-            "first": "O2.40",
-            "last": "O2.40a",
+            "first": "0.2.40",
+            "last": "0.2.40a",
             "started": "2025-06-23",
             "ended": "2025-07-06",
             "current": false,
@@ -2298,8 +2298,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5700
         }),
         new LimitedSpecialsListingBase(109, <LimitedSpecialsListingModel>{
-            "first": "O2.38",
-            "last": "O2.38b",
+            "first": "0.2.38",
+            "last": "0.2.38b",
             "started": "2025-06-07",
             "ended": "2025-06-23",
             "current": false,
@@ -2319,8 +2319,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(110, <LimitedSpecialsListingModel>{
-            "first": "O2.38",
-            "last": "O2.38b",
+            "first": "0.2.38",
+            "last": "0.2.38b",
             "started": "2025-06-07",
             "ended": "2025-06-23",
             "current": false,
@@ -2340,8 +2340,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(111, <LimitedSpecialsListingModel>{
-            "first": "O2.38",
-            "last": "O2.38b",
+            "first": "0.2.38",
+            "last": "0.2.38b",
             "started": "2025-06-07",
             "ended": "2025-06-23",
             "current": false,
@@ -2361,8 +2361,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 11040
         }),
         new LimitedSpecialsListingBase(112, <LimitedSpecialsListingModel>{
-            "first": "O2.38",
-            "last": "O2.38b",
+            "first": "0.2.38",
+            "last": "0.2.38b",
             "started": "2025-06-07",
             "ended": "2025-06-23",
             "current": false,
@@ -2382,8 +2382,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2300
         }),
         new LimitedSpecialsListingBase(113, <LimitedSpecialsListingModel>{
-            "first": "O2.38",
-            "last": "O2.38b",
+            "first": "0.2.38",
+            "last": "0.2.38b",
             "started": "2025-06-07",
             "ended": "2025-06-23",
             "current": false,
@@ -2403,8 +2403,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(114, <LimitedSpecialsListingModel>{
-            "first": "O2.38",
-            "last": "O2.38b",
+            "first": "0.2.38",
+            "last": "0.2.38b",
             "started": "2025-06-07",
             "ended": "2025-06-23",
             "current": false,
@@ -2424,8 +2424,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 6320
         }),
         new LimitedSpecialsListingBase(115, <LimitedSpecialsListingModel>{
-            "first": "O2.38",
-            "last": "O2.38b",
+            "first": "0.2.38",
+            "last": "0.2.38b",
             "started": "2025-06-07",
             "ended": "2025-06-23",
             "current": false,
@@ -2445,8 +2445,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1140
         }),
         new LimitedSpecialsListingBase(116, <LimitedSpecialsListingModel>{
-            "first": "O2.38",
-            "last": "O2.38b",
+            "first": "0.2.38",
+            "last": "0.2.38b",
             "started": "2025-06-07",
             "ended": "2025-06-23",
             "current": false,
@@ -2466,8 +2466,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 720
         }),
         new LimitedSpecialsListingBase(117, <LimitedSpecialsListingModel>{
-            "first": "O2.37",
-            "last": "O2.37a",
+            "first": "0.2.37",
+            "last": "0.2.37a",
             "started": "2025-05-29",
             "ended": "2025-06-07",
             "current": false,
@@ -2487,8 +2487,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1500
         }),
         new LimitedSpecialsListingBase(118, <LimitedSpecialsListingModel>{
-            "first": "O2.37",
-            "last": "O2.37a",
+            "first": "0.2.37",
+            "last": "0.2.37a",
             "started": "2025-05-29",
             "ended": "2025-06-07",
             "current": false,
@@ -2508,8 +2508,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2430
         }),
         new LimitedSpecialsListingBase(119, <LimitedSpecialsListingModel>{
-            "first": "O2.37",
-            "last": "O2.37a",
+            "first": "0.2.37",
+            "last": "0.2.37a",
             "started": "2025-05-29",
             "ended": "2025-06-07",
             "current": false,
@@ -2529,8 +2529,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1800
         }),
         new LimitedSpecialsListingBase(120, <LimitedSpecialsListingModel>{
-            "first": "O2.37",
-            "last": "O2.37a",
+            "first": "0.2.37",
+            "last": "0.2.37a",
             "started": "2025-05-29",
             "ended": "2025-06-07",
             "current": false,
@@ -2550,8 +2550,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4850
         }),
         new LimitedSpecialsListingBase(121, <LimitedSpecialsListingModel>{
-            "first": "O2.37",
-            "last": "O2.37a",
+            "first": "0.2.37",
+            "last": "0.2.37a",
             "started": "2025-05-29",
             "ended": "2025-06-07",
             "current": false,
@@ -2571,8 +2571,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 9900
         }),
         new LimitedSpecialsListingBase(122, <LimitedSpecialsListingModel>{
-            "first": "O2.37",
-            "last": "O2.37a",
+            "first": "0.2.37",
+            "last": "0.2.37a",
             "started": "2025-05-29",
             "ended": "2025-06-07",
             "current": false,
@@ -2592,8 +2592,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(123, <LimitedSpecialsListingModel>{
-            "first": "O2.37",
-            "last": "O2.37a",
+            "first": "0.2.37",
+            "last": "0.2.37a",
             "started": "2025-05-29",
             "ended": "2025-06-07",
             "current": false,
@@ -2613,8 +2613,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5000
         }),
         new LimitedSpecialsListingBase(124, <LimitedSpecialsListingModel>{
-            "first": "O2.37",
-            "last": "O2.37a",
+            "first": "0.2.37",
+            "last": "0.2.37a",
             "started": "2025-05-29",
             "ended": "2025-06-07",
             "current": false,
@@ -2634,8 +2634,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(125, <LimitedSpecialsListingModel>{
-            "first": "O2.35",
-            "last": "O2.36c",
+            "first": "0.2.35",
+            "last": "0.2.36c",
             "started": "2025-04-22",
             "ended": "2025-05-29",
             "current": false,
@@ -2655,8 +2655,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(126, <LimitedSpecialsListingModel>{
-            "first": "O2.35",
-            "last": "O2.36c",
+            "first": "0.2.35",
+            "last": "0.2.36c",
             "started": "2025-04-22",
             "ended": "2025-05-29",
             "current": false,
@@ -2676,8 +2676,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1920
         }),
         new LimitedSpecialsListingBase(127, <LimitedSpecialsListingModel>{
-            "first": "O2.35",
-            "last": "O2.36c",
+            "first": "0.2.35",
+            "last": "0.2.36c",
             "started": "2025-04-22",
             "ended": "2025-05-29",
             "current": false,
@@ -2697,8 +2697,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3745
         }),
         new LimitedSpecialsListingBase(128, <LimitedSpecialsListingModel>{
-            "first": "O2.35",
-            "last": "O2.36c",
+            "first": "0.2.35",
+            "last": "0.2.36c",
             "started": "2025-04-22",
             "ended": "2025-05-29",
             "current": false,
@@ -2718,8 +2718,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1500
         }),
         new LimitedSpecialsListingBase(129, <LimitedSpecialsListingModel>{
-            "first": "O2.35",
-            "last": "O2.36c",
+            "first": "0.2.35",
+            "last": "0.2.36c",
             "started": "2025-04-22",
             "ended": "2025-05-29",
             "current": false,
@@ -2739,8 +2739,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(130, <LimitedSpecialsListingModel>{
-            "first": "O2.35",
-            "last": "O2.36c",
+            "first": "0.2.35",
+            "last": "0.2.36c",
             "started": "2025-04-22",
             "ended": "2025-05-29",
             "current": false,
@@ -2760,8 +2760,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 9800
         }),
         new LimitedSpecialsListingBase(131, <LimitedSpecialsListingModel>{
-            "first": "O2.35",
-            "last": "O2.36c",
+            "first": "0.2.35",
+            "last": "0.2.36c",
             "started": "2025-04-22",
             "ended": "2025-05-29",
             "current": false,
@@ -2781,8 +2781,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5900
         }),
         new LimitedSpecialsListingBase(132, <LimitedSpecialsListingModel>{
-            "first": "O2.35",
-            "last": "O2.36c",
+            "first": "0.2.35",
+            "last": "0.2.36c",
             "started": "2025-04-22",
             "ended": "2025-05-29",
             "current": false,
@@ -2802,8 +2802,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(133, <LimitedSpecialsListingModel>{
-            "first": "O2.34",
-            "last": "O2.34d",
+            "first": "0.2.34",
+            "last": "0.2.34d",
             "started": "2025-03-21",
             "ended": "2025-04-22",
             "current": false,
@@ -2823,8 +2823,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2520
         }),
         new LimitedSpecialsListingBase(134, <LimitedSpecialsListingModel>{
-            "first": "O2.34",
-            "last": "O2.34d",
+            "first": "0.2.34",
+            "last": "0.2.34d",
             "started": "2025-03-21",
             "ended": "2025-04-22",
             "current": false,
@@ -2844,8 +2844,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1375
         }),
         new LimitedSpecialsListingBase(135, <LimitedSpecialsListingModel>{
-            "first": "O2.34",
-            "last": "O2.34d",
+            "first": "0.2.34",
+            "last": "0.2.34d",
             "started": "2025-03-21",
             "ended": "2025-04-22",
             "current": false,
@@ -2865,8 +2865,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(136, <LimitedSpecialsListingModel>{
-            "first": "O2.34",
-            "last": "O2.34d",
+            "first": "0.2.34",
+            "last": "0.2.34d",
             "started": "2025-03-21",
             "ended": "2025-04-22",
             "current": false,
@@ -2886,8 +2886,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(137, <LimitedSpecialsListingModel>{
-            "first": "O2.34",
-            "last": "O2.34d",
+            "first": "0.2.34",
+            "last": "0.2.34d",
             "started": "2025-03-21",
             "ended": "2025-04-22",
             "current": false,
@@ -2907,8 +2907,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1900
         }),
         new LimitedSpecialsListingBase(138, <LimitedSpecialsListingModel>{
-            "first": "O2.34",
-            "last": "O2.34d",
+            "first": "0.2.34",
+            "last": "0.2.34d",
             "started": "2025-03-21",
             "ended": "2025-04-22",
             "current": false,
@@ -2928,8 +2928,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3402
         }),
         new LimitedSpecialsListingBase(139, <LimitedSpecialsListingModel>{
-            "first": "O2.34",
-            "last": "O2.34d",
+            "first": "0.2.34",
+            "last": "0.2.34d",
             "started": "2025-03-21",
             "ended": "2025-04-22",
             "current": false,
@@ -2949,8 +2949,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(140, <LimitedSpecialsListingModel>{
-            "first": "O2.34",
-            "last": "O2.34d",
+            "first": "0.2.34",
+            "last": "0.2.34d",
             "started": "2025-03-21",
             "ended": "2025-04-22",
             "current": false,
@@ -2970,8 +2970,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2520
         }),
         new LimitedSpecialsListingBase(141, <LimitedSpecialsListingModel>{
-            "first": "O2.31",
-            "last": "O2.32",
+            "first": "0.2.31",
+            "last": "0.2.32",
             "started": "2025-03-12",
             "ended": "2025-03-21",
             "current": false,
@@ -2991,8 +2991,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(142, <LimitedSpecialsListingModel>{
-            "first": "O2.31",
-            "last": "O2.32",
+            "first": "0.2.31",
+            "last": "0.2.32",
             "started": "2025-03-12",
             "ended": "2025-03-21",
             "current": false,
@@ -3012,8 +3012,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(143, <LimitedSpecialsListingModel>{
-            "first": "O2.31",
-            "last": "O2.32",
+            "first": "0.2.31",
+            "last": "0.2.32",
             "started": "2025-03-12",
             "ended": "2025-03-21",
             "current": false,
@@ -3033,8 +3033,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(144, <LimitedSpecialsListingModel>{
-            "first": "O2.31",
-            "last": "O2.32",
+            "first": "0.2.31",
+            "last": "0.2.32",
             "started": "2025-03-12",
             "ended": "2025-03-21",
             "current": false,
@@ -3054,8 +3054,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3
         }),
         new LimitedSpecialsListingBase(145, <LimitedSpecialsListingModel>{
-            "first": "O2.31",
-            "last": "O2.32",
+            "first": "0.2.31",
+            "last": "0.2.32",
             "started": "2025-03-12",
             "ended": "2025-03-21",
             "current": false,
@@ -3075,8 +3075,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(146, <LimitedSpecialsListingModel>{
-            "first": "O2.31",
-            "last": "O2.32",
+            "first": "0.2.31",
+            "last": "0.2.32",
             "started": "2025-03-12",
             "ended": "2025-03-21",
             "current": false,
@@ -3096,8 +3096,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(147, <LimitedSpecialsListingModel>{
-            "first": "O2.31",
-            "last": "O2.32",
+            "first": "0.2.31",
+            "last": "0.2.32",
             "started": "2025-03-12",
             "ended": "2025-03-21",
             "current": false,
@@ -3117,8 +3117,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(148, <LimitedSpecialsListingModel>{
-            "first": "O2.31",
-            "last": "O2.32",
+            "first": "0.2.31",
+            "last": "0.2.32",
             "started": "2025-03-12",
             "ended": "2025-03-21",
             "current": false,
@@ -3138,8 +3138,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(149, <LimitedSpecialsListingModel>{
-            "first": "O2.29",
-            "last": "O2.30",
+            "first": "0.2.29",
+            "last": "0.2.30",
             "started": "2025-02-15",
             "ended": "2025-03-12",
             "current": false,
@@ -3159,8 +3159,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(150, <LimitedSpecialsListingModel>{
-            "first": "O2.29",
-            "last": "O2.30",
+            "first": "0.2.29",
+            "last": "0.2.30",
             "started": "2025-02-15",
             "ended": "2025-03-12",
             "current": false,
@@ -3180,8 +3180,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(151, <LimitedSpecialsListingModel>{
-            "first": "O2.29",
-            "last": "O2.30",
+            "first": "0.2.29",
+            "last": "0.2.30",
             "started": "2025-02-15",
             "ended": "2025-03-12",
             "current": false,
@@ -3201,8 +3201,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(152, <LimitedSpecialsListingModel>{
-            "first": "O2.29",
-            "last": "O2.30",
+            "first": "0.2.29",
+            "last": "0.2.30",
             "started": "2025-02-15",
             "ended": "2025-03-12",
             "current": false,
@@ -3222,8 +3222,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 6750
         }),
         new LimitedSpecialsListingBase(153, <LimitedSpecialsListingModel>{
-            "first": "O2.29",
-            "last": "O2.30",
+            "first": "0.2.29",
+            "last": "0.2.30",
             "started": "2025-02-15",
             "ended": "2025-03-12",
             "current": false,
@@ -3243,8 +3243,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(154, <LimitedSpecialsListingModel>{
-            "first": "O2.29",
-            "last": "O2.30",
+            "first": "0.2.29",
+            "last": "0.2.30",
             "started": "2025-02-15",
             "ended": "2025-03-12",
             "current": false,
@@ -3264,8 +3264,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3395
         }),
         new LimitedSpecialsListingBase(155, <LimitedSpecialsListingModel>{
-            "first": "O2.29",
-            "last": "O2.30",
+            "first": "0.2.29",
+            "last": "0.2.30",
             "started": "2025-02-15",
             "ended": "2025-03-12",
             "current": false,
@@ -3285,8 +3285,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 11800
         }),
         new LimitedSpecialsListingBase(156, <LimitedSpecialsListingModel>{
-            "first": "O2.29",
-            "last": "O2.30",
+            "first": "0.2.29",
+            "last": "0.2.30",
             "started": "2025-02-15",
             "ended": "2025-03-12",
             "current": false,
@@ -3306,8 +3306,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(157, <LimitedSpecialsListingModel>{
-            "first": "O2.26",
-            "last": "O2.28a",
+            "first": "0.2.26",
+            "last": "0.2.28a",
             "started": "2025-01-19",
             "ended": "2025-02-15",
             "current": false,
@@ -3327,8 +3327,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(158, <LimitedSpecialsListingModel>{
-            "first": "O2.26",
-            "last": "O2.28a",
+            "first": "0.2.26",
+            "last": "0.2.28a",
             "started": "2025-01-19",
             "ended": "2025-02-15",
             "current": false,
@@ -3348,8 +3348,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1218
         }),
         new LimitedSpecialsListingBase(159, <LimitedSpecialsListingModel>{
-            "first": "O2.26",
-            "last": "O2.28a",
+            "first": "0.2.26",
+            "last": "0.2.28a",
             "started": "2025-01-19",
             "ended": "2025-02-15",
             "current": false,
@@ -3369,8 +3369,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4860
         }),
         new LimitedSpecialsListingBase(160, <LimitedSpecialsListingModel>{
-            "first": "O2.26",
-            "last": "O2.28a",
+            "first": "0.2.26",
+            "last": "0.2.28a",
             "started": "2025-01-19",
             "ended": "2025-02-15",
             "current": false,
@@ -3390,8 +3390,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1500
         }),
         new LimitedSpecialsListingBase(161, <LimitedSpecialsListingModel>{
-            "first": "O2.26",
-            "last": "O2.28a",
+            "first": "0.2.26",
+            "last": "0.2.28a",
             "started": "2025-01-19",
             "ended": "2025-02-15",
             "current": false,
@@ -3411,8 +3411,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 6600
         }),
         new LimitedSpecialsListingBase(162, <LimitedSpecialsListingModel>{
-            "first": "O2.26",
-            "last": "O2.28a",
+            "first": "0.2.26",
+            "last": "0.2.28a",
             "started": "2025-01-19",
             "ended": "2025-02-15",
             "current": false,
@@ -3432,8 +3432,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 9200
         }),
         new LimitedSpecialsListingBase(163, <LimitedSpecialsListingModel>{
-            "first": "O2.26",
-            "last": "O2.28a",
+            "first": "0.2.26",
+            "last": "0.2.28a",
             "started": "2025-01-19",
             "ended": "2025-02-15",
             "current": false,
@@ -3453,8 +3453,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 11800
         }),
         new LimitedSpecialsListingBase(164, <LimitedSpecialsListingModel>{
-            "first": "O2.26",
-            "last": "O2.28a",
+            "first": "0.2.26",
+            "last": "0.2.28a",
             "started": "2025-01-19",
             "ended": "2025-02-15",
             "current": false,
@@ -3474,8 +3474,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4600
         }),
         new LimitedSpecialsListingBase(165, <LimitedSpecialsListingModel>{
-            "first": "O2.23",
-            "last": "O2.25",
+            "first": "0.2.23",
+            "last": "0.2.25",
             "started": "2024-11-28",
             "ended": "2025-01-19",
             "current": false,
@@ -3495,8 +3495,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(166, <LimitedSpecialsListingModel>{
-            "first": "O2.23",
-            "last": "O2.25",
+            "first": "0.2.23",
+            "last": "0.2.25",
             "started": "2024-11-28",
             "ended": "2025-01-19",
             "current": false,
@@ -3516,8 +3516,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(167, <LimitedSpecialsListingModel>{
-            "first": "O2.23",
-            "last": "O2.25",
+            "first": "0.2.23",
+            "last": "0.2.25",
             "started": "2024-11-28",
             "ended": "2025-01-19",
             "current": false,
@@ -3537,8 +3537,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(168, <LimitedSpecialsListingModel>{
-            "first": "O2.23",
-            "last": "O2.25",
+            "first": "0.2.23",
+            "last": "0.2.25",
             "started": "2024-11-28",
             "ended": "2025-01-19",
             "current": false,
@@ -3558,8 +3558,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4410
         }),
         new LimitedSpecialsListingBase(169, <LimitedSpecialsListingModel>{
-            "first": "O2.23",
-            "last": "O2.25",
+            "first": "0.2.23",
+            "last": "0.2.25",
             "started": "2024-11-28",
             "ended": "2025-01-19",
             "current": false,
@@ -3579,8 +3579,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(170, <LimitedSpecialsListingModel>{
-            "first": "O2.23",
-            "last": "O2.25",
+            "first": "0.2.23",
+            "last": "0.2.25",
             "started": "2024-11-28",
             "ended": "2025-01-19",
             "current": false,
@@ -3600,8 +3600,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(171, <LimitedSpecialsListingModel>{
-            "first": "O2.23",
-            "last": "O2.25",
+            "first": "0.2.23",
+            "last": "0.2.25",
             "started": "2024-11-28",
             "ended": "2025-01-19",
             "current": false,
@@ -3621,8 +3621,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1450
         }),
         new LimitedSpecialsListingBase(172, <LimitedSpecialsListingModel>{
-            "first": "O2.23",
-            "last": "O2.25",
+            "first": "0.2.23",
+            "last": "0.2.25",
             "started": "2024-11-28",
             "ended": "2025-01-19",
             "current": false,
@@ -3642,8 +3642,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4410
         }),
         new LimitedSpecialsListingBase(173, <LimitedSpecialsListingModel>{
-            "first": "O2.21",
-            "last": "O2.22b",
+            "first": "0.2.21",
+            "last": "0.2.22b",
             "started": "2024-11-14",
             "ended": "2024-11-28",
             "current": false,
@@ -3663,8 +3663,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2025
         }),
         new LimitedSpecialsListingBase(174, <LimitedSpecialsListingModel>{
-            "first": "O2.21",
-            "last": "O2.22b",
+            "first": "0.2.21",
+            "last": "0.2.22b",
             "started": "2024-11-14",
             "ended": "2024-11-28",
             "current": false,
@@ -3684,8 +3684,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(175, <LimitedSpecialsListingModel>{
-            "first": "O2.21",
-            "last": "O2.22b",
+            "first": "0.2.21",
+            "last": "0.2.22b",
             "started": "2024-11-14",
             "ended": "2024-11-28",
             "current": false,
@@ -3705,8 +3705,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1200
         }),
         new LimitedSpecialsListingBase(176, <LimitedSpecialsListingModel>{
-            "first": "O2.21",
-            "last": "O2.22b",
+            "first": "0.2.21",
+            "last": "0.2.22b",
             "started": "2024-11-14",
             "ended": "2024-11-28",
             "current": false,
@@ -3726,8 +3726,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1740
         }),
         new LimitedSpecialsListingBase(177, <LimitedSpecialsListingModel>{
-            "first": "O2.21",
-            "last": "O2.22b",
+            "first": "0.2.21",
+            "last": "0.2.22b",
             "started": "2024-11-14",
             "ended": "2024-11-28",
             "current": false,
@@ -3747,8 +3747,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(178, <LimitedSpecialsListingModel>{
-            "first": "O2.21",
-            "last": "O2.22b",
+            "first": "0.2.21",
+            "last": "0.2.22b",
             "started": "2024-11-14",
             "ended": "2024-11-28",
             "current": false,
@@ -3768,8 +3768,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(179, <LimitedSpecialsListingModel>{
-            "first": "O2.21",
-            "last": "O2.22b",
+            "first": "0.2.21",
+            "last": "0.2.22b",
             "started": "2024-11-14",
             "ended": "2024-11-28",
             "current": false,
@@ -3789,8 +3789,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1770
         }),
         new LimitedSpecialsListingBase(180, <LimitedSpecialsListingModel>{
-            "first": "O2.21",
-            "last": "O2.22b",
+            "first": "0.2.21",
+            "last": "0.2.22b",
             "started": "2024-11-14",
             "ended": "2024-11-28",
             "current": false,
@@ -3810,8 +3810,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3555
         }),
         new LimitedSpecialsListingBase(181, <LimitedSpecialsListingModel>{
-            "first": "O2.20",
-            "last": "O2.20b",
+            "first": "0.2.20",
+            "last": "0.2.20b",
             "started": "2024-11-07",
             "ended": "2024-11-14",
             "current": false,
@@ -3831,8 +3831,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(182, <LimitedSpecialsListingModel>{
-            "first": "O2.20",
-            "last": "O2.20b",
+            "first": "0.2.20",
+            "last": "0.2.20b",
             "started": "2024-11-07",
             "ended": "2024-11-14",
             "current": false,
@@ -3852,8 +3852,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2375
         }),
         new LimitedSpecialsListingBase(183, <LimitedSpecialsListingModel>{
-            "first": "O2.20",
-            "last": "O2.20b",
+            "first": "0.2.20",
+            "last": "0.2.20b",
             "started": "2024-11-07",
             "ended": "2024-11-14",
             "current": false,
@@ -3873,8 +3873,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1640
         }),
         new LimitedSpecialsListingBase(184, <LimitedSpecialsListingModel>{
-            "first": "O2.20",
-            "last": "O2.20b",
+            "first": "0.2.20",
+            "last": "0.2.20b",
             "started": "2024-11-07",
             "ended": "2024-11-14",
             "current": false,
@@ -3894,8 +3894,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2450
         }),
         new LimitedSpecialsListingBase(185, <LimitedSpecialsListingModel>{
-            "first": "O2.20",
-            "last": "O2.20b",
+            "first": "0.2.20",
+            "last": "0.2.20b",
             "started": "2024-11-07",
             "ended": "2024-11-14",
             "current": false,
@@ -3915,8 +3915,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5850
         }),
         new LimitedSpecialsListingBase(186, <LimitedSpecialsListingModel>{
-            "first": "O2.20",
-            "last": "O2.20b",
+            "first": "0.2.20",
+            "last": "0.2.20b",
             "started": "2024-11-07",
             "ended": "2024-11-14",
             "current": false,
@@ -3936,8 +3936,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2425
         }),
         new LimitedSpecialsListingBase(187, <LimitedSpecialsListingModel>{
-            "first": "O2.20",
-            "last": "O2.20b",
+            "first": "0.2.20",
+            "last": "0.2.20b",
             "started": "2024-11-07",
             "ended": "2024-11-14",
             "current": false,
@@ -3957,8 +3957,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1392
         }),
         new LimitedSpecialsListingBase(188, <LimitedSpecialsListingModel>{
-            "first": "O2.12b",
-            "last": "O2.12b",
+            "first": "0.2.12b",
+            "last": "0.2.12b",
             "started": "2024-08-10",
             "ended": "2024-11-07",
             "current": false,
@@ -3978,8 +3978,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 9450
         }),
         new LimitedSpecialsListingBase(189, <LimitedSpecialsListingModel>{
-            "first": "O2.12b",
-            "last": "O2.12b",
+            "first": "0.2.12b",
+            "last": "0.2.12b",
             "started": "2024-08-10",
             "ended": "2024-11-07",
             "current": false,
@@ -3999,8 +3999,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3060
         }),
         new LimitedSpecialsListingBase(190, <LimitedSpecialsListingModel>{
-            "first": "O2.12b",
-            "last": "O2.12b",
+            "first": "0.2.12b",
+            "last": "0.2.12b",
             "started": "2024-08-10",
             "ended": "2024-11-07",
             "current": false,
@@ -4020,8 +4020,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2610
         }),
         new LimitedSpecialsListingBase(191, <LimitedSpecialsListingModel>{
-            "first": "O2.12b",
-            "last": "O2.12b",
+            "first": "0.2.12b",
+            "last": "0.2.12b",
             "started": "2024-08-10",
             "ended": "2024-11-07",
             "current": false,
@@ -4041,8 +4041,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1975
         }),
         new LimitedSpecialsListingBase(192, <LimitedSpecialsListingModel>{
-            "first": "O2.12b",
-            "last": "O2.12b",
+            "first": "0.2.12b",
+            "last": "0.2.12b",
             "started": "2024-08-10",
             "ended": "2024-11-07",
             "current": false,
@@ -4062,8 +4062,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1800
         }),
         new LimitedSpecialsListingBase(193, <LimitedSpecialsListingModel>{
-            "first": "O2.12b",
-            "last": "O2.12b",
+            "first": "0.2.12b",
+            "last": "0.2.12b",
             "started": "2024-08-10",
             "ended": "2024-11-07",
             "current": false,
@@ -4083,8 +4083,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(194, <LimitedSpecialsListingModel>{
-            "first": "O2.12b",
-            "last": "O2.12b",
+            "first": "0.2.12b",
+            "last": "0.2.12b",
             "started": "2024-08-10",
             "ended": "2024-11-07",
             "current": false,
@@ -4104,8 +4104,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4080
         }),
         new LimitedSpecialsListingBase(195, <LimitedSpecialsListingModel>{
-            "first": "O2.12b",
-            "last": "O2.12b",
+            "first": "0.2.12b",
+            "last": "0.2.12b",
             "started": "2024-08-10",
             "ended": "2024-11-07",
             "current": false,
@@ -4125,8 +4125,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4440
         }),
         new LimitedSpecialsListingBase(196, <LimitedSpecialsListingModel>{
-            "first": "O2.1a",
-            "last": "O2.12a",
+            "first": "0.2.1a",
+            "last": "0.2.12a",
             "started": "2024-06-20",
             "ended": "2024-08-10",
             "current": false,
@@ -4146,8 +4146,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1360
         }),
         new LimitedSpecialsListingBase(197, <LimitedSpecialsListingModel>{
-            "first": "O2.1a",
-            "last": "O2.12a",
+            "first": "0.2.1a",
+            "last": "0.2.12a",
             "started": "2024-06-20",
             "ended": "2024-08-10",
             "current": false,
@@ -4167,8 +4167,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4950
         }),
         new LimitedSpecialsListingBase(198, <LimitedSpecialsListingModel>{
-            "first": "O2.1a",
-            "last": "O2.12a",
+            "first": "0.2.1a",
+            "last": "0.2.12a",
             "started": "2024-06-20",
             "ended": "2024-08-10",
             "current": false,
@@ -4188,8 +4188,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(199, <LimitedSpecialsListingModel>{
-            "first": "O2.1a",
-            "last": "O2.12a",
+            "first": "0.2.1a",
+            "last": "0.2.12a",
             "started": "2024-06-20",
             "ended": "2024-08-10",
             "current": false,
@@ -4209,8 +4209,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2450
         }),
         new LimitedSpecialsListingBase(200, <LimitedSpecialsListingModel>{
-            "first": "O2.1a",
-            "last": "O2.12a",
+            "first": "0.2.1a",
+            "last": "0.2.12a",
             "started": "2024-06-20",
             "ended": "2024-08-10",
             "current": false,
@@ -4230,8 +4230,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2700
         }),
         new LimitedSpecialsListingBase(201, <LimitedSpecialsListingModel>{
-            "first": "O2.1a",
-            "last": "O2.12a",
+            "first": "0.2.1a",
+            "last": "0.2.12a",
             "started": "2024-06-20",
             "ended": "2024-08-10",
             "current": false,
@@ -4251,8 +4251,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1900
         }),
         new LimitedSpecialsListingBase(202, <LimitedSpecialsListingModel>{
-            "first": "O2.1a",
-            "last": "O2.12a",
+            "first": "0.2.1a",
+            "last": "0.2.12a",
             "started": "2024-06-20",
             "ended": "2024-08-10",
             "current": false,
@@ -4272,8 +4272,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(203, <LimitedSpecialsListingModel>{
-            "first": "O2.1a",
-            "last": "O2.12a",
+            "first": "0.2.1a",
+            "last": "0.2.12a",
             "started": "2024-06-20",
             "ended": "2024-08-10",
             "current": false,
@@ -4293,8 +4293,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3395
         }),
         new LimitedSpecialsListingBase(204, <LimitedSpecialsListingModel>{
-            "first": "O2.1",
-            "last": "O2.1",
+            "first": "0.2.1",
+            "last": "0.2.1",
             "started": "2024-06-08",
             "ended": "2024-06-20",
             "current": false,
@@ -4314,8 +4314,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1694
         }),
         new LimitedSpecialsListingBase(205, <LimitedSpecialsListingModel>{
-            "first": "O2.1",
-            "last": "O2.1",
+            "first": "0.2.1",
+            "last": "0.2.1",
             "started": "2024-06-08",
             "ended": "2024-06-20",
             "current": false,
@@ -4335,8 +4335,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(206, <LimitedSpecialsListingModel>{
-            "first": "O2.1",
-            "last": "O2.1",
+            "first": "0.2.1",
+            "last": "0.2.1",
             "started": "2024-06-08",
             "ended": "2024-06-20",
             "current": false,
@@ -4356,8 +4356,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(207, <LimitedSpecialsListingModel>{
-            "first": "O2.1",
-            "last": "O2.1",
+            "first": "0.2.1",
+            "last": "0.2.1",
             "started": "2024-06-08",
             "ended": "2024-06-20",
             "current": false,
@@ -4377,8 +4377,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2300
         }),
         new LimitedSpecialsListingBase(208, <LimitedSpecialsListingModel>{
-            "first": "O2.1",
-            "last": "O2.1",
+            "first": "0.2.1",
+            "last": "0.2.1",
             "started": "2024-06-08",
             "ended": "2024-06-20",
             "current": false,
@@ -4398,8 +4398,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1380
         }),
         new LimitedSpecialsListingBase(209, <LimitedSpecialsListingModel>{
-            "first": "O2.1",
-            "last": "O2.1",
+            "first": "0.2.1",
+            "last": "0.2.1",
             "started": "2024-06-08",
             "ended": "2024-06-20",
             "current": false,
@@ -4419,8 +4419,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 8505
         }),
         new LimitedSpecialsListingBase(210, <LimitedSpecialsListingModel>{
-            "first": "O2.1",
-            "last": "O2.1",
+            "first": "0.2.1",
+            "last": "0.2.1",
             "started": "2024-06-08",
             "ended": "2024-06-20",
             "current": false,
@@ -4440,8 +4440,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(211, <LimitedSpecialsListingModel>{
-            "first": "O2.1",
-            "last": "O2.1",
+            "first": "0.2.1",
+            "last": "0.2.1",
             "started": "2024-06-08",
             "ended": "2024-06-20",
             "current": false,
@@ -4461,8 +4461,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1450
         }),
         new LimitedSpecialsListingBase(212, <LimitedSpecialsListingModel>{
-            "first": "O2.08",
-            "last": "O2.09a",
+            "first": "0.2.08",
+            "last": "0.2.09a",
             "started": "2024-05-10",
             "ended": "2024-06-08",
             "current": false,
@@ -4482,8 +4482,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1740
         }),
         new LimitedSpecialsListingBase(213, <LimitedSpecialsListingModel>{
-            "first": "O2.08",
-            "last": "O2.09a",
+            "first": "0.2.08",
+            "last": "0.2.09a",
             "started": "2024-05-10",
             "ended": "2024-06-08",
             "current": false,
@@ -4503,8 +4503,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(214, <LimitedSpecialsListingModel>{
-            "first": "O2.08",
-            "last": "O2.09a",
+            "first": "0.2.08",
+            "last": "0.2.09a",
             "started": "2024-05-10",
             "ended": "2024-06-08",
             "current": false,
@@ -4524,8 +4524,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2520
         }),
         new LimitedSpecialsListingBase(215, <LimitedSpecialsListingModel>{
-            "first": "O2.08",
-            "last": "O2.09a",
+            "first": "0.2.08",
+            "last": "0.2.09a",
             "started": "2024-05-10",
             "ended": "2024-06-08",
             "current": false,
@@ -4545,8 +4545,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 7900
         }),
         new LimitedSpecialsListingBase(216, <LimitedSpecialsListingModel>{
-            "first": "O2.08",
-            "last": "O2.09a",
+            "first": "0.2.08",
+            "last": "0.2.09a",
             "started": "2024-05-10",
             "ended": "2024-06-08",
             "current": false,
@@ -4566,8 +4566,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1420
         }),
         new LimitedSpecialsListingBase(217, <LimitedSpecialsListingModel>{
-            "first": "O2.08",
-            "last": "O2.09a",
+            "first": "0.2.08",
+            "last": "0.2.09a",
             "started": "2024-05-10",
             "ended": "2024-06-08",
             "current": false,
@@ -4587,8 +4587,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2375
         }),
         new LimitedSpecialsListingBase(218, <LimitedSpecialsListingModel>{
-            "first": "O2.08",
-            "last": "O2.09a",
+            "first": "0.2.08",
+            "last": "0.2.09a",
             "started": "2024-05-10",
             "ended": "2024-06-08",
             "current": false,
@@ -4608,8 +4608,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4365
         }),
         new LimitedSpecialsListingBase(219, <LimitedSpecialsListingModel>{
-            "first": "O2.08",
-            "last": "O2.09a",
+            "first": "0.2.08",
+            "last": "0.2.09a",
             "started": "2024-05-10",
             "ended": "2024-06-08",
             "current": false,
@@ -4629,8 +4629,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(220, <LimitedSpecialsListingModel>{
-            "first": "O2.04",
-            "last": "O2.07",
+            "first": "0.2.04",
+            "last": "0.2.07",
             "started": "2024-03-15",
             "ended": "2024-05-10",
             "current": false,
@@ -4650,8 +4650,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4600
         }),
         new LimitedSpecialsListingBase(221, <LimitedSpecialsListingModel>{
-            "first": "O2.04",
-            "last": "O2.07",
+            "first": "0.2.04",
+            "last": "0.2.07",
             "started": "2024-03-15",
             "ended": "2024-05-10",
             "current": false,
@@ -4671,8 +4671,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(222, <LimitedSpecialsListingModel>{
-            "first": "O2.04",
-            "last": "O2.07",
+            "first": "0.2.04",
+            "last": "0.2.07",
             "started": "2024-03-15",
             "ended": "2024-05-10",
             "current": false,
@@ -4692,8 +4692,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3900
         }),
         new LimitedSpecialsListingBase(223, <LimitedSpecialsListingModel>{
-            "first": "O2.04",
-            "last": "O2.07",
+            "first": "0.2.04",
+            "last": "0.2.07",
             "started": "2024-03-15",
             "ended": "2024-05-10",
             "current": false,
@@ -4713,8 +4713,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1550
         }),
         new LimitedSpecialsListingBase(224, <LimitedSpecialsListingModel>{
-            "first": "O2.04",
-            "last": "O2.07",
+            "first": "0.2.04",
+            "last": "0.2.07",
             "started": "2024-03-15",
             "ended": "2024-05-10",
             "current": false,
@@ -4734,8 +4734,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1500
         }),
         new LimitedSpecialsListingBase(225, <LimitedSpecialsListingModel>{
-            "first": "O2.04",
-            "last": "O2.07",
+            "first": "0.2.04",
+            "last": "0.2.07",
             "started": "2024-03-15",
             "ended": "2024-05-10",
             "current": false,
@@ -4755,8 +4755,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1380
         }),
         new LimitedSpecialsListingBase(226, <LimitedSpecialsListingModel>{
-            "first": "O2.04",
-            "last": "O2.07",
+            "first": "0.2.04",
+            "last": "0.2.07",
             "started": "2024-03-15",
             "ended": "2024-05-10",
             "current": false,
@@ -4776,8 +4776,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5850
         }),
         new LimitedSpecialsListingBase(227, <LimitedSpecialsListingModel>{
-            "first": "O2.04",
-            "last": "O2.07",
+            "first": "0.2.04",
+            "last": "0.2.07",
             "started": "2024-03-15",
             "ended": "2024-05-10",
             "current": false,
@@ -4797,8 +4797,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(228, <LimitedSpecialsListingModel>{
-            "first": "O2.02",
-            "last": "O2.03",
+            "first": "0.2.02",
+            "last": "0.2.03",
             "started": "2024-03-01",
             "ended": "2024-03-15",
             "current": false,
@@ -4818,8 +4818,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(229, <LimitedSpecialsListingModel>{
-            "first": "O2.02",
-            "last": "O2.03",
+            "first": "0.2.02",
+            "last": "0.2.03",
             "started": "2024-03-01",
             "ended": "2024-03-15",
             "current": false,
@@ -4839,8 +4839,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(230, <LimitedSpecialsListingModel>{
-            "first": "O2.02",
-            "last": "O2.03",
+            "first": "0.2.02",
+            "last": "0.2.03",
             "started": "2024-03-01",
             "ended": "2024-03-15",
             "current": false,
@@ -4860,8 +4860,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(231, <LimitedSpecialsListingModel>{
-            "first": "O2.02",
-            "last": "O2.03",
+            "first": "0.2.02",
+            "last": "0.2.03",
             "started": "2024-03-01",
             "ended": "2024-03-15",
             "current": false,
@@ -4881,8 +4881,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2940
         }),
         new LimitedSpecialsListingBase(232, <LimitedSpecialsListingModel>{
-            "first": "O2.02",
-            "last": "O2.03",
+            "first": "0.2.02",
+            "last": "0.2.03",
             "started": "2024-03-01",
             "ended": "2024-03-15",
             "current": false,
@@ -4902,8 +4902,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 6960
         }),
         new LimitedSpecialsListingBase(233, <LimitedSpecialsListingModel>{
-            "first": "O2.02",
-            "last": "O2.03",
+            "first": "0.2.02",
+            "last": "0.2.03",
             "started": "2024-03-01",
             "ended": "2024-03-15",
             "current": false,
@@ -4923,8 +4923,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3496
         }),
         new LimitedSpecialsListingBase(234, <LimitedSpecialsListingModel>{
-            "first": "O2.02",
-            "last": "O2.03",
+            "first": "0.2.02",
+            "last": "0.2.03",
             "started": "2024-03-01",
             "ended": "2024-03-15",
             "current": false,
@@ -4944,8 +4944,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5
         }),
         new LimitedSpecialsListingBase(235, <LimitedSpecialsListingModel>{
-            "first": "O2.02",
-            "last": "O2.03",
+            "first": "0.2.02",
+            "last": "0.2.03",
             "started": "2024-03-01",
             "ended": "2024-03-15",
             "current": false,
@@ -4965,8 +4965,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5772
         }),
         new LimitedSpecialsListingBase(236, <LimitedSpecialsListingModel>{
-            "first": "O2.00",
-            "last": "O2.01a",
+            "first": "0.2.00",
+            "last": "0.2.01a",
             "started": "2024-02-16",
             "ended": "2024-03-01",
             "current": false,
@@ -4986,8 +4986,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(237, <LimitedSpecialsListingModel>{
-            "first": "O2.00",
-            "last": "O2.01a",
+            "first": "0.2.00",
+            "last": "0.2.01a",
             "started": "2024-02-16",
             "ended": "2024-03-01",
             "current": false,
@@ -5007,8 +5007,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(238, <LimitedSpecialsListingModel>{
-            "first": "O2.00",
-            "last": "O2.01a",
+            "first": "0.2.00",
+            "last": "0.2.01a",
             "started": "2024-02-16",
             "ended": "2024-03-01",
             "current": false,
@@ -5028,8 +5028,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(239, <LimitedSpecialsListingModel>{
-            "first": "O2.00",
-            "last": "O2.01a",
+            "first": "0.2.00",
+            "last": "0.2.01a",
             "started": "2024-02-16",
             "ended": "2024-03-01",
             "current": false,
@@ -5049,8 +5049,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(240, <LimitedSpecialsListingModel>{
-            "first": "O2.00",
-            "last": "O2.01a",
+            "first": "0.2.00",
+            "last": "0.2.01a",
             "started": "2024-02-16",
             "ended": "2024-03-01",
             "current": false,
@@ -5070,8 +5070,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1900
         }),
         new LimitedSpecialsListingBase(241, <LimitedSpecialsListingModel>{
-            "first": "O2.00",
-            "last": "O2.01a",
+            "first": "0.2.00",
+            "last": "0.2.01a",
             "started": "2024-02-16",
             "ended": "2024-03-01",
             "current": false,
@@ -5091,8 +5091,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(242, <LimitedSpecialsListingModel>{
-            "first": "O2.00",
-            "last": "O2.01a",
+            "first": "0.2.00",
+            "last": "0.2.01a",
             "started": "2024-02-16",
             "ended": "2024-03-01",
             "current": false,
@@ -5112,8 +5112,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4365
         }),
         new LimitedSpecialsListingBase(243, <LimitedSpecialsListingModel>{
-            "first": "O2.00",
-            "last": "O2.01a",
+            "first": "0.2.00",
+            "last": "0.2.01a",
             "started": "2024-02-16",
             "ended": "2024-03-01",
             "current": false,
@@ -5133,8 +5133,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 9570
         }),
         new LimitedSpecialsListingBase(244, <LimitedSpecialsListingModel>{
-            "first": "O1.91a",
-            "last": "O1.91a",
+            "first": "0.1.91a",
+            "last": "0.1.91a",
             "started": "2023-10-21",
             "ended": "2024-02-16",
             "current": false,
@@ -5154,8 +5154,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4000
         }),
         new LimitedSpecialsListingBase(245, <LimitedSpecialsListingModel>{
-            "first": "O1.91a",
-            "last": "O1.91a",
+            "first": "0.1.91a",
+            "last": "0.1.91a",
             "started": "2023-10-21",
             "ended": "2024-02-16",
             "current": false,
@@ -5175,8 +5175,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(246, <LimitedSpecialsListingModel>{
-            "first": "O1.91a",
-            "last": "O1.91a",
+            "first": "0.1.91a",
+            "last": "0.1.91a",
             "started": "2023-10-21",
             "ended": "2024-02-16",
             "current": false,
@@ -5196,8 +5196,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4950
         }),
         new LimitedSpecialsListingBase(247, <LimitedSpecialsListingModel>{
-            "first": "O1.91a",
-            "last": "O1.91a",
+            "first": "0.1.91a",
+            "last": "0.1.91a",
             "started": "2023-10-21",
             "ended": "2024-02-16",
             "current": false,
@@ -5217,8 +5217,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2880
         }),
         new LimitedSpecialsListingBase(248, <LimitedSpecialsListingModel>{
-            "first": "O1.91a",
-            "last": "O1.91a",
+            "first": "0.1.91a",
+            "last": "0.1.91a",
             "started": "2023-10-21",
             "ended": "2024-02-16",
             "current": false,
@@ -5238,8 +5238,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(249, <LimitedSpecialsListingModel>{
-            "first": "O1.91a",
-            "last": "O1.91a",
+            "first": "0.1.91a",
+            "last": "0.1.91a",
             "started": "2023-10-21",
             "ended": "2024-02-16",
             "current": false,
@@ -5259,8 +5259,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2750
         }),
         new LimitedSpecialsListingBase(250, <LimitedSpecialsListingModel>{
-            "first": "O1.91a",
-            "last": "O1.91a",
+            "first": "0.1.91a",
+            "last": "0.1.91a",
             "started": "2023-10-21",
             "ended": "2024-02-16",
             "current": false,
@@ -5280,8 +5280,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3150
         }),
         new LimitedSpecialsListingBase(251, <LimitedSpecialsListingModel>{
-            "first": "O1.91a",
-            "last": "O1.91a",
+            "first": "0.1.91a",
+            "last": "0.1.91a",
             "started": "2023-10-21",
             "ended": "2024-02-16",
             "current": false,
@@ -5301,8 +5301,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 8
         }),
         new LimitedSpecialsListingBase(252, <LimitedSpecialsListingModel>{
-            "first": "O1.90",
-            "last": "O1.91",
+            "first": "0.1.90",
+            "last": "0.1.91",
             "started": "2023-09-16",
             "ended": "2023-10-21",
             "current": false,
@@ -5322,8 +5322,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5200
         }),
         new LimitedSpecialsListingBase(253, <LimitedSpecialsListingModel>{
-            "first": "O1.90",
-            "last": "O1.91",
+            "first": "0.1.90",
+            "last": "0.1.91",
             "started": "2023-09-16",
             "ended": "2023-10-21",
             "current": false,
@@ -5343,8 +5343,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(254, <LimitedSpecialsListingModel>{
-            "first": "O1.90",
-            "last": "O1.91",
+            "first": "0.1.90",
+            "last": "0.1.91",
             "started": "2023-09-16",
             "ended": "2023-10-21",
             "current": false,
@@ -5364,8 +5364,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3010
         }),
         new LimitedSpecialsListingBase(255, <LimitedSpecialsListingModel>{
-            "first": "O1.90",
-            "last": "O1.91",
+            "first": "0.1.90",
+            "last": "0.1.91",
             "started": "2023-09-16",
             "ended": "2023-10-21",
             "current": false,
@@ -5385,8 +5385,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4
         }),
         new LimitedSpecialsListingBase(256, <LimitedSpecialsListingModel>{
-            "first": "O1.90",
-            "last": "O1.91",
+            "first": "0.1.90",
+            "last": "0.1.91",
             "started": "2023-09-16",
             "ended": "2023-10-21",
             "current": false,
@@ -5406,8 +5406,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2950
         }),
         new LimitedSpecialsListingBase(257, <LimitedSpecialsListingModel>{
-            "first": "O1.90",
-            "last": "O1.91",
+            "first": "0.1.90",
+            "last": "0.1.91",
             "started": "2023-09-16",
             "ended": "2023-10-21",
             "current": false,
@@ -5427,8 +5427,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2375
         }),
         new LimitedSpecialsListingBase(258, <LimitedSpecialsListingModel>{
-            "first": "O1.90",
-            "last": "O1.91",
+            "first": "0.1.90",
+            "last": "0.1.91",
             "started": "2023-09-16",
             "ended": "2023-10-21",
             "current": false,
@@ -5448,8 +5448,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(259, <LimitedSpecialsListingModel>{
-            "first": "O1.90",
-            "last": "O1.91",
+            "first": "0.1.90",
+            "last": "0.1.91",
             "started": "2023-09-16",
             "ended": "2023-10-21",
             "current": false,
@@ -5469,8 +5469,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2100
         }),
         new LimitedSpecialsListingBase(260, <LimitedSpecialsListingModel>{
-            "first": "O1.88",
-            "last": "O1.89",
+            "first": "0.1.88",
+            "last": "0.1.89",
             "started": "2023-08-06",
             "ended": "2023-09-16",
             "current": false,
@@ -5490,8 +5490,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1240
         }),
         new LimitedSpecialsListingBase(261, <LimitedSpecialsListingModel>{
-            "first": "O1.88",
-            "last": "O1.89",
+            "first": "0.1.88",
+            "last": "0.1.89",
             "started": "2023-08-06",
             "ended": "2023-09-16",
             "current": false,
@@ -5511,8 +5511,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(262, <LimitedSpecialsListingModel>{
-            "first": "O1.88",
-            "last": "O1.89",
+            "first": "0.1.88",
+            "last": "0.1.89",
             "started": "2023-08-06",
             "ended": "2023-09-16",
             "current": false,
@@ -5532,8 +5532,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1850
         }),
         new LimitedSpecialsListingBase(263, <LimitedSpecialsListingModel>{
-            "first": "O1.88",
-            "last": "O1.89",
+            "first": "0.1.88",
+            "last": "0.1.89",
             "started": "2023-08-06",
             "ended": "2023-09-16",
             "current": false,
@@ -5553,8 +5553,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(264, <LimitedSpecialsListingModel>{
-            "first": "O1.88",
-            "last": "O1.89",
+            "first": "0.1.88",
+            "last": "0.1.89",
             "started": "2023-08-06",
             "ended": "2023-09-16",
             "current": false,
@@ -5574,8 +5574,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(265, <LimitedSpecialsListingModel>{
-            "first": "O1.88",
-            "last": "O1.89",
+            "first": "0.1.88",
+            "last": "0.1.89",
             "started": "2023-08-06",
             "ended": "2023-09-16",
             "current": false,
@@ -5595,8 +5595,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(266, <LimitedSpecialsListingModel>{
-            "first": "O1.88",
-            "last": "O1.89",
+            "first": "0.1.88",
+            "last": "0.1.89",
             "started": "2023-08-06",
             "ended": "2023-09-16",
             "current": false,
@@ -5616,8 +5616,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5
         }),
         new LimitedSpecialsListingBase(267, <LimitedSpecialsListingModel>{
-            "first": "O1.88",
-            "last": "O1.89",
+            "first": "0.1.88",
+            "last": "0.1.89",
             "started": "2023-08-06",
             "ended": "2023-09-16",
             "current": false,
@@ -5637,8 +5637,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3160
         }),
         new LimitedSpecialsListingBase(268, <LimitedSpecialsListingModel>{
-            "first": "O1.86",
-            "last": "O1.87a",
+            "first": "0.1.86",
+            "last": "0.1.87a",
             "started": "2023-06-30",
             "ended": "2023-08-06",
             "current": false,
@@ -5658,8 +5658,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(269, <LimitedSpecialsListingModel>{
-            "first": "O1.86",
-            "last": "O1.87a",
+            "first": "0.1.86",
+            "last": "0.1.87a",
             "started": "2023-06-30",
             "ended": "2023-08-06",
             "current": false,
@@ -5679,8 +5679,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1450
         }),
         new LimitedSpecialsListingBase(270, <LimitedSpecialsListingModel>{
-            "first": "O1.86",
-            "last": "O1.87a",
+            "first": "0.1.86",
+            "last": "0.1.87a",
             "started": "2023-06-30",
             "ended": "2023-08-06",
             "current": false,
@@ -5700,8 +5700,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 5340
         }),
         new LimitedSpecialsListingBase(271, <LimitedSpecialsListingModel>{
-            "first": "O1.86",
-            "last": "O1.87a",
+            "first": "0.1.86",
+            "last": "0.1.87a",
             "started": "2023-06-30",
             "ended": "2023-08-06",
             "current": false,
@@ -5721,8 +5721,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(272, <LimitedSpecialsListingModel>{
-            "first": "O1.86",
-            "last": "O1.87a",
+            "first": "0.1.86",
+            "last": "0.1.87a",
             "started": "2023-06-30",
             "ended": "2023-08-06",
             "current": false,
@@ -5742,8 +5742,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2250
         }),
         new LimitedSpecialsListingBase(273, <LimitedSpecialsListingModel>{
-            "first": "O1.86",
-            "last": "O1.87a",
+            "first": "0.1.86",
+            "last": "0.1.87a",
             "started": "2023-06-30",
             "ended": "2023-08-06",
             "current": false,
@@ -5763,8 +5763,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2250
         }),
         new LimitedSpecialsListingBase(274, <LimitedSpecialsListingModel>{
-            "first": "O1.86",
-            "last": "O1.87a",
+            "first": "0.1.86",
+            "last": "0.1.87a",
             "started": "2023-06-30",
             "ended": "2023-08-06",
             "current": false,
@@ -5784,8 +5784,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(275, <LimitedSpecialsListingModel>{
-            "first": "O1.86",
-            "last": "O1.87a",
+            "first": "0.1.86",
+            "last": "0.1.87a",
             "started": "2023-06-30",
             "ended": "2023-08-06",
             "current": false,
@@ -5805,8 +5805,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(276, <LimitedSpecialsListingModel>{
-            "first": "O1.81",
-            "last": "O1.85a",
+            "first": "0.1.81",
+            "last": "0.1.85a",
             "started": "2023-04-28",
             "ended": "2023-06-30",
             "current": false,
@@ -5826,8 +5826,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(277, <LimitedSpecialsListingModel>{
-            "first": "O1.81",
-            "last": "O1.85a",
+            "first": "0.1.81",
+            "last": "0.1.85a",
             "started": "2023-04-28",
             "ended": "2023-06-30",
             "current": false,
@@ -5847,8 +5847,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2700
         }),
         new LimitedSpecialsListingBase(278, <LimitedSpecialsListingModel>{
-            "first": "O1.81",
-            "last": "O1.85a",
+            "first": "0.1.81",
+            "last": "0.1.85a",
             "started": "2023-04-28",
             "ended": "2023-06-30",
             "current": false,
@@ -5868,8 +5868,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1830
         }),
         new LimitedSpecialsListingBase(279, <LimitedSpecialsListingModel>{
-            "first": "O1.81",
-            "last": "O1.85a",
+            "first": "0.1.81",
+            "last": "0.1.85a",
             "started": "2023-04-28",
             "ended": "2023-06-30",
             "current": false,
@@ -5889,8 +5889,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3160
         }),
         new LimitedSpecialsListingBase(280, <LimitedSpecialsListingModel>{
-            "first": "O1.81",
-            "last": "O1.85a",
+            "first": "0.1.81",
+            "last": "0.1.85a",
             "started": "2023-04-28",
             "ended": "2023-06-30",
             "current": false,
@@ -5910,8 +5910,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(281, <LimitedSpecialsListingModel>{
-            "first": "O1.81",
-            "last": "O1.85a",
+            "first": "0.1.81",
+            "last": "0.1.85a",
             "started": "2023-04-28",
             "ended": "2023-06-30",
             "current": false,
@@ -5931,8 +5931,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 4860
         }),
         new LimitedSpecialsListingBase(282, <LimitedSpecialsListingModel>{
-            "first": "O1.81",
-            "last": "O1.85a",
+            "first": "0.1.81",
+            "last": "0.1.85a",
             "started": "2023-04-28",
             "ended": "2023-06-30",
             "current": false,
@@ -5952,8 +5952,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(283, <LimitedSpecialsListingModel>{
-            "first": "O1.81",
-            "last": "O1.85a",
+            "first": "0.1.81",
+            "last": "0.1.85a",
             "started": "2023-04-28",
             "ended": "2023-06-30",
             "current": false,
@@ -5973,8 +5973,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(284, <LimitedSpecialsListingModel>{
-            "first": "2023-04-01",
-            "last": "2023-04-20",
+            "first": "0.1.79",
+            "last": "0.1.80a",
             "started": "2023-03-31",
             "ended": "2023-04-28",
             "current": false,
@@ -5994,8 +5994,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1200
         }),
         new LimitedSpecialsListingBase(285, <LimitedSpecialsListingModel>{
-            "first": "2023-04-01",
-            "last": "2023-04-20",
+            "first": "0.1.79",
+            "last": "0.1.80a",
             "started": "2023-03-31",
             "ended": "2023-04-28",
             "current": false,
@@ -6015,8 +6015,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 900
         }),
         new LimitedSpecialsListingBase(286, <LimitedSpecialsListingModel>{
-            "first": "2023-04-01",
-            "last": "2023-04-20",
+            "first": "0.1.79",
+            "last": "0.1.80a",
             "started": "2023-03-31",
             "ended": "2023-04-28",
             "current": false,
@@ -6036,8 +6036,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1852
         }),
         new LimitedSpecialsListingBase(287, <LimitedSpecialsListingModel>{
-            "first": "2023-04-01",
-            "last": "2023-04-20",
+            "first": "0.1.79",
+            "last": "0.1.80a",
             "started": "2023-03-31",
             "ended": "2023-04-28",
             "current": false,
@@ -6057,8 +6057,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2
         }),
         new LimitedSpecialsListingBase(288, <LimitedSpecialsListingModel>{
-            "first": "2023-04-01",
-            "last": "2023-04-20",
+            "first": "0.1.79",
+            "last": "0.1.80a",
             "started": "2023-03-31",
             "ended": "2023-04-28",
             "current": false,
@@ -6078,8 +6078,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1484
         }),
         new LimitedSpecialsListingBase(289, <LimitedSpecialsListingModel>{
-            "first": "2023-04-01",
-            "last": "2023-04-20",
+            "first": "0.1.79",
+            "last": "0.1.80a",
             "started": "2023-03-31",
             "ended": "2023-04-28",
             "current": false,
@@ -6099,8 +6099,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(290, <LimitedSpecialsListingModel>{
-            "first": "2023-04-01",
-            "last": "2023-04-20",
+            "first": "0.1.79",
+            "last": "0.1.80a",
             "started": "2023-03-31",
             "ended": "2023-04-28",
             "current": false,
@@ -6120,8 +6120,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(291, <LimitedSpecialsListingModel>{
-            "first": "2023-03-03",
-            "last": "2023-03-27",
+            "first": "0.1.77",
+            "last": "0.1.78c",
             "started": "2023-03-03",
             "ended": "2023-03-31",
             "current": false,
@@ -6141,8 +6141,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(292, <LimitedSpecialsListingModel>{
-            "first": "2023-03-03",
-            "last": "2023-03-27",
+            "first": "0.1.77",
+            "last": "0.1.78c",
             "started": "2023-03-03",
             "ended": "2023-03-31",
             "current": false,
@@ -6162,8 +6162,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1650
         }),
         new LimitedSpecialsListingBase(293, <LimitedSpecialsListingModel>{
-            "first": "2023-03-03",
-            "last": "2023-03-27",
+            "first": "0.1.77",
+            "last": "0.1.78c",
             "started": "2023-03-03",
             "ended": "2023-03-31",
             "current": false,
@@ -6183,8 +6183,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(294, <LimitedSpecialsListingModel>{
-            "first": "2023-03-03",
-            "last": "2023-03-27",
+            "first": "0.1.77",
+            "last": "0.1.78c",
             "started": "2023-03-03",
             "ended": "2023-03-31",
             "current": false,
@@ -6204,8 +6204,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 780
         }),
         new LimitedSpecialsListingBase(295, <LimitedSpecialsListingModel>{
-            "first": "2023-03-03",
-            "last": "2023-03-27",
+            "first": "0.1.77",
+            "last": "0.1.78c",
             "started": "2023-03-03",
             "ended": "2023-03-31",
             "current": false,
@@ -6225,8 +6225,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2370
         }),
         new LimitedSpecialsListingBase(296, <LimitedSpecialsListingModel>{
-            "first": "2023-03-03",
-            "last": "2023-03-27",
+            "first": "0.1.77",
+            "last": "0.1.78c",
             "started": "2023-03-03",
             "ended": "2023-03-31",
             "current": false,
@@ -6246,8 +6246,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(297, <LimitedSpecialsListingModel>{
-            "first": "2023-02-23",
-            "last": "2023-02-25",
+            "first": "0.1.76",
+            "last": "0.1.76a",
             "started": "2023-02-23",
             "ended": "2023-03-03",
             "current": false,
@@ -6267,8 +6267,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(298, <LimitedSpecialsListingModel>{
-            "first": "2023-02-23",
-            "last": "2023-02-25",
+            "first": "0.1.76",
+            "last": "0.1.76a",
             "started": "2023-02-23",
             "ended": "2023-03-03",
             "current": false,
@@ -6288,8 +6288,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 3
         }),
         new LimitedSpecialsListingBase(299, <LimitedSpecialsListingModel>{
-            "first": "2023-02-23",
-            "last": "2023-02-25",
+            "first": "0.1.76",
+            "last": "0.1.76a",
             "started": "2023-02-23",
             "ended": "2023-03-03",
             "current": false,
@@ -6309,8 +6309,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(300, <LimitedSpecialsListingModel>{
-            "first": "2023-02-23",
-            "last": "2023-02-25",
+            "first": "0.1.76",
+            "last": "0.1.76a",
             "started": "2023-02-23",
             "ended": "2023-03-03",
             "current": false,
@@ -6330,8 +6330,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 11800
         }),
         new LimitedSpecialsListingBase(301, <LimitedSpecialsListingModel>{
-            "first": "2023-02-23",
-            "last": "2023-02-25",
+            "first": "0.1.76",
+            "last": "0.1.76a",
             "started": "2023-02-23",
             "ended": "2023-03-03",
             "current": false,
@@ -6351,8 +6351,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2400
         }),
         new LimitedSpecialsListingBase(302, <LimitedSpecialsListingModel>{
-            "first": "2023-02-23",
-            "last": "2023-02-25",
+            "first": "0.1.76",
+            "last": "0.1.76a",
             "started": "2023-02-23",
             "ended": "2023-03-03",
             "current": false,
@@ -6372,8 +6372,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(303, <LimitedSpecialsListingModel>{
-            "first": "2023-02-11",
-            "last": "2023-02-14",
+            "first": "0.1.75",
+            "last": "0.1.75b",
             "started": "2023-02-10",
             "ended": "2023-02-23",
             "current": false,
@@ -6393,8 +6393,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1900
         }),
         new LimitedSpecialsListingBase(304, <LimitedSpecialsListingModel>{
-            "first": "2023-02-11",
-            "last": "2023-02-14",
+            "first": "0.1.75",
+            "last": "0.1.75b",
             "started": "2023-02-10",
             "ended": "2023-02-23",
             "current": false,
@@ -6414,8 +6414,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1975
         }),
         new LimitedSpecialsListingBase(305, <LimitedSpecialsListingModel>{
-            "first": "2023-02-11",
-            "last": "2023-02-14",
+            "first": "0.1.75",
+            "last": "0.1.75b",
             "started": "2023-02-10",
             "ended": "2023-02-23",
             "current": false,
@@ -6435,8 +6435,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(306, <LimitedSpecialsListingModel>{
-            "first": "2023-02-11",
-            "last": "2023-02-14",
+            "first": "0.1.75",
+            "last": "0.1.75b",
             "started": "2023-02-10",
             "ended": "2023-02-23",
             "current": false,
@@ -6456,8 +6456,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 11800
         }),
         new LimitedSpecialsListingBase(307, <LimitedSpecialsListingModel>{
-            "first": "2023-02-11",
-            "last": "2023-02-14",
+            "first": "0.1.75",
+            "last": "0.1.75b",
             "started": "2023-02-10",
             "ended": "2023-02-23",
             "current": false,
@@ -6477,8 +6477,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(308, <LimitedSpecialsListingModel>{
-            "first": "2023-02-11",
-            "last": "2023-02-14",
+            "first": "0.1.75",
+            "last": "0.1.75b",
             "started": "2023-02-10",
             "ended": "2023-02-23",
             "current": false,
@@ -6498,8 +6498,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(309, <LimitedSpecialsListingModel>{
-            "first": "2023-02-11",
-            "last": "2023-02-14",
+            "first": "0.1.75",
+            "last": "0.1.75b",
             "started": "2023-02-10",
             "ended": "2023-02-23",
             "current": false,
@@ -6519,8 +6519,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(310, <LimitedSpecialsListingModel>{
-            "first": "2023-01-30",
-            "last": "2023-01-30",
+            "first": "0.1.74",
+            "last": "0.1.74",
             "started": "2023-01-30",
             "ended": "2023-02-10",
             "current": false,
@@ -6540,8 +6540,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2850
         }),
         new LimitedSpecialsListingBase(311, <LimitedSpecialsListingModel>{
-            "first": "2023-01-30",
-            "last": "2023-01-30",
+            "first": "0.1.74",
+            "last": "0.1.74",
             "started": "2023-01-30",
             "ended": "2023-02-10",
             "current": false,
@@ -6561,8 +6561,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(312, <LimitedSpecialsListingModel>{
-            "first": "2023-01-30",
-            "last": "2023-01-30",
+            "first": "0.1.74",
+            "last": "0.1.74",
             "started": "2023-01-30",
             "ended": "2023-02-10",
             "current": false,
@@ -6582,8 +6582,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2320
         }),
         new LimitedSpecialsListingBase(313, <LimitedSpecialsListingModel>{
-            "first": "2023-01-10",
-            "last": "2023-01-19",
+            "first": "0.1.72",
+            "last": "0.1.73",
             "started": "2023-01-10",
             "ended": "2023-01-30",
             "current": false,
@@ -6603,8 +6603,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(314, <LimitedSpecialsListingModel>{
-            "first": "2023-01-10",
-            "last": "2023-01-19",
+            "first": "0.1.72",
+            "last": "0.1.73",
             "started": "2023-01-10",
             "ended": "2023-01-30",
             "current": false,
@@ -6624,8 +6624,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(315, <LimitedSpecialsListingModel>{
-            "first": "2023-01-10",
-            "last": "2023-01-19",
+            "first": "0.1.72",
+            "last": "0.1.73",
             "started": "2023-01-10",
             "ended": "2023-01-30",
             "current": false,
@@ -6645,8 +6645,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(316, <LimitedSpecialsListingModel>{
-            "first": "2023-01-10",
-            "last": "2023-01-19",
+            "first": "0.1.72",
+            "last": "0.1.73",
             "started": "2023-01-10",
             "ended": "2023-01-30",
             "current": false,
@@ -6666,8 +6666,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(317, <LimitedSpecialsListingModel>{
-            "first": "2023-01-10",
-            "last": "2023-01-19",
+            "first": "0.1.72",
+            "last": "0.1.73",
             "started": "2023-01-10",
             "ended": "2023-01-30",
             "current": false,
@@ -6687,8 +6687,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2400
         }),
         new LimitedSpecialsListingBase(318, <LimitedSpecialsListingModel>{
-            "first": "2022-09-15",
-            "last": "2022-12-27",
+            "first": "0.1.61a",
+            "last": "0.1.71a",
             "started": "2022-09-15",
             "ended": "2023-01-10",
             "current": false,
@@ -6708,8 +6708,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1800
         }),
         new LimitedSpecialsListingBase(319, <LimitedSpecialsListingModel>{
-            "first": "2022-09-15",
-            "last": "2022-12-27",
+            "first": "0.1.61a",
+            "last": "0.1.71a",
             "started": "2022-09-15",
             "ended": "2023-01-10",
             "current": false,
@@ -6729,8 +6729,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(320, <LimitedSpecialsListingModel>{
-            "first": "2022-09-15",
-            "last": "2022-12-27",
+            "first": "0.1.61a",
+            "last": "0.1.71a",
             "started": "2022-09-15",
             "ended": "2023-01-10",
             "current": false,
@@ -6750,8 +6750,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 2250
         }),
         new LimitedSpecialsListingBase(321, <LimitedSpecialsListingModel>{
-            "first": "2022-07-12",
-            "last": "2022-08-12",
+            "first": "0.1.60",
+            "last": "0.1.61",
             "started": "2022-07-11",
             "ended": "2022-09-15",
             "current": false,
@@ -6771,8 +6771,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": undefined
         }),
         new LimitedSpecialsListingBase(322, <LimitedSpecialsListingModel>{
-            "first": "2022-07-12",
-            "last": "2022-08-12",
+            "first": "0.1.60",
+            "last": "0.1.61",
             "started": "2022-07-11",
             "ended": "2022-09-15",
             "current": false,
@@ -6792,8 +6792,8 @@ export const initLimitedSpecialsListingRepo = () => {
             "total": 1950
         }),
         new LimitedSpecialsListingBase(323, <LimitedSpecialsListingModel>{
-            "first": "2022-07-12",
-            "last": "2022-08-12",
+            "first": "0.1.60",
+            "last": "0.1.61",
             "started": "2022-07-11",
             "ended": "2022-09-15",
             "current": false,
