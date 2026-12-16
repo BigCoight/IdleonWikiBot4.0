@@ -78,6 +78,9 @@ class CardPackOdds(RolledCard):
     reads_cards: list[str] = []
     reads_slots: list[Count] = []
 
+    class Meta:
+        hide = ("reads_cards", "reads_slots")
+
     def render(self) -> str:
         return f"{self.pack} {self.roll}: {self.item}"
 

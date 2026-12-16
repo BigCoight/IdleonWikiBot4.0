@@ -33,4 +33,4 @@ class FriendBonusOffer(Model):
     formula: str
 
     class Meta:
-        hide = ("index",)
+        hide = ("index", "server_read")

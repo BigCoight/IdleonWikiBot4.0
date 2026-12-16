@@ -30,7 +30,7 @@ class GamingPaletteRow(GamingPaletteModel, WordsInBonus):
     read: bool | None = None
 
     class Meta(GamingPaletteModel.Meta):
-        hide = ("row",)
+        hide = ("row", "read")
 
 
 class GamingPalette(Combined[GamingPaletteRow]):

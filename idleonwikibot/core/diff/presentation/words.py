@@ -18,12 +18,12 @@ _WORDS = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 
 #: The words that make a field bookkeeping rather than a value: where a row
 #: sits, what it is keyed or referenced by, where it came from, which of the
-#: game's code blocks computes it. Read as whole words of the field's name
+#: game's code blocks computes it or reads it. Read as whole words of the field's name
 #: (``map_index``, ``companion_id``), never as substrings.
 INTERNAL_KINDS = frozenset({
     "block", "code", "id", "ids", "idx", "index", "internal", "key", "keys", "order",
-    "origin", "pos", "position", "ref", "reference", "references", "route",
-    "routes", "row", "slot", "source", "sources",
+    "origin", "pos", "position", "read", "reads", "ref", "reference", "references",
+    "route", "routes", "row", "slot", "source", "sources",
 })
 
 
