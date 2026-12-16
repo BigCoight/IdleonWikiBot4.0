@@ -14,7 +14,6 @@ from idleonwikibot.models.world_7.ore_muncher import (
     OreMuncherExpFormula as OreMuncherExpFormula,
 )
 from idleonwikibot.models.world_7.ore_muncher import OreMuncherName as OreMuncherName
-from idleonwikibot.models.world_7.ore_muncher import OreMuncherNamed as OreMuncherNamed
 from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo import (
     OreMunchFoodRepo as OreMunchFoodRepo,
 )
